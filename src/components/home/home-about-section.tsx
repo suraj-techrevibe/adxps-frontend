@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 
 export function HomeAboutSection() {
   return (
-    <section className="px-6 py-12 grid md:grid-cols-3 gap-4 md:gap-6">
+    <section className="px-6 py-12 grid md:grid-cols-3 gap-1 md:gap-6">
       <h3 className="text-3xl font-black">Who We Are?</h3>
 
       <div className="md:col-span-2 flex flex-col gap-4 items-start">

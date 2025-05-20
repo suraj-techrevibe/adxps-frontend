@@ -15,8 +15,10 @@ import {
 import { cn } from "@/lib/utils";
 import {
   NavigationMenu,
+  NavigationMenuContent,
   NavigationMenuItem,
   NavigationMenuList,
+  NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { Button } from "@/components/ui/button";
@@ -56,9 +58,40 @@ export function HomeHeader() {
 
       <NavigationMenu className="hidden md:flex">
         <NavigationMenuList>
-          {homeNavLinks.map((item, index) => {
+          {homeNavLinks.map((item) => {
+            if (item.subItems) {
+              return (
+                <NavigationMenuItem key={item.title}>
+                  <Link href={item.href}>
+                    <NavigationMenuTrigger className="text-base h-10 px-5">
+                      {item.title}
+                    </NavigationMenuTrigger>
+                  </Link>
+                  <NavigationMenuContent>
+                    <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
+                      {item.subItems.map((subItem) => (
+                        <li key={subItem.title}>
+                          <Link
+                            href={subItem.href}
+                            className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                          >
+                            <div className="text-sm font-medium leading-none">
+                              {subItem.title}
+                            </div>
+                            <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
+                              {subItem.description}
+                            </p>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+              );
+            }
+
             return (
-              <NavigationMenuItem key={index}>
+              <NavigationMenuItem key={item.title}>
                 <Link
                   href={item.href}
                   className={cn(
@@ -93,9 +126,9 @@ export function HomeHeader() {
           <div className="flex flex-col justify-center items-center gap-4 h-full">
             <NavigationMenu className="max-h-max">
               <NavigationMenuList className="flex-col gap-4">
-                {homeNavLinks.map((item, index) => {
+                {homeNavLinks.map((item) => {
                   return (
-                    <NavigationMenuItem key={index}>
+                    <NavigationMenuItem key={item.title}>
                       <Link
                         href={item.href}
                         className={cn(

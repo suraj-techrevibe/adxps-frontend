@@ -27,7 +27,7 @@ export function HomeFaqSection() {
       </div>
 
       <div className="mt-6 lg:mt-12">
-        <Accordion type="single" collapsible>
+        <Accordion type="single" collapsible className="border-t border-b">
           {homeFaqs.map((faq) => {
             return (
               <AccordionItem key={faq.id} value={faq.id}>

@@ -10,13 +10,14 @@ export function HomeFooter() {
         <div>
           <h3 className="text-xl font-black">ADXPS</h3>
           <p className="text-sm text-muted-foreground">
-            We provide smart, reliable solutions tailored to your life and
-            business. Discover convenience, trust, and excellence with our
-            all-in-one agency.
+            A multi-service agency providing smart, reliable solutions tailored
+            to your life and business. Our goal is to simplify your
+            journey—whether it’s across borders or through digital
+            transformation.
           </p>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-6 sm:gap-16 justify-start md:justify-end">
+        <div className="flex flex-col sm:flex-row gap-6 sm:gap-20 justify-start md:justify-end">
           {homeFooterLinks.map((item) => {
             return (
               <div key={item.title}>

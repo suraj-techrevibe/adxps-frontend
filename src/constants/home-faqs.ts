@@ -7,34 +7,32 @@ export type HomeFaqItem = {
 export const homeFaqs: HomeFaqItem[] = [
   {
     id: "1",
-    question: "Lorem ipsum dolor sit amet, consectetur adipiscing elit?",
+    question: "How do I get started with your services?",
     answer:
-      "Sed rhoncus, tellus rhoncus congue porttitor, augue nunc ullamcorper augue, et venenatis arcu massa vel leo. Donec sagittis leo ut mi posuere efficitur. Maecenas lacinia aliquet suscipit. Pellentesque vel efficitur sem.",
+      "You can reach out to us via phone, email, or visit our office. Our team will assess your needs and recommend the best service options.",
   },
   {
     id: "2",
-    question:
-      "Sed tristique nibh at turpis accumsan, sit amet venenatis libero lacinia?",
+    question: "Are your services available online?",
     answer:
-      "Nulla eu nisl ut libero varius rutrum et ut leo. Duis ipsum neque, faucibus non consequat vitae, tristique nec neque. Donec id leo vel eros accumsan ultrices in vitae turpis.",
+      "Yes! Many of our services, including consultancy, travel bookings, IT support, and tax filing, can be accessed remotely. We use digital tools to ensure convenience and efficiency, no matter where you're located.",
   },
   {
     id: "3",
-    question: "Sed nec elementum nisl. Aenean at enim odio?",
+    question: "Do you offer packages or discounts for combined services?",
     answer:
-      "Vivamus quis elementum orci. Donec eget arcu et arcu rhoncus bibendum. Donec egestas eros sit amet ex gravida, vitae iaculis dolor vehicula. Morbi faucibus diam nec justo commodo pharetra.",
+      "Yes, we offer customized packages and discounted rates for clients who use multiple services. Contact us for a personalized quote.",
   },
   {
     id: "4",
-    question:
-      "Mauris vitae vulputate massa, in bibendum ligula posuere mollis et et mi?",
+    question: "What are your service charges?",
     answer:
-      "Quisque in massa tincidunt, fermentum dui eget, tristique enim. Nulla ullamcorper, ante vitae sagittis varius, ante tellus pellentesque purus, vel fermentum nunc dui eu dolor.",
+      "Our pricing varies depending on the service. Some consultations (like initial study/work abroad advice) are free, while others have a fixed or project-based fee. For remittance, we charge a small service fee depending on the amount and destination. Contact us for a transparent, no-obligation quote.",
   },
   {
     id: "5",
-    question: "Donec eget lorem semper ex tincidunt scelerisque?",
+    question: "How do I stay updated about your offers and new services?",
     answer:
-      "Nullam at orci feugiat, faucibus neque non, scelerisque eros. Nam vehicula felis quis arcu tempor, ac eleifend neque mattis. Nullam a justo rutrum, hendrerit elit eu, cursus nunc.",
+      "You can follow us on social media, subscribe to our newsletter, or visit our website for the latest updates. We regularly share news, promotions, updates, and special discounts for our valued clients.",
   },
 ];

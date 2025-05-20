@@ -16,12 +16,13 @@ export function HomeServiceSection() {
 
         <div className="md:col-span-2 flex flex-col gap-4 items-start">
           <p className="scroll-m-20 text-xl font-semibold tracking-tight">
-            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Voluptates
-            qui odit corporis, possimus voluptatum non? Ipsum obcaecati at
-            eligendi amet doloremque eaque, ipsa vel inventore atque,
-            necessitatibus ab aut debitis architecto, illum quis! Modi adipisci,
-            ipsam, corrupti totam unde quaerat voluptate, veritatis nulla facere
-            amet ullam sed illum placeat eligendi.
+            We offer a range of services to support your travel, career,
+            finance, and digital needs. Our services include travel and
+            bookings, study and work abroad consultancy, tax return assistance,
+            secure remittance, event booking, and IT solutions. Whether you're
+            planning a trip, seeking global opportunities, managing finances, or
+            building your digital presence—we're here to help, every step of the
+            way.
           </p>
         </div>
       </div>

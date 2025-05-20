@@ -1,11 +1,11 @@
 import React from "react";
-import Link from "next/link";
-
-import { Button } from "@/components/ui/button";
 
 export function HomeAboutSection() {
   return (
-    <section className="px-6 py-12 grid md:grid-cols-3 gap-1 md:gap-6">
+    <section
+      id="about"
+      className="px-6 py-12 grid md:grid-cols-3 gap-1 md:gap-6"
+    >
       <h3 className="scroll-m-20 text-3xl font-bold tracking-tight">
         Who We Are?
       </h3>

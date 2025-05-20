@@ -5,19 +5,19 @@ type HomeNavLinkItem = {
 
 export const homeNavLinks: HomeNavLinkItem[] = [
   {
-    href: "/",
+    href: "#home",
     title: "Home",
   },
-  // {
-  //   href: "/about",
-  //   title: "About",
-  // },
   {
-    href: "/services",
+    href: "#about",
+    title: "About",
+  },
+  {
+    href: "#services",
     title: "Services",
   },
   {
-    href: "/faqs",
+    href: "#faqs",
     title: "FAQs",
   },
 ];

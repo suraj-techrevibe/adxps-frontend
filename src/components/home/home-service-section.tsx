@@ -8,7 +8,7 @@ import { homeServices } from "@/constants/home-services";
 
 export function HomeServiceSection() {
   return (
-    <section className="px-6 py-12">
+    <section id="services" className="px-6 py-12">
       <div className="grid md:grid-cols-3 gap-1 md:gap-6">
         <h3 className="scroll-m-20 text-3xl font-bold tracking-tight">
           What We Provide?

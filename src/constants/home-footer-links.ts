@@ -16,18 +16,18 @@ export const homeFooterLinks: HomeFooterLink[] = [
     items: [
       {
         title: "Home",
-        href: "/",
+        href: "#home",
       },
-      // {
-      //   href: "/about",
-      //   title: "About",
-      // },
       {
-        href: "/services",
+        href: "#about",
+        title: "About",
+      },
+      {
+        href: "#services",
         title: "Services",
       },
       {
-        href: "/faqs",
+        href: "#faqs",
         title: "FAQs",
       },
     ],

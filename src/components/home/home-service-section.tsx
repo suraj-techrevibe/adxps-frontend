@@ -10,10 +10,12 @@ export function HomeServiceSection() {
   return (
     <section className="px-6 py-12">
       <div className="grid md:grid-cols-3 gap-1 md:gap-6">
-        <h3 className="text-3xl font-black">What We Provide?</h3>
+        <h3 className="scroll-m-20 text-3xl font-bold tracking-tight">
+          What We Provide?
+        </h3>
 
         <div className="md:col-span-2 flex flex-col gap-4 items-start">
-          <p className="text-xl font-semibold">
+          <p className="scroll-m-20 text-xl font-semibold tracking-tight">
             Lorem, ipsum dolor sit amet consectetur adipisicing elit. Voluptates
             qui odit corporis, possimus voluptatum non? Ipsum obcaecati at
             eligendi amet doloremque eaque, ipsa vel inventore atque,
@@ -33,8 +35,12 @@ export function HomeServiceSection() {
             >
               <div className="flex flex-col gap-2">
                 <div>
-                  <h4 className="text-2xl font-bold">{service.title}</h4>
-                  <p className="text-lg font-semibold">{service.description}</p>
+                  <h4 className="scroll-m-20 text-2xl font-bold tracking-tight">
+                    {service.title}
+                  </h4>
+                  <p className="scroll-m-20 text-lg font-semibold tracking-tight">
+                    {service.description}
+                  </p>
                 </div>
                 <Link href={service.link.href} target={service.link.target}>
                   <Button size="lg" className="cursor-pointer">

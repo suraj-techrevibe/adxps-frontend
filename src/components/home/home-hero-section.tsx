@@ -3,7 +3,7 @@ import React from "react";
 export function HomeHeroSection() {
   return (
     <section className="px-6 py-12 flex flex-col items-center gap-6 md:gap-12">
-      <h1 className="text-4xl sm:text-5xl lg:text-6xl lg:w-2/3 font-black text-center">
+      <h1 className="text-4xl sm:text-5xl w-full lg:w-2/3 font-black text-center scroll-m-20 tracking-tight">
         Comprehensive Solutions For Your Needs
       </h1>
 

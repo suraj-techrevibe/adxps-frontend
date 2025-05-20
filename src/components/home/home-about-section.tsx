@@ -6,10 +6,12 @@ import { Button } from "@/components/ui/button";
 export function HomeAboutSection() {
   return (
     <section className="px-6 py-12 grid md:grid-cols-3 gap-1 md:gap-6">
-      <h3 className="text-3xl font-black">Who We Are?</h3>
+      <h3 className="scroll-m-20 text-3xl font-bold tracking-tight">
+        Who We Are?
+      </h3>
 
       <div className="md:col-span-2 flex flex-col gap-4 items-start">
-        <p className="text-xl font-semibold">
+        <p className="scroll-m-20 text-xl font-semibold tracking-tight">
           Lorem, ipsum dolor sit amet consectetur adipisicing elit. Voluptates
           qui odit corporis, possimus voluptatum non? Ipsum obcaecati at
           eligendi amet doloremque eaque, ipsa vel inventore atque,
@@ -17,9 +19,9 @@ export function HomeAboutSection() {
           ipsam, corrupti totam unde quaerat voluptate, veritatis nulla facere
           amet ullam sed illum placeat eligendi.
         </p>
-        <Link href="/about">
+        {/* <Link href="/about">
           <Button size="lg">Learn more</Button>
-        </Link>
+        </Link> */}
       </div>
     </section>
   );

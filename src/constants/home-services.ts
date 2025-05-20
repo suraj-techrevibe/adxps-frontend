@@ -25,7 +25,7 @@ export const homeServices: HomeService[] = [
   },
   {
     id: "2",
-    title: "Consultancy",
+    title: "Education & Visa",
     description:
       "We provide expert consultation for students and professionals who aspire to study or work overseas. From helping you choose the right course and university to assisting with application processes, visa documentation, and interview preparation—we guide you every step of the way. For job seekers, we offer career counseling, CV refinement, and connections with trusted international recruitment agencies to help you launch a global career.",
     imageUrl: "/images/home/services/consultancy.jpg",
@@ -37,7 +37,7 @@ export const homeServices: HomeService[] = [
   },
   {
     id: "3",
-    title: "Tax Return",
+    title: "Taxation & Finance",
     description:
       "Navigating tax systems can be complicated, but we make it easy. Our tax professionals assist individuals and businesses in filing accurate and timely tax returns, maximizing eligible deductions, and ensuring full compliance with local regulations. Whether you're self-employed, employed, or managing a business, we offer tailored support to simplify your financial obligations and give you peace of mind.",
     imageUrl: "/images/home/services/tax-return.jpg",
@@ -61,7 +61,7 @@ export const homeServices: HomeService[] = [
   },
   {
     id: "5",
-    title: "Events",
+    title: "Event Tickets",
     description:
       "From small private gatherings to large-scale corporate functions, we offer professional event planning and booking services. Our team handles venue selection, logistics, vendor coordination, and on-site management to ensure your event runs smoothly. Whether it’s a wedding, seminar, product launch, or community event—we turn your vision into a flawless reality.",
     imageUrl: "/images/home/services/events.jpg",

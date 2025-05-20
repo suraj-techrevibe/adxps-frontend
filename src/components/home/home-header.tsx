@@ -1,5 +1,7 @@
-import React from "react";
+"use client";
+
 import Link from "next/link";
+import React, { useEffect, useState } from "react";
 import { AlignRightIcon } from "lucide-react";
 
 import {
@@ -21,8 +23,33 @@ import { Button } from "@/components/ui/button";
 import { homeNavLinks } from "@/constants/home-nav-links";
 
 export function HomeHeader() {
+  const [lastScrollY, setLastScrollY] = useState<number>(0);
+  const [showNavbar, setShowNavbar] = useState<boolean>(true);
+
+  function handleScroll() {
+    const currentScrollY = window.scrollY;
+
+    if (currentScrollY > 72 && currentScrollY > lastScrollY) {
+      setShowNavbar(false);
+    } else {
+      setShowNavbar(true);
+    }
+
+    setLastScrollY(currentScrollY);
+  }
+
+  useEffect(() => {
+    window.addEventListener("scroll", handleScroll);
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [lastScrollY]);
+
   return (
-    <header className="w-full max-w-[84rem] mx-auto h-18 px-6 flex justify-between items-center border-b border-border">
+    <header
+      className={`sticky top-0 z-50 bg-background w-full max-w-[84rem] mx-auto h-18 px-6 flex justify-between items-center border-b border-border transition-transform duration-300 ${
+        showNavbar ? "translate-y-0" : "-translate-y-full"
+      }`}
+    >
       <Link href="/">
         <h2 className="text-2xl font-black">ADXPS</h2>
       </Link>

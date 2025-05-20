@@ -1,15 +1,15 @@
-type FooterLinkItem = {
+type HomeFooterLinkItem = {
   title: string;
   href: string;
 };
 
-type FooterLink = {
+type HomeFooterLink = {
   title: string;
   target: string;
-  items: FooterLinkItem[];
+  items: HomeFooterLinkItem[];
 };
 
-export const footerLinks: FooterLink[] = [
+export const homeFooterLinks: HomeFooterLink[] = [
   {
     title: "Link",
     target: "_self",
@@ -18,10 +18,10 @@ export const footerLinks: FooterLink[] = [
         title: "Home",
         href: "/",
       },
-      {
-        href: "/about",
-        title: "About",
-      },
+      // {
+      //   href: "/about",
+      //   title: "About",
+      // },
       {
         href: "/services",
         title: "Services",

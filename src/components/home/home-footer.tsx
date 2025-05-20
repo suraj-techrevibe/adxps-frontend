@@ -1,6 +1,7 @@
-import { footerLinks } from "@/constants/home-footer-links";
-import Link from "next/link";
 import React from "react";
+import Link from "next/link";
+
+import { homeFooterLinks } from "@/constants/home-footer-links";
 
 export function HomeFooter() {
   return (
@@ -16,7 +17,7 @@ export function HomeFooter() {
         </div>
 
         <div className="flex flex-col sm:flex-row gap-6 sm:gap-16 justify-start md:justify-end">
-          {footerLinks.map((item) => {
+          {homeFooterLinks.map((item) => {
             return (
               <div key={item.title}>
                 <p className="text-base font-semibold">{item.title}</p>

@@ -52,12 +52,12 @@ export function HomeServiceSection() {
               <Image
                 src={service.imageUrl}
                 alt="cover"
-                width={480}
-                height={480}
+                width={600}
+                height={600}
                 className={cn(
                   "object-cover w-full rounded-2xl aspect-video",
                   (serviceIndex + 1) % 2 === 0
-                    ? "order:1 lg:-order-1"
+                    ? "order-1 lg:-order-1"
                     : "order-1"
                 )}
               />

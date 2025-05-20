@@ -43,11 +43,30 @@ export function HomeServiceSection() {
                     {service.description}
                   </p>
                 </div>
-                <Link href={service.link.href} target={service.link.target}>
-                  <Button size="lg" className="cursor-pointer">
-                    {service.link.name}
-                  </Button>
-                </Link>
+                <div className="flex gap-2">
+                  <Link
+                    href={service.buttons.primary.href}
+                    target={service.buttons.primary.target}
+                  >
+                    <Button size="lg" className="cursor-pointer">
+                      {service.buttons.primary.name}
+                    </Button>
+                  </Link>
+                  {service.buttons.secondary && (
+                    <Link
+                      href={service.buttons.secondary.href}
+                      target={service.buttons.secondary.target}
+                    >
+                      <Button
+                        size="lg"
+                        variant="outline"
+                        className="cursor-pointer"
+                      >
+                        {service.buttons.secondary.name}
+                      </Button>
+                    </Link>
+                  )}
+                </div>
               </div>
 
               <Image

@@ -8,14 +8,14 @@ import { homeServices } from "@/constants/home-services";
 
 export function HomeServiceSection() {
   return (
-    <section id="services" className="px-6 py-12">
+    <section id="services" className="px-6 py-12 border-b border-border">
       <div className="grid md:grid-cols-3 gap-1 md:gap-6">
         <h3 className="scroll-m-20 text-3xl font-bold tracking-tight">
           What We Provide?
         </h3>
 
         <div className="md:col-span-2 flex flex-col gap-4 items-start">
-          <p className="scroll-m-20 text-xl font-semibold tracking-tight">
+          <p className="scroll-m-20 text-xl font-medium tracking-tight">
             We offer a range of services to support your travel, career,
             finance, and digital needs. Our services include travel and
             bookings, study and work abroad consultancy, tax return assistance,
@@ -34,12 +34,12 @@ export function HomeServiceSection() {
               key={service.id}
               className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center"
             >
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-4">
                 <div>
-                  <h4 className="scroll-m-20 text-2xl font-bold tracking-tight">
+                  <h4 className="scroll-m-20 text-2xl font-semibold tracking-tight">
                     {service.title}
                   </h4>
-                  <p className="scroll-m-20 text-lg font-semibold tracking-tight">
+                  <p className="scroll-m-20 text-lg font-medium tracking-tight mt-1">
                     {service.description}
                   </p>
                 </div>

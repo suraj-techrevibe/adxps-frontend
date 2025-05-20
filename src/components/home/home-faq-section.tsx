@@ -16,12 +16,11 @@ export function HomeFaqSection() {
 
         <div className="md:col-span-2 flex flex-col gap-4 items-start">
           <p className="scroll-m-20 text-xl font-semibold tracking-tight">
-            Lorem, ipsum dolor sit amet consectetur adipisicing elit. Voluptates
-            qui odit corporis, possimus voluptatum non? Ipsum obcaecati at
-            eligendi amet doloremque eaque, ipsa vel inventore atque,
-            necessitatibus ab aut debitis architecto, illum quis! Modi adipisci,
-            ipsam, corrupti totam unde quaerat voluptate, veritatis nulla facere
-            amet ullam sed illum placeat eligendi.
+            Have questions? We’ve got answers. Browse through the most commonly
+            asked questions to find quick solutions and helpful information
+            about our products, services, and policies. Whether you're just
+            getting started or need specific details, this section is here to
+            help you.
           </p>
         </div>
       </div>

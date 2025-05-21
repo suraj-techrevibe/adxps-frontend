@@ -7,36 +7,45 @@ import {
   AccordionTrigger,
 } from "@/components/ui/accordion";
 import { homeFaqs } from "@/constants/home-faqs";
+import { RevealWrapper } from "@/components/shared/reveal-wrapper";
 
 export function HomeFaqSection() {
   return (
     <section id="faqs" className="px-6 py-12">
       <div className="grid md:grid-cols-3 gap-1 md:gap-6">
-        <h3 className="scroll-m-20 text-3xl font-bold tracking-tight">FAQs</h3>
+        <RevealWrapper>
+          <h3 className="scroll-m-20 text-3xl font-bold tracking-tight">
+            FAQs
+          </h3>
+        </RevealWrapper>
 
         <div className="md:col-span-2 flex flex-col gap-4 items-start">
-          <p className="scroll-m-20 text-xl font-medium tracking-tight">
-            Have questions? We’ve got answers. Browse through the most commonly
-            asked questions to find quick solutions and helpful information
-            about our products, services, and policies. Whether you're just
-            getting started or need specific details, this section is here to
-            help you.
-          </p>
+          <RevealWrapper>
+            <p className="scroll-m-20 text-xl font-medium tracking-tight">
+              Have questions? We’ve got answers. Browse through the most
+              commonly asked questions to find quick solutions and helpful
+              information about our products, services, and policies. Whether
+              you're just getting started or need specific details, this section
+              is here to help you.
+            </p>
+          </RevealWrapper>
         </div>
       </div>
 
       <div className="mt-6 lg:mt-12">
-        <Accordion type="single" collapsible className="border-t border-b">
+        <Accordion type="single" collapsible className="border-t">
           {homeFaqs.map((faq) => {
             return (
-              <AccordionItem key={faq.id} value={faq.id}>
-                <AccordionTrigger className="text-lg font-medium">
-                  {faq.question}
-                </AccordionTrigger>
-                <AccordionContent className="text-base">
-                  {faq.answer}
-                </AccordionContent>
-              </AccordionItem>
+              <RevealWrapper key={faq.id} className="border-b">
+                <AccordionItem value={faq.id}>
+                  <AccordionTrigger className="text-lg font-medium">
+                    {faq.question}
+                  </AccordionTrigger>
+                  <AccordionContent className="text-base">
+                    {faq.answer}
+                  </AccordionContent>
+                </AccordionItem>
+              </RevealWrapper>
             );
           })}
         </Accordion>

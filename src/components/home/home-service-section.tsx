@@ -5,25 +5,30 @@ import Image from "next/image";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { homeServices } from "@/constants/home-services";
+import { RevealWrapper } from "@/components/shared/reveal-wrapper";
 
 export function HomeServiceSection() {
   return (
     <section id="services" className="px-6 py-12 border-b border-border">
       <div className="grid md:grid-cols-3 gap-1 md:gap-6">
-        <h3 className="scroll-m-20 text-3xl font-bold tracking-tight">
-          What We Provide?
-        </h3>
+        <RevealWrapper>
+          <h3 className="scroll-m-20 text-3xl font-bold tracking-tight">
+            What We Provide?
+          </h3>
+        </RevealWrapper>
 
-        <div className="md:col-span-2 flex flex-col gap-4 items-start">
-          <p className="scroll-m-20 text-xl font-medium tracking-tight">
-            We offer a range of services to support your travel, career,
-            finance, and digital needs. Our services include travel and
-            bookings, study and work abroad consultancy, tax return assistance,
-            secure remittance, event booking, and IT solutions. Whether you're
-            planning a trip, seeking global opportunities, managing finances, or
-            building your digital presence—we're here to help, every step of the
-            way.
-          </p>
+        <div className="col-span-1 md:col-span-2 flex flex-col gap-4 items-start">
+          <RevealWrapper>
+            <p className="scroll-m-20 text-xl font-medium tracking-tight">
+              We offer a range of services to support your travel, career,
+              finance, and digital needs. Our services include travel and
+              bookings, study and work abroad consultancy, tax return
+              assistance, secure remittance, event booking, and IT solutions.
+              Whether you're planning a trip, seeking global opportunities,
+              managing finances, or building your digital presence—we're here to
+              help, every step of the way.
+            </p>
+          </RevealWrapper>
         </div>
       </div>
 
@@ -36,14 +41,18 @@ export function HomeServiceSection() {
             >
               <div className="flex flex-col gap-4">
                 <div>
-                  <h4 className="scroll-m-20 text-2xl font-semibold tracking-tight">
-                    {service.title}
-                  </h4>
-                  <p className="scroll-m-20 text-lg font-medium tracking-tight mt-1">
-                    {service.description}
-                  </p>
+                  <RevealWrapper>
+                    <h4 className="scroll-m-20 text-2xl font-semibold tracking-tight">
+                      {service.title}
+                    </h4>
+                  </RevealWrapper>
+                  <RevealWrapper>
+                    <p className="scroll-m-20 text-lg font-medium tracking-tight mt-1">
+                      {service.description}
+                    </p>
+                  </RevealWrapper>
                 </div>
-                <div className="flex gap-2">
+                <RevealWrapper className="flex gap-2">
                   <Link
                     href={service.buttons.primary.href}
                     target={service.buttons.primary.target}
@@ -66,21 +75,24 @@ export function HomeServiceSection() {
                       </Button>
                     </Link>
                   )}
-                </div>
+                </RevealWrapper>
               </div>
 
-              <Image
-                src={service.imageUrl}
-                alt="cover"
-                width={600}
-                height={600}
-                className={cn(
-                  "object-cover w-full rounded-2xl aspect-video",
+              <RevealWrapper
+                className={
                   (serviceIndex + 1) % 2 === 0
                     ? "order-1 lg:-order-1"
                     : "order-1"
-                )}
-              />
+                }
+              >
+                <Image
+                  src={service.imageUrl}
+                  alt="cover"
+                  width={600}
+                  height={600}
+                  className="object-cover w-full rounded-2xl aspect-video"
+                />
+              </RevealWrapper>
             </div>
           );
         })}

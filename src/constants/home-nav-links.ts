@@ -57,7 +57,7 @@ export const homeNavLinks: HomeNavLinkItem[] = [
         title: "IT Solutions",
         description:
           "Smart digital solutions tailored to your business or personal needs.",
-        href: "/events",
+        href: "/it-solutions",
       },
     ],
   },

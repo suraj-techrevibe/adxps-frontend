@@ -1,9 +1,10 @@
 import React from "react";
 
+import { HomeFaqSection } from "@/components/home/home-faq-section";
 import { HomeHeroSection } from "@/components/home/home-hero-section";
 import { HomeAboutSection } from "@/components/home/home-about-section";
 import { HomeServiceSection } from "@/components/home/home-service-section";
-import { HomeFaqSection } from "@/components/home/home-faq-section";
+import { HomeTrustedSection } from "@/components/home/home-trusted-section";
 
 export default function HomePage() {
   return (
@@ -11,6 +12,7 @@ export default function HomePage() {
       <HomeHeroSection />
       <HomeAboutSection />
       <HomeServiceSection />
+      <HomeTrustedSection />
       <HomeFaqSection />
     </main>
   );

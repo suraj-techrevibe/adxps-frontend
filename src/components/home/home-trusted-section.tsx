@@ -35,7 +35,7 @@ export function HomeTrustedSection() {
                   alt={partner.name}
                   width={96}
                   height={96}
-                  className="min-w-24 h-auto grayscale-100"
+                  className="min-w-24 h-auto grayscale-100 pointer-events-none"
                 />
               </li>
             );

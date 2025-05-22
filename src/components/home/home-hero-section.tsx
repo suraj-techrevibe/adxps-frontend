@@ -27,7 +27,7 @@ export function HomeHeroSection() {
           playsInline
           className="pointer-events-none rounded-2xl md:rounded-4xl object-cover aspect-[3/4.5] sm:aspect-video border border-border shadow-sm"
         >
-          <source src="/videos/hero.mp4" type="video/mp4" />
+          <source src="/videos/home/hero.mp4" type="video/mp4" />
         </video>
       </RevealHeroVideo>
     </section>

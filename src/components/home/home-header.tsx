@@ -48,7 +48,7 @@ export function HomeHeader() {
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-background w-full max-w-[84rem] mx-auto h-18 px-6 flex justify-between items-center border-b border-border transition-transform duration-300 ${
+      className={`sticky top-0 z-50 bg-background w-full max-w-[80rem] mx-auto h-18 px-6 flex justify-between items-center border-b border-border transition-transform duration-300 ${
         showNavbar ? "translate-y-0" : "-translate-y-full"
       }`}
     >

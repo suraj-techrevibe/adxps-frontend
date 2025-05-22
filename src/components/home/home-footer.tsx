@@ -5,7 +5,7 @@ import { homeFooterLinks } from "@/constants/home/home-footer-links";
 
 export function HomeFooter() {
   return (
-    <footer className="w-full max-w-[84rem] mx-auto">
+    <footer className="w-full max-w-[80rem] mx-auto">
       <div className="border-t border-border px-6 py-6 grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
           <h3 className="text-xl font-black">ADXPS</h3>

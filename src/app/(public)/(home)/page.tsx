@@ -8,7 +8,7 @@ import { HomeTrustedSection } from "@/components/home/home-trusted-section";
 
 export default function HomePage() {
   return (
-    <main className="w-full max-w-[84rem] mx-auto">
+    <main className="w-full max-w-[80rem] mx-auto">
       <HomeHeroSection />
       <HomeAboutSection />
       <HomeServiceSection />

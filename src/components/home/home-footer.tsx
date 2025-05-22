@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
 
-import { homeFooterLinks } from "@/constants/home-footer-links";
+import { homeFooterLinks } from "@/constants/home/home-footer-links";
 
 export function HomeFooter() {
   return (

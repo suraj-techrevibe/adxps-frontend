@@ -6,7 +6,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { homeFaqs } from "@/constants/home-faqs";
+import { homeFaqs } from "@/constants/home/home-faqs";
 import { RevealWrapper } from "@/components/shared/reveal-wrapper";
 
 export function HomeFaqSection() {

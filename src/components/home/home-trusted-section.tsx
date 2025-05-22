@@ -1,8 +1,8 @@
 import React from "react";
 import Image from "next/image";
 
-import { homeTrustedPartners } from "@/constants/home-trusted-partners";
 import { RevealWrapper } from "@/components/shared/reveal-wrapper";
+import { homeTrustedPartners } from "@/constants/home/home-trusted-partners";
 
 export function HomeTrustedSection() {
   return (

@@ -22,7 +22,7 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { Button } from "@/components/ui/button";
-import { homeNavLinks } from "@/constants/home-nav-links";
+import { homeNavLinks } from "@/constants/home/home-nav-links";
 
 export function HomeHeader() {
   const [lastScrollY, setLastScrollY] = useState<number>(0);

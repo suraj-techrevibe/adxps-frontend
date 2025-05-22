@@ -2,9 +2,8 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 
-import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { homeServices } from "@/constants/home-services";
+import { homeServices } from "@/constants/home/home-services";
 import { RevealWrapper } from "@/components/shared/reveal-wrapper";
 
 export function HomeServiceSection() {

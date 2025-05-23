@@ -3,7 +3,6 @@ import Link from "next/link";
 import Image from "next/image";
 
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 
 export function TaxReturnHeroSection() {
   return (
@@ -13,10 +12,6 @@ export function TaxReturnHeroSection() {
     >
       <div className="flex items-center lg:items-start text-center lg:text-start flex-col gap-6">
         <div className="flex flex-col gap-4 items-center lg:items-start">
-          <Badge variant="default" className="text-sm px-3 py-1 rounded-xl">
-            Tax Simplified
-          </Badge>
-
           <h1 className="text-4xl sm:text-5xl font-black scroll-m-20 tracking-tight">
             We Crunch Numbers,
             <br className="hidden lg:block" /> So You Don’t Have To

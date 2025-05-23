@@ -1,13 +1,22 @@
 "use client";
 
+import Link from "next/link";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
-import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { ChevronDownIcon, ChevronRightIcon, ChevronUpIcon } from "lucide-react";
 
+import {
+  Card,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -24,35 +33,87 @@ import {
 } from "@/components/ui/collapsible";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { calculateTaxReturn } from "@/helpers/calculate-tax-return";
 
 export function TaxReturnCalculatorForm() {
   const [areAdvancedOptionsOpen, setAreAdvancedOptionsOpen] =
     useState<boolean>(false);
+  const [isResultShown, setIsResultShown] = useState<boolean>(false);
+  const [totalTaxReturn, setTotalTaxReturn] = useState<number>(0);
+
   const form = useForm<TaxCalulatorFormValues>({
     resolver: zodResolver(taxCalulatorFormSchema),
     defaultValues: {
       grossAnnualIncome: "",
       totalTaxWithheld: "",
-      reportableEmployerSuperContribution: "",
-      reportableFringeBenefit: "",
-      otherIncome: "",
       totalDeduction: "",
-      existingHelpHecsBalance: "",
+      businessIncome: "",
+      reportableEmployerSuperContribution: "",
+      otherIncome: "",
     },
   });
 
-  function calculateIncomeTax(values: TaxCalulatorFormValues) {
-    console.log(values);
+  function handleFormSubmit(values: TaxCalulatorFormValues) {
+    const result = calculateTaxReturn(values);
+    setTotalTaxReturn(result);
+    setIsResultShown(true);
+  }
+
+  if (isResultShown) {
+    return (
+      <div className="flex flex-col gap-6 items-center">
+        <div className="flex flex-col gap-4 items-center">
+          <h2 className="scroll-m-20 text-3xl font-bold tracking-tight text-center">
+            Your estimated tax return is:
+          </h2>
+          <div
+            className={`flex gap-1 items-center ${
+              totalTaxReturn < 0 ? "text-red-600" : "text-emerald-600"
+            }`}
+          >
+            <h3 className="text-4xl font-black scroll-m-20 tracking-tight">
+              $
+            </h3>
+            <h1 className="text-6xl font-black scroll-m-20 tracking-tight">
+              {totalTaxReturn}
+            </h1>
+          </div>
+        </div>
+
+        <Button variant="ghost" onClick={() => setIsResultShown(false)}>
+          Calculate again <ChevronRightIcon />
+        </Button>
+
+        <Card className="w-full">
+          <CardHeader>
+            <CardTitle>
+              Maximise your tax outcome with the help of our expert tax agents!
+            </CardTitle>
+            <CardDescription>
+              Once you complete the tax return form, our team will promptly
+              review your details and contact you to ensure you&#39;re claiming
+              everything you&#39;re entitled to—whether it&#39;s reducing your
+              tax payable or boosting your refund.
+            </CardDescription>
+          </CardHeader>
+          <CardFooter>
+            <Link href="/tax-return/form">
+              <Button>Book an expert</Button>
+            </Link>
+          </CardFooter>
+        </Card>
+      </div>
+    );
   }
 
   return (
     <Form {...form}>
       <form
-        onSubmit={form.handleSubmit(calculateIncomeTax)}
+        onSubmit={form.handleSubmit(handleFormSubmit)}
         className="flex flex-col gap-6"
       >
         <div className="flex flex-col gap-1">
-          <p className="font-bold text-sm">2025 Income Tax · Calculator</p>
+          <p className="font-bold text-sm">2024 Income Tax · Calculator</p>
           <h2 className="scroll-m-20 text-3xl font-bold tracking-tight">
             See what your refund could look like.
           </h2>
@@ -64,7 +125,7 @@ export function TaxReturnCalculatorForm() {
             name="grossAnnualIncome"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Your gross annual income before tax</FormLabel>
+                <FormLabel>Gross annual income before tax</FormLabel>
                 <FormControl>
                   <Input
                     type="number"
@@ -82,7 +143,7 @@ export function TaxReturnCalculatorForm() {
             name="totalTaxWithheld"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Your total tax withheld</FormLabel>
+                <FormLabel>Total tax withheld</FormLabel>
                 <FormControl>
                   <Input type="number" placeholder="$10,000" {...field} />
                 </FormControl>
@@ -110,6 +171,36 @@ export function TaxReturnCalculatorForm() {
           <CollapsibleContent className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start mt-6">
             <FormField
               control={form.control}
+              name="businessIncome"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Business income</FormLabel>
+                  <FormControl>
+                    <Input type="number" placeholder="$10,000" {...field} />
+                  </FormControl>
+                  <FormDescription>Total ABN/Freelance income</FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
+              name="totalDeduction"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Total deductions</FormLabel>
+                  <FormControl>
+                    <Input type="number" placeholder="$10,000" {...field} />
+                  </FormControl>
+                  <FormDescription>
+                    Business/Other claimable expenses
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+            <FormField
+              control={form.control}
               name="reportableEmployerSuperContribution"
               render={({ field }) => (
                 <FormItem>
@@ -123,49 +214,10 @@ export function TaxReturnCalculatorForm() {
             />
             <FormField
               control={form.control}
-              name="reportableFringeBenefit"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Reportable fringe benefits</FormLabel>
-                  <FormControl>
-                    <Input type="number" placeholder="$10,000" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
               name="otherIncome"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Other income</FormLabel>
-                  <FormControl>
-                    <Input type="number" placeholder="$10,000" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="totalDeduction"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Your total deductions</FormLabel>
-                  <FormControl>
-                    <Input type="number" placeholder="$10,000" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="existingHelpHecsBalance"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Existing HELP/HECS balance</FormLabel>
+                  <FormLabel>Other income (eg: Prizes, Grants, etc.)</FormLabel>
                   <FormControl>
                     <Input type="number" placeholder="$10,000" {...field} />
                   </FormControl>

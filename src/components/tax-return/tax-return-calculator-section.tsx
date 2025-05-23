@@ -17,20 +17,19 @@ export function TaxReturnCalculatorSection() {
           height={640}
           className="w-full h-auto rounded-2xl aspect-square object-cover object-center border border-border"
         />
-        <div className="hidden sm:flex flex-col gap-2 mt-2">
-          <p className="font-semibold text-xs">Important Information</p>
-          <p className="text-xs text-muted-foreground">
-            This calculator estimates your FY2023-2024 tax return. This means it
-            is for your income between 01 July 2023 – 30 June 2024. Our simple
-            tax calculator is updated every year in conjunction with the
-            Australian Taxation Office's Pay As You Go (PAYG) schedules. Find
-            out more about the ATO's rates.
+        <div className="flex flex-col gap-2 mt-2">
+          <p className="font-semibold text-sm">Important Information</p>
+          <p className="text-sm text-muted-foreground">
+            This calculator provides an estimate of your tax return for the
+            financial year 2023–2024, covering income earned between 1 July 2023
+            and 30 June 2024. It is updated annually in line with the Australian
+            Taxation Office's Pay As You Go (PAYG) schedules.
           </p>
-          <p className="text-xs text-muted-foreground">
-            Please be mindful that our tax calculations are only estimates. To
-            find out what your final tax return summary will look like, call us
-            and let our tax accountants walk you through the tax refund process
-            with ease.
+          <p className="text-sm text-muted-foreground">
+            Please note that the results are only estimates. For an accurate
+            summary of your tax return, feel free to contact us—our tax
+            accountants are here to guide you through the refund process
+            smoothly.
           </p>
         </div>
       </div>

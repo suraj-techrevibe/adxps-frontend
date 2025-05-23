@@ -36,7 +36,7 @@ export function TaxReturnHeroSection() {
         alt="cover"
         width={480}
         height={480}
-        className="w-full max-w-[480px] h-auto rounded-2xl object-cover aspect-square object-center"
+        className="w-full max-w-[480px] h-auto rounded-2xl object-cover aspect-square object-center border border-border"
       />
     </section>
   );

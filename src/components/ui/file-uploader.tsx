@@ -7,7 +7,7 @@ import Dropzone, {
 import * as React from "react";
 import Image from "next/image";
 import { toast } from "sonner";
-import { FileText, Upload, X } from "lucide-react";
+import { FileText, UploadIcon, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
@@ -172,7 +172,6 @@ export function FileUploader(props: FileUploaderProps) {
     onValueChange?.(newFiles);
   }
 
-  // Revoke preview url when component unmounts
   React.useEffect(() => {
     return () => {
       if (!files) return;
@@ -201,7 +200,7 @@ export function FileUploader(props: FileUploaderProps) {
           <div
             {...getRootProps()}
             className={cn(
-              "group relative grid h-52 w-full cursor-pointer place-items-center rounded-lg border-2 border-input border-dashed px-5 py-2.5 text-center transition hover:bg-muted/25",
+              "group relative grid h-52 w-full cursor-pointer place-items-center rounded-lg border-1 border-input px-3 py-1 text-center transition bg-transparent hover:bg dark:bg-input/30 dark:hover:bg-input/50",
               "ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
               isDragActive && "border-muted-foreground/50",
               isDisabled && "pointer-events-none opacity-60",
@@ -213,28 +212,28 @@ export function FileUploader(props: FileUploaderProps) {
             {isDragActive ? (
               <div className="flex flex-col items-center justify-center gap-4 sm:px-5">
                 <div className="rounded-full border border-input p-3">
-                  <Upload
-                    className="size-7 text-muted-foreground"
+                  <UploadIcon
+                    className="size-6 text-muted-foreground"
                     aria-hidden="true"
                   />
                 </div>
-                <p className="text-base font-medium text-muted-foreground">
+                <p className="text-sm font-medium text-muted-foreground">
                   Drop the files here
                 </p>
               </div>
             ) : (
               <div className="flex flex-col items-center justify-center gap-4 sm:px-5">
                 <div className="rounded-full border-2 border-input p-3">
-                  <Upload
-                    className="size-7 text-muted-foreground"
+                  <UploadIcon
+                    className="size-6 text-muted-foreground"
                     aria-hidden="true"
                   />
                 </div>
-                <div className="flex flex-col gap-px">
-                  <p className="text-base font-medium text-muted-foreground">
+                <div className="flex flex-col gap-1">
+                  <p className="text-sm font-medium text-muted-foreground">
                     Drag {`'n'`} drop files here, or click to select files
                   </p>
-                  <p className="text-sm text-muted-foreground/70">
+                  <p className="text-xs text-muted-foreground/70">
                     You can upload
                     {maxFileCount > 1
                       ? ` ${

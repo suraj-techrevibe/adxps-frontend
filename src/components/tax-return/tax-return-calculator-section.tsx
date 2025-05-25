@@ -10,15 +10,17 @@ export function TaxReturnCalculatorSection() {
       id="calculator"
       className="px-6 py-12 border-b border-border grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-12"
     >
-      <RevealWrapper>
-        <Image
-          src="/images/tax-return/calculator/calculator.jpg"
-          alt="cover"
-          width={640}
-          height={640}
-          className="w-full h-auto rounded-2xl aspect-square object-cover object-center border border-border"
-        />
-        <div className="flex flex-col gap-2 mt-2">
+      <div>
+        <RevealWrapper>
+          <Image
+            src="/images/tax-return/calculator/calculator.jpg"
+            alt="cover"
+            width={640}
+            height={640}
+            className="w-full h-auto rounded-2xl aspect-square object-cover object-center border border-border"
+          />
+        </RevealWrapper>
+        <RevealWrapper className="flex flex-col gap-2 mt-2">
           <p className="font-semibold text-sm">Important Information</p>
           <p className="text-sm text-muted-foreground">
             This calculator provides an estimate of your tax return for the
@@ -32,8 +34,8 @@ export function TaxReturnCalculatorSection() {
             accountants are here to guide you through the refund process
             smoothly.
           </p>
-        </div>
-      </RevealWrapper>
+        </RevealWrapper>
+      </div>
 
       <RevealWrapper>
         <TaxReturnCalculatorForm />

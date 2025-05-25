@@ -3,6 +3,7 @@ import Link from "next/link";
 import Image from "next/image";
 
 import { Button } from "@/components/ui/button";
+import { RevealWrapper } from "@/components/shared/reveal-wrapper";
 
 export function TaxReturnHeroSection() {
   return (
@@ -12,32 +13,38 @@ export function TaxReturnHeroSection() {
     >
       <div className="flex items-center lg:items-start text-center lg:text-start flex-col gap-6">
         <div className="flex flex-col gap-4 items-center lg:items-start">
-          <h1 className="text-4xl sm:text-5xl font-black scroll-m-20 tracking-tight">
-            We Crunch Numbers,
-            <br className="hidden lg:block" /> So You Don’t Have To
-          </h1>
+          <RevealWrapper>
+            <h1 className="text-4xl sm:text-5xl font-black scroll-m-20 tracking-tight">
+              We Crunch Numbers,
+              <br className="hidden lg:block" /> So You Don’t Have To
+            </h1>
+          </RevealWrapper>
 
-          <p className="text-xl font-medium">
-            Get your taxes done right with ease and confidence. We make the
-            process smooth from start to finish, ensuring accuracy and the best
-            possible refund.
-          </p>
+          <RevealWrapper delay={0.25}>
+            <p className="text-xl font-medium">
+              Get your taxes done right with ease and confidence. We make the
+              process smooth from start to finish, ensuring accuracy and the
+              best possible refund.
+            </p>
+          </RevealWrapper>
         </div>
 
-        <div>
+        <RevealWrapper delay={0.5}>
           <Link href="/tax-return/form">
             <Button size="lg">Book an expert</Button>
           </Link>
-        </div>
+        </RevealWrapper>
       </div>
 
-      <Image
-        src="/images/tax-return/hero/hero.jpeg"
-        alt="cover"
-        width={480}
-        height={480}
-        className="w-full max-w-[480px] h-auto rounded-2xl object-cover aspect-square object-center border border-border"
-      />
+      <RevealWrapper className="w-full max-w-[480px] h-auto">
+        <Image
+          src="/images/tax-return/hero/hero.jpeg"
+          alt="cover"
+          width={480}
+          height={480}
+          className="rounded-2xl object-cover aspect-square object-center border border-border"
+        />
+      </RevealWrapper>
     </section>
   );
 }

@@ -1,6 +1,7 @@
 import React from "react";
 import Image from "next/image";
 
+import { RevealWrapper } from "@/components/shared/reveal-wrapper";
 import { TaxReturnCalculatorForm } from "@/components/tax-return/tax-return-calculator-form";
 
 export function TaxReturnCalculatorSection() {
@@ -9,7 +10,7 @@ export function TaxReturnCalculatorSection() {
       id="calculator"
       className="px-6 py-12 border-b border-border grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-12"
     >
-      <div>
+      <RevealWrapper>
         <Image
           src="/images/tax-return/calculator/calculator.jpg"
           alt="cover"
@@ -32,9 +33,11 @@ export function TaxReturnCalculatorSection() {
             smoothly.
           </p>
         </div>
-      </div>
+      </RevealWrapper>
 
-      <TaxReturnCalculatorForm />
+      <RevealWrapper>
+        <TaxReturnCalculatorForm />
+      </RevealWrapper>
     </section>
   );
 }

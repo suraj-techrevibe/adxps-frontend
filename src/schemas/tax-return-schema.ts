@@ -80,3 +80,42 @@ export const taxCalulatorFormSchema = z.object({
 });
 
 export type TaxCalulatorFormValues = z.infer<typeof taxCalulatorFormSchema>;
+
+export const taxReturnFormSchema = z.object({
+  title: z.string(),
+  firstName: z.string(),
+  middleName: z.string(),
+  lastName: z.string(),
+  dateOfBirth: z.date().nullable(),
+  gender: z.string(),
+  phone: z.string(),
+  email: z.string().email(),
+  address: z.object({
+    streetAddress: z.string(),
+    city: z.string(),
+    state: z.string(),
+    postalCode: z.string(),
+  }),
+  employment: z.object({
+    taxFileNumber: z.string(),
+    numberOfJobsOnTax: z.string(),
+    receivesIncomeOnABN: z.string(),
+    abnIncome: z.string().optional(),
+  }),
+  bank: z.object({
+    accountHolderName: z.string(),
+    bsbNumber: z.string(),
+    accountNumber: z.string(),
+    bankName: z.string(),
+  }),
+  identificationDocs: z.object({
+    files: z.array(z.instanceof(File)),
+    url: z.string(),
+  }),
+  paymentDocs: z.object({
+    files: z.array(z.instanceof(File)),
+    url: z.string(),
+  }),
+});
+
+export type TaxReturnFormValues = z.infer<typeof taxReturnFormSchema>;

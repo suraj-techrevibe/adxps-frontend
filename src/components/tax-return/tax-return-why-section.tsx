@@ -26,7 +26,7 @@ export function TaxReturnWhySection() {
                   alt="illustration"
                   width={128}
                   height={128}
-                  className="w-32 h-auto"
+                  className="w-32 h-auto dark:invert"
                 />
                 <h4 className="text-xl font-semibold">{reason.title}</h4>
                 <p className="text-base">{reason.description}</p>

@@ -8,7 +8,7 @@ export function TaxReturnCalculatorSection() {
   return (
     <section
       id="calculator"
-      className="px-6 py-12 border-b border-border grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-12"
+      className="px-6 py-12 border-b border-border grid grid-cols-1 md:grid-cols-2 gap-8 sm:gap-12"
     >
       <div>
         <RevealWrapper>

@@ -5,19 +5,19 @@ type TaxReturnNavLinkItem = {
 
 export const taxReturnNavLinks: TaxReturnNavLinkItem[] = [
   {
-    href: "#home",
+    href: "/tax-return#home",
     title: "Home",
   },
   {
-    href: "#why-ad-tax",
+    href: "/tax-return#why-ad-tax",
     title: "Why AD Tax?",
   },
   {
-    href: "#calculator",
+    href: "/tax-return#calculator",
     title: "Calculate Tax",
   },
   {
-    href: "#faqs",
+    href: "/tax-return#faqs",
     title: "FAQs",
   },
 ];

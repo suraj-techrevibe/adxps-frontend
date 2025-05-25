@@ -14,7 +14,7 @@ export function RevealWrapper({ children, className }: RevealWrapperProps) {
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 1, ease: [0.65, 0.05, 0.36, 1], delay: 0.5 }}
+      transition={{ duration: 1, ease: [0.65, 0.05, 0.36, 1], delay: 0 }}
       className={className}
     >
       {children}

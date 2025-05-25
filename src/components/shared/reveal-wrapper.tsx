@@ -4,17 +4,28 @@ import React from "react";
 import { motion } from "motion/react";
 
 type RevealWrapperProps = {
-  children: React.ReactNode;
+  duration?: number;
+  delay?: number;
   className?: string;
+  children: React.ReactNode;
 };
 
-export function RevealWrapper({ children, className }: RevealWrapperProps) {
+export function RevealWrapper({
+  duration = 1,
+  delay = 0,
+  className,
+  children,
+}: RevealWrapperProps) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 12 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
-      transition={{ duration: 1, ease: [0.65, 0.05, 0.36, 1], delay: 0 }}
+      transition={{
+        duration: duration,
+        ease: [0.65, 0.05, 0.36, 1],
+        delay: delay,
+      }}
       className={className}
     >
       {children}

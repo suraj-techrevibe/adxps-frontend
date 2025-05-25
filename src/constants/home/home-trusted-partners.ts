@@ -2,57 +2,50 @@ type HomeTrustedPartner = {
   id: string;
   name: string;
   imageUrl: string;
+  className: string;
 };
 
 export const homeTrustedPartners: HomeTrustedPartner[] = [
   {
     id: "1",
-    name: "Pinterest",
-    imageUrl: "/images/home/trusted-partners/pinterest.png",
+    name: "AD Remit",
+    imageUrl: "/images/home/trusted-partners/ad-remit.png",
+    className: "min-w-20 h-auto",
   },
   {
     id: "2",
-    name: "Pinterest",
-    imageUrl: "/images/home/trusted-partners/pinterest.png",
+    name: "AD Tax",
+    imageUrl: "/images/home/trusted-partners/ad-tax.png",
+    className: "min-w-18 h-auto",
   },
   {
     id: "3",
-    name: "Pinterest",
-    imageUrl: "/images/home/trusted-partners/pinterest.png",
+    name: "AD Travel",
+    imageUrl: "/images/home/trusted-partners/ad-travel.png",
+    className: "min-w-28 max-h-28",
   },
   {
     id: "4",
-    name: "Pinterest",
-    imageUrl: "/images/home/trusted-partners/pinterest.png",
+    name: "DT Travels",
+    imageUrl: "/images/home/trusted-partners/dttravels.png",
+    className: "min-w-24 h-auto",
   },
   {
     id: "5",
-    name: "Pinterest",
-    imageUrl: "/images/home/trusted-partners/pinterest.png",
+    name: "Global Consultant",
+    imageUrl: "/images/home/trusted-partners/global-consultant.png",
+    className: "min-w-40 h-auto",
   },
   {
     id: "6",
-    name: "Pinterest",
-    imageUrl: "/images/home/trusted-partners/pinterest.png",
+    name: "Jai NP",
+    imageUrl: "/images/home/trusted-partners/jainp.png",
+    className: "min-w-36 h-auto",
   },
   {
     id: "7",
-    name: "Pinterest",
-    imageUrl: "/images/home/trusted-partners/pinterest.png",
-  },
-  {
-    id: "8",
-    name: "Pinterest",
-    imageUrl: "/images/home/trusted-partners/pinterest.png",
-  },
-  {
-    id: "9",
-    name: "Pinterest",
-    imageUrl: "/images/home/trusted-partners/pinterest.png",
-  },
-  {
-    id: "10",
-    name: "Pinterest",
-    imageUrl: "/images/home/trusted-partners/pinterest.png",
+    name: "TechRevibe",
+    imageUrl: "/images/home/trusted-partners/techrevibe.png",
+    className: "min-w-24",
   },
 ];

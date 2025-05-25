@@ -3,6 +3,7 @@ import Image from "next/image";
 
 import { RevealWrapper } from "@/components/shared/reveal-wrapper";
 import { homeTrustedPartners } from "@/constants/home/home-trusted-partners";
+import { cn } from "@/lib/utils";
 
 export function HomeTrustedSection() {
   return (
@@ -33,7 +34,7 @@ export function HomeTrustedSection() {
 
       <RevealWrapper>
         <div className="mt-18 mb-6 w-full inline-flex flex-nowrap overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-24px),transparent_100%)] md:[mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-200px),transparent_100%)]">
-          <ul className="flex items-center justify-center [&_li]:mx-8 animate-infinite-scroll">
+          <ul className="flex items-center justify-center [&_li]:mx-10 animate-infinite-scroll">
             {homeTrustedPartners.map((partner) => {
               return (
                 <li key={partner.id}>
@@ -42,14 +43,17 @@ export function HomeTrustedSection() {
                     alt={partner.name}
                     width={96}
                     height={96}
-                    className="min-w-24 h-auto grayscale-100 pointer-events-none"
+                    className={cn(
+                      "object-contain grayscale-100 pointer-events-none",
+                      partner.className
+                    )}
                   />
                 </li>
               );
             })}
           </ul>
           <ul
-            className="flex items-center justify-center [&_li]:mx-8 animate-infinite-scroll"
+            className="flex items-center justify-center [&_li]:mx-10 animate-infinite-scroll"
             aria-hidden="true"
           >
             {homeTrustedPartners.map((partner) => {
@@ -61,7 +65,10 @@ export function HomeTrustedSection() {
                     alt={partner.name}
                     width={96}
                     height={96}
-                    className="min-w-24 h-auto grayscale"
+                    className={cn(
+                      "object-contain grayscale-100 pointer-events-none",
+                      partner.className
+                    )}
                   />
                 </li>
               );

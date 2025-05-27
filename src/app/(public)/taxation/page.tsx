@@ -5,7 +5,7 @@ import { TaxReturnWhySection } from "@/components/tax-return/tax-return-why-sect
 import { TaxReturnHeroSection } from "@/components/tax-return/tax-return-hero-section";
 import { TaxReturnCalculatorSection } from "@/components/tax-return/tax-return-calculator-section";
 
-export default function TaxReturnPage() {
+export default function TaxationHomePage() {
   return (
     <main className="w-full max-w-[80rem] mx-auto">
       <TaxReturnHeroSection />

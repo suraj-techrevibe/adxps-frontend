@@ -15,19 +15,19 @@ export const taxReturnFooterLinks: TaxReturnFooterLink[] = [
     target: "_self",
     items: [
       {
-        href: "/tax-return#home",
+        href: "/taxation#home",
         title: "Home",
       },
       {
-        href: "/tax-return#why-ad-tax",
+        href: "/taxation#why-ad-tax",
         title: "Why AD Tax?",
       },
       {
-        href: "/tax-return#calculator",
+        href: "/taxation#calculator",
         title: "Calculate Tax",
       },
       {
-        href: "/tax-return#faqs",
+        href: "/taxation#faqs",
         title: "FAQs",
       },
     ],
@@ -41,11 +41,11 @@ export const taxReturnFooterLinks: TaxReturnFooterLink[] = [
         title: "Cookie Policy",
       },
       {
-        href: "/privacy-policy",
+        href: "/taxation/privacy-policy",
         title: "Privacy Policy",
       },
       {
-        href: "/terms-of-service",
+        href: "/taxation/terms-of-service",
         title: "Terms of Service",
       },
     ],

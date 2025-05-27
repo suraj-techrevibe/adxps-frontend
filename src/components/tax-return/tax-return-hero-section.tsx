@@ -30,7 +30,7 @@ export function TaxReturnHeroSection() {
         </div>
 
         <RevealWrapper delay={0.5}>
-          <Link href="/tax-return/form">
+          <Link href="/taxation/form">
             <Button size="lg">Book an expert</Button>
           </Link>
         </RevealWrapper>

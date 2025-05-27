@@ -65,12 +65,12 @@ export const homeServices: HomeService[] = [
     buttons: {
       primary: {
         name: "Book an expert",
-        href: "/tax-return/form",
+        href: "/taxation/form",
         target: "_self",
       },
       secondary: {
         name: "Learn more",
-        href: "/tax-return",
+        href: "/taxation",
         target: "_self",
       },
     },

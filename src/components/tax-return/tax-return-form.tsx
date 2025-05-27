@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
@@ -10,15 +10,15 @@ import {
 } from "@/schemas/tax-return-schema";
 import { Form } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
-import { TaxReturnBankForm } from "@/components/tax-return/tax-return-bank-form";
-import { TaxReturnAddressForm } from "@/components/tax-return/tax-return-address-form";
-import { TaxReturnContactForm } from "@/components/tax-return/tax-return-contact-form";
-import { TaxReturnPersonalForm } from "@/components/tax-return/tax-return-personal-form";
-import { TaxReturnEmploymentForm } from "@/components/tax-return/tax-return-employment-form";
-import { TaxReturnIdentificationForm } from "@/components/tax-return/tax-return-identification-form";
-import { TaxReturnPaymentForm } from "@/components/tax-return/tax-return-payment-form";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
+import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { TaxReturnFirstForm } from "@/components/tax-return/tax-return-first-form";
+import { TaxReturnThirdForm } from "@/components/tax-return/tax-return-third-form";
+import { TaxReturnSecondForm } from "@/components/tax-return/tax-return-second-form";
 
 export function TaxReturnForm() {
+  const [activeTab, setActiveTab] = useState<string>("first");
+
   const form = useForm<TaxReturnFormValues>({
     resolver: zodResolver(taxReturnFormSchema),
     defaultValues: {
@@ -36,11 +36,30 @@ export function TaxReturnForm() {
       },
       email: "",
       phone: "",
-      employment: {
+      visaStatus: "",
+      hasMedicare: "",
+      workPosition: "",
+      taxFileNumber: "",
+      numberOfJobsOnTax: "",
+      abn: {
+        hasIncomeOnABN: "",
+        abnNumber: "",
+        incomeOnABN: "",
+        totalClaimableExpenses: "",
+      },
+      shareMarket: {
+        hasShareMarketTrade: "",
+        incomeOnShareMarket: "",
+      },
+      spouse: {
+        hasSpouseForFullYear: "",
+        firstName: "",
+        lastName: "",
+        dateOfBirth: null,
+        numberOfChildren: "",
         taxFileNumber: "",
-        numberOfJobsOnTax: "",
-        receivesIncomeOnABN: "",
-        abnIncome: "",
+        hasResidency: "",
+        taxableIncome: "",
       },
       bank: {
         accountHolderName: "",
@@ -48,38 +67,86 @@ export function TaxReturnForm() {
         accountNumber: "",
         bankName: "",
       },
-      identificationDocs: {
+      identificationDoc: {
         files: [],
         url: "",
       },
-      paymentDocs: {
+      paymentDoc: {
         files: [],
         url: "",
       },
+      notes: "",
+      hasAgreed: false,
     },
   });
 
-  function handleSubmitForm(values: TaxReturnFormValues) {
-    console.log(values);
+  function handleBackButton() {
+    switch (activeTab) {
+      case "second":
+        setActiveTab("first");
+        break;
+
+      case "third":
+        setActiveTab("second");
+        break;
+
+      default:
+        break;
+    }
+  }
+
+  function handleNextButton() {
+    switch (activeTab) {
+      case "first":
+        setActiveTab("second");
+        break;
+
+      case "second":
+        setActiveTab("third");
+        break;
+
+      case "third":
+        break;
+
+      default:
+        break;
+    }
   }
 
   return (
     <Form {...form}>
-      <form
-        onSubmit={form.handleSubmit(handleSubmitForm)}
-        className="flex flex-col gap-6"
-      >
-        <TaxReturnPersonalForm />
-        <TaxReturnAddressForm />
-        <TaxReturnContactForm />
-        <TaxReturnEmploymentForm />
-        <TaxReturnIdentificationForm />
-        <TaxReturnBankForm />
-        <TaxReturnPaymentForm />
+      <form className="flex flex-col gap-6">
+        <Card>
+          <CardContent>
+            <Tabs value={activeTab} className="w-full">
+              <TabsContent value="first">
+                <TaxReturnFirstForm />
+              </TabsContent>
 
-        <Button type="submit" className="self-end">
-          Submit
-        </Button>
+              <TabsContent value="second">
+                <TaxReturnSecondForm />
+              </TabsContent>
+
+              <TabsContent value="third">
+                <TaxReturnThirdForm />
+              </TabsContent>
+            </Tabs>
+          </CardContent>
+
+          <CardFooter className="flex justify-between">
+            <Button
+              type="button"
+              variant="outline"
+              disabled={activeTab === "personal"}
+              onClick={handleBackButton}
+            >
+              Back
+            </Button>
+            <Button type="button" onClick={handleNextButton}>
+              Next
+            </Button>
+          </CardFooter>
+        </Card>
       </form>
     </Form>
   );

@@ -45,32 +45,32 @@ export function TaxReturnSecondForm() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
           <FormField
             control={form.control}
             name="visaStatus"
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Visa status</FormLabel>
-                <FormControl>
-                  <Select
-                    onValueChange={field.onChange}
-                    defaultValue={field.value}
-                  >
+                <Select
+                  onValueChange={field.onChange}
+                  defaultValue={field.value}
+                >
+                  <FormControl>
                     <SelectTrigger className="w-full">
                       <SelectValue placeholder="Select visa status" />
                     </SelectTrigger>
-                    <SelectContent>
-                      {visaStatusOptions.map((option) => {
-                        return (
-                          <SelectItem key={option.value} value={option.value}>
-                            {option.label}
-                          </SelectItem>
-                        );
-                      })}
-                    </SelectContent>
-                  </Select>
-                </FormControl>
+                  </FormControl>
+                  <SelectContent>
+                    {visaStatusOptions.map((option) => {
+                      return (
+                        <SelectItem key={option.value} value={option.value}>
+                          {option.label}
+                        </SelectItem>
+                      );
+                    })}
+                  </SelectContent>
+                </Select>
                 <FormMessage />
               </FormItem>
             )}
@@ -85,20 +85,20 @@ export function TaxReturnSecondForm() {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Do you have Medicare?</FormLabel>
-                  <FormControl>
-                    <Select
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}
-                    >
+                  <Select
+                    onValueChange={field.onChange}
+                    defaultValue={field.value}
+                  >
+                    <FormControl>
                       <SelectTrigger className="w-full">
                         <SelectValue placeholder="Select an option" />
                       </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="yes">Yes</SelectItem>
-                        <SelectItem value="no">No</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  </FormControl>
+                    </FormControl>
+                    <SelectContent>
+                      <SelectItem value="yes">Yes</SelectItem>
+                      <SelectItem value="no">No</SelectItem>
+                    </SelectContent>
+                  </Select>
                   <FormMessage />
                 </FormItem>
               )}
@@ -116,7 +116,7 @@ export function TaxReturnSecondForm() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
           <FormField
             control={form.control}
             name="workPosition"
@@ -138,7 +138,11 @@ export function TaxReturnSecondForm() {
               <FormItem>
                 <FormLabel>Tax file number</FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter tax file number" {...field} />
+                  <Input
+                    type="number"
+                    placeholder="Enter tax file number"
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -152,7 +156,11 @@ export function TaxReturnSecondForm() {
               <FormItem>
                 <FormLabel>Number of jobs on tax</FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter number of jobs" {...field} />
+                  <Input
+                    type="number"
+                    placeholder="Enter number of jobs"
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -170,27 +178,27 @@ export function TaxReturnSecondForm() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
           <FormField
             control={form.control}
             name="abn.hasIncomeOnABN"
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Do you have income on ABN?</FormLabel>
-                <FormControl>
-                  <Select
-                    onValueChange={field.onChange}
-                    defaultValue={field.value}
-                  >
+                <Select
+                  onValueChange={field.onChange}
+                  defaultValue={field.value}
+                >
+                  <FormControl>
                     <SelectTrigger className="w-full">
                       <SelectValue placeholder="Select an option" />
                     </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="yes">Yes</SelectItem>
-                      <SelectItem value="no">No</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </FormControl>
+                  </FormControl>
+                  <SelectContent>
+                    <SelectItem value="yes">Yes</SelectItem>
+                    <SelectItem value="no">No</SelectItem>
+                  </SelectContent>
+                </Select>
                 <FormMessage />
               </FormItem>
             )}
@@ -205,7 +213,11 @@ export function TaxReturnSecondForm() {
                   <FormItem>
                     <FormLabel>ABN</FormLabel>
                     <FormControl>
-                      <Input placeholder="Enter your abn" {...field} />
+                      <Input
+                        type="number"
+                        placeholder="Enter your abn"
+                        {...field}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -219,7 +231,11 @@ export function TaxReturnSecondForm() {
                   <FormItem>
                     <FormLabel>Income on ABN</FormLabel>
                     <FormControl>
-                      <Input placeholder="Enter amount" {...field} />
+                      <Input
+                        type="number"
+                        placeholder="Enter amount"
+                        {...field}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -233,7 +249,11 @@ export function TaxReturnSecondForm() {
                   <FormItem>
                     <FormLabel>Total claimable expenses</FormLabel>
                     <FormControl>
-                      <Input placeholder="Enter amount" {...field} />
+                      <Input
+                        type="number"
+                        placeholder="Enter amount"
+                        {...field}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -253,27 +273,27 @@ export function TaxReturnSecondForm() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
           <FormField
             control={form.control}
             name="shareMarket.hasShareMarketTrade"
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Do you have trade in the share market?</FormLabel>
-                <FormControl>
-                  <Select
-                    onValueChange={field.onChange}
-                    defaultValue={field.value}
-                  >
+                <Select
+                  onValueChange={field.onChange}
+                  defaultValue={field.value}
+                >
+                  <FormControl>
                     <SelectTrigger className="w-full">
                       <SelectValue placeholder="Select an option" />
                     </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="yes">Yes</SelectItem>
-                      <SelectItem value="no">No</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </FormControl>
+                  </FormControl>
+                  <SelectContent>
+                    <SelectItem value="yes">Yes</SelectItem>
+                    <SelectItem value="no">No</SelectItem>
+                  </SelectContent>
+                </Select>
                 <FormMessage />
               </FormItem>
             )}
@@ -287,7 +307,11 @@ export function TaxReturnSecondForm() {
                 <FormItem>
                   <FormLabel>Income on share market</FormLabel>
                   <FormControl>
-                    <Input placeholder="Enter amount" {...field} />
+                    <Input
+                      type="number"
+                      placeholder="Enter amount"
+                      {...field}
+                    />
                   </FormControl>
                   <FormMessage />
                 </FormItem>
@@ -308,7 +332,7 @@ export function TaxReturnSecondForm() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
           <FormField
             control={form.control}
             name="spouse.hasSpouseForFullYear"
@@ -317,20 +341,20 @@ export function TaxReturnSecondForm() {
                 <FormLabel>
                   Did you have a spouse throughout the full financial year?
                 </FormLabel>
-                <FormControl>
-                  <Select
-                    onValueChange={field.onChange}
-                    defaultValue={field.value}
-                  >
+                <Select
+                  onValueChange={field.onChange}
+                  defaultValue={field.value}
+                >
+                  <FormControl>
                     <SelectTrigger className="w-full">
                       <SelectValue placeholder="Select an option" />
                     </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="yes">Yes</SelectItem>
-                      <SelectItem value="no">No</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </FormControl>
+                  </FormControl>
+                  <SelectContent>
+                    <SelectItem value="yes">Yes</SelectItem>
+                    <SelectItem value="no">No</SelectItem>
+                  </SelectContent>
+                </Select>
                 <FormMessage />
               </FormItem>
             )}
@@ -372,9 +396,9 @@ export function TaxReturnSecondForm() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>Spouse's date of birth</FormLabel>
-                    <FormControl>
-                      <Popover>
-                        <PopoverTrigger asChild>
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <FormControl>
                           <Button
                             variant="outline"
                             className={cn(
@@ -390,20 +414,20 @@ export function TaxReturnSecondForm() {
                             )}
                             <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
                           </Button>
-                        </PopoverTrigger>
-                        <PopoverContent className="w-auto p-0" align="start">
-                          <Calendar
-                            mode="single"
-                            selected={field.value ?? undefined}
-                            onSelect={field.onChange}
-                            disabled={(date) =>
-                              date > new Date() || date < new Date("1900-01-01")
-                            }
-                            initialFocus
-                          />
-                        </PopoverContent>
-                      </Popover>
-                    </FormControl>
+                        </FormControl>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-0" align="start">
+                        <Calendar
+                          mode="single"
+                          selected={field.value ?? undefined}
+                          onSelect={field.onChange}
+                          disabled={(date) =>
+                            date > new Date() || date < new Date("1900-01-01")
+                          }
+                          autoFocus
+                        />
+                      </PopoverContent>
+                    </Popover>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -417,6 +441,7 @@ export function TaxReturnSecondForm() {
                     <FormLabel>Number of children</FormLabel>
                     <FormControl>
                       <Input
+                        type="number"
                         placeholder="Enter number of children"
                         {...field}
                       />
@@ -433,7 +458,11 @@ export function TaxReturnSecondForm() {
                   <FormItem>
                     <FormLabel>Spouse's tax file number</FormLabel>
                     <FormControl>
-                      <Input placeholder="Enter tax file number" {...field} />
+                      <Input
+                        type="number"
+                        placeholder="Enter tax file number"
+                        {...field}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -448,20 +477,20 @@ export function TaxReturnSecondForm() {
                     <FormLabel>
                       Does your spouse hold Australian residency?
                     </FormLabel>
-                    <FormControl>
-                      <Select
-                        onValueChange={field.onChange}
-                        defaultValue={field.value}
-                      >
+                    <Select
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}
+                    >
+                      <FormControl>
                         <SelectTrigger className="w-full">
                           <SelectValue placeholder="Select an option" />
                         </SelectTrigger>
-                        <SelectContent>
-                          <SelectItem value="yes">Yes</SelectItem>
-                          <SelectItem value="no">No</SelectItem>
-                        </SelectContent>
-                      </Select>
-                    </FormControl>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="yes">Yes</SelectItem>
+                        <SelectItem value="no">No</SelectItem>
+                      </SelectContent>
+                    </Select>
                     <FormMessage />
                   </FormItem>
                 )}
@@ -474,7 +503,11 @@ export function TaxReturnSecondForm() {
                   <FormItem>
                     <FormLabel>What is your Spouse Taxable Income?</FormLabel>
                     <FormControl>
-                      <Input placeholder="Enter amount" {...field} />
+                      <Input
+                        type="number"
+                        placeholder="Enter amount"
+                        {...field}
+                      />
                     </FormControl>
                     <FormMessage />
                   </FormItem>

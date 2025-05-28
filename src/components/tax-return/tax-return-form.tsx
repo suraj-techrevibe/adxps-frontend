@@ -17,9 +17,10 @@ import { TaxReturnThirdForm } from "@/components/tax-return/tax-return-third-for
 import { TaxReturnSecondForm } from "@/components/tax-return/tax-return-second-form";
 
 export function TaxReturnForm() {
-  const [activeTab, setActiveTab] = useState<string>("first");
+  const [activeTab, setActiveTab] = useState<string>("third");
 
   const form = useForm<TaxReturnFormValues>({
+    mode: "onSubmit",
     resolver: zodResolver(taxReturnFormSchema),
     defaultValues: {
       title: "",
@@ -95,17 +96,53 @@ export function TaxReturnForm() {
     }
   }
 
-  function handleNextButton() {
+  async function handleNextButton() {
     switch (activeTab) {
       case "first":
-        setActiveTab("second");
+        const isFirstFormValid = await form.trigger([
+          "title",
+          "firstName",
+          "middleName",
+          "lastName",
+          "dateOfBirth",
+          "gender",
+          "address",
+          "phone",
+          "email",
+        ]);
+        if (isFirstFormValid) {
+          setActiveTab("second");
+        }
         break;
 
       case "second":
-        setActiveTab("third");
+        const isSecondFormValid = await form.trigger([
+          "visaStatus",
+          "hasMedicare",
+          "workPosition",
+          "taxFileNumber",
+          "numberOfJobsOnTax",
+          "abn",
+          "shareMarket",
+          "spouse",
+        ]);
+        if (isSecondFormValid) {
+          setActiveTab("third");
+        }
         break;
 
       case "third":
+        const isThirdFromValid = await form.trigger([
+          "bank",
+          "identificationDoc",
+          "paymentDoc",
+          "notes",
+          "hasAgreed",
+        ]);
+        if (isThirdFromValid) {
+          const formValues = form.getValues();
+          console.log(formValues);
+        }
         break;
 
       default:
@@ -137,13 +174,13 @@ export function TaxReturnForm() {
             <Button
               type="button"
               variant="outline"
-              disabled={activeTab === "personal"}
+              disabled={activeTab === "first"}
               onClick={handleBackButton}
             >
               Back
             </Button>
             <Button type="button" onClick={handleNextButton}>
-              Next
+              {activeTab === "third" ? "Submit" : "Next"}
             </Button>
           </CardFooter>
         </Card>

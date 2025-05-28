@@ -5,6 +5,7 @@ import { useFormContext } from "react-hook-form";
 
 import {
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -12,10 +13,10 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import { Checkbox } from "@/components/ui/checkbox";
 import { FileUploader } from "@/components/ui/file-uploader";
 import { TaxReturnFormValues } from "@/schemas/tax-return-schema";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { Checkbox } from "../ui/checkbox";
 
 export function TaxReturnThirdForm() {
   const form = useFormContext<TaxReturnFormValues>();
@@ -31,7 +32,7 @@ export function TaxReturnThirdForm() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
           <FormField
             control={form.control}
             name="bank.accountHolderName"
@@ -53,7 +54,11 @@ export function TaxReturnThirdForm() {
               <FormItem>
                 <FormLabel>BSB number</FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter bsb number" {...field} />
+                  <Input
+                    type="number"
+                    placeholder="Enter bsb number"
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -67,7 +72,11 @@ export function TaxReturnThirdForm() {
               <FormItem>
                 <FormLabel>Account number</FormLabel>
                 <FormControl>
-                  <Input placeholder="Enter account number" {...field} />
+                  <Input
+                    type="number"
+                    placeholder="Enter account number"
+                    {...field}
+                  />
                 </FormControl>
                 <FormMessage />
               </FormItem>
@@ -119,6 +128,10 @@ export function TaxReturnThirdForm() {
                     onValueChange={field.onChange}
                   />
                 </FormControl>
+                <FormDescription>
+                  Please note that only image files in PNG, JPG, or JPEG format
+                  are supported.
+                </FormDescription>
                 <FormMessage />
               </FormItem>
             )}
@@ -162,6 +175,10 @@ export function TaxReturnThirdForm() {
                     onValueChange={field.onChange}
                   />
                 </FormControl>
+                <FormDescription>
+                  Please note that only image files in PNG, JPG, or JPEG format
+                  are supported.
+                </FormDescription>
                 <FormMessage />
               </FormItem>
             )}
@@ -194,9 +211,11 @@ export function TaxReturnThirdForm() {
                   <Textarea
                     placeholder="Enter notes"
                     className="resize-none"
+                    rows={5}
                     {...field}
                   />
                 </FormControl>
+                <FormMessage />
               </FormItem>
             )}
           />

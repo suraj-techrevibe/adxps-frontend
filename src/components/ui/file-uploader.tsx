@@ -157,7 +157,10 @@ export function FileUploader(props: FileUploaderProps) {
             setFiles([]);
             return `${target} uploaded`;
           },
-          error: `Failed to upload ${target}`,
+          error: () => {
+            setFiles([]);
+            return `Failed to upload ${target}`;
+          },
         });
       }
     },

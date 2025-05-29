@@ -421,38 +421,38 @@ export type TaxReturnCreatePayload = {
   phone: string;
   email: string;
   visaStatus: string;
-  hasMedicare: boolean | null;
+  hasMedicare?: boolean;
   workPosition: string;
-  taxFileNumber: number;
+  taxFileNumber: string;
   numberOfJobsOnTax: number;
   abn: {
     hasIncomeOnABN: boolean;
-    abnNumber: number | null;
-    incomeOnABN: number | null;
-    totalClaimableExpenses: number | null;
+    abnNumber?: string;
+    incomeOnABN?: number;
+    totalClaimableExpenses?: number;
   };
   shareMarket: {
     hasShareMarketTrade: boolean;
-    incomeOnShareMarket: number;
+    incomeOnShareMarket?: number;
   };
   spouse: {
     hasSpouseForFullYear: boolean;
-    firstName: string;
-    lastName: string;
-    dateOfBirth: string;
-    numberOfChildren: number;
-    taxFileNumber: number;
-    hasResidency: boolean;
-    taxableIncome: string;
+    firstName?: string;
+    lastName?: string;
+    dateOfBirth?: string;
+    numberOfChildren?: number;
+    taxFileNumber?: string;
+    hasResidency?: boolean;
+    taxableIncome?: number;
   };
   bank: {
     accountHolderName: string;
-    bsbNumber: number;
-    accountNumber: number;
+    bsbNumber: string;
+    accountNumber: string;
     bankName: string;
   };
   identificationDoc: string;
   paymentDoc: string;
-  notes: string;
+  notes?: string;
   hasAgreed: boolean;
 };

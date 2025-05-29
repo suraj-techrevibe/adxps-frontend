@@ -17,7 +17,7 @@ import { TaxReturnThirdForm } from "@/components/tax-return/tax-return-third-for
 import { TaxReturnSecondForm } from "@/components/tax-return/tax-return-second-form";
 
 export function TaxReturnForm() {
-  const [activeTab, setActiveTab] = useState<string>("third");
+  const [activeTab, setActiveTab] = useState<string>("first");
 
   const form = useForm<TaxReturnFormValues>({
     mode: "onSubmit",

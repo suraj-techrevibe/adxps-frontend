@@ -1,6 +1,9 @@
 "use client";
 
-import React from "react";
+import { toast } from "sonner";
+import Image from "next/image";
+import { XIcon } from "lucide-react";
+import React, { useState } from "react";
 import { useFormContext } from "react-hook-form";
 
 import {
@@ -12,14 +15,55 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
+import { formatBytes } from "@/helpers/format-bytes";
+import { uploadAsset } from "@/services/asset-service";
 import { FileUploader } from "@/components/ui/file-uploader";
 import { TaxReturnFormValues } from "@/schemas/tax-return-schema";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 export function TaxReturnThirdForm() {
+  const [isIdentificationDocUploading, setIsIdentificationDocUploading] =
+    useState<boolean>(false);
+  const [isPaymentDocUploading, setIsPaymentDocUploading] =
+    useState<boolean>(false);
   const form = useFormContext<TaxReturnFormValues>();
+
+  async function handleUploadIdentificationDoc(files: File[]) {
+    try {
+      if (files[0]) {
+        const formData = new FormData();
+        formData.append("file", files[0]);
+
+        setIsIdentificationDocUploading(true);
+        const asset = await uploadAsset(formData);
+        form.setValue("identificationDoc.asset", asset);
+      }
+    } catch (error) {
+      toast.error("Failed to upload identification document.");
+    } finally {
+      setIsIdentificationDocUploading(false);
+    }
+  }
+
+  async function handleUploadPaymentDoc(files: File[]) {
+    try {
+      if (files[0]) {
+        const formData = new FormData();
+        formData.append("file", files[0]);
+
+        setIsPaymentDocUploading(true);
+        const asset = await uploadAsset(formData);
+        form.setValue("paymentDoc.asset", asset);
+      }
+    } catch (error) {
+      toast.error("Failed to upload payment document.");
+    } finally {
+      setIsPaymentDocUploading(false);
+    }
+  }
 
   return (
     <div className="flex flex-col gap-6">
@@ -109,7 +153,7 @@ export function TaxReturnThirdForm() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-4">
+        <div className="grid grid-cols-1 gap-6">
           <FormField
             control={form.control}
             name="identificationDoc.files"
@@ -117,16 +161,69 @@ export function TaxReturnThirdForm() {
               <FormItem>
                 <FormLabel>Document</FormLabel>
                 <FormControl>
-                  <FileUploader
-                    multiple={false}
-                    maxFileCount={1}
-                    maxSize={2 * 1024 * 1024}
-                    accept={{
-                      ["image/*"]: [".png", ".jpg", ".jpeg"],
-                    }}
-                    value={field.value}
-                    onValueChange={field.onChange}
-                  />
+                  <div className="flex flex-col gap-6">
+                    <FileUploader
+                      multiple={false}
+                      maxFileCount={1}
+                      maxSize={2 * 1024 * 1024}
+                      accept={{
+                        ["image/*"]: [".png", ".jpg", ".jpeg"],
+                      }}
+                      value={field.value}
+                      onValueChange={field.onChange}
+                      disabled={
+                        isIdentificationDocUploading ||
+                        !!form.watch("identificationDoc.asset")
+                      }
+                      onUpload={handleUploadIdentificationDoc}
+                    />
+                    {!!form.watch("identificationDoc.asset") && (
+                      <div className="relative flex items-center gap-2.5 px-3">
+                        <div className="flex flex-1 gap-2.5">
+                          <Image
+                            src={form.watch("identificationDoc.asset.url")}
+                            alt={form.watch(
+                              "identificationDoc.asset.originalFilename"
+                            )}
+                            width={48}
+                            height={48}
+                            loading="lazy"
+                            className="aspect-square shrink-0 rounded-md object-cover"
+                          />
+                          <div className="flex flex-col gap-px">
+                            <p className="line-clamp-1 text-sm font-medium text-foreground/80">
+                              {form.watch(
+                                "identificationDoc.asset.originalFilename"
+                              )}
+                            </p>
+                            <p className="text-xs text-muted-foreground">
+                              {formatBytes(
+                                form.watch("identificationDoc.asset.bytes")
+                              )}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="icon"
+                            className="size-7"
+                            onClick={() => {
+                              form.setValue(
+                                "identificationDoc.asset",
+                                undefined
+                              );
+                              form.setValue("identificationDoc.files", []);
+                            }}
+                          >
+                            <XIcon className="size-4" aria-hidden="true" />
+                            <span className="sr-only">Remove file</span>
+                          </Button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </FormControl>
                 <FormDescription>
                   Please note that only image files in PNG, JPG, or JPEG format
@@ -164,16 +261,64 @@ export function TaxReturnThirdForm() {
               <FormItem>
                 <FormLabel>Document</FormLabel>
                 <FormControl>
-                  <FileUploader
-                    multiple={false}
-                    maxFileCount={1}
-                    maxSize={2 * 1024 * 1024}
-                    accept={{
-                      ["image/*"]: [".png", ".jpg", ".jpeg"],
-                    }}
-                    value={field.value}
-                    onValueChange={field.onChange}
-                  />
+                  <div className="flex flex-col gap-6">
+                    <FileUploader
+                      multiple={false}
+                      maxFileCount={1}
+                      maxSize={2 * 1024 * 1024}
+                      accept={{
+                        ["image/*"]: [".png", ".jpg", ".jpeg"],
+                      }}
+                      value={field.value}
+                      onValueChange={field.onChange}
+                      disabled={
+                        isPaymentDocUploading ||
+                        !!form.watch("paymentDoc.asset")
+                      }
+                      onUpload={handleUploadPaymentDoc}
+                    />
+                    {!!form.watch("paymentDoc.asset") && (
+                      <div className="relative flex items-center gap-2.5 px-3">
+                        <div className="flex flex-1 gap-2.5">
+                          <Image
+                            src={form.watch("paymentDoc.asset.url")}
+                            alt={form.watch(
+                              "paymentDoc.asset.originalFilename"
+                            )}
+                            width={48}
+                            height={48}
+                            loading="lazy"
+                            className="aspect-square shrink-0 rounded-md object-cover"
+                          />
+                          <div className="flex flex-col gap-px">
+                            <p className="line-clamp-1 text-sm font-medium text-foreground/80">
+                              {form.watch("paymentDoc.asset.originalFilename")}
+                            </p>
+                            <p className="text-xs text-muted-foreground">
+                              {formatBytes(
+                                form.watch("paymentDoc.asset.bytes")
+                              )}
+                            </p>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="icon"
+                            className="size-7"
+                            onClick={() => {
+                              form.setValue("paymentDoc.asset", undefined);
+                              form.setValue("paymentDoc.files", []);
+                            }}
+                          >
+                            <XIcon className="size-4" aria-hidden="true" />
+                            <span className="sr-only">Remove file</span>
+                          </Button>
+                        </div>
+                      </div>
+                    )}
+                  </div>
                 </FormControl>
                 <FormDescription>
                   Please note that only image files in PNG, JPG, or JPEG format

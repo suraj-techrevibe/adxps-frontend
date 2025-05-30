@@ -1,5 +1,7 @@
 import { z } from "zod";
-import { VisaStatusEnum } from "./shared-schema";
+
+import { assetSchema } from "./asset-schema";
+import { GenderEnum, SalutationEnum, VisaStatusEnum } from "./shared-schema";
 
 export const taxCalulatorFormSchema = z.object({
   grossAnnualIncome: z
@@ -233,11 +235,11 @@ export const taxReturnFormSchema = z
     }),
     identificationDoc: z.object({
       files: z.array(z.instanceof(File)),
-      url: z.string(),
+      asset: assetSchema.optional(),
     }),
     paymentDoc: z.object({
       files: z.array(z.instanceof(File)),
-      url: z.string(),
+      asset: assetSchema.optional(),
     }),
     notes: z.string().optional(),
     hasAgreed: z.boolean().refine((value) => value, {
@@ -386,7 +388,7 @@ export const taxReturnFormSchema = z
       }
     }
 
-    if (!values.identificationDoc?.url.length) {
+    if (!values.identificationDoc?.asset) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: "Please upload document.",
@@ -394,7 +396,7 @@ export const taxReturnFormSchema = z
       });
     }
 
-    if (!values.paymentDoc?.url.length) {
+    if (!values.paymentDoc?.asset) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: "Please upload document.",
@@ -405,10 +407,62 @@ export const taxReturnFormSchema = z
 
 export type TaxReturnFormValues = z.infer<typeof taxReturnFormSchema>;
 
+export type TaxReturn = {
+  title: SalutationEnum;
+  firstName: string;
+  middleName: string | null;
+  lastName: string;
+  dateOfBirth: string;
+  gender: GenderEnum;
+  address: {
+    streetAddress: string;
+    city: string;
+    state: string;
+    postalCode: string;
+  };
+  phone: string;
+  email: string;
+  visaStatus: VisaStatusEnum;
+  hasMedicare: boolean | null;
+  workPosition: string;
+  taxFileNumber: string;
+  numberOfJobsOnTax: number;
+  abn: {
+    hasIncomeOnABN: boolean;
+    abnNumber: string | null;
+    incomeOnABN: number | null;
+    totalClaimableExpenses: number | null;
+  };
+  shareMarket: {
+    hasShareMarketTrade: boolean;
+    incomeOnShareMarket: number | null;
+  };
+  spouse: {
+    hasSpouseForFullYear: boolean;
+    firstName: string | null;
+    lastName: string | null;
+    dateOfBirth: string | null;
+    numberOfChildren: number | null;
+    taxFileNumber: string | null;
+    hasResidency: boolean | null;
+    taxableIncome: number | null;
+  };
+  bank: {
+    accountHolderName: string;
+    bsbNumber: string;
+    accountNumber: string;
+    bankName: string;
+  };
+  identificationDoc: string;
+  paymentDoc: string;
+  notes: string | null;
+  hasAgreed: boolean;
+};
+
 export type TaxReturnCreatePayload = {
   title: string;
   firstName: string;
-  middleName: string;
+  middleName?: string;
   lastName: string;
   dateOfBirth: string;
   gender: string;

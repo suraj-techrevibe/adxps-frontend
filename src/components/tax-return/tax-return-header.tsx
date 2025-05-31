@@ -52,7 +52,7 @@ export function TaxReturnHeader() {
         showNavbar ? "translate-y-0" : "-translate-y-full"
       }`}
     >
-      <Link href="/tax-return">
+      <Link href="/">
         <h2 className="text-2xl font-black">ADTAX</h2>
       </Link>
 

@@ -1,7 +1,12 @@
 import React from "react";
+import { Metadata } from "next";
 
 import { TaxReturnForm } from "@/components/tax-return/tax-return-form";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+
+export const metadata: Metadata = {
+  title: "Form | AD Tax",
+};
 
 export default function TaxationFormPage() {
   return (

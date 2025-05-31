@@ -45,7 +45,7 @@ export const homeNavLinks: HomeNavLinkItem[] = [
         title: "Remittance",
         description:
           "Fast, secure, and reliable international money transfer solutions.",
-        href: "/remittance",
+        href: "/remit",
       },
       {
         title: "Event Tickets",

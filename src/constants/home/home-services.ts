@@ -84,8 +84,8 @@ export const homeServices: HomeService[] = [
     buttons: {
       primary: {
         name: "Send money",
-        href: "/remit/form",
-        target: "_self",
+        href: "https://adremit.com.au/",
+        target: "_blank",
       },
       secondary: {
         name: "Learn more",

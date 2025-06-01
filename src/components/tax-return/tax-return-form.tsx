@@ -1,10 +1,15 @@
 "use client";
 
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  PartyPopperIcon,
+} from "lucide-react";
+import Link from "next/link";
 import { toast } from "sonner";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 
 import {
   TaxReturnCreatePayload,
@@ -18,6 +23,7 @@ import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { VisaStatusEnum } from "@/schemas/shared-schema";
 import { createTaxReturn } from "@/services/tax-return-service";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { TaxReturnFirstForm } from "@/components/tax-return/tax-return-first-form";
 import { TaxReturnThirdForm } from "@/components/tax-return/tax-return-third-form";
 import { TaxReturnSecondForm } from "@/components/tax-return/tax-return-second-form";
@@ -25,6 +31,7 @@ import { TaxReturnSecondForm } from "@/components/tax-return/tax-return-second-f
 export function TaxReturnForm() {
   const [activeTab, setActiveTab] = useState<string>("first");
   const [isFormSubmitting, setIsFormSubmitting] = useState<boolean>(false);
+  const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
 
   const form = useForm<TaxReturnFormValues>({
     mode: "onSubmit",
@@ -158,6 +165,8 @@ export function TaxReturnForm() {
       await createTaxReturn(payload);
       toast.success("Form has been submitted successfully.");
       form.reset();
+      setActiveTab("first");
+      setIsFormSubmitted(true);
     } catch (error) {
       toast.error("Failed to submit form.");
     } finally {
@@ -233,55 +242,91 @@ export function TaxReturnForm() {
     }
   }
 
+  if (isFormSubmitted) {
+    return (
+      <section className="text-center max-w-2xl mx-auto flex flex-col gap-4 items-center justify-center h-96">
+        <PartyPopperIcon className="w-10 h-10" />
+
+        <h2 className="text-4xl font-black">Congratulations</h2>
+
+        <div className="flex flex-col gap-1">
+          <p className="text-sm text-muted-foreground">
+            Your tax return has been successfully submitted. You've taken an
+            important step toward staying financially organized and compliant.
+          </p>
+          <p className="text-sm text-muted-foreground">
+            Please check your email for a confirmation receipt and other steps.
+          </p>
+        </div>
+
+        <Link href="/taxation">
+          <Button>Go to home</Button>
+        </Link>
+      </section>
+    );
+  }
+
   return (
-    <Form {...form}>
-      <form className="flex flex-col gap-6">
-        <Card>
-          <CardContent>
-            <Tabs value={activeTab} className="w-full">
-              <TabsContent value="first">
-                <TaxReturnFirstForm />
-              </TabsContent>
+    <>
+      <section>
+        <Alert className="shadow-sm">
+          <AlertTitle>Welcome!</AlertTitle>
+          <AlertDescription>
+            Let's get started with a few questions to help our tax experts
+            understand your situation!
+          </AlertDescription>
+        </Alert>
+      </section>
 
-              <TabsContent value="second">
-                <TaxReturnSecondForm />
-              </TabsContent>
+      <Form {...form}>
+        <form className="flex flex-col gap-6">
+          <Card>
+            <CardContent>
+              <Tabs value={activeTab} className="w-full">
+                <TabsContent value="first">
+                  <TaxReturnFirstForm />
+                </TabsContent>
 
-              <TabsContent value="third">
-                <TaxReturnThirdForm />
-              </TabsContent>
-            </Tabs>
-          </CardContent>
+                <TabsContent value="second">
+                  <TaxReturnSecondForm />
+                </TabsContent>
 
-          <CardFooter className="flex justify-between">
-            <Button
-              type="button"
-              variant="outline"
-              disabled={activeTab === "first" || isFormSubmitting}
-              onClick={handleBackButton}
-              className="w-20"
-            >
-              <ChevronLeftIcon className="w-4 h-4" />
-              Back
-            </Button>
-            <Button
-              type="button"
-              disabled={isFormSubmitting}
-              onClick={handleNextButton}
-              className="w-20"
-            >
-              {isFormSubmitting ? (
-                <Icons.spinner className="w-4 h-4 animate-spin" />
-              ) : (
-                <>
-                  {activeTab === "third" ? "Submit" : "Next"}
-                  <ChevronRightIcon className="w-4 h-4" />
-                </>
-              )}
-            </Button>
-          </CardFooter>
-        </Card>
-      </form>
-    </Form>
+                <TabsContent value="third">
+                  <TaxReturnThirdForm />
+                </TabsContent>
+              </Tabs>
+            </CardContent>
+
+            <CardFooter className="flex justify-between">
+              <Button
+                type="button"
+                variant="outline"
+                disabled={activeTab === "first" || isFormSubmitting}
+                onClick={handleBackButton}
+                className="w-24"
+              >
+                <ChevronLeftIcon className="w-4 h-4" />
+                Back
+              </Button>
+              <Button
+                type="button"
+                disabled={isFormSubmitting}
+                onClick={handleNextButton}
+                className="w-24"
+              >
+                {isFormSubmitting ? (
+                  <Icons.spinner className="w-4 h-4 animate-spin" />
+                ) : (
+                  <>
+                    {activeTab === "third" ? "Submit" : "Next"}
+                    <ChevronRightIcon className="w-4 h-4" />
+                  </>
+                )}
+              </Button>
+            </CardFooter>
+          </Card>
+        </form>
+      </Form>
+    </>
   );
 }

@@ -1,30 +1,29 @@
-import { CogIcon } from "lucide-react";
 import React from "react";
-import { Button } from "../ui/button";
 import Link from "next/link";
+import { PickaxeIcon } from "lucide-react";
+
+import { Button } from "@/components/ui/button";
 
 export function UnderDevelopment() {
   return (
-    <main className="min-h-[100dvh] flex flex-col gap-6 items-center justify-center">
-      <CogIcon className="w-12 h-12" />
+    <section className="text-center max-w-2xl mx-auto flex flex-col gap-4 items-center justify-center min-h-[100dvh]">
+      <PickaxeIcon className="w-10 h-10" />
 
-      <div className="text-center flex flex-col gap-1">
-        <p className="font-semibold">We're still</p>
-        <h1 className="text-4xl font-black">Building Our Website.</h1>
-      </div>
+      <h2 className="text-4xl font-black">Work in Progress</h2>
 
-      <div className="text-center">
-        <p className="text-base font-medium text-muted-foreground">
-          We’re working on something awesome!
+      <div className="flex flex-col gap-1">
+        <p className="text-sm text-muted-foreground">
+          We're currently working hard to bring you a better experience. This
+          page isn’t quite ready yet, but it will be soon!
         </p>
-        <p className="text-base font-medium text-muted-foreground">
-          Check back soon.
+        <p className="text-sm text-muted-foreground">
+          Please check back later or stay tuned for updates.
         </p>
       </div>
 
       <Link href="/">
-        <Button size="lg">Back to home</Button>
+        <Button>Go to home</Button>
       </Link>
-    </main>
+    </section>
   );
 }

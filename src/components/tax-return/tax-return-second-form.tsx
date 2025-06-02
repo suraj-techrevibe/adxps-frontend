@@ -367,7 +367,7 @@ export function TaxReturnSecondForm() {
                 name="spouse.firstName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Spouse's first name</FormLabel>
+                    <FormLabel>Spouse&apos;s first name</FormLabel>
                     <FormControl>
                       <Input placeholder="Enter first name" {...field} />
                     </FormControl>
@@ -381,7 +381,7 @@ export function TaxReturnSecondForm() {
                 name="spouse.lastName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Spouse's last name</FormLabel>
+                    <FormLabel>Spouse&apos;s last name</FormLabel>
                     <FormControl>
                       <Input placeholder="Enter last name" {...field} />
                     </FormControl>
@@ -395,7 +395,7 @@ export function TaxReturnSecondForm() {
                 name="spouse.dateOfBirth"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Spouse's date of birth</FormLabel>
+                    <FormLabel>Spouse&apos;s date of birth</FormLabel>
                     <Popover>
                       <PopoverTrigger asChild>
                         <FormControl>
@@ -456,7 +456,7 @@ export function TaxReturnSecondForm() {
                 name="spouse.taxFileNumber"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Spouse's tax file number</FormLabel>
+                    <FormLabel>Spouse&apos;s tax file number</FormLabel>
                     <FormControl>
                       <Input
                         type="number"

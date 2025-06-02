@@ -13,8 +13,8 @@ export function UnderDevelopment() {
 
       <div className="flex flex-col gap-1">
         <p className="text-sm text-muted-foreground">
-          We're currently working hard to bring you a better experience. This
-          page isn’t quite ready yet, but it will be soon!
+          We&apos;re currently working hard to bring you a better experience.
+          This page isn&apos;t quite ready yet, but it will be soon!
         </p>
         <p className="text-sm text-muted-foreground">
           Please check back later or stay tuned for updates.

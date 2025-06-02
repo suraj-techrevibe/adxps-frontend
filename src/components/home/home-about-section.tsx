@@ -18,7 +18,7 @@ export function HomeAboutSection() {
         <RevealWrapper>
           <p className="scroll-m-20 text-xl font-medium tracking-tight">
             We are a dynamic and customer-focused agency dedicated to making
-            life easier, whether you're planning a journey, pursuing
+            life easier, whether you&apos;re planning a journey, pursuing
             opportunities abroad, or managing essential services. With a team of
             experienced professionals and a strong commitment to excellence, we
             aim to be your trusted partner in every step. At our core, we

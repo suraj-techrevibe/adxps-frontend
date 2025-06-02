@@ -26,7 +26,7 @@ export function TaxReturnCalculatorSection() {
             This calculator provides an estimate of your tax return for the
             financial year 2023–2024, covering income earned between 1 July 2023
             and 30 June 2024. It is updated annually in line with the Australian
-            Taxation Office's Pay As You Go (PAYG) schedules.
+            Taxation Office&apos;s Pay As You Go (PAYG) schedules.
           </p>
           <p className="text-sm text-muted-foreground">
             Please note that the results are only estimates. For an accurate

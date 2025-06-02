@@ -106,7 +106,8 @@ export function TaxReturnForm() {
           middleName: formValues.middleName,
         }),
         lastName: formValues.lastName!,
-        dateOfBirth: formValues.dateOfBirth?.toISOString()!,
+        dateOfBirth:
+          formValues.dateOfBirth?.toISOString() ?? new Date().toISOString(),
         gender: formValues.gender!,
         address: formValues.address!,
         email: formValues.email!,
@@ -155,8 +156,8 @@ export function TaxReturnForm() {
               }
             : { hasSpouseForFullYear: false },
         bank: formValues.bank!,
-        identificationDoc: formValues.identificationDoc?.asset?.url!,
-        paymentDoc: formValues.paymentDoc?.asset?.url!,
+        identificationDoc: formValues.identificationDoc?.asset?.url ?? "",
+        paymentDoc: formValues.paymentDoc?.asset?.url ?? "",
         ...(!!formValues.notes?.length && { notes: formValues.notes }),
         hasAgreed: formValues.hasAgreed!,
       };
@@ -168,6 +169,7 @@ export function TaxReturnForm() {
       setActiveTab("first");
       setIsFormSubmitted(true);
     } catch (error) {
+      console.log(error);
       toast.error("Failed to submit form.");
     } finally {
       setIsFormSubmitting(false);
@@ -251,8 +253,9 @@ export function TaxReturnForm() {
 
         <div className="flex flex-col gap-1">
           <p className="text-sm text-muted-foreground">
-            Your tax return has been successfully submitted. You've taken an
-            important step toward staying financially organized and compliant.
+            Your tax return has been successfully submitted. You&apos;ve taken
+            an important step toward staying financially organized and
+            compliant.
           </p>
           <p className="text-sm text-muted-foreground">
             Please check your email for a confirmation receipt and other steps.
@@ -272,7 +275,7 @@ export function TaxReturnForm() {
         <Alert className="shadow-sm">
           <AlertTitle>Welcome!</AlertTitle>
           <AlertDescription>
-            Let's get started with a few questions to help our tax experts
+            Let&apos;s get started with a few questions to help our tax experts
             understand your situation!
           </AlertDescription>
         </Alert>

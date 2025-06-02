@@ -23,9 +23,9 @@ export function HomeServiceSection() {
               finance, and digital needs. Our services include travel and
               bookings, study and work abroad consultancy, tax return
               assistance, secure remittance, event booking, and IT solutions.
-              Whether you're planning a trip, seeking global opportunities,
-              managing finances, or building your digital presence—we're here to
-              help, every step of the way.
+              Whether you&apos;re planning a trip, seeking global opportunities,
+              managing finances, or building your digital presence—we$&apos;re
+              here to help, every step of the way.
             </p>
           </RevealWrapper>
         </div>

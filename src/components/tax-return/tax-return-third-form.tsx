@@ -42,6 +42,7 @@ export function TaxReturnThirdForm() {
         form.setValue("identificationDoc.asset", asset);
       }
     } catch (error) {
+      console.log(error);
       toast.error("Failed to upload identification document.");
     } finally {
       setIsIdentificationDocUploading(false);
@@ -59,6 +60,7 @@ export function TaxReturnThirdForm() {
         form.setValue("paymentDoc.asset", asset);
       }
     } catch (error) {
+      console.log(error);
       toast.error("Failed to upload payment document.");
     } finally {
       setIsPaymentDocUploading(false);

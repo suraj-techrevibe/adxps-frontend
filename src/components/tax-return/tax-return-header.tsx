@@ -15,10 +15,8 @@ import {
 import { cn } from "@/lib/utils";
 import {
   NavigationMenu,
-  NavigationMenuContent,
   NavigationMenuItem,
   NavigationMenuList,
-  NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { Button } from "@/components/ui/button";
@@ -28,19 +26,19 @@ export function TaxReturnHeader() {
   const [lastScrollY, setLastScrollY] = useState<number>(0);
   const [showNavbar, setShowNavbar] = useState<boolean>(true);
 
-  function handleScroll() {
-    const currentScrollY = window.scrollY;
+  useEffect(() => {
+    function handleScroll() {
+      const currentScrollY = window.scrollY;
 
-    if (currentScrollY > 72 && currentScrollY > lastScrollY) {
-      setShowNavbar(false);
-    } else {
-      setShowNavbar(true);
+      if (currentScrollY > 72 && currentScrollY > lastScrollY) {
+        setShowNavbar(false);
+      } else {
+        setShowNavbar(true);
+      }
+
+      setLastScrollY(currentScrollY);
     }
 
-    setLastScrollY(currentScrollY);
-  }
-
-  useEffect(() => {
     window.addEventListener("scroll", handleScroll);
 
     return () => window.removeEventListener("scroll", handleScroll);

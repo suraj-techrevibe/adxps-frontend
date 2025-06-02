@@ -91,8 +91,8 @@ export function TaxReturnCalculatorForm() {
             </CardTitle>
             <CardDescription>
               Once you complete the tax return form, our team will promptly
-              review your details and contact you to ensure you&#39;re claiming
-              everything you&#39;re entitled to—whether it&#39;s reducing your
+              review your details and contact you to ensure you&apos;re claiming
+              everything you&apos;re entitled to—whether it&apos;s reducing your
               tax payable or boosting your refund.
             </CardDescription>
           </CardHeader>
@@ -113,7 +113,9 @@ export function TaxReturnCalculatorForm() {
         className="flex flex-col gap-6"
       >
         <div className="flex flex-col gap-1">
-          <p className="font-bold text-sm">2024 Income Tax · Calculator</p>
+          <p className="font-bold text-sm">
+            2024 Income Tax &middot; Calculator
+          </p>
           <h2 className="scroll-m-20 text-3xl font-bold tracking-tight">
             See what your refund could look like.
           </h2>
@@ -228,8 +230,8 @@ export function TaxReturnCalculatorForm() {
           </CollapsibleContent>
         </Collapsible>
 
-        <Button size="lg" className="w-fit">
-          Let's find out
+        <Button type="submit" size="lg" className="w-fit">
+          Let&apos;s find out
         </Button>
       </form>
     </Form>

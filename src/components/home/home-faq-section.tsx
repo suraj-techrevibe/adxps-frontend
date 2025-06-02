@@ -22,11 +22,11 @@ export function HomeFaqSection() {
         <div className="md:col-span-2 flex flex-col gap-4 items-start">
           <RevealWrapper>
             <p className="scroll-m-20 text-xl font-medium tracking-tight">
-              Have questions? We’ve got answers. Browse through the most
+              Have questions? We&apos;ve got answers. Browse through the most
               commonly asked questions to find quick solutions and helpful
               information about our products, services, and policies. Whether
-              you're just getting started or need specific details, this section
-              is here to help you.
+              you&apos;re just getting started or need specific details, this
+              section is here to help you.
             </p>
           </RevealWrapper>
         </div>

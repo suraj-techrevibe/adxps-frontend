@@ -24,7 +24,7 @@ export function HomeServiceSection() {
               bookings, study and work abroad consultancy, tax return
               assistance, secure remittance, event booking, and IT solutions.
               Whether you&apos;re planning a trip, seeking global opportunities,
-              managing finances, or building your digital presence—we$&apos;re
+              managing finances, or building your digital presence—we&apos;re
               here to help, every step of the way.
             </p>
           </RevealWrapper>

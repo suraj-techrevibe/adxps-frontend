@@ -23,7 +23,6 @@ export function RevealWrapper({
       viewport={{ once: true }}
       transition={{
         duration: duration,
-        ease: [0.65, 0.05, 0.36, 1],
         delay: delay,
       }}
       className={className}

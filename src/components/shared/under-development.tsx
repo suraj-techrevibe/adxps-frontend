@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 
 export function UnderDevelopment() {
   return (
-    <section className="text-center max-w-2xl mx-auto flex flex-col gap-4 items-center justify-center min-h-[100dvh]">
+    <section className="text-center max-w-2xl px-6 py-6 mx-auto flex flex-col gap-4 items-center justify-center min-h-[100dvh]">
       <PickaxeIcon className="w-10 h-10" />
 
       <h2 className="text-4xl font-black">Work in Progress</h2>

@@ -118,9 +118,9 @@ export function HomeHeader() {
           <AlignRightIcon className="w-7 h-7 cursor-pointer" />
         </SheetTrigger>
         <SheetContent>
-          <SheetHeader className="hidden">
+          <SheetHeader className="sr-only">
             <SheetTitle>AD Express Services</SheetTitle>
-            <SheetDescription className="hidden">
+            <SheetDescription>
               Comprehensive Solutions for Your Needs
             </SheetDescription>
           </SheetHeader>

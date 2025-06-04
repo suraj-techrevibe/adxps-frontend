@@ -83,10 +83,10 @@ export function TaxReturnHeader() {
           <AlignRightIcon className="w-7 h-7 cursor-pointer" />
         </SheetTrigger>
         <SheetContent>
-          <SheetHeader className="hidden">
-            <SheetTitle>AD Express Services</SheetTitle>
-            <SheetDescription className="hidden">
-              Comprehensive Solutions for Your Needs
+          <SheetHeader className="sr-only">
+            <SheetTitle>AD Tax</SheetTitle>
+            <SheetDescription>
+              We Crunch Numbers, So You Don’t Have To
             </SheetDescription>
           </SheetHeader>
 

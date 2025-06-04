@@ -43,7 +43,7 @@ export function TaxReturnFooter() {
 
       <div className="border-t border-border px-6 py-2">
         <p className="text-sm text-muted-foreground text-center">
-          Copyright © {new Date().getFullYear()} ADTAX
+          Copyright © {new Date().getFullYear()} AD Tax
         </p>
       </div>
     </footer>

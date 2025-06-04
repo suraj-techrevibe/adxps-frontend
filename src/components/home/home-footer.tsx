@@ -44,7 +44,7 @@ export function HomeFooter() {
 
       <div className="border-t border-border px-6 py-2">
         <p className="text-sm text-muted-foreground text-center">
-          Copyright © {new Date().getFullYear()} ADXPS
+          Copyright © {new Date().getFullYear()} AD Express Services
         </p>
       </div>
     </footer>

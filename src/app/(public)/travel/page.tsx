@@ -1,7 +1,10 @@
+import { TravelHeroSection } from "@/components/travel/travel-hero-section";
 import React from "react";
 
-import { UnderDevelopment } from "@/components/shared/under-development";
-
 export default function TravelHomePage() {
-  return <UnderDevelopment />;
+  return (
+    <main className="w-full max-w-[80rem] mx-auto">
+      <TravelHeroSection />
+    </main>
+  );
 }

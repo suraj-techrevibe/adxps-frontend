@@ -4,7 +4,7 @@ import { Toaster } from "@/components/ui/sonner";
 
 import { ThemeProvider } from "@/components/providers/theme-provider";
 
-import "./globals.css";
+import "@/styles/globals.css";
 
 const interSans = Inter({
   variable: "--font-inter-sans",

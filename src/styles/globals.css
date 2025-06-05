@@ -120,6 +120,15 @@
   }
 }
 
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
 .animate-infinite-scroll {
   animation: infinite-scroll 25s linear infinite;
 }

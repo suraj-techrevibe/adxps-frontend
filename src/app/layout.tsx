@@ -6,8 +6,8 @@ import { ThemeProvider } from "@/components/providers/theme-provider";
 
 import "@/styles/globals.css";
 
-const interSans = Inter({
-  variable: "--font-inter-sans",
+const fontSans = Inter({
+  variable: "--font-sans",
   subsets: ["latin"],
 });
 
@@ -24,7 +24,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
-      <body className={`${interSans.variable} font-sans antialiased`}>
+      <body className={`${fontSans.className} font-sans antialiased`}>
         <ThemeProvider
           attribute="class"
           defaultTheme="light"

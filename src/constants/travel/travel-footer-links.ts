@@ -19,16 +19,12 @@ export const travelFooterLinks: TravelFooterLink[] = [
         title: "Home",
       },
       {
-        href: "/travel#top-destinations",
-        title: "Destinations",
-      },
-      {
         href: "/travel#how-to-book",
         title: "How to book?",
       },
       {
-        href: "/travel#testimonials",
-        title: "Testimonials",
+        href: "/travel#top-destinations",
+        title: "Destinations",
       },
       {
         href: "/travel#faqs",

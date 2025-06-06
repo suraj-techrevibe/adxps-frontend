@@ -11,14 +11,25 @@ import { taxReturnFaqs } from "@/constants/tax-return/tax-return-faqs";
 
 export function TaxReturnFaqSection() {
   return (
-    <section id="faqs" className="px-6 py-12">
-      <RevealWrapper>
-        <h2 className="scroll-m-20 text-3xl font-bold tracking-tight text-center">
-          Frequently Asked Questions
-        </h2>
-      </RevealWrapper>
+    <section
+      id="faqs"
+      className="px-6 py-12 flex flex-col gap-6 md:gap-12 items-center"
+    >
+      <div className="text-center w-full md:w-1/2 space-y-1">
+        <RevealWrapper>
+          <h2 className="scroll-m-20 text-3xl font-bold tracking-tight text-center">
+            Frequently Asked Questions
+          </h2>
+        </RevealWrapper>
+        <RevealWrapper>
+          <p className="text-muted-foreground">
+            Have questions? Find quick answers to the most common inquiries
+            about our features, services, and how everything works.
+          </p>
+        </RevealWrapper>
+      </div>
 
-      <div className="mt-6 lg:mt-12">
+      <div className="w-full">
         <Accordion type="single" collapsible className="border-t">
           {taxReturnFaqs.map((faq) => {
             return (

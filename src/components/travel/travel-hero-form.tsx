@@ -50,9 +50,10 @@ import {
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
-import { travelLocations } from "@/constants/travel/travel-locations";
 import { travelTypeOptions } from "@/constants/travel/travel-type-options";
+import { travelFlightOptions } from "@/constants/travel/travel-flight-options";
 import { ticketCategoryOptions } from "@/constants/travel/ticket-category-options";
+import { DateRange } from "react-day-picker";
 
 export function TravelHeroForm() {
   const form = useForm<TravelHeroFormValues>({
@@ -70,7 +71,9 @@ export function TravelHeroForm() {
     },
   });
 
-  function handleFormSubmit() {}
+  function handleFormSubmit(formValues: TravelHeroFormValues) {
+    console.log(formValues);
+  }
 
   return (
     <Form {...form}>
@@ -85,7 +88,10 @@ export function TravelHeroForm() {
             render={({ field }) => (
               <FormItem>
                 <Select
-                  onValueChange={field.onChange}
+                  onValueChange={(value: string) => {
+                    field.onChange(value);
+                    form.setValue("date.to", undefined);
+                  }}
                   defaultValue={field.value}
                 >
                   <FormControl>
@@ -287,14 +293,14 @@ export function TravelHeroForm() {
                       >
                         <PlaneIcon className="opacity-50" />
                         {field.value
-                          ? travelLocations.find(
-                              (location) => location.value === field.value
-                            )?.label
+                          ? travelFlightOptions.find(
+                              (option) => option.code === field.value
+                            )?.name
                           : "Where from?"}
                       </Button>
                     </FormControl>
                   </PopoverTrigger>
-                  <PopoverContent align="start" className="w-[240px] p-0">
+                  <PopoverContent align="start" className="w-[320px] p-0">
                     <Command>
                       <CommandInput
                         placeholder="Search location..."
@@ -303,26 +309,33 @@ export function TravelHeroForm() {
                       <CommandList>
                         <CommandEmpty>No location found.</CommandEmpty>
                         <CommandGroup>
-                          {travelLocations.map((location) => (
+                          {travelFlightOptions.map((option) => (
                             <CommandItem
-                              value={location.label}
-                              key={location.value}
+                              key={option.code}
+                              value={option.code}
                               onSelect={() => {
-                                form.setValue(
-                                  "departureLocation",
-                                  location.value
-                                );
+                                form.setValue("departureLocation", option.code);
                               }}
+                              className="flex justify-between items-center"
                             >
-                              {location.label}
-                              <CheckIcon
-                                className={cn(
-                                  "ml-auto",
-                                  location.value === field.value
-                                    ? "opacity-100"
-                                    : "opacity-0"
-                                )}
-                              />
+                              <div className="flex gap-2 items-center">
+                                <CheckIcon
+                                  className={cn(
+                                    "ml-auto",
+                                    option.code === field.value
+                                      ? "opacity-100"
+                                      : "opacity-0"
+                                  )}
+                                />
+                                <div>
+                                  <p className="font-medium">{option.name}</p>
+                                  <p className="text-xs text-muted-foreground">
+                                    {option.location}
+                                  </p>
+                                </div>
+                              </div>
+
+                              <p className="font-medium">{option.code}</p>
                             </CommandItem>
                           ))}
                         </CommandGroup>
@@ -352,14 +365,14 @@ export function TravelHeroForm() {
                       >
                         <MapPinIcon className="opacity-50" />
                         {field.value
-                          ? travelLocations.find(
-                              (location) => location.value === field.value
-                            )?.label
+                          ? travelFlightOptions.find(
+                              (location) => location.code === field.value
+                            )?.name
                           : "Where to?"}
                       </Button>
                     </FormControl>
                   </PopoverTrigger>
-                  <PopoverContent align="start" className="w-[240px] p-0">
+                  <PopoverContent align="start" className="w-[320px] p-0">
                     <Command>
                       <CommandInput
                         placeholder="Search location..."
@@ -368,26 +381,36 @@ export function TravelHeroForm() {
                       <CommandList>
                         <CommandEmpty>No location found.</CommandEmpty>
                         <CommandGroup>
-                          {travelLocations.map((location) => (
+                          {travelFlightOptions.map((option) => (
                             <CommandItem
-                              value={location.label}
-                              key={location.value}
+                              key={option.code}
+                              value={option.code}
                               onSelect={() => {
                                 form.setValue(
                                   "destinationLocation",
-                                  location.value
+                                  option.code
                                 );
                               }}
+                              className="flex justify-between items-center"
                             >
-                              {location.label}
-                              <CheckIcon
-                                className={cn(
-                                  "ml-auto",
-                                  location.value === field.value
-                                    ? "opacity-100"
-                                    : "opacity-0"
-                                )}
-                              />
+                              <div className="flex gap-2 items-center">
+                                <CheckIcon
+                                  className={cn(
+                                    "ml-auto",
+                                    option.code === field.value
+                                      ? "opacity-100"
+                                      : "opacity-0"
+                                  )}
+                                />
+                                <div>
+                                  <p className="font-medium">{option.name}</p>
+                                  <p className="text-xs text-muted-foreground">
+                                    {option.location}
+                                  </p>
+                                </div>
+                              </div>
+
+                              <p className="font-medium">{option.code}</p>
                             </CommandItem>
                           ))}
                         </CommandGroup>
@@ -433,9 +456,28 @@ export function TravelHeroForm() {
                   </PopoverTrigger>
                   <PopoverContent className="w-auto p-0" align="start">
                     <Calendar
-                      mode="range"
-                      selected={field.value}
-                      onSelect={field.onChange}
+                      mode={
+                        (form.watch("travelType") === TravelTypeEnum.ONE_WAY
+                          ? "single"
+                          : "range") as any
+                      }
+                      selected={
+                        form.watch("travelType") === TravelTypeEnum.ONE_WAY
+                          ? field.value?.from
+                          : field.value
+                      }
+                      onSelect={(value: Date | DateRange) => {
+                        if (
+                          form.watch("travelType") === TravelTypeEnum.ONE_WAY
+                        ) {
+                          field.onChange({
+                            from: value,
+                            to: undefined,
+                          });
+                        } else {
+                          field.onChange(value);
+                        }
+                      }}
                       disabled={(date) => date < new Date()}
                       autoFocus
                     />

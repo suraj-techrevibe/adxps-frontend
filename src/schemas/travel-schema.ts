@@ -15,9 +15,9 @@ export enum TicketCategoryEnum {
 export const travelHeroFormSchema = z.object({
   travelType: z.string().nonempty(),
   passengers: z.object({
-    adult: z.number(),
-    children: z.number(),
-    infant: z.number(),
+    adult: z.number().min(1),
+    children: z.number().min(0),
+    infant: z.number().min(0),
   }),
   ticketCategory: z.string().nonempty(),
   departureLocation: z.string().nonempty(),

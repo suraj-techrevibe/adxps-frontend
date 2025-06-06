@@ -1,0 +1,49 @@
+import React from "react";
+
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { travelFaqs } from "@/constants/travel/travel-faqs";
+
+export function TravelFaqSection() {
+  return (
+    <section
+      id="faqs"
+      className="px-6 py-12 flex flex-col gap-6 md:gap-12 items-center"
+    >
+      <div className="text-center w-full md:w-1/2 space-y-1">
+        <h2 className="scroll-m-20 text-3xl font-bold tracking-tight">
+          Frequently Asked Questions
+        </h2>
+        <p className="text-muted-foreground">
+          Have questions? Find quick answers to the most common inquiries about
+          our features, services, and how everything works.
+        </p>
+      </div>
+
+      <div className="w-full">
+        <Accordion
+          type="single"
+          collapsible
+          className="border-t border-b border-border"
+        >
+          {travelFaqs.map((faq) => {
+            return (
+              <AccordionItem key={faq.id} value={faq.id}>
+                <AccordionTrigger className="text-lg font-medium">
+                  {faq.question}
+                </AccordionTrigger>
+                <AccordionContent className="text-base">
+                  {faq.answer}
+                </AccordionContent>
+              </AccordionItem>
+            );
+          })}
+        </Accordion>
+      </div>
+    </section>
+  );
+}

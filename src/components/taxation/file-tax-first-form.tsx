@@ -28,12 +28,12 @@ import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
-import { TaxReturnFormValues } from "@/schemas/tax-return-schema";
+import { FileTaxFormValues } from "@/schemas/taxation-schema";
 import { genderOptions } from "@/constants/shared/gender-options";
 import { salutationOptions } from "@/constants/shared/salutation-options";
 
-export function TaxReturnFirstForm() {
-  const form = useFormContext<TaxReturnFormValues>();
+export function FileTaxFirstForm() {
+  const form = useFormContext<FileTaxFormValues>();
 
   return (
     <div className="flex flex-col gap-6">

@@ -64,8 +64,8 @@ export const homeServices: HomeService[] = [
     imageUrl: "/images/home/services/tax-return.jpg",
     buttons: {
       primary: {
-        name: "Book an expert",
-        href: "/taxation/form",
+        name: "File your tax",
+        href: "/taxation/file-tax",
         target: "_self",
       },
       secondary: {

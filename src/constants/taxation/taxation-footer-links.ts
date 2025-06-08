@@ -1,15 +1,15 @@
-type TaxReturnFooterLinkItem = {
+type TaxationFooterLinkItem = {
   title: string;
   href: string;
 };
 
-type TaxReturnFooterLink = {
+type TaxationFooterLink = {
   title: string;
   target: string;
-  items: TaxReturnFooterLinkItem[];
+  items: TaxationFooterLinkItem[];
 };
 
-export const taxReturnFooterLinks: TaxReturnFooterLink[] = [
+export const taxationFooterLinks: TaxationFooterLink[] = [
   {
     title: "Link",
     target: "_self",

@@ -1,8 +1,8 @@
 import React from "react";
 import { Metadata } from "next";
 
-import { TaxReturnHeader } from "@/components/tax-return/tax-return-header";
-import { TaxReturnFooter } from "@/components/tax-return/tax-return-footer";
+import { TaxationHeader } from "@/components/taxation/taxation-header";
+import { TaxationFooter } from "@/components/taxation/taxation-footer";
 
 export const metadata: Metadata = {
   title: "AD Tax",
@@ -17,9 +17,9 @@ export default function TaxationLayout({
 }) {
   return (
     <>
-      <TaxReturnHeader />
+      <TaxationHeader />
       {children}
-      <TaxReturnFooter />
+      <TaxationFooter />
     </>
   );
 }

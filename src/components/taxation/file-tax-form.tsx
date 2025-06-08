@@ -12,30 +12,30 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import {
-  TaxReturnCreatePayload,
-  taxReturnFormSchema,
-  TaxReturnFormValues,
-} from "@/schemas/tax-return-schema";
+  fileTaxFormSchema,
+  FileTaxCreatePayload,
+  FileTaxFormValues,
+} from "@/schemas/taxation-schema";
 import { Form } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/components/shared/icons";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { VisaStatusEnum } from "@/schemas/shared-schema";
-import { createTaxReturn } from "@/services/tax-return-service";
+import { fileTax } from "@/services/taxation-service";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { TaxReturnFirstForm } from "@/components/tax-return/tax-return-first-form";
-import { TaxReturnThirdForm } from "@/components/tax-return/tax-return-third-form";
-import { TaxReturnSecondForm } from "@/components/tax-return/tax-return-second-form";
+import { FileTaxFirstForm } from "@/components/taxation/file-tax-first-form";
+import { FileTaxThirdForm } from "@/components/taxation/file-tax-third-form";
+import { FileTaxSecondForm } from "@/components/taxation/file-tax-second-form";
 
-export function TaxReturnForm() {
+export function FileTaxForm() {
   const [activeTab, setActiveTab] = useState<string>("first");
   const [isFormSubmitting, setIsFormSubmitting] = useState<boolean>(false);
   const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
 
-  const form = useForm<TaxReturnFormValues>({
+  const form = useForm<FileTaxFormValues>({
     mode: "onSubmit",
-    resolver: zodResolver(taxReturnFormSchema),
+    resolver: zodResolver(fileTaxFormSchema),
     defaultValues: {
       title: "",
       firstName: "",
@@ -95,11 +95,11 @@ export function TaxReturnForm() {
     },
   });
 
-  async function handleCreateTaxReturn() {
+  async function handleFileTax() {
     try {
       const formValues = form.getValues();
 
-      const payload: TaxReturnCreatePayload = {
+      const payload: FileTaxCreatePayload = {
         title: formValues.title!,
         firstName: formValues.firstName!,
         ...(formValues.middleName?.length && {
@@ -163,7 +163,7 @@ export function TaxReturnForm() {
       };
 
       setIsFormSubmitting(true);
-      await createTaxReturn(payload);
+      await fileTax(payload);
       toast.success("Form has been submitted successfully.");
       form.reset();
       setActiveTab("first");
@@ -235,7 +235,7 @@ export function TaxReturnForm() {
           "hasAgreed",
         ]);
         if (isThirdFromValid) {
-          handleCreateTaxReturn();
+          handleFileTax();
         }
         break;
 
@@ -275,8 +275,8 @@ export function TaxReturnForm() {
         <Alert className="shadow-sm">
           <AlertTitle>Welcome!</AlertTitle>
           <AlertDescription>
-            Let&apos;s get started with a few questions to help our tax experts
-            understand your situation!
+            Let&apos;s get started with a few questions to help us file your
+            taxes smoothly!
           </AlertDescription>
         </Alert>
       </section>
@@ -287,15 +287,15 @@ export function TaxReturnForm() {
             <CardContent>
               <Tabs value={activeTab} className="w-full">
                 <TabsContent value="first">
-                  <TaxReturnFirstForm />
+                  <FileTaxFirstForm />
                 </TabsContent>
 
                 <TabsContent value="second">
-                  <TaxReturnSecondForm />
+                  <FileTaxSecondForm />
                 </TabsContent>
 
                 <TabsContent value="third">
-                  <TaxReturnThirdForm />
+                  <FileTaxThirdForm />
                 </TabsContent>
               </Tabs>
             </CardContent>

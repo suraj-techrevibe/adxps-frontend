@@ -5,7 +5,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { RevealWrapper } from "@/components/shared/reveal-wrapper";
 
-export function TaxReturnHeroSection() {
+export function TaxationHeroSection() {
   return (
     <section
       id="home"
@@ -29,9 +29,14 @@ export function TaxReturnHeroSection() {
           </RevealWrapper>
         </div>
 
-        <RevealWrapper delay={0.75}>
-          <Link href="/taxation/form">
-            <Button size="lg">Book an expert</Button>
+        <RevealWrapper delay={0.75} className="flex items-center gap-2">
+          <Link href="/taxation/file-tax">
+            <Button size="lg">File your tax</Button>
+          </Link>
+          <Link href="/taxation/book-expert">
+            <Button variant="outline" size="lg">
+              Book an expert
+            </Button>
           </Link>
         </RevealWrapper>
       </div>

@@ -1,17 +1,17 @@
 import React from "react";
 
-import { TaxReturnFaqSection } from "@/components/tax-return/tax-return-faq-section";
-import { TaxReturnWhySection } from "@/components/tax-return/tax-return-why-section";
-import { TaxReturnHeroSection } from "@/components/tax-return/tax-return-hero-section";
-import { TaxReturnCalculatorSection } from "@/components/tax-return/tax-return-calculator-section";
+import { TaxationFaqSection } from "@/components/taxation/taxation-faq-section";
+import { TaxationWhySection } from "@/components/taxation/taxation-why-section";
+import { TaxationHeroSection } from "@/components/taxation/taxation-hero-section";
+import { TaxationCalculatorSection } from "@/components/taxation/taxation-calculator-section";
 
 export default function TaxationHomePage() {
   return (
     <main className="w-full max-w-[80rem] mx-auto">
-      <TaxReturnHeroSection />
-      <TaxReturnWhySection />
-      <TaxReturnCalculatorSection />
-      <TaxReturnFaqSection />
+      <TaxationHeroSection />
+      <TaxationWhySection />
+      <TaxationCalculatorSection />
+      <TaxationFaqSection />
     </main>
   );
 }

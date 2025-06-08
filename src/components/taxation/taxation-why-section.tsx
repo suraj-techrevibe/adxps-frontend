@@ -2,9 +2,9 @@ import React from "react";
 import Image from "next/image";
 
 import { RevealWrapper } from "@/components/shared/reveal-wrapper";
-import { taxReturnWhys } from "@/constants/tax-return/tax-return-whys";
+import { taxationWhys } from "@/constants/taxation/taxation-whys";
 
-export function TaxReturnWhySection() {
+export function TaxationWhySection() {
   return (
     <section
       id="why-ad-tax"
@@ -25,7 +25,7 @@ export function TaxReturnWhySection() {
       </div>
 
       <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {taxReturnWhys.map((reason) => {
+        {taxationWhys.map((reason) => {
           return (
             <RevealWrapper key={reason.id}>
               <li className="flex flex-col gap-2 items-center text-center">

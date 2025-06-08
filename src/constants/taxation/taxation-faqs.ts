@@ -1,10 +1,10 @@
-export type TaxReturnFaqItem = {
+export type TaxationFaqItem = {
   id: string;
   question: string;
   answer: string;
 };
 
-export const taxReturnFaqs: TaxReturnFaqItem[] = [
+export const taxationFaqs: TaxationFaqItem[] = [
   {
     id: "1",
     question: "Who can use your tax-return service?",

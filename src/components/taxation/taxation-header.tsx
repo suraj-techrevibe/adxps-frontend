@@ -20,9 +20,9 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { Button } from "@/components/ui/button";
-import { taxReturnNavLinks } from "@/constants/tax-return/tax-return-nav-links";
+import { taxationNavLinks } from "@/constants/taxation/taxation-nav-links";
 
-export function TaxReturnHeader() {
+export function TaxationHeader() {
   const [lastScrollY, setLastScrollY] = useState<number>(0);
   const [showNavbar, setShowNavbar] = useState<boolean>(true);
 
@@ -56,7 +56,7 @@ export function TaxReturnHeader() {
 
       <NavigationMenu className="hidden md:flex">
         <NavigationMenuList>
-          {taxReturnNavLinks.map((item) => {
+          {taxationNavLinks.map((item) => {
             return (
               <NavigationMenuItem key={item.title}>
                 <Link
@@ -93,7 +93,7 @@ export function TaxReturnHeader() {
           <div className="flex flex-col justify-center items-center gap-4 h-full">
             <NavigationMenu className="max-h-max">
               <NavigationMenuList className="flex-col gap-4">
-                {taxReturnNavLinks.map((item) => {
+                {taxationNavLinks.map((item) => {
                   return (
                     <NavigationMenuItem key={item.title}>
                       <Link

@@ -1,11 +1,11 @@
-type TaxReturnWhy = {
+type TaxationWhy = {
   id: string;
   title: string;
   description: string;
   imageUrl: string;
 };
 
-export const taxReturnWhys: TaxReturnWhy[] = [
+export const taxationWhys: TaxationWhy[] = [
   {
     id: "1",
     title: "Maximized Refunds",

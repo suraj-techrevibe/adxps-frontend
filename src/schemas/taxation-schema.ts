@@ -84,7 +84,7 @@ export const taxCalulatorFormSchema = z.object({
 
 export type TaxCalulatorFormValues = z.infer<typeof taxCalulatorFormSchema>;
 
-export const taxReturnFormSchema = z
+export const fileTaxFormSchema = z
   .object({
     title: z.string().nonempty({
       message: "Please select an option.",
@@ -405,9 +405,9 @@ export const taxReturnFormSchema = z
     }
   });
 
-export type TaxReturnFormValues = z.infer<typeof taxReturnFormSchema>;
+export type FileTaxFormValues = z.infer<typeof fileTaxFormSchema>;
 
-export type TaxReturn = {
+export type FileTaxInfo = {
   title: SalutationEnum;
   firstName: string;
   middleName: string | null;
@@ -459,7 +459,7 @@ export type TaxReturn = {
   hasAgreed: boolean;
 };
 
-export type TaxReturnCreatePayload = {
+export type FileTaxCreatePayload = {
   title: string;
   firstName: string;
   middleName?: string;

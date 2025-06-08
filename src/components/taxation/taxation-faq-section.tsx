@@ -6,10 +6,10 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
+import { taxationFaqs } from "@/constants/taxation/taxation-faqs";
 import { RevealWrapper } from "@/components/shared/reveal-wrapper";
-import { taxReturnFaqs } from "@/constants/tax-return/tax-return-faqs";
 
-export function TaxReturnFaqSection() {
+export function TaxationFaqSection() {
   return (
     <section
       id="faqs"
@@ -31,7 +31,7 @@ export function TaxReturnFaqSection() {
 
       <div className="w-full">
         <Accordion type="single" collapsible className="border-t">
-          {taxReturnFaqs.map((faq) => {
+          {taxationFaqs.map((faq) => {
             return (
               <RevealWrapper key={faq.id} className="border-b">
                 <AccordionItem value={faq.id}>

@@ -1,9 +1,9 @@
-type TaxReturnNavLinkItem = {
+type TaxationNavLinkItem = {
   href: string;
   title: string;
 };
 
-export const taxReturnNavLinks: TaxReturnNavLinkItem[] = [
+export const taxationNavLinks: TaxationNavLinkItem[] = [
   {
     href: "/taxation#home",
     title: "Home",

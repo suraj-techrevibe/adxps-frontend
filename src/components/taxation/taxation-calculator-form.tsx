@@ -25,7 +25,7 @@ import {
 import {
   taxCalulatorFormSchema,
   TaxCalulatorFormValues,
-} from "@/schemas/tax-return-schema";
+} from "@/schemas/taxation-schema";
 import {
   Collapsible,
   CollapsibleContent,
@@ -35,7 +35,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { calculateTaxReturn } from "@/helpers/calculate-tax-return";
 
-export function TaxReturnCalculatorForm() {
+export function TaxationCalculatorForm() {
   const [areAdvancedOptionsOpen, setAreAdvancedOptionsOpen] =
     useState<boolean>(false);
   const [isResultShown, setIsResultShown] = useState<boolean>(false);
@@ -96,9 +96,12 @@ export function TaxReturnCalculatorForm() {
               tax payable or boosting your refund.
             </CardDescription>
           </CardHeader>
-          <CardFooter>
-            <Link href="/taxation/form">
-              <Button>Book an expert</Button>
+          <CardFooter className="flex gap-2">
+            <Link href="/taxation/file-tax">
+              <Button>File your tax</Button>
+            </Link>
+            <Link href="/taxation/book-expert">
+              <Button variant="outline">Book an expert</Button>
             </Link>
           </CardFooter>
         </Card>

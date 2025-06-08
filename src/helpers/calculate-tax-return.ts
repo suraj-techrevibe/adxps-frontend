@@ -1,4 +1,4 @@
-import { TaxCalulatorFormValues } from "@/schemas/tax-return-schema";
+import { TaxCalulatorFormValues } from "@/schemas/taxation-schema";
 
 // $18,201 – $45,000 : 16%
 // $45,001 – $135,000 : 30%

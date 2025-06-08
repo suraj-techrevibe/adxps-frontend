@@ -2,9 +2,9 @@ import React from "react";
 import Image from "next/image";
 
 import { RevealWrapper } from "@/components/shared/reveal-wrapper";
-import { TaxReturnCalculatorForm } from "@/components/tax-return/tax-return-calculator-form";
+import { TaxationCalculatorForm } from "@/components/taxation/taxation-calculator-form";
 
-export function TaxReturnCalculatorSection() {
+export function TaxationCalculatorSection() {
   return (
     <section
       id="calculator"
@@ -38,7 +38,7 @@ export function TaxReturnCalculatorSection() {
       </div>
 
       <RevealWrapper>
-        <TaxReturnCalculatorForm />
+        <TaxationCalculatorForm />
       </RevealWrapper>
     </section>
   );

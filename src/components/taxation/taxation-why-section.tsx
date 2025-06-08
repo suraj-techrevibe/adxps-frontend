@@ -1,9 +1,7 @@
 import React from "react";
-import Image from "next/image";
 
-import { RevealWrapper } from "@/components/shared/reveal-wrapper";
 import { taxationWhys } from "@/constants/taxation/taxation-whys";
-import { icons } from "lucide-react";
+import { RevealWrapper } from "@/components/shared/reveal-wrapper";
 
 export function TaxationWhySection() {
   return (
@@ -18,7 +16,7 @@ export function TaxationWhySection() {
           </h2>
         </RevealWrapper>
         <RevealWrapper>
-          <p className="text-muted-foreground">
+          <p className="text-foreground/70">
             Why choose us for your taxes? Because you deserve accuracy, maximum
             savings, and service you can trust — year after year.
           </p>
@@ -30,7 +28,7 @@ export function TaxationWhySection() {
           return (
             <RevealWrapper key={reason.id}>
               <li className="flex flex-col gap-2 items-center text-center">
-                <reason.icon className="w-32 h-auto" />
+                <reason.icon className="w-32 h-auto text-forground" />
                 <h4 className="text-xl font-semibold">{reason.title}</h4>
                 <p className="text-base">{reason.description}</p>
               </li>

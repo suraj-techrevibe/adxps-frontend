@@ -13,7 +13,7 @@ export function TravelHowToBookSection() {
         <h2 className="scroll-m-20 text-3xl font-bold tracking-tight">
           How to Book?
         </h2>
-        <p className="text-muted-foreground">
+        <p className="text-foreground/70">
           Ready to explore the world? With just three easy steps, you can turn
           your travel dreams into reality.
         </p>
@@ -26,13 +26,7 @@ export function TravelHowToBookSection() {
               key={item.id}
               className="flex flex-col gap-2 items-center text-center"
             >
-              <Image
-                src={item.imageUrl}
-                alt="illustration"
-                width={128}
-                height={128}
-                className="w-32 h-auto dark:invert"
-              />
+              <item.icon className="w-32 h-auto" />
               <h4 className="text-xl font-semibold">{item.title}</h4>
               <p className="text-base">{item.description}</p>
             </li>

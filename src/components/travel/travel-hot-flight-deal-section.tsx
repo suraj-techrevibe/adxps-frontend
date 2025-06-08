@@ -29,7 +29,7 @@ export function TravelHotFlightDealSection() {
         <h2 className="scroll-m-20 text-3xl font-bold tracking-tight">
           Hot Flight Deals
         </h2>
-        <p className="text-muted-foreground">
+        <p className="text-foreground/70">
           Curious where you can fly for less? Explore our hottest flight deals
           and take off on your next adventure with ease.
         </p>
@@ -46,7 +46,7 @@ export function TravelHotFlightDealSection() {
                 <CardHeader className="p-0">
                   <Avatar className="w-full h-48 rounded-none rounded-t-xl">
                     <AvatarImage src={flight.imageUrl} />
-                    <AvatarFallback className="rounded-none text-3xl font-bold">
+                    <AvatarFallback className="rounded-none text-3xl font-bold bg-amber-50">
                       {getInitials(flight.destinationLocation.split(" ")[0])}
                     </AvatarFallback>
                   </Avatar>

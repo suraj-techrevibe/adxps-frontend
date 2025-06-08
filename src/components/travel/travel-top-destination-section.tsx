@@ -28,7 +28,7 @@ export function TravelTopDestinationSection() {
         <h2 className="scroll-m-20 text-3xl font-bold tracking-tight">
           Top Destinations
         </h2>
-        <p className="text-muted-foreground">
+        <p className="text-foreground/70">
           Wondering what’s trending in travel right now? Discover our most
           popular packages and book your vacation with ease.
         </p>
@@ -45,7 +45,7 @@ export function TravelTopDestinationSection() {
                 <CardHeader className="p-0">
                   <Avatar className="w-full h-48 rounded-none rounded-t-xl">
                     <AvatarImage src={destination.imageUrl} />
-                    <AvatarFallback className="rounded-none text-3xl font-bold">
+                    <AvatarFallback className="rounded-none text-3xl font-bold bg-amber-50">
                       {getInitials(destination.title)}
                     </AvatarFallback>
                   </Avatar>

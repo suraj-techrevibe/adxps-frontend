@@ -1,9 +1,5 @@
 "use client";
 
-import React from "react";
-import { format } from "date-fns";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import {
   CalendarIcon,
   CheckIcon,
@@ -13,6 +9,11 @@ import {
   PlaneIcon,
   PlusIcon,
 } from "lucide-react";
+import React from "react";
+import { format } from "date-fns";
+import { useForm } from "react-hook-form";
+import { DateRange } from "react-day-picker";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 import {
   Form,
@@ -53,7 +54,6 @@ import { Calendar } from "@/components/ui/calendar";
 import { travelTypeOptions } from "@/constants/travel/travel-type-options";
 import { travelFlightOptions } from "@/constants/travel/travel-flight-options";
 import { ticketCategoryOptions } from "@/constants/travel/ticket-category-options";
-import { DateRange } from "react-day-picker";
 
 export function TravelHeroForm() {
   const form = useForm<TravelHeroFormValues>({

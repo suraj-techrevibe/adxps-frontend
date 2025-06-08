@@ -22,7 +22,7 @@ export function TaxationFaqSection() {
           </h2>
         </RevealWrapper>
         <RevealWrapper>
-          <p className="text-muted-foreground">
+          <p className="text-foreground/70">
             Have questions? Find quick answers to the most common inquiries
             about our features, services, and how everything works.
           </p>

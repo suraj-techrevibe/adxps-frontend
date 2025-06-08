@@ -8,25 +8,6 @@ import { TravelHeroForm } from "@/components/travel/travel-hero-form";
 
 export function TravelHeroSection() {
   return (
-    // <section id="home" className="px-6 py-12">
-    //   <div className="w-full flex flex-col gap-8 items-center justify-center">
-    //     <div className="flex flex-col gap-4 items-center w-full md:w-2/3">
-    //       <h1 className="text-4xl sm:text-5xl font-black text-center scroll-m-20 tracking-tight">
-    //         Smart Travel, <br /> Easy Booking.
-    //       </h1>
-    //       <p className="text-center text-xl font-medium">
-    //         Planning your perfect getaway has never been easier. Let us handle
-    //         the details while you focus on the adventure.
-    //       </p>
-    //     </div>
-    //     <Card className="w-full">
-    //       <CardContent>
-    //         <TravelHeroForm />
-    //       </CardContent>
-    //     </Card>
-    //   </div>
-    // </section>
-
     <section
       id="home"
       className="px-6 py-12 border-b border-border flex flex-col gap-12"
@@ -35,7 +16,7 @@ export function TravelHeroSection() {
         <div className="flex flex-col items-center md:items-start text-center md:text-start gap-6">
           <div className="flex flex-col gap-4">
             <h1 className="text-4xl sm:text-5xl font-black scroll-m-20 tracking-tight">
-              Smart Travel, <br /> Easy Booking.
+              Unlock deals, Explore more, Spend less.
             </h1>
 
             <p className="text-xl font-medium">
@@ -53,9 +34,9 @@ export function TravelHeroSection() {
         <Image
           src="/images/travel/hero/hero.png"
           alt="cover"
-          width={440}
-          height={440}
-          className="rounded-2xl object-cover object-center place-self-center"
+          width={480}
+          height={480}
+          className="rounded-2xl object-cover object-center place-self-end"
         />
       </div>
 

@@ -15,7 +15,7 @@ export function TaxationHeroSection() {
         <div className="flex flex-col gap-4 items-center lg:items-start">
           <RevealWrapper>
             <h1 className="text-4xl sm:text-5xl font-black scroll-m-20 tracking-tight">
-              We Crunch Numbers,
+              We Crunch <span className="text-primary">Numbers</span>,
               <br className="hidden lg:block" /> So You Don’t Have To
             </h1>
           </RevealWrapper>

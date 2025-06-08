@@ -43,7 +43,7 @@ export function TaxationHeroSection() {
 
       <RevealWrapper className="w-full max-w-[480px] h-auto">
         <Image
-          src="/images/tax-return/hero/hero.jpeg"
+          src="/images/taxation/hero/hero.jpeg"
           alt="cover"
           width={480}
           height={480}

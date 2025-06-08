@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 import { taxationFooterLinks } from "@/constants/taxation/taxation-footer-links";
 
@@ -7,8 +8,16 @@ export function TaxationFooter() {
   return (
     <footer className="w-full max-w-[80rem] mx-auto">
       <div className="border-t border-border px-6 py-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <h3 className="text-xl font-black">ADTAX</h3>
+        <div className="flex flex-col gap-2">
+          <Link href="/">
+            <Image
+              src="/images/logos/logo.png"
+              alt="logo"
+              width={100}
+              height={100}
+              className="w-auto h-14"
+            />
+          </Link>
           <p className="text-sm text-muted-foreground">
             We are a trusted tax-return agency dedicated to providing accurate,
             reliable, and personalized tax services for individuals and

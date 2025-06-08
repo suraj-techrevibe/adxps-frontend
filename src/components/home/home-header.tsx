@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { AlignRightIcon } from "lucide-react";
 import React, { useEffect, useState } from "react";
 
@@ -55,7 +56,13 @@ export function HomeHeader() {
       }`}
     >
       <Link href="/">
-        <h2 className="text-2xl font-black">ADXPS</h2>
+        <Image
+          src="/images/logos/logo.png"
+          alt="logo"
+          width={100}
+          height={100}
+          className="w-10 h-10"
+        />
       </Link>
 
       <NavigationMenu className="hidden md:flex">

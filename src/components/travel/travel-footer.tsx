@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 
 import { travelFooterLinks } from "@/constants/travel/travel-footer-links";
 
@@ -7,8 +8,16 @@ export function TravelFooter() {
   return (
     <footer className="w-full max-w-[80rem] mx-auto">
       <div className="border-t border-border px-6 py-6 grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div>
-          <h3 className="text-xl font-black">ADTRAVEL</h3>
+        <div className="flex flex-col gap-2">
+          <Link href="/">
+            <Image
+              src="/images/logos/logo.png"
+              alt="logo"
+              width={100}
+              height={100}
+              className="w-auto h-14"
+            />
+          </Link>
           <p className="text-sm text-muted-foreground">
             We are a travel agency dedicated to providing seamless booking
             services and personalized travel experiences tailored to your needs

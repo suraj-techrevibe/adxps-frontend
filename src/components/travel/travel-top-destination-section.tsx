@@ -18,7 +18,7 @@ import { getInitials } from "@/helpers/getInitials";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { travelTopDestinations } from "@/constants/travel/travel-top-destinations";
 
-export function TravelDestinationSection() {
+export function TravelTopDestinationSection() {
   return (
     <section
       id="top-destinations"
@@ -29,8 +29,8 @@ export function TravelDestinationSection() {
           Top Destinations
         </h2>
         <p className="text-muted-foreground">
-          Wondering what’s hot in travel right now? Discover our most popular
-          picks and book your getaway with ease.
+          Wondering what’s trending in travel right now? Discover our most
+          popular packages and book your vacation with ease.
         </p>
       </div>
 

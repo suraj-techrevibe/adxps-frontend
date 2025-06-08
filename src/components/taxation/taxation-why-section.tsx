@@ -3,6 +3,7 @@ import Image from "next/image";
 
 import { RevealWrapper } from "@/components/shared/reveal-wrapper";
 import { taxationWhys } from "@/constants/taxation/taxation-whys";
+import { icons } from "lucide-react";
 
 export function TaxationWhySection() {
   return (
@@ -29,13 +30,7 @@ export function TaxationWhySection() {
           return (
             <RevealWrapper key={reason.id}>
               <li className="flex flex-col gap-2 items-center text-center">
-                <Image
-                  src={reason.imageUrl}
-                  alt="illustration"
-                  width={128}
-                  height={128}
-                  className="w-32 h-auto dark:invert"
-                />
+                <reason.icon className="w-32 h-auto" />
                 <h4 className="text-xl font-semibold">{reason.title}</h4>
                 <p className="text-base">{reason.description}</p>
               </li>

@@ -12,7 +12,7 @@ type RevealWrapperProps = {
 
 export function RevealWrapper({
   duration = 1,
-  delay = 0,
+  delay = 0.25,
   className,
   children,
 }: RevealWrapperProps) {

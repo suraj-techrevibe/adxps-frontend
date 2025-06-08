@@ -20,7 +20,7 @@ export function TaxReturnHeroSection() {
             </h1>
           </RevealWrapper>
 
-          <RevealWrapper delay={0.25}>
+          <RevealWrapper delay={0.5}>
             <p className="text-xl font-medium">
               Get your taxes done right with ease and confidence. We make the
               process smooth from start to finish, ensuring accuracy and the
@@ -29,7 +29,7 @@ export function TaxReturnHeroSection() {
           </RevealWrapper>
         </div>
 
-        <RevealWrapper delay={0.5}>
+        <RevealWrapper delay={0.75}>
           <Link href="/taxation/form">
             <Button size="lg">Book an expert</Button>
           </Link>

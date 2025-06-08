@@ -80,8 +80,8 @@ export function HomeServiceSection() {
               <RevealWrapper
                 className={
                   (serviceIndex + 1) % 2 === 0
-                    ? "order-1 lg:-order-1"
-                    : "order-1"
+                    ? "order-1"
+                    : "order-1 lg:-order-1"
                 }
               >
                 <Image

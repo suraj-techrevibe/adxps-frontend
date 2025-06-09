@@ -46,7 +46,7 @@ export function TravelHotFlightDealSection() {
                 <CardHeader className="p-0">
                   <Avatar className="w-full h-48 rounded-none rounded-t-xl">
                     <AvatarImage src={flight.imageUrl} />
-                    <AvatarFallback className="rounded-none text-3xl font-bold bg-amber-50">
+                    <AvatarFallback className="rounded-none text-3xl font-bold bg-accent/50">
                       {getInitials(flight.destinationLocation.split(" ")[0])}
                     </AvatarFallback>
                   </Avatar>

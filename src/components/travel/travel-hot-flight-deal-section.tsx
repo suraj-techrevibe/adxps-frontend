@@ -29,7 +29,7 @@ export function TravelHotFlightDealSection() {
         <h2 className="scroll-m-20 text-3xl font-bold tracking-tight">
           Hot Flight Deals
         </h2>
-        <p className="text-foreground/70">
+        <p className="text-muted-foreground">
           Curious where you can fly for less? Explore our hottest flight deals
           and take off on your next adventure with ease.
         </p>

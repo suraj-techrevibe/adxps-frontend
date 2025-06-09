@@ -13,7 +13,7 @@ export function TravelHowToBookSection() {
         <h2 className="scroll-m-20 text-3xl font-bold tracking-tight">
           How to Book?
         </h2>
-        <p className="text-foreground/70">
+        <p className="text-muted-foreground">
           Ready to explore the world? With just three easy steps, you can turn
           your travel dreams into reality.
         </p>

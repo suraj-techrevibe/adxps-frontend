@@ -16,7 +16,7 @@ export function TaxationWhySection() {
           </h2>
         </RevealWrapper>
         <RevealWrapper>
-          <p className="text-foreground/70">
+          <p className="text-muted-foreground">
             Why choose us for your taxes? Because you deserve accuracy, maximum
             savings, and service you can trust — year after year.
           </p>

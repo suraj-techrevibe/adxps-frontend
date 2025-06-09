@@ -28,7 +28,7 @@ export function TravelTopDestinationSection() {
         <h2 className="scroll-m-20 text-3xl font-bold tracking-tight">
           Top Destinations
         </h2>
-        <p className="text-foreground/70">
+        <p className="text-muted-foreground">
           Wondering what’s trending in travel right now? Discover our most
           popular packages and book your vacation with ease.
         </p>

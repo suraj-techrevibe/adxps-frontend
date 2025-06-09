@@ -18,7 +18,7 @@ export function TravelFaqSection() {
         <h2 className="scroll-m-20 text-3xl font-bold tracking-tight">
           Frequently Asked Questions
         </h2>
-        <p className="text-foreground/70">
+        <p className="text-muted-foreground">
           Have questions? Find quick answers to the most common inquiries about
           our features, services, and how everything works.
         </p>

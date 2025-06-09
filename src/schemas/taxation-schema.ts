@@ -510,7 +510,7 @@ export type TaxFilingCreatePayload = {
   hasAgreed: boolean;
 };
 
-export const bookTaxExpertFormSchema = z.object({
+export const taxExpertBookingFormSchema = z.object({
   firstName: z
     .string()
     .nonempty({
@@ -565,4 +565,28 @@ export const bookTaxExpertFormSchema = z.object({
   }),
 });
 
-export type BookTaxExpertFormValues = z.infer<typeof bookTaxExpertFormSchema>;
+export type TaxExpertBookingFormValues = z.infer<
+  typeof taxExpertBookingFormSchema
+>;
+
+export type TaxExpertBooking = {
+  firstName: string;
+  lastName: string;
+  phone: string;
+  email: string;
+  city: string;
+  state: string;
+  notes: string | null;
+  hasAgreed: boolean;
+};
+
+export type TaxExpertBookingCreatePayload = {
+  firstName: string;
+  lastName: string;
+  phone: string;
+  email: string;
+  city: string;
+  state: string;
+  notes?: string;
+  hasAgreed: boolean;
+};

@@ -1,11 +1,11 @@
 import React from "react";
 
-import BookTaxExpertForm from "@/components/taxation/book-tax-expert-form";
+import { TaxExpertBookingForm } from "@/components/taxation/tax-expert-booking-form";
 
-export default function TaxationBookExpertPage() {
+export default function TaxExpertBookingFormPage() {
   return (
     <main className="w-full max-w-[80rem] mx-auto px-6 py-6 space-y-6">
-      <BookTaxExpertForm />
+      <TaxExpertBookingForm />
     </main>
   );
 }

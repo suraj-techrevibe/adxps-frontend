@@ -30,8 +30,8 @@ import { TaxFilingSecondForm } from "@/components/taxation/tax-filing-second-for
 
 export function TaxFilingForm() {
   const [activeTab, setActiveTab] = useState<string>("first");
-  const [isFormSubmitting, setIsFormSubmitting] = useState<boolean>(false);
   const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
+  const [isFormSubmitting, setIsFormSubmitting] = useState<boolean>(false);
 
   const form = useForm<TaxFilingFormValues>({
     mode: "onSubmit",
@@ -170,7 +170,7 @@ export function TaxFilingForm() {
       setIsFormSubmitted(true);
     } catch (error) {
       console.log(error);
-      toast.error("Failed to submit form.");
+      toast.error("Failed to file tax.");
     } finally {
       setIsFormSubmitting(false);
     }

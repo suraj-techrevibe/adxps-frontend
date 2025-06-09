@@ -12,30 +12,30 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import {
-  fileTaxFormSchema,
-  FileTaxCreatePayload,
-  FileTaxFormValues,
+  taxFilingFormSchema,
+  TaxFilingCreatePayload,
+  TaxFilingFormValues,
 } from "@/schemas/taxation-schema";
 import { Form } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/components/shared/icons";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { VisaStatusEnum } from "@/schemas/shared-schema";
-import { fileTax } from "@/services/taxation-service";
+import { createTaxFiling } from "@/services/taxation-service";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { FileTaxFirstForm } from "@/components/taxation/file-tax-first-form";
-import { FileTaxThirdForm } from "@/components/taxation/file-tax-third-form";
-import { FileTaxSecondForm } from "@/components/taxation/file-tax-second-form";
+import { TaxFilingFirstForm } from "@/components/taxation/tax-filing-first-form";
+import { TaxFilingThirdForm } from "@/components/taxation/tax-filing-third-form";
+import { TaxFilingSecondForm } from "@/components/taxation/tax-filing-second-form";
 
-export function FileTaxForm() {
+export function TaxFilingForm() {
   const [activeTab, setActiveTab] = useState<string>("first");
   const [isFormSubmitting, setIsFormSubmitting] = useState<boolean>(false);
   const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
 
-  const form = useForm<FileTaxFormValues>({
+  const form = useForm<TaxFilingFormValues>({
     mode: "onSubmit",
-    resolver: zodResolver(fileTaxFormSchema),
+    resolver: zodResolver(taxFilingFormSchema),
     defaultValues: {
       title: "",
       firstName: "",
@@ -99,7 +99,7 @@ export function FileTaxForm() {
     try {
       const formValues = form.getValues();
 
-      const payload: FileTaxCreatePayload = {
+      const payload: TaxFilingCreatePayload = {
         title: formValues.title!,
         firstName: formValues.firstName!,
         ...(formValues.middleName?.length && {
@@ -163,7 +163,7 @@ export function FileTaxForm() {
       };
 
       setIsFormSubmitting(true);
-      await fileTax(payload);
+      await createTaxFiling(payload);
       toast.success("Form has been submitted successfully.");
       form.reset();
       setActiveTab("first");
@@ -287,15 +287,15 @@ export function FileTaxForm() {
             <CardContent>
               <Tabs value={activeTab} className="w-full">
                 <TabsContent value="first">
-                  <FileTaxFirstForm />
+                  <TaxFilingFirstForm />
                 </TabsContent>
 
                 <TabsContent value="second">
-                  <FileTaxSecondForm />
+                  <TaxFilingSecondForm />
                 </TabsContent>
 
                 <TabsContent value="third">
-                  <FileTaxThirdForm />
+                  <TaxFilingThirdForm />
                 </TabsContent>
               </Tabs>
             </CardContent>

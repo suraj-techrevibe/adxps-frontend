@@ -21,15 +21,15 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { formatBytes } from "@/helpers/format-bytes";
 import { uploadAsset } from "@/services/asset-service";
 import { FileUploader } from "@/components/ui/file-uploader";
-import { FileTaxFormValues } from "@/schemas/taxation-schema";
+import { TaxFilingFormValues } from "@/schemas/taxation-schema";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
-export function FileTaxThirdForm() {
+export function TaxFilingThirdForm() {
   const [isIdentificationDocUploading, setIsIdentificationDocUploading] =
     useState<boolean>(false);
   const [isPaymentDocUploading, setIsPaymentDocUploading] =
     useState<boolean>(false);
-  const form = useFormContext<FileTaxFormValues>();
+  const form = useFormContext<TaxFilingFormValues>();
 
   async function handleUploadIdentificationDoc(files: File[]) {
     try {

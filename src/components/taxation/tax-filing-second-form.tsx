@@ -29,11 +29,11 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { VisaStatusEnum } from "@/schemas/shared-schema";
-import { FileTaxFormValues } from "@/schemas/taxation-schema";
+import { TaxFilingFormValues } from "@/schemas/taxation-schema";
 import { visaStatusOptions } from "@/constants/shared/visa-status-options";
 
-export function FileTaxSecondForm() {
-  const form = useFormContext<FileTaxFormValues>();
+export function TaxFilingSecondForm() {
+  const form = useFormContext<TaxFilingFormValues>();
 
   return (
     <div className="flex flex-col gap-6">

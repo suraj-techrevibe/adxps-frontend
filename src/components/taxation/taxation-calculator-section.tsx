@@ -20,7 +20,7 @@ export function TaxationCalculatorSection() {
             className="w-full h-auto rounded-2xl aspect-square object-cover object-center border border-border"
           />
         </RevealWrapper>
-        <RevealWrapper className="flex flex-col gap-2 mt-2">
+        <RevealWrapper className="hidden md:flex flex-col gap-2 mt-2">
           <p className="font-semibold text-sm">Important Information</p>
           <p className="text-sm text-muted-foreground">
             This calculator provides an estimate of your tax return for the

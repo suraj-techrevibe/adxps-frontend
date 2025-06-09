@@ -81,19 +81,19 @@ export function TaxationCalculatorForm() {
         </div>
 
         <Button variant="ghost" onClick={() => setIsResultShown(false)}>
-          Calculate again <ChevronRightIcon />
+          Calculate again
         </Button>
 
         <Card className="w-full">
           <CardHeader>
             <CardTitle>
-              Maximise your tax outcome with the help of our expert tax agents!
+              {totalTaxReturn >= 0
+                ? "Good news! You will receive the following amount back from the government."
+                : "Don’t worry, You can settle this balance with our tax authority."}
             </CardTitle>
             <CardDescription>
-              Once you complete the tax return form, our team will promptly
-              review your details and contact you to ensure you&apos;re claiming
-              everything you&apos;re entitled to—whether it&apos;s reducing your
-              tax payable or boosting your refund.
+              For precise and legally accurate results, we strongly recommend
+              that you proceed with filing your taxes or book an expert.
             </CardDescription>
           </CardHeader>
           <CardFooter className="flex gap-2">
@@ -105,6 +105,22 @@ export function TaxationCalculatorForm() {
             </Link>
           </CardFooter>
         </Card>
+
+        <div className="flex md:hidden flex-col gap-2 mt-2">
+          <p className="font-semibold text-sm">Important Information</p>
+          <p className="text-sm text-muted-foreground">
+            This calculator provides an estimate of your tax return for the
+            financial year 2024–2025, covering income earned between 1 July 2024
+            and 30 June 2025. It is updated annually in line with the Australian
+            Taxation Office&apos;s Pay As You Go (PAYG) schedules.
+          </p>
+          <p className="text-sm text-muted-foreground">
+            Please note that the results are only estimates. For an accurate
+            summary of your tax return, feel free to contact us—our tax
+            accountants are here to guide you through the refund process
+            smoothly.
+          </p>
+        </div>
       </div>
     );
   }

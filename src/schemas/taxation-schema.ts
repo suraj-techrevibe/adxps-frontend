@@ -246,7 +246,6 @@ export const fileTaxFormSchema = z
       message: "Please provide your consent to proceed.",
     }),
   })
-  .partial()
   .superRefine((values, ctx) => {
     if (!values.dateOfBirth) {
       ctx.addIssue({
@@ -510,3 +509,60 @@ export type FileTaxCreatePayload = {
   notes?: string;
   hasAgreed: boolean;
 };
+
+export const bookTaxExpertFormSchema = z.object({
+  firstName: z
+    .string()
+    .nonempty({
+      message: "Please enter first name.",
+    })
+    .min(2, {
+      message: "First name must be at least 2 characters long.",
+    }),
+  lastName: z
+    .string()
+    .nonempty({
+      message: "Please enter last name.",
+    })
+    .min(2, {
+      message: "Last name must be at least 2 characters long.",
+    }),
+  phone: z
+    .string()
+    .nonempty({
+      message: "Please enter phone number.",
+    })
+    .regex(/^(?:\+?61|0)4\d{8}$/, {
+      message: "Please enter a valid phone number.",
+    }),
+  email: z
+    .string()
+    .nonempty({
+      message: "Please enter email address.",
+    })
+    .email({
+      message: "Please enter a valid email address.",
+    }),
+  city: z
+    .string()
+    .nonempty({
+      message: "Please enter city.",
+    })
+    .min(2, {
+      message: "City must be at least 2 characters long.",
+    }),
+  state: z
+    .string()
+    .nonempty({
+      message: "Please enter state.",
+    })
+    .min(2, {
+      message: "State must be at least 2 characters long.",
+    }),
+  notes: z.string().optional(),
+  hasAgreed: z.boolean().refine((value) => value, {
+    message: "Please provide your consent to proceed.",
+  }),
+});
+
+export type BookTaxExpertFormValues = z.infer<typeof bookTaxExpertFormSchema>;

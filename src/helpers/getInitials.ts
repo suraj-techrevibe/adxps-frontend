@@ -1,7 +1,7 @@
 export function getInitials(name: string) {
   if (!name.trim().length) return "UN";
 
-  let arr = name.split(" ");
+  const arr = name.split(" ");
 
   if (arr.length === 1) {
     return arr[0].slice(0, 2).toUpperCase();

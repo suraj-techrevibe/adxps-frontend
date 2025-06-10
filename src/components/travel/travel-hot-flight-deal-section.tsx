@@ -16,7 +16,6 @@ import {
 import { Button } from "@/components/ui/button";
 import { getInitials } from "@/helpers/getInitials";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { travelTopDestinations } from "@/constants/travel/travel-top-destinations";
 import { travelHotFlightDeals } from "@/constants/travel/travel-hot-flight-deals";
 
 export function TravelHotFlightDealSection() {

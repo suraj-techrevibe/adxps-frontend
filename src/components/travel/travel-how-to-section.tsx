@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 
 import { travelHowTos } from "@/constants/travel/travel-how-tos";
 

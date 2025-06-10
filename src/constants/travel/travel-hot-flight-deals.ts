@@ -4,7 +4,7 @@ type TravelHotFlightDeal = {
   destinationLocation: string;
   price: number;
   ticketCategory: string;
-  imageUrl: string;
+  travelType: string;
 };
 
 export const travelHotFlightDeals: TravelHotFlightDeal[] = [
@@ -14,7 +14,7 @@ export const travelHotFlightDeals: TravelHotFlightDeal[] = [
     destinationLocation: "Kathmandu (KTM)",
     price: 520,
     ticketCategory: "Economy",
-    imageUrl: "",
+    travelType: "One Way",
   },
   {
     id: "2",
@@ -22,23 +22,23 @@ export const travelHotFlightDeals: TravelHotFlightDeal[] = [
     destinationLocation: "New Delhi (DEL)",
     price: 470,
     ticketCategory: "Economy",
-    imageUrl: "",
+    travelType: "Two Way",
   },
   {
     id: "3",
     departureLocation: "Brisbane (BNE)",
     destinationLocation: "Gold Coast (OOL)",
     price: 120,
-    ticketCategory: "Economy",
-    imageUrl: "",
+    ticketCategory: "Business",
+    travelType: "One Way",
   },
   {
     id: "4",
     departureLocation: "Adelaide (ADL)",
     destinationLocation: "Hobart (HBA)",
     price: 150,
-    ticketCategory: "Economy",
-    imageUrl: "",
+    ticketCategory: "First Class",
+    travelType: "One Way",
   },
   {
     id: "5",
@@ -46,14 +46,14 @@ export const travelHotFlightDeals: TravelHotFlightDeal[] = [
     destinationLocation: "Darwin (DRW)",
     price: 310,
     ticketCategory: "Economy",
-    imageUrl: "",
+    travelType: "One Way",
   },
   {
     id: "6",
     departureLocation: "Canberra (CBR)",
     destinationLocation: "Cairns (CNS)",
     price: 280,
-    ticketCategory: "Economy",
-    imageUrl: "",
+    ticketCategory: "Buisness",
+    travelType: "Two Way",
   },
 ];

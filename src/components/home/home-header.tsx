@@ -57,11 +57,11 @@ export function HomeHeader() {
     >
       <Link href="/">
         <Image
-          src="/images/logos/logo.png"
+          src="/images/logos/logo-semi.png"
           alt="logo"
           width={100}
           height={100}
-          className="w-10 h-10"
+          className="w-20 h-auto"
         />
       </Link>
 

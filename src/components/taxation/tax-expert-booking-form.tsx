@@ -24,7 +24,14 @@ import { Button } from "@/components/ui/button";
 import { Icons } from "@/components/shared/icons";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { createTaxExpertBooking } from "@/services/taxation-service";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
@@ -95,19 +102,49 @@ export function TaxExpertBookingForm() {
 
   return (
     <>
-      <section>
-        <Alert className="shadow-sm">
-          <AlertTitle>Welcome!</AlertTitle>
-          <AlertDescription>
-            Let&apos;s get started with a few questions to help our tax experts
-            understand your situation!
-          </AlertDescription>
-        </Alert>
-      </section>
+      <Alert className="shadow-sm">
+        <AlertTitle>Welcome!</AlertTitle>
+        <AlertDescription>
+          Let&apos;s get started with a few questions to help our tax experts
+          understand your situation!
+        </AlertDescription>
+      </Alert>
+
+      <Card>
+        <CardContent className="flex flex-col gap-2 text-sm">
+          <p>
+            Are you planning to or have already enrolled in a course in
+            Australia that will run for six months or more? If the answer is
+            &apos;Yes&apos;, you will be regarded as an Australian resident for
+            tax purposes.
+          </p>
+          <p>What this means for you:</p>
+          <ul className="list-disc">
+            <li>You will pay tax on what you earn in Australia</li>
+            <li>
+              The payment rate would be the same as the Australian residents
+            </li>
+            <li>
+              You will be entitled to benefits based on the Australian tax
+              system. The benefits may include a tax-free threshold (depending
+              on the duration of your stay with the financial year), tax
+              offsets, lower tax rates than a foreign resident
+            </li>
+          </ul>
+        </CardContent>
+      </Card>
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(handleBookTaxExpert)}>
           <Card>
+            <CardHeader>
+              <CardTitle>
+                Get a callback from our registered tax agent
+              </CardTitle>
+              <CardDescription>
+                Enter your details below and we’ll contact you soon.
+              </CardDescription>
+            </CardHeader>
             <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
               <FormField
                 control={form.control}
@@ -264,6 +301,45 @@ export function TaxExpertBookingForm() {
           </Card>
         </form>
       </Form>
+
+      <Card>
+        <CardContent className="flex flex-col gap-2 text-sm">
+          <p>
+            For tax return purposes, Australian students have to declare their
+            income earned both in Australia and internationally. Slightly
+            different rules apply to international students living in Australia
+            on a temporary visa.
+          </p>
+          <p>
+            If you&apos;re a temporary resident, most of your foreign income is
+            not taxed in Australia, and you don&apos;t declare it on your
+            Australian tax return. You only declare income you derive in
+            Australia, plus any income you earn from employment or services
+            performed overseas while you are a temporary resident of Australia.
+          </p>
+          <p>
+            When it comes to lodging your Tax Returns in Australia, you will
+            need to consider your income from all sources and expenses which you
+            may claim as deductions.
+          </p>
+          <p>
+            Based on this information, the ATO will determine whether you are
+            eligible for a tax refund or need to pay extra taxes. The current
+            COVID 19 pandemic may have impacted your income, or you may be
+            entitled to other deductions.
+          </p>
+          <p>
+            We have a tax team headed by an experienced Registered Tax Agent. We
+            have a &apos;Same Day Lodgement&apos; promise and service rated
+            excellent by our previous clients.
+          </p>
+          <p>
+            Our agent will carefully assess all your income and expenses
+            documents before lodging the application with the ATO. So, you can
+            rest assured while our team manages this process for you.
+          </p>
+        </CardContent>
+      </Card>
     </>
   );
 }

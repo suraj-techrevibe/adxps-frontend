@@ -36,7 +36,7 @@ export function TravelHeroSection() {
           alt="cover"
           width={480}
           height={480}
-          className="rounded-2xl object-cover object-center place-self-end"
+          className="rounded-2xl object-cover object-center place-self-center md:place-self-end"
         />
       </div>
 

@@ -46,7 +46,13 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { travelTypeOptions } from "@/constants/travel/travel-type-options";
-import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormMessage,
+} from "@/components/ui/form";
 import { travelFlightOptions } from "@/constants/travel/travel-flight-options";
 import { ticketCategoryOptions } from "@/constants/travel/ticket-category-options";
 
@@ -65,12 +71,29 @@ export function TravelHeroForm() {
       },
       departureLocation: "",
       destinationLocation: "",
+      date: {
+        from: null,
+        to: null,
+      },
     },
   });
 
   function handleFormSubmit(formValues: TravelHeroFormValues) {
-    console.log(formValues);
-    router.push("/travel/book-flight");
+    const searchParams = new URLSearchParams({
+      travelType: formValues.travelType,
+      ticketCategory: formValues.ticketCategory,
+      adults: formValues.passengers.adults.toString(),
+      children: formValues.passengers.children.toString(),
+      infants: formValues.passengers.infants.toString(),
+      departureLocation: formValues.departureLocation,
+      destinationLocation: formValues.destinationLocation,
+      departureDate: formValues.date.from!.toDateString(),
+      ...(!!formValues.date.to && {
+        returnDate: formValues.date.to.toDateString(),
+      }),
+    });
+    const queryString = searchParams.toString();
+    router.push(`/travel/book-flight?${queryString}`);
   }
 
   return (
@@ -88,7 +111,7 @@ export function TravelHeroForm() {
                 <Select
                   onValueChange={(value: string) => {
                     field.onChange(value);
-                    form.setValue("date.to", undefined);
+                    form.setValue("date.to", null);
                   }}
                   defaultValue={field.value}
                 >
@@ -154,7 +177,7 @@ export function TravelHeroForm() {
                           onClick={() => {
                             field.onChange({
                               ...field.value,
-                              adult: field.value.adults - 1,
+                              adults: field.value.adults - 1,
                             });
                           }}
                         >
@@ -167,7 +190,7 @@ export function TravelHeroForm() {
                           onClick={() => {
                             field.onChange({
                               ...field.value,
-                              adult: field.value.adults + 1,
+                              adults: field.value.adults + 1,
                             });
                           }}
                         >
@@ -228,7 +251,7 @@ export function TravelHeroForm() {
                           onClick={() => {
                             field.onChange({
                               ...field.value,
-                              infant: field.value.infants - 1,
+                              infants: field.value.infants - 1,
                             });
                           }}
                         >
@@ -241,7 +264,7 @@ export function TravelHeroForm() {
                           onClick={() => {
                             field.onChange({
                               ...field.value,
-                              infant: field.value.infants + 1,
+                              infants: field.value.infants + 1,
                             });
                           }}
                         >
@@ -308,7 +331,7 @@ export function TravelHeroForm() {
                         {field.value
                           ? travelFlightOptions.find(
                               (option) => option.code === field.value
-                            )?.name
+                            )?.location
                           : "Where from?"}
                       </Button>
                     </FormControl>
@@ -356,6 +379,7 @@ export function TravelHeroForm() {
                     </Command>
                   </PopoverContent>
                 </Popover>
+                <FormMessage />
               </FormItem>
             )}
           />
@@ -380,7 +404,7 @@ export function TravelHeroForm() {
                         {field.value
                           ? travelFlightOptions.find(
                               (location) => location.code === field.value
-                            )?.name
+                            )?.location
                           : "Where to?"}
                       </Button>
                     </FormControl>
@@ -431,6 +455,7 @@ export function TravelHeroForm() {
                     </Command>
                   </PopoverContent>
                 </Popover>
+                <FormMessage />
               </FormItem>
             )}
           />
@@ -476,8 +501,11 @@ export function TravelHeroForm() {
                       }
                       selected={
                         form.watch("travelType") === TravelTypeEnum.ONE_WAY
-                          ? field.value?.from
-                          : field.value
+                          ? field.value?.from ?? undefined
+                          : {
+                              from: field.value.from ?? undefined,
+                              to: field.value.to ?? undefined,
+                            }
                       }
                       onSelect={(value: Date | DateRange) => {
                         if (
@@ -496,6 +524,7 @@ export function TravelHeroForm() {
                     />
                   </PopoverContent>
                 </Popover>
+                <FormMessage />
               </FormItem>
             )}
           />

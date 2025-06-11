@@ -167,7 +167,6 @@
 
 :root {
   /* --background: oklch(1.0000 0 0); */
-  /* --background: oklch(0.9923 0.0025 48.72); */
   --background: oklch(0.9809 0.0074 70.0804);
   /* --foreground: oklch(0.2686 0 0); */
   --foreground: oklch(0.3106 0.1027 281.6);
@@ -181,13 +180,14 @@
   --popover-foreground: oklch(0.3106 0.1027 281.6);
   --primary: oklch(0.7686 0.1647 70.0804);
   --primary-foreground: oklch(1.0000 0 0);
-  --secondary: oklch(0.9670 0.0029 264.5419);
-  --secondary-foreground: oklch(0.4461 0.0263 256.8018);
+  /* --secondary: oklch(0.9670 0.0029 264.5419); */
+  --secondary: oklch(0.9617 0.0592 95.89);
+  /* --secondary-foreground: oklch(0.4461 0.0263 256.8018); */
+  --secondary-foreground: oklch(0.279 0.0773 45.6);
   --muted: oklch(0.9846 0.0017 247.8389);
   /* --muted-foreground: oklch(0.5510 0.0234 264.3637); */
   --muted-foreground: oklch(0.6245 0.0404 288.57);
   /* --accent: oklch(0.9869 0.0214 95.2774); */
-  /* --accent: oklch(0.9708 0.0489 95.86); */
   --accent: oklch(0.9802 0.0333 95.85);
   --accent-foreground: oklch(0.4732 0.1247 46.2007);
   --destructive: oklch(0.6368 0.2078 25.3313);

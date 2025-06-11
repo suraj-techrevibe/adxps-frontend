@@ -206,10 +206,7 @@ export function FlightBookingThirdForm() {
         control={form.control}
         render={({ field }) => (
           <FormItem>
-            <FormLabel>
-              Do you have any additional notes or comments regarding your income
-              taxes for us?
-            </FormLabel>
+            <FormLabel>Notes:</FormLabel>
             <FormControl>
               <Textarea
                 placeholder="Enter notes"

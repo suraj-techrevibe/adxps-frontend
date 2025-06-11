@@ -1,4 +1,3 @@
-import { m } from "motion/react";
 import { z } from "zod";
 
 export enum TravelTypeEnum {
@@ -31,36 +30,98 @@ export const travelHeroFormSchema = z.object({
 
 export type TravelHeroFormValues = z.infer<typeof travelHeroFormSchema>;
 
-export const flightBookingFormSchema = z.object({
-  firstName: z.string(),
-  lastName: z.string(),
-  phone: z.string(),
-  email: z.string(),
-  travelType: z.string(),
-  ticketCategory: z.string(),
-  departureLocation: z.string(),
-  destinationLocation: z.string(),
-  departureDate: z.date().nullable(),
-  returnDate: z.date().nullable(),
-  passengers: z.object({
-    adults: z
-      .object({
-        fullName: z.string(),
+export const flightBookingFormSchema = z
+  .object({
+    firstName: z
+      .string()
+      .nonempty({
+        message: "Please enter first name.",
       })
-      .array(),
-    children: z
-      .object({
-        fullName: z.string(),
+      .min(2, {
+        message: "First name must be at least 2 characters long.",
+      }),
+    lastName: z
+      .string()
+      .nonempty({
+        message: "Please enter last name.",
       })
-      .array(),
-    infants: z
-      .object({
-        fullName: z.string(),
+      .min(2, {
+        message: "Last name must be at least 2 characters long.",
+      }),
+    phone: z
+      .string()
+      .nonempty({
+        message: "Please enter phone number.",
       })
-      .array(),
-  }),
-  notes: z.string(),
-  hasAgreed: z.boolean(),
-});
+      .regex(/^(?:\+?61|0)4\d{8}$/, {
+        message: "Please enter a valid phone number.",
+      }),
+    email: z
+      .string()
+      .nonempty({
+        message: "Please enter email address.",
+      })
+      .email({
+        message: "Please enter a valid email address.",
+      }),
+    travelType: z.string().nonempty({
+      message: "Please select an option.",
+    }),
+    ticketCategory: z.string().nonempty({
+      message: "Please select an option.",
+    }),
+    departureLocation: z.string().nonempty({
+      message: "Please select a location.",
+    }),
+    destinationLocation: z.string().nonempty({
+      message: "Please select a location.",
+    }),
+    departureDate: z.date().nullable(),
+    returnDate: z.date().nullable(),
+    passengers: z.object({
+      adults: z
+        .object({
+          fullName: z.string().nonempty({
+            message: "Please enter full name.",
+          }),
+        })
+        .array(),
+      children: z
+        .object({
+          fullName: z.string().nonempty({
+            message: "Please enter full name.",
+          }),
+        })
+        .array(),
+      infants: z
+        .object({
+          fullName: z.string().nonempty({
+            message: "Please enter full name.",
+          }),
+        })
+        .array(),
+    }),
+    notes: z.string().optional(),
+    hasAgreed: z.boolean().refine((value) => value, {
+      message: "Please provide your consent to proceed.",
+    }),
+  })
+  .superRefine((values, ctx) => {
+    if (!values.departureDate) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Please select a date.",
+        path: ["departureDate"],
+      });
+    }
+
+    if (!values.returnDate) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Please select a date.",
+        path: ["returnDate"],
+      });
+    }
+  });
 
 export type FlightBookingFormValues = z.infer<typeof flightBookingFormSchema>;

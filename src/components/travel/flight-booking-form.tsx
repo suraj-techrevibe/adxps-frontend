@@ -46,7 +46,10 @@ export function FlightBookingForm() {
     },
   });
 
-  async function handleBookFlight() {}
+  async function handleBookFlight() {
+    const formValues = form.getValues();
+    console.log(formValues);
+  }
 
   function handleBackButton() {
     switch (activeTab) {

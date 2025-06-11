@@ -67,6 +67,7 @@ export function FlightBookingSecondForm() {
                 })}
               </SelectContent>
             </Select>
+            <FormMessage />
           </FormItem>
         )}
       />
@@ -93,6 +94,7 @@ export function FlightBookingSecondForm() {
                 })}
               </SelectContent>
             </Select>
+            <FormMessage />
           </FormItem>
         )}
       />
@@ -165,6 +167,7 @@ export function FlightBookingSecondForm() {
                 </Command>
               </PopoverContent>
             </Popover>
+            <FormMessage />
           </FormItem>
         )}
       />
@@ -237,6 +240,7 @@ export function FlightBookingSecondForm() {
                 </Command>
               </PopoverContent>
             </Popover>
+            <FormMessage />
           </FormItem>
         )}
       />

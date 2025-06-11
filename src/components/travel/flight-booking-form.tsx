@@ -1,7 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
 import { useForm } from "react-hook-form";
+import React, { useState, useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 
@@ -9,6 +9,8 @@ import { Form } from "@/components/ui/form";
 import {
   flightBookingFormSchema,
   FlightBookingFormValues,
+  TicketCategoryEnum,
+  TravelTypeEnum,
 } from "@/schemas/travel-schema";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/components/shared/icons";
@@ -16,8 +18,23 @@ import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { FlightBookingFirstForm } from "@/components/travel/flight-booking-first-form";
 import { FlightBookingThirdForm } from "@/components/travel/flight-booking-third-form";
 import { FlightBookingSecondForm } from "@/components/travel/flight-booking-second-form";
+import { travelFlightOptions } from "@/constants/travel/travel-flight-options";
 
-export function FlightBookingForm() {
+type FlightBookingFormProps = {
+  searchOptions: {
+    travelType?: string;
+    ticketCategory?: string;
+    adults?: string;
+    children?: string;
+    infants?: string;
+    departureLocation?: string;
+    destinationLocation?: string;
+    departureDate?: string;
+    returnDate?: string;
+  };
+};
+
+export function FlightBookingForm({ searchOptions }: FlightBookingFormProps) {
   const [activeTab, setActiveTab] = useState<string>("first");
   const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
   const [isFormSubmitting, setIsFormSubmitting] = useState<boolean>(false);
@@ -26,10 +43,10 @@ export function FlightBookingForm() {
     mode: "onSubmit",
     resolver: zodResolver(flightBookingFormSchema),
     defaultValues: {
-      firstName: "",
-      lastName: "",
-      phone: "",
-      email: "",
+      firstName: "Ram",
+      lastName: "Nepali",
+      phone: "0412345678",
+      email: "ram@gmail.com",
       travelType: "",
       ticketCategory: "",
       departureLocation: "",
@@ -109,6 +126,85 @@ export function FlightBookingForm() {
         break;
     }
   }
+
+  useEffect(() => {
+    if (
+      searchOptions.travelType &&
+      Object.values(TravelTypeEnum).includes(
+        searchOptions.travelType as TravelTypeEnum
+      )
+    ) {
+      form.setValue("travelType", searchOptions.travelType);
+    }
+
+    if (
+      searchOptions.ticketCategory &&
+      Object.values(TicketCategoryEnum).includes(
+        searchOptions.ticketCategory as TicketCategoryEnum
+      )
+    ) {
+      form.setValue("ticketCategory", searchOptions.ticketCategory);
+    }
+
+    if (searchOptions.adults && !isNaN(Number(searchOptions.adults))) {
+      form.setValue(
+        "passengers.adults",
+        Array(Number(searchOptions.adults) - 1).fill({
+          fullName: "",
+        })
+      );
+    }
+
+    if (searchOptions.children && !isNaN(Number(searchOptions.children))) {
+      form.setValue(
+        "passengers.children",
+        Array(Number(searchOptions.children)).fill({
+          fullName: "",
+        })
+      );
+    }
+
+    if (searchOptions.infants && !isNaN(Number(searchOptions.infants))) {
+      form.setValue(
+        "passengers.infants",
+        Array(Number(searchOptions.infants)).fill({
+          fullName: "",
+        })
+      );
+    }
+
+    if (
+      searchOptions.departureLocation &&
+      travelFlightOptions.find(
+        (option) => option.code === searchOptions.departureLocation
+      )
+    ) {
+      form.setValue("departureLocation", searchOptions.departureLocation);
+    }
+
+    if (
+      searchOptions.destinationLocation &&
+      travelFlightOptions.find(
+        (option) => option.code === searchOptions.destinationLocation
+      )
+    ) {
+      form.setValue("destinationLocation", searchOptions.destinationLocation);
+    }
+
+    if (
+      searchOptions.departureDate &&
+      !isNaN(new Date(searchOptions.departureDate).getTime())
+    ) {
+      form.setValue("departureDate", new Date(searchOptions.departureDate));
+    }
+
+    if (
+      searchOptions.returnDate &&
+      !isNaN(new Date(searchOptions.returnDate).getTime())
+    ) {
+      form.setValue("returnDate", new Date(searchOptions.returnDate));
+    }
+  }, [searchOptions]);
 
   return (
     <Form {...form}>

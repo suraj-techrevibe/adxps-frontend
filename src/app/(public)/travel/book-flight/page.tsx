@@ -3,7 +3,25 @@ import Image from "next/image";
 
 import { FlightBookingForm } from "@/components/travel/flight-booking-form";
 
-export default function BookFlightFormPage() {
+type BookFlightFormPageProps = {
+  searchParams: Promise<{
+    travelType?: string;
+    ticketCategory?: string;
+    adults?: string;
+    children?: string;
+    infants?: string;
+    departureLocation?: string;
+    destinationLocation?: string;
+    departureDate?: string;
+    returnDate?: string;
+  }>;
+};
+
+export default async function BookFlightFormPage({
+  searchParams,
+}: BookFlightFormPageProps) {
+  const searchOptions = await searchParams;
+
   return (
     <main className="w-full max-w-[80rem] mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-2 gap-12">
       <Image
@@ -11,9 +29,9 @@ export default function BookFlightFormPage() {
         alt="cover"
         width={500}
         height={500}
-        className="w-full h-auto rounded-3xl hidden lg:inline border border-border shadow aspect-[8/9] object-cover"
+        className="w-full h-auto rounded-3xl hidden lg:inline border border-border shadow aspect-[3/4] object-cover"
       />
-      <FlightBookingForm />
+      <FlightBookingForm searchOptions={searchOptions} />
     </main>
   );
 }

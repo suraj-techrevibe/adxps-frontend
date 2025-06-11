@@ -19,7 +19,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { FlightBookingFormValues } from "@/schemas/travel-schema";
+import {
+  FlightBookingFormValues,
+  TravelTypeEnum,
+} from "@/schemas/travel-schema";
 import {
   Popover,
   PopoverContent,
@@ -119,7 +122,7 @@ export function FlightBookingSecondForm() {
                     {field.value
                       ? travelFlightOptions.find(
                           (option) => option.code === field.value
-                        )?.name
+                        )?.location
                       : "Select location"}
                   </Button>
                 </FormControl>
@@ -192,7 +195,7 @@ export function FlightBookingSecondForm() {
                     {field.value
                       ? travelFlightOptions.find(
                           (location) => location.code === field.value
-                        )?.name
+                        )?.location
                       : "Select location"}
                   </Button>
                 </FormControl>
@@ -286,46 +289,48 @@ export function FlightBookingSecondForm() {
         )}
       />
 
-      <FormField
-        control={form.control}
-        name="returnDate"
-        render={({ field }) => (
-          <FormItem>
-            <FormLabel>Return date</FormLabel>
-            <Popover>
-              <PopoverTrigger asChild>
-                <FormControl>
-                  <Button
-                    variant="outline"
-                    className={cn(
-                      "w-full pl-3 text-left font-normal hover:bg-background",
-                      !field.value &&
-                        "text-muted-foreground hover:text-muted-foreground"
-                    )}
-                  >
-                    {field.value ? (
-                      format(field.value, "PPP")
-                    ) : (
-                      <span>Select a date</span>
-                    )}
-                    <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                  </Button>
-                </FormControl>
-              </PopoverTrigger>
-              <PopoverContent className="w-auto p-0" align="start">
-                <Calendar
-                  mode="single"
-                  selected={field.value ?? undefined}
-                  onSelect={field.onChange}
-                  disabled={(date) => date < new Date()}
-                  autoFocus
-                />
-              </PopoverContent>
-            </Popover>
-            <FormMessage />
-          </FormItem>
-        )}
-      />
+      {form.watch("travelType") === TravelTypeEnum.TWO_WAY && (
+        <FormField
+          control={form.control}
+          name="returnDate"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Return date</FormLabel>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <FormControl>
+                    <Button
+                      variant="outline"
+                      className={cn(
+                        "w-full pl-3 text-left font-normal hover:bg-background",
+                        !field.value &&
+                          "text-muted-foreground hover:text-muted-foreground"
+                      )}
+                    >
+                      {field.value ? (
+                        format(field.value, "PPP")
+                      ) : (
+                        <span>Select a date</span>
+                      )}
+                      <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                    </Button>
+                  </FormControl>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="start">
+                  <Calendar
+                    mode="single"
+                    selected={field.value ?? undefined}
+                    onSelect={field.onChange}
+                    disabled={(date) => date < new Date()}
+                    autoFocus
+                  />
+                </PopoverContent>
+              </Popover>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+      )}
     </div>
   );
 }

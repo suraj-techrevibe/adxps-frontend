@@ -264,21 +264,22 @@ export function TaxExpertBookingForm() {
                         onCheckedChange={field.onChange}
                       />
                     </FormControl>
-                    <FormLabel className="gap-1 flex-wrap">
-                      I hereby acknowledge and agree to all the
+                    <FormLabel className="block">
+                      I hereby acknowledge and agree to all the{" "}
                       <Link
-                        href="/taxation/terms-of-service"
+                        href="/travel/terms-of-service"
                         className="text-primary hover:underline"
                       >
                         terms of service
-                      </Link>
-                      as well as the
+                      </Link>{" "}
+                      as well as the{" "}
                       <Link
-                        href="/taxation/privacy-policy"
+                        href="/travel/privacy-policy"
                         className="text-primary hover:underline"
                       >
-                        privacy policy.
+                        privacy policy
                       </Link>
+                      .
                     </FormLabel>
                   </FormItem>
                 )}

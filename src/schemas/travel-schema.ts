@@ -12,21 +12,51 @@ export enum TicketCategoryEnum {
   FIRST_CLASS = "FIRST_CLASS",
 }
 
-export const travelHeroFormSchema = z.object({
-  travelType: z.string().nonempty(),
-  passengers: z.object({
-    adults: z.number().min(1),
-    children: z.number().min(0),
-    infants: z.number().min(0),
-  }),
-  ticketCategory: z.string().nonempty(),
-  departureLocation: z.string().nonempty(),
-  destinationLocation: z.string().nonempty(),
-  date: z.object({
-    from: z.date(),
-    to: z.date().optional(),
-  }),
-});
+export const travelHeroFormSchema = z
+  .object({
+    travelType: z.string().nonempty(),
+    passengers: z.object({
+      adults: z.number().min(1),
+      children: z.number().min(0),
+      infants: z.number().min(0),
+    }),
+    ticketCategory: z.string().nonempty(),
+    departureLocation: z.string().nonempty({
+      message: "Please select location.",
+    }),
+    destinationLocation: z.string().nonempty({
+      message: "Please select location",
+    }),
+    date: z.object({
+      from: z.date().nullable(),
+      to: z.date().nullable().optional(),
+    }),
+  })
+  .superRefine((values, ctx) => {
+    if (values.departureLocation === values.destinationLocation) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Please select a different location.",
+        path: ["destinationLocation"],
+      });
+    }
+
+    if (!values.date.from) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Please select departure date.",
+        path: ["date"],
+      });
+    }
+
+    if (values.travelType === TravelTypeEnum.TWO_WAY && !values.date.to) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Please select return date.",
+        path: ["date"],
+      });
+    }
+  });
 
 export type TravelHeroFormValues = z.infer<typeof travelHeroFormSchema>;
 
@@ -107,6 +137,14 @@ export const flightBookingFormSchema = z
     }),
   })
   .superRefine((values, ctx) => {
+    if (values.departureLocation === values.destinationLocation) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Please select a different location.",
+        path: ["destinationLocation"],
+      });
+    }
+
     if (!values.departureDate) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
@@ -115,7 +153,7 @@ export const flightBookingFormSchema = z
       });
     }
 
-    if (!values.returnDate) {
+    if (values.travelType === TravelTypeEnum.TWO_WAY && !values.returnDate) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: "Please select a date.",

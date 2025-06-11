@@ -1,5 +1,8 @@
+import { TicketCategoryEnum, TravelTypeEnum } from "@/schemas/travel-schema";
+
 type TravelHotFlightDeal = {
   id: string;
+  title: string;
   departureLocation: string;
   destinationLocation: string;
   price: number;
@@ -10,50 +13,56 @@ type TravelHotFlightDeal = {
 export const travelHotFlightDeals: TravelHotFlightDeal[] = [
   {
     id: "1",
-    departureLocation: "Sydney (SYD)",
-    destinationLocation: "Kathmandu (KTM)",
+    title: "Sydney (SYD) to Kathmandu (KTM)",
+    departureLocation: "SYD",
+    destinationLocation: "KTM",
     price: 520,
-    ticketCategory: "Economy",
-    travelType: "One Way",
+    ticketCategory: TicketCategoryEnum.ECONOMY,
+    travelType: TravelTypeEnum.ONE_WAY,
   },
   {
     id: "2",
-    departureLocation: "Melbourne (MEL)",
-    destinationLocation: "New Delhi (DEL)",
+    title: "Melbourne (MEL) to New Delhi (DEL)",
+    departureLocation: "MEL",
+    destinationLocation: "DEL",
     price: 470,
-    ticketCategory: "Economy",
-    travelType: "Two Way",
+    ticketCategory: TicketCategoryEnum.BUSINESS_CLASS,
+    travelType: TravelTypeEnum.TWO_WAY,
   },
   {
     id: "3",
-    departureLocation: "Brisbane (BNE)",
-    destinationLocation: "Gold Coast (OOL)",
+    title: "Brisbane (BNE) to Gold Coast (OOL)",
+    departureLocation: "BNE",
+    destinationLocation: "OOL",
     price: 120,
-    ticketCategory: "Business",
-    travelType: "One Way",
+    ticketCategory: TicketCategoryEnum.FIRST_CLASS,
+    travelType: TravelTypeEnum.ONE_WAY,
   },
   {
     id: "4",
-    departureLocation: "Adelaide (ADL)",
-    destinationLocation: "Hobart (HBA)",
+    title: "Adelaide (ADL) to Hobart (HBA)",
+    departureLocation: "ADL",
+    destinationLocation: "HBA",
     price: 150,
-    ticketCategory: "First Class",
-    travelType: "One Way",
+    ticketCategory: TicketCategoryEnum.ECONOMY,
+    travelType: TravelTypeEnum.ONE_WAY,
   },
   {
     id: "5",
-    departureLocation: "Perth (PER)",
-    destinationLocation: "Darwin (DRW)",
+    title: "Perth (PER) to Darwin (DRW)",
+    departureLocation: "PER",
+    destinationLocation: "DRW",
     price: 310,
-    ticketCategory: "Economy",
-    travelType: "One Way",
+    ticketCategory: TicketCategoryEnum.BUSINESS_CLASS,
+    travelType: TravelTypeEnum.ONE_WAY,
   },
   {
     id: "6",
-    departureLocation: "Canberra (CBR)",
-    destinationLocation: "Cairns (CNS)",
+    title: "Canberra (CBR) to Cairns (CNS)",
+    departureLocation: "CBR",
+    destinationLocation: "CNS",
     price: 280,
-    ticketCategory: "Buisness",
-    travelType: "Two Way",
+    ticketCategory: TicketCategoryEnum.ECONOMY,
+    travelType: TravelTypeEnum.TWO_WAY,
   },
 ];

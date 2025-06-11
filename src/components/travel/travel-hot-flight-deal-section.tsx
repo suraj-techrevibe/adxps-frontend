@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 
 import {
   Card,
@@ -26,25 +27,44 @@ export function TravelHotFlightDealSection() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full">
-        {travelHotFlightDeals.map((flight) => (
-          <Card key={flight.id} className="gap-4">
-            <CardHeader>
-              <CardTitle>
-                {flight.departureLocation} to {flight.destinationLocation}
-              </CardTitle>
-              <CardDescription>
-                {flight.ticketCategory} &middot; {flight.travelType}
-              </CardDescription>
-            </CardHeader>
+        {travelHotFlightDeals.map((flightDeal) => {
+          const searchParams = new URLSearchParams({
+            travelType: flightDeal.travelType,
+            ticketCategory: flightDeal.ticketCategory,
+            departureLocation: flightDeal.departureLocation,
+            destinationLocation: flightDeal.destinationLocation,
+          });
 
-            <CardContent>
-              <div className="flex items-end gap-0.5">
-                <p className="text-2xl font-black leading-6">${flight.price}</p>
-                <p className="text-sm text-muted-foreground">onwards</p>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
+          return (
+            <Link
+              key={flightDeal.id}
+              href={`/travel/book-flight?${searchParams.toString()}`}
+            >
+              <Card className="gap-4">
+                <CardHeader>
+                  <CardTitle>{flightDeal.title}</CardTitle>
+                  <CardDescription className="capitalize">
+                    {flightDeal.ticketCategory
+                      .split("_")
+                      .join(" ")
+                      .toLowerCase()}
+                    &nbsp; &middot; &nbsp;
+                    {flightDeal.travelType.split("_").join(" ").toLowerCase()}
+                  </CardDescription>
+                </CardHeader>
+
+                <CardContent>
+                  <div className="flex items-end gap-0.5">
+                    <p className="text-2xl font-black leading-6">
+                      ${flightDeal.price}
+                    </p>
+                    <p className="text-sm text-muted-foreground">onwards</p>
+                  </div>
+                </CardContent>
+              </Card>
+            </Link>
+          );
+        })}
       </div>
     </section>
   );

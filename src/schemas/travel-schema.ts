@@ -1,3 +1,4 @@
+import { m } from "motion/react";
 import { z } from "zod";
 
 export enum TravelTypeEnum {
@@ -15,9 +16,9 @@ export enum TicketCategoryEnum {
 export const travelHeroFormSchema = z.object({
   travelType: z.string().nonempty(),
   passengers: z.object({
-    adult: z.number().min(1),
+    adults: z.number().min(1),
     children: z.number().min(0),
-    infant: z.number().min(0),
+    infants: z.number().min(0),
   }),
   ticketCategory: z.string().nonempty(),
   departureLocation: z.string().nonempty(),
@@ -29,3 +30,37 @@ export const travelHeroFormSchema = z.object({
 });
 
 export type TravelHeroFormValues = z.infer<typeof travelHeroFormSchema>;
+
+export const flightBookingFormSchema = z.object({
+  firstName: z.string(),
+  lastName: z.string(),
+  phone: z.string(),
+  email: z.string(),
+  travelType: z.string(),
+  ticketCategory: z.string(),
+  departureLocation: z.string(),
+  destinationLocation: z.string(),
+  departureDate: z.date().nullable(),
+  returnDate: z.date().nullable(),
+  passengers: z.object({
+    adults: z
+      .object({
+        fullName: z.string(),
+      })
+      .array(),
+    children: z
+      .object({
+        fullName: z.string(),
+      })
+      .array(),
+    infants: z
+      .object({
+        fullName: z.string(),
+      })
+      .array(),
+  }),
+  notes: z.string(),
+  hasAgreed: z.boolean(),
+});
+
+export type FlightBookingFormValues = z.infer<typeof flightBookingFormSchema>;

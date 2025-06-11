@@ -12,6 +12,7 @@ import {
 import React from "react";
 import { format } from "date-fns";
 import { useForm } from "react-hook-form";
+import { useRouter } from "next/navigation";
 import { DateRange } from "react-day-picker";
 import { zodResolver } from "@hookform/resolvers/zod";
 
@@ -50,15 +51,17 @@ import { travelFlightOptions } from "@/constants/travel/travel-flight-options";
 import { ticketCategoryOptions } from "@/constants/travel/ticket-category-options";
 
 export function TravelHeroForm() {
+  const router = useRouter();
+
   const form = useForm<TravelHeroFormValues>({
     resolver: zodResolver(travelHeroFormSchema),
     defaultValues: {
       travelType: TravelTypeEnum.ONE_WAY,
       ticketCategory: TicketCategoryEnum.ECONOMY,
       passengers: {
-        adult: 1,
+        adults: 1,
         children: 0,
-        infant: 0,
+        infants: 0,
       },
       departureLocation: "",
       destinationLocation: "",
@@ -67,6 +70,7 @@ export function TravelHeroForm() {
 
   function handleFormSubmit(formValues: TravelHeroFormValues) {
     console.log(formValues);
+    router.push("/travel/book-flight");
   }
 
   return (
@@ -91,7 +95,7 @@ export function TravelHeroForm() {
                   <FormControl>
                     <SelectTrigger
                       size="sm"
-                      className="border-none shadow-none hover:bg-accent underline"
+                      className="border-none shadow-none bg-transparent dark:bg-transparent hover:bg-accent dark:hover:bg-accent/50 hover:text-accent-foreground underline"
                     >
                       <SelectValue placeholder="Select" />
                     </SelectTrigger>
@@ -123,9 +127,9 @@ export function TravelHeroForm() {
                         variant="ghost"
                         className="font-normal underline"
                       >
-                        {field.value.adult +
+                        {field.value.adults +
                           field.value.children +
-                          field.value.infant}{" "}
+                          field.value.infants}{" "}
                         traveler
                         <ChevronDownIcon className="text-muted-foreground/50" />
                       </Button>
@@ -136,29 +140,34 @@ export function TravelHeroForm() {
                     className="w-[300px] flex flex-col gap-3"
                   >
                     <div className="flex items-center justify-between">
-                      <p>Adults</p>
+                      <div>
+                        <p className="font-medium">Adults</p>
+                        <p className="text-sm text-muted-foreground">
+                          (over 11 years)
+                        </p>
+                      </div>
                       <div className="flex items-center gap-4">
                         <Button
                           size="icon"
                           variant="outline"
-                          disabled={field.value.adult <= 1}
+                          disabled={field.value.adults <= 1}
                           onClick={() => {
                             field.onChange({
                               ...field.value,
-                              adult: field.value.adult - 1,
+                              adult: field.value.adults - 1,
                             });
                           }}
                         >
                           <MinusIcon />
                         </Button>
-                        <p>{field.value.adult}</p>
+                        <p>{field.value.adults}</p>
                         <Button
                           size="icon"
                           variant="outline"
                           onClick={() => {
                             field.onChange({
                               ...field.value,
-                              adult: field.value.adult + 1,
+                              adult: field.value.adults + 1,
                             });
                           }}
                         >
@@ -168,7 +177,12 @@ export function TravelHeroForm() {
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <p>Children</p>
+                      <div>
+                        <p className="font-medium">Children</p>
+                        <p className="text-sm text-muted-foreground">
+                          (2 - 11 years)
+                        </p>
+                      </div>
                       <div className="flex items-center gap-4">
                         <Button
                           size="icon"
@@ -200,29 +214,34 @@ export function TravelHeroForm() {
                     </div>
 
                     <div className="flex items-center justify-between">
-                      <p>Infants</p>
+                      <div>
+                        <p className="font-medium">Infants</p>
+                        <p className="text-sm text-muted-foreground">
+                          (under 2 years)
+                        </p>
+                      </div>
                       <div className="flex items-center gap-4">
                         <Button
                           size="icon"
                           variant="outline"
-                          disabled={field.value.infant <= 0}
+                          disabled={field.value.infants <= 0}
                           onClick={() => {
                             field.onChange({
                               ...field.value,
-                              infant: field.value.infant - 1,
+                              infant: field.value.infants - 1,
                             });
                           }}
                         >
                           <MinusIcon />
                         </Button>
-                        <p>{field.value.infant}</p>
+                        <p>{field.value.infants}</p>
                         <Button
                           size="icon"
                           variant="outline"
                           onClick={() => {
                             field.onChange({
                               ...field.value,
-                              infant: field.value.infant + 1,
+                              infant: field.value.infants + 1,
                             });
                           }}
                         >
@@ -248,7 +267,7 @@ export function TravelHeroForm() {
                   <FormControl>
                     <SelectTrigger
                       size="sm"
-                      className="border-none shadow-none hover:bg-accent underline"
+                      className="border-none shadow-none bg-transparent dark:bg-transparent hover:bg-accent dark:hover:bg-accent/50 hover:text-accent-foreground underline"
                     >
                       <SelectValue placeholder="Select" />
                     </SelectTrigger>

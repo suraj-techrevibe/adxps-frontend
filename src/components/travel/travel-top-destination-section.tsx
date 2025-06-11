@@ -3,8 +3,10 @@ import React from "react";
 import {
   Card,
   CardContent,
+  CardDescription,
   CardFooter,
   CardHeader,
+  CardTitle,
 } from "@/components/ui/card";
 import {
   Carousel,
@@ -42,22 +44,20 @@ export function TravelTopDestinationSection() {
               className="sm:basis-1/2 lg:basis-1/3 pl-6"
             >
               <Card className="pt-0 gap-4">
-                <CardHeader className="p-0">
-                  <Avatar className="w-full h-48 rounded-none rounded-t-xl">
-                    <AvatarImage src={destination.imageUrl} />
-                    <AvatarFallback className="rounded-none text-3xl font-bold bg-accent/50">
-                      {getInitials(destination.title)}
-                    </AvatarFallback>
-                  </Avatar>
-                </CardHeader>
+                <Avatar className="w-full h-48 rounded-none rounded-t-xl">
+                  <AvatarImage src={destination.imageUrl} />
+                  <AvatarFallback className="rounded-none text-3xl font-bold bg-accent">
+                    {getInitials(destination.title)}
+                  </AvatarFallback>
+                </Avatar>
 
-                <CardContent>
-                  <p className="font-semibold">{destination.title}</p>
-                  <p className="text-sm text-muted-foreground">
-                    ${destination.price}/person &middot; {destination.totalDays}{" "}
-                    days
-                  </p>
-                </CardContent>
+                <CardHeader>
+                  <CardTitle>{destination.title}</CardTitle>
+                  <CardDescription>
+                    ${destination.price}/person &middot; {destination.totalDays}
+                    &nbsp;days
+                  </CardDescription>
+                </CardHeader>
 
                 <CardFooter>
                   <Button className="w-full">Book now</Button>

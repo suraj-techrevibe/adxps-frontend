@@ -1,0 +1,197 @@
+"use client";
+
+import { useForm } from "react-hook-form";
+import React, { useState, useEffect } from "react";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
+
+import {
+  packageBookingFormSchema,
+  PackageBookingFormValues,
+} from "@/schemas/travel-schema";
+import { Form } from "@/components/ui/form";
+import { Button } from "@/components/ui/button";
+import { Icons } from "@/components/shared/icons";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
+import { travelFlightOptions } from "@/constants/travel/travel-flight-options";
+import { PackageBookingFirstForm } from "@/components/travel/package-booking-first-form";
+import { PackageBookingThirdForm } from "@/components/travel/package-booking-third-form";
+import { PackageBookingSecondForm } from "@/components/travel/package-booking-second-form";
+
+type PackageBookingFormProps = {
+  searchOptions: {
+    packageName?: string;
+    duration?: string;
+    destinationLocation?: string;
+  };
+};
+
+export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
+  const [activeTab, setActiveTab] = useState<string>("first");
+  //   const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
+  const [isFormSubmitting, setIsFormSubmitting] = useState<boolean>(false);
+
+  const form = useForm<PackageBookingFormValues>({
+    mode: "onSubmit",
+    resolver: zodResolver(packageBookingFormSchema),
+    defaultValues: {
+      firstName: "",
+      lastName: "",
+      phone: "",
+      email: "",
+      address: "",
+      packageName: "",
+      duration: "",
+      destinationLocation: "",
+      departureDate: null,
+      passengers: {
+        adults: [],
+        children: [],
+        infants: [],
+      },
+      includeAirportPickup: "",
+      includeHotelBooking: "",
+      notes: "",
+      hasAgreed: false,
+    },
+  });
+
+  async function handleBookFlight() {
+    const formValues = form.getValues();
+    console.log(formValues);
+  }
+
+  function handleBackButton() {
+    switch (activeTab) {
+      case "second":
+        setActiveTab("first");
+        break;
+
+      case "third":
+        setActiveTab("second");
+        break;
+
+      default:
+        break;
+    }
+  }
+
+  async function handleNextButton() {
+    switch (activeTab) {
+      case "first":
+        const isFirstFormValid = await form.trigger([
+          "firstName",
+          "lastName",
+          "phone",
+          "email",
+          "address",
+        ]);
+        if (isFirstFormValid) {
+          setActiveTab("second");
+        }
+        break;
+
+      case "second":
+        const isSecondFormValid = await form.trigger([
+          "packageName",
+          "duration",
+          "destinationLocation",
+          "departureDate",
+          "passengers",
+        ]);
+        if (isSecondFormValid) {
+          setActiveTab("third");
+        }
+        break;
+
+      case "third":
+        const isThirdFromValid = await form.trigger([
+          "includeAirportPickup",
+          "includeHotelBooking",
+          "notes",
+          "hasAgreed",
+        ]);
+        if (isThirdFromValid) {
+          handleBookFlight();
+        }
+        break;
+
+      default:
+        break;
+    }
+  }
+
+  useEffect(() => {
+    if (searchOptions.packageName) {
+      form.setValue("packageName", searchOptions.packageName);
+    }
+
+    if (searchOptions.duration && !isNaN(Number(searchOptions.duration))) {
+      form.setValue("duration", searchOptions.duration);
+    }
+
+    if (
+      searchOptions.destinationLocation &&
+      travelFlightOptions.find(
+        (option) => option.code === searchOptions.destinationLocation
+      )
+    ) {
+      form.setValue("destinationLocation", searchOptions.destinationLocation);
+    }
+  }, [searchOptions]);
+
+  return (
+    <Form {...form}>
+      <form className="flex flex-col gap-6">
+        <div>
+          <h2 className="text-2xl font-bold">Book Package</h2>
+          <p className="text-sm text-muted-foreground">
+            Please provide your details to proceed with booking your trip.
+          </p>
+        </div>
+
+        <Tabs value={activeTab} className="w-full">
+          <TabsContent value="first">
+            <PackageBookingFirstForm />
+          </TabsContent>
+
+          <TabsContent value="second">
+            <PackageBookingSecondForm />
+          </TabsContent>
+
+          <TabsContent value="third">
+            <PackageBookingThirdForm />
+          </TabsContent>
+        </Tabs>
+
+        <div className="flex justify-between">
+          <Button
+            type="button"
+            variant="outline"
+            disabled={activeTab === "first" || isFormSubmitting}
+            onClick={handleBackButton}
+            className="w-24"
+          >
+            <ChevronLeftIcon className="w-4 h-4" />
+            Back
+          </Button>
+          <Button
+            type="button"
+            disabled={isFormSubmitting}
+            onClick={handleNextButton}
+            className="w-24"
+          >
+            {isFormSubmitting ? (
+              <Icons.spinner className="w-4 h-4 animate-spin" />
+            ) : (
+              <>
+                {activeTab === "third" ? "Submit" : "Next"}
+                <ChevronRightIcon className="w-4 h-4" />
+              </>
+            )}
+          </Button>
+        </div>
+      </form>
+    </Form>
+  );
+}

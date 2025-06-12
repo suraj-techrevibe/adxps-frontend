@@ -1,0 +1,31 @@
+import React from "react";
+import Image from "next/image";
+
+import { PackageBookingForm } from "@/components/travel/package-booking-form";
+
+type BookPackageFormPageProps = {
+  searchParams: Promise<{
+    packageName?: string;
+    duration?: string;
+    destinationLocation?: string;
+  }>;
+};
+
+export default async function BookPackageFormPage({
+  searchParams,
+}: BookPackageFormPageProps) {
+  const searchOptions = await searchParams;
+
+  return (
+    <main className="w-full max-w-[80rem] mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-2 gap-12">
+      <Image
+        src="/images/travel/book-package/cover.jpg"
+        alt="cover"
+        width={500}
+        height={500}
+        className="w-full h-auto rounded-3xl hidden lg:inline border border-border shadow aspect-[3/4] object-cover"
+      />
+      <PackageBookingForm searchOptions={searchOptions} />
+    </main>
+  );
+}

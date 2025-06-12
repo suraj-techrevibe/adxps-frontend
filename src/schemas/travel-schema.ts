@@ -163,3 +163,40 @@ export const flightBookingFormSchema = z
   });
 
 export type FlightBookingFormValues = z.infer<typeof flightBookingFormSchema>;
+
+export const packageBookingFormSchema = z.object({
+  firstName: z.string(),
+  lastName: z.string(),
+  phone: z.string(),
+  email: z.string(),
+  address: z.string(),
+
+  packageName: z.string(),
+  duration: z.string(),
+  destinationLocation: z.string(),
+  departureDate: z.date().nullable(),
+  passengers: z.object({
+    adults: z
+      .object({
+        fullName: z.string(),
+      })
+      .array(),
+    children: z
+      .object({
+        fullName: z.string(),
+      })
+      .array(),
+    infants: z
+      .object({
+        fullName: z.string(),
+      })
+      .array(),
+  }),
+
+  includeAirportPickup: z.string(),
+  includeHotelBooking: z.string(),
+  notes: z.string(),
+  hasAgreed: z.boolean(),
+});
+
+export type PackageBookingFormValues = z.infer<typeof packageBookingFormSchema>;

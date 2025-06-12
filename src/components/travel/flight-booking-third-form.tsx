@@ -50,7 +50,7 @@ export function FlightBookingThirdForm() {
     <div className="grid grid-cols-1 gap-4">
       <div className="space-y-2">
         <div className="flex flex-col gap-0.5">
-          <FormLabel>Total Adults</FormLabel>
+          <FormLabel>Total adults</FormLabel>
           <FormDescription>
             List all other adults excluding yourself
           </FormDescription>
@@ -101,7 +101,7 @@ export function FlightBookingThirdForm() {
 
       <div className="space-y-2">
         <div className="flex flex-col gap-0.5">
-          <FormLabel>Total Children</FormLabel>
+          <FormLabel>Total children</FormLabel>
           <FormDescription>
             List children aged 2–11, if there are any
           </FormDescription>
@@ -152,7 +152,7 @@ export function FlightBookingThirdForm() {
 
       <div className="space-y-2">
         <div className="flex flex-col gap-0.5">
-          <FormLabel>Total Infants</FormLabel>
+          <FormLabel>Total infants</FormLabel>
           <FormDescription>
             List infants aged under 2 years, if there are any
           </FormDescription>
@@ -206,7 +206,7 @@ export function FlightBookingThirdForm() {
         control={form.control}
         render={({ field }) => (
           <FormItem>
-            <FormLabel>Notes:</FormLabel>
+            <FormLabel>Notes</FormLabel>
             <FormControl>
               <Textarea
                 placeholder="Enter notes"

@@ -17,6 +17,13 @@ import { DateRange } from "react-day-picker";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormMessage,
+} from "@/components/ui/form";
+import {
   Select,
   SelectContent,
   SelectItem,
@@ -46,13 +53,6 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { travelTypeOptions } from "@/constants/travel/travel-type-options";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormMessage,
-} from "@/components/ui/form";
 import { travelFlightOptions } from "@/constants/travel/travel-flight-options";
 import { ticketCategoryOptions } from "@/constants/travel/ticket-category-options";
 
@@ -88,9 +88,10 @@ export function TravelHeroForm() {
       departureLocation: formValues.departureLocation,
       destinationLocation: formValues.destinationLocation,
       departureDate: formValues.date.from!.toDateString(),
-      ...(!!formValues.date.to && {
-        returnDate: formValues.date.to.toDateString(),
-      }),
+      ...(formValues.travelType === TravelTypeEnum.TWO_WAY &&
+        !!formValues.date.to && {
+          returnDate: formValues.date.to.toDateString(),
+        }),
     });
     const queryString = searchParams.toString();
     router.push(`/travel/book-flight?${queryString}`);

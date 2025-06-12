@@ -107,7 +107,7 @@ export function FlightBookingSecondForm() {
         name="departureLocation"
         render={({ field }) => (
           <FormItem className="w-full">
-            <FormLabel>Departure Location</FormLabel>
+            <FormLabel>Departure location</FormLabel>
             <Popover>
               <PopoverTrigger asChild>
                 <FormControl>
@@ -180,7 +180,7 @@ export function FlightBookingSecondForm() {
         name="destinationLocation"
         render={({ field }) => (
           <FormItem className="w-full">
-            <FormLabel>Destination Location</FormLabel>
+            <FormLabel>Destination location</FormLabel>
             <Popover>
               <PopoverTrigger asChild>
                 <FormControl>

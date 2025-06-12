@@ -5,20 +5,20 @@ import React, { useState, useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 
-import { Form } from "@/components/ui/form";
 import {
   flightBookingFormSchema,
   FlightBookingFormValues,
   TicketCategoryEnum,
   TravelTypeEnum,
 } from "@/schemas/travel-schema";
+import { Form } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/components/shared/icons";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
+import { travelFlightOptions } from "@/constants/travel/travel-flight-options";
 import { FlightBookingFirstForm } from "@/components/travel/flight-booking-first-form";
 import { FlightBookingThirdForm } from "@/components/travel/flight-booking-third-form";
 import { FlightBookingSecondForm } from "@/components/travel/flight-booking-second-form";
-import { travelFlightOptions } from "@/constants/travel/travel-flight-options";
 
 type FlightBookingFormProps = {
   searchOptions: {
@@ -36,7 +36,7 @@ type FlightBookingFormProps = {
 
 export function FlightBookingForm({ searchOptions }: FlightBookingFormProps) {
   const [activeTab, setActiveTab] = useState<string>("first");
-  const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
+  // const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
   const [isFormSubmitting, setIsFormSubmitting] = useState<boolean>(false);
 
   const form = useForm<FlightBookingFormValues>({
@@ -212,7 +212,7 @@ export function FlightBookingForm({ searchOptions }: FlightBookingFormProps) {
         <div>
           <h2 className="text-2xl font-bold">Book Flight</h2>
           <p className="text-sm text-muted-foreground">
-            Enter your travel details to book your flight.
+            Please enter your travel information to proceed with flight booking.
           </p>
         </div>
 

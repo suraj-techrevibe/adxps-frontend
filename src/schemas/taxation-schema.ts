@@ -456,6 +456,7 @@ export type TaxFiling = {
   paymentDoc: string;
   notes: string | null;
   hasAgreed: boolean;
+  referenceNumber: string;
 };
 
 export type TaxFilingCreatePayload = {
@@ -578,6 +579,7 @@ export type TaxExpertBooking = {
   state: string;
   notes: string | null;
   hasAgreed: boolean;
+  referenceNumber: string;
 };
 
 export type TaxExpertBookingCreatePayload = {

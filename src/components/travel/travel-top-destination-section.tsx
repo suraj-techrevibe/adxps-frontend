@@ -1,8 +1,8 @@
 import React from "react";
+import Link from "next/link";
 
 import {
   Card,
-  CardContent,
   CardDescription,
   CardFooter,
   CardHeader,
@@ -45,7 +45,7 @@ export function TravelTopDestinationSection() {
             >
               <Card className="pt-0 gap-4">
                 <Avatar className="w-full h-48 rounded-none rounded-t-xl">
-                  <AvatarImage src={destination.imageUrl} />
+                  <AvatarImage src={destination.cover} />
                   <AvatarFallback className="rounded-none text-3xl font-bold bg-accent">
                     {getInitials(destination.title)}
                   </AvatarFallback>
@@ -54,13 +54,23 @@ export function TravelTopDestinationSection() {
                 <CardHeader>
                   <CardTitle>{destination.title}</CardTitle>
                   <CardDescription>
-                    ${destination.price}/person &middot; {destination.totalDays}
+                    ${destination.price} onwards &middot; {destination.duration}
                     &nbsp;days
                   </CardDescription>
                 </CardHeader>
 
-                <CardFooter>
-                  <Button className="w-full">Book now</Button>
+                <CardFooter className="flex gap-2">
+                  <Link href="/travel/book-package" className="flex-1">
+                    <Button className="w-full">Book now</Button>
+                  </Link>
+                  <Link
+                    href={`/travel/packages/${destination.slug}`}
+                    className="flex-1"
+                  >
+                    <Button variant="outline" className="w-full">
+                      View Details
+                    </Button>
+                  </Link>
                 </CardFooter>
               </Card>
             </CarouselItem>

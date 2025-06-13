@@ -1,0 +1,191 @@
+import React from "react";
+import Link from "next/link";
+import Image from "next/image";
+
+import { cn } from "@/lib/utils";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import { Button } from "@/components/ui/button";
+import { getInitials } from "@/helpers/getInitials";
+import { Separator } from "@/components/ui/separator";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
+import { travelTopDestinations } from "@/constants/travel/travel-top-destinations";
+
+type PackageDetailPageProps = {
+  params: Promise<{
+    packageId: string;
+  }>;
+};
+
+export default async function PackageDetailPage({
+  params,
+}: PackageDetailPageProps) {
+  const { packageId } = await params;
+  const packageInfo = travelTopDestinations.find(
+    (option) => option.slug === packageId
+  );
+
+  const packageTabs = [
+    "overview",
+    "outline",
+    "included",
+    "excluded",
+    "gallery",
+  ];
+
+  if (!packageInfo) {
+    return <div>Package Not Found</div>;
+  }
+
+  return (
+    <main className="w-full max-w-[80rem] mx-auto px-6 py-12 grid grid-cols-1 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <Avatar className="w-full h-72 sm:h-96 rounded-xl">
+          <AvatarImage src={packageInfo.cover} className="object-cover" />
+          <AvatarFallback className="rounded-none text-3xl font-bold bg-accent">
+            {getInitials(packageInfo.title)}
+          </AvatarFallback>
+        </Avatar>
+
+        <div className="flex flex-col gap-3 w-full items-start">
+          <div>
+            <h1 className="text-2xl sm:text-3xl font-extrabold">
+              {packageInfo.title}
+            </h1>
+
+            <p>{packageInfo.subtitle}</p>
+          </div>
+
+          <Separator />
+
+          <div className="w-full space-y-0.5">
+            <div className="grid grid-cols-2 gap-2">
+              <p className="font-semibold">Location:</p>
+              <p>{packageInfo.location}</p>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <p className="font-semibold">Price:</p>
+              <p>${packageInfo.price} onwards</p>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              <p className="font-semibold">Duration:</p>
+              <p>{packageInfo.duration} days</p>
+            </div>
+          </div>
+
+          <Separator />
+
+          <div className="flex gap-2">
+            <Link href="/travel/book-package">
+              <Button>Book now</Button>
+            </Link>
+            <Link href="/travel#contact">
+              <Button variant="outline">Contact us</Button>
+            </Link>
+          </div>
+        </div>
+      </div>
+
+      <Tabs defaultValue="overview" className="w-full">
+        <TabsList className="w-full overflow-x-auto hide-scrollbar justify-start rounded-none border-b bg-transparent p-0">
+          {packageTabs.map((item) => {
+            return (
+              <TabsTrigger
+                key={item}
+                value={item}
+                className="relative h-9 rounded-none border-b-2 border-b-transparent bg-transparent px-12 pb-3 pt-2 font-semibold text-muted-foreground shadow-none transition-none data-[state=active]:border-b-primary data-[state=active]:text-foreground data-[state=active]:shadow-none capitalize"
+              >
+                {item}
+              </TabsTrigger>
+            );
+          })}
+        </TabsList>
+
+        <TabsContent value="overview">
+          <p>{packageInfo.overview}</p>
+        </TabsContent>
+
+        <TabsContent value="outline">
+          <Accordion
+            type="single"
+            collapsible
+            className="border-b border-border"
+          >
+            {packageInfo.itineraries.map((itinerary) => {
+              return (
+                <AccordionItem key={itinerary.title} value={itinerary.title}>
+                  <AccordionTrigger>
+                    <div className="flex gap-1">
+                      <p>Day {itinerary.day.toString().padStart(2, "0")} :</p>
+                      <p>{itinerary.title}</p>
+                    </div>
+                  </AccordionTrigger>
+                  <AccordionContent>{itinerary.desription}</AccordionContent>
+                </AccordionItem>
+              );
+            })}
+          </Accordion>
+        </TabsContent>
+
+        <TabsContent value="included">
+          <div className="flex flex-col gap-2">
+            <p>
+              This section outlines all the services provided as part of your
+              booked package. Review the list below to see everything included
+              in your package—ensuring a seamless and enjoyable journey from
+              start to finish.
+            </p>
+            <ul className="list-disc grid grid-cols-1">
+              {packageInfo.includedServices.map((service, index) => {
+                return <li key={index}>{service}</li>;
+              })}
+            </ul>
+          </div>
+        </TabsContent>
+
+        <TabsContent value="excluded">
+          <div className="flex flex-col gap-2">
+            <p>
+              The following services are not included in your booked package.
+              These may require additional payment or personal arrangements.
+              Please review this section carefully to ensure you’re aware of any
+              responsibilities or optional extras not covered in the package,
+              such as personal expenses, travel insurance, or activities outside
+              the itinerary.
+            </p>
+            <ul className="list-disc grid grid-cols-1">
+              {packageInfo.excludedServices.map((service, index) => {
+                return <li key={index}>{service}</li>;
+              })}
+            </ul>
+          </div>
+        </TabsContent>
+
+        <TabsContent value="gallery">
+          <div className="flex flex-col sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {packageInfo.galleryImages.map((galleryImage, index) => {
+              return (
+                <Image
+                  key={index}
+                  alt="gallery"
+                  src={galleryImage}
+                  width={720}
+                  height={720}
+                  className={cn(
+                    "w-full h-full object-cover rounded-xl",
+                    index === 0 && "lg:col-span-2 lg:row-span-2"
+                  )}
+                />
+              );
+            })}
+          </div>
+        </TabsContent>
+      </Tabs>
+    </main>
+  );
+}

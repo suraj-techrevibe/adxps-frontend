@@ -70,7 +70,7 @@ export function PackageBookingSecondForm() {
 
       <FormField
         control={form.control}
-        name="destinationLocation"
+        name="duration"
         render={({ field }) => (
           <FormItem className="w-full">
             <FormLabel>Duration</FormLabel>

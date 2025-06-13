@@ -5,6 +5,7 @@ import { useFormContext } from "react-hook-form";
 
 import {
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -87,6 +88,9 @@ export function PackageBookingFirstForm() {
             <FormControl>
               <Input placeholder="Enter address" {...field} />
             </FormControl>
+            <FormDescription>
+              Provide your current address to set the starting location.
+            </FormDescription>
             <FormMessage />
           </FormItem>
         )}

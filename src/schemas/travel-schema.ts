@@ -164,39 +164,110 @@ export const flightBookingFormSchema = z
 
 export type FlightBookingFormValues = z.infer<typeof flightBookingFormSchema>;
 
-export const packageBookingFormSchema = z.object({
-  firstName: z.string(),
-  lastName: z.string(),
-  phone: z.string(),
-  email: z.string(),
-  address: z.string(),
-
-  packageName: z.string(),
-  duration: z.string(),
-  destinationLocation: z.string(),
-  departureDate: z.date().nullable(),
-  passengers: z.object({
-    adults: z
-      .object({
-        fullName: z.string(),
+export const packageBookingFormSchema = z
+  .object({
+    firstName: z
+      .string()
+      .nonempty({
+        message: "Please enter first name.",
       })
-      .array(),
-    children: z
-      .object({
-        fullName: z.string(),
+      .min(2, {
+        message: "First name must be at least 2 characters long.",
+      }),
+    lastName: z
+      .string()
+      .nonempty({
+        message: "Please enter last name.",
       })
-      .array(),
-    infants: z
-      .object({
-        fullName: z.string(),
+      .min(2, {
+        message: "Last name must be at least 2 characters long.",
+      }),
+    phone: z
+      .string()
+      .nonempty({
+        message: "Please enter phone number.",
       })
-      .array(),
-  }),
-
-  includeAirportPickup: z.string(),
-  includeHotelBooking: z.string(),
-  notes: z.string(),
-  hasAgreed: z.boolean(),
-});
+      .regex(/^(?:\+?61|0)4\d{8}$/, {
+        message: "Please enter a valid phone number.",
+      }),
+    email: z
+      .string()
+      .nonempty({
+        message: "Please enter email address.",
+      })
+      .email({
+        message: "Please enter a valid email address.",
+      }),
+    address: z
+      .string()
+      .nonempty({
+        message: "Please enter address.",
+      })
+      .min(2, {
+        message: "Address must be at least 2 characters long.",
+      }),
+    packageName: z
+      .string()
+      .nonempty({
+        message: "Please enter package name.",
+      })
+      .min(2, {
+        message: "Package name must be at least 2 characters long.",
+      }),
+    duration: z.string().nonempty({
+      message: "Please enter duration.",
+    }),
+    destinationLocation: z
+      .string()
+      .nonempty({
+        message: "Please enter destination location.",
+      })
+      .min(2, {
+        message: "Destination Location must be at least 2 characters long.",
+      }),
+    departureDate: z.date().nullable(),
+    passengers: z.object({
+      adults: z
+        .object({
+          fullName: z.string().nonempty({
+            message: "Please enter full name.",
+          }),
+        })
+        .array(),
+      children: z
+        .object({
+          fullName: z.string().nonempty({
+            message: "Please enter full name.",
+          }),
+        })
+        .array(),
+      infants: z
+        .object({
+          fullName: z.string().nonempty({
+            message: "Please enter full name.",
+          }),
+        })
+        .array(),
+    }),
+    includeAirportPickup: z.string().nonempty({
+      message: "Please select an option.",
+    }),
+    includeHotelBooking: z.string().nonempty({
+      message: "Please select an option.",
+    }),
+    notes: z.string().optional(),
+    hasAgreed: z.boolean().refine((value) => value, {
+      message: "Please provide your consent to proceed.",
+    }),
+  })
+  .superRefine((values, ctx) => {
+    if (!values.departureDate) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Please select a date.",
+        path: ["departureDate"],
+      });
+    }
+  });
 
 export type PackageBookingFormValues = z.infer<typeof packageBookingFormSchema>;

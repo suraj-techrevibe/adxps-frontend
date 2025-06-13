@@ -130,12 +130,7 @@ export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
       form.setValue("duration", searchOptions.duration);
     }
 
-    if (
-      searchOptions.destinationLocation &&
-      travelFlightOptions.find(
-        (option) => option.code === searchOptions.destinationLocation
-      )
-    ) {
+    if (searchOptions.destinationLocation) {
       form.setValue("destinationLocation", searchOptions.destinationLocation);
     }
   }, [searchOptions]);

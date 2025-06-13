@@ -38,43 +38,54 @@ export function TravelTopDestinationSection() {
 
       <Carousel className="w-full">
         <CarouselContent className="-ml-6">
-          {travelTopDestinations.map((destination) => (
-            <CarouselItem
-              key={destination.id}
-              className="sm:basis-1/2 lg:basis-1/3 pl-6"
-            >
-              <Card className="pt-0 gap-4">
-                <Avatar className="w-full h-48 rounded-none rounded-t-xl">
-                  <AvatarImage src={destination.cover} />
-                  <AvatarFallback className="rounded-none text-3xl font-bold bg-accent">
-                    {getInitials(destination.title)}
-                  </AvatarFallback>
-                </Avatar>
+          {travelTopDestinations.map((option) => {
+            const searchParams = new URLSearchParams({
+              packageName: option.title,
+              duration: option.duration.toString(),
+              destinationLocation: option.location,
+            });
 
-                <CardHeader>
-                  <CardTitle>{destination.title}</CardTitle>
-                  <CardDescription>
-                    ${destination.price} onwards &middot; {destination.duration}
-                    &nbsp;days
-                  </CardDescription>
-                </CardHeader>
+            return (
+              <CarouselItem
+                key={option.id}
+                className="sm:basis-1/2 lg:basis-1/3 pl-6"
+              >
+                <Card className="pt-0 gap-4">
+                  <Avatar className="w-full h-48 rounded-none rounded-t-xl">
+                    <AvatarImage src={option.cover} />
+                    <AvatarFallback className="rounded-none text-3xl font-bold bg-accent">
+                      {getInitials(option.title)}
+                    </AvatarFallback>
+                  </Avatar>
 
-                <CardFooter className="flex gap-2">
-                  <Link href="/travel/book-package" className="flex-1">
-                    <Button className="w-full">Book now</Button>
-                  </Link>
-                  <Link
-                    href={`/travel/packages/${destination.slug}`}
-                    className="flex-1"
-                  >
-                    <Button variant="outline" className="w-full">
-                      View Details
-                    </Button>
-                  </Link>
-                </CardFooter>
-              </Card>
-            </CarouselItem>
-          ))}
+                  <CardHeader>
+                    <CardTitle>{option.title}</CardTitle>
+                    <CardDescription>
+                      ${option.price} onwards &middot; {option.duration}
+                      &nbsp;days
+                    </CardDescription>
+                  </CardHeader>
+
+                  <CardFooter className="flex gap-2">
+                    <Link
+                      href={`/travel/book-package?${searchParams.toString()}`}
+                      className="flex-1"
+                    >
+                      <Button className="w-full">Book now</Button>
+                    </Link>
+                    <Link
+                      href={`/travel/packages/${option.slug}`}
+                      className="flex-1"
+                    >
+                      <Button variant="outline" className="w-full">
+                        View Details
+                      </Button>
+                    </Link>
+                  </CardFooter>
+                </Card>
+              </CarouselItem>
+            );
+          })}
         </CarouselContent>
 
         <div className="w-full flex gap-4 items-center justify-center mt-6">

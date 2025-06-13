@@ -30,6 +30,10 @@ export default async function PackageDetailPage({
     (option) => option.slug === packageId
   );
 
+  if (!packageInfo) {
+    return <div>Package Not Found</div>;
+  }
+
   const packageTabs = [
     "overview",
     "outline",
@@ -38,9 +42,11 @@ export default async function PackageDetailPage({
     "gallery",
   ];
 
-  if (!packageInfo) {
-    return <div>Package Not Found</div>;
-  }
+  const searchParams = new URLSearchParams({
+    packageName: packageInfo.title,
+    duration: packageInfo.duration.toString(),
+    destinationLocation: packageInfo.location,
+  });
 
   return (
     <main className="w-full max-w-[80rem] mx-auto px-6 py-12 grid grid-cols-1 gap-6">
@@ -81,7 +87,7 @@ export default async function PackageDetailPage({
           <Separator />
 
           <div className="flex gap-2">
-            <Link href="/travel/book-package">
+            <Link href={`/travel/book-package?${searchParams.toString()}`}>
               <Button>Book now</Button>
             </Link>
             <Link href="/travel#contact">

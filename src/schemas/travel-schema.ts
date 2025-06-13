@@ -164,6 +164,50 @@ export const flightBookingFormSchema = z
 
 export type FlightBookingFormValues = z.infer<typeof flightBookingFormSchema>;
 
+export type FlightBooking = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  phone: string;
+  email: string;
+  travelType: string;
+  ticketCategory: string;
+  departureLocation: string;
+  destinationLocation: string;
+  departureDate: string;
+  returnDate: string;
+  passengers: {
+    adults: string[];
+    children: string[];
+    infants: string[];
+  };
+  notes: string | null;
+  hasAgreed: boolean;
+  createdAt: string;
+  updatedAt: string;
+  referenceNumber: string;
+};
+
+export type FlightBookingCreatePayload = {
+  firstName: string;
+  lastName: string;
+  phone: string;
+  email: string;
+  travelType: string;
+  ticketCategory: string;
+  departureLocation: string;
+  destinationLocation: string;
+  departureDate: string;
+  returnDate: string;
+  passengers: {
+    adults: string[];
+    children: string[];
+    infants: string[];
+  };
+  notes?: string;
+  hasAgreed: boolean;
+};
+
 export const packageBookingFormSchema = z
   .object({
     firstName: z

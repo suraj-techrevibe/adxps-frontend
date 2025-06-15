@@ -127,14 +127,9 @@ export const taxFilingFormSchema = z
         .min(2, {
           message: "City must be at least 2 characters long.",
         }),
-      state: z
-        .string()
-        .nonempty({
-          message: "Please enter state.",
-        })
-        .min(2, {
-          message: "State must be at least 2 characters long.",
-        }),
+      state: z.string().nonempty({
+        message: "Please select a state.",
+      }),
       postalCode: z
         .string()
         .nonempty({
@@ -552,14 +547,9 @@ export const taxExpertBookingFormSchema = z.object({
     .min(2, {
       message: "City must be at least 2 characters long.",
     }),
-  state: z
-    .string()
-    .nonempty({
-      message: "Please enter state.",
-    })
-    .min(2, {
-      message: "State must be at least 2 characters long.",
-    }),
+  state: z.string().nonempty({
+    message: "Please select a state.",
+  }),
   notes: z.string().optional(),
   hasAgreed: z.boolean().refine((value) => value, {
     message: "Please provide your consent to proceed.",

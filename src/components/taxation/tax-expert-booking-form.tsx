@@ -16,6 +16,13 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
   taxExpertBookingFormSchema,
   TaxExpertBookingFormValues,
 } from "@/schemas/taxation-schema";
@@ -34,6 +41,7 @@ import {
 } from "@/components/ui/card";
 import { createTaxExpertBooking } from "@/services/taxation-service";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { australianStateOptions } from "@/constants/shared/australian-state-options";
 
 export function TaxExpertBookingForm() {
   const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
@@ -226,9 +234,25 @@ export function TaxExpertBookingForm() {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel>State</FormLabel>
-                    <FormControl>
-                      <Input placeholder="Enter state" {...field} />
-                    </FormControl>
+                    <Select
+                      onValueChange={field.onChange}
+                      defaultValue={field.value}
+                    >
+                      <FormControl>
+                        <SelectTrigger className="w-full">
+                          <SelectValue placeholder="Select state" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {australianStateOptions.map((option) => {
+                          return (
+                            <SelectItem key={option.value} value={option.value}>
+                              {option.label}
+                            </SelectItem>
+                          );
+                        })}
+                      </SelectContent>
+                    </Select>
                     <FormMessage />
                   </FormItem>
                 )}

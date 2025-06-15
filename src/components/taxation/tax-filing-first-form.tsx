@@ -31,6 +31,7 @@ import { Calendar } from "@/components/ui/calendar";
 import { TaxFilingFormValues } from "@/schemas/taxation-schema";
 import { genderOptions } from "@/constants/shared/gender-options";
 import { salutationOptions } from "@/constants/shared/salutation-options";
+import { australianStateOptions } from "@/constants/shared/australian-state-options";
 
 export function TaxFilingFirstForm() {
   const form = useFormContext<TaxFilingFormValues>();
@@ -236,9 +237,25 @@ export function TaxFilingFirstForm() {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>State</FormLabel>
-                <FormControl>
-                  <Input placeholder="Enter state" {...field} />
-                </FormControl>
+                <Select
+                  onValueChange={field.onChange}
+                  defaultValue={field.value}
+                >
+                  <FormControl>
+                    <SelectTrigger className="w-full">
+                      <SelectValue placeholder="Select state" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    {australianStateOptions.map((option) => {
+                      return (
+                        <SelectItem key={option.value} value={option.value}>
+                          {option.label}
+                        </SelectItem>
+                      );
+                    })}
+                  </SelectContent>
+                </Select>
                 <FormMessage />
               </FormItem>
             )}

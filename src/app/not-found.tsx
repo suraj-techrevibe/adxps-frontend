@@ -14,7 +14,7 @@ export default function NotFoundPage() {
       </div>
 
       <Link href="/">
-        <Button variant="secondary" className="cursor-pointer">
+        <Button variant="outline" className="cursor-pointer">
           Back to Website
         </Button>
       </Link>

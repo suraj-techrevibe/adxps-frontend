@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { AlignRightIcon } from "lucide-react";
 import React, { useEffect, useState } from "react";
+import { AlignRightIcon, ChevronDownIcon } from "lucide-react";
 
 import {
   Sheet,
@@ -15,6 +15,11 @@ import {
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
 import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
+import {
   NavigationMenu,
   NavigationMenuContent,
   NavigationMenuItem,
@@ -23,6 +28,7 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { homeNavLinks } from "@/constants/home/home-nav-links";
 
 export function HomeHeader() {
@@ -132,31 +138,66 @@ export function HomeHeader() {
             </SheetDescription>
           </SheetHeader>
 
-          <div className="flex flex-col justify-center items-center gap-4 h-full">
-            <NavigationMenu className="max-h-max">
-              <NavigationMenuList className="flex-col gap-4">
-                {homeNavLinks.map((item) => {
-                  return (
-                    <NavigationMenuItem key={item.title}>
-                      <Link
-                        href={item.href}
-                        className={cn(
-                          navigationMenuTriggerStyle(),
-                          "text-base h-10 px-5"
-                        )}
-                      >
-                        {item.title}
-                      </Link>
-                    </NavigationMenuItem>
-                  );
-                })}
-              </NavigationMenuList>
-            </NavigationMenu>
+          <ScrollArea className="h-[100dvh] w-full py-12">
+            <div className="flex flex-col gap-4 items-center justify-center">
+              <NavigationMenu className="max-h-max">
+                <NavigationMenuList className="flex flex-col gap-4 items-center">
+                  {homeNavLinks.map((item) => {
+                    if (item.subItems) {
+                      return (
+                        <Collapsible
+                          key={item.title}
+                          className="flex flex-col gap-4"
+                        >
+                          <CollapsibleTrigger asChild>
+                            <div className="flex gap-2 items-center justify-center w-full px-5 py-2">
+                              <p className="font-medium">{item.title}</p>
+                              <ChevronDownIcon className="h-4 w-4" />
+                            </div>
+                          </CollapsibleTrigger>
+                          <CollapsibleContent>
+                            <ul className="flex flex-col gap-4 items-center">
+                              {item.subItems.map((subItem) => (
+                                <li key={subItem.title}>
+                                  <Link
+                                    href={subItem.href}
+                                    className={cn(
+                                      navigationMenuTriggerStyle(),
+                                      "text-base h-10 px-5"
+                                    )}
+                                  >
+                                    {subItem.title}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </CollapsibleContent>
+                        </Collapsible>
+                      );
+                    }
 
-            <Link href="/login">
-              <Button size="lg">Login</Button>
-            </Link>
-          </div>
+                    return (
+                      <NavigationMenuItem key={item.title}>
+                        <Link
+                          href={item.href}
+                          className={cn(
+                            navigationMenuTriggerStyle(),
+                            "text-base h-10 px-5"
+                          )}
+                        >
+                          {item.title}
+                        </Link>
+                      </NavigationMenuItem>
+                    );
+                  })}
+                </NavigationMenuList>
+              </NavigationMenu>
+
+              <Link href="/login">
+                <Button size="lg">Login</Button>
+              </Link>
+            </div>
+          </ScrollArea>
         </SheetContent>
       </Sheet>
     </header>

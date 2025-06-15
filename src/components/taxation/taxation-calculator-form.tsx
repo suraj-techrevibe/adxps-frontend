@@ -88,12 +88,13 @@ export function TaxationCalculatorForm() {
           <CardHeader>
             <CardTitle>
               {totalTaxReturn >= 0
-                ? "Good news! You will receive the following amount back from the government."
-                : "Don’t worry, You can settle this balance with our tax authority."}
+                ? "Good news! You might be able to maximize your refund by claiming legitimate expenses and more."
+                : "Don’t worry! You can reduce this accounts payable by claiming some legitimate expenses."}
             </CardTitle>
             <CardDescription>
-              For precise and legally accurate results, we strongly recommend
-              that you proceed with filing your taxes or book an expert.
+              For personalized solutions from our expert tax agents, feel free
+              to reach out! Simply fill out the 'File Your Tax' form or the
+              'Book an Expert' form directly on our website.
             </CardDescription>
           </CardHeader>
           <CardFooter className="flex gap-2">

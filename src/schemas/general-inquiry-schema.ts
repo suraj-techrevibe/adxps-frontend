@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isValidPhoneNumber } from "react-phone-number-input";
+import { isValidPhoneNumber } from "libphonenumber-js";
 
 export const generalInquiryFormSchema = z.object({
   firstName: z

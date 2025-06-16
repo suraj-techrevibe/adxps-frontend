@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isValidPhoneNumber } from "react-phone-number-input";
 
 export const generalInquiryFormSchema = z.object({
   firstName: z
@@ -17,9 +18,14 @@ export const generalInquiryFormSchema = z.object({
     .min(2, {
       message: "Last name must be at least 2 characters long.",
     }),
-  phone: z.string().nonempty({
-    message: "Please enter phone number.",
-  }),
+  phone: z
+    .string()
+    .nonempty({
+      message: "Please enter phone number.",
+    })
+    .refine((value) => isValidPhoneNumber(value), {
+      message: "Please enter a valid phone number.",
+    }),
   email: z
     .string()
     .nonempty({

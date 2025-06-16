@@ -35,7 +35,7 @@ export function TaxationHeroSection() {
           </Link>
           <Link href="/taxation/book-expert">
             <Button variant="outline" size="lg">
-              Book an expert
+              Get a callback
             </Button>
           </Link>
         </RevealWrapper>

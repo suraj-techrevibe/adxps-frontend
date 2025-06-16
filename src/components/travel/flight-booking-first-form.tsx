@@ -11,6 +11,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
+import { PhoneInput } from "@/components/ui/phone-input";
 import { FlightBookingFormValues } from "@/schemas/travel-schema";
 
 export function FlightBookingFirstForm() {
@@ -53,10 +54,12 @@ export function FlightBookingFirstForm() {
           <FormItem>
             <FormLabel>Phone</FormLabel>
             <FormControl>
-              <Input
-                type="number"
+              <PhoneInput
+                value={field.value}
+                onChange={field.onChange}
                 placeholder="Enter phone number"
-                {...field}
+                defaultCountry="AU"
+                className="w-full"
               />
             </FormControl>
             <FormMessage />

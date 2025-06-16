@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isValidPhoneNumber } from "libphonenumber-js";
 
 export enum TravelTypeEnum {
   ONE_WAY = "ONE_WAY",
@@ -83,7 +84,7 @@ export const flightBookingFormSchema = z
       .nonempty({
         message: "Please enter phone number.",
       })
-      .regex(/^(?:\+?61|0)4\d{8}$/, {
+      .refine((value) => isValidPhoneNumber(value), {
         message: "Please enter a valid phone number.",
       }),
     email: z
@@ -231,7 +232,7 @@ export const packageBookingFormSchema = z
       .nonempty({
         message: "Please enter phone number.",
       })
-      .regex(/^(?:\+?61|0)4\d{8}$/, {
+      .refine((value) => isValidPhoneNumber(value), {
         message: "Please enter a valid phone number.",
       }),
     email: z

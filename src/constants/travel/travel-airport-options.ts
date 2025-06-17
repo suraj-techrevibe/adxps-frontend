@@ -1,10 +1,10 @@
-type TravelFightOption = {
+export type TravelAirportOption = {
   name: string;
   location: string;
   code: string;
 };
 
-export const travelFlightOptions: TravelFightOption[] = [
+export const travelAirportOptions: TravelAirportOption[] = [
   {
     name: "Sydney Kingsford Smith Airport",
     location: "Sydney, Australia",

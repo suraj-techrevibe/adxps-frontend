@@ -15,7 +15,6 @@ import { Form } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/components/shared/icons";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
-import { travelFlightOptions } from "@/constants/travel/travel-flight-options";
 import { FlightBookingFirstForm } from "@/components/travel/flight-booking-first-form";
 import { FlightBookingThirdForm } from "@/components/travel/flight-booking-third-form";
 import { FlightBookingSecondForm } from "@/components/travel/flight-booking-second-form";
@@ -173,21 +172,11 @@ export function FlightBookingForm({ searchOptions }: FlightBookingFormProps) {
       );
     }
 
-    if (
-      searchOptions.departureLocation &&
-      travelFlightOptions.find(
-        (option) => option.code === searchOptions.departureLocation
-      )
-    ) {
+    if (searchOptions.departureLocation) {
       form.setValue("departureLocation", searchOptions.departureLocation);
     }
 
-    if (
-      searchOptions.destinationLocation &&
-      travelFlightOptions.find(
-        (option) => option.code === searchOptions.destinationLocation
-      )
-    ) {
+    if (searchOptions.destinationLocation) {
       form.setValue("destinationLocation", searchOptions.destinationLocation);
     }
 

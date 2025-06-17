@@ -176,12 +176,12 @@ export type FlightBooking = {
   departureLocation: string;
   destinationLocation: string;
   departureDate: string;
-  returnDate: string;
+  returnDate: string | null;
   passengers: {
     adults: string[];
     children: string[];
     infants: string[];
-  };
+  } | null;
   notes: string | null;
   hasAgreed: boolean;
   createdAt: string;
@@ -199,7 +199,7 @@ export type FlightBookingCreatePayload = {
   departureLocation: string;
   destinationLocation: string;
   departureDate: string;
-  returnDate: string;
+  returnDate?: string;
   passengers: {
     adults: string[];
     children: string[];

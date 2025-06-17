@@ -2,7 +2,6 @@
 
 import {
   CalendarIcon,
-  CheckIcon,
   ChevronDownIcon,
   MapPinIcon,
   MinusIcon,
@@ -36,14 +35,6 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-} from "@/components/ui/command";
-import {
   TicketCategoryEnum,
   travelHeroFormSchema,
   TravelHeroFormValues,
@@ -53,7 +44,7 @@ import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { travelTypeOptions } from "@/constants/travel/travel-type-options";
-import { travelFlightOptions } from "@/constants/travel/travel-flight-options";
+import { AirportSearchInput } from "@/components/shared/airport-search-input";
 import { ticketCategoryOptions } from "@/constants/travel/ticket-category-options";
 
 export function TravelHeroForm() {
@@ -79,6 +70,7 @@ export function TravelHeroForm() {
   });
 
   function handleFormSubmit(formValues: TravelHeroFormValues) {
+    console.log(formValues);
     const searchParams = new URLSearchParams({
       travelType: formValues.travelType,
       ticketCategory: formValues.ticketCategory,
@@ -317,69 +309,16 @@ export function TravelHeroForm() {
             name="departureLocation"
             render={({ field }) => (
               <FormItem className="flex-1 w-full">
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <FormControl>
-                      <Button
-                        variant="outline"
-                        role="combobox"
-                        className={cn(
-                          "justify-start",
-                          !field.value && "text-muted-foreground"
-                        )}
-                      >
-                        <PlaneIcon className="opacity-50" />
-                        {field.value
-                          ? travelFlightOptions.find(
-                              (option) => option.code === field.value
-                            )?.location
-                          : "Where from?"}
-                      </Button>
-                    </FormControl>
-                  </PopoverTrigger>
-                  <PopoverContent align="start" className="w-[320px] p-0">
-                    <Command>
-                      <CommandInput
-                        placeholder="Search location..."
-                        className="h-9"
-                      />
-                      <CommandList>
-                        <CommandEmpty>No location found.</CommandEmpty>
-                        <CommandGroup>
-                          {travelFlightOptions.map((option) => (
-                            <CommandItem
-                              key={option.code}
-                              value={option.code}
-                              onSelect={() => {
-                                form.setValue("departureLocation", option.code);
-                              }}
-                              className="flex justify-between items-center"
-                            >
-                              <div className="flex gap-2 items-center">
-                                <CheckIcon
-                                  className={cn(
-                                    "ml-auto",
-                                    option.code === field.value
-                                      ? "opacity-100"
-                                      : "opacity-0"
-                                  )}
-                                />
-                                <div>
-                                  <p className="font-medium">{option.name}</p>
-                                  <p className="text-xs text-muted-foreground">
-                                    {option.location}
-                                  </p>
-                                </div>
-                              </div>
-
-                              <p className="font-medium">{option.code}</p>
-                            </CommandItem>
-                          ))}
-                        </CommandGroup>
-                      </CommandList>
-                    </Command>
-                  </PopoverContent>
-                </Popover>
+                <FormControl>
+                  <AirportSearchInput
+                    emptyMessage="No location found."
+                    placeholder="Where from?"
+                    value={field.value}
+                    onValueChange={field.onChange}
+                    error={!!form.formState.errors.departureLocation}
+                    icon={PlaneIcon}
+                  />
+                </FormControl>
                 <FormMessage />
               </FormItem>
             )}
@@ -391,70 +330,16 @@ export function TravelHeroForm() {
             render={({ field }) => (
               <FormItem className="flex-1 w-full">
                 <Popover>
-                  <PopoverTrigger asChild>
-                    <FormControl>
-                      <Button
-                        variant="outline"
-                        role="combobox"
-                        className={cn(
-                          "justify-start",
-                          !field.value && "text-muted-foreground"
-                        )}
-                      >
-                        <MapPinIcon className="opacity-50" />
-                        {field.value
-                          ? travelFlightOptions.find(
-                              (location) => location.code === field.value
-                            )?.location
-                          : "Where to?"}
-                      </Button>
-                    </FormControl>
-                  </PopoverTrigger>
-                  <PopoverContent align="start" className="w-[320px] p-0">
-                    <Command>
-                      <CommandInput
-                        placeholder="Search location..."
-                        className="h-9"
-                      />
-                      <CommandList>
-                        <CommandEmpty>No location found.</CommandEmpty>
-                        <CommandGroup>
-                          {travelFlightOptions.map((option) => (
-                            <CommandItem
-                              key={option.code}
-                              value={option.code}
-                              onSelect={() => {
-                                form.setValue(
-                                  "destinationLocation",
-                                  option.code
-                                );
-                              }}
-                              className="flex justify-between items-center"
-                            >
-                              <div className="flex gap-2 items-center">
-                                <CheckIcon
-                                  className={cn(
-                                    "ml-auto",
-                                    option.code === field.value
-                                      ? "opacity-100"
-                                      : "opacity-0"
-                                  )}
-                                />
-                                <div>
-                                  <p className="font-medium">{option.name}</p>
-                                  <p className="text-xs text-muted-foreground">
-                                    {option.location}
-                                  </p>
-                                </div>
-                              </div>
-
-                              <p className="font-medium">{option.code}</p>
-                            </CommandItem>
-                          ))}
-                        </CommandGroup>
-                      </CommandList>
-                    </Command>
-                  </PopoverContent>
+                  <FormControl>
+                    <AirportSearchInput
+                      emptyMessage="No location found."
+                      placeholder="Where from?"
+                      value={field.value}
+                      onValueChange={field.onChange}
+                      error={!!form.formState.errors.destinationLocation}
+                      icon={MapPinIcon}
+                    />
+                  </FormControl>
                 </Popover>
                 <FormMessage />
               </FormItem>

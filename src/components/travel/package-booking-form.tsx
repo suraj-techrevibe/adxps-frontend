@@ -13,7 +13,7 @@ import { Form } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/components/shared/icons";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
-import { travelFlightOptions } from "@/constants/travel/travel-flight-options";
+import { travelFlightOptions } from "@/constants/travel/travel-airport-options";
 import { PackageBookingFirstForm } from "@/components/travel/package-booking-first-form";
 import { PackageBookingThirdForm } from "@/components/travel/package-booking-third-form";
 import { PackageBookingSecondForm } from "@/components/travel/package-booking-second-form";

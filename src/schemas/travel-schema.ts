@@ -13,7 +13,7 @@ export enum TicketCategoryEnum {
   FIRST_CLASS = "FIRST_CLASS",
 }
 
-export const travelHeroFormSchema = z
+export const travelStarterFormSchema = z
   .object({
     travelType: z.string().nonempty(),
     passengers: z.object({
@@ -59,9 +59,9 @@ export const travelHeroFormSchema = z
     }
   });
 
-export type TravelHeroFormValues = z.infer<typeof travelHeroFormSchema>;
+export type TravelStarterFormValues = z.infer<typeof travelStarterFormSchema>;
 
-export const flightBookingFormSchema = z
+export const travelFlightBookingFormSchema = z
   .object({
     firstName: z
       .string()
@@ -163,9 +163,11 @@ export const flightBookingFormSchema = z
     }
   });
 
-export type FlightBookingFormValues = z.infer<typeof flightBookingFormSchema>;
+export type TravelFlightBookingFormValues = z.infer<
+  typeof travelFlightBookingFormSchema
+>;
 
-export type FlightBooking = {
+export type TravelFlightBooking = {
   id: string;
   firstName: string;
   lastName: string;
@@ -189,7 +191,7 @@ export type FlightBooking = {
   referenceNumber: string;
 };
 
-export type FlightBookingCreatePayload = {
+export type TravelFlightBookingCreatePayload = {
   firstName: string;
   lastName: string;
   phone: string;

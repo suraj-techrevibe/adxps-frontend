@@ -16,10 +16,10 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import { FlightBookingFormValues } from "@/schemas/travel-schema";
+import { TravelFlightBookingFormValues } from "@/schemas/travel-schema";
 
 export function FlightBookingThirdForm() {
-  const form = useFormContext<FlightBookingFormValues>();
+  const form = useFormContext<TravelFlightBookingFormValues>();
 
   const {
     fields: adultFields,

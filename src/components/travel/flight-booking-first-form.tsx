@@ -12,10 +12,10 @@ import {
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
 import { PhoneInput } from "@/components/ui/phone-input";
-import { FlightBookingFormValues } from "@/schemas/travel-schema";
+import { TravelFlightBookingFormValues } from "@/schemas/travel-schema";
 
 export function FlightBookingFirstForm() {
-  const form = useFormContext<FlightBookingFormValues>();
+  const form = useFormContext<TravelFlightBookingFormValues>();
 
   return (
     <div className="grid grid-cols-1 gap-4">

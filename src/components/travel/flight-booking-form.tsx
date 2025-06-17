@@ -1,25 +1,33 @@
 "use client";
 
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  PartyPopperIcon,
+} from "lucide-react";
+import Link from "next/link";
+import { toast } from "sonner";
 import { useForm } from "react-hook-form";
 import React, { useState, useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 
 import {
-  flightBookingFormSchema,
-  FlightBookingFormValues,
+  travelFlightBookingFormSchema,
+  TravelFlightBookingFormValues,
   TicketCategoryEnum,
   TravelTypeEnum,
+  TravelFlightBookingCreatePayload,
 } from "@/schemas/travel-schema";
 import { Form } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/components/shared/icons";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
+import { createTravelFlightBooking } from "@/services/travel-service";
 import { FlightBookingFirstForm } from "@/components/travel/flight-booking-first-form";
 import { FlightBookingThirdForm } from "@/components/travel/flight-booking-third-form";
 import { FlightBookingSecondForm } from "@/components/travel/flight-booking-second-form";
 
-type FlightBookingFormProps = {
+type TravelFlightBookingFormProps = {
   searchOptions: {
     travelType?: string;
     ticketCategory?: string;
@@ -33,14 +41,16 @@ type FlightBookingFormProps = {
   };
 };
 
-export function FlightBookingForm({ searchOptions }: FlightBookingFormProps) {
+export function FlightBookingForm({
+  searchOptions,
+}: TravelFlightBookingFormProps) {
   const [activeTab, setActiveTab] = useState<string>("first");
-  // const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
+  const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
   const [isFormSubmitting, setIsFormSubmitting] = useState<boolean>(false);
 
-  const form = useForm<FlightBookingFormValues>({
+  const form = useForm<TravelFlightBookingFormValues>({
     mode: "onSubmit",
-    resolver: zodResolver(flightBookingFormSchema),
+    resolver: zodResolver(travelFlightBookingFormSchema),
     defaultValues: {
       firstName: "",
       lastName: "",
@@ -63,8 +73,46 @@ export function FlightBookingForm({ searchOptions }: FlightBookingFormProps) {
   });
 
   async function handleBookFlight() {
-    const formValues = form.getValues();
-    console.log(formValues);
+    try {
+      const formValues = form.getValues();
+      const payload: TravelFlightBookingCreatePayload = {
+        firstName: formValues.firstName,
+        lastName: formValues.lastName,
+        phone: formValues.phone,
+        email: formValues.email,
+        travelType: formValues.travelType,
+        ticketCategory: formValues.ticketCategory,
+        departureLocation: formValues.departureLocation,
+        destinationLocation: formValues.destinationLocation,
+        departureDate:
+          formValues.departureDate?.toISOString() ?? new Date().toISOString(),
+        ...(!!formValues.returnDate && {
+          returnDate: formValues.returnDate.toISOString(),
+        }),
+        passengers: {
+          adults: formValues.passengers.adults.map((adult) => adult.fullName),
+          children: formValues.passengers.children.map(
+            (child) => child.fullName
+          ),
+          infants: formValues.passengers.infants.map(
+            (infant) => infant.fullName
+          ),
+        },
+        ...(!!formValues.notes?.length && { notes: formValues.notes }),
+        hasAgreed: formValues.hasAgreed,
+      };
+
+      setIsFormSubmitting(true);
+      await createTravelFlightBooking(payload);
+      toast.success("Your flight has been booked successfully.");
+      form.reset();
+      setActiveTab("first");
+      setIsFormSubmitted(true);
+    } catch (error) {
+      toast.error("Failed to complete flight booking.");
+    } finally {
+      setIsFormSubmitting(false);
+    }
   }
 
   function handleBackButton() {
@@ -194,6 +242,36 @@ export function FlightBookingForm({ searchOptions }: FlightBookingFormProps) {
       form.setValue("returnDate", new Date(searchOptions.returnDate));
     }
   }, [searchOptions]);
+
+  if (isFormSubmitted) {
+    return (
+      <section className="text-center max-w-2xl mx-auto flex flex-col gap-4 items-center justify-center h-96">
+        <PartyPopperIcon className="w-10 h-10" />
+
+        <h2 className="text-4xl font-black">Congratulations</h2>
+
+        <div className="flex flex-col gap-1">
+          <p className="text-sm text-muted-foreground">
+            Your flight booking has been successfully submitted. You&apos;ve
+            made a key move toward ensuring a smooth travel experience. Thank
+            you for choosing us for your travel planning.
+          </p>
+          <p className="text-sm text-muted-foreground">
+            Please check your email for a confirmation receipt and other steps.
+          </p>
+        </div>
+
+        <div className="flex gap-2">
+          <Link href="/travel">
+            <Button>Go to home</Button>
+          </Link>
+          <Button variant="outline" onClick={() => setIsFormSubmitted(false)}>
+            Book again
+          </Button>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <Form {...form}>

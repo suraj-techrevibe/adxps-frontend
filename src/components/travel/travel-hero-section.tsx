@@ -4,7 +4,7 @@ import Image from "next/image";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { TravelHeroForm } from "@/components/travel/travel-hero-form";
+import { TravelStarterForm } from "@/components/travel/travel-starter-form";
 
 export function TravelHeroSection() {
   return (
@@ -42,7 +42,7 @@ export function TravelHeroSection() {
 
       <Card className="w-full">
         <CardContent>
-          <TravelHeroForm />
+          <TravelStarterForm />
         </CardContent>
       </Card>
     </section>

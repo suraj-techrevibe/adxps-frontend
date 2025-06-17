@@ -36,8 +36,8 @@ import {
 } from "@/components/ui/popover";
 import {
   TicketCategoryEnum,
-  travelHeroFormSchema,
-  TravelHeroFormValues,
+  travelStarterFormSchema,
+  TravelStarterFormValues,
   TravelTypeEnum,
 } from "@/schemas/travel-schema";
 import { cn } from "@/lib/utils";
@@ -47,11 +47,11 @@ import { travelTypeOptions } from "@/constants/travel/travel-type-options";
 import { AirportSearchInput } from "@/components/shared/airport-search-input";
 import { ticketCategoryOptions } from "@/constants/travel/ticket-category-options";
 
-export function TravelHeroForm() {
+export function TravelStarterForm() {
   const router = useRouter();
 
-  const form = useForm<TravelHeroFormValues>({
-    resolver: zodResolver(travelHeroFormSchema),
+  const form = useForm<TravelStarterFormValues>({
+    resolver: zodResolver(travelStarterFormSchema),
     defaultValues: {
       travelType: TravelTypeEnum.ONE_WAY,
       ticketCategory: TicketCategoryEnum.ECONOMY,
@@ -69,7 +69,7 @@ export function TravelHeroForm() {
     },
   });
 
-  function handleFormSubmit(formValues: TravelHeroFormValues) {
+  function handleFormSubmit(formValues: TravelStarterFormValues) {
     console.log(formValues);
     const searchParams = new URLSearchParams({
       travelType: formValues.travelType,

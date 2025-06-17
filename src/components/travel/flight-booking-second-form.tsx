@@ -20,7 +20,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
-  FlightBookingFormValues,
+  TravelFlightBookingFormValues,
   TravelTypeEnum,
 } from "@/schemas/travel-schema";
 import {
@@ -36,7 +36,7 @@ import { AirportSearchInput } from "@/components/shared/airport-search-input";
 import { ticketCategoryOptions } from "@/constants/travel/ticket-category-options";
 
 export function FlightBookingSecondForm() {
-  const form = useFormContext<FlightBookingFormValues>();
+  const form = useFormContext<TravelFlightBookingFormValues>();
 
   return (
     <div className="grid grid-cols-1 gap-4">

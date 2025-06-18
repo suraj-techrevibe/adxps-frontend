@@ -18,12 +18,30 @@ export function HomeFooter() {
               className="w-24 h-auto"
             />
           </Link>
+
           <p className="text-sm text-muted-foreground">
             A multi-service agency providing smart, reliable solutions tailored
-            to your life and business. Our goal is to simplify your
-            journey—whether it’s across borders or through digital
-            transformation.
+            to your life and business.
           </p>
+
+          <div>
+            <p className="text-sm">Address:</p>
+            <p className="text-sm text-muted-foreground">
+              Level 1, 154 Marsden street, Parramatta 2150 NSW
+            </p>
+          </div>
+          <div>
+            <p className="text-sm">Contact:</p>
+            <Link href="mailto:info@adxps.com.au">
+              <p className="text-sm text-muted-foreground">info@adxps.com.au</p>
+            </Link>
+            <Link href="tel:+61290598258">
+              <p className="text-sm text-muted-foreground">+61290598258</p>
+            </Link>
+            <Link href="tel:+61451618045">
+              <p className="text-sm text-muted-foreground">+61451618045</p>
+            </Link>
+          </div>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-6 sm:gap-20 justify-start md:justify-end">
@@ -31,7 +49,7 @@ export function HomeFooter() {
             return (
               <div key={item.title}>
                 <p className="text-base font-semibold">{item.title}</p>
-                <div className="flex flex-col gap-2 mt-2">
+                <div className="flex flex-col gap-3 mt-2">
                   {item.items.map((subItem) => {
                     return (
                       <Link

@@ -18,11 +18,32 @@ export function TaxationFooter() {
               className="w-24 h-auto"
             />
           </Link>
+
           <p className="text-sm text-muted-foreground">
             We are a trusted tax-return agency dedicated to providing accurate,
             reliable, and personalized tax services for individuals and
             businesses.
           </p>
+
+          <div>
+            <p className="text-sm">Address:</p>
+            <p className="text-sm text-muted-foreground">
+              Level 6/315-321 Pitt St, Sydney NSW 2000
+            </p>
+          </div>
+
+          <div>
+            <p className="text-sm">Contact:</p>
+            <Link href="mailto:tax@adxps.com.au">
+              <p className="text-sm text-muted-foreground">tax@adxps.com.au</p>
+            </Link>
+            <Link href="tel:+61290598258">
+              <p className="text-sm text-muted-foreground">+61290598258</p>
+            </Link>
+            <Link href="tel:+61451618045">
+              <p className="text-sm text-muted-foreground">+61451618045</p>
+            </Link>
+          </div>
         </div>
 
         <div className="flex flex-col sm:flex-row gap-6 sm:gap-20 justify-start md:justify-end">

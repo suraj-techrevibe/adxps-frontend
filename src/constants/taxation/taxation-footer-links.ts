@@ -36,10 +36,10 @@ export const taxationFooterLinks: TaxationFooterLink[] = [
     title: "Company",
     target: "_self",
     items: [
-      {
-        href: "/cookie-policy",
-        title: "Cookie Policy",
-      },
+      // {
+      //   href: "/cookie-policy",
+      //   title: "Cookie Policy",
+      // },
       {
         href: "/taxation/privacy-policy",
         title: "Privacy Policy",
@@ -55,19 +55,19 @@ export const taxationFooterLinks: TaxationFooterLink[] = [
     target: "_blank",
     items: [
       {
-        href: "https://www.facebook.com",
+        href: "https://www.facebook.com/profile.php?id=61574667101050",
         title: "Facebook",
       },
       {
-        href: "https://www.instagram.com",
+        href: "https://www.instagram.com/adxps_services",
         title: "Instagram",
       },
       {
-        href: "https://www.twitter.com",
-        title: "Twitter",
+        href: "https://www.tiktok.com/@adxps_services",
+        title: "Tiktok",
       },
       {
-        href: "https://www.whatsapp.com",
+        href: "https://wa.me/61451618045",
         title: "Whatsapp",
       },
     ],

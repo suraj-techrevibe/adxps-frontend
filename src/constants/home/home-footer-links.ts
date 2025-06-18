@@ -33,13 +33,13 @@ export const homeFooterLinks: HomeFooterLink[] = [
     ],
   },
   {
-    title: "Company",
+    title: "Legal",
     target: "_self",
     items: [
-      {
-        href: "/cookie-policy",
-        title: "Cookie Policy",
-      },
+      // {
+      //   href: "/cookie-policy",
+      //   title: "Cookie Policy",
+      // },
       {
         href: "/privacy-policy",
         title: "Privacy Policy",
@@ -55,16 +55,16 @@ export const homeFooterLinks: HomeFooterLink[] = [
     target: "_blank",
     items: [
       {
-        href: "https://www.facebook.com/people/AD-Express-Services/61566429634527/",
+        href: "https://www.facebook.com/profile.php?id=61566429634527",
         title: "Facebook",
       },
       {
-        href: "https://www.instagram.com/adxps_services/",
+        href: "https://www.instagram.com/adxps_services",
         title: "Instagram",
       },
       {
-        href: "https://www.twitter.com/adxps",
-        title: "Twitter",
+        href: "https://www.tiktok.com/@adxps_services",
+        title: "Tiktok",
       },
       {
         href: "https://wa.me/61451618045",

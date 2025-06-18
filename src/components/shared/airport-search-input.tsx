@@ -74,15 +74,12 @@ export const AirportSearchInput = ({
 
   const handleBlur = useCallback(() => {
     setOpen(false);
-  }, [inputValue]);
+  }, []);
 
-  const handleInputChange = useCallback(
-    (value: string) => {
-      setInputValue(value);
-      onValueChange?.(value);
-    },
-    [onValueChange]
-  );
+  const handleInputChange = useCallback((value: string) => {
+    setInputValue(value);
+    onValueChange?.(value);
+  }, []);
 
   const handleSelectOption = useCallback(
     (selectedOption: TravelAirportOption) => {

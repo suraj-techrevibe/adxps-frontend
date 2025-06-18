@@ -55,19 +55,19 @@ export const homeFooterLinks: HomeFooterLink[] = [
     target: "_blank",
     items: [
       {
-        href: "https://www.facebook.com",
+        href: "https://www.facebook.com/people/AD-Express-Services/61566429634527/",
         title: "Facebook",
       },
       {
-        href: "https://www.instagram.com",
+        href: "https://www.instagram.com/adxps_services/",
         title: "Instagram",
       },
       {
-        href: "https://www.twitter.com",
+        href: "https://www.twitter.com/adxps",
         title: "Twitter",
       },
       {
-        href: "https://www.whatsapp.com",
+        href: "https://wa.me/61451618045",
         title: "Whatsapp",
       },
     ],

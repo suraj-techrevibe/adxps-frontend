@@ -41,11 +41,11 @@ export const travelFooterLinks: TravelFooterLink[] = [
         title: "Cookie Policy",
       },
       {
-        href: "/taxation/privacy-policy",
+        href: "/travel/privacy-policy",
         title: "Privacy Policy",
       },
       {
-        href: "/taxation/terms-of-service",
+        href: "/travel/terms-of-service",
         title: "Terms of Service",
       },
     ],

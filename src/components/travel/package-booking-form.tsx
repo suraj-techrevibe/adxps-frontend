@@ -1,11 +1,18 @@
 "use client";
 
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  PartyPopperIcon,
+} from "lucide-react";
+import Link from "next/link";
+import { toast } from "sonner";
 import { useForm } from "react-hook-form";
 import React, { useState, useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 
 import {
+  TravelPackageBookingCreatePayload,
   travelPackageBookingFormSchema,
   TravelPackageBookingFormValues,
 } from "@/schemas/travel-schema";
@@ -13,6 +20,7 @@ import { Form } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/components/shared/icons";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
+import { createTravelPackageBooking } from "@/services/travel-service";
 import { PackageBookingFirstForm } from "@/components/travel/package-booking-first-form";
 import { PackageBookingThirdForm } from "@/components/travel/package-booking-third-form";
 import { PackageBookingSecondForm } from "@/components/travel/package-booking-second-form";
@@ -27,7 +35,7 @@ type PackageBookingFormProps = {
 
 export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
   const [activeTab, setActiveTab] = useState<string>("first");
-  //   const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
+  const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
   const [isFormSubmitting, setIsFormSubmitting] = useState<boolean>(false);
 
   const form = useForm<TravelPackageBookingFormValues>({
@@ -56,8 +64,45 @@ export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
   });
 
   async function handleBookFlight() {
-    const formValues = form.getValues();
-    console.log(formValues);
+    try {
+      const formValues = form.getValues();
+      const payload: TravelPackageBookingCreatePayload = {
+        firstName: formValues.firstName,
+        lastName: formValues.lastName,
+        phone: formValues.phone,
+        email: formValues.email,
+        address: formValues.address,
+        packageName: formValues.packageName,
+        duration: Number(formValues.duration),
+        destinationLocation: formValues.destinationLocation,
+        departureDate:
+          formValues.departureDate?.toISOString() ?? new Date().toISOString(),
+        passengers: {
+          adults: formValues.passengers.adults.map((adult) => adult.fullName),
+          children: formValues.passengers.children.map(
+            (child) => child.fullName
+          ),
+          infants: formValues.passengers.infants.map(
+            (infant) => infant.fullName
+          ),
+        },
+        includeAirportPickup: formValues.includeAirportPickup === "yes",
+        includeHotelBooking: formValues.includeHotelBooking === "yes",
+        ...(!!formValues.notes?.length && { notes: formValues.notes }),
+        hasAgreed: formValues.hasAgreed,
+      };
+
+      setIsFormSubmitting(true);
+      await createTravelPackageBooking(payload);
+      toast.success("Your package has been booked successfully.");
+      form.reset();
+      setActiveTab("first");
+      setIsFormSubmitted(true);
+    } catch (error) {
+      toast.error("Failed to complete package booking.");
+    } finally {
+      setIsFormSubmitting(false);
+    }
   }
 
   function handleBackButton() {
@@ -133,6 +178,36 @@ export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
       form.setValue("destinationLocation", searchOptions.destinationLocation);
     }
   }, [searchOptions]);
+
+  if (isFormSubmitted) {
+    return (
+      <section className="text-center max-w-2xl mx-auto flex flex-col gap-4 items-center justify-center h-96">
+        <PartyPopperIcon className="w-10 h-10" />
+
+        <h2 className="text-4xl font-black">Congratulations</h2>
+
+        <div className="flex flex-col gap-1">
+          <p className="text-sm text-muted-foreground">
+            Your package booking has been successfully submitted. You&apos;ve
+            made a key move toward ensuring a smooth travel experience. Thank
+            you for choosing us for your travel planning.
+          </p>
+          <p className="text-sm text-muted-foreground">
+            Please check your email for a confirmation receipt and other steps.
+          </p>
+        </div>
+
+        <div className="flex gap-2">
+          <Link href="/travel">
+            <Button>Go to home</Button>
+          </Link>
+          <Button variant="outline" onClick={() => setIsFormSubmitted(false)}>
+            Book again
+          </Button>
+        </div>
+      </section>
+    );
+  }
 
   return (
     <Form {...form}>

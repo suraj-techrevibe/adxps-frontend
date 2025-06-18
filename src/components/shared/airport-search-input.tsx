@@ -93,7 +93,7 @@ export const AirportSearchInput = ({
         inputRef?.current?.blur();
       }, 0);
     },
-    [onValueChange]
+    []
   );
 
   return (

@@ -2,8 +2,8 @@
 
 import React from "react";
 import { format } from "date-fns";
+import { CalendarIcon } from "lucide-react";
 import { useFormContext } from "react-hook-form";
-import { CalendarIcon, CheckIcon } from "lucide-react";
 
 import {
   FormControl,

@@ -30,10 +30,10 @@ export function TravelVisaAssitanceSection() {
             Visa Assistance
           </h2>
           <p className="text-muted-foreground">
-            Worried About Your Travel Visa? We’re Here to Help! Our Visa
+            Worried About Your Travel Visa? We&apos;re Here to Help! Our Visa
             Assistance Program is designed to make your travel experience smooth
-            and stress-free. Whether you're traveling for leisure, business, or
-            adventure — we’ve got you covered.
+            and stress-free. Whether you&apos;re traveling for leisure,
+            business, or adventure — we&apos;ve got you covered.
           </p>
         </div>
 
@@ -64,7 +64,7 @@ export function TravelVisaAssitanceSection() {
           <AlertTitle>Note</AlertTitle>
           <AlertDescription>
             Book any of our travel packages, and if a visa is required for your
-            destination, we’ll assist you every step of the way — for an
+            destination, we&apos;ll assist you every step of the way — for an
             additional cost.
           </AlertDescription>
         </Alert>

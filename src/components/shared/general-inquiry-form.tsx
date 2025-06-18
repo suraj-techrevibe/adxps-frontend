@@ -46,6 +46,7 @@ export function GeneralInquiryForm() {
       toast.success("Submit general inquiry successfully");
       form.reset();
     } catch (error) {
+      console.log(error);
       toast.error("Failed to submit general inquiry");
     } finally {
       setIsFormSubmitting(false);

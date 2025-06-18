@@ -109,6 +109,7 @@ export function FlightBookingForm({
       setActiveTab("first");
       setIsFormSubmitted(true);
     } catch (error) {
+      console.log(error);
       toast.error("Failed to complete flight booking.");
     } finally {
       setIsFormSubmitting(false);
@@ -241,6 +242,7 @@ export function FlightBookingForm({
     ) {
       form.setValue("returnDate", new Date(searchOptions.returnDate));
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchOptions]);
 
   if (isFormSubmitted) {

@@ -93,8 +93,8 @@ export function TaxationCalculatorForm() {
             </CardTitle>
             <CardDescription>
               For personalized solutions from our expert tax agents, feel free
-              to reach out! Simply fill out the 'File Your Tax' form or the
-              'Book an Expert' form directly on our website.
+              to reach out! Simply fill out the &apos;File Your Tax&apos; form
+              or the &apos;Book an Expert&apos; form directly on our website.
             </CardDescription>
           </CardHeader>
           <CardFooter className="flex gap-2">

@@ -99,6 +99,7 @@ export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
       setActiveTab("first");
       setIsFormSubmitted(true);
     } catch (error) {
+      console.log(error);
       toast.error("Failed to complete package booking.");
     } finally {
       setIsFormSubmitting(false);
@@ -177,6 +178,7 @@ export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
     if (searchOptions.destinationLocation) {
       form.setValue("destinationLocation", searchOptions.destinationLocation);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchOptions]);
 
   if (isFormSubmitted) {

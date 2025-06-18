@@ -22,10 +22,10 @@ import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
-import { PackageBookingFormValues } from "@/schemas/travel-schema";
+import { TravelPackageBookingFormValues } from "@/schemas/travel-schema";
 
 export function PackageBookingSecondForm() {
-  const form = useFormContext<PackageBookingFormValues>();
+  const form = useFormContext<TravelPackageBookingFormValues>();
 
   const {
     fields: adultFields,

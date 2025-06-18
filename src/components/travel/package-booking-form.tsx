@@ -6,14 +6,13 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { ChevronLeftIcon, ChevronRightIcon } from "lucide-react";
 
 import {
-  packageBookingFormSchema,
-  PackageBookingFormValues,
+  travelPackageBookingFormSchema,
+  TravelPackageBookingFormValues,
 } from "@/schemas/travel-schema";
 import { Form } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/components/shared/icons";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
-import { travelFlightOptions } from "@/constants/travel/travel-airport-options";
 import { PackageBookingFirstForm } from "@/components/travel/package-booking-first-form";
 import { PackageBookingThirdForm } from "@/components/travel/package-booking-third-form";
 import { PackageBookingSecondForm } from "@/components/travel/package-booking-second-form";
@@ -31,9 +30,9 @@ export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
   //   const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
   const [isFormSubmitting, setIsFormSubmitting] = useState<boolean>(false);
 
-  const form = useForm<PackageBookingFormValues>({
+  const form = useForm<TravelPackageBookingFormValues>({
     mode: "onSubmit",
-    resolver: zodResolver(packageBookingFormSchema),
+    resolver: zodResolver(travelPackageBookingFormSchema),
     defaultValues: {
       firstName: "",
       lastName: "",

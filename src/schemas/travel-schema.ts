@@ -211,7 +211,7 @@ export type TravelFlightBookingCreatePayload = {
   hasAgreed: boolean;
 };
 
-export const packageBookingFormSchema = z
+export const travelPackageBookingFormSchema = z
   .object({
     firstName: z
       .string()
@@ -317,4 +317,52 @@ export const packageBookingFormSchema = z
     }
   });
 
-export type PackageBookingFormValues = z.infer<typeof packageBookingFormSchema>;
+export type TravelPackageBookingFormValues = z.infer<
+  typeof travelPackageBookingFormSchema
+>;
+
+export type TravelPackageBooking = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  phone: string;
+  email: string;
+  address: string;
+  packageName: string;
+  duration: number;
+  destinationLocation: string;
+  departureDate: string;
+  passengers: {
+    adults: string[];
+    children: string[];
+    infants: string[];
+  } | null;
+  includeAirportPickup: boolean;
+  includeHotelBooking: boolean;
+  notes: string | null;
+  hasAgreed: boolean;
+  createdAt: string;
+  updatedAt: string;
+  referenceNumber: string;
+};
+
+export type TravelPackageBookingCreatePayload = {
+  firstName: string;
+  lastName: string;
+  phone: string;
+  email: string;
+  address: string;
+  packageName: string;
+  duration: number;
+  destinationLocation: string;
+  departureDate: string;
+  passengers: {
+    adults: string[];
+    children: string[];
+    infants: string[];
+  };
+  includeAirportPickup: boolean;
+  includeHotelBooking: boolean;
+  notes?: string;
+  hasAgreed: boolean;
+};

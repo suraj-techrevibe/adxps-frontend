@@ -20,10 +20,10 @@ import {
 } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import { PackageBookingFormValues } from "@/schemas/travel-schema";
+import { TravelPackageBookingFormValues } from "@/schemas/travel-schema";
 
 export function PackageBookingThirdForm() {
-  const form = useFormContext<PackageBookingFormValues>();
+  const form = useFormContext<TravelPackageBookingFormValues>();
 
   return (
     <div className="grid grid-cols-1 gap-4">

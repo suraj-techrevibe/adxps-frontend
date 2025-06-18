@@ -32,7 +32,7 @@ export function TravelHeroSection() {
         </div>
 
         <Image
-          src="/images/travel/hero/hero.png"
+          src="/images/travel/hero/cover.png"
           alt="cover"
           width={480}
           height={480}

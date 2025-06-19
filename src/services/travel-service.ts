@@ -1,6 +1,8 @@
 import axios from "axios";
 
 import {
+  TravelContact,
+  TravelContactSubmitPayload,
   TravelFlightBooking,
   TravelFlightBookingCreatePayload,
   TravelPackageBooking,
@@ -20,5 +22,11 @@ export async function createTravelPackageBooking(
 ) {
   const baseUrl = process.env.NEXT_PUBLIC_API_URL + "/travel/package-booking";
   const res = await axios.post<TravelPackageBooking>(baseUrl, payload);
+  return res.data;
+}
+
+export async function submitTravelContact(payload: TravelContactSubmitPayload) {
+  const baseUrl = process.env.NEXT_PUBLIC_API_URL + "/travel/contact";
+  const res = await axios.post<TravelContact>(baseUrl, payload);
   return res.data;
 }

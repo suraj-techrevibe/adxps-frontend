@@ -20,3 +20,7 @@ export enum VisaStatusEnum {
   BridgingToTemporaryGraduate = "Bridging to Temporary Graduate",
   BridgingToPermanentResident = "Bridging to Permanent Resident",
 }
+
+export type EmptyResponse = {
+  message: string;
+};

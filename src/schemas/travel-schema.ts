@@ -423,12 +423,3 @@ export type TravelContactSubmitPayload = {
   purpose: string;
   notes: string;
 };
-
-export type TravelContact = {
-  firstName: string;
-  lastName: string;
-  phone: string;
-  email: string;
-  purpose: string;
-  notes: string;
-};

@@ -53,11 +53,3 @@ export type GeneralInquirySubmitPayload = {
   email: string;
   notes: string;
 };
-
-export type GeneralInquiry = {
-  firstName: string;
-  lastName: string;
-  phone: string;
-  email: string;
-  notes: string;
-};

@@ -106,7 +106,7 @@ export function TravelStarterForm() {
                     field.onChange(value);
                     form.setValue("date.to", null);
                   }}
-                  defaultValue={field.value}
+                  value={field.value}
                 >
                   <FormControl>
                     <SelectTrigger
@@ -276,10 +276,7 @@ export function TravelStarterForm() {
             name="ticketCategory"
             render={({ field }) => (
               <FormItem>
-                <Select
-                  onValueChange={field.onChange}
-                  defaultValue={field.value}
-                >
+                <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger
                       size="sm"

@@ -33,7 +33,7 @@ export function PackageBookingThirdForm() {
         render={({ field }) => (
           <FormItem>
             <FormLabel>Do you require airport pickup?</FormLabel>
-            <Select onValueChange={field.onChange} defaultValue={field.value}>
+            <Select onValueChange={field.onChange} value={field.value}>
               <FormControl>
                 <SelectTrigger className="w-full">
                   <SelectValue placeholder="Select an option" />
@@ -55,7 +55,7 @@ export function PackageBookingThirdForm() {
         render={({ field }) => (
           <FormItem>
             <FormLabel>Do you require hotel booking?</FormLabel>
-            <Select onValueChange={field.onChange} defaultValue={field.value}>
+            <Select onValueChange={field.onChange} value={field.value}>
               <FormControl>
                 <SelectTrigger className="w-full">
                   <SelectValue placeholder="Select an option" />

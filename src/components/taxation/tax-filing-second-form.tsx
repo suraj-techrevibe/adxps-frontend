@@ -52,10 +52,7 @@ export function TaxFilingSecondForm() {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Visa status</FormLabel>
-                <Select
-                  onValueChange={field.onChange}
-                  defaultValue={field.value}
-                >
+                <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger className="w-full">
                       <SelectValue placeholder="Select visa status" />
@@ -85,10 +82,7 @@ export function TaxFilingSecondForm() {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Do you have Medicare?</FormLabel>
-                  <Select
-                    onValueChange={field.onChange}
-                    defaultValue={field.value}
-                  >
+                  <Select onValueChange={field.onChange} value={field.value}>
                     <FormControl>
                       <SelectTrigger className="w-full">
                         <SelectValue placeholder="Select an option" />
@@ -185,10 +179,7 @@ export function TaxFilingSecondForm() {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Do you have income on ABN?</FormLabel>
-                <Select
-                  onValueChange={field.onChange}
-                  defaultValue={field.value}
-                >
+                <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger className="w-full">
                       <SelectValue placeholder="Select an option" />
@@ -280,10 +271,7 @@ export function TaxFilingSecondForm() {
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Do you have trade in the share market?</FormLabel>
-                <Select
-                  onValueChange={field.onChange}
-                  defaultValue={field.value}
-                >
+                <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger className="w-full">
                       <SelectValue placeholder="Select an option" />
@@ -341,10 +329,7 @@ export function TaxFilingSecondForm() {
                 <FormLabel>
                   Did you have a spouse throughout the full financial year?
                 </FormLabel>
-                <Select
-                  onValueChange={field.onChange}
-                  defaultValue={field.value}
-                >
+                <Select onValueChange={field.onChange} value={field.value}>
                   <FormControl>
                     <SelectTrigger className="w-full">
                       <SelectValue placeholder="Select an option" />
@@ -477,10 +462,7 @@ export function TaxFilingSecondForm() {
                     <FormLabel>
                       Does your spouse hold Australian residency?
                     </FormLabel>
-                    <Select
-                      onValueChange={field.onChange}
-                      defaultValue={field.value}
-                    >
+                    <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger className="w-full">
                           <SelectValue placeholder="Select an option" />

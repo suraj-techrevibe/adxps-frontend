@@ -46,7 +46,7 @@ export function FlightBookingSecondForm() {
         render={({ field }) => (
           <FormItem>
             <FormLabel>Travel type</FormLabel>
-            <Select onValueChange={field.onChange} defaultValue={field.value}>
+            <Select onValueChange={field.onChange} value={field.value}>
               <FormControl>
                 <SelectTrigger className="w-full">
                   <SelectValue placeholder="Select an option" />
@@ -73,7 +73,7 @@ export function FlightBookingSecondForm() {
         render={({ field }) => (
           <FormItem>
             <FormLabel>Ticket category</FormLabel>
-            <Select onValueChange={field.onChange} defaultValue={field.value}>
+            <Select onValueChange={field.onChange} value={field.value}>
               <FormControl>
                 <SelectTrigger className="w-full">
                   <SelectValue placeholder="Select an option" />

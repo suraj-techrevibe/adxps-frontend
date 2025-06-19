@@ -142,7 +142,7 @@ export function TravelContactForm() {
           render={({ field }) => (
             <FormItem className="col-span-1 sm:col-span-2">
               <FormLabel>I am inquiry about</FormLabel>
-              <Select onValueChange={field.onChange} defaultValue={field.value}>
+              <Select onValueChange={field.onChange} value={field.value}>
                 <FormControl>
                   <SelectTrigger className="w-full">
                     <SelectValue placeholder="Select an option" />

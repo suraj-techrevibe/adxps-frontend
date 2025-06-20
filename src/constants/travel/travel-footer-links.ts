@@ -31,6 +31,10 @@ export const travelFooterLinks: TravelFooterLink[] = [
         title: "Destinations",
       },
       {
+        href: "/travel#visa-assistance",
+        title: "Visa",
+      },
+      {
         href: "/travel#faqs",
         title: "FAQs",
       },

@@ -21,6 +21,10 @@ export const travelNavLinks: TravelNavLinkItem[] = [
     title: "Destinations",
   },
   {
+    href: "/travel#visa-assistance",
+    title: "Visa",
+  },
+  {
     href: "/travel#faqs",
     title: "FAQs",
   },

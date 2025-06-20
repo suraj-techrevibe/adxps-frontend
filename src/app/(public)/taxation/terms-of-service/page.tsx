@@ -7,6 +7,7 @@ export default function TaxationTermsOfServicePage() {
   return (
     <main className="w-full max-w-[48rem] mx-auto px-6 py-12 space-y-6">
       <h1 className="text-3xl font-bold">Terms of Service</h1>
+
       <div className="space-y-4">
         <p className="text-muted-foreground">
           Our Terms of Service outline the rules and guidelines for using AD
@@ -26,6 +27,7 @@ export default function TaxationTermsOfServicePage() {
           Effective Date: January 01, 2023
         </p>
       </div>
+
       <div className="space-y-2">
         <h3 className="text-xl font-bold">1. Use of the Website</h3>
         <Separator />

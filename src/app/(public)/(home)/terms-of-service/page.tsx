@@ -240,7 +240,7 @@ export default function MainTermsOfServicePage() {
         <p className="text-muted-foreground">
           Your use of our services is also governed by our Privacy Policy, which
           outlines how we collect, use, and protect your data. Visit
-          adxps.com.au/privacy to learn more.
+          adxps.com.au/privacy-policy to learn more.
         </p>
       </div>
 

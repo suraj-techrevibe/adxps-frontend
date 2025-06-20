@@ -23,6 +23,10 @@ export const travelFooterLinks: TravelFooterLink[] = [
         title: "How to book?",
       },
       {
+        href: "/travel#hot-flights",
+        title: "Flights",
+      },
+      {
         href: "/travel#top-destinations",
         title: "Destinations",
       },

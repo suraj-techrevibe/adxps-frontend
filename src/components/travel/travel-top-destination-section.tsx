@@ -21,19 +21,31 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { travelTopDestinations } from "@/constants/travel/travel-top-destinations";
 
 export function TravelTopDestinationSection() {
+  const urlSearchParams = new URLSearchParams({
+    purpose: "More holiday packages",
+  });
+
   return (
     <section
       id="top-destinations"
       className="px-6 py-12 border-b border-border flex flex-col gap-6 md:gap-12 items-center"
     >
-      <div className="text-center w-full md:w-1/2 space-y-1">
-        <h2 className="scroll-m-20 text-3xl font-bold tracking-tight">
-          Top Destinations
-        </h2>
-        <p className="text-muted-foreground">
-          Wondering what’s trending in travel right now? Discover our most
-          popular packages and book your vacation with ease.
-        </p>
+      <div className="text-center w-full max-w-2xl space-y-2">
+        <div className="space-y-1">
+          <h2 className="scroll-m-20 text-3xl font-bold tracking-tight">
+            Top Destinations
+          </h2>
+          <p className="text-muted-foreground">
+            Wondering what’s trending in travel right now? Discover our most
+            popular packages and book your vacation with ease.
+          </p>
+        </div>
+        <Link
+          href={`/travel/contact?${urlSearchParams.toString()}`}
+          className="mt-1"
+        >
+          <Button variant="outline">Request package</Button>
+        </Link>
       </div>
 
       <Carousel className="w-full">

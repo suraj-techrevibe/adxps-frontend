@@ -11,6 +11,10 @@ import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 
 export function TravelVisaAssitanceSection() {
+  const searchParams = new URLSearchParams({
+    purpose: "Update on my travel visa",
+  });
+
   return (
     <section
       id="calculator"
@@ -69,7 +73,7 @@ export function TravelVisaAssitanceSection() {
           </AlertDescription>
         </Alert>
 
-        <Link href="/travel/contact">
+        <Link href={`/travel/contact?${searchParams.toString()}`}>
           <Button>Contact now</Button>
         </Link>
       </div>

@@ -1,8 +1,8 @@
 "use client";
 
 import { toast } from "sonner";
-import React, { useState } from "react";
 import { useForm } from "react-hook-form";
+import React, { useEffect, useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import {
@@ -39,7 +39,13 @@ const purposeOptions = [
   "Other",
 ];
 
-export function TravelContactForm() {
+type TravelContactFormProps = {
+  searchOptions: {
+    purpose?: string;
+  };
+};
+
+export function TravelContactForm({ searchOptions }: TravelContactFormProps) {
   const [isFormSubmitting, setIsFormSubmitting] = useState<boolean>(false);
   const form = useForm<TravelContactFormValues>({
     mode: "onSubmit",
@@ -49,7 +55,10 @@ export function TravelContactForm() {
       lastName: "",
       phone: "",
       email: "",
-      purpose: "",
+      purpose:
+        searchOptions.purpose && purposeOptions.includes(searchOptions.purpose)
+          ? searchOptions.purpose
+          : "",
       notes: "",
     },
   });

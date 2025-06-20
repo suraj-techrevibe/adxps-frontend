@@ -2,10 +2,20 @@ import React from "react";
 
 import { TravelContactForm } from "@/components/travel/travel-contact-form";
 
-export default function TravelContactPage() {
+type TravelContactPageProps = {
+  searchParams: Promise<{
+    purpose?: string;
+  }>;
+};
+
+export default async function TravelContactPage({
+  searchParams,
+}: TravelContactPageProps) {
+  const searchOptions = await searchParams;
+
   return (
     <main className="w-full max-w-[80rem] mx-auto px-6 py-12 border-b border-border flex flex-col gap-6 md:gap-12 items-center">
-      <div className="text-center w-full md:w-1/2 space-y-1">
+      <div className="text-center w-full max-w-2xl space-y-1">
         <h2 className="scroll-m-20 text-3xl font-bold tracking-tight">
           Contact
         </h2>
@@ -15,7 +25,7 @@ export default function TravelContactPage() {
         </p>
       </div>
 
-      <TravelContactForm />
+      <TravelContactForm searchOptions={searchOptions} />
     </main>
   );
 }

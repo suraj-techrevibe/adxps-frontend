@@ -8,22 +8,33 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
 import { travelHotFlightDeals } from "@/constants/travel/travel-hot-flight-deals";
 
 export function TravelHotFlightDealSection() {
+  const urlSearchParams = new URLSearchParams({
+    purpose: "Hot flight deals",
+  });
+
   return (
     <section
       id="hot-flights"
       className="px-6 py-12 border-b border-border flex flex-col gap-6 md:gap-12 items-center"
     >
-      <div className="text-center w-full md:w-1/2 space-y-1">
-        <h2 className="scroll-m-20 text-3xl font-bold tracking-tight">
-          Hot Flight Deals
-        </h2>
-        <p className="text-muted-foreground">
-          Curious where you can fly for less? Explore our hottest flight deals
-          and take off on your next adventure with ease.
-        </p>
+      <div className="text-center w-full max-w-2xl space-y-2">
+        <div className="space-y-1">
+          <h2 className="scroll-m-20 text-3xl font-bold tracking-tight">
+            Hot Flight Deals
+          </h2>
+          <p className="text-muted-foreground">
+            Curious where you can fly for less? Explore our hottest flight deals
+            and take off on your next adventure with ease.
+          </p>
+        </div>
+
+        <Link href={`/travel/contact?${urlSearchParams.toString()}`}>
+          <Button variant="outline">Request deal</Button>
+        </Link>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full">

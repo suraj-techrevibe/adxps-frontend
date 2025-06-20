@@ -15,7 +15,7 @@ export function TaxationFaqSection() {
       id="faqs"
       className="px-6 py-12 flex flex-col gap-6 md:gap-12 items-center"
     >
-      <div className="text-center w-full md:w-1/2 space-y-1">
+      <div className="text-center w-full max-w-2xl space-y-1">
         <RevealWrapper>
           <h2 className="scroll-m-20 text-3xl font-bold tracking-tight text-center">
             Frequently Asked Questions

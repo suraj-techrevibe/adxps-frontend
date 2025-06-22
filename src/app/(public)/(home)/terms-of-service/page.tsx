@@ -18,17 +18,10 @@ export default function MainTermsOfServicePage() {
 
       <div className="space-y-4">
         <p className="text-muted-foreground">
-          Our Terms of Service outline the rules and guidelines for using AD
+          Our terms of service outline the rules and guidelines for using AD
           Express Services. By accessing or using our platform, you agree to
           comply with these terms, which govern your relationship with us and
           ensure a safe and fair experience for all users.
-        </p>
-
-        <p className="text-muted-foreground">
-          This section covers important topics such as user responsibilities,
-          acceptable use, intellectual property rights, limitation of liability,
-          and how we handle disputes. We recommend reading it carefully to
-          understand your rights and obligations when using our services.
         </p>
       </div>
 
@@ -266,9 +259,9 @@ export default function MainTermsOfServicePage() {
         <h3 className="text-xl font-bold">11. Amendments</h3>
         <Separator />
         <p className="text-muted-foreground">
-          We may revise these terms at any time by updating this page. Continued
-          use of our services after changes means you accept the revised terms.
-          The most current version is available at adxps.com.au/terms.
+          We reserve the right to update these terms of services at any time
+          without prior notice. By continuing to use this site after any changes
+          are made, you agree to be bound by the revised terms of services.
         </p>
       </div>
 

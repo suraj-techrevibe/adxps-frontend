@@ -10,16 +10,9 @@ export default function TaxationPrivacyPolicyPage() {
 
       <div className="space-y-4">
         <p className="text-muted-foreground">
-          We use your Personal data to provide and improve the Service. By using
-          the Service, you agree to the collection and use of information in
-          accordance with this Privacy Policy.
-        </p>
-
-        <p className="text-muted-foreground">
-          This Privacy Policy describes our policies and procedures on the
-          collection, use and disclosure of your information when you use the
-          service and tells you about your privacy rights and how the law
-          protects you.
+          We use your personal data to provide and improve the service. By using
+          the service, you agree to the collection and use of information in
+          accordance with this privacy policy.
         </p>
 
         <p className="text-muted-foreground">

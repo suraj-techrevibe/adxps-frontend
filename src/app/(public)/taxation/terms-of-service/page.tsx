@@ -10,17 +10,10 @@ export default function TaxationTermsOfServicePage() {
 
       <div className="space-y-4">
         <p className="text-muted-foreground">
-          Our Terms of Service outline the rules and guidelines for using AD
+          Our terms of service outline the rules and guidelines for using AD
           Tax. By accessing or using our platform, you agree to comply with
           these terms, which govern your relationship with us and ensure a safe
           and fair experience for all users.
-        </p>
-
-        <p className="text-muted-foreground">
-          This section covers important topics such as user responsibilities,
-          acceptable use, intellectual property rights, disclaimer of liability,
-          and how we handle disputes. We recommend reading it carefully to
-          understand your rights and obligations when using our services.
         </p>
 
         <p className="text-muted-foreground">
@@ -99,8 +92,9 @@ export default function TaxationTermsOfServicePage() {
         <h3 className="text-xl font-bold">8. Changes to These Terms</h3>
         <Separator />
         <p className="text-muted-foreground">
-          We may update these Terms and Conditions without notice. Continued use
-          of the site implies your acceptance of any changes.
+          We reserve the right to update these terms of services at any time
+          without prior notice. By continuing to use this site after any changes
+          are made, you agree to be bound by the revised terms of services.
         </p>
       </div>
       <div className="space-y-2">

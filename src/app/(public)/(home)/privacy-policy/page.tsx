@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { Metadata } from "next";
 
 import {
   Table,
@@ -10,6 +11,10 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Separator } from "@/components/ui/separator";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy | AD Express Services",
+};
 
 export default function MainPrivacyPolicyPage() {
   return (

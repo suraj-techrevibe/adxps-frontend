@@ -1,6 +1,11 @@
 import React from "react";
+import { Metadata } from "next";
 
 import { TaxExpertBookingForm } from "@/components/taxation/tax-expert-booking-form";
+
+export const metadata: Metadata = {
+  title: "Book Expert | AD Tax",
+};
 
 export default function TaxExpertBookingFormPage() {
   return (

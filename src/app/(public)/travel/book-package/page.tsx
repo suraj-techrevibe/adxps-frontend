@@ -1,7 +1,12 @@
 import React from "react";
 import Image from "next/image";
+import { Metadata } from "next";
 
 import { PackageBookingForm } from "@/components/travel/package-booking-form";
+
+export const metadata: Metadata = {
+  title: "Book Package | AD Travel",
+};
 
 type BookPackageFormPageProps = {
   searchParams: Promise<{

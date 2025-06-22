@@ -1,7 +1,12 @@
 import React from "react";
 import Link from "next/link";
+import { Metadata } from "next";
 
 import { Separator } from "@/components/ui/separator";
+
+export const metadata: Metadata = {
+  title: "Terms of Service | AD Tax",
+};
 
 export default function TaxationTermsOfServicePage() {
   return (

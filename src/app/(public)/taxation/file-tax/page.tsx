@@ -4,7 +4,7 @@ import { Metadata } from "next";
 import { TaxFilingForm } from "@/components/taxation/tax-filing-form";
 
 export const metadata: Metadata = {
-  title: "Form | AD Tax",
+  title: "File Tax | AD Tax",
 };
 
 export default function TaxFilingFormPage() {

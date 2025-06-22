@@ -1,6 +1,11 @@
 import React from "react";
+import { Metadata } from "next";
 
 import { TravelContactForm } from "@/components/travel/travel-contact-form";
+
+export const metadata: Metadata = {
+  title: "Contact | AD Travel",
+};
 
 type TravelContactPageProps = {
   searchParams: Promise<{

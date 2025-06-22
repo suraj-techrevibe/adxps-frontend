@@ -1,7 +1,12 @@
 import React from "react";
 import Link from "next/link";
+import { Metadata } from "next";
 
 import { Separator } from "@/components/ui/separator";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy | AD Tax",
+};
 
 export default function TaxationPrivacyPolicyPage() {
   return (

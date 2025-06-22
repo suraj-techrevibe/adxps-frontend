@@ -1,6 +1,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { Metadata } from "next";
 
 import { cn } from "@/lib/utils";
 import {
@@ -18,20 +19,53 @@ import { travelTopDestinations } from "@/constants/travel/travel-top-destination
 
 type PackageDetailPageProps = {
   params: Promise<{
-    packageId: string;
+    packageSlug: string;
   }>;
 };
+
+export async function generateMetadata({
+  params,
+}: PackageDetailPageProps): Promise<Metadata> {
+  const { packageSlug } = await params;
+  const packageInfo = travelTopDestinations.find(
+    (option) => option.slug === packageSlug
+  );
+
+  if (!packageInfo) {
+    return {
+      title: "Not Found | AD Travel",
+    };
+  }
+
+  return {
+    title: `${packageInfo.title} | AD Travel`,
+    description: packageInfo.subtitle,
+  };
+}
 
 export default async function PackageDetailPage({
   params,
 }: PackageDetailPageProps) {
-  const { packageId } = await params;
+  const { packageSlug } = await params;
   const packageInfo = travelTopDestinations.find(
-    (option) => option.slug === packageId
+    (option) => option.slug === packageSlug
   );
 
   if (!packageInfo) {
-    return <div>Package Not Found</div>;
+    return (
+      <div className="w-full flex flex-col justify-center items-center gap-8 px-6 py-12">
+        <div className="text-center">
+          <h1 className="text-8xl font-bold text-foreground">404</h1>
+          <h2 className="text-base font-normal text-foreground/60 mt-2">
+            Regrettably, the requested package appears
+            <br /> to be unavailable at this time.
+          </h2>
+        </div>
+        <Link href="/travel">
+          <Button variant="outline">Go to Home</Button>
+        </Link>
+      </div>
+    );
   }
 
   const packageTabs = [
@@ -90,7 +124,7 @@ export default async function PackageDetailPage({
             <Link href={`/travel/book-package?${searchParams.toString()}`}>
               <Button>Book now</Button>
             </Link>
-            <Link href="/travel#contact">
+            <Link href="/travel/contact">
               <Button variant="outline">Contact us</Button>
             </Link>
           </div>

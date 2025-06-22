@@ -46,12 +46,12 @@ export const homeServices: HomeService[] = [
     buttons: {
       primary: {
         name: "Connect to expert",
-        href: "/consultancy/form",
+        href: "/consult/form",
         target: "_self",
       },
       secondary: {
         name: "Learn more",
-        href: "/consultancy",
+        href: "/consult",
         target: "_self",
       },
     },
@@ -87,16 +87,11 @@ export const homeServices: HomeService[] = [
         href: "https://adremit.com.au/",
         target: "_blank",
       },
-      secondary: {
-        name: "Learn more",
-        href: "/remit",
-        target: "_self",
-      },
     },
   },
   {
     id: "5",
-    title: "Event Tickets",
+    title: "Events",
     description:
       "From small private gatherings to large-scale corporate functions, we offer professional event planning and booking services. Our team handles venue selection, logistics, vendor coordination, and on-site management to ensure your event runs smoothly. Whether it’s a wedding, seminar, product launch, or community event—we turn your vision into a flawless reality.",
     imageUrl: "/images/home/services/events.jpg",

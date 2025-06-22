@@ -33,7 +33,7 @@ export const homeNavLinks: HomeNavLinkItem[] = [
         title: "Education & Visa",
         description:
           "Expert guidance for students looking to pursue education or careers overseas.",
-        href: "/consultancy",
+        href: "/consult",
       },
       {
         title: "Taxation & Finance",
@@ -45,10 +45,10 @@ export const homeNavLinks: HomeNavLinkItem[] = [
         title: "Remittance",
         description:
           "Fast, secure, and reliable international money transfer solutions.",
-        href: "/remit",
+        href: "https://adremit.com.au",
       },
       {
-        title: "Event Tickets",
+        title: "Events",
         description:
           "Easy access to tickets for shows, festivals, and other major events.",
         href: "/events",

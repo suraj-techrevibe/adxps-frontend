@@ -4,6 +4,7 @@ import Image from "next/image";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
+import { RevealWrapper } from "@/components/shared/reveal-wrapper";
 import { TravelStarterForm } from "@/components/travel/travel-starter-form";
 
 export function TravelHeroSection() {
@@ -15,36 +16,46 @@ export function TravelHeroSection() {
       <div className="grid grid-cols-1 md:grid-cols-2 items-center gap-6 md:gap-12">
         <div className="flex flex-col items-center md:items-start text-center md:text-start gap-6">
           <div className="flex flex-col gap-4">
-            <h1 className="text-4xl sm:text-5xl font-black scroll-m-20 tracking-tight">
-              Unlock deals, Explore more, Spend less.
-            </h1>
+            <RevealWrapper>
+              <h1 className="text-4xl sm:text-5xl font-black scroll-m-20 tracking-tight">
+                Unlock deals, Explore more, Spend less.
+              </h1>
+            </RevealWrapper>
 
-            <p className="text-xl font-medium">
-              Planning your perfect getaway has never been easier. We’ll handle
-              the details—flights, stays, and more. All you have to do is pack
-              and enjoy the adventure.
-            </p>
+            <RevealWrapper delay={0.5}>
+              <p className="text-xl font-medium">
+                Planning your perfect getaway has never been easier. We’ll
+                handle the details—flights, stays, and more. All you have to do
+                is pack and enjoy the adventure.
+              </p>
+            </RevealWrapper>
           </div>
 
-          <Link href="/travel#top-destinations">
-            <Button size="lg">Discover now</Button>
-          </Link>
+          <RevealWrapper delay={0.75}>
+            <Link href="/travel#top-destinations">
+              <Button size="lg">Discover now</Button>
+            </Link>
+          </RevealWrapper>
         </div>
 
-        <Image
-          src="/images/travel/hero/cover.png"
-          alt="cover"
-          width={480}
-          height={480}
-          className="rounded-2xl object-cover object-center place-self-center md:place-self-end"
-        />
+        <RevealWrapper className="w-full max-w-[480px] h-auto place-self-center md:place-self-end">
+          <Image
+            src="/images/travel/hero/cover.png"
+            alt="cover"
+            width={480}
+            height={480}
+            className="rounded-2xl object-cover object-center"
+          />
+        </RevealWrapper>
       </div>
 
-      <Card className="w-full">
-        <CardContent>
-          <TravelStarterForm />
-        </CardContent>
-      </Card>
+      <RevealWrapper delay={0.75}>
+        <Card className="w-full">
+          <CardContent>
+            <TravelStarterForm />
+          </CardContent>
+        </Card>
+      </RevealWrapper>
     </section>
   );
 }

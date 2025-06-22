@@ -9,6 +9,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
+import { RevealWrapper } from "@/components/shared/reveal-wrapper";
 import { travelHotFlightDeals } from "@/constants/travel/travel-hot-flight-deals";
 
 export function TravelHotFlightDealSection() {
@@ -23,18 +24,24 @@ export function TravelHotFlightDealSection() {
     >
       <div className="text-center w-full max-w-2xl space-y-2">
         <div className="space-y-1">
-          <h2 className="scroll-m-20 text-3xl font-bold tracking-tight">
-            Hot Flight Deals
-          </h2>
-          <p className="text-muted-foreground">
-            Curious where you can fly for less? Explore our hottest flight deals
-            and take off on your next adventure with ease.
-          </p>
+          <RevealWrapper>
+            <h2 className="scroll-m-20 text-3xl font-bold tracking-tight">
+              Hot Flight Deals
+            </h2>
+          </RevealWrapper>
+          <RevealWrapper>
+            <p className="text-muted-foreground">
+              Curious where you can fly for less? Explore our hottest flight
+              deals and take off on your next adventure with ease.
+            </p>
+          </RevealWrapper>
         </div>
 
-        <Link href={`/travel/contact?${urlSearchParams.toString()}`}>
-          <Button variant="outline">Request deal</Button>
-        </Link>
+        <RevealWrapper>
+          <Link href={`/travel/contact?${urlSearchParams.toString()}`}>
+            <Button variant="outline">Request deal</Button>
+          </Link>
+        </RevealWrapper>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 w-full">
@@ -47,33 +54,32 @@ export function TravelHotFlightDealSection() {
           });
 
           return (
-            <Link
-              key={flightDeal.id}
-              href={`/travel/book-flight?${searchParams.toString()}`}
-            >
-              <Card className="gap-4">
-                <CardHeader>
-                  <CardTitle>{flightDeal.title}</CardTitle>
-                  <CardDescription className="capitalize">
-                    {flightDeal.ticketCategory
-                      .split("_")
-                      .join(" ")
-                      .toLowerCase()}
-                    &nbsp; &middot; &nbsp;
-                    {flightDeal.travelType.split("_").join(" ").toLowerCase()}
-                  </CardDescription>
-                </CardHeader>
+            <RevealWrapper key={flightDeal.id}>
+              <Link href={`/travel/book-flight?${searchParams.toString()}`}>
+                <Card className="gap-4">
+                  <CardHeader>
+                    <CardTitle>{flightDeal.title}</CardTitle>
+                    <CardDescription className="capitalize">
+                      {flightDeal.ticketCategory
+                        .split("_")
+                        .join(" ")
+                        .toLowerCase()}
+                      &nbsp; &middot; &nbsp;
+                      {flightDeal.travelType.split("_").join(" ").toLowerCase()}
+                    </CardDescription>
+                  </CardHeader>
 
-                <CardContent>
-                  <div className="flex items-end gap-0.5">
-                    <p className="text-2xl font-black leading-6">
-                      ${flightDeal.price}
-                    </p>
-                    <p className="text-sm text-muted-foreground">onwards</p>
-                  </div>
-                </CardContent>
-              </Card>
-            </Link>
+                  <CardContent>
+                    <div className="flex items-end gap-0.5">
+                      <p className="text-2xl font-black leading-6">
+                        ${flightDeal.price}
+                      </p>
+                      <p className="text-sm text-muted-foreground">onwards</p>
+                    </div>
+                  </CardContent>
+                </Card>
+              </Link>
+            </RevealWrapper>
           );
         })}
       </div>

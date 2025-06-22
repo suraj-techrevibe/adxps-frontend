@@ -229,7 +229,7 @@ export default function MainPrivacyPolicyPage() {
       </div>
 
       <div className="space-y-2">
-        <h3 className="text-xl font-bold">11. Children's Information</h3>
+        <h3 className="text-xl font-bold">11. Children&apos;s Information</h3>
         <Separator />
         <p className="text-muted-foreground">
           We require parental consent to collect data from children under 15.

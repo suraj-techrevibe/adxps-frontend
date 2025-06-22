@@ -48,4 +48,10 @@ export const homeTrustedPartners: HomeTrustedPartner[] = [
     imageUrl: "/images/home/trusted-partners/techrevibe.png",
     className: "min-w-24",
   },
+  {
+    id: "8",
+    name: "Expert Business & Tax Advisory",
+    imageUrl: "/images/home/trusted-partners/ebta.png",
+    className: "min-w-40",
+  },
 ];

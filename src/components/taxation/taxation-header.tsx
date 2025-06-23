@@ -21,6 +21,7 @@ import {
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
 import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { taxationNavLinks } from "@/constants/taxation/taxation-nav-links";
 
 export function TaxationHeader() {
@@ -97,31 +98,34 @@ export function TaxationHeader() {
             </SheetDescription>
           </SheetHeader>
 
-          <div className="flex flex-col justify-center items-center gap-4 h-full">
-            <NavigationMenu className="max-h-max">
-              <NavigationMenuList className="flex-col gap-4">
-                {taxationNavLinks.map((item) => {
-                  return (
-                    <NavigationMenuItem key={item.title}>
-                      <Link
-                        href={item.href}
-                        className={cn(
-                          navigationMenuTriggerStyle(),
-                          "text-base h-10 px-5"
-                        )}
-                      >
-                        {item.title}
-                      </Link>
-                    </NavigationMenuItem>
-                  );
-                })}
-              </NavigationMenuList>
-            </NavigationMenu>
+          <ScrollArea className="h-[100dvh] w-full py-12">
+            <div className="flex flex-col justify-center items-center gap-4 h-full">
+              <NavigationMenu className="max-h-max">
+                <NavigationMenuList className="flex-col gap-4">
+                  {taxationNavLinks.map((item) => {
+                    return (
+                      <NavigationMenuItem key={item.title}>
+                        <Link
+                          href={item.href}
+                          className={navigationMenuTriggerStyle()}
+                        >
+                          {item.title}
+                        </Link>
+                      </NavigationMenuItem>
+                    );
+                  })}
+                </NavigationMenuList>
+              </NavigationMenu>
 
-            <Link href="/login">
-              <Button size="lg">Login</Button>
-            </Link>
-          </div>
+              <Link href="/login">
+                <Button>Login</Button>
+              </Link>
+
+              <Link href="/">
+                <Button variant="outline">Go to Main Page</Button>
+              </Link>
+            </div>
+          </ScrollArea>
         </SheetContent>
       </Sheet>
     </header>

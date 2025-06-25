@@ -71,7 +71,7 @@ export function HomeHeader() {
         />
       </Link>
 
-      <NavigationMenu className="hidden md:flex">
+      <NavigationMenu viewport={false} className="hidden md:flex">
         <NavigationMenuList>
           {homeNavLinks.map((item) => {
             if (item.subItems) {

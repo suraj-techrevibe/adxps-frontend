@@ -83,7 +83,7 @@ export function HomeHeader() {
                     </NavigationMenuTrigger>
                   </Link>
                   <NavigationMenuContent>
-                    <ul className="grid w-[400px] gap-3 p-4 md:w-[500px] md:grid-cols-2 lg:w-[600px] ">
+                    <ul className="grid gap-2 p-1 w-[400px] md:w-[500px] lg:w-[600px] md:grid-cols-2">
                       {item.subItems.map((subItem) => (
                         <li key={subItem.title}>
                           <Link

@@ -76,7 +76,7 @@ export function ConsultHeader() {
                     </NavigationMenuTrigger>
                   </Link>
                   <NavigationMenuContent>
-                    <ul className="grid w-[260px] gap-2">
+                    <ul className="grid w-[240px] gap-2">
                       {item.subItems.map((subItem) => (
                         <li key={subItem.title}>
                           <Link

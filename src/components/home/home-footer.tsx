@@ -1,13 +1,14 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
 
 import { homeFooterLinks } from "@/constants/home/home-footer-links";
 
 export function HomeFooter() {
   return (
     <footer className="w-full max-w-[80rem] mx-auto">
-      <div className="border-t border-border px-6 py-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="border-t border-border px-6 py-6 flex flex-col lg:flex-row justify-between gap-6">
         <div className="flex flex-col gap-2">
           <Link href="/">
             <Image
@@ -19,32 +20,44 @@ export function HomeFooter() {
             />
           </Link>
 
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground max-w-[480px]">
             A multi-service agency providing smart, reliable solutions tailored
             to your life and business.
           </p>
 
-          <div>
-            <p className="text-sm">Address:</p>
-            <p className="text-sm text-muted-foreground">
-              Level 1, 154 Marsden street, Parramatta 2150 NSW
-            </p>
-          </div>
-          <div>
-            <p className="text-sm">Contact:</p>
-            <Link href="mailto:info@adxps.com.au">
-              <p className="text-sm text-muted-foreground">info@adxps.com.au</p>
-            </Link>
-            <Link href="tel:+61290598258">
-              <p className="text-sm text-muted-foreground">+61290598258</p>
-            </Link>
-            <Link href="tel:+61451618045">
-              <p className="text-sm text-muted-foreground">+61451618045</p>
-            </Link>
+          <div className="flex flex-col gap-2">
+            <div className="flex gap-2 items-center">
+              <MapPinIcon className="size-4 text-muted-foreground" />
+              <p className="text-sm text-muted-foreground">
+                Level 1, 154 Marsden street, Parramatta 2150 NSW
+              </p>
+            </div>
+
+            <div className="flex gap-2 items-center">
+              <MailIcon className="size-4 text-muted-foreground" />
+              <Link href="mailto:info@adxps.com.au">
+                <p className="text-sm text-muted-foreground">
+                  info@adxps.com.au
+                </p>
+              </Link>
+            </div>
+
+            <div className="flex gap-2 items-center">
+              <PhoneIcon className="size-4 text-muted-foreground" />
+              <div className="flex gap-1">
+                <Link href="tel:+61290598258">
+                  <p className="text-sm text-muted-foreground">+61290598258</p>
+                </Link>
+                <p className="text-sm text-muted-foreground">/</p>
+                <Link href="tel:+61451618045">
+                  <p className="text-sm text-muted-foreground">+61451618045</p>
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-6 sm:gap-20 justify-start md:justify-end">
+        <div className="flex flex-col sm:flex-row gap-6 sm:gap-20">
           {homeFooterLinks.map((item) => {
             return (
               <div key={item.title}>

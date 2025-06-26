@@ -1,13 +1,14 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
 
 import { consultFooterLinks } from "@/constants/consult/consult-footer-links";
 
 export function ConsultFooter() {
   return (
     <footer className="w-full max-w-[80rem] mx-auto">
-      <div className="border-t border-border px-6 py-6 grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div className="border-t border-border px-6 py-8 flex flex-col lg:flex-row justify-between gap-6">
         <div className="flex flex-col gap-2">
           <Link href="/">
             <Image
@@ -19,40 +20,49 @@ export function ConsultFooter() {
             />
           </Link>
 
-          <p className="text-sm text-muted-foreground">
+          <p className="text-sm text-muted-foreground max-w-[480px]">
             We offer consultation services to students and professionals who
             aspire to pursue higher education or career opportunities abroad.
           </p>
 
-          <div>
-            <p className="text-sm">Address:</p>
-            <p className="text-sm text-muted-foreground">
-              Level 1, 154 Marsden street, Parramatta 2150 NSW
-            </p>
-          </div>
-
-          <div>
-            <p className="text-sm">Contact:</p>
-            <Link href="mailto:tax@adxps.com.au">
+          <div className="flex flex-col gap-2">
+            <div className="flex gap-2 items-center">
+              <MapPinIcon className="size-4 text-muted-foreground" />
               <p className="text-sm text-muted-foreground">
-                consult@adxps.com.au
+                Level 1, 154 Marsden street, Parramatta 2150 NSW
               </p>
-            </Link>
-            <Link href="tel:+61290598258">
-              <p className="text-sm text-muted-foreground">+61290598258</p>
-            </Link>
-            <Link href="tel:+61451618045">
-              <p className="text-sm text-muted-foreground">+61451618045</p>
-            </Link>
+            </div>
+
+            <div className="flex gap-2 items-center">
+              <MailIcon className="size-4 text-muted-foreground" />
+              <Link href="mailto:consult@adxps.com.au">
+                <p className="text-sm text-muted-foreground">
+                  consult@adxps.com.au
+                </p>
+              </Link>
+            </div>
+
+            <div className="flex gap-2 items-center">
+              <PhoneIcon className="size-4 text-muted-foreground" />
+              <div className="flex gap-1">
+                <Link href="tel:+61290598258">
+                  <p className="text-sm text-muted-foreground">+61290598258</p>
+                </Link>
+                <p className="text-sm text-muted-foreground">/</p>
+                <Link href="tel:+61451618045">
+                  <p className="text-sm text-muted-foreground">+61451618045</p>
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-6 sm:gap-20 justify-start md:justify-end">
+        <div className="flex flex-col sm:flex-row gap-6 sm:gap-20">
           {consultFooterLinks.map((item) => {
             return (
               <div key={item.title}>
                 <p className="text-base font-semibold">{item.title}</p>
-                <div className="flex flex-col gap-2 mt-2">
+                <div className="flex flex-col gap-3 mt-2">
                   {item.items.map((subItem) => {
                     return (
                       <Link

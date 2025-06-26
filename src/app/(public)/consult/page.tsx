@@ -1,5 +1,6 @@
 import React from "react";
 
+import { ConsultFaqSection } from "@/components/consult/consult-faq-section";
 import { ConsultHeroSection } from "@/components/consult/consult-hero-section";
 import { ConsultServiceSection } from "@/components/consult/consult-service-section";
 
@@ -8,6 +9,7 @@ export default function ConsultHomePage() {
     <main className="w-full max-w-[80rem] mx-auto">
       <ConsultHeroSection />
       <ConsultServiceSection />
+      <ConsultFaqSection />
     </main>
   );
 }

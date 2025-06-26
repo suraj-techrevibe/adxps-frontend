@@ -14,6 +14,7 @@ type ConsultService = {
   description: string;
   href: string;
   icon: LucideIcon;
+  imageUrl: string;
 };
 
 export const consultServices: ConsultService[] = [
@@ -24,6 +25,7 @@ export const consultServices: ConsultService[] = [
       "Explore a world of educational opportunities with our expert guidance. We assist aspiring students in securing admissions to top colleges and universities.",
     href: "/consult/college-admissions",
     icon: UniversityIcon,
+    imageUrl: "/images/consult/services/college-admissions.jpg",
   },
   {
     id: "2",
@@ -32,6 +34,7 @@ export const consultServices: ConsultService[] = [
       "We have best education counselors who offer you impartial and professional advice on your further education and migration.",
     href: "/consult/education-counselling",
     icon: GraduationCapIcon,
+    imageUrl: "/images/consult/services/education-counselling.jpg",
   },
   {
     id: "3",
@@ -40,6 +43,7 @@ export const consultServices: ConsultService[] = [
       "Our Registered Migration Agents will help you in your visa and documentation process to migrate for study, work, and travel.",
     href: "/consult/migration-counselling",
     icon: ScrollTextIcon,
+    imageUrl: "/images/consult/services/migration-counselling.jpg",
   },
   {
     id: "4",
@@ -48,6 +52,7 @@ export const consultServices: ConsultService[] = [
       "Join a Professional Year program to learn Australian work culture. Students can get practical industry experience, enhance their skills, and improve their chances of permanent residency.",
     href: "/consult/professional-year",
     icon: BriefcaseBusinessIcon,
+    imageUrl: "/images/consult/services/professional-year.jpg",
   },
   {
     id: "5",
@@ -56,6 +61,7 @@ export const consultServices: ConsultService[] = [
       "Prepare and excel in English proficiency tests with our specialized PTE (Pearson Test of English) and NAATI preparation services.",
     href: "/consult/pte-preparation",
     icon: FilePenLineIcon,
+    imageUrl: "/images/consult/services/pte-preparation.jpg",
   },
   {
     id: "6",
@@ -64,5 +70,6 @@ export const consultServices: ConsultService[] = [
       "Stay protected with our comprehensive health cover solutions designed for international students and migrants in Australia.",
     href: "/consult/health-cover",
     icon: HeartPulseIcon,
+    imageUrl: "/images/consult/services/health-cover.jpg",
   },
 ];

@@ -250,7 +250,7 @@ export function TaxationCalculatorForm() {
           </CollapsibleContent>
         </Collapsible>
 
-        <Button type="submit" size="lg" className="w-fit">
+        <Button type="submit" size="default" className="w-fit">
           Let&apos;s find out
         </Button>
       </form>

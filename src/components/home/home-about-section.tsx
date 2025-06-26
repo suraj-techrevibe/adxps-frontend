@@ -16,7 +16,7 @@ export function HomeAboutSection() {
 
       <div className="col-span-1 md:col-span-2 flex flex-col gap-4 items-start">
         <RevealWrapper>
-          <p className="scroll-m-20 text-xl font-medium tracking-tight">
+          <p className="scroll-m-20 text-lg font-medium tracking-tight">
             We are a dynamic and customer-focused agency dedicated to making
             life easier, whether you&apos;re planning a journey, pursuing
             opportunities abroad, or managing essential services. With a team of

@@ -35,10 +35,10 @@ export function TravelFaqSection() {
             return (
               <RevealWrapper key={faq.id} className="border-b">
                 <AccordionItem value={faq.id}>
-                  <AccordionTrigger className="text-lg font-medium">
+                  <AccordionTrigger className="text-base font-medium">
                     {faq.question}
                   </AccordionTrigger>
-                  <AccordionContent className="text-base">
+                  <AccordionContent className="text-base text-muted-foreground">
                     {faq.answer}
                   </AccordionContent>
                 </AccordionItem>

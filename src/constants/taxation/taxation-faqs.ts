@@ -15,7 +15,7 @@ export const taxationFaqs: TaxationFaqItem[] = [
     id: "2",
     question: "How much do your services cost?",
     answer:
-      "Pricing depends on the complexity of your tax return. We offer transparent, upfront pricing with no hidden fees—contact us for a free consultation or quote..",
+      "Pricing depends on the complexity of your tax return. We offer transparent, upfront pricing with no hidden fees—contact us for a free consultation or quote.",
   },
   {
     id: "3",

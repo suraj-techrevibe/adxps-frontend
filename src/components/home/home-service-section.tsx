@@ -18,7 +18,7 @@ export function HomeServiceSection() {
 
         <div className="col-span-1 md:col-span-2 flex flex-col gap-4 items-start">
           <RevealWrapper>
-            <p className="scroll-m-20 text-xl font-medium tracking-tight">
+            <p className="scroll-m-20 text-lg font-medium tracking-tight">
               We offer a range of services to support your travel, career,
               finance, and digital needs. Our services include travel and
               bookings, study and work abroad consultancy, tax return
@@ -46,7 +46,7 @@ export function HomeServiceSection() {
                     </h4>
                   </RevealWrapper>
                   <RevealWrapper>
-                    <p className="scroll-m-20 text-lg font-medium tracking-tight mt-1">
+                    <p className="scroll-m-20 text-base font-medium tracking-tight mt-1">
                       {service.description}
                     </p>
                   </RevealWrapper>
@@ -56,7 +56,7 @@ export function HomeServiceSection() {
                     href={service.buttons.primary.href}
                     target={service.buttons.primary.target}
                   >
-                    <Button size="lg" className="cursor-pointer">
+                    <Button size="default" className="cursor-pointer">
                       {service.buttons.primary.name}
                     </Button>
                   </Link>
@@ -66,7 +66,7 @@ export function HomeServiceSection() {
                       target={service.buttons.secondary.target}
                     >
                       <Button
-                        size="lg"
+                        size="default"
                         variant="outline"
                         className="cursor-pointer"
                       >

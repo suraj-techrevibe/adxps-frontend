@@ -21,7 +21,7 @@ export function HomeFaqSection() {
 
         <div className="md:col-span-2 flex flex-col gap-4 items-start">
           <RevealWrapper>
-            <p className="scroll-m-20 text-xl font-medium tracking-tight">
+            <p className="scroll-m-20 text-lg font-medium tracking-tight">
               Have questions? We&apos;ve got answers. Browse through the most
               commonly asked questions to find quick solutions and helpful
               information about our products, services, and policies. Whether
@@ -38,10 +38,10 @@ export function HomeFaqSection() {
             return (
               <RevealWrapper key={faq.id} className="border-b">
                 <AccordionItem value={faq.id}>
-                  <AccordionTrigger className="text-lg font-medium">
+                  <AccordionTrigger className="text-base font-medium">
                     {faq.question}
                   </AccordionTrigger>
-                  <AccordionContent className="text-base">
+                  <AccordionContent className="text-base text-muted-foreground">
                     {faq.answer}
                   </AccordionContent>
                 </AccordionItem>

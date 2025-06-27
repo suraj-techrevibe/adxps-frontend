@@ -47,11 +47,15 @@ export function TravelFooter() {
               <PhoneIcon className="size-4 text-muted-foreground" />
               <div className="flex gap-1">
                 <Link href="tel:+61290598258">
-                  <p className="text-sm text-muted-foreground">+61290598258</p>
+                  <p className="text-sm text-muted-foreground">
+                    (02) 9059 8258
+                  </p>
                 </Link>
                 <p className="text-sm text-muted-foreground">/</p>
                 <Link href="tel:+61451618045">
-                  <p className="text-sm text-muted-foreground">+61451618045</p>
+                  <p className="text-sm text-muted-foreground">
+                    +61 451 618 045
+                  </p>
                 </Link>
               </div>
             </div>

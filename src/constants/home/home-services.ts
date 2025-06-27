@@ -46,7 +46,7 @@ export const homeServices: HomeService[] = [
     buttons: {
       primary: {
         name: "Connect to expert",
-        href: "/consult/form",
+        href: "/consult/book-appointment",
         target: "_self",
       },
       secondary: {

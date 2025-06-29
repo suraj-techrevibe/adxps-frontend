@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { toast } from "sonner";
 import Image from "next/image";
 import { XIcon } from "lucide-react";
@@ -242,8 +243,16 @@ export function TaxFilingThirdForm() {
         <div className="flex flex-col gap-1">
           <p className="leading-none font-semibold">Payment Confirmation</p>
           <p className="text-muted-foreground text-sm">
-            Please make an initial payment of $50* to the account listed below
-            and upload a screenshot of the bank transaction as proof of payment.
+            Please check the pricing for your service{" "}
+            <Link
+              href="/taxation/pricing"
+              target="_blank"
+              className="underline"
+            >
+              here
+            </Link>
+            , make the payment based on the service you want, and upload a
+            screenshot of the bank transaction as proof of payment.
           </p>
         </div>
 
@@ -251,8 +260,13 @@ export function TaxFilingThirdForm() {
           <Alert>
             <AlertTitle>Account Details</AlertTitle>
             <AlertDescription>
-              Account Name: Global Tax <br /> BSB: 062016 <br />
-              Account Number: 11982462
+              Account Name: Expert Business and Tax Advisory
+              <br />
+              BSB: 062000
+              <br />
+              Account Number: 16265667
+              <br />
+              Reference: Your_Name Tax
             </AlertDescription>
           </Alert>
 

@@ -288,14 +288,14 @@ export function TaxExpertBookingForm() {
                     <FormLabel className="block">
                       I hereby acknowledge and agree to all the{" "}
                       <Link
-                        href="/travel/terms-of-service"
+                        href="/taxation/terms-of-service"
                         className="text-primary hover:underline"
                       >
                         terms of service
                       </Link>{" "}
                       as well as the{" "}
                       <Link
-                        href="/travel/privacy-policy"
+                        href="/taxation/privacy-policy"
                         className="text-primary hover:underline"
                       >
                         privacy policy

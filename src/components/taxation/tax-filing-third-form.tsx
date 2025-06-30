@@ -162,7 +162,7 @@ export function TaxFilingThirdForm() {
             name="identificationDoc.files"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Document</FormLabel>
+                <FormLabel>Identity Document</FormLabel>
                 <FormControl>
                   <div className="flex flex-col gap-6">
                     <FileUploader
@@ -266,7 +266,7 @@ export function TaxFilingThirdForm() {
               <br />
               Account Number: 16265667
               <br />
-              Reference: Your_Name Tax
+              Reference: Your Name_Tax
             </AlertDescription>
           </Alert>
 
@@ -275,7 +275,7 @@ export function TaxFilingThirdForm() {
             name="paymentDoc.files"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Document</FormLabel>
+                <FormLabel>Bank Payment Receipt</FormLabel>
                 <FormControl>
                   <div className="flex flex-col gap-6">
                     <FileUploader
@@ -398,7 +398,7 @@ export function TaxFilingThirdForm() {
                   documents and receipts as required by ATO and that it is MY
                   responsibility to keep these documents in case of ATO review
                   for a minimum of 6 years from the date of this filing. I
-                  understand that Sudarshan Tiwari is completing my return based
+                  understand that Manjeet Ghimire is completing my return based
                   on the information provided by myself.
                 </FormLabel>
               </FormItem>

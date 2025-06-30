@@ -4,12 +4,12 @@ import Link from "next/link";
 import { Card, CardContent } from "@/components/ui/card";
 import { ShieldCheckIcon, SquareUserIcon } from "lucide-react";
 
-export function ConsultServiceUsefulLinks() {
+export function ConsultUsefulLinks() {
   return (
     <Card className="shadow-none py-4">
       <CardContent className="px-4 space-y-1">
         <p className="font-semibold">Useful Links</p>
-        <ul className="flex flex-col gap-1.5">
+        <ul className="flex flex-col gap-2">
           <Link
             href="https://online.immi.gov.au/evo/firstParty?actionType=query"
             target="_blank"

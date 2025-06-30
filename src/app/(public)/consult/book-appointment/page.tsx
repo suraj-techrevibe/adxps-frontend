@@ -1,6 +1,11 @@
 import React from "react";
+import { Metadata } from "next";
 
 import { ConsultAppointmentBookingForm } from "@/components/consult/consult-appointment-booking-form";
+
+export const metadata: Metadata = {
+  title: "Book Appointment | AD Consult",
+};
 
 export default function ConsultBookAppointmentPage() {
   return (

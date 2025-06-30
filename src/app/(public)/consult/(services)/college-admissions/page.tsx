@@ -1,11 +1,16 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { Metadata } from "next";
 import { CheckIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 
-export default function CollegeAddmissionsPage() {
+export const metadata: Metadata = {
+  title: "College Admissions | AD Consult",
+};
+
+export default function CollegeAdmissionsPage() {
   return (
     <section className="space-y-6">
       <div className="space-y-4">

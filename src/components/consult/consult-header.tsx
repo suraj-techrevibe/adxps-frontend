@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { AlignRightIcon } from "lucide-react";
 import React, { useEffect, useState } from "react";
+import { AlignRightIcon, ChevronDownIcon } from "lucide-react";
 
 import {
   Sheet,
@@ -14,6 +14,11 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@/components/ui/collapsible";
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -133,6 +138,44 @@ export function ConsultHeader() {
               <NavigationMenu className="max-h-max">
                 <NavigationMenuList className="flex-col gap-4">
                   {consultNavLinks.map((item) => {
+                    if (item.subItems) {
+                      return (
+                        <Collapsible
+                          key={item.title}
+                          className="flex flex-col gap-4"
+                        >
+                          <CollapsibleTrigger asChild>
+                            <div className="flex gap-2 items-center justify-center w-full px-5 py-2">
+                              <p className="font-medium">{item.title}</p>
+                              <ChevronDownIcon className="h-4 w-4" />
+                            </div>
+                          </CollapsibleTrigger>
+                          <CollapsibleContent>
+                            <ul className="flex flex-col gap-4 items-center">
+                              {item.subItems.map((subItem) => (
+                                <li key={subItem.title}>
+                                  <Link
+                                    href={subItem.href}
+                                    target={
+                                      subItem.href.includes("https://")
+                                        ? "_blank"
+                                        : "_self"
+                                    }
+                                    className={cn(
+                                      navigationMenuTriggerStyle(),
+                                      "text-base h-10 px-5"
+                                    )}
+                                  >
+                                    {subItem.title}
+                                  </Link>
+                                </li>
+                              ))}
+                            </ul>
+                          </CollapsibleContent>
+                        </Collapsible>
+                      );
+                    }
+
                     return (
                       <NavigationMenuItem key={item.title}>
                         <Link

@@ -41,9 +41,15 @@ export function HomeServiceSection() {
               <div className="flex flex-col gap-4">
                 <div>
                   <RevealWrapper>
-                    <h4 className="scroll-m-20 text-2xl font-semibold tracking-tight">
-                      {service.title}
-                    </h4>
+                    <Link
+                      href={service.link.url}
+                      target={service.link.target}
+                      className="hover:underline"
+                    >
+                      <h4 className="scroll-m-20 text-2xl font-semibold tracking-tight">
+                        {service.title}
+                      </h4>
+                    </Link>
                   </RevealWrapper>
                   <RevealWrapper>
                     <p className="scroll-m-20 text-base font-medium tracking-tight mt-1">

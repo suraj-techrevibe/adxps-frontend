@@ -1,7 +1,7 @@
 import React from "react";
 import Link from "next/link";
+
 import Image from "next/image";
-import { ChevronRightIcon } from "lucide-react";
 
 import { RevealWrapper } from "@/components/shared/reveal-wrapper";
 import { consultServices } from "@/constants/consult/consult-services";

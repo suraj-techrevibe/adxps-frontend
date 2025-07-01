@@ -39,7 +39,7 @@ export function HomeServiceSection() {
               className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center"
             >
               <div className="flex flex-col gap-4">
-                <div>
+                <div className="flex flex-col items-start">
                   <RevealWrapper>
                     <Link
                       href={service.link.url}
@@ -57,6 +57,7 @@ export function HomeServiceSection() {
                     </p>
                   </RevealWrapper>
                 </div>
+
                 <RevealWrapper className="flex gap-2">
                   <Link
                     href={service.buttons.primary.href}
@@ -90,13 +91,15 @@ export function HomeServiceSection() {
                     : "order-1 lg:-order-1"
                 }
               >
-                <Image
-                  src={service.imageUrl}
-                  alt="cover"
-                  width={600}
-                  height={600}
-                  className="object-cover w-full rounded-2xl aspect-video border border-border"
-                />
+                <Link href={service.link.url} target={service.link.target}>
+                  <Image
+                    src={service.imageUrl}
+                    alt="cover"
+                    width={600}
+                    height={600}
+                    className="object-cover w-full rounded-2xl aspect-video border border-border"
+                  />
+                </Link>
               </RevealWrapper>
             </div>
           );

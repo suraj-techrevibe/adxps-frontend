@@ -71,7 +71,7 @@ export function HomeHeader() {
           />
         </Link>
 
-        <NavigationMenu viewport={false} className="hidden md:flex">
+        <NavigationMenu viewport={false} className="hidden lg:flex">
           <NavigationMenuList>
             {homeNavLinks.map((item) => {
               if (item.subItems) {
@@ -129,12 +129,12 @@ export function HomeHeader() {
       </div>
 
       <div className="flex items-center gap-2">
-        <Link href="/login" className="hidden md:inline">
+        <Link href="/login" className="hidden lg:inline">
           <Button size="lg">Login</Button>
         </Link>
 
         <Sheet>
-          <SheetTrigger asChild className="inline md:hidden">
+          <SheetTrigger asChild className="inline lg:hidden">
             <AlignRightIcon className="w-7 h-7 cursor-pointer" />
           </SheetTrigger>
           <SheetContent>

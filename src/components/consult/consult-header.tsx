@@ -70,7 +70,7 @@ export function ConsultHeader() {
           />
         </Link>
 
-        <NavigationMenu viewport={false} className="hidden md:flex">
+        <NavigationMenu viewport={false} className="hidden lg:flex">
           <NavigationMenuList>
             {consultNavLinks.map((item) => {
               if (item.subItems) {
@@ -120,7 +120,7 @@ export function ConsultHeader() {
       </div>
 
       <div className="flex items-center gap-2">
-        <Link href="/login" className="hidden md:inline">
+        <Link href="/login" className="hidden lg:inline">
           <Button size="lg">Login</Button>
         </Link>
 
@@ -131,7 +131,7 @@ export function ConsultHeader() {
         </Link>
 
         <Sheet>
-          <SheetTrigger asChild className="inline md:hidden">
+          <SheetTrigger asChild className="inline lg:hidden">
             <AlignRightIcon className="w-7 h-7 cursor-pointer" />
           </SheetTrigger>
           <SheetContent>

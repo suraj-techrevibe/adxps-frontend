@@ -27,6 +27,10 @@ export const homeFooterLinks: HomeFooterLink[] = [
         title: "Services",
       },
       {
+        href: "#trusted-partners",
+        title: "Trusted Partners",
+      },
+      {
         href: "#faqs",
         title: "FAQs",
       },

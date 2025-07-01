@@ -52,37 +52,35 @@ export function TaxationHeader() {
         showNavbar ? "translate-y-0" : "-translate-y-full"
       }`}
     >
-      <div className="flex items-center gap-6">
-        <Link href="/taxation">
-          <Image
-            src="/images/home/trusted-partners/ad-tax.png"
-            alt="logo"
-            width={100}
-            height={100}
-            className="w-auto h-14"
-          />
-        </Link>
+      <Link href="/taxation">
+        <Image
+          src="/images/home/trusted-partners/ad-tax.png"
+          alt="logo"
+          width={100}
+          height={100}
+          className="w-auto h-14"
+        />
+      </Link>
 
-        <NavigationMenu className="hidden lg:flex">
-          <NavigationMenuList>
-            {taxationNavLinks.map((item) => {
-              return (
-                <NavigationMenuItem key={item.title}>
-                  <Link
-                    href={item.href}
-                    className={cn(
-                      navigationMenuTriggerStyle(),
-                      "text-base h-10 px-5"
-                    )}
-                  >
-                    {item.title}
-                  </Link>
-                </NavigationMenuItem>
-              );
-            })}
-          </NavigationMenuList>
-        </NavigationMenu>
-      </div>
+      <NavigationMenu className="hidden lg:flex">
+        <NavigationMenuList>
+          {taxationNavLinks.map((item) => {
+            return (
+              <NavigationMenuItem key={item.title}>
+                <Link
+                  href={item.href}
+                  className={cn(
+                    navigationMenuTriggerStyle(),
+                    "text-base h-10 px-5"
+                  )}
+                >
+                  {item.title}
+                </Link>
+              </NavigationMenuItem>
+            );
+          })}
+        </NavigationMenuList>
+      </NavigationMenu>
 
       <div className="flex items-center gap-2">
         <Link href="/login" className="hidden lg:inline">
@@ -91,7 +89,14 @@ export function TaxationHeader() {
 
         <Link href="/" className="hidden lg:inline">
           <Button variant="outline" size="lg">
-            Go to Main Page
+            <Image
+              src="/images/logos/logo.png"
+              alt="logo"
+              width={24}
+              height={24}
+              className="w-5 h-auto"
+            />
+            Main Page
           </Button>
         </Link>
 

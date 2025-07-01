@@ -21,11 +21,11 @@ export function HomeTrustedSection() {
         <div className="md:col-span-2 flex flex-col gap-4 items-start">
           <RevealWrapper>
             <p className="scroll-m-20 text-lg font-medium tracking-tight">
-              We’re proud to collaborate with a network of trusted partners who
-              share our commitment to quality, reliability, and innovation.
+              We&apos;re proud to collaborate with a network of trusted partners
+              who share our commitment to quality, reliability, and innovation.
               These partnerships help us deliver exceptional products and
               services while ensuring you get the best value and support.
-              Together, we’re building stronger solutions for a better
+              Together, we&apos;re building stronger solutions for a better
               experience.
             </p>
           </RevealWrapper>

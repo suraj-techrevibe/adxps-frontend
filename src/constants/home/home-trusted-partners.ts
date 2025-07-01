@@ -72,4 +72,10 @@ export const homeTrustedPartners: HomeTrustedPartner[] = [
     imageUrl: "/images/home/trusted-partners/ebta.png",
     className: "min-w-40",
   },
+  {
+    id: "12",
+    name: "Techmandu",
+    imageUrl: "/images/home/trusted-partners/techmandu.png",
+    className: "min-w-32",
+  },
 ];

@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { toast } from "sonner";
+import { format } from "date-fns";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -106,8 +107,9 @@ export function TaxFilingForm() {
           middleName: formValues.middleName,
         }),
         lastName: formValues.lastName!,
-        dateOfBirth:
-          formValues.dateOfBirth?.toISOString() ?? new Date().toISOString(),
+        dateOfBirth: formValues.dateOfBirth
+          ? format(formValues.dateOfBirth, "yyyy-MM-dd")
+          : "",
         gender: formValues.gender!,
         address: formValues.address!,
         email: formValues.email!,

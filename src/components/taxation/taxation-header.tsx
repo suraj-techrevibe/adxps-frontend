@@ -52,82 +52,92 @@ export function TaxationHeader() {
         showNavbar ? "translate-y-0" : "-translate-y-full"
       }`}
     >
-      <Link href="/">
-        <Image
-          src="/images/logos/logo-semi.png"
-          alt="logo"
-          width={100}
-          height={100}
-          className="w-20 h-auto"
-        />
-      </Link>
+      <div className="flex items-center gap-6">
+        <Link href="/taxation">
+          <Image
+            src="/images/home/trusted-partners/ad-tax.png"
+            alt="logo"
+            width={100}
+            height={100}
+            className="w-auto h-14"
+          />
+        </Link>
 
-      <NavigationMenu className="hidden md:flex">
-        <NavigationMenuList>
-          {taxationNavLinks.map((item) => {
-            return (
-              <NavigationMenuItem key={item.title}>
-                <Link
-                  href={item.href}
-                  className={cn(
-                    navigationMenuTriggerStyle(),
-                    "text-base h-10 px-5"
-                  )}
-                >
-                  {item.title}
+        <NavigationMenu className="hidden lg:flex">
+          <NavigationMenuList>
+            {taxationNavLinks.map((item) => {
+              return (
+                <NavigationMenuItem key={item.title}>
+                  <Link
+                    href={item.href}
+                    className={cn(
+                      navigationMenuTriggerStyle(),
+                      "text-base h-10 px-5"
+                    )}
+                  >
+                    {item.title}
+                  </Link>
+                </NavigationMenuItem>
+              );
+            })}
+          </NavigationMenuList>
+        </NavigationMenu>
+      </div>
+
+      <div className="flex items-center gap-2">
+        <Link href="/login" className="hidden lg:inline">
+          <Button size="lg">Login</Button>
+        </Link>
+
+        <Link href="/" className="hidden lg:inline">
+          <Button variant="outline" size="lg">
+            Go to Main Page
+          </Button>
+        </Link>
+
+        <Sheet>
+          <SheetTrigger asChild className="inline lg:hidden">
+            <AlignRightIcon className="w-7 h-7 cursor-pointer" />
+          </SheetTrigger>
+          <SheetContent>
+            <SheetHeader className="sr-only">
+              <SheetTitle>AD Tax</SheetTitle>
+              <SheetDescription>
+                We Crunch Numbers, So You Don’t Have To
+              </SheetDescription>
+            </SheetHeader>
+
+            <ScrollArea className="h-[100dvh] w-full py-12">
+              <div className="flex flex-col justify-center items-center gap-4 h-full">
+                <NavigationMenu className="max-h-max">
+                  <NavigationMenuList className="flex-col gap-4">
+                    {taxationNavLinks.map((item) => {
+                      return (
+                        <NavigationMenuItem key={item.title}>
+                          <Link
+                            href={item.href}
+                            className={navigationMenuTriggerStyle()}
+                          >
+                            {item.title}
+                          </Link>
+                        </NavigationMenuItem>
+                      );
+                    })}
+                  </NavigationMenuList>
+                </NavigationMenu>
+
+                <Link href="/login">
+                  <Button>Login</Button>
                 </Link>
-              </NavigationMenuItem>
-            );
-          })}
-        </NavigationMenuList>
-      </NavigationMenu>
 
-      <Link href="/login" className="hidden md:inline">
-        <Button size="lg">Login</Button>
-      </Link>
-
-      <Sheet>
-        <SheetTrigger asChild className="inline md:hidden">
-          <AlignRightIcon className="w-7 h-7 cursor-pointer" />
-        </SheetTrigger>
-        <SheetContent>
-          <SheetHeader className="sr-only">
-            <SheetTitle>AD Tax</SheetTitle>
-            <SheetDescription>
-              We Crunch Numbers, So You Don’t Have To
-            </SheetDescription>
-          </SheetHeader>
-
-          <ScrollArea className="h-[100dvh] w-full py-12">
-            <div className="flex flex-col justify-center items-center gap-4 h-full">
-              <NavigationMenu className="max-h-max">
-                <NavigationMenuList className="flex-col gap-4">
-                  {taxationNavLinks.map((item) => {
-                    return (
-                      <NavigationMenuItem key={item.title}>
-                        <Link
-                          href={item.href}
-                          className={navigationMenuTriggerStyle()}
-                        >
-                          {item.title}
-                        </Link>
-                      </NavigationMenuItem>
-                    );
-                  })}
-                </NavigationMenuList>
-              </NavigationMenu>
-
-              <Link href="/login">
-                <Button>Login</Button>
-              </Link>
-
-              <Link href="/">
-                <Button variant="outline">Go to Main Page</Button>
-              </Link>
-            </div>
-          </ScrollArea>
-        </SheetContent>
-      </Sheet>
+                <Link href="/">
+                  <Button variant="outline">Go to Main Page</Button>
+                </Link>
+              </div>
+            </ScrollArea>
+          </SheetContent>
+        </Sheet>
+      </div>
     </header>
   );
 }

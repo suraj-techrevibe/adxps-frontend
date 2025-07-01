@@ -10,13 +10,13 @@ export function TaxationFooter() {
     <footer className="w-full max-w-[80rem] mx-auto">
       <div className="border-t border-border px-6 py-6 flex flex-col lg:flex-row justify-between gap-6">
         <div className="flex flex-col gap-2">
-          <Link href="/">
+          <Link href="/taxation">
             <Image
-              src="/images/logos/logo-semi.png"
+              src="/images/home/trusted-partners/ad-tax.png"
               alt="logo"
               width={100}
               height={100}
-              className="w-24 h-auto"
+              className="w-auto h-18"
             />
           </Link>
 

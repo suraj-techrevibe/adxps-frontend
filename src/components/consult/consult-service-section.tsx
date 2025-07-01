@@ -44,12 +44,11 @@ export function ConsultServiceSection() {
 
                 <div className="absolute inset-0 bg-black/30 z-10 rounded-xl" />
 
-                <div className="relative z-10 space-y-1">
+                <div className="relative z-10">
                   <p className="text-white text-lg font-bold">{option.title}</p>
-                  <div className="flex gap-1 items-center text-white">
-                    <p className="font-bold">Learn more</p>
-                    <ChevronRightIcon className="size-5" />
-                  </div>
+                  <p className="text-white line-clamp-2">
+                    {option.description}
+                  </p>
                 </div>
               </RevealWrapper>
             </Link>

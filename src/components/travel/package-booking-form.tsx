@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import Link from "next/link";
 import { toast } from "sonner";
+import { format } from "date-fns";
 import { useForm } from "react-hook-form";
 import React, { useState, useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -75,8 +76,9 @@ export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
         packageName: formValues.packageName,
         duration: Number(formValues.duration),
         destinationLocation: formValues.destinationLocation,
-        departureDate:
-          formValues.departureDate?.toISOString() ?? new Date().toISOString(),
+        departureDate: formValues.departureDate
+          ? format(formValues.departureDate, "yyyy-MM-dd")
+          : "",
         passengers: {
           adults: formValues.passengers.adults.map((adult) => adult.fullName),
           children: formValues.passengers.children.map(

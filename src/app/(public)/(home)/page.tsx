@@ -5,6 +5,7 @@ import { HomeHeroSection } from "@/components/home/home-hero-section";
 import { HomeAboutSection } from "@/components/home/home-about-section";
 import { HomeServiceSection } from "@/components/home/home-service-section";
 import { HomeTrustedSection } from "@/components/home/home-trusted-section";
+import { TaxationNoticeDialog } from "@/components/home/taxation-notice-dialog";
 
 export default function HomePage() {
   return (
@@ -14,6 +15,7 @@ export default function HomePage() {
       <HomeServiceSection />
       <HomeTrustedSection />
       <HomeFaqSection />
+      <TaxationNoticeDialog />
     </main>
   );
 }

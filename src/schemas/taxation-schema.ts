@@ -2,6 +2,7 @@ import { z } from "zod";
 
 import { assetSchema } from "./asset-schema";
 import { GenderEnum, SalutationEnum, VisaStatusEnum } from "./shared-schema";
+import { differenceInYears } from "date-fns";
 
 export const taxCalulatorFormSchema = z.object({
   grossAnnualIncome: z
@@ -246,6 +247,12 @@ export const taxFilingFormSchema = z
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: "Please select a date.",
+        path: ["dateOfBirth"],
+      });
+    } else if (differenceInYears(new Date(), values.dateOfBirth) < 18) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "You must be at least 18 years old.",
         path: ["dateOfBirth"],
       });
     }

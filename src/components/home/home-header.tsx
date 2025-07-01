@@ -67,7 +67,7 @@ export function HomeHeader() {
           alt="logo"
           width={100}
           height={100}
-          className="w-20 h-auto"
+          className="w-18 h-auto"
         />
       </Link>
 

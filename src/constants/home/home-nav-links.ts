@@ -63,7 +63,7 @@ export const homeNavLinks: HomeNavLinkItem[] = [
   },
   {
     href: "#trusted-partners",
-    title: "Trusted Partners",
+    title: "Partners",
   },
   {
     href: "#faqs",

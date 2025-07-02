@@ -5,7 +5,7 @@ import { RevealWrapper } from "@/components/shared/reveal-wrapper";
 import { homeTrustedPartners } from "@/constants/home/home-trusted-partners";
 import { cn } from "@/lib/utils";
 
-export function HomeTrustedSection() {
+export function HomeTrustedPartnerSection() {
   return (
     <section
       id="trusted-partners"
@@ -44,7 +44,7 @@ export function HomeTrustedSection() {
                     width={96}
                     height={96}
                     className={cn(
-                      "object-contain grayscale-100 pointer-events-none",
+                      "object-contain pointer-events-none",
                       partner.className
                     )}
                   />
@@ -66,7 +66,7 @@ export function HomeTrustedSection() {
                     width={96}
                     height={96}
                     className={cn(
-                      "object-contain grayscale-100 pointer-events-none",
+                      "object-contain pointer-events-none",
                       partner.className
                     )}
                   />

@@ -118,6 +118,18 @@ export function TaxExpertBookingForm() {
         </AlertDescription>
       </Alert>
 
+      <Alert className="shadow-sm">
+        <AlertTitle>Service Charge Reminder</AlertTitle>
+        <AlertDescription className="block">
+          Please note that the service you are want to book has a separate fee.
+          Before filling the form, review our service charges{" "}
+          <Link href="/taxation/pricing" className="underline">
+            here
+          </Link>
+          .
+        </AlertDescription>
+      </Alert>
+
       <Card>
         <CardContent className="flex flex-col gap-2 text-sm">
           <p>
@@ -127,7 +139,7 @@ export function TaxExpertBookingForm() {
             tax purposes.
           </p>
           <p>What this means for you:</p>
-          <ul className="list-disc">
+          <ul className="list-disc ml-4">
             <li>You will pay tax on what you earn in Australia</li>
             <li>
               The payment rate would be the same as the Australian residents

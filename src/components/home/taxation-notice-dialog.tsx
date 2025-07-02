@@ -1,10 +1,10 @@
 "use client";
 
 import {
-  BadgePercentIcon,
   CalculatorIcon,
   FileTextIcon,
-  HeadsetIcon,
+  PhoneIcon,
+  ReceiptIcon,
 } from "lucide-react";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
@@ -26,7 +26,7 @@ export function TaxationNoticeDialog() {
   useEffect(() => {
     const timeout = setTimeout(() => {
       setIsOpen(true);
-    }, 2000);
+    }, 1000);
 
     return () => {
       clearTimeout(timeout);
@@ -35,48 +35,73 @@ export function TaxationNoticeDialog() {
 
   return (
     <Dialog open={isOpen} onOpenChange={setIsOpen}>
-      <DialogContent>
+      <DialogContent showCloseButton={false}>
         <DialogHeader>
           <DialogTitle className="text-start">
-            It&apos;s Time to Do Your Tax Return
+            It&apos;s Time to File Your Tax Return
           </DialogTitle>
           <DialogDescription className="text-start">
-            Don&apos;t wait, file your tax return today. We&apos;ll help you
+            Don&apos;t delay—complete your tax return today. We&apos;ll help you
             report your income, claim deductions, and meet all requirements
             accurately and easily. Choose an option to get started:
           </DialogDescription>
         </DialogHeader>
 
-        <ul className="text-muted-foreground text-sm flex flex-col gap-1.5">
-          <li className="flex gap-1 items-center">
-            <FileTextIcon className="size-4" />
-            <Link href="/taxation/file-tax" className="hover:underline">
-              File Tax Return Now
-            </Link>
-          </li>
-          <li className="flex gap-1 items-center">
-            <HeadsetIcon className="size-4" />
-            <Link href="/taxation/book-expert" className="hover:underline">
-              Get Callback from Our Expert
-            </Link>
-          </li>
-          <li className="flex gap-1 items-center">
-            <CalculatorIcon className="size-4" />
-            <Link href="/taxation#calculator" className="hover:underline">
-              Calculate the Tax Return
-            </Link>
-          </li>
-          <li className="flex gap-1 items-center">
-            <BadgePercentIcon className="size-4" />
-            <Link href="/taxation/pricing" className="hover:underline">
-              Find Out About Service Charge
-            </Link>
-          </li>
-        </ul>
+        <div className="space-y-3 p2-4">
+          <p className="text-sm font-medium text-gray-700 mb-2">
+            Choose an option to get started:
+          </p>
 
-        <DialogFooter className="sm:justify-start">
+          <div className="grid gap-2">
+            <Link href="/taxation/file-tax">
+              <Button
+                variant="outline"
+                className="w-full justify-start"
+                size="sm"
+              >
+                <FileTextIcon className="mr-2 h-4 w-4" />
+                File Tax Return Now
+              </Button>
+            </Link>
+
+            <Link href="/taxation/book-expert">
+              <Button
+                variant="outline"
+                className="w-full justify-start"
+                size="sm"
+              >
+                <PhoneIcon className="mr-2 h-4 w-4" />
+                Request a Callback from an Expert
+              </Button>
+            </Link>
+
+            <Link href="/taxation#calculator">
+              <Button
+                variant="outline"
+                className="w-full justify-start"
+                size="sm"
+              >
+                <CalculatorIcon className="mr-2 h-4 w-4" />
+                Calculate Your Tax Refund
+              </Button>
+            </Link>
+
+            <Link href="/taxation/pricing">
+              <Button
+                variant="outline"
+                className="w-full justify-start bg-transparent"
+                size="sm"
+              >
+                <ReceiptIcon className="mr-2 h-4 w-4" />
+                View Our Service Charges
+              </Button>
+            </Link>
+          </div>
+        </div>
+
+        <DialogFooter>
           <DialogClose asChild>
-            <Button variant="outline">Close</Button>
+            <Button variant="outline">Maybe later</Button>
           </DialogClose>
         </DialogFooter>
       </DialogContent>

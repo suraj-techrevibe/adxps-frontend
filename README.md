@@ -15,7 +15,7 @@ This project is the frontend for the ADXPS platform which is a multi-service age
 Follow these steps to set up the project locally.
 
 ### Prerequisites
-- Node.js (v18 or newer)
+- Node.js (v20 or newer)
 - npm or yarn
 
 ### Installation

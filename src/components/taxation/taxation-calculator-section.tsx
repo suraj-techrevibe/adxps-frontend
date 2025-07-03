@@ -13,7 +13,7 @@ export function TaxationCalculatorSection() {
       <div>
         <RevealWrapper>
           <Image
-            src="/images/taxation/calculator/cover.jpg"
+            src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNdKJ0QBhIpFQeUT65umsZY7c3LDtjvhVC8kWJ"
             alt="cover"
             width={640}
             height={640}

@@ -62,7 +62,7 @@ export function HomeHeader() {
     >
       <Link href="/">
         <Image
-          src="/images/logos/logo-semi.png"
+          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRN4FHpoY2MXdT8ZG1fNBQmHzsOin7pD0o39xP2"
           alt="logo"
           width={100}
           height={100}

@@ -12,7 +12,7 @@ export function TaxationFooter() {
         <div className="flex flex-col gap-2">
           <Link href="/taxation">
             <Image
-              src="/images/home/trusted-partners/ad-tax.png"
+              src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNa9hJvgjcbDRNwdhsYeLSMWQ3ml0Auy465j8o"
               alt="logo"
               width={100}
               height={100}

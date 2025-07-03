@@ -23,7 +23,7 @@ export function TravelVisaAssitanceSection() {
     >
       <RevealWrapper>
         <Image
-          src="/images/travel/visa-assistance/cover.jpg"
+          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNZMMRupeEPhlYHqvMnmUpOz7CR0XSa1Ikj2uT"
           alt="cover"
           width={640}
           height={640}

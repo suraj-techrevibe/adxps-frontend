@@ -30,7 +30,7 @@ export default async function BookFlightFormPage({
   return (
     <main className="w-full max-w-[80rem] mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-2 gap-12">
       <Image
-        src="/images/travel/book-flight/cover.jpg"
+        src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNOnx6j3mfPUiyQshlYE3x7GCIaRM9nwJcVLkB"
         alt="cover"
         width={500}
         height={500}

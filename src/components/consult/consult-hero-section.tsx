@@ -37,7 +37,7 @@ export function ConsultHeroSection() {
 
       <RevealWrapper className="w-full max-w-[480px] h-auto place-self-center lg:place-self-end">
         <Image
-          src="/images/consult/hero/cover.png"
+          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNhAAaMgp3B2OFvNa4VC7UEWMchizoJmIApluR"
           alt="cover"
           width={480}
           height={480}

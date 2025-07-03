@@ -27,7 +27,8 @@ export const homeServices: HomeService[] = [
     title: "Travel & Bookings",
     description:
       "We take the stress out of travel by offering end-to-end booking solutions. Whether you're planning a holiday, a business trip, or a family visit abroad, we handle everything from flight reservations and hotel accommodations to visa assistance and travel insurance. Our personalized itineraries ensure you enjoy a seamless and memorable travel experience tailored to your needs and budget.",
-    imageUrl: "/images/home/services/travel.jpg",
+    imageUrl:
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNaIWZ2sWjcbDRNwdhsYeLSMWQ3ml0Auy465j8",
     link: {
       url: "/travel",
       target: "_self",
@@ -50,7 +51,8 @@ export const homeServices: HomeService[] = [
     title: "Education & Visa",
     description:
       "We provide expert consultation for students and professionals who aspire to study or work overseas. From helping you choose the right course and university to assisting with application processes, visa documentation, and interview preparation—we guide you every step of the way. For job seekers, we offer career counseling, CV refinement, and connections with trusted international recruitment agencies to help you launch a global career.",
-    imageUrl: "/images/home/services/consultancy.jpg",
+    imageUrl:
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRN3ypOlA6SPFC9GI67MfiEtWelzY2NwunTVBOr",
     link: {
       url: "/consult",
       target: "_self",
@@ -73,7 +75,8 @@ export const homeServices: HomeService[] = [
     title: "Taxation & Finance",
     description:
       "Navigating tax systems can be complicated, but we make it easy. Our tax professionals assist individuals and businesses in filing accurate and timely tax returns, maximizing eligible deductions, and ensuring full compliance with local regulations. Whether you're self-employed, employed, or managing a business, we offer tailored support to simplify your financial obligations and give you peace of mind.",
-    imageUrl: "/images/home/services/tax-return.jpg",
+    imageUrl:
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNLsskQaj9c9esV7rxhb30JdIvutYKFjf5wqTa",
     link: {
       url: "/taxation",
       target: "_self",
@@ -96,7 +99,8 @@ export const homeServices: HomeService[] = [
     title: "Remittance",
     description:
       "We provide secure, fast, and affordable international money transfer services. Whether you're sending money to family, paying tuition fees abroad, or managing overseas business transactions, our remittance solutions ensure your funds arrive safely and promptly. We partner with reliable financial networks to offer competitive exchange rates and minimal transfer fees.",
-    imageUrl: "/images/home/services/remit.jpg",
+    imageUrl:
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNgpP572nIRGHDTF1r9tmyZoJxkuXhAL0pKQsV",
     link: {
       url: "https://adremit.com.au/",
       target: "_blank",
@@ -114,7 +118,8 @@ export const homeServices: HomeService[] = [
     title: "Events",
     description:
       "From small private gatherings to large-scale corporate functions, we offer professional event planning and booking services. Our team handles venue selection, logistics, vendor coordination, and on-site management to ensure your event runs smoothly. Whether it’s a wedding, seminar, product launch, or community event—we turn your vision into a flawless reality.",
-    imageUrl: "/images/home/services/events.jpg",
+    imageUrl:
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNCwqLbyI9MmkE7pJoV0dWzayZvCGhKLsUtDbP",
     link: {
       url: "/events",
       target: "_self",
@@ -132,7 +137,8 @@ export const homeServices: HomeService[] = [
     title: "IT Solutions",
     description:
       "In today’s digital world, we help individuals and businesses stay ahead through innovative IT solutions. Our services include website design and development, custom software applications, e-commerce platforms, system maintenance, and tech consultancy. Whether you’re starting a new venture or upgrading your current systems, we provide the tools and expertise to help you succeed online and offline.",
-    imageUrl: "/images/home/services/it-solution.jpg",
+    imageUrl:
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNncAZJJdWE5botg386TuMpDnq4RSdw0xzfXZN",
     link: {
       url: "/it-solutions",
       target: "_self",

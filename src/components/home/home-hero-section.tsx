@@ -26,9 +26,12 @@ export function HomeHeroSection() {
           disableRemotePlayback
           preload="auto"
           playsInline
-          className="pointer-events-none rounded-2xl md:rounded-4xl object-cover aspect-[3/4.5] sm:aspect-video border border-border shadow-sm"
+          className="pointer-events-none rounded-2xl md:rounded-4xl object-cover aspect-[3/4.5] sm:aspect-video border border-border shadow-sm w-full"
         >
-          <source src="/videos/home/hero.mp4" type="video/mp4" />
+          <source
+            src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNbXdqkNO8lOBJy5IwL3PA9mHuE1NGcTfC6dpV"
+            type="video/mp4"
+          />
         </video>
       </RevealHeroVideo>
     </section>

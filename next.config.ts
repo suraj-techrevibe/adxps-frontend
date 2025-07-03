@@ -10,6 +10,13 @@ const nextConfig: NextConfig = {
         pathname: "/**",
         search: "",
       },
+      {
+        protocol: "https",
+        hostname: "yql40txm4p.ufs.sh",
+        port: "",
+        pathname: "/f/**",
+        search: "",
+      },
     ],
   },
 };

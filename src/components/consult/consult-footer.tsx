@@ -12,7 +12,7 @@ export function ConsultFooter() {
         <div className="flex flex-col gap-2">
           <Link href="/consult">
             <Image
-              src="/images/home/trusted-partners/ad-consult.png"
+              src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRN3OQIyd6SPFC9GI67MfiEtWelzY2NwunTVBOr"
               alt="logo"
               width={100}
               height={100}

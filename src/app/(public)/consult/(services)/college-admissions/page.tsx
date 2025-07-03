@@ -36,11 +36,11 @@ export default function CollegeAdmissionsPage() {
         </p>
 
         <Image
-          src="/images/consult/services/college-admissions/image1.jpg"
+          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNRtjcAvxLvaDgkG568NrxUbO213t4JwEqMRTm"
           alt="college-in-australia"
           width={480}
           height={480}
-          className="w-full object-cover aspect-video object-center rounded-xl"
+          className="w-full object-cover aspect-video object-center rounded-xl border shadow-xs"
         />
 
         <p className="text-muted-foreground">
@@ -63,11 +63,11 @@ export default function CollegeAdmissionsPage() {
         </p>
 
         <Image
-          src="/images/consult/services/college-admissions/image2.jpg"
+          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNFVvBynQIBzUD8X3KTCxHiOrntfjQPZ421oEY"
           alt="college-in-australia"
           width={480}
           height={480}
-          className="w-full object-cover aspect-video object-center rounded-xl"
+          className="w-full object-cover aspect-video object-center rounded-xl border shadow-xs"
         />
       </div>
 

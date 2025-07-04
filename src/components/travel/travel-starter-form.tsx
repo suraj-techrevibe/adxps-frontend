@@ -330,7 +330,7 @@ export function TravelStarterForm() {
                   <FormControl>
                     <AirportSearchInput
                       emptyMessage="No location found."
-                      placeholder="Where from?"
+                      placeholder="Where to?"
                       value={field.value}
                       onValueChange={field.onChange}
                       error={!!form.formState.errors.destinationLocation}
@@ -355,7 +355,7 @@ export function TravelStarterForm() {
                         variant="outline"
                         className={cn(
                           "pl-3 text-left font-normal justify-start",
-                          !field.value && "text-muted-foreground"
+                          !field.value.from && "text-muted-foreground"
                         )}
                       >
                         <CalendarIcon className="h-4 w-4 opacity-50" />

@@ -5,5 +5,5 @@ export function middleware() {
 }
 
 export const config = {
-  matcher: ["/((?!public|_next/static|_next/image|images|videos).*)"],
+  matcher: ["/((?!_next/static|_next/image|icons|favicon.ico).*)"],
 };

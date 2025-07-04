@@ -16,7 +16,7 @@ export function HomeHeroSection() {
         </h1>
       </RevealHeroHeading>
 
-      <RevealHeroVideo>
+      <RevealHeroVideo className="w-full">
         <video
           controls={false}
           muted
@@ -26,10 +26,10 @@ export function HomeHeroSection() {
           disableRemotePlayback
           preload="auto"
           playsInline
-          className="pointer-events-none rounded-2xl md:rounded-4xl object-cover aspect-[3/4.5] sm:aspect-video border border-border shadow-sm w-full"
+          className="pointer-events-none rounded-2xl md:rounded-4xl object-cover aspect-[3/4.5] sm:aspect-video border border-border shadow-sm min-w-full"
         >
           <source
-            src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNbXdqkNO8lOBJy5IwL3PA9mHuE1NGcTfC6dpV"
+            src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNWu5P9se6exn8oZU4Atjf3wB1iJXgHq0p2Fl9"
             type="video/mp4"
           />
         </video>

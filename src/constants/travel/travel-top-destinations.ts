@@ -31,7 +31,7 @@ export const travelTopDestinations: TravelTopDestination[] = [
     price: 899,
     duration: 7,
     cover:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRN5e9mQoYtShQ4L7GsX68zp2AEKbHBniPlVfxu",
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNy22WTaSsGaYkIMrH0UfOq3769WdVP2cxmnX8",
     overview:
       "Embark on an unforgettable 7-day journey through Thailand, a land where ancient traditions blend seamlessly with vibrant modern life. From the buzzing streets of Bangkok and the majestic temples of Ayutthaya to the cultural richness of Chiang Mai and the turquoise waters of Phuket's islands, this tour offers the perfect balance of history, adventure, and relaxation. Discover golden temples, sample mouthwatering Thai cuisine, connect with gentle elephants in an ethical sanctuary, and soak up the sun on world-famous beaches. Whether you're a culture enthusiast, a nature lover, or simply seeking a tropical escape, this itinerary is designed to showcase the best that Thailand has to offer, all in one breathtaking adventure.",
     itineraries: [
@@ -92,14 +92,7 @@ export const travelTopDestinations: TravelTopDestination[] = [
       "Personal Expenses",
       "Meals not mentioned",
     ],
-    galleryImages: [
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNsxpMkv4l2M09p4CxHtFXk1vcanE7mIJigNAQ",
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNOnUwNXcfPUiyQshlYE3x7GCIaRM9nwJcVLkB",
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNQ3gCJRD8dWEhSnI057lpOB6aKuVDrkLFCsGN",
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNdP3Dmr7hIpFQeUT65umsZY7c3LDtjvhVC8kW",
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNjF0eAICY8I2r4eVwQt3CT6AnWdkPO7LsHvNu",
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNtmvJkLWQV3HATceW7Uf05v1CSaNu9wmoPsFg",
-    ],
+    galleryImages: [],
   },
   {
     id: "2",
@@ -111,7 +104,7 @@ export const travelTopDestinations: TravelTopDestination[] = [
     price: 1050,
     duration: 8,
     cover:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNzcli3RMBLpCrAdnsMUy3zSD1kwo9VRIlZhj5",
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNlCo0KTia257OyEiRKspv3PwbNfGLdHzQmuoJ",
     overview:
       "Explore the breathtaking beauty and rich cultural heritage of Nepal in this immersive 8-day adventure. From the bustling streets of Kathmandu and ancient temples of Bhaktapur to the serene lakeside city of Pokhara and the wildlife-rich jungles of Chitwan, this journey offers a perfect blend of history, spirituality, and natural wonders. Witness panoramic Himalayan views, take a scenic mountain flight over Everest, and experience the warmth of Nepali hospitality. Whether you're trekking through the foothills, canoeing in national parks, or wandering sacred stupas, this tour captures the heart and soul of Nepal.",
     itineraries: [
@@ -178,14 +171,7 @@ export const travelTopDestinations: TravelTopDestination[] = [
       "Lunch and dinner (unless specified)",
       "Personal expenses and tips",
     ],
-    galleryImages: [
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNl5GxkWa257OyEiRKspv3PwbNfGLdHzQmuoJW",
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNIle5l5oyR87ZeUV1n3a0QqkAs2XBYhPfrLxH",
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNC7SEieI9MmkE7pJoV0dWzayZvCGhKLsUtDbP",
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNCiexzKKI9MmkE7pJoV0dWzayZvCGhKLsUtDb",
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNE8p0740zVrn64380CzdkQiSMZY9UROI5J2wD",
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNUBZGer39o8nODisd7qVCEgPp4SNQFMheZ6Rw",
-    ],
+    galleryImages: [],
   },
   {
     id: "china-001",
@@ -197,7 +183,7 @@ export const travelTopDestinations: TravelTopDestination[] = [
     price: 1280,
     duration: 9,
     cover:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNw2p9MJLAy2EfkN0X8qcPHnd14VzGepYSFLht",
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNImQbf6oyR87ZeUV1n3a0QqkAs2XBYhPfrLxH",
     overview:
       "Experience the wonders of China on this captivating 9-day journey through ancient dynasties, natural beauty, and futuristic cities. From the historic grandeur of Beijing’s Forbidden City and the Great Wall to the charming canals of Suzhou, the panda sanctuaries of Chengdu, and the skyscrapers of Shanghai, this tour blends tradition and innovation. Witness terracotta warriors, cruise the Li River, and sample authentic Chinese cuisine across diverse regions. Whether you're drawn by imperial palaces or buzzing metropolises, China offers a cultural mosaic like no other.",
     itineraries: [
@@ -270,13 +256,6 @@ export const travelTopDestinations: TravelTopDestination[] = [
       "Personal expenses and tips",
       "Meals not specified",
     ],
-    galleryImages: [
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNINmu9DoyR87ZeUV1n3a0QqkAs2XBYhPfrLxH",
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNdApTzEhIpFQeUT65umsZY7c3LDtjvhVC8kWJ",
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNe8qGs8JZXQDdt2ifGUyj0MgY3OKR5PxaTS9b",
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNottO5Rtiw06ayiHzsGNLgkSAWeVB7FMhR9xX",
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNP77DteXMrn4F2LaRSsix03fdUWV7ThEQbeAD",
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNMPxDmB81HnNIVzpSY8RmjZOstQGxyA3BuWlL",
-    ],
+    galleryImages: [],
   },
 ];

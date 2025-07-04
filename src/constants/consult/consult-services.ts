@@ -26,7 +26,7 @@ export const consultServices: ConsultService[] = [
     href: "/consult/college-admissions",
     icon: UniversityIcon,
     imageUrl:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNsNupFX4l2M09p4CxHtFXk1vcanE7mIJigNAQ",
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNNFVUoeGGuRJ2F1rPgak79hdq8CYnljmcbx3p",
   },
   {
     id: "2",
@@ -36,7 +36,7 @@ export const consultServices: ConsultService[] = [
     href: "/consult/education-counselling",
     icon: GraduationCapIcon,
     imageUrl:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNNLmvFpKGGuRJ2F1rPgak79hdq8CYnljmcbx3",
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNedUuKBJZXQDdt2ifGUyj0MgY3OKR5PxaTS9b",
   },
   {
     id: "3",
@@ -46,7 +46,7 @@ export const consultServices: ConsultService[] = [
     href: "/consult/migration-counselling",
     icon: ScrollTextIcon,
     imageUrl:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNZMzC8tcEPhlYHqvMnmUpOz7CR0XSa1Ikj2uT",
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNYyYlWISu47B0RTPyAwMgDlr2jQiShVJKxkfd",
   },
   {
     id: "4",
@@ -56,7 +56,7 @@ export const consultServices: ConsultService[] = [
     href: "/consult/professional-year",
     icon: BriefcaseBusinessIcon,
     imageUrl:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRN5i0k5KtShQ4L7GsX68zp2AEKbHBniPlVfxu1",
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRN9rTRlHyW2CoNT5yhv0gxuf4bJkHSnsVOAdpt",
   },
   {
     id: "5",
@@ -66,7 +66,7 @@ export const consultServices: ConsultService[] = [
     href: "/consult/pte-preparation",
     icon: FilePenLineIcon,
     imageUrl:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNvHO77H0KYahNx34yDJLZm6wgfT7kXrjlRn1z",
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRN6ptCpxRhl2NWvpuy8BZqLEc0TtDxz9fgi1R7",
   },
   {
     id: "6",
@@ -76,6 +76,6 @@ export const consultServices: ConsultService[] = [
     href: "/consult/health-cover",
     icon: HeartPulseIcon,
     imageUrl:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNjrVbejCY8I2r4eVwQt3CT6AnWdkPO7LsHvNu",
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNjbwuVQCY8I2r4eVwQt3CT6AnWdkPO7LsHvNu",
   },
 ];

@@ -35,14 +35,6 @@ export default function CollegeAdmissionsPage() {
           to match you with the ideal college or university in Australia.
         </p>
 
-        <Image
-          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNRtjcAvxLvaDgkG568NrxUbO213t4JwEqMRTm"
-          alt="college-in-australia"
-          width={480}
-          height={480}
-          className="w-full object-cover aspect-video object-center rounded-xl border shadow-xs"
-        />
-
         <p className="text-muted-foreground">
           Navigating the college and university admission process can be
           complex, especially for international students. Our team at AD Consult
@@ -61,14 +53,6 @@ export default function CollegeAdmissionsPage() {
           From accommodation assistance to providing insights into the local
           culture, we’ll help you settle into your new environment comfortably.
         </p>
-
-        <Image
-          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNFVvBynQIBzUD8X3KTCxHiOrntfjQPZ421oEY"
-          alt="college-in-australia"
-          width={480}
-          height={480}
-          className="w-full object-cover aspect-video object-center rounded-xl border shadow-xs"
-        />
       </div>
 
       <div className="space-y-4">

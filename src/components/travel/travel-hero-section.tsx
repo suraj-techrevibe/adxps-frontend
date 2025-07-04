@@ -40,7 +40,7 @@ export function TravelHeroSection() {
 
         <RevealWrapper className="w-full max-w-[480px] h-auto place-self-center md:place-self-end">
           <Image
-            src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNJEg5d6NQmhidjqwE56PKJSeR7CIgVpYu4nr8"
+            src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRN4LWptP2MXdT8ZG1fNBQmHzsOin7pD0o39xP2"
             alt="cover"
             width={480}
             height={480}

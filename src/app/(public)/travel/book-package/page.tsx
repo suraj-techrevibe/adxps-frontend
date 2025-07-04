@@ -24,7 +24,7 @@ export default async function BookPackageFormPage({
   return (
     <main className="w-full max-w-[80rem] mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-2 gap-12">
       <Image
-        src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNQmXIOeD8dWEhSnI057lpOB6aKuVDrkLFCsGN"
+        src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNbgjMKqO8lOBJy5IwL3PA9mHuE1NGcTfC6dpV"
         alt="cover"
         width={500}
         height={500}

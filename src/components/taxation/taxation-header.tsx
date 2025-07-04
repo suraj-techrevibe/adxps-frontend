@@ -54,7 +54,7 @@ export function TaxationHeader() {
     >
       <Link href="/taxation">
         <Image
-          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNa9hJvgjcbDRNwdhsYeLSMWQ3ml0Auy465j8o"
+          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRN0FH94znVdF8GQs6p1hBtMnlVyHgYjcm2PXRK"
           alt="logo"
           width={100}
           height={100}
@@ -90,7 +90,7 @@ export function TaxationHeader() {
         <Link href="/" className="hidden lg:inline">
           <Button variant="outline" size="lg">
             <Image
-              src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNkqc12jZDbd0ZxQyCRmHhnWNvqYwcof38FPUz"
+              src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNQBZ7njD8dWEhSnI057lpOB6aKuVDrkLFCsGN"
               alt="logo"
               width={24}
               height={24}

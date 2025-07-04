@@ -12,7 +12,7 @@ export function TravelFooter() {
         <div className="flex flex-col gap-2">
           <Link href="/travel">
             <Image
-              src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNl8PPTZa257OyEiRKspv3PwbNfGLdHzQmuoJW"
+              src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNLrzKMJ9c9esV7rxhb30JdIvutYKFjf5wqTaR"
               alt="logo"
               width={100}
               height={100}

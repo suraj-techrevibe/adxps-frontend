@@ -54,7 +54,7 @@ export function TravelHeader() {
     >
       <Link href="/travel">
         <Image
-          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNl8PPTZa257OyEiRKspv3PwbNfGLdHzQmuoJW"
+          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNLrzKMJ9c9esV7rxhb30JdIvutYKFjf5wqTaR"
           alt="logo"
           width={100}
           height={100}
@@ -90,7 +90,7 @@ export function TravelHeader() {
         <Link href="/" className="hidden lg:inline">
           <Button variant="outline" size="lg">
             <Image
-              src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNkqc12jZDbd0ZxQyCRmHhnWNvqYwcof38FPUz"
+              src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNQBZ7njD8dWEhSnI057lpOB6aKuVDrkLFCsGN"
               alt="logo"
               width={24}
               height={24}

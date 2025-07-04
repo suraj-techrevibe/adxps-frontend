@@ -34,14 +34,6 @@ export default function StudentVisaPage() {
           Australia in the last six months, you might be eligible for a
           Temporary Graduate visa (subclass 485).
         </p>
-
-        <Image
-          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNZ3kh2uEPhlYHqvMnmUpOz7CR0XSa1Ikj2uTK"
-          alt="student-visa"
-          width={480}
-          height={480}
-          className="w-full object-cover aspect-video object-center rounded-xl border shadow-xs"
-        />
       </div>
 
       <div className="space-y-4">

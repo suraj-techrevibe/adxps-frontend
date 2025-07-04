@@ -207,23 +207,31 @@ export default async function PackageDetailPage({
         </TabsContent>
 
         <TabsContent value="gallery">
-          <div className="flex flex-col sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {packageInfo.galleryImages.map((galleryImage, index) => {
-              return (
-                <Image
-                  key={index}
-                  alt="gallery"
-                  src={galleryImage}
-                  width={480}
-                  height={480}
-                  className={cn(
-                    "w-full h-full object-cover object-center rounded-xl border shadow-xs",
-                    index === 0 && "lg:col-span-2 lg:row-span-2"
-                  )}
-                />
-              );
-            })}
-          </div>
+          {packageInfo.galleryImages.length > 0 ? (
+            <div className="flex flex-col sm:grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {packageInfo.galleryImages.map((galleryImage, index) => {
+                return (
+                  <Image
+                    key={index}
+                    alt="gallery"
+                    src={galleryImage}
+                    width={480}
+                    height={480}
+                    className={cn(
+                      "w-full h-full object-cover object-center rounded-xl border shadow-xs",
+                      index === 0 && "lg:col-span-2 lg:row-span-2"
+                    )}
+                  />
+                );
+              })}
+            </div>
+          ) : (
+            <div className="py-6 text-center">
+              <p className="text-sm text-muted-foreground">
+                No images available in the gallery at the moment.
+              </p>
+            </div>
+          )}
         </TabsContent>
       </Tabs>
     </main>

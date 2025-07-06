@@ -62,6 +62,7 @@ export function HomeHeader() {
     >
       <Link href="/">
         <Image
+          unoptimized={true}
           src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNDN65xxbKS34zhdZkA1wNaIfbFTYpsRVrmiXo"
           alt="logo"
           width={100}

@@ -61,6 +61,7 @@ export function ConsultHeader() {
     >
       <Link href="/consult">
         <Image
+          unoptimized={true}
           src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNhcQ68Cp3B2OFvNa4VC7UEWMchizoJmIApluR"
           alt="logo"
           width={100}
@@ -125,6 +126,7 @@ export function ConsultHeader() {
         <Link href="/" className="hidden lg:inline">
           <Button variant="outline" size="lg">
             <Image
+              unoptimized={true}
               src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNtJjbFMWQV3HATceW7Uf05v1CSaNu9wmoPsFg"
               alt="logo"
               width={24}

@@ -90,7 +90,7 @@ export function TravelHeader() {
         <Link href="/" className="hidden lg:inline">
           <Button variant="outline" size="lg">
             <Image
-              src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNQBZ7njD8dWEhSnI057lpOB6aKuVDrkLFCsGN"
+              src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNtJjbFMWQV3HATceW7Uf05v1CSaNu9wmoPsFg"
               alt="logo"
               width={24}
               height={24}

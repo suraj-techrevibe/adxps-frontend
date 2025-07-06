@@ -12,7 +12,7 @@ export function HomeFooter() {
         <div className="flex flex-col gap-2">
           <Link href="/">
             <Image
-              src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNl5T0bla257OyEiRKspv3PwbNfGLdHzQmuoJW"
+              src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNDN65xxbKS34zhdZkA1wNaIfbFTYpsRVrmiXo"
               alt="logo"
               width={100}
               height={100}

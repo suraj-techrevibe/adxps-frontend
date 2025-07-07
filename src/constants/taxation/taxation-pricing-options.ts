@@ -1,7 +1,7 @@
 export const taxationPricingOptions = {
   individual: [
     {
-      title: "ITR",
+      title: "Individual Tax Return (ITR)",
       description:
         "Applicable regardless of the number of PAYG summaries for students, non-permanent residents, or non-citizens",
       price: 50,

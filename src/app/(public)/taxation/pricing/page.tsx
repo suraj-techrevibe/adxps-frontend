@@ -55,7 +55,9 @@ export default function TaxationPricingPage() {
                     <TableCell className="font-medium">
                       {(index + 1).toString().padStart(2, "0")}
                     </TableCell>
-                    <TableCell>{item.title}</TableCell>
+                    <TableCell className="min-w-[100px] max-w-[100px] wrap-break-word whitespace-normal">
+                      {item.title}
+                    </TableCell>
                     <TableCell className="min-w-[200px] max-w-[200px] wrap-break-word whitespace-normal">
                       {item.description}
                     </TableCell>
@@ -95,7 +97,9 @@ export default function TaxationPricingPage() {
                     <TableCell className="font-medium">
                       {(index + 1).toString().padStart(2, "0")}
                     </TableCell>
-                    <TableCell>{item.title}</TableCell>
+                    <TableCell className="min-w-[100px] max-w-[100px] wrap-break-word whitespace-normal">
+                      {item.title}
+                    </TableCell>
                     <TableCell className="min-w-[200px] max-w-[200px] wrap-break-word whitespace-normal">
                       {item.description}
                     </TableCell>
@@ -135,7 +139,9 @@ export default function TaxationPricingPage() {
                     <TableCell className="font-medium">
                       {(index + 1).toString().padStart(2, "0")}
                     </TableCell>
-                    <TableCell>{item.title}</TableCell>
+                    <TableCell className="min-w-[100px] max-w-[100px] wrap-break-word whitespace-normal">
+                      {item.title}
+                    </TableCell>
                     <TableCell className="min-w-[200px] max-w-[200px] wrap-break-word whitespace-normal">
                       {item.description}
                     </TableCell>
@@ -175,7 +181,9 @@ export default function TaxationPricingPage() {
                     <TableCell className="font-medium">
                       {(index + 1).toString().padStart(2, "0")}
                     </TableCell>
-                    <TableCell>{item.title}</TableCell>
+                    <TableCell className="min-w-[100px] max-w-[100px] wrap-break-word whitespace-normal">
+                      {item.title}
+                    </TableCell>
                     <TableCell className="min-w-[200px] max-w-[200px] wrap-break-word whitespace-normal">
                       {item.description}
                     </TableCell>

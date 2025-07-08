@@ -50,8 +50,8 @@ export function TravelHeroSection() {
       </div>
 
       <RevealWrapper delay={0.75}>
-        <Card className="w-full">
-          <CardContent>
+        <Card className="w-full py-0 sm:py-6 border-0 sm:border shadow-none sm:shadow-sm ">
+          <CardContent className="px-0 sm:px-6">
             <TravelStarterForm />
           </CardContent>
         </Card>

@@ -2,13 +2,16 @@
 
 import {
   CalendarIcon,
+  CheckIcon,
   ChevronDownIcon,
+  ChevronRightIcon,
   MapPinIcon,
   MinusIcon,
   PlaneIcon,
   PlusIcon,
 } from "lucide-react";
 import React from "react";
+import Link from "next/link";
 import { format } from "date-fns";
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
@@ -43,6 +46,7 @@ import {
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
+import { Separator } from "@/components/ui/separator";
 import { travelTypeOptions } from "@/constants/travel/travel-type-options";
 import { AirportSearchInput } from "@/components/shared/airport-search-input";
 import { ticketCategoryOptions } from "@/constants/travel/ticket-category-options";
@@ -70,7 +74,6 @@ export function TravelStarterForm() {
   });
 
   function handleFormSubmit(formValues: TravelStarterFormValues) {
-    console.log(formValues);
     const searchParams = new URLSearchParams({
       travelType: formValues.travelType,
       ticketCategory: formValues.ticketCategory,
@@ -101,31 +104,64 @@ export function TravelStarterForm() {
             name="travelType"
             render={({ field }) => (
               <FormItem>
-                <Select
-                  onValueChange={(value: string) => {
-                    field.onChange(value);
-                    form.setValue("date.to", null);
-                  }}
-                  value={field.value}
-                >
-                  <FormControl>
-                    <SelectTrigger
-                      size="sm"
-                      className="border-none shadow-none bg-transparent dark:bg-transparent hover:bg-accent dark:hover:bg-accent/50 hover:text-accent-foreground underline"
-                    >
-                      <SelectValue placeholder="Select" />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <FormControl>
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        className="font-normal underline"
+                      >
+                        {
+                          travelTypeOptions.find(
+                            (option) => option.value === field.value
+                          )?.label
+                        }
+                        <ChevronDownIcon className="text-muted-foreground/50" />
+                      </Button>
+                    </FormControl>
+                  </PopoverTrigger>
+
+                  <PopoverContent
+                    align="start"
+                    className="w-[160px] flex flex-col gap-1 p-1"
+                  >
                     {travelTypeOptions.map((option) => {
                       return (
-                        <SelectItem key={option.value} value={option.value}>
+                        <Button
+                          key={option.value}
+                          size="sm"
+                          variant="ghost"
+                          className="justify-between font-normal"
+                          onClick={() => {
+                            field.onChange(option.value);
+                          }}
+                        >
                           {option.label}
-                        </SelectItem>
+                          <CheckIcon
+                            className={cn(
+                              "size-4 opacity-0",
+                              field.value === option.value && "opacity-100"
+                            )}
+                          />
+                        </Button>
                       );
                     })}
-                  </SelectContent>
-                </Select>
+                    <Separator />
+                    <Link
+                      href={`/travel/book-flight?travelType=${TravelTypeEnum.MULTI_CITY}`}
+                    >
+                      <Button
+                        size="sm"
+                        variant="ghost"
+                        className="justify-between font-normal w-full"
+                      >
+                        Multi City
+                        <ChevronRightIcon className="size-4" />
+                      </Button>
+                    </Link>
+                  </PopoverContent>
+                </Popover>
               </FormItem>
             )}
           />
@@ -157,7 +193,7 @@ export function TravelStarterForm() {
                   >
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="font-medium">Adults</p>
+                        <p className="text-sm font-medium">Adults</p>
                         <p className="text-sm text-muted-foreground">
                           (over 11 years)
                         </p>
@@ -194,7 +230,7 @@ export function TravelStarterForm() {
 
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="font-medium">Children</p>
+                        <p className="text-sm font-medium">Children</p>
                         <p className="text-sm text-muted-foreground">
                           (2 - 11 years)
                         </p>
@@ -231,7 +267,7 @@ export function TravelStarterForm() {
 
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="font-medium">Infants</p>
+                        <p className="text-sm font-medium">Infants</p>
                         <p className="text-sm text-muted-foreground">
                           (under 2 years)
                         </p>

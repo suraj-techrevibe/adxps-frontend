@@ -18,6 +18,7 @@ import {
   TicketCategoryEnum,
   TravelTypeEnum,
   TravelFlightBookingCreatePayload,
+  TravelFlightSegmentFormValues,
 } from "@/schemas/travel-schema";
 import { Form } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
@@ -58,16 +59,20 @@ export function FlightBookingForm({
       phone: "",
       email: "",
       travelType: "",
-      ticketCategory: "",
-      departureLocation: "",
-      destinationLocation: "",
-      departureDate: null,
+      segments: [
+        {
+          ticketCategory: "",
+          departureLocation: "",
+          destinationLocation: "",
+          departureDate: null,
+          passengers: {
+            adults: [],
+            children: [],
+            infants: [],
+          },
+        },
+      ],
       returnDate: null,
-      passengers: {
-        adults: [],
-        children: [],
-        infants: [],
-      },
       notes: "",
       hasAgreed: false,
     },
@@ -76,34 +81,37 @@ export function FlightBookingForm({
   async function handleBookFlight() {
     try {
       const formValues = form.getValues();
+      const segments = formValues.segments.map((segment) => {
+        return {
+          ...segment,
+          departureDate: segment.departureDate
+            ? format(segment.departureDate, "yyyy-MM-dd")
+            : "",
+          passengers: {
+            adults: segment.passengers.adults.map((adult) => adult.fullName),
+            children: segment.passengers.children.map(
+              (child) => child.fullName
+            ),
+            infants: segment.passengers.infants.map(
+              (infant) => infant.fullName
+            ),
+          },
+        };
+      });
+
       const payload: TravelFlightBookingCreatePayload = {
         firstName: formValues.firstName,
         lastName: formValues.lastName,
         phone: formValues.phone,
         email: formValues.email,
         travelType: formValues.travelType,
-        ticketCategory: formValues.ticketCategory,
-        departureLocation: formValues.departureLocation,
-        destinationLocation: formValues.destinationLocation,
-        departureDate: formValues.departureDate
-          ? format(formValues.departureDate, "yyyy-MM-dd")
-          : "",
+        segments,
         ...(!!formValues.returnDate && {
           returnDate: format(formValues.returnDate, "yyyy-MM-dd"),
         }),
-        passengers: {
-          adults: formValues.passengers.adults.map((adult) => adult.fullName),
-          children: formValues.passengers.children.map(
-            (child) => child.fullName
-          ),
-          infants: formValues.passengers.infants.map(
-            (infant) => infant.fullName
-          ),
-        },
         ...(!!formValues.notes?.length && { notes: formValues.notes }),
         hasAgreed: formValues.hasAgreed,
       };
-
       setIsFormSubmitting(true);
       await createTravelFlightBooking(payload);
       toast.success("Your flight has been booked successfully.");
@@ -150,10 +158,7 @@ export function FlightBookingForm({
       case "second":
         const isSecondFormValid = await form.trigger([
           "travelType",
-          "ticketCategory",
-          "departureLocation",
-          "destinationLocation",
-          "departureDate",
+          "segments",
           "returnDate",
         ]);
         if (isSecondFormValid) {
@@ -162,11 +167,7 @@ export function FlightBookingForm({
         break;
 
       case "third":
-        const isThirdFromValid = await form.trigger([
-          "passengers",
-          "notes",
-          "hasAgreed",
-        ]);
+        const isThirdFromValid = await form.trigger(["notes", "hasAgreed"]);
         if (isThirdFromValid) {
           handleBookFlight();
         }
@@ -187,56 +188,67 @@ export function FlightBookingForm({
       form.setValue("travelType", searchOptions.travelType);
     }
 
+    const flightSegment: TravelFlightSegmentFormValues = {
+      ticketCategory: "",
+      departureLocation: "",
+      destinationLocation: "",
+      departureDate: null,
+      passengers: {
+        adults: [],
+        children: [],
+        infants: [],
+      },
+    };
+
     if (
       searchOptions.ticketCategory &&
       Object.values(TicketCategoryEnum).includes(
         searchOptions.ticketCategory as TicketCategoryEnum
       )
     ) {
-      form.setValue("ticketCategory", searchOptions.ticketCategory);
+      flightSegment.ticketCategory = searchOptions.ticketCategory;
     }
 
     if (searchOptions.adults && !isNaN(Number(searchOptions.adults))) {
-      form.setValue(
-        "passengers.adults",
-        Array(Number(searchOptions.adults) - 1).fill({
-          fullName: "",
-        })
-      );
+      flightSegment.passengers.adults = Array(
+        Number(searchOptions.adults) - 1
+      ).fill({
+        fullName: "",
+      });
     }
 
     if (searchOptions.children && !isNaN(Number(searchOptions.children))) {
-      form.setValue(
-        "passengers.children",
-        Array(Number(searchOptions.children)).fill({
-          fullName: "",
-        })
-      );
+      flightSegment.passengers.children = Array(
+        Number(searchOptions.children)
+      ).fill({
+        fullName: "",
+      });
     }
 
     if (searchOptions.infants && !isNaN(Number(searchOptions.infants))) {
-      form.setValue(
-        "passengers.infants",
-        Array(Number(searchOptions.infants)).fill({
-          fullName: "",
-        })
-      );
+      flightSegment.passengers.infants = Array(
+        Number(searchOptions.infants)
+      ).fill({
+        fullName: "",
+      });
     }
 
     if (searchOptions.departureLocation) {
-      form.setValue("departureLocation", searchOptions.departureLocation);
+      flightSegment.departureLocation = searchOptions.departureLocation;
     }
 
     if (searchOptions.destinationLocation) {
-      form.setValue("destinationLocation", searchOptions.destinationLocation);
+      flightSegment.destinationLocation = searchOptions.destinationLocation;
     }
 
     if (
       searchOptions.departureDate &&
       !isNaN(new Date(searchOptions.departureDate).getTime())
     ) {
-      form.setValue("departureDate", new Date(searchOptions.departureDate));
+      flightSegment.departureDate = new Date(searchOptions.departureDate);
     }
+
+    form.setValue("segments", [flightSegment]);
 
     if (
       searchOptions.returnDate &&

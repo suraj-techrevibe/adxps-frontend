@@ -4,6 +4,7 @@ import { isValidPhoneNumber } from "libphonenumber-js";
 export enum TravelTypeEnum {
   ONE_WAY = "ONE_WAY",
   TWO_WAY = "TWO_WAY",
+  MULTI_CITY = "MULTI_CITY",
 }
 
 export enum TicketCategoryEnum {
@@ -61,6 +62,64 @@ export const travelStarterFormSchema = z
 
 export type TravelStarterFormValues = z.infer<typeof travelStarterFormSchema>;
 
+export const travelFlightSegmentFormSchema = z
+  .object({
+    ticketCategory: z.string().nonempty({
+      message: "Please select an option.",
+    }),
+    departureLocation: z.string().nonempty({
+      message: "Please select a location.",
+    }),
+    destinationLocation: z.string().nonempty({
+      message: "Please select a location.",
+    }),
+    departureDate: z.date().nullable(),
+    passengers: z.object({
+      adults: z
+        .object({
+          fullName: z.string().nonempty({
+            message: "Please enter full name.",
+          }),
+        })
+        .array(),
+      children: z
+        .object({
+          fullName: z.string().nonempty({
+            message: "Please enter full name.",
+          }),
+        })
+        .array(),
+      infants: z
+        .object({
+          fullName: z.string().nonempty({
+            message: "Please enter full name.",
+          }),
+        })
+        .array(),
+    }),
+  })
+  .superRefine((values, ctx) => {
+    if (values.departureLocation === values.destinationLocation) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Please select a different location.",
+        path: ["destinationLocation"],
+      });
+    }
+
+    if (!values.departureDate) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Please select a date.",
+        path: ["departureDate"],
+      });
+    }
+  });
+
+export type TravelFlightSegmentFormValues = z.infer<
+  typeof travelFlightSegmentFormSchema
+>;
+
 export const travelFlightBookingFormSchema = z
   .object({
     firstName: z
@@ -98,62 +157,16 @@ export const travelFlightBookingFormSchema = z
     travelType: z.string().nonempty({
       message: "Please select an option.",
     }),
-    ticketCategory: z.string().nonempty({
-      message: "Please select an option.",
+    segments: travelFlightSegmentFormSchema.array().min(1, {
+      message: "There must be at least one travel segment.",
     }),
-    departureLocation: z.string().nonempty({
-      message: "Please select a location.",
-    }),
-    destinationLocation: z.string().nonempty({
-      message: "Please select a location.",
-    }),
-    departureDate: z.date().nullable(),
     returnDate: z.date().nullable(),
-    passengers: z.object({
-      adults: z
-        .object({
-          fullName: z.string().nonempty({
-            message: "Please enter full name.",
-          }),
-        })
-        .array(),
-      children: z
-        .object({
-          fullName: z.string().nonempty({
-            message: "Please enter full name.",
-          }),
-        })
-        .array(),
-      infants: z
-        .object({
-          fullName: z.string().nonempty({
-            message: "Please enter full name.",
-          }),
-        })
-        .array(),
-    }),
     notes: z.string().optional(),
     hasAgreed: z.boolean().refine((value) => value, {
       message: "Please provide your consent to proceed.",
     }),
   })
   .superRefine((values, ctx) => {
-    if (values.departureLocation === values.destinationLocation) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: "Please select a different location.",
-        path: ["destinationLocation"],
-      });
-    }
-
-    if (!values.departureDate) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: "Please select a date.",
-        path: ["departureDate"],
-      });
-    }
-
     if (values.travelType === TravelTypeEnum.TWO_WAY && !values.returnDate) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
@@ -167,28 +180,41 @@ export type TravelFlightBookingFormValues = z.infer<
   typeof travelFlightBookingFormSchema
 >;
 
+export type TravelPassengerGroup = {
+  adults: string[];
+  children: string[];
+  infants: string[];
+};
+
+export type TravelFlightSegment = {
+  ticketCategory: TicketCategoryEnum;
+  departureLocation: string;
+  destinationLocation: string;
+  departureDate: string;
+  passengers: TravelPassengerGroup | null;
+};
+
 export type TravelFlightBooking = {
   id: string;
   firstName: string;
   lastName: string;
   phone: string;
   email: string;
-  travelType: string;
-  ticketCategory: string;
-  departureLocation: string;
-  destinationLocation: string;
-  departureDate: string;
+  travelType: TravelTypeEnum;
+  segments: TravelFlightSegment[];
   returnDate: string | null;
-  passengers: {
-    adults: string[];
-    children: string[];
-    infants: string[];
-  } | null;
   notes: string | null;
   hasAgreed: boolean;
   createdAt: string;
   updatedAt: string;
   referenceNumber: string;
+};
+
+export type TravelFlightSegmentModified = Omit<
+  TravelFlightSegment,
+  "ticketCategory"
+> & {
+  ticketCategory: string;
 };
 
 export type TravelFlightBookingCreatePayload = {
@@ -197,16 +223,8 @@ export type TravelFlightBookingCreatePayload = {
   phone: string;
   email: string;
   travelType: string;
-  ticketCategory: string;
-  departureLocation: string;
-  destinationLocation: string;
-  departureDate: string;
+  segments: TravelFlightSegmentModified[];
   returnDate?: string;
-  passengers: {
-    adults: string[];
-    children: string[];
-    infants: string[];
-  };
   notes?: string;
   hasAgreed: boolean;
 };
@@ -332,11 +350,7 @@ export type TravelPackageBooking = {
   duration: number;
   destinationLocation: string;
   departureDate: string;
-  passengers: {
-    adults: string[];
-    children: string[];
-    infants: string[];
-  } | null;
+  passengers: TravelPassengerGroup | null;
   includeAirportPickup: boolean;
   includeHotelBooking: boolean;
   notes: string | null;
@@ -356,11 +370,7 @@ export type TravelPackageBookingCreatePayload = {
   duration: number;
   destinationLocation: string;
   departureDate: string;
-  passengers: {
-    adults: string[];
-    children: string[];
-    infants: string[];
-  };
+  passengers: TravelPassengerGroup;
   includeAirportPickup: boolean;
   includeHotelBooking: boolean;
   notes?: string;

@@ -10,3 +10,11 @@ export const travelTypeOptions = [
     value: TravelTypeEnum.TWO_WAY,
   },
 ];
+
+export const travelTypeWithMulticityOptions = [
+  ...travelTypeOptions,
+  {
+    label: "Multi City",
+    value: TravelTypeEnum.MULTI_CITY,
+  },
+];

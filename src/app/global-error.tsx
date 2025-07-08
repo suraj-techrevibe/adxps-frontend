@@ -44,8 +44,8 @@ export default function GlobalError({
                 Oops, something went wrong!
               </h2>
               <p className="text-lg text-muted-foreground">
-                We're sorry, but an unexpected error has occurred. Please try
-                again later or contact support if the issue persists.
+                We&apos;re sorry, but an unexpected error has occurred. Please
+                try again later or contact support if the issue persists.
               </p>
             </div>
             <Button variant="outline" onClick={handleReset}>

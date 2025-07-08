@@ -36,12 +36,12 @@ export const homeServices: HomeService[] = [
     buttons: {
       primary: {
         name: "Book flight",
-        href: "/travel/form",
+        href: "/travel/book-flight",
         target: "_self",
       },
       secondary: {
         name: "Explore packages",
-        href: "/travel",
+        href: "/travel#top-destinations",
         target: "_self",
       },
     },

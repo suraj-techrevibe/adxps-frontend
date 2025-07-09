@@ -156,7 +156,7 @@ export function FlightBookingSecondForm() {
                   <FormLabel>Departure location</FormLabel>
                   <FormControl>
                     <AirportSearchInput
-                      emptyMessage="No location found."
+                      emptyMessage="Can't find your airport? Just type your city name — our agents will assist."
                       placeholder="Enter departure location"
                       value={field.value}
                       onValueChange={field.onChange}
@@ -175,7 +175,7 @@ export function FlightBookingSecondForm() {
                   <FormLabel>Destination location</FormLabel>
                   <FormControl>
                     <AirportSearchInput
-                      emptyMessage="No location found."
+                      emptyMessage="Can't find your airport? Just type your city name — our agents will assist."
                       placeholder="Enter destination location"
                       value={field.value}
                       onValueChange={field.onChange}

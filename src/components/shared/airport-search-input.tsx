@@ -16,10 +16,11 @@ import {
 } from "@/components/ui/command";
 import { cn } from "@/lib/utils";
 import {
+  highlightedAirportOptions,
   TravelAirportOption,
   travelAirportOptions,
 } from "@/constants/travel/travel-airport-options";
-import { useFormField } from "../ui/form";
+import { useFormField } from "@/components/ui/form";
 
 type AirportSearchInputProps = {
   emptyMessage: string;
@@ -40,11 +41,13 @@ export const AirportSearchInput = ({
   disabled,
   icon,
 }: AirportSearchInputProps) => {
+  const { error } = useFormField();
   const inputRef = useRef<HTMLInputElement>(null);
-  const { error, formItemId } = useFormField();
 
   const [isOpen, setOpen] = useState(false);
   const [inputValue, setInputValue] = useState<string>(value || "");
+
+  const shouldShowHighlighted = isOpen && inputValue.trim() === "";
 
   const handleKeyDown = useCallback(
     (event: KeyboardEvent<HTMLDivElement>) => {
@@ -131,7 +134,10 @@ export const AirportSearchInput = ({
         >
           <CommandList className="rounded-lg ring-1 ring-slate-200">
             <CommandGroup className="p-2">
-              {travelAirportOptions.map((option) => {
+              {(shouldShowHighlighted
+                ? highlightedAirportOptions
+                : travelAirportOptions
+              ).map((option) => {
                 return (
                   <CommandItem
                     key={option.code}

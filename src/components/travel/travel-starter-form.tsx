@@ -344,7 +344,7 @@ export function TravelStarterForm() {
               <FormItem className="flex-1 w-full">
                 <FormControl>
                   <AirportSearchInput
-                    emptyMessage="No location found."
+                    emptyMessage="Can't find your airport? Just type your city name — our agents will assist."
                     placeholder="Where from?"
                     value={field.value}
                     onValueChange={field.onChange}
@@ -364,7 +364,7 @@ export function TravelStarterForm() {
                 <Popover>
                   <FormControl>
                     <AirportSearchInput
-                      emptyMessage="No location found."
+                      emptyMessage="Can't find your airport? Just type your city name — our agents will assist."
                       placeholder="Where to?"
                       value={field.value}
                       onValueChange={field.onChange}

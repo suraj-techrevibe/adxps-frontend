@@ -3,7 +3,7 @@ import { isValidPhoneNumber } from "libphonenumber-js";
 
 export enum TravelTypeEnum {
   ONE_WAY = "ONE_WAY",
-  TWO_WAY = "TWO_WAY",
+  RETURN = "RETURN",
   MULTI_CITY = "MULTI_CITY",
 }
 
@@ -51,7 +51,7 @@ export const travelStarterFormSchema = z
       });
     }
 
-    if (values.travelType === TravelTypeEnum.TWO_WAY && !values.date.to) {
+    if (values.travelType === TravelTypeEnum.RETURN && !values.date.to) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: "Please select return date.",
@@ -167,7 +167,7 @@ export const travelFlightBookingFormSchema = z
     }),
   })
   .superRefine((values, ctx) => {
-    if (values.travelType === TravelTypeEnum.TWO_WAY && !values.returnDate) {
+    if (values.travelType === TravelTypeEnum.RETURN && !values.returnDate) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: "Please select a date.",

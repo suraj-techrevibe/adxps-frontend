@@ -267,7 +267,7 @@ export function FlightBookingForm({
 
       if (
         searchOptions.returnDate &&
-        searchOptions.travelType === TravelTypeEnum.TWO_WAY &&
+        searchOptions.travelType === TravelTypeEnum.RETURN &&
         !isNaN(new Date(searchOptions.returnDate).getTime())
       ) {
         form.setValue("returnDate", new Date(searchOptions.returnDate));

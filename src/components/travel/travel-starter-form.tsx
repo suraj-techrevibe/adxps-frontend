@@ -83,7 +83,7 @@ export function TravelStarterForm() {
       departureLocation: formValues.departureLocation,
       destinationLocation: formValues.destinationLocation,
       departureDate: formValues.date.from!.toDateString(),
-      ...(formValues.travelType === TravelTypeEnum.TWO_WAY &&
+      ...(formValues.travelType === TravelTypeEnum.RETURN &&
         !!formValues.date.to && {
           returnDate: formValues.date.to.toDateString(),
         }),

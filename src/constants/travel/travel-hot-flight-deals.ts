@@ -27,7 +27,7 @@ export const travelHotFlightDeals: TravelHotFlightDeal[] = [
     destinationLocation: "New Delhi, India",
     price: 470,
     ticketCategory: TicketCategoryEnum.BUSINESS_CLASS,
-    travelType: TravelTypeEnum.TWO_WAY,
+    travelType: TravelTypeEnum.RETURN,
   },
   {
     id: "3",
@@ -63,6 +63,6 @@ export const travelHotFlightDeals: TravelHotFlightDeal[] = [
     destinationLocation: "Cairns, Australia",
     price: 280,
     ticketCategory: TicketCategoryEnum.ECONOMY,
-    travelType: TravelTypeEnum.TWO_WAY,
+    travelType: TravelTypeEnum.RETURN,
   },
 ];

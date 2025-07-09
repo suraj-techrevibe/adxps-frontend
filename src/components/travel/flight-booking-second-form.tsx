@@ -253,7 +253,7 @@ export function FlightBookingSecondForm() {
           </div>
         )}
 
-        {form.watch("travelType") === TravelTypeEnum.TWO_WAY && (
+        {form.watch("travelType") === TravelTypeEnum.RETURN && (
           <FormField
             control={form.control}
             name="returnDate"

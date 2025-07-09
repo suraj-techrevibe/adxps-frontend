@@ -61,7 +61,7 @@ export function HomeTrustedPartnerSection() {
               return (
                 <li key={partner.id}>
                   <Image
-                    key={partner.id}
+                    unoptimized={true}
                     src={partner.imageUrl}
                     alt={partner.name}
                     width={96}

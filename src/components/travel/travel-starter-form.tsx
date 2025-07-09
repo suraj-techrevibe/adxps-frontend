@@ -57,7 +57,7 @@ export function TravelStarterForm() {
   const form = useForm<TravelStarterFormValues>({
     resolver: zodResolver(travelStarterFormSchema),
     defaultValues: {
-      travelType: TravelTypeEnum.ONE_WAY,
+      travelType: TravelTypeEnum.RETURN,
       ticketCategory: TicketCategoryEnum.ECONOMY,
       passengers: {
         adults: 1,

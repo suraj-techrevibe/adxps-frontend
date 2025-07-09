@@ -1,3 +1,5 @@
+"use client";
+
 import React, {
   useState,
   useRef,
@@ -17,6 +19,7 @@ import {
   TravelAirportOption,
   travelAirportOptions,
 } from "@/constants/travel/travel-airport-options";
+import { useFormField } from "../ui/form";
 
 type AirportSearchInputProps = {
   emptyMessage: string;
@@ -24,7 +27,6 @@ type AirportSearchInputProps = {
   onValueChange?: (value: string) => void;
   disabled?: boolean;
   placeholder?: string;
-  error?: boolean;
   icon?: React.ForwardRefExoticComponent<
     Omit<LucideProps, "ref"> & React.RefAttributes<SVGSVGElement>
   >;
@@ -36,10 +38,10 @@ export const AirportSearchInput = ({
   value,
   onValueChange,
   disabled,
-  error = false,
   icon,
 }: AirportSearchInputProps) => {
   const inputRef = useRef<HTMLInputElement>(null);
+  const { error, formItemId } = useFormField();
 
   const [isOpen, setOpen] = useState(false);
   const [inputValue, setInputValue] = useState<string>(value || "");
@@ -101,7 +103,7 @@ export const AirportSearchInput = ({
       <div
         data-slot="command-input-wrapper"
         className="flex h-9 items-center gap-2 border border-input shadow-xs rounded px-3 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive"
-        aria-invalid={error}
+        aria-invalid={!!error}
       >
         {icon &&
           (() => {

@@ -348,7 +348,6 @@ export function TravelStarterForm() {
                     placeholder="Where from?"
                     value={field.value}
                     onValueChange={field.onChange}
-                    error={!!form.formState.errors.departureLocation}
                     icon={PlaneIcon}
                   />
                 </FormControl>
@@ -369,7 +368,6 @@ export function TravelStarterForm() {
                       placeholder="Where to?"
                       value={field.value}
                       onValueChange={field.onChange}
-                      error={!!form.formState.errors.destinationLocation}
                       icon={MapPinIcon}
                     />
                   </FormControl>

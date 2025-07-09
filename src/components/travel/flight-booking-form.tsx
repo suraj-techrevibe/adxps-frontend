@@ -188,73 +188,90 @@ export function FlightBookingForm({
       form.setValue("travelType", searchOptions.travelType);
     }
 
-    const flightSegment: TravelFlightSegmentFormValues = {
-      ticketCategory: "",
-      departureLocation: "",
-      destinationLocation: "",
-      departureDate: null,
-      passengers: {
-        adults: [],
-        children: [],
-        infants: [],
-      },
-    };
+    if (searchOptions.travelType === TravelTypeEnum.MULTI_CITY) {
+      let flightSegment: TravelFlightSegmentFormValues = {
+        ticketCategory: "",
+        departureLocation: "",
+        destinationLocation: "",
+        departureDate: null,
+        passengers: {
+          adults: [],
+          children: [],
+          infants: [],
+        },
+      };
 
-    if (
-      searchOptions.ticketCategory &&
-      Object.values(TicketCategoryEnum).includes(
-        searchOptions.ticketCategory as TicketCategoryEnum
-      )
-    ) {
-      flightSegment.ticketCategory = searchOptions.ticketCategory;
-    }
+      form.setValue("segments", [flightSegment, flightSegment]);
+    } else {
+      let flightSegment: TravelFlightSegmentFormValues = {
+        ticketCategory: "",
+        departureLocation: "",
+        destinationLocation: "",
+        departureDate: null,
+        passengers: {
+          adults: [],
+          children: [],
+          infants: [],
+        },
+      };
 
-    if (searchOptions.adults && !isNaN(Number(searchOptions.adults))) {
-      flightSegment.passengers.adults = Array(
-        Number(searchOptions.adults) - 1
-      ).fill({
-        fullName: "",
-      });
-    }
+      if (
+        searchOptions.ticketCategory &&
+        Object.values(TicketCategoryEnum).includes(
+          searchOptions.ticketCategory as TicketCategoryEnum
+        )
+      ) {
+        flightSegment.ticketCategory = searchOptions.ticketCategory;
+      }
 
-    if (searchOptions.children && !isNaN(Number(searchOptions.children))) {
-      flightSegment.passengers.children = Array(
-        Number(searchOptions.children)
-      ).fill({
-        fullName: "",
-      });
-    }
+      if (searchOptions.adults && !isNaN(Number(searchOptions.adults))) {
+        flightSegment.passengers.adults = Array(
+          Number(searchOptions.adults) - 1
+        ).fill({
+          fullName: "",
+        });
+      }
 
-    if (searchOptions.infants && !isNaN(Number(searchOptions.infants))) {
-      flightSegment.passengers.infants = Array(
-        Number(searchOptions.infants)
-      ).fill({
-        fullName: "",
-      });
-    }
+      if (searchOptions.children && !isNaN(Number(searchOptions.children))) {
+        flightSegment.passengers.children = Array(
+          Number(searchOptions.children)
+        ).fill({
+          fullName: "",
+        });
+      }
 
-    if (searchOptions.departureLocation) {
-      flightSegment.departureLocation = searchOptions.departureLocation;
-    }
+      if (searchOptions.infants && !isNaN(Number(searchOptions.infants))) {
+        flightSegment.passengers.infants = Array(
+          Number(searchOptions.infants)
+        ).fill({
+          fullName: "",
+        });
+      }
 
-    if (searchOptions.destinationLocation) {
-      flightSegment.destinationLocation = searchOptions.destinationLocation;
-    }
+      if (searchOptions.departureLocation) {
+        flightSegment.departureLocation = searchOptions.departureLocation;
+      }
 
-    if (
-      searchOptions.departureDate &&
-      !isNaN(new Date(searchOptions.departureDate).getTime())
-    ) {
-      flightSegment.departureDate = new Date(searchOptions.departureDate);
-    }
+      if (searchOptions.destinationLocation) {
+        flightSegment.destinationLocation = searchOptions.destinationLocation;
+      }
 
-    form.setValue("segments", [flightSegment]);
+      if (
+        searchOptions.departureDate &&
+        !isNaN(new Date(searchOptions.departureDate).getTime())
+      ) {
+        flightSegment.departureDate = new Date(searchOptions.departureDate);
+      }
 
-    if (
-      searchOptions.returnDate &&
-      !isNaN(new Date(searchOptions.returnDate).getTime())
-    ) {
-      form.setValue("returnDate", new Date(searchOptions.returnDate));
+      form.setValue("segments", [flightSegment]);
+
+      if (
+        searchOptions.returnDate &&
+        searchOptions.travelType === TravelTypeEnum.TWO_WAY &&
+        !isNaN(new Date(searchOptions.returnDate).getTime())
+      ) {
+        form.setValue("returnDate", new Date(searchOptions.returnDate));
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchOptions]);

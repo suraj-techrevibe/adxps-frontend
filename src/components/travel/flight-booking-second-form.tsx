@@ -34,8 +34,8 @@ import { Calendar } from "@/components/ui/calendar";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { AirportSearchInput } from "@/components/shared/airport-search-input";
 import { ticketCategoryOptions } from "@/constants/travel/ticket-category-options";
-import { UpdateFlightPassengerDialog } from "@/components/travel/update-flight-passenger-dialog";
 import { travelTypeWithMulticityOptions } from "@/constants/travel/travel-type-options";
+import { UpdateFlightPassengerDialog } from "@/components/travel/update-flight-passenger-dialog";
 
 const flightSegmentInitialValue = {
   ticketCategory: "",
@@ -160,9 +160,6 @@ export function FlightBookingSecondForm() {
                       placeholder="Enter departure location"
                       value={field.value}
                       onValueChange={field.onChange}
-                      error={
-                        !!form.formState.errors.segments?.[0]?.departureLocation
-                      }
                     />
                   </FormControl>
                   <FormMessage />
@@ -182,10 +179,6 @@ export function FlightBookingSecondForm() {
                       placeholder="Enter destination location"
                       value={field.value}
                       onValueChange={field.onChange}
-                      error={
-                        !!form.formState.errors.segments?.[0]
-                          ?.destinationLocation
-                      }
                     />
                   </FormControl>
                   <FormMessage />

@@ -23,8 +23,8 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { TravelFlightBookingFormValues } from "@/schemas/travel-schema";
-import { ScrollArea } from "../ui/scroll-area";
 
 type UpdatePassengerDialogProps = {
   segmentIndex: number;

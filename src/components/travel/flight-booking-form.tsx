@@ -189,7 +189,7 @@ export function FlightBookingForm({
     }
 
     if (searchOptions.travelType === TravelTypeEnum.MULTI_CITY) {
-      let flightSegment: TravelFlightSegmentFormValues = {
+      const flightSegment: TravelFlightSegmentFormValues = {
         ticketCategory: "",
         departureLocation: "",
         destinationLocation: "",
@@ -203,7 +203,7 @@ export function FlightBookingForm({
 
       form.setValue("segments", [flightSegment, flightSegment]);
     } else {
-      let flightSegment: TravelFlightSegmentFormValues = {
+      const flightSegment: TravelFlightSegmentFormValues = {
         ticketCategory: "",
         departureLocation: "",
         destinationLocation: "",

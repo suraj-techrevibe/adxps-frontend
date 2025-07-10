@@ -93,11 +93,12 @@ export function HomeServiceSection() {
               >
                 <Link href={service.link.url} target={service.link.target}>
                   <Image
+                    unoptimized={true}
                     src={service.imageUrl}
                     alt="cover"
                     width={600}
                     height={600}
-                    className="object-cover w-full rounded-2xl aspect-video border border-border"
+                    className="object-cover w-full rounded-2xl aspect-video border shadow-sm"
                   />
                 </Link>
               </RevealWrapper>

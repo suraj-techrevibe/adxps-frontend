@@ -214,11 +214,12 @@ export default async function PackageDetailPage({
                   <Image
                     key={index}
                     alt="gallery"
+                    unoptimized={true}
                     src={galleryImage}
                     width={480}
                     height={480}
                     className={cn(
-                      "w-full h-full object-cover object-center rounded-xl border shadow-xs",
+                      "w-full h-full object-cover object-center rounded-xl border shadow-sm",
                       index === 0 && "lg:col-span-2 lg:row-span-2"
                     )}
                   />

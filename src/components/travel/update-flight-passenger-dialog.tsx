@@ -265,7 +265,7 @@ export function UpdateFlightPassengerDialog({
 
         <DialogFooter>
           <DialogClose asChild>
-            <Button type="button">Close</Button>
+            <Button type="button">Done</Button>
           </DialogClose>
         </DialogFooter>
       </DialogContent>

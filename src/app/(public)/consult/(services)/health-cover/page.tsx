@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Metadata } from "next";
 
 import { Button } from "@/components/ui/button";
@@ -13,6 +14,15 @@ export default function HealthCoverPage() {
     <section className="space-y-6">
       <div className="space-y-4">
         <h1 className="text-3xl font-bold">Health Cover</h1>
+
+        <Image
+          unoptimized={true}
+          alt="health-cover"
+          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNoW2SSBiw06ayiHzsGNLgkSAWeVB7FMhR9xXn"
+          width={480}
+          height={480}
+          className="w-full h-auto aspect-video rounded-xl border shadow-sm object-cover"
+        />
 
         <p className="text-muted-foreground">
           Australia has a world-class healthcare system that includes both

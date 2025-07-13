@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Metadata } from "next";
 import { CheckIcon } from "lucide-react";
 
@@ -14,6 +15,15 @@ export default function CollegeAdmissionsPage() {
     <section className="space-y-6">
       <div className="space-y-4">
         <h1 className="text-3xl font-bold">College Admissions</h1>
+
+        <Image
+          unoptimized={true}
+          alt="college-admissions"
+          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNZv1PZyEPhlYHqvMnmUpOz7CR0XSa1Ikj2uTK"
+          width={480}
+          height={480}
+          className="w-full h-auto aspect-video rounded-xl border shadow-sm object-cover"
+        />
 
         <p className="text-muted-foreground">
           Are you aspiring to study at a renowned college or university in

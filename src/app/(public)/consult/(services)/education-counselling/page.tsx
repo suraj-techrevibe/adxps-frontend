@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Metadata } from "next";
 import { CheckIcon } from "lucide-react";
 
@@ -14,6 +15,15 @@ export default function EducationCounsellingPage() {
     <section className="space-y-6">
       <div className="space-y-4">
         <h1 className="text-3xl font-bold">Education Counselling</h1>
+
+        <Image
+          unoptimized={true}
+          alt="education-counselling"
+          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRN5QUxrEtShQ4L7GsX68zp2AEKbHBniPlVfxu1"
+          width={480}
+          height={480}
+          className="w-full h-auto aspect-video rounded-xl border shadow-sm object-cover"
+        />
 
         <p className="text-muted-foreground">
           The main reason for choosing AD Counsult is to get expert counselling.

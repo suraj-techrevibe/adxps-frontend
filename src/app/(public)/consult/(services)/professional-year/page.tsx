@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { Metadata } from "next";
 
 import { Button } from "@/components/ui/button";
@@ -13,6 +14,15 @@ export default function ProfessionalYearPage() {
     <section className="space-y-6">
       <div className="space-y-4">
         <h1 className="text-3xl font-bold">Professional Year</h1>
+
+        <Image
+          unoptimized={true}
+          alt="professional-year"
+          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNvItygC0KYahNx34yDJLZm6wgfT7kXrjlRn1z"
+          width={480}
+          height={480}
+          className="w-full h-auto aspect-video rounded-xl border shadow-sm object-cover"
+        />
 
         <p className="text-muted-foreground">
           We provide a Professional year program service. In this, students can

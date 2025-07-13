@@ -27,7 +27,9 @@ export default function SkilledNominatedlVisaPage() {
         <ol className="text-muted-foreground space-y-2 list-decimal px-4">
           <li>Stay in Australia permanently</li>
           <li>Work and study in Australia</li>
-          <li>Enroll in Australia's public health care scheme & medicare</li>
+          <li>
+            Enroll in Australia&apos;s public health care scheme & medicare
+          </li>
           <li>Sponsor your relatives to come to Australia</li>
           <li>Travel to and from Australia for 5 years</li>
           <li>If eligible, become an Australian citizen</li>

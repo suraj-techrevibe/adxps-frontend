@@ -75,11 +75,11 @@ export default function CollegeAdmissionsPage() {
             Stress-free visa application process with a high success rate.
           </li>
         </ul>
-
-        <Link href="/consult/book-appointment">
-          <Button>Contact us</Button>
-        </Link>
       </div>
+
+      <Link href="/consult/book-appointment">
+        <Button>Book an appointment</Button>
+      </Link>
     </section>
   );
 }

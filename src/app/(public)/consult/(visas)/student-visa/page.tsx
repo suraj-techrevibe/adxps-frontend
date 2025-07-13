@@ -39,22 +39,23 @@ export default function StudentVisaPage() {
         <h1 className="text-3xl font-bold">Visa Eligibility</h1>
 
         <p className="text-muted-foreground">
-          During your stay in Australia, you must maintain visa requirements and
-          eligibilty. The requirements are:
+          To remain compliant during your stay in Australia, you&apos;ll need to
+          follow all visa conditions and maintain your eligibility. Here are the
+          specific requirements you&apos;ll need to observe:
         </p>
 
         <ol className="text-muted-foreground space-y-2 list-decimal px-4">
           <li>Be enrolled in a course of study in Australia</li>
-          <li>Hold Overseas Student Health Cover (OSHC),</li>
+          <li>Hold Overseas Student Health Cover (OSHC)</li>
           <li>Prove you have a welfare arrangement, if you are under 18</li>
           <li>Have enough money for your stay</li>
           <li>Meet English language requirements</li>
         </ol>
-
-        <Link href="/consult/book-appointment">
-          <Button>Contact us</Button>
-        </Link>
       </div>
+
+      <Link href="/consult/book-appointment">
+        <Button>Book an appointment</Button>
+      </Link>
     </section>
   );
 }

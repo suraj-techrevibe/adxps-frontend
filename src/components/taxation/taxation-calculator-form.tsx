@@ -75,7 +75,7 @@ export function TaxationCalculatorForm() {
               $
             </h3>
             <h1 className="text-6xl font-black scroll-m-20 tracking-tight">
-              {totalTaxReturn}
+              {totalTaxReturn.toFixed(2)}
             </h1>
           </div>
         </div>

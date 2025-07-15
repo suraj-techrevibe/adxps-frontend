@@ -7,12 +7,13 @@ import { ShieldCheckIcon, SquareUserIcon } from "lucide-react";
 export function ConsultUsefulLinks() {
   return (
     <Card className="shadow-none py-4">
-      <CardContent className="px-4 space-y-1">
+      <CardContent className="px-4 space-y-2">
         <p className="font-semibold">Useful Links</p>
+
         <ul className="flex flex-col gap-2">
           <Link
-            href="https://online.immi.gov.au/evo/firstParty?actionType=query"
             target="_blank"
+            href="https://online.immi.gov.au/evo/firstParty?actionType=query"
           >
             <li className="flex gap-1.5 items-center">
               <SquareUserIcon className="size-4" />
@@ -20,8 +21,8 @@ export function ConsultUsefulLinks() {
             </li>
           </Link>
           <Link
-            href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500#Eligibility"
             target="_blank"
+            href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500#Eligibility"
           >
             <li className="flex gap-1.5 items-center">
               <ShieldCheckIcon className="size-4" />

@@ -98,10 +98,10 @@ export function TaxationCalculatorForm() {
             </CardDescription>
           </CardHeader>
           <CardFooter className="flex gap-2">
-            <Link href="/taxation/file-tax">
+            <Link prefetch={false} href="/taxation/file-tax">
               <Button>File your tax</Button>
             </Link>
-            <Link href="/taxation/book-expert">
+            <Link prefetch={false} href="/taxation/book-expert">
               <Button variant="outline">Book an expert</Button>
             </Link>
           </CardFooter>

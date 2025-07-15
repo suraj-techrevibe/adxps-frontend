@@ -42,6 +42,7 @@ export function HomeServiceSection() {
                 <div className="flex flex-col items-start">
                   <RevealWrapper>
                     <Link
+                      prefetch={false}
                       href={service.link.url}
                       target={service.link.target}
                       className="hover:underline"
@@ -60,6 +61,7 @@ export function HomeServiceSection() {
 
                 <RevealWrapper className="flex gap-2">
                   <Link
+                    prefetch={false}
                     href={service.buttons.primary.href}
                     target={service.buttons.primary.target}
                   >
@@ -69,6 +71,7 @@ export function HomeServiceSection() {
                   </Link>
                   {service.buttons.secondary && (
                     <Link
+                      prefetch={false}
                       href={service.buttons.secondary.href}
                       target={service.buttons.secondary.target}
                     >
@@ -91,7 +94,11 @@ export function HomeServiceSection() {
                     : "order-1 lg:-order-1"
                 }
               >
-                <Link href={service.link.url} target={service.link.target}>
+                <Link
+                  prefetch={false}
+                  href={service.link.url}
+                  target={service.link.target}
+                >
                   <Image
                     unoptimized={true}
                     src={service.imageUrl}

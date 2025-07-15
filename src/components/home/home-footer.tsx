@@ -10,7 +10,7 @@ export function HomeFooter() {
     <footer className="w-full max-w-[80rem] mx-auto">
       <div className="border-t border-border px-6 py-6 flex flex-col lg:flex-row justify-between gap-6">
         <div className="flex flex-col gap-2">
-          <Link href="/">
+          <Link prefetch={false} href="/">
             <Image
               unoptimized={true}
               src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNDN65xxbKS34zhdZkA1wNaIfbFTYpsRVrmiXo"
@@ -36,7 +36,7 @@ export function HomeFooter() {
 
             <div className="flex gap-2 items-center">
               <MailIcon className="size-4 text-muted-foreground" />
-              <Link href="mailto:info@adxps.com.au">
+              <Link prefetch={false} href="mailto:info@adxps.com.au">
                 <p className="text-sm text-muted-foreground">
                   info@adxps.com.au
                 </p>
@@ -46,13 +46,13 @@ export function HomeFooter() {
             <div className="flex gap-2 items-center">
               <PhoneIcon className="size-4 text-muted-foreground" />
               <div className="flex gap-1">
-                <Link href="tel:+61290598258">
+                <Link prefetch={false} href="tel:+61290598258">
                   <p className="text-sm text-muted-foreground">
                     (02) 9059 8258
                   </p>
                 </Link>
                 <p className="text-sm text-muted-foreground">/</p>
-                <Link href="tel:+61451618045">
+                <Link prefetch={false} href="tel:+61451618045">
                   <p className="text-sm text-muted-foreground">
                     +61 451 618 045
                   </p>
@@ -71,6 +71,7 @@ export function HomeFooter() {
                   {item.items.map((subItem) => {
                     return (
                       <Link
+                        prefetch={false}
                         key={subItem.title}
                         href={subItem.href}
                         target={item.target}

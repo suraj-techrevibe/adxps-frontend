@@ -52,7 +52,7 @@ export function ConsultVisaSection() {
                   </div>
                 </CardContent>
                 <CardFooter>
-                  <Link href={option.href}>
+                  <Link prefetch={false} href={option.href}>
                     <Button>Learn more</Button>
                   </Link>
                 </CardFooter>

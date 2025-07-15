@@ -38,7 +38,10 @@ export function TravelHotFlightDealSection() {
         </div>
 
         <RevealWrapper>
-          <Link href={`/travel/contact?${urlSearchParams.toString()}`}>
+          <Link
+            prefetch={false}
+            href={`/travel/contact?${urlSearchParams.toString()}`}
+          >
             <Button variant="outline">Request deal</Button>
           </Link>
         </RevealWrapper>
@@ -55,7 +58,10 @@ export function TravelHotFlightDealSection() {
 
           return (
             <RevealWrapper key={flightDeal.id}>
-              <Link href={`/travel/book-flight?${searchParams.toString()}`}>
+              <Link
+                prefetch={false}
+                href={`/travel/book-flight?${searchParams.toString()}`}
+              >
                 <Card className="gap-4">
                   <CardHeader>
                     <CardTitle>{flightDeal.title}</CardTitle>

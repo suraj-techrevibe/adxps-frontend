@@ -20,6 +20,7 @@ export default function VisitorVisaPage() {
           visiting family and so on. You can find which visa you should apply
           for through government{" "}
           <Link
+            prefetch={false}
             href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-finder/visit"
             target="_blank"
             className="underline"
@@ -59,7 +60,7 @@ export default function VisitorVisaPage() {
         </ol>
       </div>
 
-      <Link href="/consult/book-appointment">
+      <Link prefetch={false} href="/consult/book-appointment">
         <Button>Book an appointment</Button>
       </Link>
     </section>

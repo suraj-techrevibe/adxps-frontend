@@ -141,7 +141,7 @@ export function GeneralInquiryForm() {
         />
 
         <div className="flex gap-2 justify-end col-span-1 sm:col-span-2">
-          <Link href="/">
+          <Link prefetch={false} href="/">
             <Button type="button" variant="outline">
               Go to Home
             </Button>

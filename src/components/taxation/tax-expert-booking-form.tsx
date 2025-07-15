@@ -101,7 +101,7 @@ export function TaxExpertBookingForm() {
           </p>
         </div>
 
-        <Link href="/taxation">
+        <Link prefetch={false} href="/taxation">
           <Button>Go to home</Button>
         </Link>
       </section>
@@ -123,7 +123,7 @@ export function TaxExpertBookingForm() {
         <AlertDescription className="block">
           Please note that the service you are want to book has a separate fee.
           Before filling the form, review our service charges{" "}
-          <Link href="/taxation/pricing" className="underline">
+          <Link prefetch={false} href="/taxation/pricing" className="underline">
             here
           </Link>
           .
@@ -300,6 +300,7 @@ export function TaxExpertBookingForm() {
                     <FormLabel className="block">
                       I hereby acknowledge and agree to all the{" "}
                       <Link
+                        prefetch={false}
                         href="/taxation/terms-of-service"
                         className="text-primary hover:underline"
                       >
@@ -307,6 +308,7 @@ export function TaxExpertBookingForm() {
                       </Link>{" "}
                       as well as the{" "}
                       <Link
+                        prefetch={false}
                         href="/taxation/privacy-policy"
                         className="text-primary hover:underline"
                       >

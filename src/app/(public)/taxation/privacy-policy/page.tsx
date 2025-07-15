@@ -173,6 +173,7 @@ export default function TaxationPrivacyPolicyPage() {
           <p className="text-muted-foreground">
             Website:{" "}
             <Link
+              prefetch={false}
               href="https://www.oaic.gov.au"
               target="_blank"
               className="hover:underline"
@@ -182,7 +183,11 @@ export default function TaxationPrivacyPolicyPage() {
           </p>
           <p className="text-muted-foreground">
             Phone:{" "}
-            <Link href="tel:1300363992" className="hover:underline">
+            <Link
+              prefetch={false}
+              href="tel:1300363992"
+              className="hover:underline"
+            >
               1300 363 992
             </Link>
           </p>
@@ -213,6 +218,7 @@ export default function TaxationPrivacyPolicyPage() {
         <p className="text-muted-foreground">
           We may revise this policy. The latest version will be at &nbsp;
           <Link
+            prefetch={false}
             href="https://www.adxps.com.au/taxation/privacy-policy"
             className="hover:underline break-all"
           >
@@ -231,19 +237,31 @@ export default function TaxationPrivacyPolicyPage() {
         <ul className="space-y-1 text-muted-foreground">
           <li>
             Phone:{" "}
-            <Link href="tel:0290598258" className="hover:underline">
+            <Link
+              prefetch={false}
+              href="tel:0290598258"
+              className="hover:underline"
+            >
               (02) 9059 8258
             </Link>
           </li>
           <li>
             Mobile:{" "}
-            <Link href="tel:+61451618045" className="hover:underline">
+            <Link
+              prefetch={false}
+              href="tel:+61451618045"
+              className="hover:underline"
+            >
               +61 451 618 045
             </Link>
           </li>
           <li>
             Email:{" "}
-            <Link href="mailto:tax@adxps.com.au" className="hover:underline">
+            <Link
+              prefetch={false}
+              href="mailto:tax@adxps.com.au"
+              className="hover:underline"
+            >
               tax@adxps.com.au
             </Link>
           </li>

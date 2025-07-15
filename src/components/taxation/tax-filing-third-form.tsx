@@ -245,6 +245,7 @@ export function TaxFilingThirdForm() {
           <p className="text-muted-foreground text-sm">
             Please check the pricing for your service{" "}
             <Link
+              prefetch={false}
               href="/taxation/pricing"
               target="_blank"
               className="underline"

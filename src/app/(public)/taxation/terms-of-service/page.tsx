@@ -112,19 +112,31 @@ export default function TaxationTermsOfServicePage() {
         <ul className="space-y-1 text-muted-foreground">
           <li>
             Phone:{" "}
-            <Link href="tel:0290598258" className="hover:underline">
+            <Link
+              prefetch={false}
+              href="tel:0290598258"
+              className="hover:underline"
+            >
               (02) 9059 8258
             </Link>
           </li>
           <li>
             Mobile:{" "}
-            <Link href="tel:+61451618045" className="hover:underline">
+            <Link
+              prefetch={false}
+              href="tel:+61451618045"
+              className="hover:underline"
+            >
               +61 451 618 045
             </Link>
           </li>
           <li>
             Email:{" "}
-            <Link href="mailto:tax@adxps.com.au" className="hover:underline">
+            <Link
+              prefetch={false}
+              href="mailto:tax@adxps.com.au"
+              className="hover:underline"
+            >
               tax@adxps.com.au
             </Link>
           </li>

@@ -264,7 +264,7 @@ export function TaxFilingForm() {
           </p>
         </div>
 
-        <Link href="/taxation">
+        <Link prefetch={false} href="/taxation">
           <Button>Go to home</Button>
         </Link>
       </section>

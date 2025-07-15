@@ -295,7 +295,7 @@ export function FlightBookingForm({
         </div>
 
         <div className="flex gap-2">
-          <Link href="/travel">
+          <Link prefetch={false} href="/travel">
             <Button>Go to home</Button>
           </Link>
           <Button variant="outline" onClick={() => setIsFormSubmitted(false)}>

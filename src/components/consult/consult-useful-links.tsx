@@ -12,6 +12,7 @@ export function ConsultUsefulLinks() {
 
         <ul className="flex flex-col gap-2">
           <Link
+            prefetch={false}
             target="_blank"
             href="https://online.immi.gov.au/evo/firstParty?actionType=query"
           >
@@ -21,6 +22,7 @@ export function ConsultUsefulLinks() {
             </li>
           </Link>
           <Link
+            prefetch={false}
             target="_blank"
             href="https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/student-500#Eligibility"
           >

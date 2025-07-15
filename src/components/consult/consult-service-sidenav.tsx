@@ -17,7 +17,7 @@ export function ConsultServiceSidenav() {
         <ul className="flex flex-col gap-1">
           {consultServices.map((service) => {
             return (
-              <Link key={service.id} href={service.href}>
+              <Link prefetch={false} key={service.id} href={service.href}>
                 <li>
                   <Button
                     variant={service.href === pathname ? "secondary" : "ghost"}

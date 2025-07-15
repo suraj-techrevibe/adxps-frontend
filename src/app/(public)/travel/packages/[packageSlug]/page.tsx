@@ -61,7 +61,7 @@ export default async function PackageDetailPage({
             <br /> to be unavailable at this time.
           </h2>
         </div>
-        <Link href="/travel">
+        <Link prefetch={false} href="/travel">
           <Button variant="outline">Go to Home</Button>
         </Link>
       </div>
@@ -121,10 +121,13 @@ export default async function PackageDetailPage({
           <Separator />
 
           <div className="flex gap-2">
-            <Link href={`/travel/book-package?${searchParams.toString()}`}>
+            <Link
+              prefetch={false}
+              href={`/travel/book-package?${searchParams.toString()}`}
+            >
               <Button>Book now</Button>
             </Link>
-            <Link href="/travel/contact">
+            <Link prefetch={false} href="/travel/contact">
               <Button variant="outline">Contact us</Button>
             </Link>
           </div>

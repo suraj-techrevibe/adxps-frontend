@@ -32,7 +32,7 @@ export function TravelHeroSection() {
           </div>
 
           <RevealWrapper delay={0.75}>
-            <Link href="/travel#top-destinations">
+            <Link prefetch={false} href="/travel#top-destinations">
               <Button size="lg">Discover now</Button>
             </Link>
           </RevealWrapper>

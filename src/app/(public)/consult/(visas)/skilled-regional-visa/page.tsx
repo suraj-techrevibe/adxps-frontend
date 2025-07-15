@@ -67,7 +67,7 @@ export default function SkilledRegionalVisaPage() {
         </ol>
       </div>
 
-      <Link href="/consult/book-appointment">
+      <Link prefetch={false} href="/consult/book-appointment">
         <Button>Book an appointment</Button>
       </Link>
     </section>

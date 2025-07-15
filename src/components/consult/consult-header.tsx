@@ -59,7 +59,7 @@ export function ConsultHeader() {
         showNavbar ? "translate-y-0" : "-translate-y-full"
       }`}
     >
-      <Link href="/consult">
+      <Link prefetch={false} href="/consult">
         <Image
           unoptimized={true}
           src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNhcQ68Cp3B2OFvNa4VC7UEWMchizoJmIApluR"
@@ -76,7 +76,7 @@ export function ConsultHeader() {
             if (item.subItems) {
               return (
                 <NavigationMenuItem key={item.title}>
-                  <Link href={item.href}>
+                  <Link prefetch={false} href={item.href}>
                     <NavigationMenuTrigger className="text-base h-10 px-5">
                       {item.title}
                     </NavigationMenuTrigger>
@@ -86,6 +86,7 @@ export function ConsultHeader() {
                       {item.subItems.map((subItem) => (
                         <li key={subItem.title}>
                           <Link
+                            prefetch={false}
                             href={subItem.href}
                             className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
                           >
@@ -104,6 +105,7 @@ export function ConsultHeader() {
             return (
               <NavigationMenuItem key={item.title}>
                 <Link
+                  prefetch={false}
                   href={item.href}
                   className={cn(
                     navigationMenuTriggerStyle(),
@@ -119,11 +121,11 @@ export function ConsultHeader() {
       </NavigationMenu>
 
       <div className="flex items-center gap-2">
-        <Link href="/login" className="hidden lg:inline">
+        <Link prefetch={false} href="/login" className="hidden lg:inline">
           <Button size="lg">Login</Button>
         </Link>
 
-        <Link href="/" className="hidden lg:inline">
+        <Link prefetch={false} href="/" className="hidden lg:inline">
           <Button variant="outline" size="lg">
             <Image
               unoptimized={true}
@@ -171,6 +173,7 @@ export function ConsultHeader() {
                                 {item.subItems.map((subItem) => (
                                   <li key={subItem.title}>
                                     <Link
+                                      prefetch={false}
                                       href={subItem.href}
                                       target={
                                         subItem.href.includes("https://")
@@ -195,6 +198,7 @@ export function ConsultHeader() {
                       return (
                         <NavigationMenuItem key={item.title}>
                           <Link
+                            prefetch={false}
                             href={item.href}
                             className={navigationMenuTriggerStyle()}
                           >
@@ -206,11 +210,11 @@ export function ConsultHeader() {
                   </NavigationMenuList>
                 </NavigationMenu>
 
-                <Link href="/login">
+                <Link prefetch={false} href="/login">
                   <Button>Login</Button>
                 </Link>
 
-                <Link href="/">
+                <Link prefetch={false} href="/">
                   <Button variant="outline">Go to Main Page</Button>
                 </Link>
               </div>

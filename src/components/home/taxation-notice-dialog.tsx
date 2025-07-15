@@ -53,7 +53,7 @@ export function TaxationNoticeDialog() {
           </p>
 
           <div className="grid gap-2">
-            <Link href="/taxation/file-tax">
+            <Link prefetch={false} href="/taxation/file-tax">
               <Button
                 variant="outline"
                 className="w-full justify-start"
@@ -64,7 +64,7 @@ export function TaxationNoticeDialog() {
               </Button>
             </Link>
 
-            <Link href="/taxation/book-expert">
+            <Link prefetch={false} href="/taxation/book-expert">
               <Button
                 variant="outline"
                 className="w-full justify-start"
@@ -75,7 +75,7 @@ export function TaxationNoticeDialog() {
               </Button>
             </Link>
 
-            <Link href="/taxation#calculator">
+            <Link prefetch={false} href="/taxation#calculator">
               <Button
                 variant="outline"
                 className="w-full justify-start"
@@ -86,7 +86,7 @@ export function TaxationNoticeDialog() {
               </Button>
             </Link>
 
-            <Link href="/taxation/pricing">
+            <Link prefetch={false} href="/taxation/pricing">
               <Button
                 variant="outline"
                 className="w-full justify-start bg-transparent"

@@ -104,6 +104,7 @@ export function PackageBookingThirdForm() {
             <FormLabel className="block">
               I hereby acknowledge and agree to all the{" "}
               <Link
+                prefetch={false}
                 href="/travel/terms-of-service"
                 className="text-primary hover:underline"
               >
@@ -111,6 +112,7 @@ export function PackageBookingThirdForm() {
               </Link>{" "}
               as well as the{" "}
               <Link
+                prefetch={false}
                 href="/travel/privacy-policy"
                 className="text-primary hover:underline"
               >

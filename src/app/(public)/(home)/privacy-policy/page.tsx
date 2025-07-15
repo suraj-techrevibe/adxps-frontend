@@ -89,7 +89,11 @@ export default function MainPrivacyPolicyPage() {
           All references to &apos;Services&apos; in this policy include any
           product, consultation, booking, event or digital content delivered by
           the brands or Partner Businesses through{" "}
-          <Link href="https://www.adxps.com.au" className="hover:underline">
+          <Link
+            prefetch={false}
+            href="https://www.adxps.com.au"
+            className="hover:underline"
+          >
             adxps.com.au
           </Link>
           .
@@ -209,6 +213,7 @@ export default function MainPrivacyPolicyPage() {
         <p className="text-muted-foreground">
           For any inquiries or concerns, please contact us at{" "}
           <Link
+            prefetch={false}
             href="mailto:info@adxps.com.au"
             className="hover:underline break-all"
           >
@@ -218,6 +223,7 @@ export default function MainPrivacyPolicyPage() {
           unresolved, you may escalate it to the Office of the Australian
           Information Commissioner (OAIC) by visiting{" "}
           <Link
+            prefetch={false}
             href="https://oaic.gov.au"
             target="_blank"
             className="hover:underline"
@@ -242,6 +248,7 @@ export default function MainPrivacyPolicyPage() {
         <p className="text-muted-foreground">
           We review this policy annually. Updates are published on&nbsp;
           <Link
+            prefetch={false}
             href="https://www.adxps.com.au/privacy-policy"
             className="break-all hover:underline"
           >
@@ -261,19 +268,31 @@ export default function MainPrivacyPolicyPage() {
         <ul className="space-y-1 text-muted-foreground">
           <li>
             Phone:{" "}
-            <Link href="tel:0290598258" className="hover:underline">
+            <Link
+              prefetch={false}
+              href="tel:0290598258"
+              className="hover:underline"
+            >
               (02) 9059 8258
             </Link>
           </li>
           <li>
             Mobile:{" "}
-            <Link href="tel:+61451618045" className="hover:underline">
+            <Link
+              prefetch={false}
+              href="tel:+61451618045"
+              className="hover:underline"
+            >
               +61 451 618 045
             </Link>
           </li>
           <li>
             Email:{" "}
-            <Link href="mailto:info@adxps.com.au" className="hover:underline">
+            <Link
+              prefetch={false}
+              href="mailto:info@adxps.com.au"
+              className="hover:underline"
+            >
               info@adxps.com.au
             </Link>
           </li>

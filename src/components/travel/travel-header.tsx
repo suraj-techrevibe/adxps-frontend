@@ -52,7 +52,7 @@ export function TravelHeader() {
         showNavbar ? "translate-y-0" : "-translate-y-full"
       }`}
     >
-      <Link href="/travel">
+      <Link prefetch={false} href="/travel">
         <Image
           unoptimized={true}
           src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNLrzKMJ9c9esV7rxhb30JdIvutYKFjf5wqTaR"
@@ -69,6 +69,7 @@ export function TravelHeader() {
             return (
               <NavigationMenuItem key={item.title}>
                 <Link
+                  prefetch={false}
                   href={item.href}
                   className={cn(
                     navigationMenuTriggerStyle(),
@@ -84,11 +85,11 @@ export function TravelHeader() {
       </NavigationMenu>
 
       <div className="flex items-center gap-2">
-        <Link href="/login" className="hidden lg:inline">
+        <Link prefetch={false} href="/login" className="hidden lg:inline">
           <Button size="lg">Login</Button>
         </Link>
 
-        <Link href="/" className="hidden lg:inline">
+        <Link prefetch={false} href="/" className="hidden lg:inline">
           <Button variant="outline" size="lg">
             <Image
               unoptimized={true}
@@ -122,6 +123,7 @@ export function TravelHeader() {
                       return (
                         <NavigationMenuItem key={item.title}>
                           <Link
+                            prefetch={false}
                             href={item.href}
                             className={navigationMenuTriggerStyle()}
                           >
@@ -133,11 +135,11 @@ export function TravelHeader() {
                   </NavigationMenuList>
                 </NavigationMenu>
 
-                <Link href="/login">
+                <Link prefetch={false} href="/login">
                   <Button>Login</Button>
                 </Link>
 
-                <Link href="/">
+                <Link prefetch={false} href="/">
                   <Button variant="outline">Go to Main Page</Button>
                 </Link>
               </div>

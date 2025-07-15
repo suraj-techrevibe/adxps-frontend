@@ -60,7 +60,7 @@ export function HomeHeader() {
         showNavbar ? "translate-y-0" : "-translate-y-full"
       }`}
     >
-      <Link href="/">
+      <Link prefetch={false} href="/">
         <Image
           unoptimized={true}
           src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNDN65xxbKS34zhdZkA1wNaIfbFTYpsRVrmiXo"
@@ -77,7 +77,7 @@ export function HomeHeader() {
             if (item.subItems) {
               return (
                 <NavigationMenuItem key={item.title}>
-                  <Link href={item.href}>
+                  <Link prefetch={false} href={item.href}>
                     <NavigationMenuTrigger className="text-base h-10 px-5">
                       {item.title}
                     </NavigationMenuTrigger>
@@ -87,6 +87,7 @@ export function HomeHeader() {
                       {item.subItems.map((subItem) => (
                         <li key={subItem.title}>
                           <Link
+                            prefetch={false}
                             href={subItem.href}
                             target={
                               subItem.href.includes("https://")
@@ -113,6 +114,7 @@ export function HomeHeader() {
             return (
               <NavigationMenuItem key={item.title}>
                 <Link
+                  prefetch={false}
                   href={item.href}
                   className={cn(
                     navigationMenuTriggerStyle(),
@@ -128,7 +130,7 @@ export function HomeHeader() {
       </NavigationMenu>
 
       <div className="flex items-center gap-2">
-        <Link href="/login" className="hidden lg:inline">
+        <Link prefetch={false} href="/login" className="hidden lg:inline">
           <Button size="lg">Login</Button>
         </Link>
 
@@ -168,6 +170,7 @@ export function HomeHeader() {
                                 {item.subItems.map((subItem) => (
                                   <li key={subItem.title}>
                                     <Link
+                                      prefetch={false}
                                       href={subItem.href}
                                       target={
                                         subItem.href.includes("https://")
@@ -189,6 +192,7 @@ export function HomeHeader() {
                       return (
                         <NavigationMenuItem key={item.title}>
                           <Link
+                            prefetch={false}
                             href={item.href}
                             className={navigationMenuTriggerStyle()}
                           >
@@ -200,7 +204,7 @@ export function HomeHeader() {
                   </NavigationMenuList>
                 </NavigationMenu>
 
-                <Link href="/login">
+                <Link prefetch={false} href="/login">
                   <Button>Login</Button>
                 </Link>
               </div>

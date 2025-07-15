@@ -30,10 +30,10 @@ export function TaxationHeroSection() {
         </div>
 
         <RevealWrapper delay={0.75} className="flex items-center gap-2">
-          <Link href="/taxation/file-tax">
+          <Link prefetch={false} href="/taxation/file-tax">
             <Button size="lg">File your tax</Button>
           </Link>
-          <Link href="/taxation/book-expert">
+          <Link prefetch={false} href="/taxation/book-expert">
             <Button variant="outline" size="lg">
               Get a callback
             </Button>

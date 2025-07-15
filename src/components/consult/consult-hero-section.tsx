@@ -29,7 +29,7 @@ export function ConsultHeroSection() {
         </div>
 
         <RevealWrapper delay={0.75} className="flex items-center gap-2">
-          <Link href="/consult/book-appointment">
+          <Link prefetch={false} href="/consult/book-appointment">
             <Button size="lg">Book an appointment</Button>
           </Link>
         </RevealWrapper>

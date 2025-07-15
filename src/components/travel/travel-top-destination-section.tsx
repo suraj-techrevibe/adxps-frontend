@@ -48,6 +48,7 @@ export function TravelTopDestinationSection() {
 
         <RevealWrapper>
           <Link
+            prefetch={false}
             href={`/travel/contact?${urlSearchParams.toString()}`}
             className="mt-1"
           >
@@ -89,12 +90,14 @@ export function TravelTopDestinationSection() {
 
                     <CardFooter className="flex gap-2">
                       <Link
+                        prefetch={false}
                         href={`/travel/book-package?${searchParams.toString()}`}
                         className="flex-1"
                       >
                         <Button className="w-full">Book now</Button>
                       </Link>
                       <Link
+                        prefetch={false}
                         href={`/travel/packages/${option.slug}`}
                         className="flex-1"
                       >

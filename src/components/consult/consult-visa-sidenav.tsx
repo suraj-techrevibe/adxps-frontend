@@ -17,7 +17,7 @@ export function ConsultVisaSidenav() {
         <ul className="flex flex-col gap-1">
           {consultVisas.map((item) => {
             return (
-              <Link key={item.id} href={item.href}>
+              <Link prefetch={false} key={item.id} href={item.href}>
                 <li>
                   <Button
                     variant={item.href === pathname ? "secondary" : "ghost"}

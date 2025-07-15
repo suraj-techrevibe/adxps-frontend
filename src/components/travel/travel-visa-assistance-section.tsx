@@ -89,7 +89,10 @@ export function TravelVisaAssitanceSection() {
         </RevealWrapper>
 
         <RevealWrapper>
-          <Link href={`/travel/contact?${searchParams.toString()}`}>
+          <Link
+            prefetch={false}
+            href={`/travel/contact?${searchParams.toString()}`}
+          >
             <Button>Contact now</Button>
           </Link>
         </RevealWrapper>

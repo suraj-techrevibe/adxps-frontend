@@ -12,7 +12,7 @@ export function ConsultServiceSidenav() {
   const pathname = usePathname();
 
   return (
-    <Card className="shadow-none py-4">
+    <Card className="shadow-none py-4 dark:bg-background">
       <CardContent className="px-4">
         <ul className="flex flex-col gap-1">
           {consultServices.map((service) => {

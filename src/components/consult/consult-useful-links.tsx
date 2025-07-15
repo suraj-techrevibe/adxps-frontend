@@ -6,7 +6,7 @@ import { ShieldCheckIcon, SquareUserIcon } from "lucide-react";
 
 export function ConsultUsefulLinks() {
   return (
-    <Card className="shadow-none py-4">
+    <Card className="shadow-none py-4 dark:bg-background">
       <CardContent className="px-4 space-y-2">
         <p className="font-semibold">Useful Links</p>
 

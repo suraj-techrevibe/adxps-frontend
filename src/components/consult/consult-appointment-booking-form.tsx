@@ -31,16 +31,7 @@ import { Icons } from "@/components/shared/icons";
 import { Textarea } from "@/components/ui/textarea";
 import { PhoneInput } from "@/components/ui/phone-input";
 import { createConsultAppointmentBooking } from "@/services/consult-service";
-
-const serviceOptions = [
-  "Education Consultation",
-  "Migration Consultation",
-  "Health Cover",
-  "Professional Year",
-  "PTE Preparation",
-  "Update on Visa",
-  "Other",
-];
+import { consultAppointmentServices } from "@/constants/consult/consult-appointment-services";
 
 export function ConsultAppointmentBookingForm() {
   const [isFormSubmitting, setIsFormSubmitting] = useState<boolean>(false);
@@ -152,7 +143,7 @@ export function ConsultAppointmentBookingForm() {
                   </SelectTrigger>
                 </FormControl>
                 <SelectContent>
-                  {serviceOptions.map((option) => {
+                  {consultAppointmentServices.map((option) => {
                     return (
                       <SelectItem key={option} value={option}>
                         {option}

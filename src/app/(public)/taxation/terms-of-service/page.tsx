@@ -106,7 +106,7 @@ export default function TaxationTermsOfServicePage() {
         <h3 className="text-xl font-bold">9. Contact Us</h3>
         <Separator />
         <p className="text-muted-foreground">
-          If you have any questions regarding these privacy polices, please
+          If you have any questions regarding these terms of services, please
           contact us:
         </p>
         <ul className="space-y-1 text-muted-foreground">

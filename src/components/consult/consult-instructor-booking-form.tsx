@@ -22,24 +22,24 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
-  consultClassBookingFormSchema,
-  ConsultClassBookingFormValues,
+  consultInstructorBookingFormSchema,
+  ConsultInstructorBookingFormValues,
 } from "@/schemas/consult-schema";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/components/shared/icons";
 import { Textarea } from "@/components/ui/textarea";
 import { PhoneInput } from "@/components/ui/phone-input";
-import { createConsultClassBooking } from "@/services/consult-service";
+import { createConsultInstructorBooking } from "@/services/consult-service";
 import { consultClassGoals } from "@/constants/consult/consult-class-goals";
 import { consultClassModes } from "@/constants/consult/consult-class-modes";
 import { consultClassServices } from "@/constants/consult/consult-class-services";
 
-export function ConsultClassBookingForm() {
+export function ConsultInstructorBookingForm() {
   const [isFormSubmitting, setIsFormSubmitting] = useState<boolean>(false);
-  const form = useForm<ConsultClassBookingFormValues>({
+  const form = useForm<ConsultInstructorBookingFormValues>({
     mode: "onSubmit",
-    resolver: zodResolver(consultClassBookingFormSchema),
+    resolver: zodResolver(consultInstructorBookingFormSchema),
     defaultValues: {
       firstName: "",
       lastName: "",
@@ -53,7 +53,7 @@ export function ConsultClassBookingForm() {
     },
   });
 
-  async function handleFormSubmit(values: ConsultClassBookingFormValues) {
+  async function handleFormSubmit(values: ConsultInstructorBookingFormValues) {
     try {
       const { notes, ...formValues } = values;
       const payload = {
@@ -62,12 +62,12 @@ export function ConsultClassBookingForm() {
       };
 
       setIsFormSubmitting(true);
-      await createConsultClassBooking(payload);
-      toast.success("Book class successfully");
+      await createConsultInstructorBooking(payload);
+      toast.success("Instructor booked successfully");
       form.reset();
     } catch (error) {
       console.log(error);
-      toast.error("Failed to book class");
+      toast.error("Failed to book instructor");
     } finally {
       setIsFormSubmitting(false);
     }

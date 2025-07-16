@@ -1,17 +1,18 @@
 import React from "react";
 import { Metadata } from "next";
-import { ConsultClassBookingForm } from "@/components/consult/consult-class-booking-form";
+
+import { ConsultInstructorBookingForm } from "@/components/consult/consult-instructor-booking-form";
 
 export const metadata: Metadata = {
-  title: "Book Class | AD Consult",
+  title: "Book Instructor | AD Consult",
 };
 
-export default function ConsultBookClassPage() {
+export default function ConsultBookInstructorPage() {
   return (
     <main className="w-full max-w-[80rem] mx-auto px-6 py-12 flex flex-col gap-6 md:gap-12 items-center">
       <div className="text-center w-full max-w-2xl space-y-1">
         <h2 className="scroll-m-20 text-3xl font-bold tracking-tight">
-          Book Class
+          Book Instructor
         </h2>
 
         <p className="text-muted-foreground">
@@ -20,7 +21,7 @@ export default function ConsultBookClassPage() {
         </p>
       </div>
 
-      <ConsultClassBookingForm />
+      <ConsultInstructorBookingForm />
     </main>
   );
 }

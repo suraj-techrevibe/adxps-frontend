@@ -40,8 +40,8 @@ export default function PtePreparationPage() {
         </p>
       </div>
 
-      <Link prefetch={false} href="/consult/book-class">
-        <Button>Book class</Button>
+      <Link prefetch={false} href="/consult/book-instructor">
+        <Button>Book an instructor</Button>
       </Link>
     </section>
   );

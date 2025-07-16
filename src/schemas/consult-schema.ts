@@ -73,7 +73,7 @@ export type ConsultAppointmentBooking = {
   updateAt: string;
 };
 
-export const consultClassBookingFormSchema = z.object({
+export const consultInstructorBookingFormSchema = z.object({
   firstName: z
     .string()
     .nonempty({
@@ -121,11 +121,11 @@ export const consultClassBookingFormSchema = z.object({
   notes: z.string().optional(),
 });
 
-export type ConsultClassBookingFormValues = z.infer<
-  typeof consultClassBookingFormSchema
+export type ConsultInstructorBookingFormValues = z.infer<
+  typeof consultInstructorBookingFormSchema
 >;
 
-export type ConsultClassBookingCreatePayload = {
+export type ConsultInstructorBookingCreatePayload = {
   firstName: string;
   lastName: string;
   phone: string;
@@ -137,7 +137,7 @@ export type ConsultClassBookingCreatePayload = {
   notes?: string;
 };
 
-export type ConsultClassBooking = {
+export type ConsultInstructorBooking = {
   id: string;
   referenceNumber: string;
   firstName: string;

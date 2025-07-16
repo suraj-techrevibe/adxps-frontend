@@ -3,8 +3,8 @@ import axios from "axios";
 import {
   ConsultAppointmentBooking,
   ConsultAppointmentBookingCreatePayload,
-  ConsultClassBooking,
-  ConsultClassBookingCreatePayload,
+  ConsultInstructorBooking,
+  ConsultInstructorBookingCreatePayload,
 } from "@/schemas/consult-schema";
 
 export async function createConsultAppointmentBooking(
@@ -16,10 +16,11 @@ export async function createConsultAppointmentBooking(
   return res.data;
 }
 
-export async function createConsultClassBooking(
-  payload: ConsultClassBookingCreatePayload
+export async function createConsultInstructorBooking(
+  payload: ConsultInstructorBookingCreatePayload
 ) {
-  const baseUrl = process.env.NEXT_PUBLIC_API_URL + "/consult/class-booking";
-  const res = await axios.post<ConsultClassBooking>(baseUrl, payload);
+  const baseUrl =
+    process.env.NEXT_PUBLIC_API_URL + "/consult/instructor-booking";
+  const res = await axios.post<ConsultInstructorBooking>(baseUrl, payload);
   return res.data;
 }

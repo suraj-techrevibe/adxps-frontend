@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "Privacy Policy | AD Consult",
 };
 
-export default function TaxationPrivacyPolicyPage() {
+export default function ConsultPrivacyPolicyPage() {
   return (
     <main className="w-full max-w-[48rem] mx-auto px-6 py-12 space-y-6">
       <h1 className="text-3xl font-bold">Privacy Policy</h1>

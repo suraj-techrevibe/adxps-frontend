@@ -60,7 +60,7 @@ export const consultServices: ConsultService[] = [
   },
   {
     id: "5",
-    title: "PTE Preparation",
+    title: "PTE/NAATI Preparation",
     description:
       "Prepare and excel in English proficiency tests with our specialized PTE (Pearson Test of English) and NAATI preparation services.",
     href: "/consult/pte-preparation",

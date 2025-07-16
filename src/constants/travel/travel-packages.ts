@@ -4,7 +4,7 @@ export type itineraries = {
   desription: string;
 };
 
-export type TravelTopDestination = {
+export type TravelPackage = {
   id: string;
   slug: string;
   title: string;
@@ -20,7 +20,7 @@ export type TravelTopDestination = {
   galleryImages: string[];
 };
 
-export const travelTopDestinations: TravelTopDestination[] = [
+export const travelPackages: TravelPackage[] = [
   {
     id: "1",
     slug: "discover-thailand-culture-nature-island-vibes",

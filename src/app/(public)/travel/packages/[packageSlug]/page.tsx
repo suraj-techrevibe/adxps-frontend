@@ -13,9 +13,9 @@ import {
 import { Button } from "@/components/ui/button";
 import { getInitials } from "@/helpers/getInitials";
 import { Separator } from "@/components/ui/separator";
+import { travelPackages } from "@/constants/travel/travel-packages";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
-import { travelTopDestinations } from "@/constants/travel/travel-top-destinations";
 
 type PackageDetailPageProps = {
   params: Promise<{
@@ -27,7 +27,7 @@ export async function generateMetadata({
   params,
 }: PackageDetailPageProps): Promise<Metadata> {
   const { packageSlug } = await params;
-  const packageInfo = travelTopDestinations.find(
+  const packageInfo = travelPackages.find(
     (option) => option.slug === packageSlug
   );
 
@@ -47,7 +47,7 @@ export default async function PackageDetailPage({
   params,
 }: PackageDetailPageProps) {
   const { packageSlug } = await params;
-  const packageInfo = travelTopDestinations.find(
+  const packageInfo = travelPackages.find(
     (option) => option.slug === packageSlug
   );
 
@@ -141,7 +141,7 @@ export default async function PackageDetailPage({
               <TabsTrigger
                 key={item}
                 value={item}
-                className="relative h-9 rounded-none border-b-2 border-b-transparent bg-transparent px-12 pb-3 pt-2 font-semibold text-muted-foreground shadow-none transition-none data-[state=active]:border-b-primary data-[state=active]:text-foreground data-[state=active]:shadow-none capitalize"
+                className="relative h-9 rounded-none border-b-2 border-b-transparent bg-transparent px-12 pb-3 pt-2 font-semibold text-muted-foreground shadow-none transition-none dark:data-[state=active]:border-transparent data-[state=active]:bg-transparent dark:data-[state=active]:bg-transparent data-[state=active]:border-b-primary dark:data-[state=active]:border-b-primary data-[state=active]:text-foreground dark:data-[state=active]:text-foreground data-[state=active]:shadow-none dark:data-[state=active]:shadow-none capitalize"
               >
                 {item}
               </TabsTrigger>

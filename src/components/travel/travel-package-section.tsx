@@ -18,24 +18,20 @@ import {
 import { Button } from "@/components/ui/button";
 import { getInitials } from "@/helpers/getInitials";
 import { RevealWrapper } from "@/components/shared/reveal-wrapper";
+import { travelPackages } from "@/constants/travel/travel-packages";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { travelTopDestinations } from "@/constants/travel/travel-top-destinations";
 
-export function TravelTopDestinationSection() {
-  const urlSearchParams = new URLSearchParams({
-    purpose: "More holiday packages",
-  });
-
+export function TravelPackageSection() {
   return (
     <section
-      id="top-destinations"
+      id="packages"
       className="px-6 py-12 border-b border-border flex flex-col gap-6 md:gap-12 items-center"
     >
-      <div className="text-center w-full max-w-2xl space-y-2">
+      <div className="text-center w-full max-w-2xl space-y-4">
         <div className="space-y-1">
           <RevealWrapper>
             <h2 className="scroll-m-20 text-3xl font-bold tracking-tight">
-              Top Destinations
+              Tailored Travel Packages
             </h2>
           </RevealWrapper>
           <RevealWrapper>
@@ -47,12 +43,8 @@ export function TravelTopDestinationSection() {
         </div>
 
         <RevealWrapper>
-          <Link
-            prefetch={false}
-            href={`/travel/contact?${urlSearchParams.toString()}`}
-            className="mt-1"
-          >
-            <Button variant="outline">Request package</Button>
+          <Link prefetch={false} href="/travel/packages" className="mt-1">
+            <Button variant="outline">See more</Button>
           </Link>
         </RevealWrapper>
       </div>
@@ -60,7 +52,7 @@ export function TravelTopDestinationSection() {
       <RevealWrapper className="w-full">
         <Carousel className="w-full">
           <CarouselContent className="-ml-6">
-            {travelTopDestinations.map((option) => {
+            {travelPackages.map((option) => {
               const searchParams = new URLSearchParams({
                 packageName: option.title,
                 duration: option.duration.toString(),

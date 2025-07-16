@@ -22,7 +22,7 @@ export function TravelHotFlightDealSection() {
       id="hot-flights"
       className="px-6 py-12 border-b border-border flex flex-col gap-6 md:gap-12 items-center"
     >
-      <div className="text-center w-full max-w-2xl space-y-2">
+      <div className="text-center w-full max-w-2xl space-y-4">
         <div className="space-y-1">
           <RevealWrapper>
             <h2 className="scroll-m-20 text-3xl font-bold tracking-tight">

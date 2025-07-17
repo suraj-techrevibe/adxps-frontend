@@ -113,13 +113,18 @@ export type Itinerary = {
   list: string[];
 };
 
+export type TravelPackagePricing = {
+  hotelOption: string;
+  roomType: string;
+  price: number;
+  nights: number;
+};
+
 export type TravelPackage = {
-  id: string;
   slug: string;
   title: string;
   subtitle: string;
   location: string;
-  price: number;
   duration: number;
   cover: string;
   overview: string[];
@@ -127,6 +132,11 @@ export type TravelPackage = {
   includedServices: string[];
   excludedServices: string[];
   galleryImages: string[];
+  pricing: TravelPackagePricing[];
+  minimunPerson: number;
+  terms: string[];
+  notes: string[];
+  visaRequirements: string[];
 };
 
 export type TravelAirportOption = {

@@ -16,7 +16,7 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
-import { getInitials } from "@/helpers/getInitials";
+import { getInitials } from "@/lib/get-initials";
 import { RevealWrapper } from "@/components/shared/reveal-wrapper";
 import { travelPackages } from "@/constants/travel/travel-packages";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -36,15 +36,15 @@ export function TravelPackageSection() {
           </RevealWrapper>
           <RevealWrapper>
             <p className="text-muted-foreground">
-              Wondering what’s trending in travel right now? Discover our most
-              popular packages and book your vacation with ease.
+              Wondering what&apos;s trending in travel right now? Discover our
+              most popular packages and book your vacation with ease.
             </p>
           </RevealWrapper>
         </div>
 
         <RevealWrapper>
           <Link prefetch={false} href="/travel/packages" className="mt-1">
-            <Button variant="outline">See more</Button>
+            <Button variant="outline">Explore more</Button>
           </Link>
         </RevealWrapper>
       </div>
@@ -61,7 +61,7 @@ export function TravelPackageSection() {
 
               return (
                 <CarouselItem
-                  key={option.id}
+                  key={option.slug}
                   className="sm:basis-1/2 lg:basis-1/3 pl-6"
                 >
                   <Card className="pt-0 gap-4">
@@ -75,7 +75,9 @@ export function TravelPackageSection() {
                     <CardHeader>
                       <CardTitle>{option.title}</CardTitle>
                       <CardDescription>
-                        ${option.price} onwards &middot; {option.duration}
+                        {option.pricing.length > 0 &&
+                          `$${option.pricing[0].price} onwards ⋅ `}
+                        {option.duration}
                         &nbsp;days
                       </CardDescription>
                     </CardHeader>

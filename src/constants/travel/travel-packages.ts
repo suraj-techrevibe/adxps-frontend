@@ -1,261 +1,420 @@
-export type itineraries = {
-  day: number;
-  title: string;
-  desription: string;
-};
-
-export type TravelPackage = {
-  id: string;
-  slug: string;
-  title: string;
-  subtitle: string;
-  location: string;
-  price: number;
-  duration: number;
-  cover: string;
-  overview: string;
-  itineraries: itineraries[];
-  includedServices: string[];
-  excludedServices: string[];
-  galleryImages: string[];
-};
+import { TravelPackage } from "@/types/travel";
 
 export const travelPackages: TravelPackage[] = [
   {
-    id: "1",
-    slug: "discover-thailand-culture-nature-island-vibes",
-    title: "Discover Thailand: Culture, Nature & Island Vibes",
+    slug: "a-week-in-bali-complete-experience",
+    title: "A Week in Bali: Complete Experience",
     subtitle:
-      "Experience the beauty, culture, and excitement of Thailand in this 7-day guided tour through Bangkok, Chiang Mai, and the islands.",
-    location: "Thailand",
-    price: 899,
+      "Discover the magic of Bali in just 7 days! This curated experience takes you from lush rice terraces and sacred temples to pristine beaches and vibrant markets. Enjoy guided tours, cultural encounters, and time to relax in paradise—all designed to make your week in Bali unforgettable.",
+    location: "Bali, Indonesia",
     duration: 7,
     cover:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNy22WTaSsGaYkIMrH0UfOq3769WdVP2cxmnX8",
-    overview:
-      "Embark on an unforgettable 7-day journey through Thailand, a land where ancient traditions blend seamlessly with vibrant modern life. From the buzzing streets of Bangkok and the majestic temples of Ayutthaya to the cultural richness of Chiang Mai and the turquoise waters of Phuket's islands, this tour offers the perfect balance of history, adventure, and relaxation. Discover golden temples, sample mouthwatering Thai cuisine, connect with gentle elephants in an ethical sanctuary, and soak up the sun on world-famous beaches. Whether you're a culture enthusiast, a nature lover, or simply seeking a tropical escape, this itinerary is designed to showcase the best that Thailand has to offer, all in one breathtaking adventure.",
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNNLwAcC1GGuRJ2F1rPgak79hdq8CYnljmcbx3",
+    overview: [
+      "Bali is a province of Indonesia. The province includes the island of Bali and a few smaller offshore islands, notably Nusa Penida, Nusa Lembongan, and Nusa Ceningan to the southeast. The provincial capital, Denpasar, is the most populous city in the Lesser Sunda Islands and the second-largest, after Makassar, in Eastern Indonesia. The upland town of Ubud in Greater Denpasar is considered Bali's cultural centre. The province is Indonesia's main tourist destination, with a significant rise in tourism since the 1980s, and becoming an Indonesian area of overtourism Tourism-related business makes up 80% of the Bali economy.",
+      "Bali is the only Hindu-majority province in Indonesia, with 86.9% of the population adhering to Balinese Hinduism. It is renowned for its highly developed arts, including traditional and modern dance, sculpture, painting, leather, metalworking, and music. Bali as the world's top destination in its Traveller's Choice award, which it earned in January 2020.",
+      "Bali is part of the Coral Triangle, the area with the highest biodiversity of marine species, especially fish and turtles. In this area alone, over 500 reef-building coral species can be found. For comparison, this is about seven times as many as in the entire Caribbean.",
+    ],
     itineraries: [
       {
         day: 1,
-        title: "Arrival in Bangkok",
-        desription:
-          "Arrive in Bangkok, check into your hotel, and enjoy a traditional Thai welcome dinner.",
+        title: "Arrival",
+        list: [
+          "Arrive at Ngurah Rai Airport of Bali",
+          "Continues to clearing Immigration, collect your bags and go through custom",
+          "Meet & Greet with guide at Arrival Hall",
+          "Check In at Hotel",
+        ],
       },
       {
         day: 2,
-        title: "Bangkok City Tour",
-        desription:
-          "Visit the Grand Palace, Wat Pho, and take a boat ride along the Chao Phraya River.",
+        title: "Full Day Kintamani – Tegalalang Swing - Ubud Tour (B)",
+        list: [
+          "Breakfast at Hotel",
+          "Pick up at 08.30 AM and drive to Tohpati a village where the famous and colorful Batik fabrics and woven clothes are made.",
+          "Visit Tegenungan Waterfall",
+          "Drive up to Kintamani-said to be the best view in Bali over a magnificent massive crater with the smoky Mt. Batur in the middle and summering Lake Batur nearby.",
+          "If time time permit, proceed to Ubud center to discover Ubud Palace and Ubud Market",
+          "Back to Hotel",
+        ],
       },
       {
         day: 3,
-        title: "Ayutthaya Day Trip",
-        desription:
-          "Explore the ancient city of Ayutthaya, a UNESCO World Heritage Site.",
+        title: "Full Day Bedugul - Wanagiri - Handara - Tanah Lot Tour (B)",
+        list: [
+          "Breakfast at Hotel",
+          "Drive to Bedugul-an attractive mountain resort located about 1100 meters above sea level. There lies tropical market and an ancient Lake Beratan with its magnificent “floating” Ulun Danu Temple dedicated to the goddess of the water dwelling in this area.",
+          "Photo stop at Balinese gate of Handara-the pathway to serenity that it has become a famous instagramable spot in Bali.",
+          "Drive to Wanagiri Hidden Hill that have been popular and become somewhat of a tourist attractions for people to capture their iconic Bali photos that facing to Twin Lake of Tamblingan and Buyan.",
+          "Drive down to Tanah Lot-a spectacular temple built in the 17th century, on top of rock about 200 meters offshore. The whole compound will turn into a wonderful silhouette as the sunset right behind the temple, one of the most photographed temples on the island - for good reason.",
+          "Back to Hotel",
+        ],
       },
       {
         day: 4,
-        title: "Flight to Chiang Mai",
-        desription:
-          "Fly to Chiang Mai and enjoy a cultural show and northern Thai dinner.",
+        title: "Full Day Tanjung Benoa - Uluwatu Temple (B)",
+        list: [
+          "Breakfast at Hotel",
+          "Pick up at 08.30 AM",
+          "Drive via toll way to Tanjung Benoa – as a popular Bali destination for various marine recreational activities for taking the water sport package of parasailing or donut boat (1 round), banana boat and Jet ski. While others beach activities of Parasailing, Donut Boat, Jet Ski, Snorkeling, Sea Walker and Fly Fish (on personal account)",
+          "Proceed to visit Uluwatu Temple - one of the most stunning cliff top temples in Bali dedicated to the spirit of the sea, populated by a friendly tribe of monkeys.",
+          "Drive back to hotel",
+        ],
       },
       {
         day: 5,
-        title: "Elephant Sanctuary Visit",
-        desription:
-          "Spend the day at an ethical elephant sanctuary interacting with and feeding the elephants.",
+        title: "Full Day Nusa Penida Island Tour (B, L)",
+        list: [
+          "Breakfast at Hotel",
+          "Pick up at 06.00 – 06.30 at your hotel and transfer to Matahari Terbit of Sanur.",
+          "Boarding at leave Sanur Beach by a Speed Boat at 07.30 o’clock to Nusa Penida island and will arrive at 30 till 45 minutes later.",
+          "Upon arrival, you are welcomed up by our English speaking driver (driver cum guide) and he will immediately escort you for a day tour to visit West Part to see Klingking Beach Secret Point, Broken Beach Pasih Uug, Angel’s Billabong Taman Bidadari, lunch at local restaurant and the last is Crystal Bay Penida Beach that you can swim or snorkeling but if you choose snorkeling, there will be extra charge for snorkeling equipment & boat.",
+          "Afternoon transfer to harbor to catch the fast boat back to Bali.",
+          "Arrive in Bali and transfer to hotel",
+        ],
       },
       {
         day: 6,
-        title: "Island Hopping in Phuket",
-        desription:
-          "Fly to Phuket and take a speedboat tour to Phi Phi Islands and Maya Bay.",
+        title: "Free Program (B)",
+        list: ["Breakfast at hotel", "Free at leisure"],
       },
       {
         day: 7,
-        title: "Departure",
-        desription:
-          "Free time for shopping or beach relaxation before departing Thailand.",
+        title: "Departure (B)",
+        list: [
+          "Breakfast at hotel",
+          "Check out from the room",
+          "Pick up by our guide/driver and transfer to the airport",
+          "Check in flight",
+        ],
       },
     ],
     includedServices: [
-      "Accommodation",
-      "Daily Breakfast",
-      "Airport Transfers",
-      "Domestic Flights",
-      "Guided Tours",
-      "Entrance Fees",
+      "6 Nights twin /triple sharing accommodation at the hotel in Bali with daily breakfast basis.",
+      "All the tours and transfers as specified in the itinerary above.",
+      "All the transfers and tours will be carried out by private AC vehicle.",
+      "Entrance fees during the tours.",
     ],
     excludedServices: [
-      "International Flights",
+      "Airfares (The airfares are subject to change without prior notice OR as and when changed by the Airlines)",
+      "Visa fee to Bali B211A. (The visa fees are subject to change without prior notice OR as and when changed by the Indonesian Authority). (For Australian passport holder visa on arrival).",
+      "Expenses of personal nature such as alcoholic, non-alcoholic beverages, laundry bills, camera fees etc.",
+      "Tips and gratuity to the driver and the guide.",
+      "Any kind of insurances, any incidentals, extra cost arises during the entire trip due to force majeure and are beyond the control of AD Travel & Tours Pvt. Ltd.",
+      "Any other services which is not specified in the INCLUDED section.",
+    ],
+    galleryImages: [
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRN5OTZzitShQ4L7GsX68zp2AEKbHBniPlVfxu1",
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNkwPtU6ZDbd0ZxQyCRmHhnWNvqYwcof38FPUz",
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNKmAKqUTyNcnxvKIrz3QuhHdC65gt1R4sqDXO",
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNxqAjqnlG5zfw0PSrhmg9ci4V3HTLsCnM1Fov",
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNiW4IKSm53nVFOhsvYN42DwPzCAZWITc0m5rS",
+    ],
+    pricing: [
+      {
+        hotelOption: "Bliss Surfer Kuta 4*",
+        roomType: "Deluxe Room",
+        price: 645,
+        nights: 6,
+      },
+      {
+        hotelOption: "The One Legian 4*",
+        roomType: "Deluxe Room",
+        price: 705,
+        nights: 6,
+      },
+    ],
+    minimunPerson: 4,
+    terms: [
+      "There is no reservation we made before receiving the confirmation.",
+      "The room availability is subject to change.",
+      "Check in time at 14.00 and check out time at 12.00 in local time.",
+      "If any sudden change in cost occurs due to unforeseen economical fluctuation such as fuel surcharge or exchange of currency rates, otherwise rates should be re-proposed.",
+      "Please ensure that you bring sunglasses, a hat /cap and sunblock with a high SPF factor when traveling with us. Even when it is cloudy, the sun still has an immense impact.",
+    ],
+    notes: [
+      "The cost is calculated on the basis of special airfare structure and applying foreign exchange (FX) rates as per current FX. Any increment in FX at the time of purchase will differ the cost accordingly.",
+      "Any peak season surcharge has not been included in the cost.",
+      "The tour itinerary is just a guideline and is subject to change as per the situation with all the services remaining same.",
+    ],
+    visaRequirements: [
+      "1 PP sized photos with white background.",
+      "Passport copy.",
+      "Bank statement with 4 month’s transaction depicting the balance of USD 2000 equivalent in Npr.",
+      "Air tickets & Hotel voucher (we will make avail of it)",
+    ],
+  },
+  {
+    slug: "bali-essence-a-4-day-discovery",
+    title: "Bali Essence: A 4-Day Discovery",
+    subtitle:
+      "Discover the magic of Bali in just 4 days! This curated experience takes you from lush rice terraces and sacred temples to pristine beaches and vibrant markets. Enjoy guided tours, cultural encounters, and time to relax in paradise—all designed to make your week in Bali unforgettable.",
+    location: "Bali, Indonesia",
+    duration: 4,
+    cover:
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNTEzagqgkBinYoO0wQabzR19qlXgDjIJW4txv",
+    overview: [
+      "Bali is a province of Indonesia. The province includes the island of Bali and a few smaller offshore islands, notably Nusa Penida, Nusa Lembongan, and Nusa Ceningan to the southeast. The provincial capital, Denpasar, is the most populous city in the Lesser Sunda Islands and the second-largest, after Makassar, in Eastern Indonesia. The upland town of Ubud in Greater Denpasar is considered Bali's cultural centre. The province is Indonesia's main tourist destination, with a significant rise in tourism since the 1980s, and becoming an Indonesian area of overtourism Tourism-related business makes up 80% of the Bali economy.",
+      "Bali is the only Hindu-majority province in Indonesia, with 86.9% of the population adhering to Balinese Hinduism. It is renowned for its highly developed arts, including traditional and modern dance, sculpture, painting, leather, metalworking, and music. Bali as the world's top destination in its Traveller's Choice award, which it earned in January 2020.",
+      "Bali is part of the Coral Triangle, the area with the highest biodiversity of marine species, especially fish and turtles. In this area alone, over 500 reef-building coral species can be found. For comparison, this is about seven times as many as in the entire Caribbean.",
+    ],
+    itineraries: [
+      {
+        day: 1,
+        title: "Arrival Bali – Overnight In Legian",
+        list: [
+          "Arrive at Ngurah Rai Airport of Bali",
+          "Continues to clearing Immigration, collect your bags and go through custom",
+          "Meet & Greet with Guide at arrival hall",
+          "Drive to check in at hotel",
+          "Free at leisure",
+        ],
+      },
+      {
+        day: 2,
+        title: "Full Day Tanjung Benoa - Uluwatu Kecak (B)",
+        list: [
+          "Breakfast at hotel",
+          "Pick up at 09.30 AM",
+          "Drive to TANJUNG BENOA - a popular Bali destination for various marine recreational activities including 3 in 1 packages 1 round of banana boat, parasailing & jet ski",
+          "Proceed to visit ULUWATU TEMPLE - one of the most stunning cliff top temples in Bali dedicated to the spirit of the sea, populated by a friendly tribe of monkeys and enjoy KECAK FIRE DANCE",
+          "Drive back to hotel",
+        ],
+      },
+      {
+        day: 3,
+        title: "Full Day Nusa Penida Tour (B, L)",
+        list: [
+          "Breakfast at hotel",
+          "Pick up at 06.00 – 06.30 at your hotel and transfer to Matahari Terbit of Sanur.",
+          "Boarding at leave Sanur Beach by a Speed Boat at 07.30 o’clock to NUSA PENIDA island and will arrive at 30 till 45 minutes later.",
+          "Upon arrival, you are welcomed up by our English speaking driver and he will immediately escort you for a day tour to visit WEST PART to see KLINGKING BEACH Secret Point, BROKEN BEACH Pasih Uug, ANGEL’S BILLABONG Taman Bidadari, lunch at local restaurant and the last is CRYSTAL BAY Penida Beach that you can swim or snorkeling but if you choose snorkeling, there will be extra charge for snorkeling equipment & boat.",
+          "Afternoon transfer to harbor to catch the fast boat back to Bali.",
+          "Arrive in Bali and transfer to your hotel",
+        ],
+      },
+      {
+        day: 4,
+        title: "Departure (B)",
+        list: [
+          "Breakfast at hotel",
+          "Check out from the room",
+          "Please make sure that you have settled your hotel “extra” bill (drinks, meals, telephone, laundry, etc.) with sufficient time to spare so that you are ready when the guide or driver comes to pick you up. Please check that your luggage is clearly labeled with your name and address (inside and outside) and that it is locked. Keep your passport and tickets in your hand luggage. Contact your hotel bell boy to collect your luggage down to the lobby at least 30 minutes before departure from the hotel or better bring on your own to the lobby. Before leaving the hotel, please check all your belonging, don’t miss anything behind.",
+          "Pick up by our driver and transfer to the airport",
+          "Check in flight and have a nice flight home or next destination",
+        ],
+      },
+    ],
+    includedServices: [
+      "Accommodation with daily breakfast as per mentioned above",
+      "Transfers and tours as per itinerary based on comfortable 5 seater car (Toyota Avanza)",
+      "English speaking guide",
+      "Welcome garland",
+      "Petrol, toll and parking fees",
+      "Meals as indicated on the program (B = Breakfast, L = Lunch, D = Dinner)",
+      "Entrance fee as per suggested program",
+      "01 bottle mineral water per person per day",
+      "Government tax and service charges",
+    ],
+    excludedServices: [
+      "International and Domestic flight ticket",
+      "Visa C1 for Nepal passport holder",
+      "Any personal expenses such as: laundry, phone call, tipping, mini bar, etc",
+      "Optional tour",
       "Travel Insurance",
-      "Personal Expenses",
-      "Meals not mentioned",
+      "Gratuities for tour guide & drivers",
     ],
-    galleryImages: [],
+    galleryImages: [
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRN5OTZzitShQ4L7GsX68zp2AEKbHBniPlVfxu1",
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNkwPtU6ZDbd0ZxQyCRmHhnWNvqYwcof38FPUz",
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNKmAKqUTyNcnxvKIrz3QuhHdC65gt1R4sqDXO",
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNxqAjqnlG5zfw0PSrhmg9ci4V3HTLsCnM1Fov",
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNiW4IKSm53nVFOhsvYN42DwPzCAZWITc0m5rS",
+    ],
+    pricing: [
+      {
+        hotelOption: "SIESTA LEGIAN HOTEL (3*)",
+        roomType: "Superior Room",
+        price: 390,
+        nights: 3,
+      },
+      {
+        hotelOption: "BLISS SURFER HOTEL LEGIAN (4*)",
+        roomType: "Deluxe Room",
+        price: 430,
+        nights: 3,
+      },
+      {
+        hotelOption: "SOLIA LEGIAN BALI (4*)",
+        roomType: "Deluxe Room",
+        price: 485,
+        nights: 3,
+      },
+    ],
+    minimunPerson: 2,
+    terms: [
+      "There is no reservation we made before receive the confirmation.",
+      "The room availability is subject to change.",
+      "Check in time at 14.00 and check out time at 12.00 in local time.",
+      "If any extreme changes of unforeseen economical fluctuation such as fuel surcharge or exchange of currency rates, otherwise rates should be re-proposed.",
+      "Please ensure that you bring sunglasses, a hat /cap and sunblock with a high SPF factor when traveling with us. Even when it is cloudy, the sun still has an immense.",
+    ],
+    notes: [
+      "The cost is calculated on the basis of special airfare structure and applying foreign exchange (FX) rates as per current FX. Any increment in FX at the time of purchase will differ the cost accordingly.",
+      "Any peak season surcharge has not been included in the cost.",
+      "The tour itinerary is just a guideline and is subject to change as per the situation with all the services remaining same.",
+    ],
+    visaRequirements: [
+      "1 PP sized photos with white background",
+      "Passport copy",
+      "Bank statement with 4 month’s transaction depicting the balance of USD 2000 equivalent",
+      "Air tickets & Hotel voucher (we will make avail of it)",
+    ],
   },
   {
-    id: "2",
-    slug: "discover-nepal-himalayas-culture-wildlife",
-    title: "Discover Nepal: Himalayas, Culture & Wildlife",
+    slug: "bali-uncovered-5-days-of-magic",
+    title: "Bali Uncovered: 5 Days of Magic",
     subtitle:
-      "Discover Nepal’s rich culture, stunning Himalayan landscapes, and diverse wildlife on this 8-day adventure through Kathmandu, Pokhara, and Chitwan.",
-    location: "Nepal",
-    price: 1050,
-    duration: 8,
+      "Discover the magic of Bali in just 5 days! This curated experience takes you from lush rice terraces and sacred temples to pristine beaches and vibrant markets. Enjoy guided tours, cultural encounters, and time to relax in paradise—all designed to make your week in Bali unforgettable.",
+    location: "Bali, Indonesia",
+    duration: 5,
     cover:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNlCo0KTia257OyEiRKspv3PwbNfGLdHzQmuoJ",
-    overview:
-      "Explore the breathtaking beauty and rich cultural heritage of Nepal in this immersive 8-day adventure. From the bustling streets of Kathmandu and ancient temples of Bhaktapur to the serene lakeside city of Pokhara and the wildlife-rich jungles of Chitwan, this journey offers a perfect blend of history, spirituality, and natural wonders. Witness panoramic Himalayan views, take a scenic mountain flight over Everest, and experience the warmth of Nepali hospitality. Whether you're trekking through the foothills, canoeing in national parks, or wandering sacred stupas, this tour captures the heart and soul of Nepal.",
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNkzgSQfpZDbd0ZxQyCRmHhnWNvqYwcof38FPU",
+    overview: [
+      "Bali is a province of Indonesia. The province includes the island of Bali and a few smaller offshore islands, notably Nusa Penida, Nusa Lembongan, and Nusa Ceningan to the southeast. The provincial capital, Denpasar, is the most populous city in the Lesser Sunda Islands and the second-largest, after Makassar, in Eastern Indonesia. The upland town of Ubud in Greater Denpasar is considered Bali's cultural centre. The province is Indonesia's main tourist destination, with a significant rise in tourism since the 1980s, and becoming an Indonesian area of overtourism Tourism-related business makes up 80% of the Bali economy.",
+      "Bali is the only Hindu-majority province in Indonesia, with 86.9% of the population adhering to Balinese Hinduism. It is renowned for its highly developed arts, including traditional and modern dance, sculpture, painting, leather, metalworking, and music. Bali as the world's top destination in its Traveller's Choice award, which it earned in January 2020.",
+      "Bali is part of the Coral Triangle, the area with the highest biodiversity of marine species, especially fish and turtles. In this area alone, over 500 reef-building coral species can be found. For comparison, this is about seven times as many as in the entire Caribbean.",
+    ],
     itineraries: [
       {
         day: 1,
-        title: "Arrival in Kathmandu",
-        desription:
-          "Welcome to Nepal! Arrive in Kathmandu, transfer to your hotel, and enjoy a traditional Nepali welcome dinner.",
+        title: "Arrival Bali – Overnight In Legian",
+        list: [
+          "Arrive at Ngurah Rai Airport of Bali",
+          "Continues to clearing Immigration, collect your bags and go through custom",
+          "Meet & Greet with Guide at arrival hall",
+          "Drive to check in at hotel",
+          "Free at leisure",
+        ],
       },
       {
         day: 2,
-        title: "Kathmandu Valley Heritage Tour",
-        desription:
-          "Visit UNESCO World Heritage Sites including Swayambhunath (Monkey Temple), Pashupatinath, Boudhanath, and Patan Durbar Square.",
+        title: "Full Day Tanjung Benoa - Uluwatu Kecak (B)",
+        list: [
+          "Breakfast at hotel",
+          "Pick up at 09.30 AM",
+          "Drive to TANJUNG BENOA - a popular Bali destination for various marine recreational activities including 3in1 packages: 1 round of banana boat, parasailing & jet ski",
+          "Proceed to visit ULUWATU TEMPLE - one of the most stunning cliff top temples in Bali dedicated to the spirit of the sea, populated by a friendly tribe of monkeys and enjoy KECAK FIRE DANCE",
+          "Drive back to hotel",
+        ],
       },
       {
         day: 3,
-        title: "Bhaktapur and Nagarkot",
-        desription:
-          "Explore the medieval city of Bhaktapur and drive to Nagarkot for a stunning sunset over the Himalayas.",
+        title: "Full Day ATV Quad Bike - Tegalalang Swing (B,L)",
+        list: [
+          "Breakfast at hotel",
+          "Pick up at 08.30",
+          "Drive to Payangan Village – Ubud",
+          "Enjoy your fun adventure of ATV Quad Bike Single/Tandem - 5km Long Nature Trek, estimated 1 hour duration. Points of Interest: Jungle Trek, Fun Trek, Jungle Up and Down Hill, Long River Trek, Pure Jungle Trek, No Asphalt Trek",
+          "Shower and have Indonesian menu lunch",
+          "Drive down to TEGALALANG to view the rice terraces & experience SWING activities through the treetops with many beautiful Instagrammable picturesque views and memorable photo spots of bird’s nests and landscapes",
+          "Back to hotel",
+        ],
       },
       {
         day: 4,
-        title: "Flight to Pokhara",
-        desription:
-          "Fly to Pokhara and enjoy a relaxed evening by Phewa Lake with views of the Annapurna range.",
+        title: "Full Day Nusa Penida Tour (B,L)",
+        list: [
+          "Breakfast at hotel",
+          "Pick up at 06.00 – 06.30 at your hotel and transfer to Matahari Terbit of Sanur",
+          "Boarding and leave Sanur Beach by a Speed Boat at 07.30 AM to NUSA PENIDA island (30-45 minutes ride)",
+          "Upon arrival, meet our English speaking driver and start the day tour of WEST PART: KLINGKING BEACH Secret Point, BROKEN BEACH Pasih Uug, ANGEL’S BILLABONG Taman Bidadari",
+          "Lunch at local restaurant",
+          "Visit CRYSTAL BAY Penida Beach - swim or snorkel (snorkeling gear & boat at extra cost)",
+          "Afternoon transfer to harbor to catch the fast boat back to Bali",
+          "Arrive in Bali and transfer to your hotel",
+        ],
       },
       {
         day: 5,
-        title: "Pokhara Exploration",
-        desription:
-          "Visit Davis Falls, Gupteshwor Cave, World Peace Pagoda, and take a boat ride on Phewa Lake.",
-      },
-      {
-        day: 6,
-        title: "Drive to Chitwan National Park",
-        desription:
-          "Travel to Chitwan and enjoy a cultural Tharu dance performance in the evening.",
-      },
-      {
-        day: 7,
-        title: "Chitwan Jungle Safari",
-        desription:
-          "Take part in a full-day jungle safari with a canoe ride, elephant or jeep safari, and birdwatching.",
-      },
-      {
-        day: 8,
-        title: "Return to Kathmandu & Departure",
-        desription:
-          "Drive back to Kathmandu for your departure or optional extension stay.",
+        title: "Departure (B)",
+        list: [
+          "Breakfast at hotel",
+          "Check out from the room",
+          "Settle all hotel 'extra' bills (drinks, meals, telephone, laundry, etc.) before departure",
+          "Ensure luggage is labeled (inside and outside) and locked",
+          "Keep passport and tickets in hand luggage",
+          "Contact hotel bell boy or bring your luggage to the lobby 30 minutes before departure",
+          "Double check belongings before leaving the hotel",
+          "Pick up by our driver and transfer to the airport",
+          "Check in flight and have a nice flight home or to your next destination",
+        ],
       },
     ],
     includedServices: [
-      "Accommodation with breakfast",
-      "Domestic flights & transfers",
-      "Entrance fees",
-      "Experienced English-speaking guide",
-      "Jungle safari activities",
-      "All ground transportation",
+      "Accommodation with daily breakfast as per mentioned above",
+      "Transfers and tours as per itinerary based on comfortable 5 seater car (Toyota Avanza)",
+      "English speaking guide",
+      "Welcome garland",
+      "Petrol, toll and parking fees",
+      "Meals as indicated on the program (B = Breakfast, L = Lunch, D = Dinner)",
+      "Entrance fee as per suggested program",
+      "01 bottle mineral water per person per day",
+      "Government tax and service charges",
     ],
     excludedServices: [
-      "International airfare",
-      "Travel insurance",
-      "Lunch and dinner (unless specified)",
-      "Personal expenses and tips",
+      "International and Domestic flight ticket",
+      "Visa C1 for Nepal passport holder",
+      "Any personal expenses such as: laundry, phone call, tipping, mini bar, etc",
+      "Optional tour",
+      "Travel Insurance",
+      "Gratuities for tour guide & drivers",
     ],
-    galleryImages: [],
-  },
-  {
-    id: "china-001",
-    slug: "discover-china-history-landscapes-modernity",
-    title: "Discover China: History, Landscapes & Modernity",
-    subtitle:
-      "Explore China’s timeless wonders and vibrant cities on a 9-day journey through the Great Wall, Terracotta Warriors, pandas, and the skyline of Shanghai.",
-    location: "China",
-    price: 1280,
-    duration: 9,
-    cover:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNImQbf6oyR87ZeUV1n3a0QqkAs2XBYhPfrLxH",
-    overview:
-      "Experience the wonders of China on this captivating 9-day journey through ancient dynasties, natural beauty, and futuristic cities. From the historic grandeur of Beijing’s Forbidden City and the Great Wall to the charming canals of Suzhou, the panda sanctuaries of Chengdu, and the skyscrapers of Shanghai, this tour blends tradition and innovation. Witness terracotta warriors, cruise the Li River, and sample authentic Chinese cuisine across diverse regions. Whether you're drawn by imperial palaces or buzzing metropolises, China offers a cultural mosaic like no other.",
-    itineraries: [
+    galleryImages: [
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRN5OTZzitShQ4L7GsX68zp2AEKbHBniPlVfxu1",
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNkwPtU6ZDbd0ZxQyCRmHhnWNvqYwcof38FPUz",
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNKmAKqUTyNcnxvKIrz3QuhHdC65gt1R4sqDXO",
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNxqAjqnlG5zfw0PSrhmg9ci4V3HTLsCnM1Fov",
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNiW4IKSm53nVFOhsvYN42DwPzCAZWITc0m5rS",
+    ],
+    pricing: [
       {
-        day: 1,
-        title: "Arrival in Beijing",
-        desription:
-          "Arrive in Beijing and check into your hotel. Evening at leisure to explore Wangfujing Street or rest from your flight.",
+        hotelOption: "SIESTA LEGIAN HOTEL (3*)",
+        roomType: "Superior Room",
+        price: 555,
+        nights: 4,
       },
       {
-        day: 2,
-        title: "Great Wall & Ming Tombs",
-        desription:
-          "Full-day excursion to the Great Wall at Mutianyu, followed by a visit to the Ming Tombs and Sacred Way.",
+        hotelOption: "BLISS SURFER HOTEL LEGIAN (4*)",
+        roomType: "Deluxe Room",
+        price: 590,
+        nights: 4,
       },
       {
-        day: 3,
-        title: "Beijing City Tour",
-        desription:
-          "Visit Tiananmen Square, the Forbidden City, and the Temple of Heaven. Enjoy a traditional Peking Duck dinner.",
-      },
-      {
-        day: 4,
-        title: "Xian & Terracotta Warriors",
-        desription:
-          "Fly to Xian and explore the world-famous Terracotta Army, followed by a walk along the ancient city wall.",
-      },
-      {
-        day: 5,
-        title: "Chengdu Panda Encounter",
-        desription:
-          "Fly to Chengdu and visit the Giant Panda Research Center. Enjoy local Sichuan cuisine in the evening.",
-      },
-      {
-        day: 6,
-        title: "Chengdu to Guilin",
-        desription:
-          "Fly to Guilin and relax along the Li River with stunning karst scenery. Optional evening cultural show.",
-      },
-      {
-        day: 7,
-        title: "Li River Cruise to Yangshuo",
-        desription:
-          "Take a scenic cruise down the Li River to Yangshuo, with picturesque countryside views and market strolls.",
-      },
-      {
-        day: 8,
-        title: "Shanghai City Lights",
-        desription:
-          "Fly to Shanghai and explore The Bund, Yu Garden, and Nanjing Road. Night cruise on the Huangpu River.",
-      },
-      {
-        day: 9,
-        title: "Departure",
-        desription:
-          "Free time for shopping or visiting a museum before transfer to airport for departure.",
+        hotelOption: "SOLIA LEGIAN BALI (4*)",
+        roomType: "Deluxe Room",
+        price: 605,
+        nights: 4,
       },
     ],
-    includedServices: [
-      "Domestic flights and transfers",
-      "Accommodation with breakfast",
-      "Professional English-speaking guide",
-      "Entrance fees to all attractions",
-      "Li River cruise",
-      "Airport pickup and drop-off",
+    minimunPerson: 2,
+    terms: [
+      "There is no reservation we made before receive the confirmation.",
+      "The room availability is subject to change.",
+      "Check in time at 14.00 and check out time at 12.00 in local time.",
+      "If any extreme changes of unforeseen economical fluctuation such as fuel surcharge or exchange of currency rates, otherwise rates should be re-proposed.",
+      "Please ensure that you bring sunglasses, a hat /cap and sunblock with a high SPF factor when traveling with us. Even when it is cloudy, the sun still has an immense.",
     ],
-    excludedServices: [
-      "International airfare",
-      "Chinese visa fees",
-      "Personal expenses and tips",
-      "Meals not specified",
+    notes: [
+      "The cost is calculated on the basis of special airfare structure and applying foreign exchange (FX) rates as per current FX. Any increment in FX at the time of purchase will differ the cost accordingly.",
+      "Any peak season surcharge has not been included in the cost.",
+      "The tour itinerary is just a guideline and is subject to change as per the situation with all the services remaining same.",
     ],
-    galleryImages: [],
+    visaRequirements: [
+      "1 PP sized photos with white background",
+      "Passport copy",
+      "Bank statement with 4 month’s transaction depicting the balance of USD 2000 equivalent",
+      "Air tickets & Hotel voucher (we will make avail of it)",
+    ],
   },
 ];

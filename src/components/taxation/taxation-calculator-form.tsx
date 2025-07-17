@@ -33,7 +33,7 @@ import {
 } from "@/components/ui/collapsible";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { calculateTaxReturn } from "@/helpers/calculate-tax-return";
+import { calculateTaxReturn } from "@/lib/calculate-tax-return";
 
 export function TaxationCalculatorForm() {
   const [areAdvancedOptionsOpen, setAreAdvancedOptionsOpen] =

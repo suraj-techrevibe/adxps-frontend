@@ -19,7 +19,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import { formatBytes } from "@/helpers/format-bytes";
+import { formatBytes } from "@/lib/format-bytes";
 import { uploadAsset } from "@/services/asset-service";
 import { FileUploader } from "@/components/ui/file-uploader";
 import { TaxFilingFormValues } from "@/schemas/taxation-schema";

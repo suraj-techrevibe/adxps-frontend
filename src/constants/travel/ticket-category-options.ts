@@ -1,4 +1,4 @@
-import { TicketCategoryEnum } from "@/schemas/travel-schema";
+import { TicketCategoryEnum } from "@/types/travel";
 
 export const ticketCategoryOptions = [
   {

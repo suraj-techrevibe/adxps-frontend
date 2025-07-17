@@ -1,18 +1,7 @@
 import { z } from "zod";
 import { isValidPhoneNumber } from "libphonenumber-js";
 
-export enum TravelTypeEnum {
-  ONE_WAY = "ONE_WAY",
-  RETURN = "RETURN",
-  MULTI_CITY = "MULTI_CITY",
-}
-
-export enum TicketCategoryEnum {
-  ECONOMY = "ECONOMY",
-  PREMIUM_ECONOMY = "PREMIUM_ECONOMY",
-  BUSINESS_CLASS = "BUSINESS_CLASS",
-  FIRST_CLASS = "FIRST_CLASS",
-}
+import { TravelTypeEnum } from "@/types/travel";
 
 export const travelStarterFormSchema = z
   .object({
@@ -180,55 +169,6 @@ export type TravelFlightBookingFormValues = z.infer<
   typeof travelFlightBookingFormSchema
 >;
 
-export type TravelPassengerGroup = {
-  adults: string[];
-  children: string[];
-  infants: string[];
-};
-
-export type TravelFlightSegment = {
-  ticketCategory: TicketCategoryEnum;
-  departureLocation: string;
-  destinationLocation: string;
-  departureDate: string;
-  passengers: TravelPassengerGroup | null;
-};
-
-export type TravelFlightBooking = {
-  id: string;
-  firstName: string;
-  lastName: string;
-  phone: string;
-  email: string;
-  travelType: TravelTypeEnum;
-  segments: TravelFlightSegment[];
-  returnDate: string | null;
-  notes: string | null;
-  hasAgreed: boolean;
-  createdAt: string;
-  updatedAt: string;
-  referenceNumber: string;
-};
-
-export type TravelFlightSegmentModified = Omit<
-  TravelFlightSegment,
-  "ticketCategory"
-> & {
-  ticketCategory: string;
-};
-
-export type TravelFlightBookingCreatePayload = {
-  firstName: string;
-  lastName: string;
-  phone: string;
-  email: string;
-  travelType: string;
-  segments: TravelFlightSegmentModified[];
-  returnDate?: string;
-  notes?: string;
-  hasAgreed: boolean;
-};
-
 export const travelPackageBookingFormSchema = z
   .object({
     firstName: z
@@ -339,44 +279,6 @@ export type TravelPackageBookingFormValues = z.infer<
   typeof travelPackageBookingFormSchema
 >;
 
-export type TravelPackageBooking = {
-  id: string;
-  firstName: string;
-  lastName: string;
-  phone: string;
-  email: string;
-  address: string;
-  packageName: string;
-  duration: number;
-  destinationLocation: string;
-  departureDate: string;
-  passengers: TravelPassengerGroup | null;
-  includeAirportPickup: boolean;
-  includeHotelBooking: boolean;
-  notes: string | null;
-  hasAgreed: boolean;
-  createdAt: string;
-  updatedAt: string;
-  referenceNumber: string;
-};
-
-export type TravelPackageBookingCreatePayload = {
-  firstName: string;
-  lastName: string;
-  phone: string;
-  email: string;
-  address: string;
-  packageName: string;
-  duration: number;
-  destinationLocation: string;
-  departureDate: string;
-  passengers: TravelPassengerGroup;
-  includeAirportPickup: boolean;
-  includeHotelBooking: boolean;
-  notes?: string;
-  hasAgreed: boolean;
-};
-
 export const travelContactFormSchema = z.object({
   firstName: z
     .string()
@@ -424,12 +326,3 @@ export const travelContactFormSchema = z.object({
 });
 
 export type TravelContactFormValues = z.infer<typeof travelContactFormSchema>;
-
-export type TravelContactSubmitPayload = {
-  firstName: string;
-  lastName: string;
-  phone: string;
-  email: string;
-  purpose: string;
-  notes: string;
-};

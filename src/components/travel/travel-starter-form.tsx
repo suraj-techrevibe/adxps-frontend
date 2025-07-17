@@ -38,15 +38,14 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import {
-  TicketCategoryEnum,
   travelStarterFormSchema,
   TravelStarterFormValues,
-  TravelTypeEnum,
 } from "@/schemas/travel-schema";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
 import { Separator } from "@/components/ui/separator";
+import { TicketCategoryEnum, TravelTypeEnum } from "@/types/travel";
 import { travelTypeOptions } from "@/constants/travel/travel-type-options";
 import { AirportSearchInput } from "@/components/shared/airport-search-input";
 import { ticketCategoryOptions } from "@/constants/travel/ticket-category-options";

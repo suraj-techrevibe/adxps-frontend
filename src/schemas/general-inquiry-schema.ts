@@ -45,11 +45,3 @@ export const generalInquiryFormSchema = z.object({
 });
 
 export type GeneralInquiryFormValues = z.infer<typeof generalInquiryFormSchema>;
-
-export type GeneralInquirySubmitPayload = {
-  firstName: string;
-  lastName: string;
-  phone: string;
-  email: string;
-  notes: string;
-};

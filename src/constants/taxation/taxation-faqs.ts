@@ -1,4 +1,4 @@
-export type TaxationFaqItem = {
+type TaxationFaqItem = {
   id: string;
   question: string;
   answer: string;

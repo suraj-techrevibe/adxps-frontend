@@ -17,10 +17,10 @@ import {
 import { cn } from "@/lib/utils";
 import {
   highlightedAirportOptions,
-  TravelAirportOption,
   travelAirportOptions,
 } from "@/constants/travel/travel-airport-options";
 import { useFormField } from "@/components/ui/form";
+import { TravelAirportOption } from "@/types/travel";
 
 type AirportSearchInputProps = {
   emptyMessage: string;

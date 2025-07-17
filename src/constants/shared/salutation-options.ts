@@ -1,4 +1,4 @@
-import { SalutationEnum } from "@/schemas/shared-schema";
+import { SalutationEnum } from "@/types/shared";
 
 export const salutationOptions = [
   {

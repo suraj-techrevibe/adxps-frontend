@@ -1,4 +1,4 @@
-import { GenderEnum } from "@/schemas/shared-schema";
+import { GenderEnum } from "@/types/shared";
 
 export const genderOptions = [
   {

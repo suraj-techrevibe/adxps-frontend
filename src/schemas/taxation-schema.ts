@@ -1,8 +1,8 @@
 import { z } from "zod";
-
-import { assetSchema } from "./asset-schema";
-import { GenderEnum, SalutationEnum, VisaStatusEnum } from "./shared-schema";
 import { differenceInYears } from "date-fns";
+
+import { VisaStatusEnum } from "@/types/shared";
+import { assetSchema } from "@/schemas/asset-schema";
 
 export const taxCalulatorFormSchema = z.object({
   grossAnnualIncome: z
@@ -408,111 +408,6 @@ export const taxFilingFormSchema = z
 
 export type TaxFilingFormValues = z.infer<typeof taxFilingFormSchema>;
 
-export type TaxFiling = {
-  title: SalutationEnum;
-  firstName: string;
-  middleName: string | null;
-  lastName: string;
-  dateOfBirth: string;
-  gender: GenderEnum;
-  address: {
-    streetAddress: string;
-    city: string;
-    state: string;
-    postalCode: string;
-  };
-  phone: string;
-  email: string;
-  visaStatus: VisaStatusEnum;
-  hasMedicare: boolean | null;
-  workPosition: string;
-  taxFileNumber: string;
-  numberOfJobsOnTax: number;
-  abn: {
-    hasIncomeOnABN: boolean;
-    abnNumber: string | null;
-    incomeOnABN: number | null;
-    totalClaimableExpenses: number | null;
-  };
-  shareMarket: {
-    hasShareMarketTrade: boolean;
-    incomeOnShareMarket: number | null;
-  };
-  spouse: {
-    hasSpouseForFullYear: boolean;
-    firstName: string | null;
-    lastName: string | null;
-    dateOfBirth: string | null;
-    numberOfChildren: number | null;
-    taxFileNumber: string | null;
-    hasResidency: boolean | null;
-    taxableIncome: number | null;
-  };
-  bank: {
-    accountHolderName: string;
-    bsbNumber: string;
-    accountNumber: string;
-    bankName: string;
-  };
-  identificationDoc: string;
-  paymentDoc: string;
-  notes: string | null;
-  hasAgreed: boolean;
-  referenceNumber: string;
-};
-
-export type TaxFilingCreatePayload = {
-  title: string;
-  firstName: string;
-  middleName?: string;
-  lastName: string;
-  dateOfBirth: string;
-  gender: string;
-  address: {
-    streetAddress: string;
-    city: string;
-    state: string;
-    postalCode: string;
-  };
-  phone: string;
-  email: string;
-  visaStatus: string;
-  hasMedicare?: boolean;
-  workPosition: string;
-  taxFileNumber: string;
-  numberOfJobsOnTax: number;
-  abn: {
-    hasIncomeOnABN: boolean;
-    abnNumber?: string;
-    incomeOnABN?: number;
-    totalClaimableExpenses?: number;
-  };
-  shareMarket: {
-    hasShareMarketTrade: boolean;
-    incomeOnShareMarket?: number;
-  };
-  spouse: {
-    hasSpouseForFullYear: boolean;
-    firstName?: string;
-    lastName?: string;
-    dateOfBirth?: string;
-    numberOfChildren?: number;
-    taxFileNumber?: string;
-    hasResidency?: boolean;
-    taxableIncome?: number;
-  };
-  bank: {
-    accountHolderName: string;
-    bsbNumber: string;
-    accountNumber: string;
-    bankName: string;
-  };
-  identificationDoc: string;
-  paymentDoc: string;
-  notes?: string;
-  hasAgreed: boolean;
-};
-
 export const taxExpertBookingFormSchema = z.object({
   firstName: z
     .string()
@@ -566,26 +461,3 @@ export const taxExpertBookingFormSchema = z.object({
 export type TaxExpertBookingFormValues = z.infer<
   typeof taxExpertBookingFormSchema
 >;
-
-export type TaxExpertBooking = {
-  firstName: string;
-  lastName: string;
-  phone: string;
-  email: string;
-  city: string;
-  state: string;
-  notes: string | null;
-  hasAgreed: boolean;
-  referenceNumber: string;
-};
-
-export type TaxExpertBookingCreatePayload = {
-  firstName: string;
-  lastName: string;
-  phone: string;
-  email: string;
-  city: string;
-  state: string;
-  notes?: string;
-  hasAgreed: boolean;
-};

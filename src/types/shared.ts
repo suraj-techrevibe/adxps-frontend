@@ -6,9 +6,9 @@ export enum SalutationEnum {
 }
 
 export enum GenderEnum {
-  Male = "male",
-  Female = "female",
-  Other = "other",
+  Male = "Male",
+  Female = "Female",
+  Other = "Other",
 }
 
 export enum VisaStatusEnum {
@@ -20,7 +20,3 @@ export enum VisaStatusEnum {
   BridgingToTemporaryGraduate = "Bridging to Temporary Graduate",
   BridgingToPermanentResident = "Bridging to Permanent Resident",
 }
-
-export type EmptyResponse = {
-  message: string;
-};

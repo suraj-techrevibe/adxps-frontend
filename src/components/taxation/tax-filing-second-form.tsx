@@ -27,8 +27,8 @@ import {
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { VisaStatusEnum } from "@/types/shared";
 import { Calendar } from "@/components/ui/calendar";
-import { VisaStatusEnum } from "@/schemas/shared-schema";
 import { TaxFilingFormValues } from "@/schemas/taxation-schema";
 import { visaStatusOptions } from "@/constants/shared/visa-status-options";
 

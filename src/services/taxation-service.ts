@@ -5,7 +5,7 @@ import {
   TaxExpertBookingCreatePayload,
   TaxFiling,
   TaxFilingCreatePayload,
-} from "@/schemas/taxation-schema";
+} from "@/types/taxation";
 
 export async function createTaxFiling(payload: TaxFilingCreatePayload) {
   const baseUrl = process.env.NEXT_PUBLIC_API_URL + "/taxation/tax-filing";

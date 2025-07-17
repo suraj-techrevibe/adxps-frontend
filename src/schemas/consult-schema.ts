@@ -51,28 +51,6 @@ export type ConsultAppointmentBookingFormValues = z.infer<
   typeof consultAppointmentBookingFormSchema
 >;
 
-export type ConsultAppointmentBookingCreatePayload = {
-  firstName: string;
-  lastName: string;
-  phone: string;
-  email: string;
-  service: string;
-  notes: string;
-};
-
-export type ConsultAppointmentBooking = {
-  id: string;
-  referenceNumber: string;
-  firstName: string;
-  lastName: string;
-  phone: string;
-  email: string;
-  service: string;
-  notes: string;
-  createdAt: string;
-  updateAt: string;
-};
-
 export const consultInstructorBookingFormSchema = z.object({
   firstName: z
     .string()
@@ -124,31 +102,3 @@ export const consultInstructorBookingFormSchema = z.object({
 export type ConsultInstructorBookingFormValues = z.infer<
   typeof consultInstructorBookingFormSchema
 >;
-
-export type ConsultInstructorBookingCreatePayload = {
-  firstName: string;
-  lastName: string;
-  phone: string;
-  email: string;
-  service: string;
-  desiredScore: string;
-  goal: string;
-  mode: string;
-  notes?: string;
-};
-
-export type ConsultInstructorBooking = {
-  id: string;
-  referenceNumber: string;
-  firstName: string;
-  lastName: string;
-  phone: string;
-  email: string;
-  service: string;
-  desiredScore: string;
-  goal: string;
-  mode: string;
-  notes: string | null;
-  createdAt: string;
-  updateAt: string;
-};

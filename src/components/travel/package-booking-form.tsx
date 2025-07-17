@@ -13,7 +13,6 @@ import React, { useState, useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import {
-  TravelPackageBookingCreatePayload,
   travelPackageBookingFormSchema,
   TravelPackageBookingFormValues,
 } from "@/schemas/travel-schema";
@@ -21,6 +20,7 @@ import { Form } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/components/shared/icons";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
+import { TravelPackageBookingCreatePayload } from "@/types/travel";
 import { createTravelPackageBooking } from "@/services/travel-service";
 import { PackageBookingFirstForm } from "@/components/travel/package-booking-first-form";
 import { PackageBookingThirdForm } from "@/components/travel/package-booking-third-form";

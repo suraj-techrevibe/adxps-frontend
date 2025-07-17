@@ -14,14 +14,14 @@ import { zodResolver } from "@hookform/resolvers/zod";
 
 import {
   taxFilingFormSchema,
-  TaxFilingCreatePayload,
   TaxFilingFormValues,
 } from "@/schemas/taxation-schema";
 import { Form } from "@/components/ui/form";
+import { VisaStatusEnum } from "@/types/shared";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/components/shared/icons";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
-import { VisaStatusEnum } from "@/schemas/shared-schema";
+import { TaxFilingCreatePayload } from "@/types/taxation";
 import { createTaxFiling } from "@/services/taxation-service";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";

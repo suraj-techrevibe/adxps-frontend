@@ -6,8 +6,8 @@ import {
   TravelFlightBookingCreatePayload,
   TravelPackageBooking,
   TravelPackageBookingCreatePayload,
-} from "@/schemas/travel-schema";
-import { EmptyResponse } from "@/schemas/shared-schema";
+} from "@/types/travel";
+import { EmptyResponse } from "@/types/response";
 
 export async function createTravelFlightBooking(
   payload: TravelFlightBookingCreatePayload

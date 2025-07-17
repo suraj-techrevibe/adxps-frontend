@@ -1,14 +1,8 @@
-import { TicketCategoryEnum, TravelTypeEnum } from "@/schemas/travel-schema";
-
-type TravelHotFlightDeal = {
-  id: string;
-  title: string;
-  departureLocation: string;
-  destinationLocation: string;
-  price: number;
-  ticketCategory: string;
-  travelType: string;
-};
+import {
+  TicketCategoryEnum,
+  TravelHotFlightDeal,
+  TravelTypeEnum,
+} from "@/types/travel";
 
 export const travelHotFlightDeals: TravelHotFlightDeal[] = [
   {

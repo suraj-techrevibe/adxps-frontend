@@ -1,9 +1,4 @@
-export type TravelAirportOption = {
-  name: string;
-  location: string;
-  code: string;
-  isHighlighted: boolean;
-};
+import { TravelAirportOption } from "@/types/travel";
 
 export const travelAirportOptions: TravelAirportOption[] = [
   {

@@ -20,18 +20,16 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import {
-  TravelFlightBookingFormValues,
-  TravelTypeEnum,
-} from "@/schemas/travel-schema";
-import {
   Popover,
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { TravelTypeEnum } from "@/types/travel";
 import { Calendar } from "@/components/ui/calendar";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { TravelFlightBookingFormValues } from "@/schemas/travel-schema";
 import { AirportSearchInput } from "@/components/shared/airport-search-input";
 import { ticketCategoryOptions } from "@/constants/travel/ticket-category-options";
 import { travelTypeWithMulticityOptions } from "@/constants/travel/travel-type-options";

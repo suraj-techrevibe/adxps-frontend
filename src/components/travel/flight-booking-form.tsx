@@ -13,11 +13,13 @@ import React, { useState, useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import {
+  TicketCategoryEnum,
+  TravelFlightBookingCreatePayload,
+  TravelTypeEnum,
+} from "@/types/travel";
+import {
   travelFlightBookingFormSchema,
   TravelFlightBookingFormValues,
-  TicketCategoryEnum,
-  TravelTypeEnum,
-  TravelFlightBookingCreatePayload,
   TravelFlightSegmentFormValues,
 } from "@/schemas/travel-schema";
 import { Form } from "@/components/ui/form";

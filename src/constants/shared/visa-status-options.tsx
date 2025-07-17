@@ -1,4 +1,4 @@
-import { VisaStatusEnum } from "@/schemas/shared-schema";
+import { VisaStatusEnum } from "@/types/shared";
 
 export const visaStatusOptions = [
   {

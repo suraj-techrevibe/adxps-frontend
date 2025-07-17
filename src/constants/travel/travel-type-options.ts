@@ -1,4 +1,4 @@
-import { TravelTypeEnum } from "@/schemas/travel-schema";
+import { TravelTypeEnum } from "@/types/travel";
 
 export const travelTypeOptions = [
   {

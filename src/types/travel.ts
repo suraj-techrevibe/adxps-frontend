@@ -1,0 +1,147 @@
+export enum TravelTypeEnum {
+  ONE_WAY = "ONE_WAY",
+  RETURN = "RETURN",
+  MULTI_CITY = "MULTI_CITY",
+}
+
+export enum TicketCategoryEnum {
+  ECONOMY = "ECONOMY",
+  PREMIUM_ECONOMY = "PREMIUM_ECONOMY",
+  BUSINESS_CLASS = "BUSINESS_CLASS",
+  FIRST_CLASS = "FIRST_CLASS",
+}
+
+export type TravelPassengerGroup = {
+  adults: string[];
+  children: string[];
+  infants: string[];
+};
+
+export type TravelFlightSegment = {
+  ticketCategory: TicketCategoryEnum;
+  departureLocation: string;
+  destinationLocation: string;
+  departureDate: string;
+  passengers: TravelPassengerGroup | null;
+};
+
+export type TravelFlightSegmentModified = Omit<
+  TravelFlightSegment,
+  "ticketCategory"
+> & {
+  ticketCategory: string;
+};
+
+export type TravelFlightBooking = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  phone: string;
+  email: string;
+  travelType: TravelTypeEnum;
+  segments: TravelFlightSegment[];
+  returnDate: string | null;
+  notes: string | null;
+  hasAgreed: boolean;
+  createdAt: string;
+  updatedAt: string;
+  referenceNumber: string;
+};
+
+export type TravelFlightBookingCreatePayload = {
+  firstName: string;
+  lastName: string;
+  phone: string;
+  email: string;
+  travelType: string;
+  segments: TravelFlightSegmentModified[];
+  returnDate?: string;
+  notes?: string;
+  hasAgreed: boolean;
+};
+
+export type TravelPackageBooking = {
+  id: string;
+  firstName: string;
+  lastName: string;
+  phone: string;
+  email: string;
+  address: string;
+  packageName: string;
+  duration: number;
+  destinationLocation: string;
+  departureDate: string;
+  passengers: TravelPassengerGroup | null;
+  includeAirportPickup: boolean;
+  includeHotelBooking: boolean;
+  notes: string | null;
+  hasAgreed: boolean;
+  createdAt: string;
+  updatedAt: string;
+  referenceNumber: string;
+};
+
+export type TravelPackageBookingCreatePayload = {
+  firstName: string;
+  lastName: string;
+  phone: string;
+  email: string;
+  address: string;
+  packageName: string;
+  duration: number;
+  destinationLocation: string;
+  departureDate: string;
+  passengers: TravelPassengerGroup;
+  includeAirportPickup: boolean;
+  includeHotelBooking: boolean;
+  notes?: string;
+  hasAgreed: boolean;
+};
+
+export type TravelContactSubmitPayload = {
+  firstName: string;
+  lastName: string;
+  phone: string;
+  email: string;
+  purpose: string;
+  notes: string;
+};
+
+export type Itinerary = {
+  day: number;
+  title: string;
+  list: string[];
+};
+
+export type TravelPackage = {
+  id: string;
+  slug: string;
+  title: string;
+  subtitle: string;
+  location: string;
+  price: number;
+  duration: number;
+  cover: string;
+  overview: string[];
+  itineraries: Itinerary[];
+  includedServices: string[];
+  excludedServices: string[];
+  galleryImages: string[];
+};
+
+export type TravelAirportOption = {
+  name: string;
+  location: string;
+  code: string;
+  isHighlighted: boolean;
+};
+
+export type TravelHotFlightDeal = {
+  id: string;
+  title: string;
+  departureLocation: string;
+  destinationLocation: string;
+  price: number;
+  ticketCategory: string;
+  travelType: string;
+};

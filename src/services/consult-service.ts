@@ -5,7 +5,7 @@ import {
   ConsultAppointmentBookingCreatePayload,
   ConsultInstructorBooking,
   ConsultInstructorBookingCreatePayload,
-} from "@/schemas/consult-schema";
+} from "@/types/consult";
 
 export async function createConsultAppointmentBooking(
   payload: ConsultAppointmentBookingCreatePayload

@@ -1,4 +1,4 @@
-export type HomeFaqItem = {
+type HomeFaqItem = {
   id: string;
   question: string;
   answer: string;

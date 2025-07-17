@@ -1,7 +1,7 @@
 import axios from "axios";
 
-import { EmptyResponse } from "@/schemas/shared-schema";
-import { GeneralInquirySubmitPayload } from "@/schemas/general-inquiry-schema";
+import { EmptyResponse } from "@/types/response";
+import { GeneralInquirySubmitPayload } from "@/types/general-inquiry";
 
 export async function submitGeneralInquiry(
   payload: GeneralInquirySubmitPayload

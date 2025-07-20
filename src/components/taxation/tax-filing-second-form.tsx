@@ -73,9 +73,10 @@ export function TaxFilingSecondForm() {
             )}
           />
 
-          {[VisaStatusEnum.Citizen, VisaStatusEnum.PermanentResident].includes(
-            form.watch("visaStatus") as VisaStatusEnum
-          ) && (
+          {[
+            VisaStatusEnum.Citizenship,
+            VisaStatusEnum.PermanentResidentVisa,
+          ].includes(form.watch("visaStatus") as VisaStatusEnum) && (
             <FormField
               control={form.control}
               name="hasMedicare"

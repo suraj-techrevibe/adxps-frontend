@@ -116,9 +116,12 @@ export function TaxFilingForm() {
         phone: formValues.phone!,
         visaStatus: formValues.visaStatus!,
         ...(formValues.visaStatus &&
-          [VisaStatusEnum.Citizen, VisaStatusEnum.PermanentResident].includes(
-            formValues.visaStatus as VisaStatusEnum
-          ) && { hasMedicare: formValues.hasMedicare === "yes" }),
+          [
+            VisaStatusEnum.Citizenship,
+            VisaStatusEnum.PermanentResidentVisa,
+          ].includes(formValues.visaStatus as VisaStatusEnum) && {
+            hasMedicare: formValues.hasMedicare === "yes",
+          }),
         workPosition: formValues.workPosition!,
         taxFileNumber: formValues.taxFileNumber!,
         numberOfJobsOnTax: parseInt(formValues.numberOfJobsOnTax!),

@@ -258,9 +258,10 @@ export const taxFilingFormSchema = z
     }
 
     if (
-      [VisaStatusEnum.Citizen, VisaStatusEnum.PermanentResident].includes(
-        values.visaStatus as VisaStatusEnum
-      )
+      [
+        VisaStatusEnum.Citizenship,
+        VisaStatusEnum.PermanentResidentVisa,
+      ].includes(values.visaStatus as VisaStatusEnum)
     ) {
       if (!values.hasMedicare) {
         ctx.addIssue({

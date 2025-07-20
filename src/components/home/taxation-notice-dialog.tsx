@@ -1,10 +1,10 @@
 "use client";
 
 import {
-  CalculatorIcon,
   FileTextIcon,
   PhoneIcon,
   ReceiptIcon,
+  SquareSigmaIcon,
 } from "lucide-react";
 import Link from "next/link";
 import React, { useEffect, useState } from "react";
@@ -53,6 +53,17 @@ export function TaxationNoticeDialog() {
           </p>
 
           <div className="grid gap-2">
+            <Link prefetch={false} href="/taxation/book-expert">
+              <Button
+                variant="outline"
+                className="w-full justify-start"
+                size="sm"
+              >
+                <PhoneIcon className="mr-2 h-4 w-4" />
+                Request a Callback from Tax Expert
+              </Button>
+            </Link>
+
             <Link prefetch={false} href="/taxation/file-tax">
               <Button
                 variant="outline"
@@ -64,24 +75,13 @@ export function TaxationNoticeDialog() {
               </Button>
             </Link>
 
-            <Link prefetch={false} href="/taxation/book-expert">
-              <Button
-                variant="outline"
-                className="w-full justify-start"
-                size="sm"
-              >
-                <PhoneIcon className="mr-2 h-4 w-4" />
-                Request a Callback from an Expert
-              </Button>
-            </Link>
-
             <Link prefetch={false} href="/taxation#calculator">
               <Button
                 variant="outline"
                 className="w-full justify-start"
                 size="sm"
               >
-                <CalculatorIcon className="mr-2 h-4 w-4" />
+                <SquareSigmaIcon className="mr-2 h-4 w-4" />
                 Calculate Your Tax Refund
               </Button>
             </Link>

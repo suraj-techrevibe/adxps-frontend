@@ -42,6 +42,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { createTaxExpertBooking } from "@/services/taxation-service";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { australianStateOptions } from "@/constants/shared/australian-state-options";
+import Image from "next/image";
 
 export function TaxExpertBookingForm() {
   const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
@@ -112,46 +113,19 @@ export function TaxExpertBookingForm() {
       <Alert className="shadow-sm">
         <AlertTitle>Welcome!</AlertTitle>
         <AlertDescription>
-          Let&apos;s get started with a few questions to help our tax experts
-          understand your situation!
+          Please fill in these basic details, and one of our registered tax
+          experts will get back to you or call you shortly.
         </AlertDescription>
       </Alert>
 
-      <Alert className="shadow-sm">
-        <AlertTitle>Service Charge Reminder</AlertTitle>
-        <AlertDescription className="block">
-          Please note that the service you are want to book has a separate fee.
-          Before filling the form, review our service charges{" "}
-          <Link prefetch={false} href="/taxation/pricing" className="underline">
-            here
-          </Link>
-          .
-        </AlertDescription>
-      </Alert>
-
-      <Card>
-        <CardContent className="flex flex-col gap-2 text-sm">
-          <p>
-            Are you planning to or have already enrolled in a course in
-            Australia that will run for six months or more? If the answer is
-            &apos;Yes&apos;, you will be regarded as an Australian resident for
-            tax purposes.
-          </p>
-          <p>What this means for you:</p>
-          <ul className="list-disc ml-4">
-            <li>You will pay tax on what you earn in Australia</li>
-            <li>
-              The payment rate would be the same as the Australian residents
-            </li>
-            <li>
-              You will be entitled to benefits based on the Australian tax
-              system. The benefits may include a tax-free threshold (depending
-              on the duration of your stay with the financial year), tax
-              offsets, lower tax rates than a foreign resident
-            </li>
-          </ul>
-        </CardContent>
-      </Card>
+      <Image
+        src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNl3hw4Ea257OyEiRKspv3PwbNfGLdHzQmuoJW"
+        alt="banner"
+        unoptimized={true}
+        width={480}
+        height={480}
+        className="w-full h-auto object-cover rounded-lg border shadow-sm"
+      />
 
       <Form {...form}>
         <form onSubmit={form.handleSubmit(handleBookTaxExpert)}>
@@ -340,6 +314,25 @@ export function TaxExpertBookingForm() {
       <Card>
         <CardContent className="flex flex-col gap-2 text-sm">
           <p>
+            Are you planning to or have already enrolled in a course in
+            Australia that will run for six months or more? If the answer is
+            &apos;Yes&apos;, you will be regarded as an Australian resident for
+            tax purposes.
+          </p>
+          <p>What this means for you:</p>
+          <ul className="list-disc ml-4">
+            <li>You will pay tax on what you earn in Australia</li>
+            <li>
+              The payment rate would be the same as the Australian residents
+            </li>
+            <li>
+              You will be entitled to benefits based on the Australian tax
+              system. The benefits may include a tax-free threshold (depending
+              on the duration of your stay with the financial year), tax
+              offsets, lower tax rates than a foreign resident
+            </li>
+          </ul>
+          <p>
             For tax return purposes, Australian students have to declare their
             income earned both in Australia and internationally. Slightly
             different rules apply to international students living in Australia
@@ -375,6 +368,18 @@ export function TaxExpertBookingForm() {
           </p>
         </CardContent>
       </Card>
+
+      <Alert className="shadow-sm">
+        <AlertTitle>Service Charge Reminder</AlertTitle>
+        <AlertDescription className="block">
+          Please note that the service you are want to book has a separate fee.
+          Before filling the form, review our service charges{" "}
+          <Link prefetch={false} href="/taxation/pricing" className="underline">
+            here
+          </Link>
+          .
+        </AlertDescription>
+      </Alert>
     </>
   );
 }

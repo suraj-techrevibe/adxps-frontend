@@ -108,7 +108,7 @@ export function TaxFilingForm() {
         }),
         lastName: formValues.lastName!,
         dateOfBirth: formValues.dateOfBirth
-          ? format(formValues.dateOfBirth, "yyyy-MM-dd")
+          ? format(formValues.dateOfBirth, "dd/MM/yyyy")
           : "",
         gender: formValues.gender!,
         address: formValues.address!,

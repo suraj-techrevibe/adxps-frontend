@@ -42,8 +42,7 @@ export function TaxFilingThirdForm() {
         const asset = await uploadAsset(formData);
         form.setValue("identificationDoc.asset", asset);
       }
-    } catch (error) {
-      console.log(error);
+    } catch {
       toast.error("Failed to upload identification document.");
     } finally {
       setIsIdentificationDocUploading(false);
@@ -60,8 +59,7 @@ export function TaxFilingThirdForm() {
         const asset = await uploadAsset(formData);
         form.setValue("paymentDoc.asset", asset);
       }
-    } catch (error) {
-      console.log(error);
+    } catch {
       toast.error("Failed to upload payment document.");
     } finally {
       setIsPaymentDocUploading(false);

@@ -54,8 +54,7 @@ export function ConsultAppointmentBookingForm() {
       await createConsultAppointmentBooking(values);
       toast.success("Book appointment successfully");
       form.reset();
-    } catch (error) {
-      console.log(error);
+    } catch {
       toast.error("Failed to book appointment");
     } finally {
       setIsFormSubmitting(false);

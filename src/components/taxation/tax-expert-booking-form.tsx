@@ -75,8 +75,7 @@ export function TaxExpertBookingForm() {
       toast.success("Form has been submitted successfully.");
       form.reset();
       setIsFormSubmitted(true);
-    } catch (error) {
-      console.log(error);
+    } catch {
       toast.error("Failed to book an expert.");
     } finally {
       setIsFormSubmitting(false);

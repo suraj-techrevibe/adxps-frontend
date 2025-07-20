@@ -173,8 +173,7 @@ export function TaxFilingForm() {
       form.reset();
       setActiveTab("first");
       setIsFormSubmitted(true);
-    } catch (error) {
-      console.log(error);
+    } catch {
       toast.error("Failed to file tax.");
     } finally {
       setIsFormSubmitting(false);

@@ -120,8 +120,7 @@ export function FlightBookingForm({
       form.reset();
       setActiveTab("first");
       setIsFormSubmitted(true);
-    } catch (error) {
-      console.log(error);
+    } catch {
       toast.error("Failed to complete flight booking.");
     } finally {
       setIsFormSubmitting(false);

@@ -65,8 +65,7 @@ export function ConsultInstructorBookingForm() {
       await createConsultInstructorBooking(payload);
       toast.success("Instructor booked successfully");
       form.reset();
-    } catch (error) {
-      console.log(error);
+    } catch {
       toast.error("Failed to book instructor");
     } finally {
       setIsFormSubmitting(false);

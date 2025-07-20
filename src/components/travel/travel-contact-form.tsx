@@ -69,8 +69,7 @@ export function TravelContactForm({ searchOptions }: TravelContactFormProps) {
       await submitTravelContact(values);
       toast.success("Submit general inquiry successfully");
       form.reset();
-    } catch (error) {
-      console.log(error);
+    } catch {
       toast.error("Failed to submit general inquiry");
     } finally {
       setIsFormSubmitting(false);

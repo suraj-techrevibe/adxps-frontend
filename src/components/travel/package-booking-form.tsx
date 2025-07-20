@@ -100,8 +100,7 @@ export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
       form.reset();
       setActiveTab("first");
       setIsFormSubmitted(true);
-    } catch (error) {
-      console.log(error);
+    } catch {
       toast.error("Failed to complete package booking.");
     } finally {
       setIsFormSubmitting(false);

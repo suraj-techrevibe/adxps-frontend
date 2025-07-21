@@ -2,13 +2,6 @@ import React from "react";
 import Link from "next/link";
 
 import {
-  Card,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
-import {
   Carousel,
   CarouselContent,
   CarouselItem,
@@ -16,10 +9,9 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
-import { getInitials } from "@/lib/get-initials";
 import { RevealWrapper } from "@/components/shared/reveal-wrapper";
 import { travelPackages } from "@/constants/travel/travel-packages";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { TravelPackageCard } from "@/components/travel/travel-package-card";
 
 export function TravelPackageSection() {
   return (
@@ -53,54 +45,12 @@ export function TravelPackageSection() {
         <Carousel className="w-full">
           <CarouselContent className="-ml-6">
             {travelPackages.map((option) => {
-              const searchParams = new URLSearchParams({
-                packageName: option.title,
-                duration: option.duration.toString(),
-                destinationLocation: option.location,
-              });
-
               return (
                 <CarouselItem
                   key={option.slug}
                   className="sm:basis-1/2 lg:basis-1/3 pl-6"
                 >
-                  <Card className="pt-0 gap-4">
-                    <Avatar className="w-full h-48 rounded-none rounded-t-xl">
-                      <AvatarImage src={option.cover} />
-                      <AvatarFallback className="rounded-none text-3xl font-bold bg-accent">
-                        {getInitials(option.title)}
-                      </AvatarFallback>
-                    </Avatar>
-
-                    <CardHeader>
-                      <CardTitle>{option.title}</CardTitle>
-                      <CardDescription>
-                        {option.pricing.length > 0 &&
-                          `$${option.pricing[0].price} onwards ⋅ `}
-                        {option.duration}
-                        &nbsp;days
-                      </CardDescription>
-                    </CardHeader>
-
-                    <CardFooter className="flex gap-2">
-                      <Link
-                        prefetch={false}
-                        href={`/travel/book-package?${searchParams.toString()}`}
-                        className="flex-1"
-                      >
-                        <Button className="w-full">Book now</Button>
-                      </Link>
-                      <Link
-                        prefetch={false}
-                        href={`/travel/packages/${option.slug}`}
-                        className="flex-1"
-                      >
-                        <Button variant="outline" className="w-full">
-                          View Details
-                        </Button>
-                      </Link>
-                    </CardFooter>
-                  </Card>
+                  <TravelPackageCard travelPackageInfo={option} />
                 </CarouselItem>
               );
             })}

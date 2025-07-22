@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Metadata } from "next";
+import { promises as fs } from "fs";
 
 import {
   Table,
@@ -20,8 +21,8 @@ import {
 } from "@/components/ui/accordion";
 import { Button } from "@/components/ui/button";
 import { getInitials } from "@/lib/get-initials";
+import { TravelPackage } from "@/types/travel";
 import { Separator } from "@/components/ui/separator";
-import { travelPackages } from "@/constants/travel/travel-packages";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 
@@ -35,9 +36,14 @@ export async function generateMetadata({
   params,
 }: PackageDetailPageProps): Promise<Metadata> {
   const { packageSlug } = await params;
-  const packageInfo = travelPackages.find(
-    (option) => option.slug === packageSlug
+
+  const file = await fs.readFile(
+    process.cwd() + "/src/data/travel-packages.json",
+    "utf8"
   );
+  const data: TravelPackage[] = JSON.parse(file);
+
+  const packageInfo = data.find((option) => option.slug === packageSlug);
 
   if (!packageInfo) {
     return {
@@ -65,9 +71,14 @@ export default async function PackageDetailPage({
   params,
 }: PackageDetailPageProps) {
   const { packageSlug } = await params;
-  const packageInfo = travelPackages.find(
-    (option) => option.slug === packageSlug
+
+  const file = await fs.readFile(
+    process.cwd() + "/src/data/travel-packages.json",
+    "utf8"
   );
+  const data: TravelPackage[] = JSON.parse(file);
+
+  const packageInfo = data.find((option) => option.slug === packageSlug);
 
   if (!packageInfo) {
     return (
@@ -178,9 +189,9 @@ export default async function PackageDetailPage({
         <TabsContent value="outline">
           {packageInfo.itineraries.length > 0 ? (
             <Accordion type="single" collapsible className="border-b">
-              {packageInfo.itineraries.map((itinerary) => {
+              {packageInfo.itineraries.map((itinerary, idx) => {
                 return (
-                  <AccordionItem key={itinerary.title} value={itinerary.title}>
+                  <AccordionItem key={idx} value={itinerary.title}>
                     <AccordionTrigger>
                       <div className="flex gap-1 text-base">
                         <p>Day {itinerary.day.toString().padStart(2, "0")} :</p>
@@ -189,10 +200,10 @@ export default async function PackageDetailPage({
                     </AccordionTrigger>
                     <AccordionContent>
                       <ul className="list-disc pl-4">
-                        {itinerary.list.map((item, i) => {
+                        {itinerary.activities.map((activity, i) => {
                           return (
                             <li key={i} className="text-base">
-                              {item}
+                              {activity}
                             </li>
                           );
                         })}

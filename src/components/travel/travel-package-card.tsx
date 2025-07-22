@@ -37,7 +37,9 @@ export function TravelPackageCard({
       </Avatar>
 
       <CardHeader>
-        <CardTitle>{travelPackageInfo.title}</CardTitle>
+        <CardTitle className="line-clamp-2">
+          {travelPackageInfo.title}
+        </CardTitle>
         <CardDescription className="line-clamp-2">
           {travelPackageInfo.subtitle}
         </CardDescription>

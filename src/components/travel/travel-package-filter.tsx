@@ -58,6 +58,7 @@ export function TravelPackageFilter({
 
     if (filters.duration[0])
       params.set("minDuration", filters.duration[0].toString());
+
     if (filters.duration[1])
       params.set("maxDuration", filters.duration[1].toString());
 

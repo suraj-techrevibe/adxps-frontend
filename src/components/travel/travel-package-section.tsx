@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { promises as fs } from "fs";
 
 import {
   Carousel,
@@ -8,12 +9,23 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@/components/ui/carousel";
+import { TravelPackage } from "@/types/travel";
 import { Button } from "@/components/ui/button";
 import { RevealWrapper } from "@/components/shared/reveal-wrapper";
-import { travelPackages } from "@/constants/travel/travel-packages";
 import { TravelPackageCard } from "@/components/travel/travel-package-card";
 
-export function TravelPackageSection() {
+export async function TravelPackageSection() {
+  const file = await fs.readFile(
+    process.cwd() + "/src/data/travel-packages.json",
+    "utf8"
+  );
+  const data: TravelPackage[] = JSON.parse(file);
+
+  const filteredTravelPackages = data
+    .filter((pkg) => pkg.isHighlighted)
+    .sort((a, b) => a.title.localeCompare(b.title))
+    .slice(0, 6);
+
   return (
     <section
       id="packages"
@@ -44,7 +56,7 @@ export function TravelPackageSection() {
       <RevealWrapper className="w-full">
         <Carousel className="w-full">
           <CarouselContent className="-ml-6">
-            {travelPackages.map((option) => {
+            {filteredTravelPackages.map((option) => {
               return (
                 <CarouselItem
                   key={option.slug}

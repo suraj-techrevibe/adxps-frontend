@@ -1,6 +1,6 @@
 import React from "react";
 import { promises as fs } from "fs";
-import { PackageOpenIcon, SlidersHorizontalIcon } from "lucide-react";
+import { CloudAlertIcon, PackageOpenIcon } from "lucide-react";
 
 import {
   parseSearchParamAsArray,
@@ -10,7 +10,6 @@ import { TravelPackage } from "@/types/travel";
 import { TravelPackageCard } from "@/components/travel/travel-package-card";
 import { TravelPackageFilter } from "@/components/travel/travel-package-filter";
 import { TravelPackagePagination } from "@/components/travel/travel-package-pagination";
-import { Button } from "@/components/ui/button";
 import { TravelPackageFilterSheet } from "@/components/travel/travel-package-filter-sheet";
 
 type TravelPackageListPageProps = {
@@ -68,6 +67,22 @@ export default async function TravelPackageListPage({
       .sort((a, b) => a.title.localeCompare(b.title));
   } catch {
     hasError = true;
+  }
+
+  if (hasError) {
+    return (
+      <div className="flex flex-col gap-2 items-center justify-center py-8">
+        <CloudAlertIcon className="size-10" />
+
+        <div className="text-center">
+          <h3 className="font-bold text-xl">Failed to load</h3>
+          <p className="text-sm text-muted-foreground max-w-md">
+            We encountered a problem while showing travel packages. Please try
+            again later.
+          </p>
+        </div>
+      </div>
+    );
   }
 
   const totalPages = Math.ceil(filteredTravelPackages.length / limit);

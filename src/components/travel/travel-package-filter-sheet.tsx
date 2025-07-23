@@ -7,7 +7,6 @@ import { SlidersHorizontalIcon } from "lucide-react";
 import {
   Sheet,
   SheetContent,
-  SheetDescription,
   SheetFooter,
   SheetHeader,
   SheetTitle,
@@ -17,7 +16,6 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { SliderWithLabel } from "@/components/ui/slider-with-label";
-import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { allCountries } from "@/constants/travel/travel-country-options";
 
 type TravelPackageFilterProps = {

@@ -30,7 +30,7 @@ export async function TravelPackageSection() {
       .filter((pkg) => pkg.isHighlighted)
       .sort((a, b) => a.title.localeCompare(b.title))
       .slice(0, 6);
-  } catch (error) {
+  } catch {
     hasError = true;
   }
 

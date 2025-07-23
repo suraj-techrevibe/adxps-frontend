@@ -1,6 +1,11 @@
 import React from "react";
 import { promises as fs } from "fs";
+import { PackageOpenIcon } from "lucide-react";
 
+import {
+  parseSearchParamAsArray,
+  parseSearchParamAsString,
+} from "@/lib/parse-search-param";
 import { TravelPackage } from "@/types/travel";
 import { TravelPackageCard } from "@/components/travel/travel-package-card";
 import { TravelPackageFilter } from "@/components/travel/travel-package-filter";
@@ -8,11 +13,11 @@ import { TravelPackagePagination } from "@/components/travel/travel-package-pagi
 
 type TravelPackageListPageProps = {
   searchParams: Promise<{
-    country?: string;
-    minDuration?: string;
-    maxDuration?: string;
-    page?: string;
-    limit?: string;
+    country?: string | string[];
+    minDuration?: string | string[];
+    maxDuration?: string | string[];
+    page?: string | string[];
+    limit?: string | string[];
   }>;
 };
 
@@ -21,44 +26,49 @@ export default async function TravelPackageListPage({
 }: TravelPackageListPageProps) {
   const resolvedSearchParams = await searchParams;
 
-  const selectedCountries = resolvedSearchParams.country
-    ? resolvedSearchParams.country.split(",").map((c) => c.trim().toLowerCase())
-    : [];
-  const minDuration = resolvedSearchParams.minDuration
-    ? parseInt(resolvedSearchParams.minDuration)
-    : 1;
-  const maxDuration = resolvedSearchParams.maxDuration
-    ? parseInt(resolvedSearchParams.maxDuration)
-    : 30;
-  const page = resolvedSearchParams.page
-    ? parseInt(resolvedSearchParams.page)
-    : 1;
-  const limit = resolvedSearchParams.limit
-    ? parseInt(resolvedSearchParams.limit)
-    : 6;
-
-  const file = await fs.readFile(
-    process.cwd() + "/src/data/travel-packages.json",
-    "utf8"
+  const selectedCountries = parseSearchParamAsArray(
+    resolvedSearchParams.country
   );
-  const data: TravelPackage[] = JSON.parse(file);
+  const minDuration = parseInt(
+    parseSearchParamAsString(resolvedSearchParams.minDuration, "1")
+  );
+  const maxDuration = parseInt(
+    parseSearchParamAsString(resolvedSearchParams.maxDuration, "30")
+  );
+  const page = parseInt(
+    parseSearchParamAsString(resolvedSearchParams.page, "1")
+  );
+  const limit = parseInt(
+    parseSearchParamAsString(resolvedSearchParams.limit, "6")
+  );
 
-  const filteredTravelPackages = data
-    .filter((pkg) => {
-      const location = pkg.location.toLowerCase();
-      const matchesCountry =
-        selectedCountries.length === 0 ||
-        selectedCountries.some((c) => location.includes(c));
-      const matchesDuration =
-        pkg.duration >= minDuration && pkg.duration <= maxDuration;
+  let filteredTravelPackages: TravelPackage[] = [];
+  let hasError = false;
 
-      return matchesCountry && matchesDuration;
-    })
-    .sort((a, b) => a.title.localeCompare(b.title));
+  try {
+    const file = await fs.readFile(
+      process.cwd() + "/src/data/travel-packages.json",
+      "utf8"
+    );
+    const data: TravelPackage[] = JSON.parse(file);
 
-  const totalTravelPackages = filteredTravelPackages.length;
-  const totalPages = Math.ceil(totalTravelPackages / limit);
+    filteredTravelPackages = data
+      .filter((pkg) => {
+        const location = pkg.location.toLowerCase();
+        const matchesCountry =
+          selectedCountries.length === 0 ||
+          selectedCountries.some((c) => location.includes(c));
+        const matchesDuration =
+          pkg.duration >= minDuration && pkg.duration <= maxDuration;
 
+        return matchesCountry && matchesDuration;
+      })
+      .sort((a, b) => a.title.localeCompare(b.title));
+  } catch {
+    hasError = true;
+  }
+
+  const totalPages = Math.ceil(filteredTravelPackages.length / limit);
   const paginatedTravelPackages = filteredTravelPackages.slice(
     (page - 1) * limit,
     page * limit
@@ -81,26 +91,41 @@ export default async function TravelPackageListPage({
               Travel Packages
             </h2>
             <p className="text-sm text-muted-foreground">
-              ({totalTravelPackages} results found)
+              ({filteredTravelPackages.length} results found)
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {paginatedTravelPackages.map((option) => {
-              return (
-                <TravelPackageCard
-                  key={option.slug}
-                  travelPackageInfo={option}
-                />
-              );
-            })}
-          </div>
+          {filteredTravelPackages.length === 0 ? (
+            <div className="flex flex-col gap-2 items-center justify-center py-12">
+              <PackageOpenIcon className="size-12" />
 
-          <TravelPackagePagination
-            page={page}
-            totalPages={totalPages}
-            searchParams={resolvedSearchParams}
-          />
+              <div className="text-center">
+                <h3 className="font-bold text-xl">No Packages Found</h3>
+                <p className="text-sm text-muted-foreground">
+                  Try adjusting your filters to see more results
+                </p>
+              </div>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {paginatedTravelPackages.map((option) => {
+                return (
+                  <TravelPackageCard
+                    key={option.slug}
+                    travelPackageInfo={option}
+                  />
+                );
+              })}
+            </div>
+          )}
+
+          {totalPages > 1 && (
+            <TravelPackagePagination
+              page={page}
+              totalPages={totalPages}
+              searchParams={resolvedSearchParams}
+            />
+          )}
         </div>
       </div>
     </main>

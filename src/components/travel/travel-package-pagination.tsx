@@ -3,7 +3,6 @@ import React from "react";
 import {
   Pagination,
   PaginationContent,
-  PaginationEllipsis,
   PaginationItem,
   PaginationLink,
   PaginationNext,
@@ -14,11 +13,11 @@ type TravelPackagePaginationProps = {
   page: number;
   totalPages: number;
   searchParams: {
-    country?: string;
-    minDuration?: string;
-    maxDuration?: string;
-    page?: string;
-    limit?: string;
+    country?: string | string[];
+    minDuration?: string | string[];
+    maxDuration?: string | string[];
+    page?: string | string[];
+    limit?: string | string[];
   };
 };
 
@@ -28,8 +27,17 @@ export function TravelPackagePagination({
   searchParams,
 }: TravelPackagePaginationProps) {
   function buildPageHref(newPage: number) {
-    const params = new URLSearchParams(searchParams);
+    const params = new URLSearchParams();
+
+    Object.entries(searchParams).forEach(([key, value]) => {
+      if (Array.isArray(value)) {
+        value.forEach((v) => params.append(key, v));
+      } else if (typeof value === "string") {
+        params.set(key, value);
+      }
+    });
     params.set("page", newPage.toString());
+
     const queryString = params.toString();
     return `/travel/packages${queryString ? `?${queryString}` : ""}`;
   }

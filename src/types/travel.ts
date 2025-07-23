@@ -156,4 +156,5 @@ export type TravelHotFlightDeal = {
   price: number;
   ticketCategory: string;
   travelType: string;
+  cover: string;
 };

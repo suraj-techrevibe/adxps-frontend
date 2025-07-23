@@ -13,6 +13,8 @@ export const travelHotFlightDeals: TravelHotFlightDeal[] = [
     price: 2100,
     ticketCategory: TicketCategoryEnum.ECONOMY,
     travelType: TravelTypeEnum.RETURN,
+    cover:
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNlAeWQPa257OyEiRKspv3PwbNfGLdHzQmuoJW",
   },
   {
     id: "2",
@@ -22,6 +24,8 @@ export const travelHotFlightDeals: TravelHotFlightDeal[] = [
     price: 2100,
     ticketCategory: TicketCategoryEnum.ECONOMY,
     travelType: TravelTypeEnum.RETURN,
+    cover:
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNwpt9cULAy2EfkN0X8qcPHnd14VzGepYSFLht",
   },
   {
     id: "3",
@@ -31,6 +35,8 @@ export const travelHotFlightDeals: TravelHotFlightDeal[] = [
     price: 600,
     ticketCategory: TicketCategoryEnum.ECONOMY,
     travelType: TravelTypeEnum.RETURN,
+    cover:
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNIjw7aToyR87ZeUV1n3a0QqkAs2XBYhPfrLxH",
   },
   {
     id: "4",
@@ -40,6 +46,8 @@ export const travelHotFlightDeals: TravelHotFlightDeal[] = [
     price: 800,
     ticketCategory: TicketCategoryEnum.ECONOMY,
     travelType: TravelTypeEnum.RETURN,
+    cover:
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNnpY7oZAdWE5botg386TuMpDnq4RSdw0xzfXZ",
   },
   {
     id: "5",
@@ -49,6 +57,8 @@ export const travelHotFlightDeals: TravelHotFlightDeal[] = [
     price: 1500,
     ticketCategory: TicketCategoryEnum.ECONOMY,
     travelType: TravelTypeEnum.RETURN,
+    cover:
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNCUgUuUI9MmkE7pJoV0dWzayZvCGhKLsUtDbP",
   },
   {
     id: "6",
@@ -58,5 +68,7 @@ export const travelHotFlightDeals: TravelHotFlightDeal[] = [
     price: 2900,
     ticketCategory: TicketCategoryEnum.ECONOMY,
     travelType: TravelTypeEnum.RETURN,
+    cover:
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNwpMbcrLAy2EfkN0X8qcPHnd14VzGepYSFLht",
   },
 ];

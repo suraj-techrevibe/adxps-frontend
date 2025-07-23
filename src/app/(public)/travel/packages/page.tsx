@@ -65,7 +65,8 @@ export default async function TravelPackageListPage({
         return matchesCountry && matchesDuration;
       })
       .sort((a, b) => a.title.localeCompare(b.title));
-  } catch {
+  } catch (error) {
+    console.log(error);
     hasError = true;
   }
 

@@ -60,7 +60,8 @@ export default async function PackageDetailPage({
       "utf8"
     );
     travelPackages = JSON.parse(file);
-  } catch {
+  } catch (error) {
+    console.log(error);
     hasError = true;
   }
 

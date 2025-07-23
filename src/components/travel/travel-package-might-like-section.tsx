@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 import { PackageOpenIcon } from "lucide-react";
 
 import {
@@ -9,27 +10,16 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { TravelPackage } from "@/types/travel";
+import { Button } from "@/components/ui/button";
 import { TravelPackageCard } from "@/components/travel/travel-package-card";
-import Link from "next/link";
-import { Button } from "../ui/button";
 
 type TravelPackageMightLikeSectionProps = {
-  relatedPackageSlugs: string[];
-  travelPackages: TravelPackage[];
+  relatedTravelPackages: TravelPackage[];
 };
 
 export function TravelPackageMightLikeSection({
-  relatedPackageSlugs,
-  travelPackages,
+  relatedTravelPackages,
 }: TravelPackageMightLikeSectionProps) {
-  const relatedTravelPackages = travelPackages
-    .filter((pkg) => relatedPackageSlugs.includes(pkg.slug))
-    .sort(
-      (a, b) =>
-        relatedPackageSlugs.indexOf(a.slug) -
-        relatedPackageSlugs.indexOf(b.slug)
-    );
-
   return (
     <section className="py-12 flex flex-col gap-6 md:gap-12 items-center">
       <div className="text-center max-w-2xl space-y-1">

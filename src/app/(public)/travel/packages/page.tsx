@@ -1,12 +1,11 @@
 import React from "react";
-import { promises as fs } from "fs";
-import { CloudAlertIcon, PackageOpenIcon } from "lucide-react";
+import { PackageOpenIcon } from "lucide-react";
 
 import {
   parseSearchParamAsArray,
   parseSearchParamAsString,
 } from "@/lib/parse-search-param";
-import { TravelPackage } from "@/types/travel";
+import travelPackages from "@/data/travel-packages.json";
 import { TravelPackageCard } from "@/components/travel/travel-package-card";
 import { TravelPackageFilter } from "@/components/travel/travel-package-filter";
 import { TravelPackagePagination } from "@/components/travel/travel-package-pagination";
@@ -43,48 +42,18 @@ export default async function TravelPackageListPage({
     parseSearchParamAsString(resolvedSearchParams.limit, "6")
   );
 
-  let filteredTravelPackages: TravelPackage[] = [];
-  let hasError = false;
+  const filteredTravelPackages = travelPackages
+    .filter((pkg) => {
+      const location = pkg.location.toLowerCase();
+      const matchesCountry =
+        selectedCountries.length === 0 ||
+        selectedCountries.some((c) => location.includes(c));
+      const matchesDuration =
+        pkg.duration >= minDuration && pkg.duration <= maxDuration;
 
-  try {
-    const file = await fs.readFile(
-      process.cwd() + "/src/data/travel-packages.json",
-      "utf8"
-    );
-    const data: TravelPackage[] = JSON.parse(file);
-
-    filteredTravelPackages = data
-      .filter((pkg) => {
-        const location = pkg.location.toLowerCase();
-        const matchesCountry =
-          selectedCountries.length === 0 ||
-          selectedCountries.some((c) => location.includes(c));
-        const matchesDuration =
-          pkg.duration >= minDuration && pkg.duration <= maxDuration;
-
-        return matchesCountry && matchesDuration;
-      })
-      .sort((a, b) => a.title.localeCompare(b.title));
-  } catch (error) {
-    console.log(error);
-    hasError = true;
-  }
-
-  if (hasError) {
-    return (
-      <div className="flex flex-col gap-2 items-center justify-center py-8">
-        <CloudAlertIcon className="size-10" />
-
-        <div className="text-center">
-          <h3 className="font-bold text-xl">Failed to load</h3>
-          <p className="text-sm text-muted-foreground max-w-md">
-            We encountered a problem while showing travel packages. Please try
-            again later.
-          </p>
-        </div>
-      </div>
-    );
-  }
+      return matchesCountry && matchesDuration;
+    })
+    .sort((a, b) => a.title.localeCompare(b.title));
 
   const totalPages = Math.ceil(filteredTravelPackages.length / limit);
   const paginatedTravelPackages = filteredTravelPackages.slice(

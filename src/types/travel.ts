@@ -138,7 +138,7 @@ export type TravelPackage = {
   notes: string[];
   visaRequirements: string[];
   isHighlighted: boolean;
-  relatedPackages: [];
+  relatedPackages: string[];
 };
 
 export type TravelAirportOption = {

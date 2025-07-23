@@ -1,6 +1,6 @@
 import React from "react";
 import { promises as fs } from "fs";
-import { PackageOpenIcon } from "lucide-react";
+import { PackageOpenIcon, SlidersHorizontalIcon } from "lucide-react";
 
 import {
   parseSearchParamAsArray,
@@ -10,6 +10,8 @@ import { TravelPackage } from "@/types/travel";
 import { TravelPackageCard } from "@/components/travel/travel-package-card";
 import { TravelPackageFilter } from "@/components/travel/travel-package-filter";
 import { TravelPackagePagination } from "@/components/travel/travel-package-pagination";
+import { Button } from "@/components/ui/button";
+import { TravelPackageFilterSheet } from "@/components/travel/travel-package-filter-sheet";
 
 type TravelPackageListPageProps = {
   searchParams: Promise<{
@@ -77,7 +79,7 @@ export default async function TravelPackageListPage({
   return (
     <main className="w-full max-w-[80rem] mx-auto">
       <div className="px-6 py-12 grid grid-cols-1 lg:grid-cols-4 gap-6">
-        <div className="lg:col-span-1">
+        <div className="hidden lg:block lg:col-span-1">
           <TravelPackageFilter
             selectedCountries={selectedCountries}
             minDuration={minDuration}
@@ -86,13 +88,21 @@ export default async function TravelPackageListPage({
         </div>
 
         <div className="lg:col-span-3 space-y-4">
-          <div>
-            <h2 className="scroll-m-20 text-2xl font-bold tracking-tight">
-              Travel Packages
-            </h2>
-            <p className="text-sm text-muted-foreground">
-              ({filteredTravelPackages.length} results found)
-            </p>
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <h2 className="scroll-m-20 text-2xl font-bold tracking-tight">
+                Travel Packages
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                ({filteredTravelPackages.length} results found)
+              </p>
+            </div>
+
+            <TravelPackageFilterSheet
+              selectedCountries={selectedCountries}
+              minDuration={minDuration}
+              maxDuration={maxDuration}
+            />
           </div>
 
           {filteredTravelPackages.length === 0 ? (

@@ -8,15 +8,7 @@ import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
 import { SliderWithLabel } from "@/components/ui/slider-with-label";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
-
-const allCountries = [
-  "nepal",
-  "bhutan",
-  "india",
-  "china",
-  "indonesia",
-  "thailand",
-];
+import { allCountries } from "@/constants/travel/travel-country-options";
 
 type TravelPackageFilterProps = {
   selectedCountries: string[];
@@ -74,63 +66,61 @@ export function TravelPackageFilter({
   }
 
   return (
-    <form>
-      <Card>
-        <CardContent className="space-y-2">
-          <h2 className="text-xl font-bold">Filters</h2>
+    <Card>
+      <CardContent className="space-y-2">
+        <h2 className="text-xl font-bold">Filters</h2>
 
-          <div className="space-y-6">
-            <div className="space-y-2">
-              <p className="text-base font-semibold">Country</p>
-              <div className="flex flex-col gap-3">
-                {allCountries.map((option) => {
-                  return (
-                    <div key={option} className="flex items-center gap-2">
-                      <Checkbox
-                        checked={filters.countries.has(option)}
-                        onCheckedChange={() => handleChangeCountry(option)}
-                      />
-                      <Label htmlFor={option} className="capitalize">
-                        {option}
-                      </Label>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-
-            <div className="space-y-2">
-              <p className="text-base font-semibold">Duration</p>
-              <SliderWithLabel
-                step={1}
-                max={30}
-                min={1}
-                className="pt-7"
-                value={filters.duration}
-                onValueChange={handleChangeDuration}
-              />
+        <div className="space-y-6">
+          <div className="space-y-2">
+            <p className="text-base font-semibold">Country</p>
+            <div className="flex flex-col gap-3">
+              {allCountries.map((option) => {
+                return (
+                  <div key={option} className="flex items-center gap-2">
+                    <Checkbox
+                      checked={filters.countries.has(option)}
+                      onCheckedChange={() => handleChangeCountry(option)}
+                    />
+                    <Label htmlFor={option} className="capitalize">
+                      {option}
+                    </Label>
+                  </div>
+                );
+              })}
             </div>
           </div>
-        </CardContent>
-        <CardFooter className="flex flex-col gap-2">
-          <Button
-            type="button"
-            variant="default"
-            className="w-full"
-            onClick={handleSearchPackages}
-          >
-            Search
-          </Button>
-          <Button
-            type="button"
-            variant="outline"
-            className="w-full"
-            onClick={handleClearFilters}
-          >
-            Clear filters
-          </Button>
-        </CardFooter>
-      </Card>
-    </form>
+
+          <div className="space-y-2">
+            <p className="text-base font-semibold">Duration</p>
+            <SliderWithLabel
+              step={1}
+              max={30}
+              min={1}
+              className="pt-7"
+              value={filters.duration}
+              onValueChange={handleChangeDuration}
+            />
+          </div>
+        </div>
+      </CardContent>
+      <CardFooter className="flex flex-col gap-2">
+        <Button
+          type="button"
+          variant="default"
+          className="w-full"
+          onClick={handleSearchPackages}
+        >
+          Search
+        </Button>
+        <Button
+          type="button"
+          variant="outline"
+          className="w-full"
+          onClick={handleClearFilters}
+        >
+          Clear filters
+        </Button>
+      </CardFooter>
+    </Card>
   );
 }

@@ -30,7 +30,10 @@ export function TravelPackageCard({
   return (
     <Card className="pt-0 gap-4">
       <Avatar className="w-full h-48 rounded-none rounded-t-xl">
-        <AvatarImage src={travelPackageInfo.cover} />
+        <AvatarImage
+          src={travelPackageInfo.cover}
+          className="object-cover object-center w-full h-full"
+        />
         <AvatarFallback className="rounded-none text-3xl font-bold bg-accent">
           {getInitials(travelPackageInfo.title)}
         </AvatarFallback>

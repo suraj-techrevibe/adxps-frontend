@@ -107,7 +107,7 @@ export type TravelContactSubmitPayload = {
   notes: string;
 };
 
-export type Itinerary = {
+export type TravelPackageItinerary = {
   day: number;
   title: string;
   activities: string[];
@@ -128,7 +128,7 @@ export type TravelPackage = {
   duration: number;
   cover: string;
   overview: string[];
-  itineraries: Itinerary[];
+  itineraries: TravelPackageItinerary[];
   includedServices: string[];
   excludedServices: string[];
   galleryImages: string[];
@@ -138,6 +138,7 @@ export type TravelPackage = {
   notes: string[];
   visaRequirements: string[];
   isHighlighted: boolean;
+  relatedPackages: [];
 };
 
 export type TravelAirportOption = {

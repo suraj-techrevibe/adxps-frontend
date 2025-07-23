@@ -135,7 +135,12 @@
       "Bank statement with 4 month’s transaction depicting the balance of USD 2000 equivalent in Npr.",
       "Air tickets & Hotel voucher (we will make avail of it)"
     ],
-    "isHighlighted": true
+    "isHighlighted": true,
+    "relatedPackages": [
+      "bali-essence-a-4-day-discovery",
+      "himalayan-heights-a-6-day-heli-safari-over-nepal",
+      "bali-uncovered-5-days-of-magic"
+    ]
   },
 
   {
@@ -258,7 +263,12 @@
       "Bank statement with 4 month’s transaction depicting the balance of USD 2000 equivalent",
       "Air tickets & Hotel voucher (we will make avail of it)"
     ],
-    "isHighlighted": false
+    "isHighlighted": false,
+    "relatedPackages": [
+      "bali-for-a-week-the-ultimate-travel-experience",
+      "15-days-in-ladakh-discover-the-beauty-of-the-himalayas",
+      "bali-uncovered-5-days-of-magic"
+    ]
   },
 
   {
@@ -400,7 +410,12 @@
       "Bank statement with 4 month’s transaction depicting the balance of USD 2000 equivalent",
       "Air tickets & Hotel voucher (we will make avail of it)"
     ],
-    "isHighlighted": false
+    "isHighlighted": false,
+    "relatedPackages": [
+      "bali-for-a-week-the-ultimate-travel-experience",
+      "bali-essence-a-4-day-discovery",
+      "nepals-silent-sanctuaries-a-9-day-buddhist-retreat-and-pilgrimage"
+    ]
   },
 
   {
@@ -553,7 +568,12 @@
     "terms": [],
     "notes": [],
     "visaRequirements": [],
-    "isHighlighted": true
+    "isHighlighted": true,
+    "relatedPackages": [
+      "15-days-in-ladakh-discover-the-beauty-of-the-himalayas",
+      "tibet-a-16-day-journey-to-the-roof-of-the-world",
+      "nepals-silent-sanctuaries-a-9-day-buddhist-retreat-and-pilgrimage"
+    ]
   },
 
   {
@@ -660,7 +680,12 @@
     "notes": [],
     "terms": [],
     "visaRequirements": [],
-    "isHighlighted": true
+    "isHighlighted": true,
+    "relatedPackages": [
+      "15-days-in-ladakh-discover-the-beauty-of-the-himalayas",
+      "essence-of-north-india-a-16-day-cultural-odyssey",
+      "nepals-silent-sanctuaries-a-9-day-buddhist-retreat-and-pilgrimage"
+    ]
   },
 
   {
@@ -848,7 +873,12 @@
     "notes": [],
     "terms": [],
     "visaRequirements": [],
-    "isHighlighted": false
+    "isHighlighted": false,
+    "relatedPackages": [
+      "8-day-journey-through-indias-golden-triangle",
+      "essence-of-north-india-a-16-day-cultural-odyssey",
+      "nepals-silent-sanctuaries-a-9-day-buddhist-retreat-and-pilgrimage"
+    ]
   },
 
   {
@@ -1040,7 +1070,12 @@
     "notes": [],
     "terms": [],
     "visaRequirements": [],
-    "isHighlighted": false
+    "isHighlighted": false,
+    "relatedPackages": [
+      "8-day-journey-through-indias-golden-triangle",
+      "15-days-in-ladakh-discover-the-beauty-of-the-himalayas",
+      "nepals-silent-sanctuaries-a-9-day-buddhist-retreat-and-pilgrimage"
+    ]
   },
 
   {
@@ -1255,7 +1290,12 @@
     "notes": [],
     "terms": [],
     "visaRequirements": [],
-    "isHighlighted": true
+    "isHighlighted": true,
+    "relatedPackages": [
+      "kailash-and-manasarovar-a-14-day-expedition-in-tibet",
+      "bhutan-unveiled-an-11-day-journey-through-the-himalayas",
+      "nepals-silent-sanctuaries-a-9-day-buddhist-retreat-and-pilgrimage"
+    ]
   },
 
   {
@@ -1449,7 +1489,12 @@
     "notes": [],
     "terms": [],
     "visaRequirements": [],
-    "isHighlighted": false
+    "isHighlighted": false,
+    "relatedPackages": [
+      "tibet-a-16-day-journey-to-the-roof-of-the-world",
+      "15-days-in-ladakh-discover-the-beauty-of-the-himalayas",
+      "nepals-silent-sanctuaries-a-9-day-buddhist-retreat-and-pilgrimage"
+    ]
   },
 
   {
@@ -1458,7 +1503,7 @@
     "subtitle":
       "A journey through the windswept valleys of Upper Mustang, where monasteries echo with chants and myths live on in red cliffs and prayer walls.",
     "location": "Mustang, Nepal",
-    "cover": "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRN5Q9qxztShQ4L7GsX68zp2AEKbHBniPlVfxu1",
+    "cover": "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNxjIuF3RlG5zfw0PSrhmg9ci4V3HTLsCnM1Fo",
     "duration": 17,
     "overview": [
       "The Mustang trek is a journey into one of Nepal’s most remote and mystifying regions—the hidden valleys of Upper Mustang, tucked between Tibet and the high Himalayas. This isolated kingdom, distinct from anywhere else in the world, offers a rare glimpse into a culture and landscape that has remained remarkably untouched for centuries.",
@@ -1683,7 +1728,12 @@
     "notes": [],
     "terms": [],
     "visaRequirements": [],
-    "isHighlighted": true
+    "isHighlighted": true,
+    "relatedPackages": [
+      "high-trails-of-dolpo-15-days-across-nepals-wild-frontier",
+      "gosaikunda-lake-trek-an-11-day-alpine-adventure",
+      "manaslu-circuit-trek-epic-23-day-himalayan-adventure"
+    ]
   },
 
   {
@@ -1889,7 +1939,12 @@
     "notes": [],
     "terms": [],
     "visaRequirements": [],
-    "isHighlighted": false
+    "isHighlighted": false,
+    "relatedPackages": [
+      "manaslu-circuit-trek-epic-23-day-himalayan-adventure",
+      "gosaikunda-lake-trek-an-11-day-alpine-adventure",
+      "mystical-mustang-17-day-trek-to-the-lost-kingdom"
+    ]
   },
 
   {
@@ -2047,7 +2102,12 @@
     "notes": [],
     "terms": [],
     "visaRequirements": [],
-    "isHighlighted": false
+    "isHighlighted": false,
+    "relatedPackages": [
+      "manaslu-circuit-trek-epic-23-day-himalayan-adventure",
+      "mystical-mustang-17-day-trek-to-the-lost-kingdom",
+      "high-trails-of-dolpo-15-days-across-nepals-wild-frontier"
+    ]
   },
 
   {
@@ -2159,7 +2219,12 @@
     "notes": [],
     "terms": [],
     "visaRequirements": [],
-    "isHighlighted": false
+    "isHighlighted": false,
+    "relatedPackages": [
+      "journey-to-annapurna-the-classic-16-day-trek",
+      "mystical-mustang-17-day-trek-to-the-lost-kingdom",
+      "everest-base-camp-trek-a-15-day-himalayan-odyssey"
+    ]
   },
 
   {
@@ -2295,7 +2360,12 @@
     "notes": [],
     "terms": [],
     "visaRequirements": [],
-    "isHighlighted": false
+    "isHighlighted": false,
+    "relatedPackages": [
+      "gosaikunda-lake-trek-an-11-day-alpine-adventure",
+      "mystical-mustang-17-day-trek-to-the-lost-kingdom",
+      "nepal-in-depth-15-days-of-discovery-from-peaks-to-pagodas"
+    ]
   },
 
   {
@@ -2497,7 +2567,12 @@
     "notes": [],
     "terms": [],
     "visaRequirements": [],
-    "isHighlighted": false
+    "isHighlighted": false,
+    "relatedPackages": [
+      "nepals-silent-sanctuaries-a-9-day-buddhist-retreat-and-pilgrimage",
+      "journey-to-annapurna-the-classic-16-day-trek",
+      "mystical-mustang-17-day-trek-to-the-lost-kingdom"
+    ]
   },
 
   {
@@ -2691,7 +2766,12 @@
     "notes": [],
     "terms": [],
     "visaRequirements": [],
-    "isHighlighted": true
+    "isHighlighted": true,
+    "relatedPackages": [
+      "journey-to-annapurna-the-classic-16-day-trek",
+      "himalayan-heights-a-6-day-heli-safari-over-nepal",
+      "nepal-in-depth-15-days-of-discovery-from-peaks-to-pagodas"
+    ]
   },
 
   {
@@ -2894,7 +2974,12 @@
     "notes": [],
     "terms": [],
     "visaRequirements": [],
-    "isHighlighted": false
+    "isHighlighted": false,
+    "relatedPackages": [
+      "himalayan-heights-a-6-day-heli-safari-over-nepal",
+      "mystical-mustang-17-day-trek-to-the-lost-kingdom",
+      "everest-base-camp-trek-a-15-day-himalayan-odyssey"
+    ]
   },
 
    {
@@ -3170,6 +3255,11 @@
     "notes": [],
     "terms": [],
     "visaRequirements": [],
-    "isHighlighted": false
+    "isHighlighted": false,
+    "relatedPackages": [
+      "gosaikunda-lake-trek-an-11-day-alpine-adventure",
+      "journey-to-annapurna-the-classic-16-day-trek",
+      "everest-base-camp-trek-a-15-day-himalayan-odyssey"
+    ]
   }
 ]

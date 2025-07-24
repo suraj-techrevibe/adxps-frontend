@@ -40,9 +40,12 @@ export async function TravelPackageSection() {
           </RevealWrapper>
         </div>
 
-        <RevealWrapper>
-          <Link prefetch={false} href="/travel/packages" className="mt-1">
-            <Button variant="outline">Explore more</Button>
+        <RevealWrapper className="flex items-center justify-center gap-2">
+          <Link prefetch={false} href="/travel/packages">
+            <Button variant="default">Explore more</Button>
+          </Link>
+          <Link prefetch={false} href="/travel/book-package?custom=true">
+            <Button variant="outline">Customize package</Button>
           </Link>
         </RevealWrapper>
       </div>

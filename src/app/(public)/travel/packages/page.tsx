@@ -1,10 +1,12 @@
 import React from "react";
+import Link from "next/link";
 import { PackageOpenIcon } from "lucide-react";
 
 import {
   parseSearchParamAsArray,
   parseSearchParamAsString,
 } from "@/lib/parse-search-param";
+import { Button } from "@/components/ui/button";
 import travelPackages from "@/data/travel-packages.json";
 import { TravelPackageCard } from "@/components/travel/travel-package-card";
 import { TravelPackageFilter } from "@/components/travel/travel-package-filter";
@@ -91,15 +93,21 @@ export default async function TravelPackageListPage({
           </div>
 
           {filteredTravelPackages.length === 0 ? (
-            <div className="flex flex-col gap-2 items-center justify-center py-12">
+            <div className="flex flex-col gap-3 items-center justify-center py-12">
               <PackageOpenIcon className="size-12" />
 
               <div className="text-center">
                 <h3 className="font-bold text-xl">No Packages Found</h3>
-                <p className="text-sm text-muted-foreground">
-                  Try adjusting your filters to see more results
+                <p className="text-sm text-muted-foreground max-w-xl">
+                  Try adjusting your filters to explore more options, or take
+                  control and customize a travel package tailored specifically
+                  to your preferences.
                 </p>
               </div>
+
+              <Link prefetch={false} href="/travel/book-package?custom=true">
+                <Button variant="outline">Customize package</Button>
+              </Link>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

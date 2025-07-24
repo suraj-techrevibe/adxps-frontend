@@ -191,9 +191,10 @@ export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
 
         <div className="flex flex-col gap-1">
           <p className="text-sm text-muted-foreground">
-            Your package booking has been successfully submitted. You&apos;ve
-            made a key move toward ensuring a smooth travel experience. Thank
-            you for choosing us for your travel planning.
+            Your package booking has been successfully submitted. Thank you for
+            choosing us to plan your journey. One of our travel agents will
+            review your details and get back to you shortly to customize your
+            itinerary to suit your preferences.
           </p>
           <p className="text-sm text-muted-foreground">
             Please check your email for a confirmation receipt and other steps.

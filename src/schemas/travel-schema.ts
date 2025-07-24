@@ -51,6 +51,34 @@ export const travelStarterFormSchema = z
 
 export type TravelStarterFormValues = z.infer<typeof travelStarterFormSchema>;
 
+export const travelPassengerFormSchema = z.object({
+  adults: z
+    .object({
+      fullName: z.string().nonempty({
+        message: "Please enter full name.",
+      }),
+    })
+    .array(),
+  children: z.array(
+    z.object({
+      fullName: z.string().nonempty({
+        message: "Please enter full name.",
+      }),
+    })
+  ),
+  infants: z.array(
+    z.object({
+      fullName: z.string().nonempty({
+        message: "Please enter full name.",
+      }),
+    })
+  ),
+});
+
+export type TravelPassengerFormValues = z.infer<
+  typeof travelPassengerFormSchema
+>;
+
 export const travelFlightSegmentFormSchema = z
   .object({
     ticketCategory: z.string().nonempty({
@@ -63,29 +91,7 @@ export const travelFlightSegmentFormSchema = z
       message: "Please select a location.",
     }),
     departureDate: z.date().nullable(),
-    passengers: z.object({
-      adults: z
-        .object({
-          fullName: z.string().nonempty({
-            message: "Please enter full name.",
-          }),
-        })
-        .array(),
-      children: z
-        .object({
-          fullName: z.string().nonempty({
-            message: "Please enter full name.",
-          }),
-        })
-        .array(),
-      infants: z
-        .object({
-          fullName: z.string().nonempty({
-            message: "Please enter full name.",
-          }),
-        })
-        .array(),
-    }),
+    passengers: travelPassengerFormSchema,
   })
   .superRefine((values, ctx) => {
     if (values.departureLocation === values.destinationLocation) {
@@ -233,29 +239,7 @@ export const travelPackageBookingFormSchema = z
         message: "Please enter at least one location.",
       }),
     departureDate: z.date().nullable(),
-    passengers: z.object({
-      adults: z
-        .object({
-          fullName: z.string().nonempty({
-            message: "Please enter full name.",
-          }),
-        })
-        .array(),
-      children: z
-        .object({
-          fullName: z.string().nonempty({
-            message: "Please enter full name.",
-          }),
-        })
-        .array(),
-      infants: z
-        .object({
-          fullName: z.string().nonempty({
-            message: "Please enter full name.",
-          }),
-        })
-        .array(),
-    }),
+    passengers: travelPassengerFormSchema,
     includeAirportPickup: z.string().nonempty({
       message: "Please select an option.",
     }),

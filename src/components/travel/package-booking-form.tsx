@@ -15,6 +15,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {
   travelPackageBookingFormSchema,
   TravelPackageBookingFormValues,
+  TravelPassengerFormValues,
 } from "@/schemas/travel-schema";
 import { Form } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
@@ -25,6 +26,7 @@ import { createTravelPackageBooking } from "@/services/travel-service";
 import { PackageBookingFirstForm } from "@/components/travel/package-booking-first-form";
 import { PackageBookingThirdForm } from "@/components/travel/package-booking-third-form";
 import { PackageBookingSecondForm } from "@/components/travel/package-booking-second-form";
+import { TravelPassengerDialogForm } from "@/components/travel/travel-passenger-dialog-form";
 
 type PackageBookingFormProps = {
   searchOptions: {
@@ -39,16 +41,18 @@ export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
   const [activeTab, setActiveTab] = useState<string>("first");
   const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
   const [isFormSubmitting, setIsFormSubmitting] = useState<boolean>(false);
+  const [isPassengerDialogOpen, setIsPassengerDialogOpen] =
+    useState<boolean>(false);
 
   const form = useForm<TravelPackageBookingFormValues>({
     mode: "onSubmit",
     resolver: zodResolver(travelPackageBookingFormSchema),
     defaultValues: {
-      firstName: "Ram",
-      lastName: "Nepali",
-      phone: "+9779806628788",
-      email: "ramnepali@gmail.com",
-      address: "Nepal",
+      firstName: "",
+      lastName: "",
+      phone: "",
+      email: "",
+      address: "",
       packageName: "",
       duration: "",
       destinationLocation: [],
@@ -170,6 +174,14 @@ export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
     }
   }
 
+  function handleChangePassengerDialog(value: boolean) {
+    setIsPassengerDialogOpen(value);
+  }
+
+  function handleSavePassengersInfo(value: TravelPassengerFormValues) {
+    form.setValue("passengers", value);
+  }
+
   useEffect(() => {
     if (searchOptions.custom === "true") {
       form.setValue("packageName", "Let Me Customize My Trip");
@@ -229,57 +241,68 @@ export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
   }
 
   return (
-    <Form {...form}>
-      <form className="flex flex-col gap-6">
-        <div>
-          <h2 className="text-2xl font-bold">Book Package</h2>
-          <p className="text-sm text-muted-foreground">
-            Please provide your details to proceed with booking your trip.
-          </p>
-        </div>
+    <>
+      <Form {...form}>
+        <form className="flex flex-col gap-6">
+          <div>
+            <h2 className="text-2xl font-bold">Book Package</h2>
+            <p className="text-sm text-muted-foreground">
+              Please provide your details to proceed with booking your trip.
+            </p>
+          </div>
 
-        <Tabs value={activeTab} className="w-full">
-          <TabsContent value="first">
-            <PackageBookingFirstForm />
-          </TabsContent>
+          <Tabs value={activeTab} className="w-full">
+            <TabsContent value="first">
+              <PackageBookingFirstForm />
+            </TabsContent>
 
-          <TabsContent value="second">
-            <PackageBookingSecondForm />
-          </TabsContent>
+            <TabsContent value="second">
+              <PackageBookingSecondForm
+                handleChangePassengerDialog={handleChangePassengerDialog}
+              />
+            </TabsContent>
 
-          <TabsContent value="third">
-            <PackageBookingThirdForm />
-          </TabsContent>
-        </Tabs>
+            <TabsContent value="third">
+              <PackageBookingThirdForm />
+            </TabsContent>
+          </Tabs>
 
-        <div className="flex justify-between">
-          <Button
-            type="button"
-            variant="outline"
-            disabled={activeTab === "first" || isFormSubmitting}
-            onClick={handleBackButton}
-            className="w-24"
-          >
-            <ChevronLeftIcon className="w-4 h-4" />
-            Back
-          </Button>
-          <Button
-            type="button"
-            disabled={isFormSubmitting}
-            onClick={handleNextButton}
-            className="w-24"
-          >
-            {isFormSubmitting ? (
-              <Icons.spinner className="w-4 h-4 animate-spin" />
-            ) : (
-              <>
-                {activeTab === "third" ? "Submit" : "Next"}
-                <ChevronRightIcon className="w-4 h-4" />
-              </>
-            )}
-          </Button>
-        </div>
-      </form>
-    </Form>
+          <div className="flex justify-between">
+            <Button
+              type="button"
+              variant="outline"
+              disabled={activeTab === "first" || isFormSubmitting}
+              onClick={handleBackButton}
+              className="w-24"
+            >
+              <ChevronLeftIcon className="w-4 h-4" />
+              Back
+            </Button>
+            <Button
+              type="button"
+              disabled={isFormSubmitting}
+              onClick={handleNextButton}
+              className="w-24"
+            >
+              {isFormSubmitting ? (
+                <Icons.spinner className="w-4 h-4 animate-spin" />
+              ) : (
+                <>
+                  {activeTab === "third" ? "Submit" : "Next"}
+                  <ChevronRightIcon className="w-4 h-4" />
+                </>
+              )}
+            </Button>
+          </div>
+        </form>
+      </Form>
+
+      <TravelPassengerDialogForm
+        isDialogOpen={isPassengerDialogOpen}
+        handleChangeDialog={handleChangePassengerDialog}
+        handleSavePassengersInfo={handleSavePassengersInfo}
+        defaultValues={form.getValues().passengers}
+      />
+    </>
   );
 }

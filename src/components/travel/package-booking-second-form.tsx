@@ -4,6 +4,7 @@ import React from "react";
 import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 import { useFormContext } from "react-hook-form";
+import { Delimiter, Tag, TagInput } from "emblor";
 
 import {
   FormControl,
@@ -25,6 +26,10 @@ import { TravelPackageBookingFormValues } from "@/schemas/travel-schema";
 import { UpdateFlightPassengerDialog } from "@/components/travel/update-package-passenger-dialog";
 
 export function PackageBookingSecondForm() {
+  const [activeTagIndex, setActiveTagIndex] = React.useState<number | null>(
+    null
+  );
+
   const form = useFormContext<TravelPackageBookingFormValues>();
 
   return (
@@ -64,11 +69,33 @@ export function PackageBookingSecondForm() {
       <FormField
         control={form.control}
         name="destinationLocation"
-        render={({ field }) => (
+        render={({ field, fieldState }) => (
           <FormItem className="w-full">
             <FormLabel>Destination location</FormLabel>
             <FormControl>
-              <Input placeholder="Enter location" {...field} />
+              <TagInput
+                ref={field.ref}
+                onBlur={field.onBlur}
+                tags={field.value}
+                setTags={field.onChange}
+                activeTagIndex={activeTagIndex}
+                setActiveTagIndex={setActiveTagIndex}
+                maxTags={5}
+                variant="outline"
+                shape="rounded"
+                delimiter={Delimiter.Enter}
+                inlineTags={false}
+                inputFieldPosition="top"
+                styleClasses={{
+                  input: cn(
+                    "shadow-xs border-input",
+                    fieldState.invalid &&
+                      "border-destructive ring-destructive/20 dark:ring-destructive/40"
+                  ),
+                }}
+                placeholder="Enter location"
+                placeholderWhenFull="Maximum of 5 locations reached"
+              />
             </FormControl>
             <FormMessage />
           </FormItem>

@@ -223,12 +223,14 @@ export const travelPackageBookingFormSchema = z
       message: "Please enter duration.",
     }),
     destinationLocation: z
-      .string()
-      .nonempty({
-        message: "Please enter destination location.",
-      })
-      .min(2, {
-        message: "Destination Location must be at least 2 characters long.",
+      .array(
+        z.object({
+          id: z.string(),
+          text: z.string(),
+        })
+      )
+      .min(1, {
+        message: "Please enter at least one location.",
       }),
     departureDate: z.date().nullable(),
     passengers: z.object({

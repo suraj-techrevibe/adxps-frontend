@@ -51,7 +51,7 @@ export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
       address: "Nepal",
       packageName: "",
       duration: "",
-      destinationLocation: "",
+      destinationLocation: [],
       departureDate: null,
       passengers: {
         adults: [],
@@ -76,7 +76,9 @@ export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
         address: formValues.address,
         packageName: formValues.packageName,
         duration: Number(formValues.duration),
-        destinationLocation: formValues.destinationLocation,
+        destinationLocation: formValues.destinationLocation
+          .map((tag) => tag.text)
+          .join(" | "),
         departureDate: formValues.departureDate
           ? format(formValues.departureDate, "yyyy-MM-dd")
           : "",
@@ -181,8 +183,16 @@ export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
       form.setValue("duration", searchOptions.duration);
     }
 
-    if (searchOptions.destinationLocation) {
-      form.setValue("destinationLocation", searchOptions.destinationLocation);
+    if (
+      searchOptions.destinationLocation &&
+      searchOptions.destinationLocation.length > 0
+    ) {
+      form.setValue("destinationLocation", [
+        {
+          id: "1",
+          text: searchOptions.destinationLocation,
+        },
+      ]);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchOptions]);

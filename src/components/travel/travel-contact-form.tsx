@@ -34,7 +34,7 @@ import { submitTravelContact } from "@/services/travel-service";
 const purposeOptions = [
   "My flight bookings",
   "Hot flight deals",
-  "More holiday packages",
+  "More travel packages",
   "Update on my travel visa",
   "Other",
 ];

@@ -31,6 +31,7 @@ type PackageBookingFormProps = {
     packageName?: string;
     duration?: string;
     destinationLocation?: string;
+    custom?: string;
   };
 };
 
@@ -43,11 +44,11 @@ export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
     mode: "onSubmit",
     resolver: zodResolver(travelPackageBookingFormSchema),
     defaultValues: {
-      firstName: "",
-      lastName: "",
-      phone: "",
-      email: "",
-      address: "",
+      firstName: "Ram",
+      lastName: "Nepali",
+      phone: "+9779806628788",
+      email: "ramnepali@gmail.com",
+      address: "Nepal",
       packageName: "",
       duration: "",
       destinationLocation: "",
@@ -168,6 +169,10 @@ export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
   }
 
   useEffect(() => {
+    if (searchOptions.custom === "true") {
+      form.setValue("packageName", "Let Me Customize My Trip");
+    }
+
     if (searchOptions.packageName) {
       form.setValue("packageName", searchOptions.packageName);
     }

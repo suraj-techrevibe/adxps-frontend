@@ -13,6 +13,7 @@ type BookPackageFormPageProps = {
     packageName?: string;
     duration?: string;
     destinationLocation?: string;
+    custom?: string;
   }>;
 };
 

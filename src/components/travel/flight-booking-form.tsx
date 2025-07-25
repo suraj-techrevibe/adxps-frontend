@@ -21,6 +21,7 @@ import {
   travelFlightBookingFormSchema,
   TravelFlightBookingFormValues,
   TravelFlightSegmentFormValues,
+  TravelPassengerFormValues,
 } from "@/schemas/travel-schema";
 import { Form } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
@@ -30,6 +31,7 @@ import { createTravelFlightBooking } from "@/services/travel-service";
 import { FlightBookingFirstForm } from "@/components/travel/flight-booking-first-form";
 import { FlightBookingThirdForm } from "@/components/travel/flight-booking-third-form";
 import { FlightBookingSecondForm } from "@/components/travel/flight-booking-second-form";
+import { TravelPassengerDialogForm } from "@/components/travel/travel-passenger-dialog-form";
 
 type TravelFlightBookingFormProps = {
   searchOptions: {
@@ -51,6 +53,10 @@ export function FlightBookingForm({
   const [activeTab, setActiveTab] = useState<string>("first");
   const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
   const [isFormSubmitting, setIsFormSubmitting] = useState<boolean>(false);
+
+  const [selectedSegment, setSelectedSegment] = useState<number>(0);
+  const [isPassengerDialogOpen, setIsPassengerDialogOpen] =
+    useState<boolean>(false);
 
   const form = useForm<TravelFlightBookingFormValues>({
     mode: "onSubmit",
@@ -177,6 +183,32 @@ export function FlightBookingForm({
       default:
         break;
     }
+  }
+
+  function handleChangePassengerDialog(value: boolean) {
+    setIsPassengerDialogOpen(value);
+    setSelectedSegment(0);
+  }
+
+  function handleOpenPassengerDialog(segmentIndex: number) {
+    handleChangePassengerDialog(true);
+    setSelectedSegment(segmentIndex);
+  }
+
+  function handleSavePassengersInfo(value: TravelPassengerFormValues) {
+    const segments = form.getValues().segments;
+    const updatedSegments = segments.map((segment, i) => {
+      if (i === selectedSegment) {
+        return {
+          ...segment,
+          passengers: value,
+        };
+      }
+      return segment;
+    });
+
+    form.setValue("segments", updatedSegments);
+    setSelectedSegment(0);
   }
 
   useEffect(() => {
@@ -308,57 +340,69 @@ export function FlightBookingForm({
   }
 
   return (
-    <Form {...form}>
-      <form className="flex flex-col gap-6">
-        <div>
-          <h2 className="text-2xl font-bold">Book Flight</h2>
-          <p className="text-sm text-muted-foreground">
-            Please enter your travel information to proceed with flight booking.
-          </p>
-        </div>
+    <>
+      <Form {...form}>
+        <form className="flex flex-col gap-6">
+          <div>
+            <h2 className="text-2xl font-bold">Book Flight</h2>
+            <p className="text-sm text-muted-foreground">
+              Please enter your travel information to proceed with flight
+              booking.
+            </p>
+          </div>
 
-        <Tabs value={activeTab} className="w-full">
-          <TabsContent value="first">
-            <FlightBookingFirstForm />
-          </TabsContent>
+          <Tabs value={activeTab} className="w-full">
+            <TabsContent value="first">
+              <FlightBookingFirstForm />
+            </TabsContent>
 
-          <TabsContent value="second">
-            <FlightBookingSecondForm />
-          </TabsContent>
+            <TabsContent value="second">
+              <FlightBookingSecondForm
+                handleOpenPassengerDialog={handleOpenPassengerDialog}
+              />
+            </TabsContent>
 
-          <TabsContent value="third">
-            <FlightBookingThirdForm />
-          </TabsContent>
-        </Tabs>
+            <TabsContent value="third">
+              <FlightBookingThirdForm />
+            </TabsContent>
+          </Tabs>
 
-        <div className="flex justify-between">
-          <Button
-            type="button"
-            variant="outline"
-            disabled={activeTab === "first" || isFormSubmitting}
-            onClick={handleBackButton}
-            className="w-24"
-          >
-            <ChevronLeftIcon className="w-4 h-4" />
-            Back
-          </Button>
-          <Button
-            type="button"
-            disabled={isFormSubmitting}
-            onClick={handleNextButton}
-            className="w-24"
-          >
-            {isFormSubmitting ? (
-              <Icons.spinner className="w-4 h-4 animate-spin" />
-            ) : (
-              <>
-                {activeTab === "third" ? "Submit" : "Next"}
-                <ChevronRightIcon className="w-4 h-4" />
-              </>
-            )}
-          </Button>
-        </div>
-      </form>
-    </Form>
+          <div className="flex justify-between">
+            <Button
+              type="button"
+              variant="outline"
+              disabled={activeTab === "first" || isFormSubmitting}
+              onClick={handleBackButton}
+              className="w-24"
+            >
+              <ChevronLeftIcon className="w-4 h-4" />
+              Back
+            </Button>
+            <Button
+              type="button"
+              disabled={isFormSubmitting}
+              onClick={handleNextButton}
+              className="w-24"
+            >
+              {isFormSubmitting ? (
+                <Icons.spinner className="w-4 h-4 animate-spin" />
+              ) : (
+                <>
+                  {activeTab === "third" ? "Submit" : "Next"}
+                  <ChevronRightIcon className="w-4 h-4" />
+                </>
+              )}
+            </Button>
+          </div>
+        </form>
+      </Form>
+
+      <TravelPassengerDialogForm
+        isDialogOpen={isPassengerDialogOpen}
+        handleChangeDialog={handleChangePassengerDialog}
+        handleSavePassengersInfo={handleSavePassengersInfo}
+        defaultValues={form.getValues().segments[selectedSegment].passengers}
+      />
+    </>
   );
 }

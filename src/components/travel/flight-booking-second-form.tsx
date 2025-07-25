@@ -7,6 +7,7 @@ import { useFieldArray, useFormContext } from "react-hook-form";
 
 import {
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -47,7 +48,13 @@ const flightSegmentInitialValue = {
   },
 };
 
-export function FlightBookingSecondForm() {
+type FlightBookingSecondFormProps = {
+  handleOpenPassengerDialog: (segmentIndex: number) => void;
+};
+
+export function FlightBookingSecondForm({
+  handleOpenPassengerDialog,
+}: FlightBookingSecondFormProps) {
   const form = useFormContext<TravelFlightBookingFormValues>();
 
   const {
@@ -225,7 +232,41 @@ export function FlightBookingSecondForm() {
               )}
             />
 
-            <UpdateFlightPassengerDialog segmentIndex={index} />
+            <FormField
+              control={form.control}
+              name={`segments.${index}.passengers`}
+              render={({ fieldState }) => (
+                <FormItem className="w-full">
+                  <FormLabel>Passengers</FormLabel>
+                  <FormControl>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      className="w-full pl-3 text-left font-normal hover:bg-background text-foreground hover:text-foreground justify-start"
+                      onClick={() => handleOpenPassengerDialog(index)}
+                    >
+                      {form.watch(`segments.${index}.passengers.adults`).length}{" "}
+                      Adults,{" "}
+                      {
+                        form.watch(`segments.${index}.passengers.children`)
+                          .length
+                      }{" "}
+                      Children,{" "}
+                      {
+                        form.watch(`segments.${index}.passengers.infants`)
+                          .length
+                      }{" "}
+                      Infants
+                    </Button>
+                  </FormControl>
+                  {fieldState.error && (
+                    <p className="text-destructive text-sm">
+                      Please enter full name for all added passengers.
+                    </p>
+                  )}
+                </FormItem>
+              )}
+            />
           </div>
         ))}
 

@@ -32,16 +32,16 @@ import { ScrollArea } from "@/components/ui/scroll-area";
 
 type TravelPassengerDialogFormProps = {
   isDialogOpen: boolean;
+  defaultValues: TravelPassengerFormValues;
   handleChangeDialog: (value: boolean) => void;
   handleSavePassengersInfo: (value: TravelPassengerFormValues) => void;
-  defaultValues: TravelPassengerFormValues;
 };
 
 export function TravelPassengerDialogForm({
   isDialogOpen,
+  defaultValues,
   handleChangeDialog,
   handleSavePassengersInfo,
-  defaultValues,
 }: TravelPassengerDialogFormProps) {
   const form = useForm<TravelPassengerFormValues>({
     mode: "onSubmit",

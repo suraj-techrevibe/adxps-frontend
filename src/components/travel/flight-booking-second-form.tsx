@@ -7,7 +7,6 @@ import { useFieldArray, useFormContext } from "react-hook-form";
 
 import {
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -34,7 +33,6 @@ import { TravelFlightBookingFormValues } from "@/schemas/travel-schema";
 import { AirportSearchInput } from "@/components/shared/airport-search-input";
 import { ticketCategoryOptions } from "@/constants/travel/ticket-category-options";
 import { travelTypeWithMulticityOptions } from "@/constants/travel/travel-type-options";
-import { UpdateFlightPassengerDialog } from "@/components/travel/update-flight-passenger-dialog";
 
 const flightSegmentInitialValue = {
   ticketCategory: "",

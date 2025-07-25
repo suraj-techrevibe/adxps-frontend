@@ -68,7 +68,7 @@ export function TravelHotFlightDealSection() {
                     prefetch={false}
                     href={`/travel/book-flight?${searchParams.toString()}`}
                   >
-                    <div className="relative w-full h-[200px] rounded-xl border shadow-sm">
+                    <div className="relative w-full h-[260px] rounded-xl border shadow-sm py-4 px-4">
                       <div className="absolute inset-x-0 top-0 h-full w-full overflow-hidden rounded-xl z-0">
                         <Image
                           unoptimized={true}
@@ -79,10 +79,9 @@ export function TravelHotFlightDealSection() {
                           className="w-full h-full object-cover object-center"
                         />
                       </div>
+                      <div className="absolute inset-0 bg-black/10 z-10 rounded-xl" />
 
-                      <div className="absolute inset-0 bg-black/20 z-10 rounded-xl" />
-
-                      <div className="relative z-10 text-center flex flex-col justify-center items-center gap-2 w-full h-full">
+                      <div className="relative z-10 text-center flex flex-col justify-end items-center gap-2 w-full h-full">
                         <div className="flex flex-col items-center gap-1">
                           <div className="bg-primary px-2 py-1 rounded-md">
                             <p className="text-white text-sm font-bold">
@@ -109,44 +108,26 @@ export function TravelHotFlightDealSection() {
                             return (
                               <div
                                 key={i}
-                                className="bg-white w-9 h-14 rounded-md flex justify-center items-center"
+                                className="bg-white w-9 h-12 rounded-md flex justify-center items-center"
                               >
-                                <p className="text-4xl font-extrabold text-black">
+                                <p className="text-3xl font-extrabold text-black">
                                   {c}
                                 </p>
                               </div>
                             );
                           })}
                         </div>
+
+                        <div className="flex items-center gap-1">
+                          <div className="bg-white px-2 py-0.5 rounded-md">
+                            <p className="text-xs font-semibold">onwards</p>
+                          </div>
+                          <div className="bg-white px-2 py-0.5 rounded-md">
+                            <p className="text-xs font-semibold">per person</p>
+                          </div>
+                        </div>
                       </div>
                     </div>
-                    {/* <Card className="gap-4">
-                      <CardHeader>
-                        <CardTitle>{flightDeal.title}</CardTitle>
-                        <CardDescription className="capitalize">
-                          {flightDeal.ticketCategory
-                            .split("_")
-                            .join(" ")
-                            .toLowerCase()}
-                          &nbsp; &middot; &nbsp;
-                          {flightDeal.travelType
-                            .split("_")
-                            .join(" ")
-                            .toLowerCase()}
-                        </CardDescription>
-                      </CardHeader>
-
-                      <CardContent>
-                        <div className="flex items-end gap-0.5">
-                          <p className="text-2xl font-black leading-6">
-                            ${flightDeal.price}
-                          </p>
-                          <p className="text-sm text-muted-foreground">
-                            onwards
-                          </p>
-                        </div>
-                      </CardContent>
-                    </Card> */}
                   </Link>
                 </CarouselItem>
               );

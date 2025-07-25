@@ -44,6 +44,12 @@ export const travelAirportOptions: TravelAirportOption[] = [
     isHighlighted: true,
   },
   {
+    name: "Hobart International Airport",
+    location: "Tasmania, Australia",
+    code: "HBA",
+    isHighlighted: false,
+  },
+  {
     name: "Tribhuvan International Airport",
     location: "Kathmandu, Nepal",
     code: "KTM",

@@ -90,6 +90,7 @@ export function TravelPassengerDialogForm({
       form.setValue("children", defaultValues.children);
       form.setValue("infants", defaultValues.infants);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isDialogOpen]);
 
   return (

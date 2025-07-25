@@ -153,7 +153,7 @@ export function PackageBookingSecondForm({
       <FormField
         control={form.control}
         name="passengers"
-        render={({ field }) => (
+        render={({ field, fieldState }) => (
           <FormItem className="w-full">
             <FormLabel>Passengers</FormLabel>
             <FormControl>
@@ -168,7 +168,11 @@ export function PackageBookingSecondForm({
                 {field.value.infants.length} Infants
               </Button>
             </FormControl>
-            <FormMessage />
+            {fieldState.error && (
+              <p className="text-destructive text-sm">
+                Please enter full name for all added passengers.
+              </p>
+            )}
           </FormItem>
         )}
       />

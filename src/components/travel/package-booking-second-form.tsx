@@ -3,7 +3,6 @@
 import React from "react";
 import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
-import { Delimiter, TagInput } from "emblor";
 import { useFormContext } from "react-hook-form";
 
 import {
@@ -22,6 +21,7 @@ import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
+import { Delimiter, TagInput } from "@/components/ui/tag-input";
 import { TravelPackageBookingFormValues } from "@/schemas/travel-schema";
 
 type PackageBookingSecondFormProps = {

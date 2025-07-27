@@ -17,6 +17,7 @@ import {
   TravelPackageBookingFormValues,
   TravelPassengerFormValues,
 } from "@/schemas/travel-schema";
+import { uuid } from "@/lib/uuid";
 import { Form } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
 import { Icons } from "@/components/shared/icons";
@@ -115,62 +116,37 @@ export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
   }
 
   function handleBackButton() {
-    switch (activeTab) {
-      case "second":
-        setActiveTab("first");
-        break;
-
-      case "third":
-        setActiveTab("second");
-        break;
-
-      default:
-        break;
-    }
+    if (activeTab === "second") setActiveTab("first");
+    else if (activeTab === "third") setActiveTab("second");
   }
 
   async function handleNextButton() {
-    switch (activeTab) {
-      case "first":
-        const isFirstFormValid = await form.trigger([
-          "firstName",
-          "lastName",
-          "phone",
-          "email",
-          "address",
-        ]);
-        if (isFirstFormValid) {
-          setActiveTab("second");
-        }
-        break;
-
-      case "second":
-        const isSecondFormValid = await form.trigger([
-          "packageName",
-          "duration",
-          "destinationLocation",
-          "departureDate",
-          "passengers",
-        ]);
-        if (isSecondFormValid) {
-          setActiveTab("third");
-        }
-        break;
-
-      case "third":
-        const isThirdFromValid = await form.trigger([
-          "includeAirportPickup",
-          "includeHotelBooking",
-          "notes",
-          "hasAgreed",
-        ]);
-        if (isThirdFromValid) {
-          handleBookFlight();
-        }
-        break;
-
-      default:
-        break;
+    if (activeTab === "first") {
+      const valid = await form.trigger([
+        "firstName",
+        "lastName",
+        "phone",
+        "email",
+        "address",
+      ]);
+      if (valid) setActiveTab("second");
+    } else if (activeTab === "second") {
+      const valid = await form.trigger([
+        "packageName",
+        "duration",
+        "destinationLocation",
+        "departureDate",
+        "passengers",
+      ]);
+      if (valid) setActiveTab("third");
+    } else if (activeTab === "third") {
+      const valid = await form.trigger([
+        "includeAirportPickup",
+        "includeHotelBooking",
+        "notes",
+        "hasAgreed",
+      ]);
+      if (valid) handleBookFlight();
     }
   }
 
@@ -201,7 +177,7 @@ export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
     ) {
       form.setValue("destinationLocation", [
         {
-          id: "1",
+          id: uuid(),
           text: searchOptions.destinationLocation,
         },
       ]);

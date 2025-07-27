@@ -18,10 +18,17 @@ import {
   PopoverTrigger,
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
+import {
+  TagsInput,
+  TagsInputClear,
+  TagsInputInput,
+  TagsInputItem,
+  TagsInputLabel,
+  TagsInputList,
+} from "@/components/ui/tags-input";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Calendar } from "@/components/ui/calendar";
-import { Delimiter, TagInput } from "@/components/ui/tag-input";
 import { TravelPackageBookingFormValues } from "@/schemas/travel-schema";
 
 type PackageBookingSecondFormProps = {
@@ -78,30 +85,22 @@ export function PackageBookingSecondForm({
           <FormItem className="w-full">
             <FormLabel>Destination location</FormLabel>
             <FormControl>
-              <TagInput
-                onBlur={field.onBlur}
-                tags={field.value}
-                setTags={field.onChange}
-                activeTagIndex={activeTagIndex}
-                setActiveTagIndex={setActiveTagIndex}
-                maxTags={5}
-                shape="rounded"
-                variant="outline"
-                delimiter={Delimiter.Enter}
-                styleClasses={{
-                  inlineTagsContainer: cn(
-                    "px-1 py-1 shadow-xs border-input",
-                    fieldState.invalid &&
-                      "border-destructive ring-destructive/20 dark:ring-destructive/40"
-                  ),
-                  input: "shadow-none px-2 py-[3px]",
-                  tag: {
-                    body: "dark:bg-input/30 h-6.5",
-                  },
-                }}
-                placeholder="Enter location"
-                placeholderWhenFull="Maximum of 5 locations reached"
-              />
+              <TagsInput
+                value={field.value}
+                onValueChange={field.onChange}
+                addOnPaste
+                delimiter="Enter"
+                className="w-full"
+              >
+                <TagsInputList>
+                  {field.value.map((tag) => (
+                    <TagsInputItem key={tag} value={tag}>
+                      {tag}
+                    </TagsInputItem>
+                  ))}
+                  <TagsInputInput placeholder="Enter location" />
+                </TagsInputList>
+              </TagsInput>
             </FormControl>
             <FormMessage />
           </FormItem>

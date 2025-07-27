@@ -229,14 +229,12 @@ export const travelPackageBookingFormSchema = z
       message: "Please enter duration.",
     }),
     destinationLocation: z
-      .array(
-        z.object({
-          id: z.string(),
-          text: z.string(),
-        })
-      )
+      .array(z.string())
       .min(1, {
         message: "Please enter at least one location.",
+      })
+      .max(5, {
+        message: "You can enter up to 5 locations only.",
       }),
     departureDate: z.date().nullable(),
     passengers: travelPassengerFormSchema,

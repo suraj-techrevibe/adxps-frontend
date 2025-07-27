@@ -20,10 +20,8 @@ import {
 import { cn } from "@/lib/utils";
 import {
   TagsInput,
-  TagsInputClear,
   TagsInputInput,
   TagsInputItem,
-  TagsInputLabel,
   TagsInputList,
 } from "@/components/ui/tags-input";
 import { Input } from "@/components/ui/input";
@@ -38,10 +36,6 @@ type PackageBookingSecondFormProps = {
 export function PackageBookingSecondForm({
   handleChangePassengerDialog,
 }: PackageBookingSecondFormProps) {
-  const [activeTagIndex, setActiveTagIndex] = React.useState<number | null>(
-    null
-  );
-
   const form = useFormContext<TravelPackageBookingFormValues>();
 
   return (
@@ -81,17 +75,17 @@ export function PackageBookingSecondForm({
       <FormField
         control={form.control}
         name="destinationLocation"
-        render={({ field, fieldState }) => (
+        render={({ field }) => (
           <FormItem className="w-full">
             <FormLabel>Destination location</FormLabel>
-            <FormControl>
-              <TagsInput
-                value={field.value}
-                onValueChange={field.onChange}
-                addOnPaste
-                delimiter="Enter"
-                className="w-full"
-              >
+            <TagsInput
+              value={field.value}
+              onValueChange={field.onChange}
+              addOnPaste
+              delimiter="Enter"
+              className="w-full"
+            >
+              <FormControl>
                 <TagsInputList>
                   {field.value.map((tag) => (
                     <TagsInputItem key={tag} value={tag}>
@@ -100,8 +94,8 @@ export function PackageBookingSecondForm({
                   ))}
                   <TagsInputInput placeholder="Enter location" />
                 </TagsInputList>
-              </TagsInput>
-            </FormControl>
+              </FormControl>
+            </TagsInput>
             <FormMessage />
           </FormItem>
         )}

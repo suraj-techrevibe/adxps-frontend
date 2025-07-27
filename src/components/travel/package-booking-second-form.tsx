@@ -79,7 +79,6 @@ export function PackageBookingSecondForm({
             <FormLabel>Destination location</FormLabel>
             <FormControl>
               <TagInput
-                ref={field.ref}
                 onBlur={field.onBlur}
                 tags={field.value}
                 setTags={field.onChange}

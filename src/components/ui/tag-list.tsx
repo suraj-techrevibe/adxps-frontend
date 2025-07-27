@@ -34,10 +34,10 @@ export const TagList: React.FC<TagListProps> = ({
   direction,
   draggable,
   onSortEnd,
-  className,
+  // className,
   inlineTags,
   activeTagIndex,
-  setActiveTagIndex,
+  // setActiveTagIndex,
   classStyleProps,
   disabled,
   ...tagListProps

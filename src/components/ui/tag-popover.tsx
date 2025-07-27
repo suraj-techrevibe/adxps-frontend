@@ -100,6 +100,7 @@ export const TagPopover: React.FC<TagPopoverProps> = ({
         setIsPopoverOpen(open);
       }
     },
+    // eslint-disable-next-line react-hooks/exhaustive-deps
     [inputFocused]
   );
 

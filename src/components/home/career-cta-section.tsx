@@ -1,4 +1,5 @@
 import React from "react";
+import Link from "next/link";
 
 import { Button } from "@/components/ui/button";
 
@@ -11,14 +12,16 @@ export function CareerCtaSection() {
             Want to Work with Us?
           </h2>
           <p className="text-white">
-            Join our passionate team and be part of a company that's making a
-            real difference in connecting communities across Australia.
+            Join our passionate team and be part of a company that&apos;s making
+            a real difference in connecting communities across Australia.
           </p>
         </div>
 
-        <Button variant="outline" size="lg">
-          Explore careers
-        </Button>
+        <Link prefetch={false} href="/careers">
+          <Button variant="outline" size="lg" className="cursor-pointer">
+            Explore careers
+          </Button>
+        </Link>
       </div>
     </section>
   );

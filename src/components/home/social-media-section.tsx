@@ -1,22 +1,25 @@
 import React from "react";
-
-import { RevealWrapper } from "@/components/shared/reveal-wrapper";
-import { Icons } from "../shared/icons";
 import Link from "next/link";
-import { Alert, AlertDescription } from "../ui/alert";
+
+import { Icons } from "@/components/shared/icons";
+import { RevealWrapper } from "@/components/shared/reveal-wrapper";
 
 const socialLinks = [
   {
     icon: Icons.facebook,
     label: "Facebook",
-    url: "#",
+    url: "https://www.facebook.com/profile.php?id=61566429634527",
   },
   {
     icon: Icons.instagram,
     label: "Instagram",
-    url: "#",
+    url: "https://www.instagram.com/adxps_services",
   },
-  { icon: Icons.tiktok, label: "TikTok", url: "#" },
+  {
+    icon: Icons.tiktok,
+    label: "TikTok",
+    url: "https://www.tiktok.com/@adxps_services",
+  },
   {
     icon: Icons.linkedin,
     label: "LinkedIn",
@@ -53,6 +56,7 @@ export function SocialMediaSection() {
                 key={index}
                 href={social.url}
                 prefetch={false}
+                target="_blank"
                 className="flex flex-col gap-3 items-center justify-center p-8 rounded-xl border border-boder hover:border-primary shadow-xs hover:shadow transition-all duration-300"
               >
                 <Icon className="size-12" />

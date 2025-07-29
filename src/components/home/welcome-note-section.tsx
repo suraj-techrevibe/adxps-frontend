@@ -35,8 +35,8 @@ export function WelcomeNoteSection() {
         </RevealWrapper>
         <RevealWrapper>
           <p className="text-muted-foreground">
-            We're more than just a business — meet the passionate team behind AD
-            Express Services working to connect communities every day.
+            We&apos;re more than just a business — meet the passionate team
+            behind AD Express Services working to connect communities every day.
           </p>
         </RevealWrapper>
       </div>

@@ -16,23 +16,37 @@ export const homeFooterLinks: HomeFooterLink[] = [
     items: [
       {
         title: "Home",
-        href: "#home",
+        href: "/#home",
       },
       {
-        href: "#about",
+        href: "/#about",
         title: "About",
       },
       {
-        href: "#services",
+        href: "/#services",
         title: "Services",
       },
       {
-        href: "#trusted-partners",
+        href: "/#trusted-partners",
         title: "Partners",
       },
       {
-        href: "#faqs",
+        href: "/#faqs",
         title: "FAQs",
+      },
+    ],
+  },
+  {
+    title: "Company",
+    target: "_self",
+    items: [
+      {
+        href: "/behind-the-scene",
+        title: "Behind the Scene",
+      },
+      {
+        href: "/careers",
+        title: "Careers",
       },
     ],
   },

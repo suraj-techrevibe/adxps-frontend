@@ -1,11 +1,9 @@
-import React from "react";
-import Link from "next/link";
-import Image from "next/image";
+"use client";
 
-import { Button } from "@/components/ui/button";
-import { Icons } from "@/components/shared/icons";
-import { teamMembers } from "@/constants/home/team-members";
+import React from "react";
+
 import { RevealWrapper } from "@/components/shared/reveal-wrapper";
+import { OrganizationChart } from "@/components/home/organization-chart";
 
 export function MeetTeamSection() {
   return (
@@ -27,55 +25,9 @@ export function MeetTeamSection() {
         </RevealWrapper>
       </div>
 
-      <div className="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
-        {teamMembers.map((member) => (
-          <RevealWrapper key={member.name}>
-            <Image
-              alt={member.name}
-              src={member.imageUrl}
-              unoptimized={true}
-              width={320}
-              height={320}
-              className="w-full aspect-square rounded-xl object-cover bg-secondary"
-            />
-            <h3 className="mt-4 text-lg font-semibold">{member.name}</h3>
-            <p className="text-muted-foreground text-sm">{member.role}</p>
-            <p className="mt-3">{member.bio}</p>
-            <div className="mt-4 flex items-center gap-2.5">
-              <Button
-                asChild
-                size="icon"
-                variant="outline"
-                className="shadow-none bg-zinc-100 hover:bg-muted"
-              >
-                <Link href="#" target="_blank">
-                  <Icons.linkedin />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                size="icon"
-                variant="outline"
-                className="shadow-none bg-zinc-100 hover:bg-muted"
-              >
-                <Link href="#" target="_blank">
-                  <Icons.instagram />
-                </Link>
-              </Button>
-              <Button
-                asChild
-                size="icon"
-                variant="outline"
-                className="shadow-none bg-zinc-100 hover:bg-muted"
-              >
-                <Link href="#" target="_blank">
-                  <Icons.facebook />
-                </Link>
-              </Button>
-            </div>
-          </RevealWrapper>
-        ))}
-      </div>
+      <RevealWrapper>
+        <OrganizationChart />
+      </RevealWrapper>
     </section>
   );
 }

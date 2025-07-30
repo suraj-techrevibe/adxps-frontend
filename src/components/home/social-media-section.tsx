@@ -22,7 +22,17 @@ const socialLinks = [
   },
   {
     icon: Icons.linkedin,
-    label: "LinkedIn",
+    label: "Linkedin",
+    url: "#",
+  },
+  {
+    icon: Icons.viber,
+    label: "Viber",
+    url: "#",
+  },
+  {
+    icon: Icons.whatsapp,
+    label: "Whatsapp",
     url: "#",
   },
 ];
@@ -47,7 +57,7 @@ export function SocialMediaSection() {
       </div>
 
       <div className="max-w-3xl space-y-6">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
+        <div className="flex items-center justify-center gap-4 flex-wrap">
           {socialLinks.map((social, index) => {
             const Icon = social.icon;
 
@@ -57,7 +67,7 @@ export function SocialMediaSection() {
                 href={social.url}
                 prefetch={false}
                 target="_blank"
-                className="flex flex-col gap-3 items-center justify-center p-8 rounded-xl border border-boder hover:border-primary shadow-xs hover:shadow transition-all duration-300"
+                className="min-w-36 flex flex-col gap-3 items-center justify-center p-8 rounded-xl border border-boder hover:border-primary shadow-xs hover:shadow transition-all duration-300"
               >
                 <Icon className="size-12" />
                 <p className="font-semibold">{social.label}</p>

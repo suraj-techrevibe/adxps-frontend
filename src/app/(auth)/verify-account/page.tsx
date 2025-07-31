@@ -1,7 +1,13 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Metadata } from "next";
+import { Suspense } from "react";
 
 import { VerifyAccountForm } from "@/components/auth/verify-account-form";
+
+export const metadata: Metadata = {
+  title: "Verify Account",
+};
 
 export default function VerifyAccountPage() {
   return (
@@ -37,7 +43,9 @@ export default function VerifyAccountPage() {
         </div>
       </div>
 
-      <VerifyAccountForm />
+      <Suspense fallback={null}>
+        <VerifyAccountForm />
+      </Suspense>
     </div>
   );
 }

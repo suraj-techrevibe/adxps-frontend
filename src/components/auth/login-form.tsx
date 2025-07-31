@@ -2,7 +2,10 @@
 
 import React from "react";
 import Link from "next/link";
+import { toast } from "sonner";
 import { useForm } from "react-hook-form";
+import { Loader2Icon } from "lucide-react";
+import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import {
@@ -13,12 +16,17 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import { UserRoleEnum } from "@/types/user";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { useLoginUserMutation } from "@/store/api/authApi";
 import { PasswordInput } from "@/components/ui/password-input";
 import { loginFormSchema, LoginFormValues } from "@/schemas/auth-schema";
 
 export function LoginForm() {
+  const router = useRouter();
+  const [loginUser, { isLoading }] = useLoginUserMutation();
+
   const form = useForm<LoginFormValues>({
     mode: "onSubmit",
     resolver: zodResolver(loginFormSchema),
@@ -28,8 +36,31 @@ export function LoginForm() {
     },
   });
 
-  async function handleFormSubmit(values: LoginFormValues) {
-    console.log(values);
+  async function handleFormSubmit(formValues: LoginFormValues) {
+    try {
+      const res = await loginUser(formValues).unwrap();
+      localStorage.setItem("accessToken", res.tokens.access.token);
+      localStorage.setItem("refreshToken", res.tokens.refresh.token);
+
+      if (
+        [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN].includes(
+          res.account.role
+        )
+      ) {
+        router.push("/admin/dashboard");
+      } else {
+        router.push("/profile");
+      }
+    } catch (error: any) {
+      toast.error(error?.data?.message ?? "Failed to login");
+
+      if ("status" in error && error.status === 403) {
+        // TODO: send verification code when email isnot verified
+        router.push(
+          `/verify-account?email=${encodeURIComponent(formValues.email)}`
+        );
+      }
+    }
   }
 
   return (
@@ -76,8 +107,12 @@ export function LoginForm() {
           </Link>
         </div>
 
-        <Button type="submit" className="w-full">
-          Login
+        <Button type="submit" className="w-full" disabled={isLoading}>
+          {isLoading ? (
+            <Loader2Icon className="size-4 animate-spin" />
+          ) : (
+            "Login"
+          )}
         </Button>
       </form>
     </Form>

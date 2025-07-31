@@ -1,10 +1,17 @@
 "use client";
 
 import React from "react";
+import { toast } from "sonner";
 import { useForm } from "react-hook-form";
+import { Loader2Icon } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp";
+import { useRouter, useSearchParams } from "next/navigation";
 
+import {
+  useSendVerificationCodeMutation,
+  useVerifyAccountMutation,
+} from "@/store/api/authApi";
 import {
   Form,
   FormControl,
@@ -23,8 +30,17 @@ import {
   InputOTPSlot,
 } from "@/components/ui/input-otp";
 import { Button } from "@/components/ui/button";
+import { CountdownButton } from "@/components/shared/countdown-button";
 
 export function VerifyAccountForm() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
+
+  const [verifyAccount, { isLoading: isFormSubmitting }] =
+    useVerifyAccountMutation();
+  const [sendVerificationCode, { isLoading: isResendingCode }] =
+    useSendVerificationCodeMutation();
+
   const form = useForm<VerifyAccountFormValues>({
     mode: "onSubmit",
     resolver: zodResolver(verifyAccountFormSchema),
@@ -33,12 +49,40 @@ export function VerifyAccountForm() {
     },
   });
 
-  async function handleFormSubmit(values: VerifyAccountFormValues) {
-    console.log(values);
+  async function handleFormSubmit(formValues: VerifyAccountFormValues) {
+    try {
+      const email = searchParams.get("email");
+
+      if (!email) {
+        throw new Error("Email not found");
+      }
+
+      await verifyAccount({
+        code: formValues.code,
+        email,
+      }).unwrap();
+      toast.success("Account verified successfully");
+      router.push("/login");
+    } catch (error: any) {
+      toast.error(error?.data?.message ?? "Failed to verify email");
+    }
   }
 
-  async function handleResendCode() {
-    console.log("Sending code...");
+  async function handleResendCode(cb: () => void) {
+    const email = searchParams.get("email");
+    if (!email) {
+      toast.error("Email not found");
+      return;
+    }
+
+    toast.promise(sendVerificationCode({ email }), {
+      loading: "Sending verification code",
+      success: () => {
+        cb();
+        return "Verification code sent successfully";
+      },
+      error: (res) => res?.data?.message ?? "Failed to send verification code",
+    });
   }
 
   return (
@@ -76,19 +120,25 @@ export function VerifyAccountForm() {
           )}
         />
 
-        <Button type="submit">Submit</Button>
+        <Button type="submit" disabled={isFormSubmitting}>
+          {isFormSubmitting ? (
+            <Loader2Icon className="size-4 animate-spin" />
+          ) : (
+            "Submit"
+          )}
+        </Button>
 
-        <p className="px-8 text-center text-sm text-muted-foreground">
-          Didn&apos;t receive the code?&nbsp;
-          <Button
-            type="button"
-            variant="link"
-            className="text-primary hover:text-primary hover:underline underline-offset-4 px-0 cursor-pointer"
-            onClick={handleResendCode}
+        <div className="flex justify-center items-center gap-1">
+          <p className="text-center text-sm text-muted-foreground">
+            Didn&apos;t receive the code?&nbsp;
+          </p>
+          <CountdownButton
+            action={handleResendCode}
+            disabled={isResendingCode || isFormSubmitting}
           >
             Resend code
-          </Button>
-        </p>
+          </CountdownButton>
+        </div>
       </form>
     </Form>
   );

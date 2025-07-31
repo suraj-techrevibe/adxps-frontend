@@ -1,10 +1,17 @@
 "use client";
 
+import { toast } from "sonner";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
+import { Loader2Icon } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { REGEXP_ONLY_DIGITS_AND_CHARS } from "input-otp";
+import { useRouter, useSearchParams } from "next/navigation";
 
+import {
+  useForgotPasswordMutation,
+  useResetPasswordMutation,
+} from "@/store/api/authApi";
 import {
   Form,
   FormControl,
@@ -17,6 +24,7 @@ import {
   resetPasswordFormSchema,
   ResetPasswordFormValues,
 } from "@/schemas/auth-schema";
+import { cn } from "@/lib/utils";
 import {
   InputOTP,
   InputOTPGroup,
@@ -25,12 +33,20 @@ import {
 } from "@/components/ui/input-otp";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
+import { CountdownButton } from "../shared/countdown-button";
 import { PasswordInput } from "@/components/ui/password-input";
 
 type ResetPasswordFormTab = "code" | "password";
 
 export function ResetPasswordForm() {
+  const router = useRouter();
+  const searchParams = useSearchParams();
   const [activeTab, setActiveTab] = useState<ResetPasswordFormTab>("code");
+
+  const [resetPassword, { isLoading: isFormSubmitting }] =
+    useResetPasswordMutation();
+  const [forgotPassword, { isLoading: isResendingCode }] =
+    useForgotPasswordMutation();
 
   const form = useForm<ResetPasswordFormValues>({
     mode: "onSubmit",
@@ -42,7 +58,13 @@ export function ResetPasswordForm() {
     },
   });
 
-  async function handleFormSubmit() {
+  function handleBackButton() {
+    if (activeTab === "password") {
+      setActiveTab("code");
+    }
+  }
+
+  async function handleSubmitButton() {
     let isValid = false;
 
     if (activeTab === "code") {
@@ -61,11 +83,42 @@ export function ResetPasswordForm() {
   }
 
   async function handleResetPassword() {
-    console.log("Resetting password...");
+    try {
+      const formValues = form.getValues();
+      const email = searchParams.get("email");
+
+      if (!email) {
+        throw new Error("Email not found.");
+      }
+
+      await resetPassword({
+        email: email,
+        code: formValues.code,
+        password: formValues.password,
+      }).unwrap();
+      toast.success("Password reset successfully.");
+      router.push("/login");
+    } catch (error: any) {
+      toast.error(error?.data?.message ?? "Failed to reset password.");
+    }
   }
 
-  async function handleResendCode() {
-    console.log("Sending code...");
+  async function handleResendCode(cb: () => void) {
+    const email = searchParams.get("email");
+    if (!email) {
+      toast.error("Email not found");
+      return;
+    }
+
+    toast.promise(forgotPassword({ email }), {
+      loading: "Sending reset password code",
+      success: () => {
+        cb();
+        return "Reset Password code sent successfully";
+      },
+      error: (res) =>
+        res?.data?.message ?? "Failed to send reset password code",
+    });
   }
 
   return (
@@ -141,23 +194,47 @@ export function ResetPasswordForm() {
           </TabsContent>
         </Tabs>
 
-        <Button type="button" className="w-full" onClick={handleFormSubmit}>
-          {activeTab === "code" ? "Continue" : "Submit"}
-        </Button>
+        <div className="flex items-center gap-2">
+          <Button
+            variant="outline"
+            disabled={activeTab === "code" || isFormSubmitting}
+            onClick={handleBackButton}
+            className={cn("flex-1", activeTab === "code" && "sr-only")}
+          >
+            Back
+          </Button>
+          <Button
+            type="button"
+            onClick={handleSubmitButton}
+            className="flex-1"
+            disabled={isFormSubmitting}
+          >
+            {isFormSubmitting ? (
+              <Loader2Icon className="size-4 animate-spin" />
+            ) : activeTab === "code" ? (
+              "Continue"
+            ) : (
+              "Submit"
+            )}
+          </Button>
+        </div>
 
-        {activeTab === "code" && (
-          <p className="px-8 text-center text-sm text-muted-foreground">
+        <div
+          className={cn(
+            "flex justify-center items-center gap-1",
+            activeTab === "password" && "sr-only"
+          )}
+        >
+          <p className="text-center text-sm text-muted-foreground">
             Didn&apos;t receive the code?&nbsp;
-            <Button
-              type="button"
-              variant="link"
-              className="text-primary hover:text-primary hover:underline underline-offset-4 px-0"
-              onClick={handleResendCode}
-            >
-              Resend code
-            </Button>
           </p>
-        )}
+          <CountdownButton
+            action={handleResendCode}
+            disabled={isResendingCode || isFormSubmitting}
+          >
+            Resend code
+          </CountdownButton>
+        </div>
       </form>
     </Form>
   );

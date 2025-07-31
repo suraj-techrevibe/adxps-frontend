@@ -1,7 +1,12 @@
 import Link from "next/link";
 import Image from "next/image";
+import { Metadata } from "next";
 
 import { SignupForm } from "@/components/auth/signup-form";
+
+export const metadata: Metadata = {
+  title: "Signup",
+};
 
 export default function SignupPage() {
   return (

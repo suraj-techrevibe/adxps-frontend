@@ -6,6 +6,7 @@ import { ThemeProvider } from "@/components/providers/theme-provider";
 import { StoreProvider } from "@/components/providers/store-provider";
 
 import "@/styles/globals.css";
+import { ProfileProvider } from "@/components/providers/profile-provider";
 
 const interFont = Inter({
   variable: "--font-inter",
@@ -38,7 +39,7 @@ export default function RootLayout({
             enableSystem={false}
             disableTransitionOnChange
           >
-            {children}
+            <ProfileProvider>{children}</ProfileProvider>
             <Toaster />
           </ThemeProvider>
         </StoreProvider>

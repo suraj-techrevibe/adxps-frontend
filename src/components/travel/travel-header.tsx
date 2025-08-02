@@ -20,9 +20,10 @@ import {
   NavigationMenuList,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
-import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { travelNavLinks } from "@/constants/travel/travel-nav-links";
+import { PublicUserMenu } from "@/components/shared/public-user-menu";
+import { PublicSheetButtons } from "@/components/shared/public-sheet-buttons";
 
 export function TravelHeader() {
   const [lastScrollY, setLastScrollY] = useState<number>(0);
@@ -59,7 +60,7 @@ export function TravelHeader() {
           alt="logo"
           width={100}
           height={100}
-          className="w-auto h-13"
+          className="w-auto h-11"
         />
       </Link>
 
@@ -71,10 +72,7 @@ export function TravelHeader() {
                 <Link
                   prefetch={false}
                   href={item.href}
-                  className={cn(
-                    navigationMenuTriggerStyle(),
-                    "text-base h-10 px-5"
-                  )}
+                  className={navigationMenuTriggerStyle()}
                 >
                   {item.title}
                 </Link>
@@ -85,23 +83,7 @@ export function TravelHeader() {
       </NavigationMenu>
 
       <div className="flex items-center gap-2">
-        <Link prefetch={false} href="/login" className="hidden lg:inline">
-          <Button size="lg">Login</Button>
-        </Link>
-
-        <Link prefetch={false} href="/" className="hidden lg:inline">
-          <Button variant="outline" size="lg">
-            <Image
-              unoptimized={true}
-              src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNtJjbFMWQV3HATceW7Uf05v1CSaNu9wmoPsFg"
-              alt="logo"
-              width={24}
-              height={24}
-              className="w-5 h-auto"
-            />
-            Main Page
-          </Button>
-        </Link>
+        <PublicUserMenu />
 
         <Sheet>
           <SheetTrigger asChild className="inline lg:hidden">
@@ -135,13 +117,7 @@ export function TravelHeader() {
                   </NavigationMenuList>
                 </NavigationMenu>
 
-                <Link prefetch={false} href="/login">
-                  <Button>Login</Button>
-                </Link>
-
-                <Link prefetch={false} href="/">
-                  <Button variant="outline">Go to Main Page</Button>
-                </Link>
+                <PublicSheetButtons />
               </div>
             </ScrollArea>
           </SheetContent>

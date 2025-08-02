@@ -9,3 +9,7 @@ export type PaginatedResponse<RSchema> = {
   totalPages: number;
   totalResults: number;
 };
+
+export type ErrorResponse = {
+  message?: string;
+};

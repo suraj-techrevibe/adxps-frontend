@@ -19,12 +19,15 @@ import {
 import { UserRoleEnum } from "@/types/user";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { useAppDispatch } from "@/hooks/use-app-dispatch";
 import { useLoginUserMutation } from "@/store/api/authApi";
+import { setProfileInfo } from "@/store/slices/profileSlice";
 import { PasswordInput } from "@/components/ui/password-input";
 import { loginFormSchema, LoginFormValues } from "@/schemas/auth-schema";
 
 export function LoginForm() {
   const router = useRouter();
+  const dispatch = useAppDispatch();
   const [loginUser, { isLoading }] = useLoginUserMutation();
 
   const form = useForm<LoginFormValues>({
@@ -41,6 +44,8 @@ export function LoginForm() {
       const res = await loginUser(formValues).unwrap();
       localStorage.setItem("accessToken", res.tokens.access.token);
       localStorage.setItem("refreshToken", res.tokens.refresh.token);
+
+      dispatch(setProfileInfo(res.account));
 
       if (
         [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN].includes(

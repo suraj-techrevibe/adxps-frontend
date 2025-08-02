@@ -2,6 +2,7 @@ import {
   ForgotPasswordPayload,
   LoginUserPayload,
   LoginUserResponse,
+  LogoutUserPayload,
   ResetPasswordPayload,
   SendVerificationCodePayload,
   SignupUserPayload,
@@ -62,6 +63,14 @@ const authApi = apiSlice.injectEndpoints({
         body,
       }),
     }),
+
+    logoutUser: builder.mutation<EmptyResponse, LogoutUserPayload>({
+      query: (body) => ({
+        url: "/auth/logout",
+        method: "POST",
+        body,
+      }),
+    }),
   }),
 });
 
@@ -72,4 +81,5 @@ export const {
   useLoginUserMutation,
   useForgotPasswordMutation,
   useResetPasswordMutation,
+  useLogoutUserMutation,
 } = authApi;

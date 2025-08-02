@@ -1,5 +1,11 @@
 import React from "react";
 
+import { ProfileDetail } from "@/components/profile/profile-detail";
+
 export default function ProfilePage() {
-  return <div>ProfilePage</div>;
+  return (
+    <main className="w-full max-w-[80rem] mx-auto">
+      <ProfileDetail />
+    </main>
+  );
 }

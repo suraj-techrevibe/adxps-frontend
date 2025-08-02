@@ -1,13 +1,15 @@
-// import { Mutex } from "async-mutex";
+import { Mutex } from "async-mutex";
 import {
-  //   BaseQueryFn,
+  BaseQueryFn,
   createApi,
-  //   FetchArgs,
+  FetchArgs,
   fetchBaseQuery,
-  //   FetchBaseQueryError,
+  FetchBaseQueryError,
 } from "@reduxjs/toolkit/query/react";
+import { Tokens } from "@/types/auth";
+import { ErrorResponse } from "@/types/response";
 
-// const mutex = new Mutex();
+const mutex = new Mutex();
 
 const baseQuery = fetchBaseQuery({
   baseUrl: process.env.NEXT_PUBLIC_API_URL,
@@ -20,61 +22,63 @@ const baseQuery = fetchBaseQuery({
   },
 });
 
-// const baseQueryWithReauth: BaseQueryFn<
-//   string | FetchArgs,
-//   unknown,
-//   FetchBaseQueryError
-// > = async (args, api, extraOptions) => {
-//   await mutex.waitForUnlock();
+const baseQueryWithReauth: BaseQueryFn<
+  string | FetchArgs,
+  unknown,
+  FetchBaseQueryError
+> = async (args, api, extraOptions) => {
+  await mutex.waitForUnlock();
 
-//   let result = await baseQuery(args, api, extraOptions);
+  let result = await baseQuery(args, api, extraOptions);
 
-//   if (result.error && result.error.status === 401) {
-//     if (!mutex.isLocked()) {
-//       const release = await mutex.acquire();
+  if (
+    result.error &&
+    result.error.status === 401 &&
+    (result.error?.data as ErrorResponse)?.message === "Token expired"
+  ) {
+    if (!mutex.isLocked()) {
+      const release = await mutex.acquire();
 
-//       try {
-//         const refreshToken = localStorage.getItem("refreshToken");
-//         const refreshResult = await baseQuery(
-//           {
-//             url: "/auth/refresh-token",
-//             body: {
-//               refreshToken,
-//             },
-//             method: "POST",
-//           },
-//           api,
-//           extraOptions
-//         );
+      try {
+        const refreshToken = localStorage.getItem("refreshToken");
+        const refreshResult = await baseQuery(
+          {
+            url: "/auth/refresh-token",
+            body: {
+              refreshToken,
+            },
+            method: "POST",
+          },
+          api,
+          extraOptions
+        );
 
-//         if (refreshResult.data) {
-//           const {
-//             accessToken: newAcccessToken,
-//             refreshToken: newRefreshToken,
-//           } = refreshResult.data as RefreshTokenResult;
-//           localStorage.setItem("accessToken", newAcccessToken);
-//           localStorage.setItem("refreshToken", newRefreshToken);
+        if (refreshResult.data) {
+          const { access: newAcccessToken, refresh: newRefreshToken } =
+            refreshResult.data as Tokens;
+          localStorage.setItem("accessToken", newAcccessToken.token);
+          localStorage.setItem("refreshToken", newRefreshToken.token);
 
-//           result = await baseQuery(args, api, extraOptions);
-//         } else {
-//           localStorage.removeItem("accessToken");
-//           localStorage.removeItem("refreshToken");
-//           window.location.replace("/login");
-//         }
-//       } finally {
-//         release();
-//       }
-//     } else {
-//       await mutex.waitForUnlock();
-//       result = await baseQuery(args, api, extraOptions);
-//     }
-//   }
-//   return result;
-// };
+          result = await baseQuery(args, api, extraOptions);
+        } else {
+          localStorage.removeItem("accessToken");
+          localStorage.removeItem("refreshToken");
+          window.location.replace("/login");
+        }
+      } finally {
+        release();
+      }
+    } else {
+      await mutex.waitForUnlock();
+      result = await baseQuery(args, api, extraOptions);
+    }
+  }
+  return result;
+};
 
 export const apiSlice = createApi({
   reducerPath: "api",
-  baseQuery,
-  tagTypes: [],
+  baseQuery: baseQueryWithReauth,
+  tagTypes: ["Profile"],
   endpoints: () => ({}),
 });

@@ -13,7 +13,6 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
-import { cn } from "@/lib/utils";
 import {
   Collapsible,
   CollapsibleContent,
@@ -27,9 +26,10 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@/components/ui/navigation-menu";
-import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { homeNavLinks } from "@/constants/home/home-nav-links";
+import { PublicUserMenu } from "@/components/shared/public-user-menu";
+import { PublicSheetButtons } from "@/components/shared/public-sheet-buttons";
 
 export function HomeHeader() {
   const [lastScrollY, setLastScrollY] = useState<number>(0);
@@ -67,7 +67,8 @@ export function HomeHeader() {
           alt="logo"
           width={100}
           height={100}
-          className="w-20 h-auto"
+          priority={true}
+          className="w-18 h-auto"
         />
       </Link>
 
@@ -78,7 +79,7 @@ export function HomeHeader() {
               return (
                 <NavigationMenuItem key={item.title}>
                   <Link prefetch={false} href={item.href}>
-                    <NavigationMenuTrigger className="text-base h-10 px-5">
+                    <NavigationMenuTrigger className="cursor-pointer">
                       {item.title}
                     </NavigationMenuTrigger>
                   </Link>
@@ -116,10 +117,7 @@ export function HomeHeader() {
                 <Link
                   prefetch={false}
                   href={item.href}
-                  className={cn(
-                    navigationMenuTriggerStyle(),
-                    "text-base h-10 px-5"
-                  )}
+                  className={navigationMenuTriggerStyle()}
                 >
                   {item.title}
                 </Link>
@@ -130,9 +128,7 @@ export function HomeHeader() {
       </NavigationMenu>
 
       <div className="flex items-center gap-2">
-        <Link prefetch={false} href="/login" className="hidden lg:inline">
-          <Button size="lg">Login</Button>
-        </Link>
+        <PublicUserMenu />
 
         <Sheet>
           <SheetTrigger asChild className="inline lg:hidden">
@@ -204,9 +200,7 @@ export function HomeHeader() {
                   </NavigationMenuList>
                 </NavigationMenu>
 
-                <Link prefetch={false} href="/login">
-                  <Button>Login</Button>
-                </Link>
+                <PublicSheetButtons />
               </div>
             </ScrollArea>
           </SheetContent>

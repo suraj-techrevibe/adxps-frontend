@@ -45,3 +45,7 @@ export type ResetPasswordPayload = {
   code: string;
   password: string;
 };
+
+export type LogoutUserPayload = {
+  refreshToken: string;
+};

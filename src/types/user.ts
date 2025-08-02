@@ -1,7 +1,7 @@
 export enum UserRoleEnum {
-  USER,
-  ADMIN,
-  SUPER_ADMIN,
+  USER = "USER",
+  ADMIN = "ADMIN",
+  SUPER_ADMIN = "SUPER_ADMIN",
 }
 
 export type User = {
@@ -9,6 +9,7 @@ export type User = {
   name: string;
   email: string;
   role: UserRoleEnum;
+  avatar: string;
   isEmailVerified: boolean;
   createdAt: string;
   updatedAt: string;

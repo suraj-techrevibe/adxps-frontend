@@ -158,3 +158,17 @@ export type TravelHotFlightDeal = {
   travelType: string;
   cover: string;
 };
+
+export type TravelFlightDeal = {
+  id: string;
+  departureLocation: string;
+  destinationLocation: string;
+  travelType: string;
+  ticketCategory: string;
+  price: number;
+  validFrom: string;
+  validUntil: string;
+  cover: string;
+  createdAt: string;
+  updatedAt: string;
+};

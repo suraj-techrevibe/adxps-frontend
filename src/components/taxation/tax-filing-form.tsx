@@ -161,8 +161,8 @@ export function TaxFilingForm() {
               }
             : { hasSpouseForFullYear: false },
         bank: formValues.bank!,
-        identificationDoc: formValues.identificationDoc?.asset?.url ?? "",
-        paymentDoc: formValues.paymentDoc?.asset?.url ?? "",
+        identificationDoc: formValues.identificationDoc?.asset ?? "",
+        paymentDoc: formValues.paymentDoc?.asset ?? "",
         ...(!!formValues.notes?.length && { notes: formValues.notes }),
         hasAgreed: formValues.hasAgreed!,
       };

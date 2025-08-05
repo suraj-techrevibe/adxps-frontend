@@ -2,8 +2,6 @@
 
 import Link from "next/link";
 import { toast } from "sonner";
-import Image from "next/image";
-import { XIcon } from "lucide-react";
 import React, { useState } from "react";
 import { useFormContext } from "react-hook-form";
 
@@ -16,14 +14,12 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Input } from "@/components/ui/input";
-import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
-import { formatBytes } from "@/lib/format-bytes";
 import { uploadAsset } from "@/services/asset-service";
-import { FileUploader } from "@/components/ui/file-uploader";
 import { TaxFilingFormValues } from "@/schemas/taxation-schema";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { FileUploader, UploadedFileCard } from "@/components/ui/file-uploader";
 
 export function TaxFilingThirdForm() {
   const [isIdentificationDocUploading, setIsIdentificationDocUploading] =
@@ -40,7 +36,7 @@ export function TaxFilingThirdForm() {
 
         setIsIdentificationDocUploading(true);
         const asset = await uploadAsset(formData);
-        form.setValue("identificationDoc.asset", asset);
+        form.setValue("identificationDoc.asset", asset.url);
       }
     } catch {
       toast.error("Failed to upload identification document.");
@@ -57,7 +53,7 @@ export function TaxFilingThirdForm() {
 
         setIsPaymentDocUploading(true);
         const asset = await uploadAsset(formData);
-        form.setValue("paymentDoc.asset", asset);
+        form.setValue("paymentDoc.asset", asset.url);
       }
     } catch {
       toast.error("Failed to upload payment document.");
@@ -166,9 +162,11 @@ export function TaxFilingThirdForm() {
                     <FileUploader
                       multiple={false}
                       maxFileCount={1}
-                      maxSize={2 * 1024 * 1024}
+                      maxSize={1 * 1024 * 1024}
                       accept={{
-                        ["image/*"]: [".png", ".jpg", ".jpeg"],
+                        ["image/png"]: [],
+                        ["image/jpg"]: [],
+                        ["image/jpeg"]: [],
                       }}
                       value={field.value}
                       onValueChange={field.onChange}
@@ -180,47 +178,13 @@ export function TaxFilingThirdForm() {
                     />
                   </FormControl>
                   {!!form.watch("identificationDoc.asset") && (
-                    <div className="relative flex items-center gap-2.5 px-3">
-                      <div className="flex flex-1 gap-2.5">
-                        <Image
-                          src={form.watch("identificationDoc.asset.url")}
-                          alt={form.watch(
-                            "identificationDoc.asset.originalFilename"
-                          )}
-                          width={48}
-                          height={48}
-                          loading="lazy"
-                          className="aspect-square shrink-0 rounded-md object-cover"
-                        />
-                        <div className="flex flex-col gap-px">
-                          <p className="line-clamp-1 text-sm font-medium text-foreground/80">
-                            {form.watch(
-                              "identificationDoc.asset.originalFilename"
-                            )}
-                          </p>
-                          <p className="text-xs text-muted-foreground">
-                            {formatBytes(
-                              form.watch("identificationDoc.asset.bytes")
-                            )}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="icon"
-                          className="size-7"
-                          onClick={() => {
-                            form.setValue("identificationDoc.asset", undefined);
-                            form.setValue("identificationDoc.files", []);
-                          }}
-                        >
-                          <XIcon className="size-4" aria-hidden="true" />
-                          <span className="sr-only">Remove file</span>
-                        </Button>
-                      </div>
-                    </div>
+                    <UploadedFileCard
+                      url={form.watch("identificationDoc.asset") ?? ""}
+                      onRemove={() => {
+                        form.setValue("identificationDoc.asset", undefined);
+                        form.setValue("identificationDoc.files", []);
+                      }}
+                    />
                   )}
                 </div>
                 <FormDescription>
@@ -277,9 +241,11 @@ export function TaxFilingThirdForm() {
                     <FileUploader
                       multiple={false}
                       maxFileCount={1}
-                      maxSize={2 * 1024 * 1024}
+                      maxSize={1 * 1024 * 1024}
                       accept={{
-                        ["image/*"]: [".png", ".jpg", ".jpeg"],
+                        ["image/png"]: [],
+                        ["image/jpg"]: [],
+                        ["image/jpeg"]: [],
                       }}
                       value={field.value}
                       onValueChange={field.onChange}
@@ -291,41 +257,13 @@ export function TaxFilingThirdForm() {
                     />
                   </FormControl>
                   {!!form.watch("paymentDoc.asset") && (
-                    <div className="relative flex items-center gap-2.5 px-3">
-                      <div className="flex flex-1 gap-2.5">
-                        <Image
-                          src={form.watch("paymentDoc.asset.url")}
-                          alt={form.watch("paymentDoc.asset.originalFilename")}
-                          width={48}
-                          height={48}
-                          loading="lazy"
-                          className="aspect-square shrink-0 rounded-md object-cover"
-                        />
-                        <div className="flex flex-col gap-px">
-                          <p className="line-clamp-1 text-sm font-medium text-foreground/80">
-                            {form.watch("paymentDoc.asset.originalFilename")}
-                          </p>
-                          <p className="text-xs text-muted-foreground">
-                            {formatBytes(form.watch("paymentDoc.asset.bytes"))}
-                          </p>
-                        </div>
-                      </div>
-                      <div className="flex items-center gap-2">
-                        <Button
-                          type="button"
-                          variant="outline"
-                          size="icon"
-                          className="size-7"
-                          onClick={() => {
-                            form.setValue("paymentDoc.asset", undefined);
-                            form.setValue("paymentDoc.files", []);
-                          }}
-                        >
-                          <XIcon className="size-4" aria-hidden="true" />
-                          <span className="sr-only">Remove file</span>
-                        </Button>
-                      </div>
-                    </div>
+                    <UploadedFileCard
+                      url={form.watch("paymentDoc.asset") ?? ""}
+                      onRemove={() => {
+                        form.setValue("paymentDoc.asset", undefined);
+                        form.setValue("paymentDoc.files", []);
+                      }}
+                    />
                   )}
                 </div>
                 <FormDescription>

@@ -231,11 +231,11 @@ export const taxFilingFormSchema = z
     }),
     identificationDoc: z.object({
       files: z.array(z.instanceof(File)),
-      asset: assetSchema.optional(),
+      asset: z.string().optional(),
     }),
     paymentDoc: z.object({
       files: z.array(z.instanceof(File)),
-      asset: assetSchema.optional(),
+      asset: z.string().optional(),
     }),
     notes: z.string().optional(),
     hasAgreed: z.boolean().refine((value) => value, {

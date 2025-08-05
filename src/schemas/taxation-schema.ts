@@ -16,7 +16,7 @@ export const taxCalulatorFormSchema = z.object({
         return amount >= 0;
       },
       {
-        message: "Amout must not be less than 0.",
+        message: "Amount must not be less than 0.",
       }
     ),
   totalTaxWithheld: z

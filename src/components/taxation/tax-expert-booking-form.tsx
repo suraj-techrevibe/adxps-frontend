@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { toast } from "sonner";
+import Image from "next/image";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { PartyPopperIcon } from "lucide-react";
@@ -42,7 +43,6 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { createTaxExpertBooking } from "@/services/taxation-service";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { australianStateOptions } from "@/constants/shared/australian-state-options";
-import Image from "next/image";
 
 export function TaxExpertBookingForm() {
   const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
@@ -298,7 +298,7 @@ export function TaxExpertBookingForm() {
               <Button
                 type="submit"
                 disabled={isFormSubmitting}
-                className="w-24"
+                className="min-w-24"
               >
                 {isFormSubmitting ? (
                   <Icons.spinner className="w-4 h-4 animate-spin" />

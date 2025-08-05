@@ -89,7 +89,7 @@ export function PublicUserMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger>
-        <Avatar className="hidden lg:flex border shadow-xs size-9 rounded-lg cursor-pointer">
+        <Avatar className="hidden lg:flex border shadow-xs size-8 rounded-lg cursor-pointer">
           <AvatarImage
             src={profile.avatar}
             alt="avatar"

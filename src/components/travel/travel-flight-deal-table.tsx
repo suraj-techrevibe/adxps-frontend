@@ -4,7 +4,6 @@ import React from "react";
 import {
   ColumnFiltersState,
   PaginationState,
-  RowSelectionState,
   SortingState,
   VisibilityState,
   getCoreRowModel,
@@ -23,11 +22,12 @@ import { travelFlightDealColumns } from "@/components/travel/travel-flight-deal-
 import { TravelFlightDealTableToolbar } from "@/components/travel/travel-flight-deal-table-toolbar";
 
 export function TravelFlightDealTable() {
-  const [rowSelection, setRowSelection] = React.useState<RowSelectionState>({});
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({
       validFrom: false,
       validUntil: false,
+      status: false,
+      order: false,
     });
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
@@ -44,14 +44,11 @@ export function TravelFlightDealTable() {
     state: {
       sorting,
       columnVisibility,
-      rowSelection,
       columnFilters,
       pagination,
     },
-    enableRowSelection: true,
     manualPagination: true,
     rowCount: travelFlightDeals.length,
-    onRowSelectionChange: setRowSelection,
     onSortingChange: setSorting,
     onColumnFiltersChange: setColumnFilters,
     onColumnVisibilityChange: setColumnVisibility,

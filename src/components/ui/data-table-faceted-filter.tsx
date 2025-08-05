@@ -18,6 +18,7 @@ import {
 } from "@/components/ui/popover";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
+import { Badge } from "./badge";
 
 interface DataTableFacetedFilterProps<TData, TValue> {
   column?: Column<TData, TValue>;
@@ -42,6 +43,11 @@ export function DataTableFacetedFilter<TData, TValue>({
         <Button variant="outline" size="sm">
           <PlusCircleIcon />
           {title}
+          {selectedValues.size > 0 && (
+            <div className="rounded-full text-[10px] bg-primary text-background size-4 flex justify-center items-center">
+              {selectedValues.size}
+            </div>
+          )}
         </Button>
       </PopoverTrigger>
       <PopoverContent className="w-[200px] p-0" align="start">

@@ -10,7 +10,9 @@
     "validUntil": "2025-08-20T00:00:00Z",
     "cover": "https://example.com/images/nyc-london.jpg",
     "createdAt": "2025-08-01T08:00:00Z",
-    "updatedAt": "2025-08-01T08:00:00Z"
+    "updatedAt": "2025-08-01T08:00:00Z",
+    "status": "PUBLISHED",
+    "order": 1
   },
   {
     "id": "2",
@@ -23,7 +25,9 @@
     "validUntil": "2025-09-10T00:00:00Z",
     "cover": "https://example.com/images/tokyo-sydney.jpg",
     "createdAt": "2025-08-02T10:30:00Z",
-    "updatedAt": "2025-08-02T10:30:00Z"
+    "updatedAt": "2025-08-02T10:30:00Z",
+    "status": "PUBLISHED",
+    "order": 2
   },
   {
     "id": "3",
@@ -36,7 +40,9 @@
     "validUntil": "2025-08-25T00:00:00Z",
     "cover": "https://example.com/images/paris-rome.jpg",
     "createdAt": "2025-08-01T12:00:00Z",
-    "updatedAt": "2025-08-01T12:00:00Z"
+    "updatedAt": "2025-08-01T12:00:00Z",
+    "status": "ARCHIVED",
+    "order": 3
   },
   {
     "id": "4",
@@ -49,7 +55,9 @@
     "validUntil": "2025-08-22T00:00:00Z",
     "cover": "https://example.com/images/dubai-istanbul.jpg",
     "createdAt": "2025-08-01T14:45:00Z",
-    "updatedAt": "2025-08-01T14:45:00Z"
+    "updatedAt": "2025-08-01T14:45:00Z",
+    "status": "PUBLISHED",
+    "order": 4
   },
   {
     "id": "5",
@@ -62,7 +70,9 @@
     "validUntil": "2025-09-25T00:00:00Z",
     "cover": "https://example.com/images/la-tokyo.jpg",
     "createdAt": "2025-08-01T16:20:00Z",
-    "updatedAt": "2025-08-01T16:20:00Z"
+    "updatedAt": "2025-08-01T16:20:00Z",
+    "status": "ARCHIVED",
+    "order": 5
   },
   {
     "id": "6",
@@ -75,7 +85,9 @@
     "validUntil": "2025-08-15T00:00:00Z",
     "cover": "https://example.com/images/berlin-amsterdam.jpg",
     "createdAt": "2025-08-01T18:00:00Z",
-    "updatedAt": "2025-08-01T18:00:00Z"
+    "updatedAt": "2025-08-01T18:00:00Z",
+    "status": "PUBLISHED",
+    "order": 6
   },
   {
     "id": "7",
@@ -88,7 +100,9 @@
     "validUntil": "2025-09-15T00:00:00Z",
     "cover": "https://example.com/images/sf-seoul.jpg",
     "createdAt": "2025-08-01T20:00:00Z",
-    "updatedAt": "2025-08-01T20:00:00Z"
+    "updatedAt": "2025-08-01T20:00:00Z",
+    "status": "PUBLISHED",
+    "order": 7
   },
   {
     "id": "8",
@@ -101,7 +115,9 @@
     "validUntil": "2025-08-18T00:00:00Z",
     "cover": "https://example.com/images/toronto-vancouver.jpg",
     "createdAt": "2025-08-02T09:00:00Z",
-    "updatedAt": "2025-08-02T09:00:00Z"
+    "updatedAt": "2025-08-02T09:00:00Z",
+    "status": "ARCHIVED",
+    "order": 8
   },
   {
     "id": "9",
@@ -114,7 +130,9 @@
     "validUntil": "2025-08-20T00:00:00Z",
     "cover": "https://example.com/images/madrid-barcelona.jpg",
     "createdAt": "2025-08-01T21:00:00Z",
-    "updatedAt": "2025-08-01T21:00:00Z"
+    "updatedAt": "2025-08-01T21:00:00Z",
+    "status": "PUBLISHED",
+    "order": 9
   },
   {
     "id": "10",
@@ -127,6 +145,8 @@
     "validUntil": "2025-08-30T00:00:00Z",
     "cover": "https://example.com/images/singapore-bali.jpg",
     "createdAt": "2025-08-02T11:00:00Z",
-    "updatedAt": "2025-08-02T11:00:00Z"
+    "updatedAt": "2025-08-02T11:00:00Z",
+    "status": "PUBLISHED",
+    "order": 10
   }
 ]

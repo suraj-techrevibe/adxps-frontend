@@ -159,6 +159,11 @@ export type TravelHotFlightDeal = {
   cover: string;
 };
 
+export enum TravelFlightDealStatusEnum {
+  PUBLISHED = "PUBLISHED",
+  ARCHIVED = "ARCHIVED",
+}
+
 export type TravelFlightDeal = {
   id: string;
   departureLocation: string;
@@ -169,6 +174,8 @@ export type TravelFlightDeal = {
   validFrom: string;
   validUntil: string;
   cover: string;
+  status: string;
+  order: number;
   createdAt: string;
   updatedAt: string;
 };

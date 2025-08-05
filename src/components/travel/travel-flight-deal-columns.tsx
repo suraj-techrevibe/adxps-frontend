@@ -81,6 +81,28 @@ export const travelFlightDealColumns: ColumnDef<TravelFlightDeal, any>[] = [
     enableHiding: true,
   }),
 
+  columnHelper.accessor("status", {
+    header: (info) => (
+      <DataTableColumnHeader column={info.column} title="Status" />
+    ),
+    cell: (info) => {
+      return <span className="font-medium">{info.getValue()}</span>;
+    },
+    enableSorting: false,
+    enableHiding: true,
+  }),
+
+  columnHelper.accessor("order", {
+    header: (info) => (
+      <DataTableColumnHeader column={info.column} title="Order" />
+    ),
+    cell: (info) => {
+      return <span className="font-medium">{info.getValue()}</span>;
+    },
+    enableSorting: true,
+    enableHiding: true,
+  }),
+
   columnHelper.accessor("validFrom", {
     header: (info) => (
       <DataTableColumnHeader column={info.column} title="Valid From" />

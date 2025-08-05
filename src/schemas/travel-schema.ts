@@ -2,6 +2,7 @@ import { z } from "zod";
 import { isValidPhoneNumber } from "libphonenumber-js";
 
 import { TravelTypeEnum } from "@/types/travel";
+import { assetSchema } from "./asset-schema";
 
 export const travelStarterFormSchema = z
   .object({
@@ -310,3 +311,81 @@ export const travelContactFormSchema = z.object({
 });
 
 export type TravelContactFormValues = z.infer<typeof travelContactFormSchema>;
+
+export const travelFlightDealFormSchema = z
+  .object({
+    travelType: z.string().nonempty(),
+    ticketCategory: z.string().nonempty(),
+    departureLocation: z.string().nonempty({
+      message: "Please select a location.",
+    }),
+    destinationLocation: z.string().nonempty({
+      message: "Please select a location.",
+    }),
+    validFrom: z.date().nullable(),
+    validUntil: z.date().nullable(),
+    price: z
+      .string()
+      .min(1, {
+        message: "Please enter an amount.",
+      })
+      .refine(
+        (value) => {
+          const amount = Number(value);
+          return amount >= 0;
+        },
+        {
+          message: "Price must not be less than 0.",
+        }
+      ),
+    cover: z.object({
+      files: z.array(z.instanceof(File)),
+      asset: assetSchema.optional(),
+    }),
+    status: z.string().nonempty({
+      message: "Please select an option.",
+    }),
+    order: z
+      .string()
+      .min(1, {
+        message: "Please enter a number.",
+      })
+      .refine(
+        (value) => {
+          const amount = Number(value);
+          return amount >= 0;
+        },
+        {
+          message: "Order must not be less than 0.",
+        }
+      ),
+  })
+  .superRefine((values, ctx) => {
+    if (!values.validFrom) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Please select a date.",
+        path: ["validFrom"],
+      });
+    }
+
+    if (!values.validUntil) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Please select a date.",
+        path: ["validUntil"],
+      });
+    }
+
+    if (!values.cover?.asset) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Please upload an image.",
+        path: ["cover", "files"],
+      });
+    }
+  });
+
+export type TravelFlightDealFormValues = z.infer<
+  typeof travelFlightDealFormSchema
+>;

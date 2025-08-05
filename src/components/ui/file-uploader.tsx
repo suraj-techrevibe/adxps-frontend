@@ -205,6 +205,7 @@ export function FileUploader(props: FileUploaderProps) {
             className={cn(
               "group relative grid h-52 w-full cursor-pointer place-items-center rounded-lg border-1 border-input px-3 py-1 text-center transition bg-transparent hover:bg dark:bg-input/30 dark:hover:bg-input/50",
               "ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+              "aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive",
               isDragActive && "border-muted-foreground/50",
               isDisabled && "pointer-events-none opacity-60",
               className

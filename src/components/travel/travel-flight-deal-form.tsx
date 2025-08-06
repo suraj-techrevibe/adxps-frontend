@@ -2,11 +2,11 @@
 
 import React from "react";
 import { toast } from "sonner";
-import Image from "next/image";
 import { format } from "date-fns";
 import { useForm } from "react-hook-form";
-import { CalendarIcon, XIcon } from "lucide-react";
+import { useParams } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { CalendarIcon, Loader2Icon } from "lucide-react";
 
 import {
   Form,
@@ -17,6 +17,11 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
+import {
+  useCreateTravelFlightDealMutation,
+  useLazyGetTravelFlightDealByIdQuery,
+  useUpdateTravelFlightDealMutation,
+} from "@/store/api/travelApi";
 import {
   Select,
   SelectContent,
@@ -36,17 +41,29 @@ import {
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { formatBytes } from "@/lib/format-bytes";
 import { Calendar } from "@/components/ui/calendar";
 import { uploadAsset } from "@/services/asset-service";
-import { FileUploader } from "@/components/ui/file-uploader";
 import { travelTypeOptions } from "@/constants/travel/travel-type-options";
+import { FileUploader, UploadedFileCard } from "@/components/ui/file-uploader";
 import { ticketCategoryOptions } from "@/constants/travel/ticket-category-options";
 import { travelFlightDealStatuses } from "@/constants/travel/travel-flight-deal-statuses";
 
-export function TravelFlightDealForm() {
+type TravelFlightDealFormProps = {
+  isEditing?: boolean;
+};
+
+export function TravelFlightDealForm({
+  isEditing = false,
+}: TravelFlightDealFormProps) {
+  const params = useParams<{ flightDealId: string }>();
   const [isCoverUploading, setIsCoverUploading] =
     React.useState<boolean>(false);
+
+  const [createTravelFlightDeal, { isLoading: isFlightDealCreating }] =
+    useCreateTravelFlightDealMutation();
+  const [updateTravelFlightDeal, { isLoading: isFlightDealUpdating }] =
+    useUpdateTravelFlightDealMutation();
+  const [getTravelFlightDealById] = useLazyGetTravelFlightDealByIdQuery();
 
   const form = useForm<TravelFlightDealFormValues>({
     mode: "onSubmit",
@@ -76,16 +93,66 @@ export function TravelFlightDealForm() {
 
         setIsCoverUploading(true);
         const asset = await uploadAsset(formData);
-        form.setValue("cover.asset", asset);
+        form.setValue("cover.asset", asset.url);
       }
     } catch {
-      toast.error("Failed to upload identification document.");
+      toast.error("Failed to upload cover.");
     } finally {
       setIsCoverUploading(false);
     }
   }
 
-  function handleFormSubmit(formValues: TravelFlightDealFormValues) {}
+  async function handleFormSubmit(formValues: TravelFlightDealFormValues) {
+    try {
+      const payload = {
+        ...formValues,
+        validFrom: format(formValues.validFrom!, "dd MMM, yyyy"),
+        validUntil: format(formValues.validUntil!, "dd MMM, yyyy"),
+        price: Number(formValues.price),
+        cover: formValues.cover.asset ?? "",
+        order: Number(formValues.order),
+      };
+      if (isEditing) {
+        await updateTravelFlightDeal({
+          id: params.flightDealId,
+          body: payload,
+        }).unwrap();
+        toast.success("Update flight deal successfully");
+      } else {
+        await createTravelFlightDeal(payload).unwrap();
+        form.reset();
+        toast.success("Create flight deal successfully");
+      }
+    } catch {
+      toast.error("Failed to create flight deal");
+    }
+  }
+
+  async function handleGetTravelFlightDealById() {
+    try {
+      const response = await getTravelFlightDealById(
+        params.flightDealId
+      ).unwrap();
+      form.setValue("departureLocation", response.departureLocation);
+      form.setValue("destinationLocation", response.destinationLocation);
+      form.setValue("travelType", response.travelType);
+      form.setValue("ticketCategory", response.ticketCategory);
+      form.setValue("validFrom", new Date(response.validFrom));
+      form.setValue("validUntil", new Date(response.validUntil));
+      form.setValue("price", response.price.toString());
+      form.setValue("cover.asset", response.cover);
+      form.setValue("status", response.status);
+      form.setValue("order", response.order.toString());
+    } catch {
+      toast.error("Failed to fetch flight deal");
+    }
+  }
+
+  React.useEffect(() => {
+    if (isEditing) {
+      handleGetTravelFlightDealById();
+    }
+  }, []);
 
   return (
     <Form {...form}>
@@ -275,14 +342,15 @@ export function TravelFlightDealForm() {
           render={({ field }) => (
             <FormItem className="col-span-1 sm:col-span-2">
               <FormLabel>Cover</FormLabel>
-              <div className="flex flex-col gap-6">
+              <div className="flex flex-col gap-4">
                 <FormControl>
                   <FileUploader
                     multiple={false}
                     maxFileCount={1}
                     maxSize={200 * 1024}
                     accept={{
-                      ["image/*"]: [".png", ".jpg", ".jpeg"],
+                      ["image/jpg"]: [],
+                      ["image/jpeg"]: [],
                     }}
                     value={field.value}
                     onValueChange={field.onChange}
@@ -292,41 +360,13 @@ export function TravelFlightDealForm() {
                 </FormControl>
 
                 {!!form.watch("cover.asset") && (
-                  <div className="relative flex items-center gap-2.5 px-3">
-                    <div className="flex flex-1 gap-2.5">
-                      <Image
-                        src={form.watch("cover.asset.url")}
-                        alt={form.watch("cover.asset.originalFilename")}
-                        width={48}
-                        height={48}
-                        loading="lazy"
-                        className="aspect-square shrink-0 rounded-md object-cover"
-                      />
-                      <div className="flex flex-col gap-px">
-                        <p className="line-clamp-1 text-sm font-medium text-foreground/80">
-                          {form.watch("cover.asset.originalFilename")}
-                        </p>
-                        <p className="text-xs text-muted-foreground">
-                          {formatBytes(form.watch("cover.asset.bytes"))}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="icon"
-                        className="size-7"
-                        onClick={() => {
-                          form.setValue("cover.asset", undefined);
-                          form.setValue("cover.files", []);
-                        }}
-                      >
-                        <XIcon className="size-4" aria-hidden="true" />
-                        <span className="sr-only">Remove file</span>
-                      </Button>
-                    </div>
-                  </div>
+                  <UploadedFileCard
+                    url={form.watch("cover.asset") ?? ""}
+                    onRemove={() => {
+                      form.setValue("cover.asset", undefined);
+                      form.setValue("cover.files", []);
+                    }}
+                  />
                 )}
               </div>
               <FormMessage />
@@ -379,8 +419,18 @@ export function TravelFlightDealForm() {
         />
 
         <div className="col-span-1 sm:col-span-2 flex justify-end">
-          <Button type="submit" className="min-w-24">
-            Submit
+          <Button
+            type="submit"
+            className="min-w-24"
+            disabled={isFlightDealCreating || isFlightDealUpdating}
+          >
+            {isFlightDealCreating || isFlightDealUpdating ? (
+              <Loader2Icon className="size-5 animte-spin" />
+            ) : isEditing ? (
+              "Update"
+            ) : (
+              "Submit"
+            )}
           </Button>
         </div>
       </form>

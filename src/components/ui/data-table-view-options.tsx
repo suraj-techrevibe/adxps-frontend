@@ -9,13 +9,15 @@ import {
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
 } from "@/components/ui/dropdown-menu";
-import { Button } from "@/components/ui/button";
 import { decamelize } from "@/lib/decamelize";
+import { Button } from "@/components/ui/button";
 
 export function DataTableViewOptions<TData>({
   table,
+  columnHeaderMaps,
 }: {
   table: Table<TData>;
+  columnHeaderMaps: Map<string, string>;
 }) {
   return (
     <DropdownMenu>
@@ -32,6 +34,8 @@ export function DataTableViewOptions<TData>({
               typeof column.accessorFn !== "undefined" && column.getCanHide()
           )
           .map((column) => {
+            console.log(column);
+
             return (
               <DropdownMenuCheckboxItem
                 key={column.id}
@@ -39,7 +43,7 @@ export function DataTableViewOptions<TData>({
                 checked={column.getIsVisible()}
                 onCheckedChange={(value) => column.toggleVisibility(!!value)}
               >
-                {decamelize(column.id)}
+                {columnHeaderMaps.get(column.id) ?? decamelize(column.id)}
               </DropdownMenuCheckboxItem>
             );
           })}

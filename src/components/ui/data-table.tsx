@@ -48,7 +48,7 @@ export function DataTable<TData, TValue>({
           {isLoading ? (
             <>
               {Array.from({
-                length: 10,
+                length: 5,
               }).map((_, index) => {
                 return (
                   <TableRow key={index}>

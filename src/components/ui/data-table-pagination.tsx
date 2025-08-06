@@ -50,7 +50,7 @@ export function DataTablePagination<TData>({
         {table.getPageCount() === 0 ? 1 : table.getPageCount()}
       </div>
 
-      <div className="flex items-center space-x-2">
+      <div className="flex items-center gap-2">
         <Button
           variant="outline"
           className="hidden h-8 w-8 p-0 lg:flex"

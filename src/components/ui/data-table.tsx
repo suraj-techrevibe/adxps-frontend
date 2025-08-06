@@ -13,15 +13,15 @@ import {
 } from "@/components/ui/table";
 import { Skeleton } from "@/components/ui/skeleton";
 
-interface DataTableProps<TData, TValue> {
+interface DataTableProps<TData> {
   table: ReactTable<TData>;
   isLoading?: boolean;
 }
 
-export function DataTable<TData, TValue>({
+export function DataTable<TData>({
   table,
   isLoading = false,
-}: DataTableProps<TData, TValue>) {
+}: DataTableProps<TData>) {
   return (
     <div className="rounded-md border">
       <Table>

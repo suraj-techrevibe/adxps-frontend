@@ -32,7 +32,6 @@ function FileUploader(props: FileUploaderProps) {
     value: valueProp,
     onValueChange,
     onUpload,
-    progresses,
     accept = {
       "image/*": [],
     },

@@ -49,9 +49,11 @@ export function CountdownButton({
 
   useEffect(() => {
     startCountdown();
+
     return () => {
       if (counterRef.current) clearInterval(counterRef.current);
     };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

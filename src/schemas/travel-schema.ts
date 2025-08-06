@@ -2,7 +2,6 @@ import { z } from "zod";
 import { isValidPhoneNumber } from "libphonenumber-js";
 
 import { TravelTypeEnum } from "@/types/travel";
-import { assetSchema } from "./asset-schema";
 
 export const travelStarterFormSchema = z
   .object({

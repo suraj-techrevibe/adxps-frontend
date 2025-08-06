@@ -33,8 +33,8 @@ export function ProfileDetail() {
         <WrenchIcon />
         <AlertTitle>Under Construction</AlertTitle>
         <AlertDescription>
-          We're still working on this site to bring you the best experience.
-          Hang tight and come back soon!
+          We&apos;re still working on this site to bring you the best
+          experience. Hang tight and come back soon!
         </AlertDescription>
       </Alert>
     </section>

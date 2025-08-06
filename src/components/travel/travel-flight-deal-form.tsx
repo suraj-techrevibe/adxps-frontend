@@ -55,7 +55,7 @@ type TravelFlightDealFormProps = {
 export function TravelFlightDealForm({
   isEditing = false,
 }: TravelFlightDealFormProps) {
-  const params = useParams<{ flightDealId: string }>();
+  const params = useParams<{ flightDealId?: string }>();
   const [isCoverUploading, setIsCoverUploading] =
     React.useState<boolean>(false);
 
@@ -112,7 +112,7 @@ export function TravelFlightDealForm({
         cover: formValues.cover.asset ?? "",
         order: Number(formValues.order),
       };
-      if (isEditing) {
+      if (isEditing && params.flightDealId) {
         await updateTravelFlightDeal({
           id: params.flightDealId,
           body: payload,
@@ -130,6 +130,10 @@ export function TravelFlightDealForm({
 
   async function handleGetTravelFlightDealById() {
     try {
+      if (!params.flightDealId) {
+        throw new Error("Flight deal id is required");
+      }
+
       const response = await getTravelFlightDealById(
         params.flightDealId
       ).unwrap();
@@ -152,6 +156,7 @@ export function TravelFlightDealForm({
     if (isEditing) {
       handleGetTravelFlightDealById();
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   return (

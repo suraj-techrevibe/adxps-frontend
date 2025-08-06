@@ -2,7 +2,6 @@ import { z } from "zod";
 import { differenceInYears } from "date-fns";
 
 import { VisaStatusEnum } from "@/types/shared";
-import { assetSchema } from "@/schemas/asset-schema";
 
 export const taxCalulatorFormSchema = z.object({
   grossAnnualIncome: z

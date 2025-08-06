@@ -18,6 +18,8 @@ export function ProfileProvider({ children }: { children: React.ReactNode }) {
     if (isError) {
       dispatch(setProfileInfo(null));
     }
+
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [data, isSuccess, isError]);
 
   return <>{children}</>;

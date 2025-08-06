@@ -11,89 +11,23 @@ import { FileText, UploadIcon, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/ui/button";
-import { Progress } from "@/components/ui/progress";
 import { formatBytes } from "@/lib/format-bytes";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import { useControllableState } from "@/hooks/use-controllable-state";
+import { isImageUrl } from "@/lib/is-image-url";
 
 interface FileUploaderProps extends React.HTMLAttributes<HTMLDivElement> {
-  /**
-   * Value of the uploader.
-   * @type File[]
-   * @default undefined
-   * @example value={files}
-   */
   value?: File[];
-
-  /**
-   * Function to be called when the value changes.
-   * @type (files: File[]) => void
-   * @default undefined
-   * @example onValueChange={(files) => setFiles(files)}
-   */
   onValueChange?: (files: File[]) => void;
-
-  /**
-   * Function to be called when files are uploaded.
-   * @type (files: File[]) => Promise<void>
-   * @default undefined
-   * @example onUpload={(files) => uploadFiles(files)}
-   */
   onUpload?: (files: File[]) => Promise<void>;
-
-  /**
-   * Progress of the uploaded files.
-   * @type Record<string, number> | undefined
-   * @default undefined
-   * @example progresses={{ "file1.png": 50 }}
-   */
   progresses?: Record<string, number>;
-
-  /**
-   * Accepted file types for the uploader.
-   * @type { [key: string]: string[]}
-   * @default
-   * ```ts
-   * { "image/*": [] }
-   * ```
-   * @example accept={["image/png", "image/jpeg"]}
-   */
   accept?: DropzoneProps["accept"];
-
-  /**
-   * Maximum file size for the uploader.
-   * @type number | undefined
-   * @default 1024 * 1024 * 2 // 2MB
-   * @example maxSize={1024 * 1024 * 2} // 2MB
-   */
   maxSize?: DropzoneProps["maxSize"];
-
-  /**
-   * Maximum number of files for the uploader.
-   * @type number | undefined
-   * @default 1
-   * @example maxFileCount={4}
-   */
   maxFileCount?: DropzoneProps["maxFiles"];
-
-  /**
-   * Whether the uploader should accept multiple files.
-   * @type boolean
-   * @default false
-   * @example multiple
-   */
   multiple?: boolean;
-
-  /**
-   * Whether the uploader is disabled.
-   * @type boolean
-   * @default false
-   * @example disabled
-   */
   disabled?: boolean;
 }
 
-export function FileUploader(props: FileUploaderProps) {
+function FileUploader(props: FileUploaderProps) {
   const {
     value: valueProp,
     onValueChange,
@@ -138,8 +72,10 @@ export function FileUploader(props: FileUploaderProps) {
       setFiles(updatedFiles);
 
       if (rejectedFiles.length > 0) {
-        rejectedFiles.forEach(({ file }) => {
-          toast.error(`File ${file.name} was rejected`);
+        rejectedFiles.forEach(({ file, errors }) => {
+          toast.error(errors[0].message, {
+            description: `${file.name} was rejected`,
+          });
         });
       }
 
@@ -190,7 +126,7 @@ export function FileUploader(props: FileUploaderProps) {
   const isDisabled = disabled || (files?.length ?? 0) >= maxFileCount;
 
   return (
-    <div className="relative flex flex-col gap-6 overflow-hidden">
+    <div className="relative flex flex-col gap-4 overflow-hidden">
       <Dropzone
         onDrop={onDrop}
         accept={accept}
@@ -253,18 +189,15 @@ export function FileUploader(props: FileUploaderProps) {
         )}
       </Dropzone>
       {files?.length ? (
-        <ScrollArea className="h-fit w-full px-3">
-          <div className="flex max-h-48 flex-col gap-4">
-            {files?.map((file, index) => (
-              <FileCard
-                key={index}
-                file={file}
-                onRemove={() => onRemove(index)}
-                progress={progresses?.[file.name]}
-              />
-            ))}
-          </div>
-        </ScrollArea>
+        <div className="flex flex-wrap gap-4">
+          {files?.map((file, index) => (
+            <FileCard
+              key={index}
+              file={file}
+              onRemove={() => onRemove(index)}
+            />
+          ))}
+        </div>
       ) : null}
     </div>
   );
@@ -276,35 +209,21 @@ interface FileCardProps {
   progress?: number;
 }
 
-function FileCard({ file, progress, onRemove }: FileCardProps) {
+function FileCard({ file, onRemove }: FileCardProps) {
   return (
-    <div className="relative flex items-center gap-2.5">
-      <div className="flex flex-1 gap-2.5">
-        {isFileWithPreview(file) ? <FilePreview file={file} /> : null}
-        <div className="flex w-full flex-col gap-2">
-          <div className="flex flex-col gap-px">
-            <p className="line-clamp-1 text-sm font-medium text-foreground/80">
-              {file.name}
-            </p>
-            <p className="text-xs text-muted-foreground">
-              {formatBytes(file.size)}
-            </p>
-          </div>
-          {progress ? <Progress value={progress} /> : null}
-        </div>
-      </div>
-      <div className="flex items-center gap-2">
-        <Button
-          type="button"
-          variant="outline"
-          size="icon"
-          className="size-7"
-          onClick={onRemove}
-        >
-          <X className="size-4" aria-hidden="true" />
-          <span className="sr-only">Remove file</span>
-        </Button>
-      </div>
+    <div className="relative size-20 border shadow-xs rounded-lg flex justify-center items-center">
+      {isFileWithPreview(file) ? <FilePreview file={file} /> : null}
+
+      <Button
+        type="button"
+        variant="outline"
+        size="icon"
+        className="cursor-pointer -top-1 -right-1 absolute size-5 rounded-full"
+        onClick={onRemove}
+      >
+        <X className="size-3" aria-hidden="true" />
+        <span className="sr-only">Remove file</span>
+      </Button>
     </div>
   );
 }
@@ -326,7 +245,7 @@ function FilePreview({ file }: FilePreviewProps) {
         width={48}
         height={48}
         loading="lazy"
-        className="aspect-square shrink-0 rounded-md object-cover"
+        className="w-full h-full shrink-0 rounded-md object-cover object-center"
       />
     );
   }
@@ -335,3 +254,44 @@ function FilePreview({ file }: FilePreviewProps) {
     <FileText className="size-10 text-muted-foreground" aria-hidden="true" />
   );
 }
+
+function UploadedFileCard({
+  url,
+  onRemove,
+}: {
+  url: string;
+  onRemove: () => void;
+}) {
+  return (
+    <div className="relative size-20 border shadow-xs rounded-lg flex justify-center items-center">
+      {isImageUrl(url) ? (
+        <Image
+          src={url}
+          alt="cover"
+          width={48}
+          height={48}
+          loading="lazy"
+          className="w-full h-full shrink-0 rounded-md object-cover object-center"
+        />
+      ) : (
+        <FileText
+          className="size-10 text-muted-foreground"
+          aria-hidden="true"
+        />
+      )}
+
+      <Button
+        type="button"
+        variant="outline"
+        size="icon"
+        className="cursor-pointer -top-1 -right-1 absolute size-5 rounded-full"
+        onClick={onRemove}
+      >
+        <X className="size-3" aria-hidden="true" />
+        <span className="sr-only">Remove file</span>
+      </Button>
+    </div>
+  );
+}
+
+export { FileUploader, FileCard, UploadedFileCard };

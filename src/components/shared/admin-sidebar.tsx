@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { GalleryVerticalEndIcon } from "lucide-react";
 
 import {
   Sidebar,
@@ -14,8 +14,8 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
+import { useAppSelector } from "@/hooks/use-app-selector";
 import { adminNavLinks } from "@/constants/admin/admin-nav-links";
-import Image from "next/image";
 
 export function AdminSidebar({
   variant,
@@ -23,6 +23,7 @@ export function AdminSidebar({
   variant: "sidebar" | "floating" | "inset";
 }) {
   const pathname = usePathname();
+  const profile = useAppSelector((state) => state.profile.info);
 
   return (
     <Sidebar collapsible="offcanvas" variant={variant}>
@@ -53,20 +54,26 @@ export function AdminSidebar({
         <SidebarGroup>
           <SidebarGroupContent>
             <SidebarMenu className="gap-2">
-              {adminNavLinks.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton
-                    asChild
-                    isActive={pathname.startsWith(item.url)}
-                    className="data-[active=true]:bg-sidebar-primary data-[active=true]:text-sidebar-primary-foreground"
-                  >
-                    <Link href={item.url}>
-                      <item.icon />
-                      <span>{item.title}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
+              {adminNavLinks.map((item) => {
+                if (profile?.role && item.roles.includes(profile.role)) {
+                  return (
+                    <SidebarMenuItem key={item.title}>
+                      <SidebarMenuButton
+                        asChild
+                        isActive={pathname.startsWith(item.url)}
+                        className="data-[active=true]:bg-sidebar-primary data-[active=true]:text-sidebar-primary-foreground"
+                      >
+                        <Link href={item.url}>
+                          <item.icon />
+                          <span>{item.title}</span>
+                        </Link>
+                      </SidebarMenuButton>
+                    </SidebarMenuItem>
+                  );
+                }
+
+                return null;
+              })}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>

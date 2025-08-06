@@ -1,0 +1,93 @@
+"use client";
+
+import React from "react";
+import {
+  ColumnFiltersState,
+  PaginationState,
+  SortingState,
+  VisibilityState,
+  getCoreRowModel,
+  getFacetedRowModel,
+  getFacetedUniqueValues,
+  getFilteredRowModel,
+  getPaginationRowModel,
+  getSortedRowModel,
+  useReactTable,
+} from "@tanstack/react-table";
+
+import { DataTable } from "@/components/ui/data-table";
+import { useGetUsersQuery } from "@/store/api/userApi";
+import { userTableColumns } from "@/components/user/user-table-columns";
+import { UserTableToolbar } from "@/components/user/user-table-toolbar";
+import { DataTablePagination } from "@/components/ui/data-table-pagination";
+
+export function UserTable() {
+  const [columnVisibility, setColumnVisibility] =
+    React.useState<VisibilityState>({});
+  const [sorting, setSorting] = React.useState<SortingState>([]);
+  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
+    []
+  );
+  const [pagination, setPagination] = React.useState<PaginationState>({
+    pageIndex: 0,
+    pageSize: 10,
+  });
+
+  const filterParams = columnFilters
+    .filter((filter) => filter.value != null && filter.value !== "")
+    .flatMap((filter) => {
+      if (Array.isArray(filter.value)) {
+        return filter.value.map((v) => `${filter.id}=${encodeURIComponent(v)}`);
+      }
+      return `${filter.id}=${encodeURIComponent(String(filter.value))}`;
+    })
+    .join("&");
+
+  const sortingParams = sorting
+    .map((sort) => `${sort.id}:${sort.desc ? "desc" : "asc"}`)
+    .join(",");
+
+  const queryString = [
+    `limit=${pagination.pageSize}`,
+    `page=${pagination.pageIndex + 1}`,
+    filterParams ? `${filterParams}` : "",
+    sortingParams ? `sortBy=${sortingParams}` : "",
+  ]
+    .filter(Boolean)
+    .join("&");
+
+  const { data: users, isLoading } = useGetUsersQuery(queryString);
+
+  const table = useReactTable({
+    data: users?.results ?? [],
+    columns: userTableColumns,
+    state: {
+      sorting,
+      columnVisibility,
+      columnFilters,
+      pagination,
+    },
+    manualPagination: true,
+    manualFiltering: true,
+    manualSorting: true,
+    rowCount: users?.totalResults ?? 0,
+    onSortingChange: setSorting,
+    onColumnFiltersChange: setColumnFilters,
+    onColumnVisibilityChange: setColumnVisibility,
+    onPaginationChange: setPagination,
+    getCoreRowModel: getCoreRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
+    getPaginationRowModel: getPaginationRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    getFacetedRowModel: getFacetedRowModel(),
+    getFacetedUniqueValues: getFacetedUniqueValues(),
+  });
+
+  return (
+    <div className="space-y-4">
+      <UserTableToolbar table={table} />
+      <DataTable table={table} isLoading={isLoading} />
+      <DataTablePagination table={table} />
+    </div>
+  );
+}

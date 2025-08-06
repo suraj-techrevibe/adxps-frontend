@@ -1,0 +1,116 @@
+"use client";
+
+import { format } from "date-fns";
+import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
+
+import { User } from "@/types/user";
+import { UserTableRowActions } from "@/components/user/user-table-row-actions";
+import { DataTableColumnHeader } from "@/components/ui/data-table-column-header";
+import { userColumnHeaderMaps } from "@/constants/user/user-column-headers";
+
+const columnHelper = createColumnHelper<User>();
+
+export const userTableColumns: ColumnDef<User, any>[] = [
+  columnHelper.accessor("id", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={userColumnHeaderMaps}
+      />
+    ),
+    cell: (info) => (
+      <div className="w-[80px]">
+        {(info.row.index + 1).toString().padStart(2, "0")}
+      </div>
+    ),
+    enableSorting: false,
+    enableHiding: false,
+  }),
+
+  columnHelper.accessor("name", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={userColumnHeaderMaps}
+      />
+    ),
+    cell: (info) => {
+      return <span className="truncate font-medium">{info.getValue()}</span>;
+    },
+    enableSorting: true,
+    enableHiding: true,
+  }),
+
+  columnHelper.accessor("email", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={userColumnHeaderMaps}
+      />
+    ),
+    cell: (info) => {
+      return <span className="truncate font-medium">{info.getValue()}</span>;
+    },
+    enableSorting: true,
+    enableHiding: false,
+  }),
+
+  columnHelper.accessor("role", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={userColumnHeaderMaps}
+      />
+    ),
+    cell: (info) => {
+      return <span className="truncate font-medium">{info.getValue()}</span>;
+    },
+    enableSorting: false,
+    enableHiding: true,
+  }),
+
+  columnHelper.accessor("isEmailVerified", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={userColumnHeaderMaps}
+      />
+    ),
+    cell: (info) => {
+      return (
+        <span className="truncate font-medium">
+          {info.getValue() ? "Verified" : "Unverified"}
+        </span>
+      );
+    },
+    enableSorting: false,
+    enableHiding: true,
+  }),
+
+  columnHelper.accessor("createdAt", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={userColumnHeaderMaps}
+      />
+    ),
+    cell: (info) => {
+      return (
+        <span className="truncate font-medium">
+          {format(info.getValue(), "dd MMM, yyyy")}
+        </span>
+      );
+    },
+    enableSorting: false,
+    enableHiding: true,
+  }),
+
+  columnHelper.display({
+    id: "actions",
+    cell: (info) => {
+      return <UserTableRowActions row={info.row} />;
+    },
+    enableSorting: false,
+    enableHiding: false,
+  }),
+];

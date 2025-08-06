@@ -1,5 +1,6 @@
-import { User } from "@/types/user";
+import { User, UserUpdatePayload } from "@/types/user";
 import { apiSlice } from "@/store/slices/apiSlice";
+import { PaginatedResponse } from "@/types/response";
 
 const authApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
@@ -9,7 +10,41 @@ const authApi = apiSlice.injectEndpoints({
       }),
       providesTags: ["Profile"],
     }),
+
+    getUsers: builder.query<PaginatedResponse<User>, string | void>({
+      query: (payload) => ({
+        url: payload ? `/users?${payload}` : `/users`,
+      }),
+      providesTags: (response) =>
+        response
+          ? [
+              ...response.results.map(({ id }) => ({
+                type: "Users" as const,
+                id,
+              })),
+              { type: "Users", id: "PARTIAL-LIST" },
+            ]
+          : [{ type: "Users", id: "PARTIAL-LIST" }],
+    }),
+
+    updateUser: builder.mutation<User, UserUpdatePayload>({
+      query: (payload) => ({
+        url: `/users/${payload.id}`,
+        method: "PATCH",
+        body: payload.body,
+      }),
+      invalidatesTags: (response) => [
+        { type: "Users", id: response?.id },
+        { type: "Users", id: "PARTIAL-LIST" },
+      ],
+    }),
   }),
 });
 
-export const { useGetProfileQuery, useLazyGetProfileQuery } = authApi;
+export const {
+  useGetProfileQuery,
+  useLazyGetProfileQuery,
+  useGetUsersQuery,
+  useLazyGetUsersQuery,
+  useUpdateUserMutation,
+} = authApi;

@@ -14,3 +14,13 @@ export type User = {
   createdAt: string;
   updatedAt: string;
 };
+
+export type UserUpdatePayload = {
+  id: string;
+  body: {
+    name?: string;
+    email?: string;
+    role?: string;
+    isEmailVerified?: boolean;
+  };
+};

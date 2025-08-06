@@ -54,7 +54,7 @@ export function LoginForm() {
       ) {
         router.push("/admin/dashboard");
       } else {
-        router.push("/profile");
+        router.push("/");
       }
     } catch (error: any) {
       toast.error(error?.data?.message ?? "Failed to login");

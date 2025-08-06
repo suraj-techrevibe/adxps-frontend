@@ -340,7 +340,7 @@ export const travelFlightDealFormSchema = z
       ),
     cover: z.object({
       files: z.array(z.instanceof(File)),
-      asset: assetSchema.optional(),
+      asset: z.string().optional(),
     }),
     status: z.string().nonempty({
       message: "Please select an option.",

@@ -1,8 +1,8 @@
 import React from "react";
 import { Metadata } from "next";
 
-import { TravelFlightDealTable } from "@/components/travel/travel-flight-deal-table";
 import { AdminListLayout } from "@/components/shared/admin-list-layout";
+import { TravelFlightDealTable } from "@/components/travel/travel-flight-deal-table";
 
 export const metadata: Metadata = {
   title: "Flight Deals - Admin Panel",

@@ -16,9 +16,9 @@ import {
 } from "@tanstack/react-table";
 
 import { DataTable } from "@/components/ui/data-table";
-import travelFlightDeals from "@/data/travel-flight-deals.json";
+import { useGetTravelFlightDealsQuery } from "@/store/api/travelApi";
 import { DataTablePagination } from "@/components/ui/data-table-pagination";
-import { travelFlightDealColumns } from "@/components/travel/travel-flight-deal-columns";
+import { travelFlightDealTableColumns } from "@/components/travel/travel-flight-deal-table-columns";
 import { TravelFlightDealTableToolbar } from "@/components/travel/travel-flight-deal-table-toolbar";
 
 export function TravelFlightDealTable() {
@@ -29,18 +29,44 @@ export function TravelFlightDealTable() {
       status: false,
       order: false,
     });
-  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
-    []
-  );
   const [sorting, setSorting] = React.useState<SortingState>([]);
   const [pagination, setPagination] = React.useState<PaginationState>({
     pageIndex: 0,
     pageSize: 10,
   });
+  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
+    []
+  );
+
+  const filterParams = columnFilters
+    .filter((filter) => filter.value != null && filter.value !== "")
+    .flatMap((filter) => {
+      if (Array.isArray(filter.value)) {
+        return filter.value.map((v) => `${filter.id}=${encodeURIComponent(v)}`);
+      }
+      return `${filter.id}=${encodeURIComponent(String(filter.value))}`;
+    })
+    .join("&");
+
+  const sortingParams = sorting
+    .map((sort) => `${sort.id}:${sort.desc ? "desc" : "asc"}`)
+    .join(",");
+
+  const queryString = [
+    `limit=${pagination.pageSize}`,
+    `page=${pagination.pageIndex + 1}`,
+    filterParams ? `${filterParams}` : "",
+    sortingParams ? `sortBy=${sortingParams}` : "",
+  ]
+    .filter(Boolean)
+    .join("&");
+
+  const { data: travelFlightDeals, isLoading } =
+    useGetTravelFlightDealsQuery(queryString);
 
   const table = useReactTable({
-    data: travelFlightDeals,
-    columns: travelFlightDealColumns,
+    data: travelFlightDeals?.results ?? [],
+    columns: travelFlightDealTableColumns,
     state: {
       sorting,
       columnVisibility,
@@ -48,7 +74,9 @@ export function TravelFlightDealTable() {
       pagination,
     },
     manualPagination: true,
-    rowCount: travelFlightDeals.length,
+    manualFiltering: true,
+    manualSorting: true,
+    rowCount: travelFlightDeals?.totalResults ?? 0,
     onSortingChange: setSorting,
     onColumnFiltersChange: setColumnFilters,
     onColumnVisibilityChange: setColumnVisibility,
@@ -64,7 +92,7 @@ export function TravelFlightDealTable() {
   return (
     <div className="space-y-4">
       <TravelFlightDealTableToolbar table={table} />
-      <DataTable table={table} />
+      <DataTable table={table} isLoading={isLoading} />
       <DataTablePagination table={table} />
     </div>
   );

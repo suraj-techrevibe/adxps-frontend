@@ -1,6 +1,6 @@
 "use client";
 
-import { Row } from "@tanstack/react-table";
+import Link from "next/link";
 import { EllipsisIcon } from "lucide-react";
 
 import {
@@ -11,13 +11,13 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 
-interface CategoryRowActionsProps<TData> {
+interface TravelFlightDealRowActionsProps {
   rowId: string;
 }
 
-export function TravelFlightDealRowActions<TData>({
+export function TravelFlightDealTableRowActions({
   rowId,
-}: CategoryRowActionsProps<TData>) {
+}: TravelFlightDealRowActionsProps) {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -30,7 +30,9 @@ export function TravelFlightDealRowActions<TData>({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-36">
-        <DropdownMenuItem>Edit</DropdownMenuItem>
+        <Link href={`/admin/flight-deals/${rowId}/edit`} prefetch={false}>
+          <DropdownMenuItem>Edit</DropdownMenuItem>
+        </Link>
         <DropdownMenuItem>Delete</DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>

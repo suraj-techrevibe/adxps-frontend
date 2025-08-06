@@ -179,3 +179,21 @@ export type TravelFlightDeal = {
   createdAt: string;
   updatedAt: string;
 };
+
+export type TravelFlightDealCreatePayload = {
+  departureLocation: string;
+  destinationLocation: string;
+  travelType: string;
+  ticketCategory: string;
+  price: number;
+  validFrom: string;
+  validUntil: string;
+  cover: string;
+  status: string;
+  order: number;
+};
+
+export type TravelFlightDealUpdatePayload = {
+  id: string;
+  body: TravelFlightDealCreatePayload;
+};

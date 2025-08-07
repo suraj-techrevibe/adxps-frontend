@@ -1,7 +1,10 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { CloudOffIcon, MapPinOffIcon } from "lucide-react";
 
+import { cn } from "@/lib/utils";
 import {
   Carousel,
   CarouselContent,
@@ -10,10 +13,21 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
+import { TravelFlightDealStatusEnum } from "@/types/travel";
 import { RevealWrapper } from "@/components/shared/reveal-wrapper";
-import { travelHotFlightDeals } from "@/constants/travel/travel-hot-flight-deals";
+import { useGetTravelFlightDealsQuery } from "@/store/api/travelApi";
+import { TravelFlightDealCard } from "@/components/travel/travel-flight-deal-card";
 
 export function TravelHotFlightDealSection() {
+  const {
+    data: travelFlightDeals,
+    isLoading,
+    isSuccess,
+  } = useGetTravelFlightDealsQuery(
+    `page=1&limit=12&sortBy=order&status=${TravelFlightDealStatusEnum.PUBLISHED}`
+  );
+
   const urlSearchParams = new URLSearchParams({
     purpose: "Hot flight deals",
   });
@@ -48,98 +62,92 @@ export function TravelHotFlightDealSection() {
         </RevealWrapper>
       </div>
 
-      <RevealWrapper className="w-full">
-        <Carousel className="w-full">
-          <CarouselContent className="-ml-6">
-            {travelHotFlightDeals.map((flightDeal) => {
-              const searchParams = new URLSearchParams({
-                travelType: flightDeal.travelType,
-                ticketCategory: flightDeal.ticketCategory,
-                departureLocation: flightDeal.departureLocation,
-                destinationLocation: flightDeal.destinationLocation,
-              });
+      {isLoading ? (
+        <RevealWrapper className="w-full">
+          <div className="flex flex-col gap-6">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+              {Array.from({ length: 3 }).map((_, index) => {
+                return (
+                  <Skeleton
+                    key={index}
+                    className={cn(
+                      "w-full h-[260px] bg-zinc-200 rounded-xl",
+                      index === 2 && "hidden lg:block",
+                      index === 1 && "hidden sm:block"
+                    )}
+                  />
+                );
+              })}
+            </div>
 
-              return (
-                <CarouselItem
-                  key={flightDeal.id}
-                  className="sm:basis-1/2 lg:basis-1/3 pl-6"
-                >
-                  <Link
-                    prefetch={false}
-                    href={`/travel/book-flight?${searchParams.toString()}`}
-                  >
-                    <div className="relative w-full h-[260px] rounded-xl border shadow-sm py-4 px-4">
-                      <div className="absolute inset-x-0 top-0 h-full w-full overflow-hidden rounded-xl z-0">
-                        <Image
-                          unoptimized={true}
-                          src={flightDeal.cover}
-                          alt="cover"
-                          width={240}
-                          height={240}
-                          className="w-full h-full object-cover object-center"
-                        />
-                      </div>
-                      <div className="absolute inset-0 bg-black/10 z-10 rounded-xl" />
-
-                      <div className="relative z-10 text-center flex flex-col justify-end items-center gap-2 w-full h-full">
-                        <div className="flex flex-col items-center gap-1">
-                          <div className="bg-primary px-2 py-1 rounded-md">
-                            <p className="text-white text-sm font-bold">
-                              {flightDeal.title}
-                            </p>
-                          </div>
-                          <div className="bg-primary px-2 py-1 rounded-md">
-                            <p className="capitalize text-white text-sm font-bold">
-                              {flightDeal.ticketCategory
-                                .split("_")
-                                .join(" ")
-                                .toLowerCase()}
-                              &nbsp; &middot; &nbsp;
-                              {flightDeal.travelType
-                                .split("_")
-                                .join(" ")
-                                .toLowerCase()}
-                            </p>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-1">
-                          {`$${flightDeal.price}`.split("").map((c, i) => {
-                            return (
-                              <div
-                                key={i}
-                                className="bg-white w-9 h-12 rounded-md flex justify-center items-center"
-                              >
-                                <p className="text-3xl font-extrabold text-black">
-                                  {c}
-                                </p>
-                              </div>
-                            );
-                          })}
-                        </div>
-
-                        <div className="flex items-center gap-1">
-                          <div className="bg-white px-2 py-0.5 rounded-md">
-                            <p className="text-xs font-semibold">onwards</p>
-                          </div>
-                          <div className="bg-white px-2 py-0.5 rounded-md">
-                            <p className="text-xs font-semibold">per person</p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </Link>
-                </CarouselItem>
-              );
-            })}
-          </CarouselContent>
-
-          <div className="w-full flex gap-4 items-center justify-center mt-6">
-            <CarouselPrevious className="relative top-0 left-0 translate-0 rounded-md" />
-            <CarouselNext className="relative top-0 right-0 translate-0 rounded-md" />
+            <div className="flex gap-4 justify-center">
+              <Skeleton className="size-8 bg-zinc-200" />
+              <Skeleton className="size-8 bg-zinc-200" />
+            </div>
           </div>
-        </Carousel>
-      </RevealWrapper>
+        </RevealWrapper>
+      ) : !isSuccess ? (
+        <RevealWrapper className="flex flex-col gap-2 items-center justify-center py-8">
+          <CloudOffIcon className="size-10" />
+
+          <div className="text-center">
+            <h3 className="font-bold text-xl">
+              Unable to display flight deals
+            </h3>
+            <p className="text-sm text-muted-foreground max-w-md">
+              There are currently no travel deals available. Please check back
+              later for exciting offers!
+            </p>
+          </div>
+        </RevealWrapper>
+      ) : travelFlightDeals.results.length === 0 ? (
+        <RevealWrapper className="flex flex-col gap-2 items-center justify-center py-8">
+          <MapPinOffIcon className="size-10" />
+
+          <div className="text-center">
+            <h3 className="font-bold text-xl">No flight deals found</h3>
+            <p className="text-sm text-muted-foreground max-w-md">
+              Looks like there are no travel flight deals available right now.
+              Check back soon for exciting deals!
+            </p>
+          </div>
+        </RevealWrapper>
+      ) : (
+        <RevealWrapper className="w-full">
+          <Carousel className="w-full">
+            <CarouselContent className="-ml-6">
+              {travelFlightDeals.results.map((travelFlightDeal) => {
+                const travelFlightDealParams = new URLSearchParams({
+                  travelType: travelFlightDeal.travelType,
+                  ticketCategory: travelFlightDeal.ticketCategory,
+                  departureLocation: travelFlightDeal.departureLocation,
+                  destinationLocation: travelFlightDeal.destinationLocation,
+                });
+
+                return (
+                  <CarouselItem
+                    key={travelFlightDeal.id}
+                    className="sm:basis-1/2 lg:basis-1/3 pl-6"
+                  >
+                    <Link
+                      prefetch={false}
+                      href={`/travel/book-flight?${travelFlightDealParams.toString()}`}
+                    >
+                      <TravelFlightDealCard
+                        travelFlightDealInfo={travelFlightDeal}
+                      />
+                    </Link>
+                  </CarouselItem>
+                );
+              })}
+            </CarouselContent>
+            <div className="w-full flex gap-4 items-center justify-center mt-6">
+              <CarouselPrevious className="relative top-0 left-0 translate-0 rounded-md" />
+              <CarouselNext className="relative top-0 right-0 translate-0 rounded-md" />
+            </div>
+          </Carousel>
+        </RevealWrapper>
+      )}
     </section>
   );
 }

@@ -4,7 +4,9 @@ import { Metadata } from "next";
 import { TaxExpertBookingForm } from "@/components/taxation/tax-expert-booking-form";
 
 export const metadata: Metadata = {
-  title: "Book Expert | AD Tax",
+  title: "Book Expert - AD Tax",
+  description:
+    "Book a tax expert at AD Tax for fast, accurate, and stress-free tax filing. Get expert guidance tailored to your financial needs.",
 };
 
 export default function TaxExpertBookingFormPage() {

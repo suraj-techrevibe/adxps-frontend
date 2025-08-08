@@ -4,7 +4,7 @@ import { Metadata } from "next";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Not Found | AD Express Services",
+  title: "Not Found - AD Express Services",
 };
 
 export default function NotFoundPage() {

@@ -5,7 +5,9 @@ import { Metadata } from "next";
 import { Separator } from "@/components/ui/separator";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | AD Consult",
+  title: "Privacy Policy - AD Consult",
+  description:
+    "Explore AD Consult’s Privacy Policy to understand how we handle your personal data with care, ensuring transparency, confidentiality, and full compliance with privacy regulations.",
 };
 
 export default function ConsultPrivacyPolicyPage() {

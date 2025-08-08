@@ -6,7 +6,9 @@ import { Metadata } from "next";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "PTE Preparation | AD Consult",
+  title: "PTE Preparation - AD Consult",
+  description:
+    "Get expert PTE preparation tips and resources with AD Consult to boost your test scores and achieve your goals.",
 };
 
 export default function PtePreparationPage() {

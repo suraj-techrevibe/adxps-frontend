@@ -7,7 +7,9 @@ import { CheckIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "College Admissions | AD Consult",
+  title: "College Admissions - AD Consult",
+  description:
+    "Get comprehensive college admission information with AD Consult. Expert guidance to help you navigate applications and requirements.",
 };
 
 export default function CollegeAdmissionsPage() {

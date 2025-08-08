@@ -5,7 +5,9 @@ import { Metadata } from "next";
 import { Separator } from "@/components/ui/separator";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | AD Travel",
+  title: "Terms of Service - AD Travel",
+  description:
+    "Review the Terms of Service for AD Travel to learn about our service agreements, user responsibilities, and legal protections.",
 };
 
 export default function TravelTermsOfServicePage() {

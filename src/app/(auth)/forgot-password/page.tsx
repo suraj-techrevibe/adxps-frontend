@@ -5,7 +5,9 @@ import { Metadata } from "next";
 import { ForgotPasswordForm } from "@/components/auth/forgot-password-form";
 
 export const metadata: Metadata = {
-  title: "Forgot Password",
+  title: "Forgot Password - AD Express Services",
+  description:
+    "Reset your AD Express Services account's password quickly and securely to regain access to your account.",
 };
 
 export default function ForgotPasswordPage() {

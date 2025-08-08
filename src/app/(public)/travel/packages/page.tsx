@@ -1,5 +1,6 @@
 import React from "react";
 import Link from "next/link";
+import { Metadata } from "next";
 import { PackageOpenIcon } from "lucide-react";
 
 import {
@@ -12,6 +13,12 @@ import { TravelPackageCard } from "@/components/travel/travel-package-card";
 import { TravelPackageFilter } from "@/components/travel/travel-package-filter";
 import { TravelPackagePagination } from "@/components/travel/travel-package-pagination";
 import { TravelPackageFilterSheet } from "@/components/travel/travel-package-filter-sheet";
+
+export const metadata: Metadata = {
+  title: "Packages - AD Travel",
+  description:
+    "Explore a wide range of travel packages with AD Travel, designed to suit every budget and destination.",
+};
 
 type TravelPackageListPageProps = {
   searchParams: Promise<{

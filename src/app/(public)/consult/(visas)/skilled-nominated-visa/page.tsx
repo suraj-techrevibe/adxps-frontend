@@ -5,7 +5,9 @@ import { Metadata } from "next";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Skilled Nominated Visa | AD Consult",
+  title: "Skilled Nominated Visa - AD Consult",
+  description:
+    "Learn about the Skilled Nominated Visa with AD Consult—eligibility, application process, and benefits explained clearly.",
 };
 
 export default function SkilledNominatedlVisaPage() {

@@ -7,7 +7,9 @@ import { CheckIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Migration Counselling | AD Consult",
+  title: "Migration Counselling - AD Consult",
+  description:
+    "Get expert migration counselling with AD Consult. Guidance on visas, immigration processes, and settlement support.",
 };
 
 export default function MigrationCounsellingPage() {

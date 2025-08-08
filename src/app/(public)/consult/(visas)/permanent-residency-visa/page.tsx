@@ -5,7 +5,9 @@ import { Metadata } from "next";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Permanent Residency Visa | AD Consult",
+  title: "Permanent Residency Visa - AD Consult",
+  description:
+    "Discover comprehensive permanent residency visa info with AD Consult. Expert guidance on eligibility, application, and benefits.",
 };
 
 export default function PermanentResidencyVisaPage() {

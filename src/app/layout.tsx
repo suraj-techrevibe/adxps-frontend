@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 
+import { siteConfig } from "@/constants/site-config";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { StoreProvider } from "@/components/providers/store-provider";
+import { ProfileProvider } from "@/components/providers/profile-provider";
 
 import "@/styles/globals.css";
-import { ProfileProvider } from "@/components/providers/profile-provider";
 
 const interFont = Inter({
   variable: "--font-inter",
@@ -14,14 +15,15 @@ const interFont = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "AD Express Services",
-  description:
-    "We provide smart, reliable solutions tailored to your life and business. Discover convenience, trust, and excellence with our all-in-one agency.",
-  icons: [
-    { rel: "icon", url: "/icons/favicon.ico", sizes: "any" },
-    { rel: "shorcut", url: "/icons/icon.png", sizes: "any" },
-    { rel: "apple", url: "/icons/apple-icon.png", sizes: "any" },
-  ],
+  title: siteConfig.name,
+  description: siteConfig.description,
+  keywords: siteConfig.keywords,
+  authors: siteConfig.authors,
+  creator: siteConfig.creator,
+  metadataBase: new URL(siteConfig.url),
+  openGraph: siteConfig.openGraph,
+  twitter: siteConfig.twitter,
+  icons: siteConfig.icons,
 };
 
 export default function RootLayout({

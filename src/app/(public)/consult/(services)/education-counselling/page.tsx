@@ -7,7 +7,9 @@ import { CheckIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Education Counselling | AD Consult",
+  title: "Education Counselling - AD Consult",
+  description:
+    "Discover expert education counselling with AD Consult to guide your academic and career choices confidently.",
 };
 
 export default function EducationCounsellingPage() {

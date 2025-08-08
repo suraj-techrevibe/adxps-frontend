@@ -5,7 +5,9 @@ import { Metadata } from "next";
 import { PackageBookingForm } from "@/components/travel/package-booking-form";
 
 export const metadata: Metadata = {
-  title: "Book Package | AD Travel",
+  title: "Book Package - AD Travel",
+  description:
+    "Book your perfect travel package with AD Travel — all-inclusive deals, personalized options, and hassle-free planning.",
 };
 
 type BookPackageFormPageProps = {

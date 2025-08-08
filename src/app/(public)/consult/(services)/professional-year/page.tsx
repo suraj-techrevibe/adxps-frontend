@@ -6,7 +6,9 @@ import { Metadata } from "next";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Professional Year | AD Consult",
+  title: "Professional Year - AD Consult",
+  description:
+    "Learn about the Professional Year program with AD Consult—enhance your skills and gain valuable work experience in your field.",
 };
 
 export default function ProfessionalYearPage() {

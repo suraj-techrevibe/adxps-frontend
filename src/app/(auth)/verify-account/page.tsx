@@ -6,7 +6,9 @@ import { Suspense } from "react";
 import { VerifyAccountForm } from "@/components/auth/verify-account-form";
 
 export const metadata: Metadata = {
-  title: "Verify Account",
+  title: "Verify Account - AD Express Services",
+  description:
+    "Complete your account verification with AD Express Services to access all features and manage your services.",
 };
 
 export default function VerifyAccountPage() {

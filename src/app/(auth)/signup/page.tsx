@@ -5,7 +5,9 @@ import { Metadata } from "next";
 import { SignupForm } from "@/components/auth/signup-form";
 
 export const metadata: Metadata = {
-  title: "Signup",
+  title: "Signup - AD Express Services",
+  description:
+    "Create your AD Express Services account today for easy access to our agency’s services, updates, and exclusive offers.",
 };
 
 export default function SignupPage() {

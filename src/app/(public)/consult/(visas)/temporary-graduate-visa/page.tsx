@@ -5,7 +5,9 @@ import { Metadata } from "next";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Temporary Graduate Visa | AD Consult",
+  title: "Temporary Graduate Visa - AD Consult",
+  description:
+    "Learn about the Temporary Graduate Visa with AD Consult — eligibility, application process, and benefits after graduation.",
 };
 
 export default function TemporaryGraduateVisaPage() {

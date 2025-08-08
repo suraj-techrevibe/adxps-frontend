@@ -5,7 +5,9 @@ import { Metadata } from "next";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Skilled Regional Visa | AD Consult",
+  title: "Skilled Regional Visa - AD Consult",
+  description:
+    "Learn about the Skilled Regional Visa with AD Consult—eligibility, application process, and benefits for regional migration.",
 };
 
 export default function SkilledRegionalVisaPage() {

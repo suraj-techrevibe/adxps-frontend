@@ -4,7 +4,9 @@ import { Metadata } from "next";
 import { ConsultInstructorBookingForm } from "@/components/consult/consult-instructor-booking-form";
 
 export const metadata: Metadata = {
-  title: "Book Instructor | AD Consult",
+  title: "Book Instructor - AD Consult",
+  description:
+    "Book an expert instructor at AD Consult for personalized training and professional development tailored to your goals.",
 };
 
 export default function ConsultBookInstructorPage() {

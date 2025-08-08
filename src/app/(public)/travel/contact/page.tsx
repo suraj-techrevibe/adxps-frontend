@@ -4,7 +4,9 @@ import { Metadata } from "next";
 import { TravelContactForm } from "@/components/travel/travel-contact-form";
 
 export const metadata: Metadata = {
-  title: "Contact | AD Travel",
+  title: "Contact - AD Travel",
+  description:
+    "Get in touch with AD Travel for inquiries, support, and travel assistance. We’re here to help you plan your perfect trip.",
 };
 
 type TravelContactPageProps = {

@@ -5,7 +5,9 @@ import { Metadata } from "next";
 import { LoginForm } from "@/components/auth/login-form";
 
 export const metadata: Metadata = {
-  title: "Login",
+  title: "Login - AD Express Services",
+  description:
+    "Log in to your AD Express Services account for quick access to personalized service management and support.",
 };
 
 export default function LoginPage() {

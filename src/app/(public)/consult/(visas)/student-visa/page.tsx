@@ -5,7 +5,9 @@ import { Metadata } from "next";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Student Visa | AD Consult",
+  title: "Student Visa - AD Consult",
+  description:
+    "Get detailed Student Visa information with AD Consult—eligibility, application process, and tips for a successful visa approval.",
 };
 
 export default function StudentVisaPage() {

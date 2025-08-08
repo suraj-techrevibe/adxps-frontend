@@ -5,7 +5,9 @@ import { Metadata } from "next";
 import { Separator } from "@/components/ui/separator";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | AD Tax",
+  title: "Terms of Service - AD Tax",
+  description:
+    "Review the Terms of Service for AD Tax to learn about our service agreements, user responsibilities, and legal protections.",
 };
 
 export default function TaxationTermsOfServicePage() {

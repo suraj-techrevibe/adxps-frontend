@@ -24,12 +24,12 @@ export async function generateMetadata({
 
   if (!travelPackageInfo) {
     return {
-      title: "Not Found | AD Travel",
+      title: "Not Found - AD Travel",
     };
   }
 
   return {
-    title: `${travelPackageInfo.title} | AD Travel`,
+    title: `${travelPackageInfo.title} - AD Travel`,
     description: travelPackageInfo.subtitle,
   };
 }

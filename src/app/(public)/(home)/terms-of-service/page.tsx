@@ -13,7 +13,9 @@ import {
 import { Separator } from "@/components/ui/separator";
 
 export const metadata: Metadata = {
-  title: "Terms of Service | AD Express Services",
+  title: "Terms of Service - AD Express Services",
+  description:
+    "Review the Terms of Service for AD Express Services to learn about our service agreements, user responsibilities, and legal protections.",
 };
 
 export default function MainTermsOfServicePage() {

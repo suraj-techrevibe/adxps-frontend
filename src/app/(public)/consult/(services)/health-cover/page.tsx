@@ -6,7 +6,9 @@ import { Metadata } from "next";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Health Cover | AD Consult",
+  title: "Health Cover - AD Consult",
+  description:
+    "Learn about health cover options with AD Consult. Expert advice to help you choose the best insurance for your needs.",
 };
 
 export default function HealthCoverPage() {

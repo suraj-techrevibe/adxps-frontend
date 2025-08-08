@@ -12,7 +12,9 @@ import {
 import { taxationPricingOptions } from "@/constants/taxation/taxation-pricing-options";
 
 export const metadata: Metadata = {
-  title: "Pricing | AD Tax",
+  title: "Pricing - AD Tax",
+  description:
+    "Explore AD Tax’s service pricing. Transparent, competitive rates for tax preparation, planning, and more.",
 };
 
 export default function TaxationPricingPage() {

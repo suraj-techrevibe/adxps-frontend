@@ -6,7 +6,9 @@ import { Suspense } from "react";
 import { ResetPasswordForm } from "@/components/auth/reset-password-form";
 
 export const metadata: Metadata = {
-  title: "Reset Password",
+  title: "Reset Password - AD Express Services",
+  description:
+    "Create a new password for your AD Express Services account quickly and safely with our easy reset process.",
 };
 
 export default function ResetPasswordPage() {

@@ -5,7 +5,9 @@ import { Metadata } from "next";
 import { Separator } from "@/components/ui/separator";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy | AD Tax",
+  title: "Privacy Policy - AD Tax",
+  description:
+    "Explore AD Tax’s Privacy Policy to understand how we handle your personal data with care, ensuring transparency, confidentiality, and full compliance with privacy regulations.",
 };
 
 export default function TaxationPrivacyPolicyPage() {

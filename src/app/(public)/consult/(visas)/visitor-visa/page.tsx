@@ -5,7 +5,9 @@ import { Metadata } from "next";
 import { Button } from "@/components/ui/button";
 
 export const metadata: Metadata = {
-  title: "Visitor Visa | AD Consult",
+  title: "Visitor Visa - AD Consult",
+  description:
+    "Learn about Visitor Visa options with AD Consult — eligibility, application process, and travel tips for short stays.",
 };
 
 export default function VisitorVisaPage() {

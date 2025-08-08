@@ -23,3 +23,10 @@ export enum VisaStatusEnum {
   Citizenship = "Citizenship",
   OtherVisa = "Other Visa",
 }
+
+export type OrganizationMember = {
+  name: string;
+  role: string;
+  imageUrl: string;
+  bio: string;
+};

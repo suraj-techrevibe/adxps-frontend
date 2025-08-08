@@ -9,11 +9,13 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { getInitials } from "@/lib/get-initials";
+import { excludeField } from "@/lib/exclude-field";
+import { OrganizationMember } from "@/types/shared";
 import { Separator } from "@/components/ui/separator";
-import { OrganizationMember } from "@/types/organization-member";
-import { organizationCharts } from "@/constants/home/organization-charts";
+import { organizationMembers } from "@/constants/home/organization-members";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { OrganizationMemberCard } from "@/components/home/organization-member-card";
+import { cn } from "@/lib/utils";
 
 export function OrganizationChart() {
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
@@ -34,35 +36,74 @@ export function OrganizationChart() {
 
   return (
     <>
-      <div className="flex flex-col items-center">
-        <OrganizationMemberCard
-          member={organizationCharts}
-          showBottomLink={
-            organizationCharts.children &&
-            organizationCharts.children.length > 1
-          }
-          handleClickCard={handleMemberClick}
-        />
+      <div className="flex flex-col lg:items-center">
+        {organizationMembers.executive.map((member, index) => {
+          return (
+            <OrganizationMemberCard
+              key={index}
+              member={member}
+              handleClickCard={handleMemberClick}
+              containerClassName={cn(
+                "w-full min-w-auto lg:min-w-70 max-w-auto lg:max-w-70",
+                index > 0 ? "pt-6" : "",
+                index === organizationMembers.executive.length - 1
+                  ? "pb-6"
+                  : "pb-0"
+              )}
+              topLinkClassName={cn(
+                index > 0 ? "block left-6 lg:left-1/2" : "hidden"
+              )}
+              bottomLinkClassName={cn(
+                index === organizationMembers.executive.length - 1
+                  ? "block left-6 lg:left-1/2"
+                  : "hidden"
+              )}
+            />
+          );
+        })}
 
-        {organizationCharts.children && (
-          <div className="relative">
-            <div className="flex justify-center">
-              <Separator className="bg-primary max-w-[calc(100%-279px)]" />
-            </div>
+        <div className="relative">
+          <div className="flex justify-center">
+            <Separator className="hidden lg:block bg-primary max-w-[calc(100%-279px)]" />
+          </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-0">
-              {organizationCharts.children.map((child, index) => {
+          <div className="flex flex-row">
+            <Separator
+              orientation="vertical"
+              className="block lg:hidden bg-primary min-h-[253px] ml-6"
+            />
+            <div className="flex flex-col lg:flex-row gap-x-6 gap-y-6">
+              {Object.entries(
+                excludeField(organizationMembers, "executive")
+              ).map(([key, members]) => {
                 return (
-                  <OrganizationMemberCard
-                    key={index}
-                    member={child}
-                    handleClickCard={handleMemberClick}
-                  />
+                  <div key={key}>
+                    {members.map((member, index) => {
+                      return (
+                        <OrganizationMemberCard
+                          key={index}
+                          member={member}
+                          handleClickCard={handleMemberClick}
+                          containerClassName={cn(
+                            index > 0
+                              ? "pl-6 lg:pl-0 pt-6"
+                              : "pl-6 lg:pl-0 pt-0 lg:pt-6"
+                          )}
+                          topLinkClassName={cn(
+                            index > 0 ? "block" : "lg:block"
+                          )}
+                          leftLinkClassName={cn(
+                            index === 0 ? "block lg:hidden" : "hidden"
+                          )}
+                        />
+                      );
+                    })}
+                  </div>
                 );
               })}
             </div>
           </div>
-        )}
+        </div>
       </div>
 
       <Dialog open={isDialogOpen} onOpenChange={handleChangeDialog}>

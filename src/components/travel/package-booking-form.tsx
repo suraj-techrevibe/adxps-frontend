@@ -241,7 +241,7 @@ export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
               variant="outline"
               disabled={activeTab === "first" || isFormSubmitting}
               onClick={handleBackButton}
-              className="w-24"
+              className="min-w-24"
             >
               <ChevronLeftIcon className="w-4 h-4" />
               Back
@@ -250,7 +250,7 @@ export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
               type="button"
               disabled={isFormSubmitting}
               onClick={handleNextButton}
-              className="w-24"
+              className="min-w-24"
             >
               {isFormSubmitting ? (
                 <Icons.spinner className="w-4 h-4 animate-spin" />

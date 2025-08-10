@@ -286,7 +286,7 @@ export function TaxFilingForm() {
       </section>
 
       <Form {...form}>
-        <form className="flex flex-col gap-6">
+        <form>
           <Card>
             <CardContent>
               <Tabs value={activeTab} className="w-full">
@@ -310,7 +310,7 @@ export function TaxFilingForm() {
                 variant="outline"
                 disabled={activeTab === "first" || isFormSubmitting}
                 onClick={handleBackButton}
-                className="w-24"
+                className="min-w-24"
               >
                 <ChevronLeftIcon className="w-4 h-4" />
                 Back
@@ -319,7 +319,7 @@ export function TaxFilingForm() {
                 type="button"
                 disabled={isFormSubmitting}
                 onClick={handleNextButton}
-                className="w-24"
+                className="min-w-24"
               >
                 {isFormSubmitting ? (
                   <Icons.spinner className="w-4 h-4 animate-spin" />

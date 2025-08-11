@@ -1,186 +1,182 @@
 "use client";
 
-import { toast } from "sonner";
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  Loader2Icon,
+  PartyPopperIcon,
+} from "lucide-react";
+import React from "react";
+import Link from "next/link";
 import { useForm } from "react-hook-form";
-import React, { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
-
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
 
 import {
   consultAppointmentBookingFormSchema,
   ConsultAppointmentBookingFormValues,
 } from "@/schemas/consult-schema";
-import { Input } from "@/components/ui/input";
+import { Form } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
-import { Icons } from "@/components/shared/icons";
-import { Textarea } from "@/components/ui/textarea";
-import { PhoneInput } from "@/components/ui/phone-input";
-import { createConsultAppointmentBooking } from "@/services/consult-service";
-import { consultAppointmentServices } from "@/constants/consult/consult-appointment-services";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
+import { ConsultAppointmentBookingFirstForm } from "@/components/consult/consult-appointment-booking-first-form";
+import { ConsultAppointmentBookingThirdForm } from "@/components/consult/consult-appointment-booking-thrid-form";
+import { ConsultAppointmentBookingSecondForm } from "@/components/consult/consult-appointment-booking-second-form";
 
 export function ConsultAppointmentBookingForm() {
-  const [isFormSubmitting, setIsFormSubmitting] = useState<boolean>(false);
+  const [isFormSubmitting, setIsFormSubmitting] =
+    React.useState<boolean>(false);
+  const [activeTab, setActiveTab] = React.useState<string>("first");
+  const [isFormSubmitted, setIsFormSubmitted] = React.useState<boolean>(false);
+
   const form = useForm<ConsultAppointmentBookingFormValues>({
     mode: "onSubmit",
     resolver: zodResolver(consultAppointmentBookingFormSchema),
     defaultValues: {
+      type: "",
+      scheduledAt: {
+        date: null,
+        time: "",
+      },
       firstName: "",
       lastName: "",
       phone: "",
       email: "",
       service: "",
       notes: "",
+      hasAgreed: false,
     },
   });
 
-  async function handleFormSubmit(values: ConsultAppointmentBookingFormValues) {
-    try {
-      setIsFormSubmitting(true);
-      await createConsultAppointmentBooking(values);
-      toast.success("Book appointment successfully");
-      form.reset();
-    } catch {
-      toast.error("Failed to book appointment");
-    } finally {
-      setIsFormSubmitting(false);
+  function handleBackButton() {
+    switch (activeTab) {
+      case "second":
+        setActiveTab("first");
+        break;
+
+      case "third":
+        setActiveTab("second");
+        break;
+
+      default:
+        break;
     }
+  }
+
+  async function handleNextButton() {
+    switch (activeTab) {
+      case "first":
+        const isFirstFormValid = await form.trigger(["type"]);
+        if (isFirstFormValid) {
+          setActiveTab("second");
+        }
+        break;
+
+      case "second":
+        const isSecondFormValid = await form.trigger(["scheduledAt"]);
+        if (isSecondFormValid) {
+          setActiveTab("third");
+        }
+        break;
+
+      case "third":
+        const isThirdFromValid = await form.trigger([
+          "firstName",
+          "lastName",
+          "email",
+          "phone",
+          "service",
+          "notes",
+          "hasAgreed",
+        ]);
+        if (isThirdFromValid) {
+          handleFormSubmit();
+        }
+        break;
+
+      default:
+        break;
+    }
+  }
+
+  async function handleFormSubmit() {
+    // try {
+    //   setIsFormSubmitting(true);
+    //   await createConsultAppointmentBooking(values);
+    //   toast.success("Book appointment successfully");
+    //   form.reset();
+    // } catch {
+    //   toast.error("Failed to book appointment");
+    // } finally {
+    //   setIsFormSubmitting(false);
+    // }
+  }
+
+  if (isFormSubmitted) {
+    return (
+      <section className="text-center max-w-2xl mx-auto flex flex-col gap-4 items-center justify-center h-96">
+        <PartyPopperIcon className="w-10 h-10" />
+
+        <h2 className="text-4xl font-black">Congratulations</h2>
+
+        <div className="flex flex-col gap-1">
+          <p className="text-sm text-muted-foreground">
+            Your appointment has been successfully booked. You&apos;ve taken an
+            important step toward getting the expert guidance you need.
+          </p>
+          <p className="text-sm text-muted-foreground">
+            Please check your email for a confirmation receipt and other steps.
+          </p>
+        </div>
+
+        <Link prefetch={false} href="/taxation">
+          <Button>Go to home</Button>
+        </Link>
+      </section>
+    );
   }
 
   return (
     <Form {...form}>
-      <form
-        className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full items-start max-w-2xl"
-        onSubmit={form.handleSubmit(handleFormSubmit)}
-      >
-        <FormField
-          control={form.control}
-          name="firstName"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>First name</FormLabel>
-              <FormControl>
-                <Input placeholder="Enter first name" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+      <form className="flex flex-col gap-6 max-w-2xl w-full">
+        <Tabs value={activeTab} className="w-full">
+          <TabsContent value="first">
+            <ConsultAppointmentBookingFirstForm />
+          </TabsContent>
 
-        <FormField
-          control={form.control}
-          name="lastName"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Last name</FormLabel>
-              <FormControl>
-                <Input placeholder="Enter last name" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+          <TabsContent value="second">
+            <ConsultAppointmentBookingSecondForm />
+          </TabsContent>
 
-        <FormField
-          control={form.control}
-          name="phone"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Phone</FormLabel>
-              <FormControl>
-                <PhoneInput
-                  value={field.value}
-                  onChange={field.onChange}
-                  placeholder="Enter phone number"
-                  defaultCountry="AU"
-                  className="w-full"
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+          <TabsContent value="third">
+            <ConsultAppointmentBookingThirdForm />
+          </TabsContent>
+        </Tabs>
 
-        <FormField
-          control={form.control}
-          name="email"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Email</FormLabel>
-              <FormControl>
-                <Input placeholder="Enter email" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        <div className="flex justify-between">
+          <Button
+            type="button"
+            variant="outline"
+            disabled={activeTab === "first" || isFormSubmitting}
+            onClick={handleBackButton}
+            className="min-w-24 cursor-pointer"
+          >
+            <ChevronLeftIcon className="w-4 h-4" />
+            Back
+          </Button>
 
-        <FormField
-          control={form.control}
-          name="service"
-          render={({ field }) => (
-            <FormItem className="col-span-1 sm:col-span-2">
-              <FormLabel>Service</FormLabel>
-              <Select onValueChange={field.onChange} value={field.value}>
-                <FormControl>
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select an option" />
-                  </SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                  {consultAppointmentServices.map((option) => {
-                    return (
-                      <SelectItem key={option} value={option}>
-                        {option}
-                      </SelectItem>
-                    );
-                  })}
-                </SelectContent>
-              </Select>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          name="notes"
-          control={form.control}
-          render={({ field }) => (
-            <FormItem className="col-span-1 sm:col-span-2">
-              <FormLabel>How can we help?</FormLabel>
-              <FormControl>
-                <Textarea
-                  placeholder="Leave comments"
-                  className="resize-none"
-                  rows={5}
-                  {...field}
-                />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <div className="flex gap-2 justify-end col-span-1 sm:col-span-2">
-          <Button type="submit" className="w-24">
+          <Button
+            type="button"
+            disabled={isFormSubmitting}
+            onClick={handleNextButton}
+            className="min-w-24 cursor-pointer"
+          >
             {isFormSubmitting ? (
-              <Icons.spinner className="w-4 h-4 animate-spin" />
+              <Loader2Icon className="w-4 h-4 animate-spin" />
             ) : (
-              "Submit"
+              <>
+                {activeTab === "third" ? "Submit" : "Next"}
+                <ChevronRightIcon className="w-4 h-4" />
+              </>
             )}
           </Button>
         </div>

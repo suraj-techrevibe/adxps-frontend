@@ -3,7 +3,7 @@ import { isValidPhoneNumber } from "libphonenumber-js";
 
 export const consultAppointmentBookingFormSchema = z
   .object({
-    type: z.string().nonempty({
+    appointmentType: z.string().nonempty({
       message: "Please select an option.",
     }),
     scheduledAt: z.object({
@@ -17,6 +17,7 @@ export const consultAppointmentBookingFormSchema = z
       .nonempty({
         message: "Please enter first name.",
       })
+      .trim()
       .min(2, {
         message: "First name must be at least 2 characters long.",
       }),
@@ -25,6 +26,7 @@ export const consultAppointmentBookingFormSchema = z
       .nonempty({
         message: "Please enter last name.",
       })
+      .trim()
       .min(2, {
         message: "Last name must be at least 2 characters long.",
       }),
@@ -44,6 +46,15 @@ export const consultAppointmentBookingFormSchema = z
       .email({
         message: "Please enter a valid email address.",
       }),
+    address: z
+      .string()
+      .nonempty({
+        message: "Please enter address.",
+      })
+      .trim()
+      .min(2, {
+        message: "Address must be at least 2 characters long.",
+      }),
     service: z.string().nonempty({
       message: "Please select an option.",
     }),
@@ -52,6 +63,7 @@ export const consultAppointmentBookingFormSchema = z
       .nonempty({
         message: "Please enter comments.",
       })
+      .trim()
       .min(25, {
         message: "Comments must be at least 25 characters long.",
       }),
@@ -74,7 +86,7 @@ export type ConsultAppointmentBookingFormValues = z.infer<
 >;
 
 export const consultInstructorBookingFormSchema = z.object({
-  type: z.string().nonempty({
+  appointmentType: z.string().nonempty({
     message: "Please select an option.",
   }),
   scheduledAt: z.object({
@@ -88,6 +100,7 @@ export const consultInstructorBookingFormSchema = z.object({
     .nonempty({
       message: "Please enter first name.",
     })
+    .trim()
     .min(2, {
       message: "First name must be at least 2 characters long.",
     }),
@@ -96,6 +109,7 @@ export const consultInstructorBookingFormSchema = z.object({
     .nonempty({
       message: "Please enter last name.",
     })
+    .trim()
     .min(2, {
       message: "Last name must be at least 2 characters long.",
     }),
@@ -115,16 +129,34 @@ export const consultInstructorBookingFormSchema = z.object({
     .email({
       message: "Please enter a valid email address.",
     }),
+  address: z
+    .string()
+    .nonempty({
+      message: "Please enter address.",
+    })
+    .trim()
+    .min(2, {
+      message: "Address must be at least 2 characters long.",
+    }),
   service: z.string().nonempty({
     message: "Please select an option.",
   }),
-  desiredScore: z.string().nonempty({
-    message: "Please enter your desired score.",
-  }),
+  desiredScore: z
+    .string()
+    .nonempty({
+      message: "Please enter your desired score.",
+    })
+    .trim()
+    .min(2, {
+      message: "Desired score must be at least 2 characters long.",
+    }),
   goal: z.string().nonempty({
     message: "Please select an option.",
   }),
-  notes: z.string().optional(),
+  classMode: z.string().nonempty({
+    message: "Please select an option.",
+  }),
+  notes: z.string().trim().optional(),
   hasAgreed: z.boolean().refine((value) => value, {
     message: "Please provide your consent to proceed.",
   }),

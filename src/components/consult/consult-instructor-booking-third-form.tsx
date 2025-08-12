@@ -26,6 +26,7 @@ import { PhoneInput } from "@/components/ui/phone-input";
 import { consultClassGoals } from "@/constants/consult/consult-class-goals";
 import { ConsultInstructorBookingFormValues } from "@/schemas/consult-schema";
 import { consultClassServices } from "@/constants/consult/consult-class-services";
+import { consultClassModes } from "@/constants/consult/consult-class-modes";
 
 export function ConsultInstructorBookingThirdForm() {
   const form = useFormContext<ConsultInstructorBookingFormValues>();
@@ -88,6 +89,20 @@ export function ConsultInstructorBookingThirdForm() {
             <FormLabel>Email</FormLabel>
             <FormControl>
               <Input placeholder="Enter email" {...field} />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+
+      <FormField
+        control={form.control}
+        name="address"
+        render={({ field }) => (
+          <FormItem className="col-span-1 sm:col-span-2">
+            <FormLabel>Address</FormLabel>
+            <FormControl>
+              <Input placeholder="Enter address" {...field} />
             </FormControl>
             <FormMessage />
           </FormItem>
@@ -167,6 +182,33 @@ export function ConsultInstructorBookingThirdForm() {
               effective support for your journey — whether it&apos;s PR,
               university, or personal growth!
             </FormDescription>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+
+      <FormField
+        control={form.control}
+        name="classMode"
+        render={({ field }) => (
+          <FormItem className="col-span-1 sm:col-span-2">
+            <FormLabel>How would you like to attend your class?</FormLabel>
+            <Select onValueChange={field.onChange} value={field.value}>
+              <FormControl>
+                <SelectTrigger className="w-full truncate">
+                  <SelectValue placeholder="Select an option" />
+                </SelectTrigger>
+              </FormControl>
+              <SelectContent>
+                {consultClassModes.map((option) => {
+                  return (
+                    <SelectItem key={option} value={option}>
+                      {option}
+                    </SelectItem>
+                  );
+                })}
+              </SelectContent>
+            </Select>
             <FormMessage />
           </FormItem>
         )}

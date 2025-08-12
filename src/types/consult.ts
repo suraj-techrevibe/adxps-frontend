@@ -1,10 +1,11 @@
 export type ConsultAppointmentBookingCreatePayload = {
-  type: string;
+  appointmentType: string;
   scheduledAt: string;
   firstName: string;
   lastName: string;
   phone: string;
   email: string;
+  address: string;
   service: string;
   notes: string;
   hasAgreed: boolean;
@@ -13,12 +14,13 @@ export type ConsultAppointmentBookingCreatePayload = {
 export type ConsultAppointmentBooking = {
   id: string;
   referenceNumber: string;
-  type: string;
+  appointmentType: string;
   scheduledAt: string;
   firstName: string;
   lastName: string;
   phone: string;
   email: string;
+  address: string;
   service: string;
   notes: string;
   hasAgreed: boolean;
@@ -27,15 +29,17 @@ export type ConsultAppointmentBooking = {
 };
 
 export type ConsultInstructorBookingCreatePayload = {
-  type: string;
+  appointmentType: string;
   scheduledAt: string;
   firstName: string;
   lastName: string;
   phone: string;
   email: string;
+  address: string;
   service: string;
   desiredScore: string;
   goal: string;
+  classMode: string;
   notes?: string;
   hasAgreed: boolean;
 };
@@ -43,15 +47,17 @@ export type ConsultInstructorBookingCreatePayload = {
 export type ConsultInstructorBooking = {
   id: string;
   referenceNumber: string;
-  type: string;
+  appointmentType: string;
   scheduledAt: string;
   firstName: string;
   lastName: string;
   phone: string;
   email: string;
+  address: string;
   service: string;
   desiredScore: string;
   goal: string;
+  classMode: string;
   notes: string | null;
   hasAgreed: boolean;
   createdAt: string;

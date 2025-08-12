@@ -8,6 +8,8 @@ import {
 } from "lucide-react";
 import React from "react";
 import Link from "next/link";
+import { toast } from "sonner";
+import { format } from "date-fns";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
@@ -18,6 +20,7 @@ import {
 import { Form } from "@/components/ui/form";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
+import { createConsultInstructorBooking } from "@/services/consult-service";
 import { ConsultInstructorBookingThirdForm } from "@/components/consult/consult-instructor-booking-third-form";
 import { ConsultInstructorBookingFirstForm } from "@/components/consult/consult-instructor-booking-first-form";
 import { ConsultInstructorBookingSecondForm } from "@/components/consult/consult-instructor-booking-second-form";
@@ -32,7 +35,7 @@ export function ConsultInstructorBookingForm() {
     mode: "onSubmit",
     resolver: zodResolver(consultInstructorBookingFormSchema),
     defaultValues: {
-      type: "",
+      appointmentType: "",
       scheduledAt: {
         date: null,
         time: "",
@@ -41,9 +44,11 @@ export function ConsultInstructorBookingForm() {
       lastName: "",
       phone: "",
       email: "",
+      address: "",
       service: "",
       desiredScore: "",
       goal: "",
+      classMode: "",
       notes: "",
       hasAgreed: false,
     },
@@ -67,7 +72,7 @@ export function ConsultInstructorBookingForm() {
   async function handleNextButton() {
     switch (activeTab) {
       case "first":
-        const isFirstFormValid = await form.trigger(["type"]);
+        const isFirstFormValid = await form.trigger(["appointmentType"]);
         if (isFirstFormValid) {
           setActiveTab("second");
         }
@@ -86,9 +91,11 @@ export function ConsultInstructorBookingForm() {
           "lastName",
           "email",
           "phone",
+          "address",
           "service",
           "desiredScore",
           "goal",
+          "classMode",
           "notes",
           "hasAgreed",
         ]);
@@ -103,16 +110,26 @@ export function ConsultInstructorBookingForm() {
   }
 
   async function handleFormSubmit() {
-    // try {
-    //   setIsFormSubmitting(true);
-    //   await createConsultInstructorBooking(values);
-    //   toast.success("Book instructor successfully");
-    //   form.reset();
-    // } catch {
-    //   toast.error("Failed to book instructor");
-    // } finally {
-    //   setIsFormSubmitting(false);
-    // }
+    try {
+      const formValues = form.getValues();
+      const payload = {
+        ...formValues,
+        scheduledAt:
+          format(formValues.scheduledAt.date ?? new Date(), "dd MMM yyyy") +
+          " " +
+          formValues.scheduledAt.time,
+      };
+
+      setIsFormSubmitting(true);
+      await createConsultInstructorBooking(payload);
+      toast.success("Book instructor successfully");
+      form.reset();
+      setIsFormSubmitted(true);
+    } catch {
+      toast.error("Failed to book instructor");
+    } finally {
+      setIsFormSubmitting(false);
+    }
   }
 
   if (isFormSubmitted) {

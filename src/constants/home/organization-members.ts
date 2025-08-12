@@ -10,7 +10,7 @@ const executiveMembers: OrganizationMember[] = [
   {
     name: "Ashish Shrestha",
     role: "Manager",
-    bio: "Quisque ut euismod turpis. Sed dapibus mauris rutrum purus pretium, accumsan vehicula leo egestas. Mauris nec tellus ipsum.",
+    bio: "Strategic leader at ADXPS, dedicated to streamlining operations, empowering teams, and delivering exceptional client experiences.",
     imageUrl: "",
   },
 ];
@@ -19,7 +19,7 @@ const adminMembers: OrganizationMember[] = [
   {
     name: "Saru Khadka",
     role: "Office Administrator",
-    bio: "Quisque ut euismod turpis. Sed dapibus mauris rutrum purus pretium, accumsan vehicula leo egestas. Mauris nec tellus ipsum.",
+    bio: "Organized backbone of ADXPS, committed to keeping operations running smoothly and ensuring every detail is handled with precision and care.",
     imageUrl: "",
   },
 ];
@@ -28,7 +28,7 @@ const itMembers = [
   {
     name: "Bibash Magar",
     role: "Full Stack Developer",
-    bio: "Quisque ut euismod turpis. Sed dapibus mauris rutrum purus pretium, accumsan vehicula leo egestas. Mauris nec tellus ipsum.",
+    bio: "Tech innovator at ADXPS, managing all things IT while crafting seamless digital solutions that keep our systems smart, secure, and future-ready.",
     imageUrl: "",
   },
 ];

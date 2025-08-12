@@ -21,7 +21,7 @@ export function ConsultInstructorBookingFirstForm() {
     <div className="grid grid-cols-1 gap-6 w-full">
       <Alert>
         <SparklesIcon />
-        <AlertTitle>Kickstart Your Study Plans for Free!</AlertTitle>
+        <AlertTitle>Kickstart Your First Demo Class for Free!</AlertTitle>
         <AlertDescription>
           Meet with our experienced PTE/NAATI Instructor at no charge for your
           first session.

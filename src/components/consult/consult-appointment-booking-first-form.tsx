@@ -30,7 +30,7 @@ export function ConsultAppointmentBookingFirstForm() {
 
       <FormField
         control={form.control}
-        name="type"
+        name="appointmentType"
         render={({ field }) => (
           <FormItem>
             <FormLabel>Select an appointment type</FormLabel>

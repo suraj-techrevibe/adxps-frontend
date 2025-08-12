@@ -8,6 +8,8 @@ import {
 } from "lucide-react";
 import React from "react";
 import Link from "next/link";
+import { toast } from "sonner";
+import { format } from "date-fns";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
@@ -21,6 +23,7 @@ import { Tabs, TabsContent } from "@/components/ui/tabs";
 import { ConsultAppointmentBookingFirstForm } from "@/components/consult/consult-appointment-booking-first-form";
 import { ConsultAppointmentBookingThirdForm } from "@/components/consult/consult-appointment-booking-thrid-form";
 import { ConsultAppointmentBookingSecondForm } from "@/components/consult/consult-appointment-booking-second-form";
+import { createConsultAppointmentBooking } from "@/services/consult-service";
 
 export function ConsultAppointmentBookingForm() {
   const [isFormSubmitting, setIsFormSubmitting] =
@@ -32,7 +35,7 @@ export function ConsultAppointmentBookingForm() {
     mode: "onSubmit",
     resolver: zodResolver(consultAppointmentBookingFormSchema),
     defaultValues: {
-      type: "",
+      appointmentType: "",
       scheduledAt: {
         date: null,
         time: "",
@@ -41,6 +44,7 @@ export function ConsultAppointmentBookingForm() {
       lastName: "",
       phone: "",
       email: "",
+      address: "",
       service: "",
       notes: "",
       hasAgreed: false,
@@ -65,7 +69,7 @@ export function ConsultAppointmentBookingForm() {
   async function handleNextButton() {
     switch (activeTab) {
       case "first":
-        const isFirstFormValid = await form.trigger(["type"]);
+        const isFirstFormValid = await form.trigger(["appointmentType"]);
         if (isFirstFormValid) {
           setActiveTab("second");
         }
@@ -82,8 +86,9 @@ export function ConsultAppointmentBookingForm() {
         const isThirdFromValid = await form.trigger([
           "firstName",
           "lastName",
-          "email",
           "phone",
+          "email",
+          "address",
           "service",
           "notes",
           "hasAgreed",
@@ -99,16 +104,26 @@ export function ConsultAppointmentBookingForm() {
   }
 
   async function handleFormSubmit() {
-    // try {
-    //   setIsFormSubmitting(true);
-    //   await createConsultAppointmentBooking(values);
-    //   toast.success("Book appointment successfully");
-    //   form.reset();
-    // } catch {
-    //   toast.error("Failed to book appointment");
-    // } finally {
-    //   setIsFormSubmitting(false);
-    // }
+    try {
+      const formValues = form.getValues();
+      const payload = {
+        ...formValues,
+        scheduledAt:
+          format(formValues.scheduledAt.date ?? new Date(), "dd MMM yyyy") +
+          " " +
+          formValues.scheduledAt.time,
+      };
+
+      setIsFormSubmitting(true);
+      await createConsultAppointmentBooking(payload);
+      toast.success("Book appointment successfully");
+      form.reset();
+      setIsFormSubmitted(true);
+    } catch {
+      toast.error("Failed to book appointment");
+    } finally {
+      setIsFormSubmitting(false);
+    }
   }
 
   if (isFormSubmitted) {
@@ -128,7 +143,7 @@ export function ConsultAppointmentBookingForm() {
           </p>
         </div>
 
-        <Link prefetch={false} href="/taxation">
+        <Link prefetch={false} href="/consult">
           <Button>Go to home</Button>
         </Link>
       </section>

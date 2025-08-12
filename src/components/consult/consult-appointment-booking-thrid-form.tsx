@@ -94,6 +94,20 @@ export function ConsultAppointmentBookingThirdForm() {
 
       <FormField
         control={form.control}
+        name="address"
+        render={({ field }) => (
+          <FormItem className="col-span-1 sm:col-span-2">
+            <FormLabel>Address</FormLabel>
+            <FormControl>
+              <Input placeholder="Enter address" {...field} />
+            </FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+
+      <FormField
+        control={form.control}
         name="service"
         render={({ field }) => (
           <FormItem className="col-span-1 sm:col-span-2">

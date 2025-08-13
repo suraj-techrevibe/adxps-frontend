@@ -11,20 +11,26 @@ export function TravelFlightDealCard({
   travelFlightDealInfo,
 }: TravelFlightDealCardProps) {
   return (
-    <div className="relative w-full h-[260px] rounded-xl border shadow-sm py-4 px-4">
+    <div className="relative w-full h-[280px] rounded-xl border shadow-sm py-4 px-4">
       <div className="absolute inset-x-0 top-0 h-full w-full overflow-hidden rounded-xl z-0">
         <Image
           unoptimized={true}
           src={travelFlightDealInfo.cover}
           alt="cover"
-          width={240}
-          height={240}
+          width={280}
+          height={280}
           className="w-full h-full object-cover object-center"
         />
       </div>
       <div className="absolute inset-0 bg-black/10 z-10 rounded-xl" />
 
       <div className="relative z-10 text-center flex flex-col justify-end items-center gap-2 w-full h-full">
+        <div className="bg-white px-2 py-0.5 rounded-md">
+          <p className="text-xs font-semibold">
+            {travelFlightDealInfo.airlines}
+          </p>
+        </div>
+
         <div className="flex flex-col items-center gap-1">
           <div className="bg-primary px-2 py-1 rounded-md">
             <p className="text-white text-sm font-bold">
@@ -60,8 +66,18 @@ export function TravelFlightDealCard({
           })}
         </div>
 
+        <div className="flex gap-1">
+          <div className="bg-white px-2 py-0.5 rounded-md">
+            <p className="text-xs font-semibold">onwards</p>
+          </div>
+
+          <div className="bg-white px-2 py-0.5 rounded-md">
+            <p className="text-xs font-semibold">per person</p>
+          </div>
+        </div>
+
         <div className="bg-white px-2 py-0.5 rounded-md">
-          <p className="text-sm font-semibold">
+          <p className="text-xs font-semibold">
             {travelFlightDealInfo.validFrom}&nbsp;-&nbsp;
             {travelFlightDealInfo.validUntil}
           </p>

@@ -1,5 +1,6 @@
 const travelFlightDealColumnHeaders = {
   id: "S.N",
+  airlines: "Airlines",
   departureLocation: "Departure Location",
   destinationLocation: "Destination Location",
   travelType: "Travel Type",

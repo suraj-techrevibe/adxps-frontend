@@ -28,6 +28,20 @@ export const travelFlightDealTableColumns: ColumnDef<TravelFlightDeal, any>[] =
       enableHiding: false,
     }),
 
+    columnHelper.accessor("airlines", {
+      header: (info) => (
+        <DataTableColumnHeader
+          column={info.column}
+          columnHeaderMaps={travelFlightDealColumnHeaderrMaps}
+        />
+      ),
+      cell: (info) => {
+        return <span className="truncate font-medium">{info.getValue()}</span>;
+      },
+      enableSorting: false,
+      enableHiding: false,
+    }),
+
     columnHelper.accessor("departureLocation", {
       header: (info) => (
         <DataTableColumnHeader

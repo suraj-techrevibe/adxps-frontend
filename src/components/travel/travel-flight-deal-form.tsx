@@ -69,6 +69,7 @@ export function TravelFlightDealForm({
     mode: "onSubmit",
     resolver: zodResolver(travelFlightDealFormSchema),
     defaultValues: {
+      airlines: "",
       travelType: "",
       ticketCategory: "",
       departureLocation: "",
@@ -137,10 +138,11 @@ export function TravelFlightDealForm({
       const response = await getTravelFlightDealById(
         params.flightDealId
       ).unwrap();
-      form.setValue("departureLocation", response.departureLocation);
-      form.setValue("destinationLocation", response.destinationLocation);
+      form.setValue("airlines", response.airlines);
       form.setValue("travelType", response.travelType);
       form.setValue("ticketCategory", response.ticketCategory);
+      form.setValue("departureLocation", response.departureLocation);
+      form.setValue("destinationLocation", response.destinationLocation);
       form.setValue("validFrom", new Date(response.validFrom));
       form.setValue("validUntil", new Date(response.validUntil));
       form.setValue("price", response.price.toString());
@@ -165,6 +167,20 @@ export function TravelFlightDealForm({
         onSubmit={form.handleSubmit(handleFormSubmit)}
         className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start"
       >
+        <FormField
+          control={form.control}
+          name="airlines"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Airlines</FormLabel>
+              <FormControl>
+                <Input placeholder="Enter airlines" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
         <FormField
           control={form.control}
           name="travelType"

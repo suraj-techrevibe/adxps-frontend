@@ -56,6 +56,7 @@ export type TravelFlightBookingCreatePayload = {
   travelType: string;
   segments: TravelFlightSegmentModified[];
   returnDate?: string;
+  dealId?: string;
   notes?: string;
   hasAgreed: boolean;
 };
@@ -148,17 +149,6 @@ export type TravelAirportOption = {
   isHighlighted: boolean;
 };
 
-export type TravelHotFlightDeal = {
-  id: string;
-  title: string;
-  departureLocation: string;
-  destinationLocation: string;
-  price: number;
-  ticketCategory: string;
-  travelType: string;
-  cover: string;
-};
-
 export enum TravelFlightDealStatusEnum {
   PUBLISHED = "PUBLISHED",
   ARCHIVED = "ARCHIVED",
@@ -166,13 +156,14 @@ export enum TravelFlightDealStatusEnum {
 
 export type TravelFlightDeal = {
   id: string;
-  departureLocation: string;
-  destinationLocation: string;
+  airlines: string;
   travelType: string;
   ticketCategory: string;
-  price: number;
+  departureLocation: string;
+  destinationLocation: string;
   validFrom: string;
   validUntil: string;
+  price: number;
   cover: string;
   status: string;
   order: number;
@@ -181,13 +172,14 @@ export type TravelFlightDeal = {
 };
 
 export type TravelFlightDealCreatePayload = {
-  departureLocation: string;
-  destinationLocation: string;
+  airlines: string;
   travelType: string;
   ticketCategory: string;
-  price: number;
+  departureLocation: string;
+  destinationLocation: string;
   validFrom: string;
   validUntil: string;
+  price: number;
   cover: string;
   status: string;
   order: number;

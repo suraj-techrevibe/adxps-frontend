@@ -313,8 +313,15 @@ export type TravelContactFormValues = z.infer<typeof travelContactFormSchema>;
 
 export const travelFlightDealFormSchema = z
   .object({
-    travelType: z.string().nonempty(),
-    ticketCategory: z.string().nonempty(),
+    airlines: z.string().nonempty({
+      message: "Please enter airlines name.",
+    }),
+    travelType: z.string().nonempty({
+      message: "Please select an option.",
+    }),
+    ticketCategory: z.string().nonempty({
+      message: "Please select an option.",
+    }),
     departureLocation: z.string().nonempty({
       message: "Please select a location.",
     }),

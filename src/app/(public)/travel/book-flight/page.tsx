@@ -21,6 +21,7 @@ type BookFlightFormPageProps = {
     destinationLocation?: string;
     departureDate?: string;
     returnDate?: string;
+    dealId?: string;
   }>;
 };
 

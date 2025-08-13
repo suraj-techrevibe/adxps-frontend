@@ -44,6 +44,7 @@ type TravelFlightBookingFormProps = {
     destinationLocation?: string;
     departureDate?: string;
     returnDate?: string;
+    dealId?: string;
   };
 };
 
@@ -116,6 +117,9 @@ export function FlightBookingForm({
         segments,
         ...(!!formValues.returnDate && {
           returnDate: format(formValues.returnDate, "yyyy-MM-dd"),
+        }),
+        ...(!!searchOptions.dealId && {
+          dealId: searchOptions.dealId,
         }),
         ...(!!formValues.notes?.length && { notes: formValues.notes }),
         hasAgreed: formValues.hasAgreed,

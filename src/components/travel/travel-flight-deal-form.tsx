@@ -446,7 +446,7 @@ export function TravelFlightDealForm({
             disabled={isFlightDealCreating || isFlightDealUpdating}
           >
             {isFlightDealCreating || isFlightDealUpdating ? (
-              <Loader2Icon className="size-5 animte-spin" />
+              <Loader2Icon className="size-5 animate-spin" />
             ) : isEditing ? (
               "Update"
             ) : (

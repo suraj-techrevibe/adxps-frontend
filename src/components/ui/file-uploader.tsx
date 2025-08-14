@@ -241,9 +241,10 @@ function FilePreview({ file }: FilePreviewProps) {
       <Image
         src={file.preview}
         alt={file.name}
-        width={48}
-        height={48}
+        width={80}
+        height={80}
         loading="lazy"
+        unoptimized={true}
         className="w-full h-full shrink-0 rounded-md object-cover object-center"
       />
     );
@@ -267,9 +268,10 @@ function UploadedFileCard({
         <Image
           src={url}
           alt="cover"
-          width={48}
-          height={48}
+          width={80}
+          height={80}
           loading="lazy"
+          unoptimized={true}
           className="w-full h-full shrink-0 rounded-md object-cover object-center"
         />
       ) : (

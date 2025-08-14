@@ -14,21 +14,21 @@ export const travelHowTos: TravelHowTo[] = [
     id: "1",
     title: "Submit Request",
     description:
-      "Fill out our travel inquiry form with your destination, dates, preferences, and any special requirements. This helps us design a trip tailored to your needs.",
+      "Share your destination, dates, preferences, and special needs so we can plan your perfect trip.",
     icon: Icons.browser,
   },
   {
     id: "2",
     title: "Get a Plan",
     description:
-      "Our travel experts will review your request and reach out with a personalized itinerary, including accommodations, activities, and transport options.",
+      "Our travel experts will review your request and send you a tailored itinerary with stays and activities.",
     icon: Icons.gears,
   },
   {
     id: "3",
     title: "Confirm & Pay",
     description:
-      "Once you're happy with the plan, confirm your trip and proceed with secure payment. We’ll finalize the bookings and send you all necessary travel documents.",
+      "After you approve the plan, make a payment, and we’ll handle everything and send your documents.",
     icon: Icons.coins,
   },
 ];

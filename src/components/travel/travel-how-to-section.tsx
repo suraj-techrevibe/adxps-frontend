@@ -1,5 +1,11 @@
 import React from "react";
 
+import {
+  Carousel,
+  CarouselContent,
+  CarouselIndicator,
+  CarouselItem,
+} from "@/components/ui/carousel";
 import { travelHowTos } from "@/constants/travel/travel-how-tos";
 import { RevealWrapper } from "@/components/shared/reveal-wrapper";
 
@@ -23,19 +29,29 @@ export function TravelHowToBookSection() {
         </RevealWrapper>
       </div>
 
-      <ul className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {travelHowTos.map((item) => {
-          return (
-            <RevealWrapper key={item.id}>
-              <li className="flex flex-col gap-2 items-center text-center">
-                <item.icon className="w-32 h-auto" />
-                <h4 className="text-xl font-semibold">{item.title}</h4>
-                <p className="text-base">{item.description}</p>
-              </li>
-            </RevealWrapper>
-          );
-        })}
-      </ul>
+      <RevealWrapper className="w-full">
+        <Carousel className="w-full">
+          <CarouselContent className="-ml-6">
+            {travelHowTos.map((item) => {
+              return (
+                <CarouselItem key={item.id} className="md:basis-1/3 pl-6">
+                  <li className="flex flex-col gap-2 items-center text-center">
+                    <item.icon className="w-32 h-auto" />
+
+                    <div className="space-y-1">
+                      <h4 className="text-xl font-semibold">{item.title}</h4>
+                      <p className="text-base text-muted-foreground">
+                        {item.description}
+                      </p>
+                    </div>
+                  </li>
+                </CarouselItem>
+              );
+            })}
+          </CarouselContent>
+          <CarouselIndicator className="flex md:hidden" />
+        </Carousel>
+      </RevealWrapper>
     </section>
   );
 }

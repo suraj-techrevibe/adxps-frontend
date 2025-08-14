@@ -29,11 +29,11 @@ export function ConsultFaqSection() {
         </RevealWrapper>
       </div>
 
-      <div className="w-full">
-        <Accordion type="single" collapsible className="border-t">
+      <div className="w-full max-w-2xl">
+        <Accordion type="single" collapsible>
           {consultFaqs.map((faq) => {
             return (
-              <RevealWrapper key={faq.id} className="border-b">
+              <RevealWrapper key={faq.id} className="border-b last:border-b-0">
                 <AccordionItem value={faq.id}>
                   <AccordionTrigger className="text-base font-medium">
                     {faq.question}

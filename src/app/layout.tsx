@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Toaster } from "@/components/ui/sonner";
 
-import { siteConfig } from "@/constants/site-config";
+import { homeSiteConfig } from "@/constants/home/home-site-config";
 import { ThemeProvider } from "@/components/providers/theme-provider";
 import { StoreProvider } from "@/components/providers/store-provider";
 import { ProfileProvider } from "@/components/providers/profile-provider";
@@ -15,15 +15,15 @@ const interFont = Inter({
 });
 
 export const metadata: Metadata = {
-  title: siteConfig.name,
-  description: siteConfig.description,
-  keywords: siteConfig.keywords,
-  authors: siteConfig.authors,
-  creator: siteConfig.creator,
-  metadataBase: new URL(siteConfig.url),
-  openGraph: siteConfig.openGraph,
-  twitter: siteConfig.twitter,
-  icons: siteConfig.icons,
+  title: homeSiteConfig.name,
+  description: homeSiteConfig.description,
+  keywords: homeSiteConfig.keywords,
+  authors: homeSiteConfig.authors,
+  creator: homeSiteConfig.creator,
+  metadataBase: new URL(homeSiteConfig.url),
+  openGraph: homeSiteConfig.openGraph,
+  twitter: homeSiteConfig.twitter,
+  icons: homeSiteConfig.icons,
 };
 
 export default function RootLayout({

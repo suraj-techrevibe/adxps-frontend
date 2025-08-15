@@ -3,11 +3,18 @@ import { Metadata } from "next";
 
 import { ConsultHeader } from "@/components/consult/consult-header";
 import { ConsultFooter } from "@/components/consult/consult-footer";
+import { consultSiteConfig } from "@/constants/consult/consult-site-config";
 
 export const metadata: Metadata = {
-  title: "AD Consult",
-  description:
-    "We offer comprehensive and professional consultation services to students and professionals who aspire to pursue higher education or career opportunities abroad, guiding them through every step of the international application and relocation process.",
+  title: consultSiteConfig.name,
+  description: consultSiteConfig.description,
+  keywords: consultSiteConfig.keywords,
+  authors: consultSiteConfig.authors,
+  creator: consultSiteConfig.creator,
+  metadataBase: new URL(consultSiteConfig.url),
+  openGraph: consultSiteConfig.openGraph,
+  twitter: consultSiteConfig.twitter,
+  icons: consultSiteConfig.icons,
 };
 
 export default function ConsultLayout({

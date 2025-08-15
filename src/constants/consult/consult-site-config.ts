@@ -1,17 +1,21 @@
 import { SiteConfig } from "@/types/site-config";
 
 const baseSiteConfig = {
-  name: "AD Express Services",
-  shortName: "ADXPS",
+  name: "AD Consult",
+  shortName: "AD Consult",
   description:
-    "We provide smart, reliable solutions tailored to your life and business. Discover convenience, trust, and excellence with our all-in-one agency.",
-  url: process.env.NEXT_PUBLIC_APP_URL!,
+    "We offer comprehensive and professional consultation services to students and professionals who aspire to pursue higher education or career opportunities abroad.",
+  url: process.env.NEXT_PUBLIC_APP_URL! + "/consult",
   creator: "@techmandu",
   keywords: [
-    "ad express services",
-    "all-in-one agency",
-    "trusted agency",
-    "professional services",
+    "ad consult",
+    "consultancy",
+    "college admissions",
+    "education counselling",
+    "migration counselling",
+    "professional year",
+    "pte/naati preparation",
+    "health cover",
   ],
   icons: {
     icon: "/icons/favicon.ico",
@@ -20,7 +24,7 @@ const baseSiteConfig = {
   },
 };
 
-const siteConfig: SiteConfig = {
+const consultSiteConfig: SiteConfig = {
   ...baseSiteConfig,
   authors: [
     {
@@ -54,4 +58,4 @@ const siteConfig: SiteConfig = {
   },
 };
 
-export { siteConfig };
+export { consultSiteConfig };

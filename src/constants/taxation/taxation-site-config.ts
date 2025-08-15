@@ -38,7 +38,7 @@ const taxationSiteConfig: SiteConfig = {
     siteName: baseSiteConfig.shortName,
     images: [
       {
-        url: `${baseSiteConfig.url}/images/opengraph-image.png`,
+        url: `${process.env.NEXT_PUBLIC_APP_URL!}/images/opengraph-image.png`,
         width: 1200,
         height: 630,
         alt: baseSiteConfig.name,
@@ -50,7 +50,7 @@ const taxationSiteConfig: SiteConfig = {
     site: baseSiteConfig.url,
     title: baseSiteConfig.name,
     description: baseSiteConfig.description,
-    images: [`${baseSiteConfig.url}/images/opengraph-image.png`],
+    images: [`${process.env.NEXT_PUBLIC_APP_URL!}/images/opengraph-image.png`],
     creator: baseSiteConfig.creator,
   },
 };

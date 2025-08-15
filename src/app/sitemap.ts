@@ -1,14 +1,14 @@
 import type { MetadataRoute } from "next";
 
-import { siteConfig } from "@/constants/site-config";
 import travelPackages from "@/data/travel-packages.json";
 import { consultVisas } from "@/constants/consult/consult-visas";
+import { homeSiteConfig } from "@/constants/home/home-site-config";
 import { consultServices } from "@/constants/consult/consult-services";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const travelPackageSitemaps: MetadataRoute.Sitemap = travelPackages.map(
     (item) => ({
-      url: `${siteConfig.url}/travel/packages/${item.slug}`,
+      url: `${homeSiteConfig.url}/travel/packages/${item.slug}`,
       lastModified: new Date("2025-08-03"),
       changeFrequency: "yearly",
       priority: 0.7,
@@ -17,7 +17,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const consultServiceSitemaps: MetadataRoute.Sitemap = consultServices.map(
     (item) => ({
-      url: siteConfig.url + item.href,
+      url: homeSiteConfig.url + item.href,
       lastModified: new Date("2025-07-26"),
       changeFrequency: "yearly",
       priority: 0.7,
@@ -25,7 +25,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
   const consultVisaSitemaps: MetadataRoute.Sitemap = consultVisas.map(
     (item) => ({
-      url: siteConfig.url + item.href,
+      url: homeSiteConfig.url + item.href,
       lastModified: new Date("2025-07-27"),
       changeFrequency: "yearly",
       priority: 0.7,
@@ -34,119 +34,119 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return [
     {
-      url: `${siteConfig.url}`,
+      url: `${homeSiteConfig.url}`,
       lastModified: new Date("2025-06-02"),
       changeFrequency: "monthly",
       priority: 1,
     },
     {
-      url: `${siteConfig.url}/privacy-policy`,
+      url: `${homeSiteConfig.url}/privacy-policy`,
       lastModified: new Date("2025-06-03"),
       changeFrequency: "yearly",
       priority: 0.6,
     },
     {
-      url: `${siteConfig.url}/terms-of-service`,
+      url: `${homeSiteConfig.url}/terms-of-service`,
       lastModified: new Date("2025-06-05"),
       changeFrequency: "yearly",
       priority: 0.6,
     },
 
     {
-      url: `${siteConfig.url}/taxation`,
+      url: `${homeSiteConfig.url}/taxation`,
       lastModified: new Date("2025-06-10"),
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
-      url: `${siteConfig.url}/taxation/book-expert`,
+      url: `${homeSiteConfig.url}/taxation/book-expert`,
       lastModified: new Date("2025-06-15"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${siteConfig.url}/taxation/file-tax`,
+      url: `${homeSiteConfig.url}/taxation/file-tax`,
       lastModified: new Date("2025-06-20"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${siteConfig.url}/taxation/pricing`,
+      url: `${homeSiteConfig.url}/taxation/pricing`,
       lastModified: new Date("2025-06-23"),
       changeFrequency: "monthly",
       priority: 0.7,
     },
     {
-      url: `${siteConfig.url}/taxation/privacy-policy`,
+      url: `${homeSiteConfig.url}/taxation/privacy-policy`,
       lastModified: new Date("2025-06-25"),
       changeFrequency: "yearly",
       priority: 0.6,
     },
     {
-      url: `${siteConfig.url}/taxation/terms-of-service`,
+      url: `${homeSiteConfig.url}/taxation/terms-of-service`,
       lastModified: new Date("2025-06-25"),
       changeFrequency: "yearly",
       priority: 0.6,
     },
 
     {
-      url: `${siteConfig.url}/travel`,
+      url: `${homeSiteConfig.url}/travel`,
       lastModified: new Date("2025-07-01"),
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
-      url: `${siteConfig.url}/travel/book-flight`,
+      url: `${homeSiteConfig.url}/travel/book-flight`,
       lastModified: new Date("2025-07-04"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${siteConfig.url}/travel/book-package`,
+      url: `${homeSiteConfig.url}/travel/book-package`,
       lastModified: new Date("2025-07-07"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${siteConfig.url}/travel/contact`,
+      url: `${homeSiteConfig.url}/travel/contact`,
       lastModified: new Date("2025-07-10"),
       changeFrequency: "yearly",
       priority: 0.8,
     },
     {
-      url: `${siteConfig.url}/travel/packages`,
+      url: `${homeSiteConfig.url}/travel/packages`,
       lastModified: new Date("2025-07-15"),
       changeFrequency: "monthly",
       priority: 0.7,
     },
     ...travelPackageSitemaps,
     {
-      url: `${siteConfig.url}/travel/privacy-policy`,
+      url: `${homeSiteConfig.url}/travel/privacy-policy`,
       lastModified: new Date("2025-07-17"),
       changeFrequency: "yearly",
       priority: 0.6,
     },
     {
-      url: `${siteConfig.url}/travel/terms-of-service`,
+      url: `${homeSiteConfig.url}/travel/terms-of-service`,
       lastModified: new Date("2025-07-18"),
       changeFrequency: "yearly",
       priority: 0.6,
     },
 
     {
-      url: `${siteConfig.url}/consult`,
+      url: `${homeSiteConfig.url}/consult`,
       lastModified: new Date("2025-07-20"),
       changeFrequency: "monthly",
       priority: 0.9,
     },
     {
-      url: `${siteConfig.url}/consult/book-appointment`,
+      url: `${homeSiteConfig.url}/consult/book-appointment`,
       lastModified: new Date("2025-07-22"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
     {
-      url: `${siteConfig.url}/consult/book-instructor`,
+      url: `${homeSiteConfig.url}/consult/book-instructor`,
       lastModified: new Date("2025-07-24"),
       changeFrequency: "monthly",
       priority: 0.8,
@@ -154,44 +154,44 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...consultServiceSitemaps,
     ...consultVisaSitemaps,
     {
-      url: `${siteConfig.url}/consult/privacy-policy`,
+      url: `${homeSiteConfig.url}/consult/privacy-policy`,
       lastModified: new Date("2025-07-29"),
       changeFrequency: "yearly",
       priority: 0.6,
     },
     {
-      url: `${siteConfig.url}/consult/terms-of-service`,
+      url: `${homeSiteConfig.url}/consult/terms-of-service`,
       lastModified: new Date("2025-07-30"),
       changeFrequency: "yearly",
       priority: 0.6,
     },
 
     {
-      url: `${siteConfig.url}/login`,
+      url: `${homeSiteConfig.url}/login`,
       lastModified: new Date("2025-08-07"),
       changeFrequency: "yearly",
       priority: 0.9,
     },
     {
-      url: `${siteConfig.url}/signup`,
+      url: `${homeSiteConfig.url}/signup`,
       lastModified: new Date("2025-08-07"),
       changeFrequency: "yearly",
       priority: 0.9,
     },
     {
-      url: `${siteConfig.url}/verify-account`,
+      url: `${homeSiteConfig.url}/verify-account`,
       lastModified: new Date("2025-08-07"),
       changeFrequency: "yearly",
       priority: 0.9,
     },
     {
-      url: `${siteConfig.url}/forgot-password`,
+      url: `${homeSiteConfig.url}/forgot-password`,
       lastModified: new Date("2025-08-07"),
       changeFrequency: "yearly",
       priority: 0.9,
     },
     {
-      url: `${siteConfig.url}/reset-password`,
+      url: `${homeSiteConfig.url}/reset-password`,
       lastModified: new Date("2025-08-07"),
       changeFrequency: "yearly",
       priority: 0.9,

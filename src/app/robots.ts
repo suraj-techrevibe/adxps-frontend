@@ -1,4 +1,4 @@
-import { siteConfig } from "@/constants/site-config";
+import { homeSiteConfig } from "@/constants/home/home-site-config";
 import type { MetadataRoute } from "next";
 
 export default function robots(): MetadataRoute.Robots {
@@ -8,6 +8,6 @@ export default function robots(): MetadataRoute.Robots {
       allow: "/",
       disallow: ["/profile", "/admin/"],
     },
-    sitemap: `${siteConfig.url}/sitemap.xml`,
+    sitemap: `${homeSiteConfig.url}/sitemap.xml`,
   };
 }

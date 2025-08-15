@@ -33,6 +33,23 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+      <head>
+        <script
+          data-noptimize="1"
+          data-cfasync="false"
+          data-wpfc-render="false"
+          dangerouslySetInnerHTML={{
+            __html: `
+            (function () {
+              var script = document.createElement("script");
+              script.async = 1;
+              script.src = 'https://emrld.ltd/NDUwMzIw.js?t=450320';
+              document.head.appendChild(script);
+            })();
+          `,
+          }}
+        />
+      </head>
       <body className={`${interFont.variable}`}>
         <StoreProvider>
           <ThemeProvider

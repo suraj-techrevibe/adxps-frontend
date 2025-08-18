@@ -12,7 +12,7 @@ export default function FlightDealEditPage() {
   return (
     <AdminFormLayout
       title="Edit Flight Deal"
-      subtitle="Modify existing details to update flight deals"
+      subtitle="Modify existing details to update flight deal"
       fallbackRoute="/admin/flight-deals"
     >
       <TravelFlightDealForm isEditing={true} />

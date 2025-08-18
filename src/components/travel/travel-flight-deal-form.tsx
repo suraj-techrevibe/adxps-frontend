@@ -125,7 +125,11 @@ export function TravelFlightDealForm({
         toast.success("Create flight deal successfully");
       }
     } catch {
-      toast.error("Failed to create flight deal");
+      toast.error(
+        isEditing
+          ? "Failed to update flight deal"
+          : "Failed to create flight deal"
+      );
     }
   }
 

@@ -18,11 +18,14 @@ export const userTableColumns: ColumnDef<User, any>[] = [
         columnHeaderMaps={userColumnHeaderMaps}
       />
     ),
-    cell: (info) => (
-      <div className="w-[80px]">
-        {(info.row.index + 1).toString().padStart(2, "0")}
-      </div>
-    ),
+    cell: (info) => {
+      const { pageIndex, pageSize } = info.table.getState().pagination;
+      const rowIndex = pageIndex * pageSize + info.row.index + 1;
+
+      return (
+        <div className="max-w-14">{rowIndex.toString().padStart(2, "0")}</div>
+      );
+    },
     enableSorting: false,
     enableHiding: false,
   }),

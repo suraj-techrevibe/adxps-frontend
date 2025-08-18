@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 export default function FligtDealListPage() {
   return (
     <AdminListLayout
-      title="Flight Deals"
+      title="Flight Deal"
       subtitle="Here's a list of all the flight deals."
       createPagePathname="/admin/flight-deals/create"
     >

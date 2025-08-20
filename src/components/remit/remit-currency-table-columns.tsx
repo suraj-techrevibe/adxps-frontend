@@ -57,6 +57,20 @@ export const remitCurrencyTableColumns: ColumnDef<RemitCurrency, any>[] = [
     enableHiding: false,
   }),
 
+  columnHelper.accessor("fee", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={remitCurrencyColumnHeaderrMaps}
+      />
+    ),
+    cell: (info) => {
+      return <span className="truncate font-medium">{info.getValue()}</span>;
+    },
+    enableSorting: false,
+    enableHiding: false,
+  }),
+
   columnHelper.accessor("countryCode", {
     header: (info) => (
       <DataTableColumnHeader

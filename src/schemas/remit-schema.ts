@@ -28,6 +28,14 @@ export const remitCurrencyFormSchema = z
       .length(2, {
         message: "Country code must be of 2 characters long.",
       }),
+    fee: z
+      .string()
+      .nonempty({
+        message: "Please enter fee.",
+      })
+      .refine((value) => Number(value) >= 0, {
+        message: "Fee must not be less than 0.",
+      }),
     isBaseCurrency: z.boolean(),
     isConversionRestricted: z.boolean(),
     allowedTargetCurrencies: z.array(z.string()),
@@ -46,3 +54,24 @@ export const remitCurrencyFormSchema = z
   });
 
 export type RemitCurrencyFormValues = z.infer<typeof remitCurrencyFormSchema>;
+
+export const remitCurrencyConvertorFormSchema = z.object({
+  from: z.string().nonempty({
+    message: "Please select a currency.",
+  }),
+  to: z.string().nonempty({
+    message: "Please select a currency.",
+  }),
+  amount: z
+    .string()
+    .nonempty({
+      message: "Please enter amount.",
+    })
+    .refine((value) => Number(value) >= 0, {
+      message: "Amount must not be less than 0.",
+    }),
+});
+
+export type RemitCurrencyConvertorFormValues = z.infer<
+  typeof remitCurrencyConvertorFormSchema
+>;

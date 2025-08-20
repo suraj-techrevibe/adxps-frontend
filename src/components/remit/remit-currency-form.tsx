@@ -80,6 +80,7 @@ export function RemitCurrencyForm({
       code: "",
       rate: "",
       countryCode: "",
+      fee: "",
       isBaseCurrency: false,
       isConversionRestricted: false,
       allowedTargetCurrencies: [],
@@ -91,6 +92,7 @@ export function RemitCurrencyForm({
       const payload = {
         ...formValues,
         rate: Number(formValues.rate),
+        fee: Number(formValues.fee),
       };
 
       if (isEditing && params.currencyId) {
@@ -181,6 +183,20 @@ export function RemitCurrencyForm({
               <FormLabel>Country Code</FormLabel>
               <FormControl>
                 <Input placeholder="Enter country code" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="fee"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Fee</FormLabel>
+              <FormControl>
+                <Input type="number" placeholder="Enter fee" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>

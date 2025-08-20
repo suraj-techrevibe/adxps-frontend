@@ -3,6 +3,7 @@ export type RemitCurrency = {
   code: string;
   rate: number;
   countryCode: string;
+  fee: number;
   isBaseCurrency: boolean;
   isConversionRestricted: boolean;
   allowedTargetCurrencies: string[];
@@ -14,6 +15,7 @@ export type RemitCurrencyCreatePayload = {
   code: string;
   rate: number;
   countryCode: string;
+  fee: number;
   isBaseCurrency?: boolean;
   isConversionRestricted?: boolean;
   allowedTargetCurrencies?: string[];
@@ -25,6 +27,7 @@ export type RemitCurrencyUpdatePayload = {
     code: string;
     rate: number;
     countryCode: string;
+    fee: number;
     isBaseCurrency?: boolean;
     isConversionRestricted?: boolean;
     allowedTargetCurrencies?: string[];

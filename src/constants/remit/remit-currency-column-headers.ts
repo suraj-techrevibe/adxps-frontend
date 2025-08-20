@@ -3,6 +3,7 @@ const remitCurrencyColumnHeaders = {
   code: "Code",
   rate: "Rate",
   countryCode: "Country Code",
+  fee: "Fee",
   createdAt: "Created At",
   updatedAt: "Last Updated",
 };

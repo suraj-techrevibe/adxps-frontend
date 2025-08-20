@@ -19,7 +19,7 @@ export function ConsultAppointmentBookingSecondForm() {
 
   const timeSlots = React.useMemo(
     () =>
-      Array.from({ length: 37 }, (_, i) => {
+      Array.from({ length: 33 }, (_, i) => {
         const totalMinutes = i * 15;
         const hour = Math.floor(totalMinutes / 60) + 10;
         const minute = totalMinutes % 60;
@@ -52,7 +52,7 @@ export function ConsultAppointmentBookingSecondForm() {
                         })
                       }
                       defaultMonth={field.value.date ?? undefined}
-                      disabled={(date) => date < new Date()}
+                      disabled={[{ before: new Date() }, { dayOfWeek: [0, 6] }]}
                       showOutsideDays={false}
                       className="bg-transparent p-0 [--cell-size:--spacing(10)] md:[--cell-size:--spacing(12)]"
                       formatters={{

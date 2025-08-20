@@ -107,7 +107,7 @@ export const homeServices: HomeService[] = [
     },
     buttons: {
       primary: {
-        name: "Send money",
+        name: "Learn more",
         href: "https://adremit.com.au/",
         target: "_blank",
       },
@@ -146,8 +146,8 @@ export const homeServices: HomeService[] = [
     buttons: {
       primary: {
         name: "Learn more",
-        href: "/it-solutions",
-        target: "_self",
+        href: "https://techmandu.com.np",
+        target: "_blank",
       },
     },
   },

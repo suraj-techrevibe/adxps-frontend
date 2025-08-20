@@ -5,6 +5,7 @@ import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { homeServices } from "@/constants/home/home-services";
 import { RevealWrapper } from "@/components/shared/reveal-wrapper";
+import { RemitCurrencyConvertor } from "../remit/remit-currency-convertor";
 
 export function HomeServiceSection() {
   return (
@@ -94,20 +95,24 @@ export function HomeServiceSection() {
                     : "order-1 lg:-order-1"
                 }
               >
-                <Link
-                  prefetch={false}
-                  href={service.link.url}
-                  target={service.link.target}
-                >
-                  <Image
-                    unoptimized={true}
-                    src={service.imageUrl}
-                    alt="cover"
-                    width={600}
-                    height={600}
-                    className="object-cover w-full rounded-2xl aspect-video border shadow-sm"
-                  />
-                </Link>
+                {service.title === "Remittance" ? (
+                  <RemitCurrencyConvertor />
+                ) : (
+                  <Link
+                    prefetch={false}
+                    href={service.link.url}
+                    target={service.link.target}
+                  >
+                    <Image
+                      unoptimized={true}
+                      src={service.imageUrl}
+                      alt="cover"
+                      width={600}
+                      height={600}
+                      className="object-cover w-full rounded-2xl aspect-video border shadow-sm"
+                    />
+                  </Link>
+                )}
               </RevealWrapper>
             </div>
           );

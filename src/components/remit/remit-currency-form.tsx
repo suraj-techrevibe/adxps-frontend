@@ -123,6 +123,7 @@ export function RemitCurrencyForm({
       form.setValue("code", response.code);
       form.setValue("rate", response.rate.toString());
       form.setValue("countryCode", response.countryCode);
+      form.setValue("fee", response.fee.toString());
       form.setValue("isBaseCurrency", response.isBaseCurrency);
       form.setValue("isConversionRestricted", response.isConversionRestricted);
       form.setValue(

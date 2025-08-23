@@ -6,7 +6,7 @@ export const travelTypeOptions = [
     value: TravelTypeEnum.ONE_WAY,
   },
   {
-    label: "Return",
+    label: "Round Trip",
     value: TravelTypeEnum.RETURN,
   },
 ];

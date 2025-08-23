@@ -143,7 +143,7 @@ export const travelFlightDealTableColumns: ColumnDef<TravelFlightDeal, any>[] =
       enableHiding: true,
     }),
 
-    columnHelper.accessor("validFrom", {
+    columnHelper.accessor("departureDate", {
       header: (info) => (
         <DataTableColumnHeader
           column={info.column}
@@ -161,7 +161,7 @@ export const travelFlightDealTableColumns: ColumnDef<TravelFlightDeal, any>[] =
       enableHiding: true,
     }),
 
-    columnHelper.accessor("validUntil", {
+    columnHelper.accessor("returnDate", {
       header: (info) => (
         <DataTableColumnHeader
           column={info.column}

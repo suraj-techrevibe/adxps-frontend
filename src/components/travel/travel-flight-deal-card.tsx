@@ -78,8 +78,8 @@ export function TravelFlightDealCard({
 
         <div className="bg-white px-2 py-0.5 rounded-md">
           <p className="text-xs font-semibold">
-            {travelFlightDealInfo.validFrom}&nbsp;-&nbsp;
-            {travelFlightDealInfo.validUntil}
+            {travelFlightDealInfo.departureDate}&nbsp;-&nbsp;
+            {travelFlightDealInfo.returnDate}
           </p>
         </div>
       </div>

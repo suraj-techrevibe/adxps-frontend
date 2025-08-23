@@ -74,8 +74,8 @@ export function TravelFlightDealForm({
       ticketCategory: "",
       departureLocation: "",
       destinationLocation: "",
-      validFrom: null,
-      validUntil: null,
+      departureDate: null,
+      returnDate: null,
       price: "",
       cover: {
         files: [],
@@ -107,8 +107,8 @@ export function TravelFlightDealForm({
     try {
       const payload = {
         ...formValues,
-        validFrom: format(formValues.validFrom!, "dd MMM, yyyy"),
-        validUntil: format(formValues.validUntil!, "dd MMM, yyyy"),
+        departureDate: format(formValues.departureDate!, "dd MMM, yyyy"),
+        returnDate: format(formValues.returnDate!, "dd MMM, yyyy"),
         price: Number(formValues.price),
         cover: formValues.cover.asset ?? "",
         order: Number(formValues.order),
@@ -147,8 +147,8 @@ export function TravelFlightDealForm({
       form.setValue("ticketCategory", response.ticketCategory);
       form.setValue("departureLocation", response.departureLocation);
       form.setValue("destinationLocation", response.destinationLocation);
-      form.setValue("validFrom", new Date(response.validFrom));
-      form.setValue("validUntil", new Date(response.validUntil));
+      form.setValue("departureDate", new Date(response.departureDate));
+      form.setValue("returnDate", new Date(response.returnDate));
       form.setValue("price", response.price.toString());
       form.setValue("cover.asset", response.cover);
       form.setValue("status", response.status);
@@ -269,7 +269,7 @@ export function TravelFlightDealForm({
 
         <FormField
           control={form.control}
-          name="validFrom"
+          name="departureDate"
           render={({ field }) => (
             <FormItem>
               <FormLabel>Valid From</FormLabel>
@@ -309,7 +309,7 @@ export function TravelFlightDealForm({
 
         <FormField
           control={form.control}
-          name="validUntil"
+          name="returnDate"
           render={({ field }) => (
             <FormItem>
               <FormLabel>Valid Until</FormLabel>

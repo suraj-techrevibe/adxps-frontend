@@ -328,8 +328,8 @@ export const travelFlightDealFormSchema = z
     destinationLocation: z.string().nonempty({
       message: "Please select a location.",
     }),
-    validFrom: z.date().nullable(),
-    validUntil: z.date().nullable(),
+    departureDate: z.date().nullable(),
+    returnDate: z.date().nullable(),
     price: z
       .string()
       .min(1, {
@@ -367,19 +367,19 @@ export const travelFlightDealFormSchema = z
       ),
   })
   .superRefine((values, ctx) => {
-    if (!values.validFrom) {
+    if (!values.departureDate) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: "Please select a date.",
-        path: ["validFrom"],
+        path: ["departureDate"],
       });
     }
 
-    if (!values.validUntil) {
+    if (!values.returnDate) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: "Please select a date.",
-        path: ["validUntil"],
+        path: ["returnDate"],
       });
     }
 

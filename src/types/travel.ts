@@ -41,6 +41,13 @@ export type TravelFlightBooking = {
   travelType: TravelTypeEnum;
   segments: TravelFlightSegment[];
   returnDate: string | null;
+  deal: {
+    id: string;
+    airlines: string;
+    departureDate: string;
+    returnDate: string;
+    price: number;
+  };
   notes: string | null;
   hasAgreed: boolean;
   createdAt: string;
@@ -161,8 +168,8 @@ export type TravelFlightDeal = {
   ticketCategory: string;
   departureLocation: string;
   destinationLocation: string;
-  validFrom: string;
-  validUntil: string;
+  departureDate: string;
+  returnDate: string;
   price: number;
   cover: string;
   status: string;
@@ -177,8 +184,8 @@ export type TravelFlightDealCreatePayload = {
   ticketCategory: string;
   departureLocation: string;
   destinationLocation: string;
-  validFrom: string;
-  validUntil: string;
+  departureDate: string;
+  returnDate: string;
   price: number;
   cover: string;
   status: string;

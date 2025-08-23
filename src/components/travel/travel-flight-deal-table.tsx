@@ -24,8 +24,8 @@ import { TravelFlightDealTableToolbar } from "@/components/travel/travel-flight-
 export function TravelFlightDealTable() {
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({
-      validFrom: false,
-      validUntil: false,
+      departureDate: false,
+      returnDate: false,
       status: false,
       order: false,
     });

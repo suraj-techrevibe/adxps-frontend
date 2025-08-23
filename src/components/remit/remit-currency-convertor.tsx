@@ -119,15 +119,13 @@ export function RemitCurrencyConvertor() {
           sourceCurrency,
           destinationCurrency,
           netAmount: 0,
-          convertedAmount: "",
+          convertedAmount: 0,
         };
       }
 
       const netAmount = amountNum - sourceCurrency.fee;
       const baseAmount = netAmount / sourceCurrency.rate;
-      const convertedAmount = (baseAmount * destinationCurrency.rate).toFixed(
-        2
-      );
+      const convertedAmount = baseAmount * destinationCurrency.rate;
 
       return {
         sourceCurrency,
@@ -225,7 +223,7 @@ export function RemitCurrencyConvertor() {
               />
 
               <InfoRow
-                label="(Total fees)"
+                label="(Service charge)"
                 value={`${from} ${sourceCurrency?.fee ?? 0}`}
               />
               <InfoRow
@@ -235,8 +233,10 @@ export function RemitCurrencyConvertor() {
               <InfoRow
                 label="(Conversion rate)"
                 value={
-                  destinationCurrency
-                    ? destinationCurrency.rate.toFixed(2)
+                  sourceCurrency && destinationCurrency
+                    ? (destinationCurrency.rate / sourceCurrency.rate).toFixed(
+                        4
+                      )
                     : "0"
                 }
               />
@@ -246,7 +246,7 @@ export function RemitCurrencyConvertor() {
               <Input
                 placeholder="Enter amount"
                 className="w-full rounded-e-none rounded-s-md pointer-events-none"
-                value={convertedAmount}
+                value={convertedAmount.toFixed(4)}
                 onChange={() => {}}
               />
 

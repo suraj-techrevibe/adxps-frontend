@@ -123,6 +123,8 @@ export function TravelHotFlightDealSection() {
                   departureLocation: travelFlightDeal.departureLocation,
                   destinationLocation: travelFlightDeal.destinationLocation,
                   dealId: travelFlightDeal.id,
+                  departureDate: travelFlightDeal.departureDate,
+                  returnDate: travelFlightDeal.returnDate,
                 });
 
                 return (

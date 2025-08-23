@@ -375,7 +375,7 @@ export const travelFlightDealFormSchema = z
       });
     }
 
-    if (!values.returnDate) {
+    if (values.travelType === TravelTypeEnum.RETURN && !values.returnDate) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message: "Please select a date.",

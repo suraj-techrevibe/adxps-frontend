@@ -185,7 +185,7 @@ export type TravelFlightDealCreatePayload = {
   departureLocation: string;
   destinationLocation: string;
   departureDate: string;
-  returnDate: string;
+  returnDate?: string;
   price: number;
   cover: string;
   status: string;

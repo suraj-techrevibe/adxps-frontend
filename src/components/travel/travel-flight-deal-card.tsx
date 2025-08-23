@@ -1,7 +1,7 @@
 import React from "react";
 
 import Image from "next/image";
-import { TravelFlightDeal } from "@/types/travel";
+import { TravelFlightDeal, TravelTypeEnum } from "@/types/travel";
 
 type TravelFlightDealCardProps = {
   travelFlightDealInfo: TravelFlightDeal;
@@ -78,8 +78,11 @@ export function TravelFlightDealCard({
 
         <div className="bg-white px-2 py-0.5 rounded-md">
           <p className="text-xs font-semibold">
-            {travelFlightDealInfo.departureDate}&nbsp;-&nbsp;
-            {travelFlightDealInfo.returnDate}
+            {travelFlightDealInfo.departureDate}&nbsp;
+            {travelFlightDealInfo.travelType === TravelTypeEnum.RETURN &&
+            travelFlightDealInfo.returnDate
+              ? `- ${travelFlightDealInfo.returnDate}`
+              : ""}
           </p>
         </div>
       </div>

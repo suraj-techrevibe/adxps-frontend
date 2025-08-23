@@ -41,6 +41,7 @@ import {
 import { cn } from "@/lib/utils";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { TravelTypeEnum } from "@/types/travel";
 import { Calendar } from "@/components/ui/calendar";
 import { uploadAsset } from "@/services/asset-service";
 import { travelTypeOptions } from "@/constants/travel/travel-type-options";
@@ -106,13 +107,22 @@ export function TravelFlightDealForm({
   async function handleFormSubmit(formValues: TravelFlightDealFormValues) {
     try {
       const payload = {
-        ...formValues,
-        departureDate: format(formValues.departureDate!, "dd MMM, yyyy"),
-        returnDate: format(formValues.returnDate!, "dd MMM, yyyy"),
+        airlines: formValues.airlines,
+        travelType: formValues.travelType,
+        ticketCategory: formValues.ticketCategory,
         price: Number(formValues.price),
+        departureLocation: formValues.departureLocation,
+        destinationLocation: formValues.destinationLocation,
+        departureDate: format(formValues.departureDate!, "dd MMM, yyyy"),
+        ...(formValues.travelType === TravelTypeEnum.RETURN &&
+          formValues.returnDate && {
+            returnDate: format(formValues.returnDate, "dd MMM, yyyy"),
+          }),
         cover: formValues.cover.asset ?? "",
+        status: formValues.status,
         order: Number(formValues.order),
       };
+
       if (isEditing && params.flightDealId) {
         await updateTravelFlightDeal({
           id: params.flightDealId,
@@ -241,10 +251,24 @@ export function TravelFlightDealForm({
 
         <FormField
           control={form.control}
+          name="price"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Price</FormLabel>
+              <FormControl>
+                <Input type="number" placeholder="Enter amount" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
           name="departureLocation"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Departure Location</FormLabel>
+              <FormLabel>Departure location</FormLabel>
               <FormControl>
                 <Input placeholder="Enter location" {...field} />
               </FormControl>
@@ -258,7 +282,7 @@ export function TravelFlightDealForm({
           name="destinationLocation"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Destination Location</FormLabel>
+              <FormLabel>Destination location</FormLabel>
               <FormControl>
                 <Input placeholder="Enter location" {...field} />
               </FormControl>
@@ -272,7 +296,7 @@ export function TravelFlightDealForm({
           name="departureDate"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Valid From</FormLabel>
+              <FormLabel>Departure date</FormLabel>
               <Popover>
                 <PopoverTrigger asChild>
                   <FormControl>
@@ -307,59 +331,47 @@ export function TravelFlightDealForm({
           )}
         />
 
-        <FormField
-          control={form.control}
-          name="returnDate"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Valid Until</FormLabel>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <FormControl>
-                    <Button
-                      variant="outline"
-                      className={cn(
-                        "w-full pl-3 text-left font-normal hover:bg-background text-foreground hover:text-foreground",
-                        !field.value &&
-                          "text-muted-foreground hover:text-muted-foreground"
-                      )}
-                    >
-                      {field.value ? (
-                        format(field.value, "PPP")
-                      ) : (
-                        <span>Select a date</span>
-                      )}
-                      <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                    </Button>
-                  </FormControl>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0" align="start">
-                  <Calendar
-                    mode="single"
-                    selected={field.value ?? undefined}
-                    onSelect={field.onChange}
-                    autoFocus
-                  />
-                </PopoverContent>
-              </Popover>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          control={form.control}
-          name="price"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Price</FormLabel>
-              <FormControl>
-                <Input type="number" placeholder="Enter amount" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        {form.watch("travelType") === TravelTypeEnum.RETURN && (
+          <FormField
+            control={form.control}
+            name="returnDate"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Return date</FormLabel>
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <FormControl>
+                      <Button
+                        variant="outline"
+                        className={cn(
+                          "w-full pl-3 text-left font-normal hover:bg-background text-foreground hover:text-foreground",
+                          !field.value &&
+                            "text-muted-foreground hover:text-muted-foreground"
+                        )}
+                      >
+                        {field.value ? (
+                          format(field.value, "PPP")
+                        ) : (
+                          <span>Select a date</span>
+                        )}
+                        <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                      </Button>
+                    </FormControl>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-auto p-0" align="start">
+                    <Calendar
+                      mode="single"
+                      selected={field.value ?? undefined}
+                      onSelect={field.onChange}
+                      autoFocus
+                    />
+                  </PopoverContent>
+                </Popover>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        )}
 
         <FormField
           control={form.control}
@@ -431,7 +443,7 @@ export function TravelFlightDealForm({
           name="order"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Display Order</FormLabel>
+              <FormLabel>Display order</FormLabel>
               <FormControl>
                 <Input type="number" placeholder="Enter amount" {...field} />
               </FormControl>

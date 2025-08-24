@@ -2,6 +2,8 @@
 
 import React from "react";
 import { useForm } from "react-hook-form";
+import flags from "react-phone-number-input/flags";
+import { Country, getCountries } from "react-phone-number-input";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import {
@@ -19,6 +21,7 @@ import { Input } from "@/components/ui/input";
 import { RemitCurrency } from "@/types/remit";
 import { Button } from "@/components/ui/button";
 import { Separator } from "@/components/ui/separator";
+import { roundToDecimal } from "@/lib/round-to-decimal";
 import { useGetRemitCurrenciesQuery } from "@/store/api/remitApi";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
@@ -107,33 +110,44 @@ export function RemitCurrencyConvertor() {
     );
   }, [remitCurrencyResult?.results]);
 
-  const { sourceCurrency, destinationCurrency, netAmount, convertedAmount } =
-    React.useMemo(() => {
-      const remitCurrencies = remitCurrencyResult?.results ?? [];
-      const sourceCurrency = remitCurrencies.find((c) => c.code === from);
-      const destinationCurrency = remitCurrencies.find((c) => c.code === to);
+  const {
+    sourceCurrency,
+    destinationCurrency,
+    serviceCharge,
+    netAmount,
+    convertedAmount,
+  } = React.useMemo(() => {
+    const remitCurrencies = remitCurrencyResult?.results ?? [];
+    const sourceCurrency = remitCurrencies.find((c) => c.code === from);
+    const destinationCurrency = remitCurrencies.find((c) => c.code === to);
 
-      const amountNum = Number(amount);
-      if (!sourceCurrency || !destinationCurrency || isNaN(amountNum)) {
-        return {
-          sourceCurrency,
-          destinationCurrency,
-          netAmount: 0,
-          convertedAmount: 0,
-        };
-      }
-
-      const netAmount = amountNum - sourceCurrency.fee;
-      const baseAmount = netAmount / sourceCurrency.rate;
-      const convertedAmount = baseAmount * destinationCurrency.rate;
-
+    const amountNum = Number(amount);
+    if (!sourceCurrency || !destinationCurrency || isNaN(amountNum)) {
       return {
         sourceCurrency,
         destinationCurrency,
-        netAmount,
-        convertedAmount,
+        serviceCharge: null,
+        netAmount: null,
+        convertedAmount: null,
       };
-    }, [from, to, amount, remitCurrencyResult?.results]);
+    }
+
+    const serviceCharge =
+      sourceCurrency.conversionFees?.[destinationCurrency.code] ??
+      sourceCurrency.conversionFees?.default ??
+      0;
+    const netAmount = amountNum - serviceCharge;
+    const baseAmount = netAmount / sourceCurrency.rate;
+    const convertedAmount = baseAmount * destinationCurrency.rate;
+
+    return {
+      sourceCurrency,
+      destinationCurrency,
+      serviceCharge,
+      netAmount,
+      convertedAmount,
+    };
+  }, [from, to, amount, remitCurrencyResult?.results]);
 
   React.useEffect(() => {
     const remitCurrencies = remitCurrencyResult?.results ?? [];
@@ -143,7 +157,7 @@ export function RemitCurrencyConvertor() {
     if (!baseCurrency) return;
 
     form.setValue("from", baseCurrency.code);
-    form.setValue("amount", "100");
+    form.setValue("amount", "1000");
 
     const possibleDestinations = baseCurrency.isConversionRestricted
       ? remitCurrencies.filter((c) =>
@@ -188,7 +202,7 @@ export function RemitCurrencyConvertor() {
                 control={form.control}
                 name="from"
                 render={({ field }) => (
-                  <FormItem className="w-40">
+                  <FormItem className="min-w-28">
                     <Select
                       value={field.value}
                       onValueChange={(value) => {
@@ -203,8 +217,13 @@ export function RemitCurrencyConvertor() {
                       </FormControl>
                       <SelectContent>
                         {sourceRemitCurrencies?.map((option) => {
+                          const Flag = flags[option.countryCode as Country];
+
                           return (
                             <SelectItem key={option.id} value={option.code}>
+                              <span className="flex h-4 w-6 overflow-hidden rounded-xs bg-foreground/10 [&_svg:not([class*='size-'])]:size-full">
+                                {Flag && <Flag title={option.code} />}
+                              </span>
                               {option.code}
                             </SelectItem>
                           );
@@ -224,18 +243,21 @@ export function RemitCurrencyConvertor() {
 
               <InfoRow
                 label="(Service charge)"
-                value={`${from} ${sourceCurrency?.fee ?? 0}`}
+                value={`${from} ${serviceCharge ?? "0"}`}
               />
               <InfoRow
                 label="(Amount we'll convert)"
-                value={`${from} ${!isNaN(netAmount) ? netAmount : 0}`}
+                value={`${from} ${
+                  netAmount && !isNaN(netAmount) ? netAmount : "0"
+                }`}
               />
               <InfoRow
                 label="(Conversion rate)"
                 value={
                   sourceCurrency && destinationCurrency
-                    ? (destinationCurrency.rate / sourceCurrency.rate).toFixed(
-                        4
+                    ? roundToDecimal(
+                        destinationCurrency.rate / sourceCurrency.rate,
+                        5
                       )
                     : "0"
                 }
@@ -246,7 +268,11 @@ export function RemitCurrencyConvertor() {
               <Input
                 placeholder="Enter amount"
                 className="w-full rounded-e-none rounded-s-md pointer-events-none"
-                value={convertedAmount.toFixed(4)}
+                value={
+                  convertedAmount !== null
+                    ? roundToDecimal(convertedAmount, 5)
+                    : ""
+                }
                 onChange={() => {}}
               />
 
@@ -254,7 +280,7 @@ export function RemitCurrencyConvertor() {
                 control={form.control}
                 name="to"
                 render={({ field }) => (
-                  <FormItem className="w-40">
+                  <FormItem className="min-w-28">
                     <Select onValueChange={field.onChange} value={field.value}>
                       <FormControl>
                         <SelectTrigger className="w-full rounded-s-none rounded-e-md">
@@ -263,8 +289,13 @@ export function RemitCurrencyConvertor() {
                       </FormControl>
                       <SelectContent>
                         {destinationCurrencies.map((option) => {
+                          const Flag = flags[option.countryCode as Country];
+
                           return (
                             <SelectItem key={option.id} value={option.code}>
+                              <span className="flex h-4 w-6 overflow-hidden rounded-xs bg-foreground/10 [&_svg:not([class*='size-'])]:size-full">
+                                {Flag && <Flag title={option.code} />}
+                              </span>
                               {option.code}
                             </SelectItem>
                           );

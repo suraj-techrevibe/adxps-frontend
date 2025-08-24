@@ -28,17 +28,24 @@ export const remitCurrencyFormSchema = z
       .length(2, {
         message: "Country code must be of 2 characters long.",
       }),
-    fee: z
-      .string()
-      .nonempty({
-        message: "Please enter fee.",
-      })
-      .refine((value) => Number(value) >= 0, {
-        message: "Fee must not be less than 0.",
-      }),
     isBaseCurrency: z.boolean(),
     isConversionRestricted: z.boolean(),
     allowedTargetCurrencies: z.array(z.string()),
+    conversionFees: z.array(
+      z.object({
+        targetCurrency: z.string().nonempty({
+          message: "Please select an option.",
+        }),
+        fee: z
+          .string()
+          .nonempty({
+            message: "Please enter fee.",
+          })
+          .refine((value) => Number(value) >= 0, {
+            message: "Fee must not be less than 0.",
+          }),
+      })
+    ),
   })
   .superRefine((values, ctx) => {
     if (values.isBaseCurrency) {
@@ -51,6 +58,18 @@ export const remitCurrencyFormSchema = z
         });
       }
     }
+
+    const targetCurrencies = new Set<string>();
+    values.conversionFees.forEach((fee, index) => {
+      if (targetCurrencies.has(fee.targetCurrency)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["conversionFees", index, "targetCurrency"],
+          message: "Duplicate target currency is not allowed.",
+        });
+      }
+      targetCurrencies.add(fee.targetCurrency);
+    });
   });
 
 export type RemitCurrencyFormValues = z.infer<typeof remitCurrencyFormSchema>;

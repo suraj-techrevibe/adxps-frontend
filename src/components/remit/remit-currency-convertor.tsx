@@ -3,7 +3,7 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 import flags from "react-phone-number-input/flags";
-import { Country, getCountries } from "react-phone-number-input";
+import { Country } from "react-phone-number-input";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import {

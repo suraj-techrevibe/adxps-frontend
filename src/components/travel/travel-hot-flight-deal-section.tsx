@@ -34,7 +34,7 @@ export function TravelHotFlightDealSection() {
 
   return (
     <section
-      id="hot-flights"
+      id="hot-flight-deals"
       className="px-6 py-12 border-b border-border flex flex-col gap-6 md:gap-12 items-center"
     >
       <div className="text-center w-full max-w-2xl space-y-4">

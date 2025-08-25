@@ -13,7 +13,7 @@ export const travelNavLinks: TravelNavLinkItem[] = [
     title: "How to book?",
   },
   {
-    href: "/travel#hot-flights",
+    href: "/travel#hot-flight-deals",
     title: "Flights",
   },
   {
@@ -23,6 +23,10 @@ export const travelNavLinks: TravelNavLinkItem[] = [
   {
     href: "/travel#visa-assistance",
     title: "Visa",
+  },
+  {
+    href: "/travel#health-insurance",
+    title: "Insurance",
   },
   {
     href: "/travel#faqs",

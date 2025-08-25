@@ -73,7 +73,7 @@ export function TravelInsuranceSection() {
         </RevealWrapper>
       </div>
 
-      <RevealWrapper>
+      <RevealWrapper className="-order-1 md:order-1">
         <Image
           src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNIwFjHCoyR87ZeUV1n3a0QqkAs2XBYhPfrLxH"
           alt="cover"

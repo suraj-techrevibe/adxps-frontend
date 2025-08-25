@@ -157,7 +157,7 @@ export function RemitCurrencyConvertor() {
     if (!baseCurrency) return;
 
     form.setValue("from", baseCurrency.code);
-    form.setValue("amount", "1000");
+    form.setValue("amount", "1005");
 
     const possibleDestinations = baseCurrency.isConversionRestricted
       ? remitCurrencies.filter((c) =>

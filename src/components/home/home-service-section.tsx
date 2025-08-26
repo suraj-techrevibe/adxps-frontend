@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { homeServices } from "@/constants/home/home-services";
 import { RevealWrapper } from "@/components/shared/reveal-wrapper";
 import { RemitCurrencyConvertor } from "../remit/remit-currency-convertor";
+import { cn } from "@/lib/utils";
 
 export function HomeServiceSection() {
   return (
@@ -40,7 +41,7 @@ export function HomeServiceSection() {
               className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center"
             >
               <div className="flex flex-col gap-4">
-                <div className="flex flex-col items-start">
+                <div className="flex flex-col items-start gap-2">
                   <RevealWrapper>
                     <Link
                       prefetch={false}
@@ -53,6 +54,28 @@ export function HomeServiceSection() {
                       </h4>
                     </Link>
                   </RevealWrapper>
+
+                  <RevealWrapper className="block lg:hidden w-full">
+                    {service.title === "Remittance" ? (
+                      <RemitCurrencyConvertor />
+                    ) : (
+                      <Link
+                        prefetch={false}
+                        href={service.link.url}
+                        target={service.link.target}
+                      >
+                        <Image
+                          unoptimized={true}
+                          src={service.imageUrl}
+                          alt="cover"
+                          width={600}
+                          height={600}
+                          className="object-cover w-full rounded-2xl aspect-video border shadow-sm"
+                        />
+                      </Link>
+                    )}
+                  </RevealWrapper>
+
                   <RevealWrapper>
                     <p className="scroll-m-20 text-base font-medium tracking-tight mt-1">
                       {service.description}
@@ -89,11 +112,12 @@ export function HomeServiceSection() {
               </div>
 
               <RevealWrapper
-                className={
+                className={cn(
+                  "hidden lg:block",
                   (serviceIndex + 1) % 2 === 0
                     ? "order-1"
                     : "order-1 lg:-order-1"
-                }
+                )}
               >
                 {service.title === "Remittance" ? (
                   <RemitCurrencyConvertor />

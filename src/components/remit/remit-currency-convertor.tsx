@@ -179,8 +179,8 @@ export function RemitCurrencyConvertor() {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(handleFormSubmit)}>
-        <Card>
-          <CardContent>
+        <Card className="py-4">
+          <CardContent className="px-4">
             <div className="flex">
               <FormField
                 control={form.control}
@@ -308,7 +308,7 @@ export function RemitCurrencyConvertor() {
             </div>
           </CardContent>
 
-          <CardFooter>
+          <CardFooter className="px-4">
             <Button variant="default" className="w-full">
               Send Money
             </Button>

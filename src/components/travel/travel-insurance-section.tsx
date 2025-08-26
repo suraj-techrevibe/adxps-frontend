@@ -16,7 +16,7 @@ export function TravelInsuranceSection() {
         <div className="flex flex-col gap-1">
           <RevealWrapper>
             <h2 className="scroll-m-20 text-3xl font-bold tracking-tight">
-              Health Insurance
+              Travelers health insurance for worldwide travel
             </h2>
           </RevealWrapper>
           <RevealWrapper>

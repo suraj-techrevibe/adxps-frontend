@@ -1,6 +1,3 @@
-import React from "react";
-
-import Image from "next/image";
 import {
   CalendarIcon,
   ClockIcon,
@@ -8,15 +5,18 @@ import {
   IdCardIcon,
   MapPinIcon,
 } from "lucide-react";
+import React from "react";
+import Link from "next/link";
+import Image from "next/image";
+import { differenceInHours } from "date-fns";
 import { formatInTimeZone } from "date-fns-tz";
 
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { getInitials } from "@/lib/get-initials";
 import { getTzAbbreviation } from "@/lib/get-tz-abbreviation";
 import { featuredEvents } from "@/constants/event/featured-events";
-import { differenceInHours } from "date-fns";
-import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { getInitials } from "@/lib/get-initials";
-import { Button } from "@/components/ui/button";
 
 type EventDetailPageProps = {
   params: Promise<{
@@ -184,7 +184,13 @@ export default async function EventDetailPage({
                   ? Math.min(...eventInfo.tickets.map((ticket) => ticket.price))
                   : 0}
               </p>
-              <Button>Get tickets</Button>
+              <Link
+                prefetch={false}
+                href={eventInfo.redirectUrl}
+                target="_blank"
+              >
+                <Button>Get tickets</Button>
+              </Link>
             </div>
           </div>
         </div>

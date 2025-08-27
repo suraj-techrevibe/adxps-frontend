@@ -40,6 +40,8 @@ export const featuredEvents: EventInfo[] = [
     },
     tags: ["Australian Events", "Pushpan Pradhan", "Sydney", "Live Music"],
     isPublished: true,
+    redirectUrl:
+      "https://www.eventbrite.com/e/pushpan-pradhan-live-in-sydney-tickets-1540807479649",
     createdAt: "2025-09-01T10:00:00Z",
     updatedAt: "2025-09-01T10:00:00Z",
   },

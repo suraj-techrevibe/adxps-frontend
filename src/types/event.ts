@@ -52,6 +52,7 @@ export type EventInfo = {
   minimumAge: number;
   tags: string[];
   isPublished: boolean;
+  redirectUrl: string;
   createdAt: string;
   updatedAt: string;
 };

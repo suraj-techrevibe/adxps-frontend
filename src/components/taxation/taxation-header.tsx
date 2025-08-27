@@ -52,7 +52,7 @@ export function TaxationHeader() {
         showNavbar ? "translate-y-0" : "-translate-y-full"
       }`}
     >
-      <Link prefetch={false} href="/taxation">
+      <Link prefetch={false} href="/taxation" className="flex-1">
         <Image
           unoptimized={true}
           src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRN0FH94znVdF8GQs6p1hBtMnlVyHgYjcm2PXRK"
@@ -81,7 +81,7 @@ export function TaxationHeader() {
         </NavigationMenuList>
       </NavigationMenu>
 
-      <div className="flex items-center gap-2">
+      <div className="flex items-center gap-2 flex-1 justify-end">
         <PublicUserMenu />
 
         <Sheet>

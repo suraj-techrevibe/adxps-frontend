@@ -1,10 +1,7 @@
 import React from "react";
-import Link from "next/link";
 
-import { Button } from "@/components/ui/button";
 import { RevealWrapper } from "@/components/shared/reveal-wrapper";
 import { eventCategories } from "@/constants/event/event-categories";
-import { cn } from "@/lib/utils";
 
 export function EventCategorySection() {
   return (

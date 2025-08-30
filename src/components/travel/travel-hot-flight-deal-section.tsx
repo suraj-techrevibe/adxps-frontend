@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { CloudOffIcon, MapPinOffIcon } from "lucide-react";
+import { CloudAlertIcon, MapPinOffIcon } from "lucide-react";
 
 import { cn } from "@/lib/utils";
 import {
@@ -88,7 +88,7 @@ export function TravelHotFlightDealSection() {
         </RevealWrapper>
       ) : !isSuccess ? (
         <RevealWrapper className="flex flex-col gap-2 items-center justify-center py-8">
-          <CloudOffIcon className="size-10" />
+          <CloudAlertIcon className="size-10" />
 
           <div className="text-center">
             <h3 className="font-bold text-xl">

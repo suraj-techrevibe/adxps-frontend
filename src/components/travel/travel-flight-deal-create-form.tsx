@@ -4,7 +4,6 @@ import React from "react";
 import { toast } from "sonner";
 import { format } from "date-fns";
 import { useForm } from "react-hook-form";
-import { useParams } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { CalendarIcon, Loader2Icon } from "lucide-react";
 
@@ -17,11 +16,6 @@ import {
   FormLabel,
   FormMessage,
 } from "@/components/ui/form";
-import {
-  useCreateTravelFlightDealMutation,
-  useLazyGetTravelFlightDealByIdQuery,
-  useUpdateTravelFlightDealMutation,
-} from "@/store/api/travelApi";
 import {
   Select,
   SelectContent,
@@ -44,27 +38,18 @@ import { Button } from "@/components/ui/button";
 import { TravelTypeEnum } from "@/types/travel";
 import { Calendar } from "@/components/ui/calendar";
 import { uploadAsset } from "@/services/asset-service";
+import { useCreateTravelFlightDealMutation } from "@/store/api/travelApi";
 import { travelTypeOptions } from "@/constants/travel/travel-type-options";
 import { FileUploader, UploadedFileCard } from "@/components/ui/file-uploader";
 import { ticketCategoryOptions } from "@/constants/travel/ticket-category-options";
 import { travelFlightDealStatuses } from "@/constants/travel/travel-flight-deal-statuses";
 
-type TravelFlightDealFormProps = {
-  isEditing?: boolean;
-};
-
-export function TravelFlightDealForm({
-  isEditing = false,
-}: TravelFlightDealFormProps) {
-  const params = useParams<{ flightDealId?: string }>();
+export function TravelFlightDealCreateForm() {
   const [isCoverUploading, setIsCoverUploading] =
     React.useState<boolean>(false);
 
-  const [createTravelFlightDeal, { isLoading: isFlightDealCreating }] =
+  const [createTravelFlightDeal, { isLoading: isFormSubmitting }] =
     useCreateTravelFlightDealMutation();
-  const [updateTravelFlightDeal, { isLoading: isFlightDealUpdating }] =
-    useUpdateTravelFlightDealMutation();
-  const [getTravelFlightDealById] = useLazyGetTravelFlightDealByIdQuery();
 
   const form = useForm<TravelFlightDealFormValues>({
     mode: "onSubmit",
@@ -123,57 +108,13 @@ export function TravelFlightDealForm({
         order: Number(formValues.order),
       };
 
-      if (isEditing && params.flightDealId) {
-        await updateTravelFlightDeal({
-          id: params.flightDealId,
-          body: payload,
-        }).unwrap();
-        toast.success("Update flight deal successfully");
-      } else {
-        await createTravelFlightDeal(payload).unwrap();
-        form.reset();
-        toast.success("Create flight deal successfully");
-      }
+      await createTravelFlightDeal(payload).unwrap();
+      form.reset();
+      toast.success("Create flight deal successfully");
     } catch {
-      toast.error(
-        isEditing
-          ? "Failed to update flight deal"
-          : "Failed to create flight deal"
-      );
+      toast.error("Failed to create flight deal");
     }
   }
-
-  async function handleGetTravelFlightDealById() {
-    try {
-      if (!params.flightDealId) {
-        throw new Error("Flight deal id is required");
-      }
-
-      const response = await getTravelFlightDealById(
-        params.flightDealId
-      ).unwrap();
-      form.setValue("airlines", response.airlines);
-      form.setValue("travelType", response.travelType);
-      form.setValue("ticketCategory", response.ticketCategory);
-      form.setValue("departureLocation", response.departureLocation);
-      form.setValue("destinationLocation", response.destinationLocation);
-      form.setValue("departureDate", new Date(response.departureDate));
-      form.setValue("returnDate", new Date(response.returnDate));
-      form.setValue("price", response.price.toString());
-      form.setValue("cover.asset", response.cover);
-      form.setValue("status", response.status);
-      form.setValue("order", response.order.toString());
-    } catch {
-      toast.error("Failed to fetch flight deal");
-    }
-  }
-
-  React.useEffect(() => {
-    if (isEditing) {
-      handleGetTravelFlightDealById();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   return (
     <Form {...form}>
@@ -459,12 +400,10 @@ export function TravelFlightDealForm({
           <Button
             type="submit"
             className="min-w-24"
-            disabled={isFlightDealCreating || isFlightDealUpdating}
+            disabled={isFormSubmitting}
           >
-            {isFlightDealCreating || isFlightDealUpdating ? (
+            {isFormSubmitting ? (
               <Loader2Icon className="size-5 animate-spin" />
-            ) : isEditing ? (
-              "Update"
             ) : (
               "Submit"
             )}

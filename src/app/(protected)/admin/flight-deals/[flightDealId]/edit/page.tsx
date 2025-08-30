@@ -2,7 +2,7 @@ import React from "react";
 import { Metadata } from "next";
 
 import { AdminFormLayout } from "@/components/shared/admin-form-layout";
-import { TravelFlightDealForm } from "@/components/travel/travel-flight-deal-form";
+import { TravelFlightDealEditForm } from "@/components/travel/travel-flight-deal-edit-form";
 
 export const metadata: Metadata = {
   title: "Edit Flight Deal - Admin Panel",
@@ -15,7 +15,7 @@ export default function FlightDealEditPage() {
       subtitle="Modify existing details to update flight deal"
       fallbackRoute="/admin/flight-deals"
     >
-      <TravelFlightDealForm isEditing={true} />
+      <TravelFlightDealEditForm />
     </AdminFormLayout>
   );
 }

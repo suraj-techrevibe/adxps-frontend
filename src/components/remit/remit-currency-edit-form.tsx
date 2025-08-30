@@ -11,8 +11,8 @@ import {
 import { toast } from "sonner";
 import React, { useState } from "react";
 import { useParams } from "next/navigation";
-import { useFieldArray, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useFieldArray, useForm } from "react-hook-form";
 
 import {
   Form,
@@ -146,7 +146,7 @@ export function RemitCurrencyEditForm() {
 
   if (isLoading) {
     return (
-      <div className="w-full h-28 flex justify-center items-center">
+      <div className="w-full py-12 flex justify-center items-center">
         <Loader2Icon className="size-5 animate-spin" />
       </div>
     );
@@ -154,7 +154,7 @@ export function RemitCurrencyEditForm() {
 
   if (isError) {
     return (
-      <div className="flex flex-col gap-2 items-center justify-center py-8">
+      <div className="flex flex-col gap-2 items-center justify-center py-12">
         <CloudAlertIcon className="size-10" />
 
         <div className="text-center">

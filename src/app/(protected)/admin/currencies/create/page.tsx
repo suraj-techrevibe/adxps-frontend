@@ -2,7 +2,7 @@ import React from "react";
 import { Metadata } from "next";
 
 import { AdminFormLayout } from "@/components/shared/admin-form-layout";
-import { RemitCurrencyForm } from "@/components/remit/remit-currency-form";
+import { RemitCurrencyCreateForm } from "@/components/remit/remit-currency-create-form";
 
 export const metadata: Metadata = {
   title: "Create Currency - Admin Panel",
@@ -15,7 +15,7 @@ export default function RemitCurrencyCreatePage() {
       subtitle="Fill details to create a new currency"
       fallbackRoute="/admin/currencies"
     >
-      <RemitCurrencyForm />
+      <RemitCurrencyCreateForm />
     </AdminFormLayout>
   );
 }

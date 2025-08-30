@@ -9,9 +9,8 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import React, { useState } from "react";
-import { useParams } from "next/navigation";
-import { useFieldArray, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { useFieldArray, useForm } from "react-hook-form";
 
 import {
   Form,
@@ -25,8 +24,6 @@ import {
 import {
   useCreateRemitCurrencyMutation,
   useGetRemitCurrenciesQuery,
-  useLazyGetRemitCurrencyByIdQuery,
-  useUpdateRemitCurrencyMutation,
 } from "@/store/api/remitApi";
 import {
   remitCurrencyFormSchema,
@@ -53,26 +50,16 @@ import { Switch } from "@/components/ui/switch";
 import { useDebounce } from "@/hooks/use-debounce";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
-type RemitCurrencyFormProps = {
-  isEditing?: boolean;
-};
-
-export function RemitCurrencyForm({
-  isEditing = false,
-}: RemitCurrencyFormProps) {
-  const params = useParams<{ currencyId?: string }>();
+export function RemitCurrencyCreateForm() {
   const [searchText, setSearchText] = useState<string>("");
   const debouncedSearchText = useDebounce(searchText);
 
   const { data: remitCurrencies } = useGetRemitCurrenciesQuery(
     `limit=5&page=1&code=${debouncedSearchText}`
   );
-  const [getRemitCurrencyById] = useLazyGetRemitCurrencyByIdQuery();
 
-  const [createRemitCurrency, { isLoading: isCurrencyCreating }] =
+  const [createRemitCurrency, { isLoading: isFormSubmitting }] =
     useCreateRemitCurrencyMutation();
-  const [updateRemitCurrency, { isLoading: isCurrencyUpdating }] =
-    useUpdateRemitCurrencyMutation();
 
   const form = useForm<RemitCurrencyFormValues>({
     mode: "onSubmit",
@@ -111,58 +98,13 @@ export function RemitCurrencyForm({
         ),
       };
 
-      if (isEditing && params.currencyId) {
-        await updateRemitCurrency({
-          id: params.currencyId,
-          body: payload,
-        }).unwrap();
-        toast.success("Update currency successfully");
-      } else {
-        await createRemitCurrency(payload).unwrap();
-        form.reset();
-        toast.success("Create currency successfully");
-      }
+      await createRemitCurrency(payload).unwrap();
+      form.reset();
+      toast.success("Create currency successfully");
     } catch {
-      toast.error(
-        isEditing ? "Failed to update currency" : "Failed to create currency"
-      );
+      toast.error("Failed to create currency");
     }
   }
-
-  async function handleGetRemitCurrencyById() {
-    try {
-      if (!params.currencyId) {
-        throw new Error("Currency id is required");
-      }
-
-      const response = await getRemitCurrencyById(params.currencyId).unwrap();
-      form.setValue("code", response.code);
-      form.setValue("rate", response.rate.toString());
-      form.setValue("countryCode", response.countryCode);
-      form.setValue("isBaseCurrency", response.isBaseCurrency);
-      form.setValue("isConversionRestricted", response.isConversionRestricted);
-      form.setValue(
-        "allowedTargetCurrencies",
-        response.allowedTargetCurrencies
-      );
-      form.setValue(
-        "conversionFees",
-        Object.entries(response.conversionFees).map(([currency, fee]) => ({
-          targetCurrency: currency,
-          fee: fee.toString(),
-        }))
-      );
-    } catch {
-      toast.error("Failed to fetch currency");
-    }
-  }
-
-  React.useEffect(() => {
-    if (isEditing) {
-      handleGetRemitCurrencyById();
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
 
   return (
     <Form {...form}>
@@ -319,45 +261,37 @@ export function RemitCurrencyForm({
                           <CommandList>
                             <CommandEmpty>No currency found.</CommandEmpty>
                             <CommandGroup>
-                              {remitCurrencies?.results
-                                .filter((currency) => {
-                                  if (isEditing && params.currencyId) {
-                                    return currency.id !== params.currencyId;
-                                  } else {
-                                    return true;
-                                  }
-                                })
-                                .map((currency) => {
-                                  const isSelected = field.value.some(
-                                    (c) => c === currency.code
-                                  );
+                              {remitCurrencies?.results.map((currency) => {
+                                const isSelected = field.value.some(
+                                  (c) => c === currency.code
+                                );
 
-                                  return (
-                                    <CommandItem
-                                      key={currency.code}
-                                      value={currency.code}
-                                      onSelect={() => {
-                                        field.onChange(
-                                          isSelected
-                                            ? field.value.filter(
-                                                (c) => c !== currency.code
-                                              )
-                                            : [...field.value, currency.code]
-                                        );
-                                      }}
-                                    >
-                                      {currency.code}
-                                      <CheckIcon
-                                        className={cn(
-                                          "ml-auto",
-                                          field.value.includes(currency.code)
-                                            ? "opacity-100"
-                                            : "opacity-0"
-                                        )}
-                                      />
-                                    </CommandItem>
-                                  );
-                                })}
+                                return (
+                                  <CommandItem
+                                    key={currency.code}
+                                    value={currency.code}
+                                    onSelect={() => {
+                                      field.onChange(
+                                        isSelected
+                                          ? field.value.filter(
+                                              (c) => c !== currency.code
+                                            )
+                                          : [...field.value, currency.code]
+                                      );
+                                    }}
+                                  >
+                                    {currency.code}
+                                    <CheckIcon
+                                      className={cn(
+                                        "ml-auto",
+                                        field.value.includes(currency.code)
+                                          ? "opacity-100"
+                                          : "opacity-0"
+                                      )}
+                                    />
+                                  </CommandItem>
+                                );
+                              })}
                             </CommandGroup>
                           </CommandList>
                         </Command>
@@ -379,48 +313,6 @@ export function RemitCurrencyForm({
             {conversionFeeFields.map((field, index) => {
               return (
                 <div key={field.id} className="flex gap-2">
-                  {/* <FormField
-                    control={form.control}
-                    name={`conversionFees.${index}.targetCurrency`}
-                    render={({ field }) => (
-                      <FormItem className="flex-1">
-                        <Select
-                          defaultValue={field.value}
-                          onValueChange={field.onChange}
-                          disabled={index === 0}
-                        >
-                          <FormControl>
-                            <SelectTrigger className="w-full">
-                              <SelectValue placeholder="Select currency" />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            <SelectItem value="default">Default</SelectItem>
-                            {remitCurrencies?.results
-                              .filter((currency) => {
-                                if (isEditing && params.currencyId) {
-                                  return currency.id !== params.currencyId;
-                                } else {
-                                  return true;
-                                }
-                              })
-                              .map((currency) => {
-                                return (
-                                  <SelectItem
-                                    key={currency.code}
-                                    value={currency.code}
-                                  >
-                                    {currency.code}
-                                  </SelectItem>
-                                );
-                              })}
-                          </SelectContent>
-                        </Select>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  /> */}
-
                   <FormField
                     control={form.control}
                     name={`conversionFees.${index}.targetCurrency`}
@@ -469,8 +361,6 @@ export function RemitCurrencyForm({
                                       const allowedCurrencies = form.watch(
                                         "allowedTargetCurrencies"
                                       );
-                                      const isEditingCurrency =
-                                        isEditing && params.currencyId;
 
                                       if (
                                         isRestricted &&
@@ -479,12 +369,6 @@ export function RemitCurrencyForm({
                                         )
                                       ) {
                                         return false;
-                                      }
-
-                                      if (isEditingCurrency) {
-                                        return (
-                                          currency.id !== params.currencyId
-                                        );
                                       }
 
                                       return true;
@@ -565,12 +449,10 @@ export function RemitCurrencyForm({
           <Button
             type="submit"
             className="min-w-24"
-            disabled={isCurrencyCreating || isCurrencyUpdating}
+            disabled={isFormSubmitting}
           >
-            {isCurrencyCreating || isCurrencyUpdating ? (
+            {isFormSubmitting ? (
               <Loader2Icon className="size-5 animate-spin" />
-            ) : isEditing ? (
-              "Update"
             ) : (
               "Submit"
             )}

@@ -4,6 +4,7 @@ import {
   CheckIcon,
   ChevronsUpDownIcon,
   Loader2Icon,
+  PlusIcon,
   TrashIcon,
   XIcon,
 } from "lucide-react";
@@ -48,7 +49,13 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { useDebounce } from "@/hooks/use-debounce";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 export function RemitCurrencyCreateForm() {
   const [searchText, setSearchText] = useState<string>("");
@@ -154,7 +161,7 @@ export function RemitCurrencyCreateForm() {
           )}
         />
 
-        <Card className="col-span-1 sm:col-span-2 py-4 gap-2">
+        <Card className="col-span-1 sm:col-span-2 py-4 gap-2 shadow-xs">
           <CardHeader className="px-4">
             <CardTitle>Currency Settings</CardTitle>
           </CardHeader>
@@ -163,7 +170,7 @@ export function RemitCurrencyCreateForm() {
               control={form.control}
               name="isBaseCurrency"
               render={({ field }) => (
-                <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-sm">
+                <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs">
                   <div className="space-y-0.5">
                     <FormLabel>Base currency</FormLabel>
                     <FormDescription>
@@ -184,7 +191,7 @@ export function RemitCurrencyCreateForm() {
               control={form.control}
               name="isConversionRestricted"
               render={({ field }) => (
-                <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-sm">
+                <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs">
                   <div className="space-y-0.5">
                     <FormLabel>Conversion Restricted</FormLabel>
                     <FormDescription>
@@ -305,9 +312,22 @@ export function RemitCurrencyCreateForm() {
           </CardContent>
         </Card>
 
-        <Card className="col-span-1 sm:col-span-2 py-4 gap-2">
+        <Card className="col-span-1 sm:col-span-2 py-4 gap-3 shadow-xs">
           <CardHeader className="px-4">
             <CardTitle>Conversion Fees</CardTitle>
+            <CardAction>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() =>
+                  appendConversionFee({ targetCurrency: "", fee: "" })
+                }
+              >
+                <PlusIcon />
+                Add currency
+              </Button>
+            </CardAction>
           </CardHeader>
           <CardContent className="px-4 grid grid-cols-1 gap-2">
             {conversionFeeFields.map((field, index) => {
@@ -431,17 +451,6 @@ export function RemitCurrencyCreateForm() {
                 </div>
               );
             })}
-
-            <Button
-              className="w-min"
-              type="button"
-              variant="outline"
-              onClick={() =>
-                appendConversionFee({ targetCurrency: "", fee: "" })
-              }
-            >
-              Add currency
-            </Button>
           </CardContent>
         </Card>
 

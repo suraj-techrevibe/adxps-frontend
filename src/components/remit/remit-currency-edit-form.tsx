@@ -5,6 +5,7 @@ import {
   ChevronsUpDownIcon,
   CloudAlertIcon,
   Loader2Icon,
+  PlusIcon,
   TrashIcon,
   XIcon,
 } from "lucide-react";
@@ -51,7 +52,13 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { useDebounce } from "@/hooks/use-debounce";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 
 export function RemitCurrencyEditForm() {
   const params = useParams<{ currencyId: string }>();
@@ -216,7 +223,7 @@ export function RemitCurrencyEditForm() {
           )}
         />
 
-        <Card className="col-span-1 sm:col-span-2 py-4 gap-2">
+        <Card className="col-span-1 sm:col-span-2 py-4 gap-2 shadow-xs">
           <CardHeader className="px-4">
             <CardTitle>Currency Settings</CardTitle>
           </CardHeader>
@@ -225,7 +232,7 @@ export function RemitCurrencyEditForm() {
               control={form.control}
               name="isBaseCurrency"
               render={({ field }) => (
-                <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-sm">
+                <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs">
                   <div className="space-y-0.5">
                     <FormLabel>Base currency</FormLabel>
                     <FormDescription>
@@ -246,7 +253,7 @@ export function RemitCurrencyEditForm() {
               control={form.control}
               name="isConversionRestricted"
               render={({ field }) => (
-                <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-sm">
+                <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs">
                   <div className="space-y-0.5">
                     <FormLabel>Conversion Restricted</FormLabel>
                     <FormDescription>
@@ -372,56 +379,27 @@ export function RemitCurrencyEditForm() {
           </CardContent>
         </Card>
 
-        <Card className="col-span-1 sm:col-span-2 py-4 gap-2">
+        <Card className="col-span-1 sm:col-span-2 py-4 gap-3 shadow-xs">
           <CardHeader className="px-4">
             <CardTitle>Conversion Fees</CardTitle>
+            <CardAction>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() =>
+                  appendConversionFee({ targetCurrency: "", fee: "" })
+                }
+              >
+                <PlusIcon />
+                Add currency
+              </Button>
+            </CardAction>
           </CardHeader>
           <CardContent className="px-4 grid grid-cols-1 gap-2">
             {conversionFeeFields.map((field, index) => {
               return (
                 <div key={field.id} className="flex gap-2">
-                  {/* <FormField
-                    control={form.control}
-                    name={`conversionFees.${index}.targetCurrency`}
-                    render={({ field }) => (
-                      <FormItem className="flex-1">
-                        <Select
-                          defaultValue={field.value}
-                          onValueChange={field.onChange}
-                          disabled={index === 0}
-                        >
-                          <FormControl>
-                            <SelectTrigger className="w-full">
-                              <SelectValue placeholder="Select currency" />
-                            </SelectTrigger>
-                          </FormControl>
-                          <SelectContent>
-                            <SelectItem value="default">Default</SelectItem>
-                            {remitCurrencies?.results
-                              .filter((currency) => {
-                                if (isEditing && params.currencyId) {
-                                  return currency.id !== params.currencyId;
-                                } else {
-                                  return true;
-                                }
-                              })
-                              .map((currency) => {
-                                return (
-                                  <SelectItem
-                                    key={currency.code}
-                                    value={currency.code}
-                                  >
-                                    {currency.code}
-                                  </SelectItem>
-                                );
-                              })}
-                          </SelectContent>
-                        </Select>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  /> */}
-
                   <FormField
                     control={form.control}
                     name={`conversionFees.${index}.targetCurrency`}
@@ -540,17 +518,6 @@ export function RemitCurrencyEditForm() {
                 </div>
               );
             })}
-
-            <Button
-              className="w-min"
-              type="button"
-              variant="outline"
-              onClick={() =>
-                appendConversionFee({ targetCurrency: "", fee: "" })
-              }
-            >
-              Add currency
-            </Button>
           </CardContent>
         </Card>
 

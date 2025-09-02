@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import { formatInTimeZone } from "date-fns-tz";
 import { CalendarIcon, MapPinIcon } from "lucide-react";
 
 import { EventInfo } from "@/types/event";
@@ -9,6 +8,7 @@ import { Button } from "@/components/ui/button";
 import { getInitials } from "@/lib/get-initials";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
+import { convertTo12HourFormat } from "@/lib/convert-to-12hour-format";
 
 type EventCardProps = {
   eventInfo: EventInfo;
@@ -38,11 +38,8 @@ export function EventCard({ eventInfo }: EventCardProps) {
         <div className="flex items-center gap-1">
           <CalendarIcon className="size-3.5 text-muted-foreground" />
           <p className="text-sm text-muted-foreground">
-            {formatInTimeZone(
-              eventInfo.schedule.start,
-              eventInfo.schedule.timezone,
-              "EEE, dd MMM yyyy, hh:mm aa"
-            )}
+            {eventInfo.schedule.start.date},&nbsp;
+            {convertTo12HourFormat(eventInfo.schedule.start.time)}
           </p>
         </div>
 

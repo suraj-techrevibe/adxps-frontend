@@ -25,21 +25,21 @@ export function EventCategorySection() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 w-full">
+      <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-6 w-full">
         {eventCategories.map((category) => {
           const IconComponent = category.icon;
 
           return (
             <RevealWrapper
               key={category.value}
-              className="rounded-xl p-6 cursor-pointer border"
+              className="rounded-xl p-4 sm:p-6 cursor-pointer border"
             >
               <div className="w-12 h-12 rounded-lg flex items-center justify-center mb-4 bg-primary">
                 <IconComponent className="h-6 w-6 text-white" />
               </div>
 
               <h3 className="text-lg font-semibold mb-2">{category.label}</h3>
-              <p className="text-sm text-muted-foreground">0+ events</p>
+              {/* <p className="text-sm text-muted-foreground">0+ events</p> */}
             </RevealWrapper>
           );
         })}

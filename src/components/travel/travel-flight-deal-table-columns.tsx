@@ -3,10 +3,12 @@
 import { format } from "date-fns";
 import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
 
+import { Badge } from "@/components/ui/badge";
 import { TravelFlightDeal } from "@/types/travel";
+import { formatToTitleCase } from "@/lib/fomate-to-titlecase";
 import { DataTableColumnHeader } from "@/components/ui/data-table-column-header";
-import { TravelFlightDealTableRowActions } from "@/components/travel/travel-flight-deal-table-row-actions";
 import { travelFlightDealColumnHeaderrMaps } from "@/constants/travel/travel-flight-deal-column-headers";
+import { TravelFlightDealTableRowActions } from "@/components/travel/travel-flight-deal-table-row-actions";
 
 const columnHelper = createColumnHelper<TravelFlightDeal>();
 
@@ -39,7 +41,7 @@ export const travelFlightDealTableColumns: ColumnDef<TravelFlightDeal, any>[] =
         />
       ),
       cell: (info) => {
-        return <span className="truncate font-medium">{info.getValue()}</span>;
+        return <span className="truncate ">{info.getValue()}</span>;
       },
       enableSorting: false,
       enableHiding: false,
@@ -53,7 +55,7 @@ export const travelFlightDealTableColumns: ColumnDef<TravelFlightDeal, any>[] =
         />
       ),
       cell: (info) => {
-        return <span className="truncate font-medium">{info.getValue()}</span>;
+        return <span className="truncate ">{info.getValue()}</span>;
       },
       enableSorting: false,
       enableHiding: false,
@@ -67,7 +69,7 @@ export const travelFlightDealTableColumns: ColumnDef<TravelFlightDeal, any>[] =
         />
       ),
       cell: (info) => {
-        return <span className="truncate font-medium">{info.getValue()}</span>;
+        return <span className="truncate">{info.getValue()}</span>;
       },
       enableSorting: false,
       enableHiding: false,
@@ -81,7 +83,11 @@ export const travelFlightDealTableColumns: ColumnDef<TravelFlightDeal, any>[] =
         />
       ),
       cell: (info) => {
-        return <span className="truncate font-medium">{info.getValue()}</span>;
+        return (
+          <Badge variant="secondary" className="capitalize">
+            {formatToTitleCase(info.getValue())}
+          </Badge>
+        );
       },
       enableSorting: false,
       enableHiding: true,
@@ -95,7 +101,11 @@ export const travelFlightDealTableColumns: ColumnDef<TravelFlightDeal, any>[] =
         />
       ),
       cell: (info) => {
-        return <span className="truncate font-medium">{info.getValue()}</span>;
+        return (
+          <Badge variant="secondary">
+            {formatToTitleCase(info.getValue())}
+          </Badge>
+        );
       },
       enableSorting: false,
       enableHiding: true,
@@ -109,7 +119,7 @@ export const travelFlightDealTableColumns: ColumnDef<TravelFlightDeal, any>[] =
         />
       ),
       cell: (info) => {
-        return <span className="font-medium">${info.getValue()}</span>;
+        return <span>${info.getValue()}</span>;
       },
       enableSorting: true,
       enableHiding: true,
@@ -123,7 +133,7 @@ export const travelFlightDealTableColumns: ColumnDef<TravelFlightDeal, any>[] =
         />
       ),
       cell: (info) => {
-        return <span className="font-medium">{info.getValue()}</span>;
+        return <span>{info.getValue()}</span>;
       },
       enableSorting: false,
       enableHiding: true,
@@ -137,7 +147,7 @@ export const travelFlightDealTableColumns: ColumnDef<TravelFlightDeal, any>[] =
         />
       ),
       cell: (info) => {
-        return <span className="font-medium">{info.getValue()}</span>;
+        return <span className="">{info.getValue()}</span>;
       },
       enableSorting: true,
       enableHiding: true,
@@ -151,11 +161,7 @@ export const travelFlightDealTableColumns: ColumnDef<TravelFlightDeal, any>[] =
         />
       ),
       cell: (info) => {
-        return (
-          <span className="font-medium">
-            {format(info.getValue(), "dd MMM, yyyy")}
-          </span>
-        );
+        return <span>{format(info.getValue(), "dd MMM, yyyy")}</span>;
       },
       enableSorting: false,
       enableHiding: true,
@@ -169,11 +175,7 @@ export const travelFlightDealTableColumns: ColumnDef<TravelFlightDeal, any>[] =
         />
       ),
       cell: (info) => {
-        return (
-          <span className="font-medium">
-            {format(info.getValue(), "dd MMM, yyyy")}
-          </span>
-        );
+        return <span>{format(info.getValue(), "dd MMM, yyyy")}</span>;
       },
       enableSorting: false,
       enableHiding: true,

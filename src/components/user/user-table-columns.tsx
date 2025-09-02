@@ -4,9 +4,11 @@ import { format } from "date-fns";
 import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
 
 import { User } from "@/types/user";
+import { Badge } from "@/components/ui/badge";
+import { formatToTitleCase } from "@/lib/fomate-to-titlecase";
+import { userColumnHeaderMaps } from "@/constants/user/user-column-headers";
 import { UserTableRowActions } from "@/components/user/user-table-row-actions";
 import { DataTableColumnHeader } from "@/components/ui/data-table-column-header";
-import { userColumnHeaderMaps } from "@/constants/user/user-column-headers";
 
 const columnHelper = createColumnHelper<User>();
 
@@ -38,7 +40,7 @@ export const userTableColumns: ColumnDef<User, any>[] = [
       />
     ),
     cell: (info) => {
-      return <span className="truncate font-medium">{info.getValue()}</span>;
+      return <span className="truncate">{info.getValue()}</span>;
     },
     enableSorting: true,
     enableHiding: true,
@@ -52,7 +54,7 @@ export const userTableColumns: ColumnDef<User, any>[] = [
       />
     ),
     cell: (info) => {
-      return <span className="truncate font-medium">{info.getValue()}</span>;
+      return <span className="truncate">{info.getValue()}</span>;
     },
     enableSorting: true,
     enableHiding: false,
@@ -66,7 +68,11 @@ export const userTableColumns: ColumnDef<User, any>[] = [
       />
     ),
     cell: (info) => {
-      return <span className="truncate font-medium">{info.getValue()}</span>;
+      return (
+        <Badge variant="secondary" className="capitalize">
+          {formatToTitleCase(info.getValue())}
+        </Badge>
+      );
     },
     enableSorting: false,
     enableHiding: true,
@@ -80,11 +86,7 @@ export const userTableColumns: ColumnDef<User, any>[] = [
       />
     ),
     cell: (info) => {
-      return (
-        <span className="truncate font-medium">
-          {info.getValue() ? "Verified" : "Unverified"}
-        </span>
-      );
+      return <span>{info.getValue() ? "Verified" : "Unverified"}</span>;
     },
     enableSorting: false,
     enableHiding: true,
@@ -98,11 +100,7 @@ export const userTableColumns: ColumnDef<User, any>[] = [
       />
     ),
     cell: (info) => {
-      return (
-        <span className="truncate font-medium">
-          {format(info.getValue(), "dd MMM, yyyy")}
-        </span>
-      );
+      return <span>{format(info.getValue(), "dd MMM, yyyy")}</span>;
     },
     enableSorting: false,
     enableHiding: true,

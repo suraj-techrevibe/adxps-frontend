@@ -4,8 +4,8 @@ import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
 
 import { RemitCurrency } from "@/types/remit";
 import { DataTableColumnHeader } from "@/components/ui/data-table-column-header";
-import { RemitCurrencyTableRowActions } from "./remit-currency-table-row-actions";
 import { remitCurrencyColumnHeaderrMaps } from "@/constants/remit/remit-currency-column-headers";
+import { RemitCurrencyTableRowActions } from "@/components/remit/remit-currency-table-row-actions";
 
 const columnHelper = createColumnHelper<RemitCurrency>();
 
@@ -37,7 +37,7 @@ export const remitCurrencyTableColumns: ColumnDef<RemitCurrency, any>[] = [
       />
     ),
     cell: (info) => {
-      return <span className="truncate font-medium">{info.getValue()}</span>;
+      return <span>{info.getValue()}</span>;
     },
     enableSorting: false,
     enableHiding: false,
@@ -51,7 +51,7 @@ export const remitCurrencyTableColumns: ColumnDef<RemitCurrency, any>[] = [
       />
     ),
     cell: (info) => {
-      return <span className="truncate font-medium">{info.getValue()}</span>;
+      return <span>{info.getValue()}</span>;
     },
     enableSorting: false,
     enableHiding: false,
@@ -65,7 +65,7 @@ export const remitCurrencyTableColumns: ColumnDef<RemitCurrency, any>[] = [
       />
     ),
     cell: (info) => {
-      return <span className="truncate font-medium">{info.getValue()}</span>;
+      return <span>{info.getValue()}</span>;
     },
     enableSorting: false,
     enableHiding: false,

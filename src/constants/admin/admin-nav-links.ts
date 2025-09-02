@@ -1,5 +1,12 @@
+import {
+  CalendarCogIcon,
+  CoinsIcon,
+  LayoutGridIcon,
+  PlaneIcon,
+  UsersIcon,
+} from "lucide-react";
+
 import { UserRoleEnum } from "@/types/user";
-import { CoinsIcon, LayoutGridIcon, PlaneIcon, UsersIcon } from "lucide-react";
 
 export const adminNavLinks = [
   {
@@ -18,6 +25,12 @@ export const adminNavLinks = [
     title: "Flight Deal",
     url: "/admin/flight-deals",
     icon: PlaneIcon,
+    roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+  },
+  {
+    title: "Event",
+    url: "/admin/events",
+    icon: CalendarCogIcon,
     roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
   },
   {

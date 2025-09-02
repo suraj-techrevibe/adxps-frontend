@@ -1,0 +1,23 @@
+const eventColumnHeaders = {
+  id: "S.N",
+  slug: "Slug",
+  title: "Title",
+  description: "Description",
+  category: "Category",
+  cover: "Cover Image",
+  venue: "Venue",
+  schedule: "Schedule At",
+  tickets: "Tickets",
+  organizer: "Organizer",
+  refundPolicy: "Refund Policy",
+  minimumAge: "Minimum Age",
+  isTransferable: "Transferable",
+  tags: "Tags",
+  isHidden: "Status",
+  createdAt: "Created At",
+  updatedAt: "Last Updated",
+};
+
+export const eventColumnHeaderrMaps = new Map(
+  Object.entries(eventColumnHeaders)
+);

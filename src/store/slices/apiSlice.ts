@@ -79,6 +79,12 @@ const baseQueryWithReauth: BaseQueryFn<
 export const apiSlice = createApi({
   reducerPath: "api",
   baseQuery: baseQueryWithReauth,
-  tagTypes: ["Profile", "TravelFlightDeals", "Users", "RemitCurrencies"],
+  tagTypes: [
+    "Profile",
+    "TravelFlightDeals",
+    "Users",
+    "RemitCurrencies",
+    "Events",
+  ],
   endpoints: () => ({}),
 });

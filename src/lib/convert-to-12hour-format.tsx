@@ -7,7 +7,7 @@ export function convertTo12HourFormat(time: string): string {
 
   const [hrs, mins] = time.split(":");
   let hours = parseInt(hrs, 10);
-  let minutes = parseInt(mins, 10);
+  const minutes = parseInt(mins, 10);
 
   if (
     isNaN(hours) ||

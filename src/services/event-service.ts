@@ -20,7 +20,7 @@ export async function getPublicEvents(query: string = "") {
 
 export async function getPublicEventBySlug(slug: string) {
   try {
-    let url = `${process.env.NEXT_PUBLIC_API_URL}/events/public/${slug}`;
+    const url = `${process.env.NEXT_PUBLIC_API_URL}/events/public/${slug}`;
 
     const res = await axios.get<EventInfo>(url);
     return res.data;

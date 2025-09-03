@@ -12,6 +12,7 @@ import {
 import React from "react";
 import { toast } from "sonner";
 import { format } from "date-fns";
+import { useParams } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useFieldArray, useForm } from "react-hook-form";
 
@@ -30,6 +31,10 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import {
+  useGetEventByIdQuery,
+  useUpdateEventMutation,
+} from "@/store/api/eventApi";
 import {
   Select,
   SelectContent,
@@ -55,15 +60,9 @@ import { EventCreatePayload } from "@/types/event";
 import { Calendar } from "@/components/ui/calendar";
 import { Textarea } from "@/components/ui/textarea";
 import { uploadAsset } from "@/services/asset-service";
-import {
-  useCreateEventMutation,
-  useGetEventByIdQuery,
-  useUpdateEventMutation,
-} from "@/store/api/eventApi";
 import { eventCategories } from "@/constants/event/event-categories";
 import { eventFormSchema, EventFormValues } from "@/schemas/event-schema";
 import { FileUploader, UploadedFileCard } from "@/components/ui/file-uploader";
-import { useParams } from "next/navigation";
 
 export function EventEditForm() {
   const params = useParams<{ eventId: string }>();
@@ -698,8 +697,8 @@ export function EventEditForm() {
                   <div className="text-center">
                     <h3 className="font-bold text-lg">No Tickets Added Yet</h3>
                     <p className="text-sm text-muted-foreground max-w-md">
-                      Click "Add Ticket" to create your first ticket and start
-                      managing entries for your event.
+                      Click &quot;Add Ticket&quot; to create your first ticket
+                      and start managing entries for your event.
                     </p>
                   </div>
                 </div>

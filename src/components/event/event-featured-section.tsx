@@ -3,7 +3,6 @@ import Link from "next/link";
 import { CalendarXIcon, CloudAlertIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { Skeleton } from "@/components/ui/skeleton";
 import { EventCard } from "@/components/event/event-card";
 import { getPublicEvents } from "@/services/event-service";
 import { RevealWrapper } from "@/components/shared/reveal-wrapper";

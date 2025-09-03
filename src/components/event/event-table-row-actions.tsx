@@ -30,7 +30,7 @@ export function EventTableRowActions({ row }: EventTableRowActionsProps) {
           isHidden: !row.original.isHidden,
         },
       }).unwrap();
-    } catch (error) {
+    } catch {
       toast.error(
         row.original.isHidden
           ? "Failed to publish event"

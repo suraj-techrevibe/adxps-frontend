@@ -610,8 +610,8 @@ export function EventCreateForm() {
                   <div className="text-center">
                     <h3 className="font-bold text-lg">No Tickets Added Yet</h3>
                     <p className="text-sm text-muted-foreground max-w-md">
-                      Click "Add Ticket" to create your first ticket and start
-                      managing entries for your event.
+                      Click &quot;Add Ticket&quot; to create your first ticket
+                      and start managing entries for your event.
                     </p>
                   </div>
                 </div>

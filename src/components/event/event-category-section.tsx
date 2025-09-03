@@ -2,6 +2,7 @@ import React from "react";
 
 import { RevealWrapper } from "@/components/shared/reveal-wrapper";
 import { eventCategories } from "@/constants/event/event-categories";
+import Link from "next/link";
 
 export function EventCategorySection() {
   return (
@@ -34,12 +35,16 @@ export function EventCategorySection() {
               key={category.value}
               className="rounded-xl p-4 sm:p-6 cursor-pointer border"
             >
-              <div className="w-12 h-12 rounded-lg flex items-center justify-center mb-4 bg-primary">
-                <IconComponent className="h-6 w-6 text-white" />
-              </div>
+              <Link
+                prefetch={false}
+                href={`/events/search?category=${category.value}`}
+              >
+                <div className="w-12 h-12 rounded-lg flex items-center justify-center mb-4 bg-primary">
+                  <IconComponent className="h-6 w-6 text-white" />
+                </div>
 
-              <h3 className="text-lg font-semibold mb-2">{category.label}</h3>
-              {/* <p className="text-sm text-muted-foreground">0+ events</p> */}
+                <h3 className="text-lg font-semibold mb-2">{category.label}</h3>
+              </Link>
             </RevealWrapper>
           );
         })}

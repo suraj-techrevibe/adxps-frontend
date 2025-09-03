@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { RevealWrapper } from "@/components/shared/reveal-wrapper";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { EventSearchForm } from "@/components/event/event-search-form";
+import Link from "next/link";
 
 const popularSearches = [
   "Concerts",
@@ -58,9 +59,15 @@ export function EventHeroSection() {
             <div className="flex justify-center flex-wrap gap-2">
               {popularSearches.map((text) => {
                 return (
-                  <p key={text} className="text-sm text-primary">
-                    {text}
-                  </p>
+                  <Link
+                    key={text}
+                    prefetch={false}
+                    href={`/events/search?keywords=${text}`}
+                  >
+                    <p key={text} className="text-sm text-primary">
+                      {text}
+                    </p>
+                  </Link>
                 );
               })}
             </div>

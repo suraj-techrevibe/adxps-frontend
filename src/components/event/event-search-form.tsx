@@ -1,72 +1,64 @@
 "use client";
 
 import React from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
+import { useRouter } from "next/navigation";
 
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormMessage,
-} from "@/components/ui/form";
-import {
-  eventSearchFormSchema,
-  EventSearchFormValues,
-} from "@/schemas/event-schema";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { MapPinIcon, SearchIcon } from "lucide-react";
 
 export function EventSearchForm() {
-  const form = useForm<EventSearchFormValues>({
-    resolver: zodResolver(eventSearchFormSchema),
-    defaultValues: {
-      title: "",
-      location: "",
-    },
+  const router = useRouter();
+  const [form, setForm] = React.useState({
+    keywords: "",
+    location: "",
   });
 
-  function handleFormSubmit(formValues: EventSearchFormValues) {
-    console.log(formValues);
+  function handleChangeInput(e: React.ChangeEvent<HTMLInputElement>) {
+    setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
+  }
+
+  function handleSearchEvents() {
+    const params = new URLSearchParams();
+
+    if (form.keywords.length) {
+      params.set("keywords", form.keywords);
+    }
+
+    if (form.location.length) {
+      params.set("location", form.location);
+    }
+
+    if (params.size) {
+      router.push(`/events/search?${params.toString()}`);
+    }
   }
 
   return (
-    <Form {...form}>
-      <form
-        className="flex flex-col md:flex-row gap-2"
-        onSubmit={form.handleSubmit(handleFormSubmit)}
-      >
-        <FormField
-          control={form.control}
-          name="title"
-          render={({ field }) => (
-            <FormItem className="flex-1">
-              <FormControl>
-                <Input placeholder="What are you looking for?" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
+    <div className="flex flex-col md:flex-row gap-2">
+      <div className="relative flex-1">
+        <SearchIcon className="size-4 absolute left-2.5 top-2.5 text-muted-foreground" />
+        <Input
+          name="keywords"
+          placeholder="What are you looking for?"
+          className="pl-8"
+          onChange={handleChangeInput}
         />
+      </div>
 
-        <FormField
-          control={form.control}
+      <div className="relative flex-1">
+        <MapPinIcon className="size-4 absolute left-2.5 top-2.5 text-muted-foreground" />
+        <Input
           name="location"
-          render={({ field }) => (
-            <FormItem className="flex-1">
-              <FormControl>
-                <Input placeholder="Enter location" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
+          placeholder="Enter location"
+          className="pl-8"
+          onChange={handleChangeInput}
         />
+      </div>
 
-        <Button type="submit" className="col-span-2">
-          Search events
-        </Button>
-      </form>
-    </Form>
+      <Button type="submit" className="col-span-2" onClick={handleSearchEvents}>
+        Search events
+      </Button>
+    </div>
   );
 }

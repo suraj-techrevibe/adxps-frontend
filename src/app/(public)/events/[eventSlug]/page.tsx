@@ -1,8 +1,9 @@
 import React from "react";
+import { Metadata } from "next";
+import { CloudAlertIcon } from "lucide-react";
 
 import { getPublicEventBySlug } from "@/services/event-service";
 import { EventDetailView } from "@/components/event/event-detail-view";
-import { Metadata } from "next";
 
 type EventDetailPageProps = {
   params: Promise<{
@@ -36,7 +37,19 @@ export default async function EventDetailPage({
   const eventInfo = await getPublicEventBySlug(eventSlug);
 
   if (!eventInfo) {
-    return null;
+    return (
+      <div className="flex flex-col gap-3 items-center justify-center py-12 min-h-[70dvh]">
+        <CloudAlertIcon className="size-12" />
+
+        <div className="text-center">
+          <h3 className="font-bold text-xl">Unable to display event details</h3>
+          <p className="text-sm text-muted-foreground max-w-xl">
+            The requested event details are currently unavailable. Please check
+            again later or contact support if you believe this is an error.
+          </p>
+        </div>
+      </div>
+    );
   }
 
   return <EventDetailView eventInfo={eventInfo} />;

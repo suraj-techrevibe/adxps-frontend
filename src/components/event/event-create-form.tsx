@@ -50,16 +50,16 @@ import {
 } from "@/components/ui/tags-input";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { isValidCoord } from "@/lib/math-utils";
 import { EventCreatePayload } from "@/types/event";
 import { Calendar } from "@/components/ui/calendar";
+import { getIsoStringByTz } from "@/lib/date-utils";
 import { Textarea } from "@/components/ui/textarea";
 import { uploadAsset } from "@/services/asset-service";
 import { useCreateEventMutation } from "@/store/api/eventApi";
 import { eventCategories } from "@/constants/event/event-categories";
 import { eventFormSchema, EventFormValues } from "@/schemas/event-schema";
 import { FileUploader, UploadedFileCard } from "@/components/ui/file-uploader";
-import { isValidCoord } from "@/lib/math-utils";
-import { getIsoStringByTz } from "@/lib/date-utils";
 
 export function EventCreateForm() {
   const [isCoverUploading, setIsCoverUploading] =
@@ -155,6 +155,7 @@ export function EventCreateForm() {
         tickets,
         minimumAge,
         isTransferable,
+        refundPolicy,
         ...others
       } = formValues;
 
@@ -191,11 +192,7 @@ export function EventCreateForm() {
           timezone: schedule.timezone,
         },
         isFree: isFree === "yes",
-        ...(isFree === "yes"
-          ? { currency: null }
-          : {
-              currency: currency ?? null,
-            }),
+        currency: isFree === "yes" ? null : currency!,
         tickets:
           isFree === "yes"
             ? []
@@ -206,11 +203,11 @@ export function EventCreateForm() {
                   total: parseInt(ticket.total),
                 })),
               ],
-        ...(minimumAge &&
-          minimumAge.length > 0 && {
-            minimumAge: parseInt(minimumAge),
-          }),
-        isTransferable: isTransferable === "yes",
+        ...(minimumAge && {
+          minimumAge: parseInt(minimumAge),
+        }),
+        refundPolicy: isFree === "yes" ? null : refundPolicy!,
+        isTransferable: isFree === "yes" ? null : isTransferable === "yes",
       };
 
       await createEvent(payload).unwrap();
@@ -896,46 +893,50 @@ export function EventCreateForm() {
               )}
             />
 
-            <FormField
-              control={form.control}
-              name="isTransferable"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Is the ticket transferable?</FormLabel>
-                  <Select value={field.value} onValueChange={field.onChange}>
-                    <FormControl>
-                      <SelectTrigger className="w-full">
-                        <SelectValue placeholder="Select an option" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      <SelectItem value="yes">Yes</SelectItem>
-                      <SelectItem value="no">No</SelectItem>
-                    </SelectContent>
-                  </Select>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+            {form.watch("isFree") === "no" && (
+              <FormField
+                control={form.control}
+                name="isTransferable"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Is the ticket transferable?</FormLabel>
+                    <Select value={field.value} onValueChange={field.onChange}>
+                      <FormControl>
+                        <SelectTrigger className="w-full">
+                          <SelectValue placeholder="Select an option" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        <SelectItem value="yes">Yes</SelectItem>
+                        <SelectItem value="no">No</SelectItem>
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            )}
 
-            <FormField
-              control={form.control}
-              name="refundPolicy"
-              render={({ field }) => (
-                <FormItem className="sm:col-span-2">
-                  <FormLabel>Refund policy</FormLabel>
-                  <FormControl>
-                    <Textarea
-                      placeholder="Enter refund policy"
-                      rows={4}
-                      className="resize-none"
-                      {...field}
-                    />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
+            {form.watch("isFree") === "no" && (
+              <FormField
+                control={form.control}
+                name="refundPolicy"
+                render={({ field }) => (
+                  <FormItem className="sm:col-span-2">
+                    <FormLabel>Refund policy</FormLabel>
+                    <FormControl>
+                      <Textarea
+                        placeholder="Enter refund policy"
+                        rows={4}
+                        className="resize-none"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            )}
           </CardContent>
         </Card>
 

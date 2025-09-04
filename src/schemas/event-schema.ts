@@ -207,19 +207,9 @@ export const eventFormSchema = z
           message: "Organizer email is invalid",
         }),
     }),
-    refundPolicy: z
-      .string()
-      .trim()
-      .nonempty({
-        message: "Please enter refund policy.",
-      })
-      .min(25, {
-        message: "Refund policy must be at least 25 characters long.",
-      }),
+    refundPolicy: z.string().trim().optional(),
     minimumAge: z.string().trim().optional(),
-    isTransferable: z.string().nonempty({
-      message: "Please select an option.",
-    }),
+    isTransferable: z.string().optional(),
     tags: z.array(
       z.string().trim().nonempty({
         message: "Please enter tag",
@@ -247,6 +237,28 @@ export const eventFormSchema = z
           code: z.ZodIssueCode.custom,
           message: "Please add at least one ticket item.",
           path: ["tickets"],
+        });
+      }
+
+      if (values?.refundPolicy?.length! === 0) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Please enter refund policy.",
+          path: ["refundPolicy"],
+        });
+      } else if (values?.refundPolicy?.length! < 25) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Refund policy must be at least 25 characters long.",
+          path: ["refundPolicy"],
+        });
+      }
+
+      if (values?.isTransferable?.length === 0) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Please select an option.",
+          path: ["isTransferable"],
         });
       }
     }

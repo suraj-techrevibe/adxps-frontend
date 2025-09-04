@@ -13,6 +13,7 @@ import React from "react";
 import { toast } from "sonner";
 import { format } from "date-fns";
 import { useParams } from "next/navigation";
+import { formatInTimeZone } from "date-fns-tz";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useFieldArray, useForm } from "react-hook-form";
 
@@ -56,6 +57,7 @@ import {
 } from "@/components/ui/tags-input";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { isValidCoord } from "@/lib/math-utils";
 import { EventCreatePayload } from "@/types/event";
 import { getIsoStringByTz } from "@/lib/date-utils";
 import { Calendar } from "@/components/ui/calendar";
@@ -64,7 +66,6 @@ import { uploadAsset } from "@/services/asset-service";
 import { eventCategories } from "@/constants/event/event-categories";
 import { eventFormSchema, EventFormValues } from "@/schemas/event-schema";
 import { FileUploader, UploadedFileCard } from "@/components/ui/file-uploader";
-import { formatInTimeZone } from "date-fns-tz";
 
 export function EventEditForm() {
   const params = useParams<{ eventId: string }>();
@@ -155,10 +156,6 @@ export function EventEditForm() {
     }
   }
 
-  function isValidCoord(v?: string) {
-    return v !== undefined && v.trim() !== "" && !isNaN(parseFloat(v));
-  }
-
   async function handleFormSubmit(formValues: EventFormValues) {
     try {
       const {
@@ -170,6 +167,7 @@ export function EventEditForm() {
         tickets,
         minimumAge,
         isTransferable,
+        refundPolicy,
         ...others
       } = formValues;
 
@@ -206,11 +204,7 @@ export function EventEditForm() {
           timezone: schedule.timezone,
         },
         isFree: isFree === "yes",
-        ...(isFree === "yes"
-          ? { currency: null }
-          : {
-              currency: currency ?? null,
-            }),
+        currency: isFree === "yes" ? null : currency!,
         tickets:
           isFree === "yes"
             ? []
@@ -221,18 +215,17 @@ export function EventEditForm() {
                   total: parseInt(ticket.total),
                 })),
               ],
-        ...(minimumAge &&
-          minimumAge.length > 0 && {
-            minimumAge: parseInt(minimumAge),
-          }),
-        isTransferable: isTransferable === "yes",
+        ...(minimumAge && {
+          minimumAge: parseInt(minimumAge),
+        }),
+        refundPolicy: isFree === "yes" ? null : refundPolicy!,
+        isTransferable: isFree === "yes" ? null : isTransferable === "yes",
       };
 
       await updateEvent({
         id: params.eventId,
         body: payload,
       }).unwrap();
-      form.reset();
       toast.success("Update event successfully");
     } catch {
       toast.error("Failed to update event");
@@ -241,94 +234,88 @@ export function EventEditForm() {
 
   React.useEffect(() => {
     if (eventInfo) {
-      form.setValue("title", eventInfo.title);
-      form.setValue("description", eventInfo.description);
-      form.setValue("category", eventInfo.category);
-      form.setValue("cover.asset", eventInfo.cover);
-      form.setValue("venue", {
-        ...eventInfo.venue,
-        coordinates: eventInfo.venue.coordinates
-          ? {
-              lat: eventInfo.venue.coordinates.lat.toString(),
-              lng: eventInfo.venue.coordinates.lng.toString(),
-            }
-          : {
-              lat: "",
-              lng: "",
-            },
-      });
-      form.setValue("schedule", {
-        start: {
-          date: new Date(
-            formatInTimeZone(
+      form.reset({
+        title: eventInfo.title,
+        description: eventInfo.description,
+        category: eventInfo.category,
+        cover: {
+          files: [],
+          asset: eventInfo.cover,
+        },
+        venue: {
+          ...eventInfo.venue,
+          coordinates: eventInfo.venue.coordinates
+            ? {
+                lat: eventInfo.venue.coordinates.lat.toString(),
+                lng: eventInfo.venue.coordinates.lng.toString(),
+              }
+            : {
+                lat: "",
+                lng: "",
+              },
+        },
+        schedule: {
+          start: {
+            date: new Date(
+              formatInTimeZone(
+                eventInfo.schedule.start,
+                eventInfo.schedule.timezone,
+                "yyyy-MM-dd"
+              )
+            ),
+            time: formatInTimeZone(
               eventInfo.schedule.start,
               eventInfo.schedule.timezone,
-              "yyyy-MM-dd"
-            )
-          ),
-          time: formatInTimeZone(
-            eventInfo.schedule.start,
-            eventInfo.schedule.timezone,
-            "kk:mm"
-          ),
-        },
-        end: {
-          date: new Date(
-            formatInTimeZone(
+              "kk:mm"
+            ),
+          },
+          end: {
+            date: new Date(
+              formatInTimeZone(
+                eventInfo.schedule.end,
+                eventInfo.schedule.timezone,
+                "yyyy-MM-dd"
+              )
+            ),
+            time: formatInTimeZone(
               eventInfo.schedule.end,
               eventInfo.schedule.timezone,
-              "yyyy-MM-dd"
-            )
-          ),
-          time: formatInTimeZone(
-            eventInfo.schedule.end,
-            eventInfo.schedule.timezone,
-            "kk:mm"
-          ),
-        },
-        entry: {
-          date: new Date(
-            formatInTimeZone(
+              "kk:mm"
+            ),
+          },
+          entry: {
+            date: new Date(
+              formatInTimeZone(
+                eventInfo.schedule.entry,
+                eventInfo.schedule.timezone,
+                "yyyy-MM-dd"
+              )
+            ),
+            time: formatInTimeZone(
               eventInfo.schedule.entry,
               eventInfo.schedule.timezone,
-              "yyyy-MM-dd"
-            )
-          ),
-          time: formatInTimeZone(
-            eventInfo.schedule.entry,
-            eventInfo.schedule.timezone,
-            "kk:mm"
-          ),
+              "kk:mm"
+            ),
+          },
+          timezone: eventInfo.schedule.timezone,
         },
-        timezone: eventInfo.schedule.timezone,
-      });
-      form.setValue("isFree", eventInfo.isFree ? "yes" : "no");
-      form.setValue(
-        "currency",
-        eventInfo.isFree ? "" : eventInfo.currency ?? ""
-      );
-      form.setValue(
-        "tickets",
-        eventInfo.tickets.map((ticket) => ({
+        isFree: eventInfo.isFree ? "yes" : "no",
+        currency: eventInfo.isFree ? "" : eventInfo.currency ?? "",
+        tickets: eventInfo.tickets.map((ticket) => ({
           ...ticket,
           price: ticket.price.toString(),
           total: ticket.total.toString(),
-        }))
-      );
-      form.setValue("organizer", eventInfo.organizer);
-      form.setValue(
-        "refundPolicy",
-        eventInfo.isFree ? "" : eventInfo.refundPolicy ?? ""
-      );
-      form.setValue("tags", eventInfo.tags);
-      form.setValue(
-        "minimumAge",
-        eventInfo.minimumAge ? eventInfo.minimumAge.toString() : ""
-      );
-      form.setValue(
-        "isTransferable",
-        eventInfo.isFree ? "" : eventInfo.isTransferable ? "yes" : "no"
-      );
+        })),
+        organizer: eventInfo.organizer,
+        refundPolicy: eventInfo.isFree ? "" : eventInfo.refundPolicy ?? "",
+        tags: eventInfo.tags,
+        minimumAge: eventInfo.minimumAge ? eventInfo.minimumAge.toString() : "",
+        isTransferable: eventInfo.isFree
+          ? ""
+          : eventInfo.isTransferable
+          ? "yes"
+          : "no",
+      });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [eventInfo]);
@@ -383,7 +370,11 @@ export function EventEditForm() {
           render={({ field }) => (
             <FormItem>
               <FormLabel>Category</FormLabel>
-              <Select value={field.value} onValueChange={field.onChange}>
+              <Select
+                key={field.value}
+                value={field.value}
+                onValueChange={field.onChange}
+              >
                 <FormControl>
                   <SelectTrigger className="w-full">
                     <SelectValue placeholder="Select an option" />
@@ -410,7 +401,11 @@ export function EventEditForm() {
           render={({ field }) => (
             <FormItem>
               <FormLabel>Is the event free of charge?</FormLabel>
-              <Select value={field.value} onValueChange={field.onChange}>
+              <Select
+                key={field.value}
+                value={field.value}
+                onValueChange={field.onChange}
+              >
                 <FormControl>
                   <SelectTrigger className="w-full">
                     <SelectValue placeholder="Select an option" />
@@ -1037,7 +1032,11 @@ export function EventEditForm() {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel>Is the ticket transferable?</FormLabel>
-                  <Select value={field.value} onValueChange={field.onChange}>
+                  <Select
+                    key={field.value}
+                    value={field.value}
+                    onValueChange={field.onChange}
+                  >
                     <FormControl>
                       <SelectTrigger className="w-full">
                         <SelectValue placeholder="Select an option" />

@@ -74,9 +74,9 @@ export type EventCreatePayload = {
   currency: string | null;
   tickets: Omit<EventTicket, "sold">[];
   organizer: EventOrganizer;
-  refundPolicy: string;
+  refundPolicy: string | null;
   minimumAge?: number;
-  isTransferable: boolean;
+  isTransferable: boolean | null;
   tags: string[];
 };
 

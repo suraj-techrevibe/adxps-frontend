@@ -131,17 +131,22 @@ export function TravelFlightDealEditForm() {
 
   React.useEffect(() => {
     if (flightDealInfo) {
-      form.setValue("airlines", flightDealInfo.airlines);
-      form.setValue("travelType", flightDealInfo.travelType);
-      form.setValue("ticketCategory", flightDealInfo.ticketCategory);
-      form.setValue("departureLocation", flightDealInfo.departureLocation);
-      form.setValue("destinationLocation", flightDealInfo.destinationLocation);
-      form.setValue("departureDate", new Date(flightDealInfo.departureDate));
-      form.setValue("returnDate", new Date(flightDealInfo.returnDate));
-      form.setValue("price", flightDealInfo.price.toString());
-      form.setValue("cover.asset", flightDealInfo.cover);
-      form.setValue("status", flightDealInfo.status);
-      form.setValue("order", flightDealInfo.order.toString());
+      form.reset({
+        airlines: flightDealInfo.airlines,
+        travelType: flightDealInfo.travelType,
+        ticketCategory: flightDealInfo.ticketCategory,
+        departureLocation: flightDealInfo.departureLocation,
+        destinationLocation: flightDealInfo.destinationLocation,
+        departureDate: new Date(flightDealInfo.departureDate),
+        returnDate: new Date(flightDealInfo.returnDate),
+        price: flightDealInfo.price.toString(),
+        cover: {
+          files: [],
+          asset: flightDealInfo.cover,
+        },
+        status: flightDealInfo.status,
+        order: flightDealInfo.order.toString(),
+      });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [flightDealInfo]);
@@ -196,7 +201,11 @@ export function TravelFlightDealEditForm() {
           render={({ field }) => (
             <FormItem>
               <FormLabel>Travel type</FormLabel>
-              <Select onValueChange={field.onChange} value={field.value}>
+              <Select
+                key={field.value}
+                onValueChange={field.onChange}
+                value={field.value}
+              >
                 <FormControl>
                   <SelectTrigger className="w-full">
                     <SelectValue placeholder="Select an option" />
@@ -223,7 +232,11 @@ export function TravelFlightDealEditForm() {
           render={({ field }) => (
             <FormItem>
               <FormLabel>Ticket category</FormLabel>
-              <Select onValueChange={field.onChange} value={field.value}>
+              <Select
+                key={field.value}
+                onValueChange={field.onChange}
+                value={field.value}
+              >
                 <FormControl>
                   <SelectTrigger className="w-full">
                     <SelectValue placeholder="Select an option" />
@@ -412,7 +425,11 @@ export function TravelFlightDealEditForm() {
           render={({ field }) => (
             <FormItem>
               <FormLabel>Status</FormLabel>
-              <Select onValueChange={field.onChange} value={field.value}>
+              <Select
+                key={field.value}
+                onValueChange={field.onChange}
+                value={field.value}
+              >
                 <FormControl>
                   <SelectTrigger className="w-full">
                     <SelectValue placeholder="Select an option" />

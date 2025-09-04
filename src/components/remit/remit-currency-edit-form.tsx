@@ -25,6 +25,13 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import {
+  Card,
+  CardAction,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import {
   useGetRemitCurrenciesQuery,
   useGetRemitCurrencyByIdQuery,
   useUpdateRemitCurrencyMutation,
@@ -52,13 +59,6 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { Switch } from "@/components/ui/switch";
 import { useDebounce } from "@/hooks/use-debounce";
-import {
-  Card,
-  CardAction,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 
 export function RemitCurrencyEditForm() {
   const params = useParams<{ currencyId: string }>();
@@ -126,27 +126,20 @@ export function RemitCurrencyEditForm() {
 
   React.useEffect(() => {
     if (remitCurrencyInfo) {
-      form.setValue("code", remitCurrencyInfo.code);
-      form.setValue("rate", remitCurrencyInfo.rate.toString());
-      form.setValue("countryCode", remitCurrencyInfo.countryCode);
-      form.setValue("isBaseCurrency", remitCurrencyInfo.isBaseCurrency);
-      form.setValue(
-        "isConversionRestricted",
-        remitCurrencyInfo.isConversionRestricted
-      );
-      form.setValue(
-        "allowedTargetCurrencies",
-        remitCurrencyInfo.allowedTargetCurrencies
-      );
-      form.setValue(
-        "conversionFees",
-        Object.entries(remitCurrencyInfo.conversionFees).map(
+      form.reset({
+        code: remitCurrencyInfo.code,
+        rate: remitCurrencyInfo.rate.toString(),
+        countryCode: remitCurrencyInfo.countryCode,
+        isBaseCurrency: remitCurrencyInfo.isBaseCurrency,
+        isConversionRestricted: remitCurrencyInfo.isConversionRestricted,
+        allowedTargetCurrencies: remitCurrencyInfo.allowedTargetCurrencies,
+        conversionFees: Object.entries(remitCurrencyInfo.conversionFees).map(
           ([currency, fee]) => ({
             targetCurrency: currency,
             fee: fee.toString(),
           })
-        )
-      );
+        ),
+      });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [remitCurrencyInfo]);

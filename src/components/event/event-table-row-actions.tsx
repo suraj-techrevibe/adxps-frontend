@@ -24,7 +24,7 @@ export function EventTableRowActions({ row }: EventTableRowActionsProps) {
 
   async function handleChangeEventStatus(action: "pin" | "archive") {
     try {
-      let payload: EventChangeStatusPayload["body"] = {};
+      const payload: EventChangeStatusPayload["body"] = {};
 
       if (action === "pin") {
         payload.isFeatured = !row.original.isFeatured;

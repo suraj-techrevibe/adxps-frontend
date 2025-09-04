@@ -65,6 +65,24 @@ const remitApi = apiSlice.injectEndpoints({
         { type: "Events", id: "PARTIAL-LIST" },
       ],
     }),
+
+    getPublicEvents: builder.query<PaginatedResponse<EventInfo>, string | void>(
+      {
+        query: (payload) => ({
+          url: payload ? `/events/public?${payload}` : `/events/public`,
+        }),
+        providesTags: (response) =>
+          response
+            ? [
+                ...response.results.map(({ id }) => ({
+                  type: "PublicEvents" as const,
+                  id,
+                })),
+                { type: "PublicEvents", id: "PARTIAL-LIST" },
+              ]
+            : [{ type: "PublicEvents", id: "PARTIAL-LIST" }],
+      }
+    ),
   }),
 });
 
@@ -76,4 +94,6 @@ export const {
   useCreateEventMutation,
   useUpdateEventMutation,
   useChangeEventStatusMutation,
+  useGetPublicEventsQuery,
+  useLazyGetPublicEventsQuery,
 } = remitApi;

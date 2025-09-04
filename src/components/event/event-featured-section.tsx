@@ -1,14 +1,21 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import { CalendarXIcon, CloudAlertIcon } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import { Skeleton } from "@/components/ui/skeleton";
 import { EventCard } from "@/components/event/event-card";
-import { getPublicEvents } from "@/services/event-service";
+import { useGetPublicEventsQuery } from "@/store/api/eventApi";
 import { RevealWrapper } from "@/components/shared/reveal-wrapper";
 
-export async function EventFeaturedSection() {
-  const events = await getPublicEvents("limit=6&page=1&isFeatured=true");
+export function EventFeaturedSection() {
+  const {
+    data: events,
+    isLoading,
+    isSuccess,
+  } = useGetPublicEventsQuery("limit=6&page=1&isFeatured=true");
 
   return (
     <section
@@ -37,7 +44,20 @@ export async function EventFeaturedSection() {
         </RevealWrapper>
       </div>
 
-      {!events ? (
+      {isLoading ? (
+        <RevealWrapper className="w-full">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {Array.from({ length: 3 }).map((_, index) => {
+              return (
+                <Skeleton
+                  key={index}
+                  className="w-full h-[350px] bg-zinc-200 rounded-xl"
+                />
+              );
+            })}
+          </div>
+        </RevealWrapper>
+      ) : !isSuccess ? (
         <RevealWrapper className="flex flex-col gap-2 items-center justify-center py-8">
           <CloudAlertIcon className="size-10" />
 

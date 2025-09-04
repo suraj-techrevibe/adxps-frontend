@@ -9,7 +9,7 @@ import {
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
 } from "@/components/ui/dropdown-menu";
-import { decamelize } from "@/lib/decamelize";
+import { decamelize } from "@/lib/string-utils";
 import { Button } from "@/components/ui/button";
 
 export function DataTableViewOptions<TData>({

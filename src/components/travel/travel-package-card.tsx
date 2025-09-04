@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/card";
 import { TravelPackage } from "@/types/travel";
 import { Button } from "@/components/ui/button";
-import { getInitials } from "@/lib/get-initials";
+import { getInitials } from "@/lib/string-utils";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
 type TravelPackageCardProps = {

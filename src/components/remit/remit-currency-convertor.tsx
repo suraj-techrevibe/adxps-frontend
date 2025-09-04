@@ -20,8 +20,8 @@ import {
 import { Input } from "@/components/ui/input";
 import { RemitCurrency } from "@/types/remit";
 import { Button } from "@/components/ui/button";
+import { roundToDecimal } from "@/lib/math-utils";
 import { Separator } from "@/components/ui/separator";
-import { roundToDecimal } from "@/lib/round-to-decimal";
 import { useGetRemitCurrenciesQuery } from "@/store/api/remitApi";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";

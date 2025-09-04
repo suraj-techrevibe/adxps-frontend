@@ -1,14 +1,10 @@
+import { parseNumber } from "@/lib/math-utils";
 import { TaxCalulatorFormValues } from "@/schemas/taxation-schema";
 
 // $18,201 – $45,000 : 16%
 // $45,001 – $135,000 : 30%
 // $135,001 – $190,000 : 37%
 // Over $190,000 : 45%
-
-function parseNumber(value: string): number {
-  const parsed = parseFloat(value);
-  return isNaN(parsed) ? 0 : parsed;
-}
 
 export function calculateTaxReturn(values: TaxCalulatorFormValues): number {
   const grossAnnualIncome = parseNumber(values.grossAnnualIncome);

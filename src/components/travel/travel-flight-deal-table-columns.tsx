@@ -5,7 +5,7 @@ import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
 
 import { Badge } from "@/components/ui/badge";
 import { TravelFlightDeal } from "@/types/travel";
-import { formatToTitleCase } from "@/lib/fomate-to-titlecase";
+import { formatToTitleCase } from "@/lib/string-utils";
 import { DataTableColumnHeader } from "@/components/ui/data-table-column-header";
 import { travelFlightDealColumnHeaderrMaps } from "@/constants/travel/travel-flight-deal-column-headers";
 import { TravelFlightDealTableRowActions } from "@/components/travel/travel-flight-deal-table-row-actions";

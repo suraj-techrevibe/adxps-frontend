@@ -3,7 +3,7 @@
 import React from "react";
 import { WrenchIcon } from "lucide-react";
 
-import { getInitials } from "@/lib/get-initials";
+import { getInitials } from "@/lib/string-utils";
 import { useAppSelector } from "@/hooks/use-app-selector";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";

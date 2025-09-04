@@ -10,10 +10,10 @@ import { toast } from "sonner";
 import { FileText, UploadIcon, X } from "lucide-react";
 
 import { cn } from "@/lib/utils";
+import { formatBytes } from "@/lib/file-utils";
+import { isImageUrl } from "@/lib/string-utils";
 import { Button } from "@/components/ui/button";
-import { formatBytes } from "@/lib/format-bytes";
 import { useControllableState } from "@/hooks/use-controllable-state";
-import { isImageUrl } from "@/lib/is-image-url";
 
 interface FileUploaderProps extends React.HTMLAttributes<HTMLDivElement> {
   value?: File[];

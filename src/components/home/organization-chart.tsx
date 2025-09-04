@@ -8,8 +8,8 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { getInitials } from "@/lib/get-initials";
-import { excludeField } from "@/lib/exclude-field";
+import { getInitials } from "@/lib/string-utils";
+import { excludeField } from "@/lib/object-utils";
 import { OrganizationMember } from "@/types/shared";
 import { Separator } from "@/components/ui/separator";
 import { organizationMembers } from "@/constants/home/organization-members";

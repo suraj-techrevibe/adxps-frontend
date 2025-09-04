@@ -5,7 +5,7 @@ import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
 
 import { User } from "@/types/user";
 import { Badge } from "@/components/ui/badge";
-import { formatToTitleCase } from "@/lib/fomate-to-titlecase";
+import { formatToTitleCase } from "@/lib/string-utils";
 import { userColumnHeaderMaps } from "@/constants/user/user-column-headers";
 import { UserTableRowActions } from "@/components/user/user-table-row-actions";
 import { DataTableColumnHeader } from "@/components/ui/data-table-column-header";

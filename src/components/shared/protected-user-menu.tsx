@@ -22,7 +22,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { UserRoleEnum } from "@/types/user";
 import { Button } from "@/components/ui/button";
-import { getInitials } from "@/lib/get-initials";
+import { getInitials } from "@/lib/string-utils";
 import { useAppSelector } from "@/hooks/use-app-selector";
 import { useAppDispatch } from "@/hooks/use-app-dispatch";
 import { useLogoutUserMutation } from "@/store/api/authApi";

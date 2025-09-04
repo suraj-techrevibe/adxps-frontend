@@ -6,7 +6,7 @@ import { PackageOpenIcon } from "lucide-react";
 import {
   parseSearchParamAsArray,
   parseSearchParamAsString,
-} from "@/lib/parse-search-param";
+} from "@/lib/object-utils";
 import { Button } from "@/components/ui/button";
 import travelPackages from "@/data/travel-packages.json";
 import { TravelPackageCard } from "@/components/travel/travel-package-card";

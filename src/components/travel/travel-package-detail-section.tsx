@@ -17,9 +17,9 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Button } from "@/components/ui/button";
-import { getInitials } from "@/lib/get-initials";
 import { TravelPackage } from "@/types/travel";
+import { Button } from "@/components/ui/button";
+import { getInitials } from "@/lib/string-utils";
 import { Separator } from "@/components/ui/separator";
 import { packageTabs } from "@/constants/travel/travel-package-tabs";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";

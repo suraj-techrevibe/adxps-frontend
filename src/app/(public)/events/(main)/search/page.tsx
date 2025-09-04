@@ -5,7 +5,7 @@ import { CalendarXIcon, CloudAlertIcon } from "lucide-react";
 import { EventCard } from "@/components/event/event-card";
 import { getPublicEvents } from "@/services/event-service";
 import { EventFilter } from "@/components/event/event-filter";
-import { parseSearchParamAsString } from "@/lib/parse-search-param";
+import { parseSearchParamAsString } from "@/lib/object-utils";
 import { EventPagination } from "@/components/event/event-pagination";
 import { EventFilterSheet } from "@/components/event/event-filter-sheet";
 

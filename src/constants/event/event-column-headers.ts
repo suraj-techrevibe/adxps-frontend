@@ -13,6 +13,7 @@ const eventColumnHeaders = {
   minimumAge: "Minimum Age",
   isTransferable: "Transferable",
   tags: "Tags",
+  isFeatured: "Pinned",
   isHidden: "Status",
   createdAt: "Created At",
   updatedAt: "Last Updated",

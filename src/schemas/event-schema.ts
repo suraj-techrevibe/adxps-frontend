@@ -1,126 +1,160 @@
 import { z } from "zod";
 
-export const eventFormSchema = z.object({
-  title: z
-    .string()
-    .nonempty({
-      message: "Please enter title.",
-    })
-    .min(10, {
-      message: "Title must be at least 10 characters long.",
-    }),
-  description: z
-    .string()
-    .nonempty({
-      message: "Please enter description.",
-    })
-    .min(50, {
-      message: "Description must be at least 50 characters long.",
-    }),
-  category: z.string().nonempty({
-    message: "Please select an option.",
-  }),
-  cover: z
-    .object({
-      files: z.array(z.instanceof(File)),
-      asset: z.string().optional(),
-    })
-    .refine((values) => values.asset, {
-      message: "Please upload cover image",
-      path: ["files"],
-    })
-    .refine((values) => z.string().url().safeParse(values.asset).success, {
-      message: "Cover image must be an url",
-      path: ["files"],
-    }),
-  venue: z.object({
-    name: z
+export const eventFormSchema = z
+  .object({
+    title: z
       .string()
+      .trim()
       .nonempty({
-        message: "Please enter venue name.",
+        message: "Please enter title.",
       })
-      .min(2, {
-        message: "Venue name must be at least 2 characters long.",
+      .min(10, {
+        message: "Title must be at least 10 characters long.",
       }),
-    address: z
+    description: z
       .string()
+      .trim()
       .nonempty({
-        message: "Please enter address.",
+        message: "Please enter description.",
       })
-      .min(2, {
-        message: "Address must be at least 2 characters long.",
+      .min(50, {
+        message: "Description must be at least 50 characters long.",
       }),
-    city: z
-      .string()
-      .nonempty({
-        message: "Please enter city.",
-      })
-      .min(2, {
-        message: "City must be at least 2 characters long.",
-      }),
-    country: z
-      .string()
-      .nonempty({
-        message: "Please enter country.",
-      })
-      .min(2, {
-        message: "Country must be at least 2 characters long.",
-      }),
-    coordinates: z.object({
-      lat: z.string().optional(),
-      lng: z.string().optional(),
+    category: z.string().nonempty({
+      message: "Please select an option.",
     }),
-  }),
-  schedule: z.object({
-    start: z.object({
-      date: z
-        .date()
-        .nullable()
-        .refine((value) => value, {
-          message: "Please select start date.",
-        }),
-      time: z
+    cover: z
+      .object({
+        files: z.array(z.instanceof(File)),
+        asset: z.string().trim().optional(),
+      })
+      .refine((values) => values.asset, {
+        message: "Please upload cover image",
+        path: ["files"],
+      })
+      .refine((values) => z.string().url().safeParse(values.asset).success, {
+        message: "Cover image must be an url",
+        path: ["files"],
+      }),
+    venue: z.object({
+      name: z
         .string()
+        .trim()
         .nonempty({
-          message: "Please enter start time.",
+          message: "Please enter venue name.",
         })
-        .time({
-          message: "Start time is invalid.",
+        .min(2, {
+          message: "Venue name must be at least 2 characters long.",
         }),
-    }),
-    end: z.object({
-      date: z
-        .date()
-        .nullable()
-        .refine((value) => value, {
-          message: "Please select end date.",
-        }),
-      time: z
+      address: z
         .string()
+        .trim()
         .nonempty({
-          message: "Please enter end time.",
+          message: "Please enter address.",
         })
-        .time({
-          message: "End time is invalid.",
+        .min(2, {
+          message: "Address must be at least 2 characters long.",
         }),
-    }),
-    entry: z
-      .string()
-      .nonempty({
-        message: "Please enter entry time.",
-      })
-      .time({
-        message: "Entry time is invalid.",
+      city: z
+        .string()
+        .trim()
+        .nonempty({
+          message: "Please enter city.",
+        })
+        .min(2, {
+          message: "City must be at least 2 characters long.",
+        }),
+      country: z
+        .string()
+        .trim()
+        .nonempty({
+          message: "Please enter country.",
+        })
+        .min(2, {
+          message: "Country must be at least 2 characters long.",
+        }),
+      coordinates: z.object({
+        lat: z.string().trim().optional(),
+        lng: z.string().trim().optional(),
       }),
-    timezone: z.string().nonempty({
-      message: "Please enter timezone.",
     }),
-  }),
-  tickets: z
-    .array(
+    schedule: z.object({
+      start: z.object({
+        date: z
+          .date()
+          .nullable()
+          .refine((value) => value, {
+            message: "Please select start date.",
+          }),
+        time: z
+          .string()
+          .trim()
+          .nonempty({
+            message: "Please enter start time.",
+          })
+          .time({
+            message: "Start time is invalid.",
+          }),
+      }),
+      end: z.object({
+        date: z
+          .date()
+          .nullable()
+          .refine((value) => value, {
+            message: "Please select end date.",
+          }),
+        time: z
+          .string()
+          .trim()
+          .nonempty({
+            message: "Please enter end time.",
+          })
+          .time({
+            message: "End time is invalid.",
+          }),
+      }),
+      entry: z.object({
+        date: z
+          .date()
+          .nullable()
+          .refine((value) => value, {
+            message: "Please select entry date.",
+          }),
+        time: z
+          .string()
+          .trim()
+          .nonempty({
+            message: "Please enter entry time.",
+          })
+          .time({
+            message: "Entry time is invalid.",
+          }),
+      }),
+      timezone: z
+        .string()
+        .trim()
+        .nonempty({
+          message: "Please enter timezone.",
+        })
+        .refine(
+          (val) => {
+            const validTimezones = new Set(Intl.supportedValuesOf("timeZone"));
+            return validTimezones.has(val);
+          },
+          {
+            message: "Timezone is invalid",
+          }
+        ),
+    }),
+    isFree: z.string().nonempty({
+      message: "Please select an option",
+    }),
+    currency: z.string().trim().optional(),
+    tickets: z.array(
       z.object({
         variant: z
           .string()
+          .trim()
           .nonempty({
             message: "Please enter ticket name.",
           })
@@ -129,75 +163,93 @@ export const eventFormSchema = z.object({
           }),
         price: z
           .string()
+          .trim()
           .nonempty({
             message: "Please enter ticket price.",
           })
           .refine((value) => !isNaN(Number(value)), {
             message: "Ticket price must be number.",
           })
-          .refine((value) => Number(value) >= 0, {
-            message: "Ticket price must not be less than 0.",
+          .refine((value) => Number(value) > 0, {
+            message: "Ticket price must be greater than 0.",
           }),
-        currency: z
+        total: z
           .string()
-          .nonempty({
-            message: "Please enter currency code.",
-          })
           .trim()
-          .length(3, {
-            message: "Currency code must be of 3 characters long.",
-          }),
-        quantity: z
-          .string()
           .nonempty({
-            message: "Please enter ticket quantity.",
+            message: "Please enter ticket count.",
           })
           .refine((value) => !isNaN(Number(value)), {
-            message: "Ticket quantity must be number.",
+            message: "Ticket count must be number.",
           })
-          .refine((value) => Number(value) >= 0, {
-            message: "Ticket quantity must not be less than 0.",
+          .refine((value) => Number(value) > 0, {
+            message: "Ticket count must be greater than 0.",
           }),
       })
-    )
-    .min(1, {
-      message: "Tickets must contain at least one item.",
+    ),
+    organizer: z.object({
+      name: z
+        .string()
+        .trim()
+        .nonempty({
+          message: "Please enter organizer name.",
+        })
+        .min(2, {
+          message: "Organizer name must be at least 2 characters long",
+        }),
+      email: z
+        .string()
+        .trim()
+        .nonempty({
+          message: "Please enter organizer email.",
+        })
+        .email({
+          message: "Organizer email is invalid",
+        }),
     }),
-  organizer: z.object({
-    name: z
+    refundPolicy: z
       .string()
+      .trim()
       .nonempty({
-        message: "Please enter organizer name.",
+        message: "Please enter refund policy.",
       })
-      .min(2, {
-        message: "Organizer name must be at least 2 characters long",
+      .min(25, {
+        message: "Refund policy must be at least 25 characters long.",
       }),
-    email: z
-      .string()
-      .nonempty({
-        message: "Please enter organizer email.",
-      })
-      .email({
-        message: "Organizer email is invalid",
-      }),
-  }),
-  refundPolicy: z
-    .string()
-    .nonempty({
-      message: "Please enter refund policy.",
-    })
-    .min(25, {
-      message: "Refund policy must be at least 25 characters long.",
+    minimumAge: z.string().trim().optional(),
+    isTransferable: z.string().nonempty({
+      message: "Please select an option.",
     }),
-  minimumAge: z.string().optional(),
-  isTransferable: z.string().nonempty({
-    message: "Please select an option.",
-  }),
-  tags: z.array(
-    z.string().trim().nonempty({
-      message: "Please enter tag",
-    })
-  ),
-});
+    tags: z.array(
+      z.string().trim().nonempty({
+        message: "Please enter tag",
+      })
+    ),
+  })
+  .superRefine((values, ctx) => {
+    if (values.isFree === "no") {
+      if (values?.currency?.length === 0) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Please enter currency.",
+          path: ["currency"],
+        });
+      } else if (!/^[A-Z]{3}$/.test(values.currency!)) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Currency must be 3 uppercase letters.",
+          path: ["currency"],
+        });
+      }
+
+      if (values.tickets.length === 0) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Please add at least one ticket item.",
+          path: ["tickets"],
+        });
+      }
+    }
+  });
 
 export type EventFormValues = z.infer<typeof eventFormSchema>;

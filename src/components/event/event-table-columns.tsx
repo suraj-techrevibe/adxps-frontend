@@ -1,5 +1,6 @@
 "use client";
 
+import { formatInTimeZone } from "date-fns-tz";
 import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
 
 import {
@@ -9,10 +10,12 @@ import {
   EventVenue,
 } from "@/types/event";
 import { Badge } from "@/components/ui/badge";
-import { formatToTitleCase } from "@/lib/fomate-to-titlecase";
+import { getTzAbbreviation } from "@/lib/date-utils";
+import { formatToTitleCase } from "@/lib/string-utils";
 import { eventColumnHeaderrMaps } from "@/constants/event/event-column-headers";
 import { DataTableColumnHeader } from "@/components/ui/data-table-column-header";
 import { EventTableRowActions } from "@/components/event/event-table-row-actions";
+import { PinIcon } from "lucide-react";
 
 const columnHelper = createColumnHelper<EventInfo>();
 
@@ -78,11 +81,7 @@ export const eventTableColumns: ColumnDef<EventInfo, any>[] = [
     cell: (info) => {
       const venue = info.getValue<EventVenue>();
 
-      return (
-        <span className="truncate">
-          {venue.name}, {venue.city}
-        </span>
-      );
+      return <span className="truncate">{venue.name}</span>;
     },
     enableSorting: false,
     enableHiding: false,
@@ -100,7 +99,12 @@ export const eventTableColumns: ColumnDef<EventInfo, any>[] = [
 
       return (
         <span className="truncate">
-          {schedule.start.date}, {schedule.start.time}
+          {formatInTimeZone(
+            schedule.start,
+            schedule.timezone,
+            "EEE, dd MMM yyyy, hh:mm aa"
+          )}
+          &nbsp;({getTzAbbreviation(schedule.timezone)})
         </span>
       );
     },
@@ -118,6 +122,24 @@ export const eventTableColumns: ColumnDef<EventInfo, any>[] = [
     cell: (info) => {
       return (
         <span className="truncate">{info.getValue<EventOrganizer>().name}</span>
+      );
+    },
+    enableSorting: false,
+    enableHiding: false,
+  }),
+
+  columnHelper.accessor("isFeatured", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={eventColumnHeaderrMaps}
+      />
+    ),
+    cell: (info) => {
+      return (
+        <span>
+          {info.getValue<boolean>() ? <PinIcon className="size-4" /> : "-"}
+        </span>
       );
     },
     enableSorting: false,

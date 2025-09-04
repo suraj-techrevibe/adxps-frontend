@@ -1,3 +1,6 @@
+import { format } from "date-fns";
+import { fromZonedTime } from "date-fns-tz";
+
 export function convertTo12HourFormat(time: string): string {
   const twelveHourRegex = /^([0]?[1-9]|1[0-2]):([0-5][0-9])\s?(AM|PM)$/i;
 
@@ -41,4 +44,11 @@ export function getTzAbbreviation(
   const parts = formatter.formatToParts(date);
   const tzPart = parts.find((part) => part.type === "timeZoneName");
   return tzPart ? tzPart.value : "";
+}
+
+export function getIsoStringByTz(date: Date, time: string, timezone: string) {
+  const dateTimeString = `${format(date, "yyyy-MM-dd")}T${time}`;
+  const utcDate = fromZonedTime(dateTimeString, timezone);
+
+  return utcDate.toISOString();
 }

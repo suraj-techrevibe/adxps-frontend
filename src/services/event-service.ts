@@ -1,6 +1,10 @@
 import axios from "axios";
 
-import { EventInfo } from "@/types/event";
+import {
+  EventInfo,
+  EventTicketsCheckoutPayload,
+  EventTicketsCheckoutResponse,
+} from "@/types/event";
 import { PaginatedResponse } from "@/types/response";
 
 export async function getPublicEvents(query: string = "") {
@@ -27,4 +31,13 @@ export async function getPublicEventBySlug(slug: string) {
   } catch {
     return null;
   }
+}
+
+export async function checkoutEventTickets(
+  slug: string,
+  payload: EventTicketsCheckoutPayload
+) {
+  const baseUrl = `${process.env.NEXT_PUBLIC_API_URL}/events/public/${slug}/checkout`;
+  const res = await axios.post<EventTicketsCheckoutResponse>(baseUrl, payload);
+  return res.data;
 }

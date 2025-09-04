@@ -10,7 +10,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { EventInfo } from "@/types/event";
+import { EventChangeStatusPayload, EventInfo } from "@/types/event";
 import { Button } from "@/components/ui/button";
 import { useChangeEventStatusMutation } from "@/store/api/eventApi";
 import { toast } from "sonner";
@@ -22,13 +22,21 @@ interface EventTableRowActionsProps {
 export function EventTableRowActions({ row }: EventTableRowActionsProps) {
   const [changeEventStatus] = useChangeEventStatusMutation();
 
-  async function handleChangeEventStatus() {
+  async function handleChangeEventStatus(action: "pin" | "archive") {
     try {
+      let payload: EventChangeStatusPayload["body"] = {};
+
+      if (action === "pin") {
+        payload.isFeatured = !row.original.isFeatured;
+      }
+
+      if (action === "archive") {
+        payload.isHidden = !row.original.isHidden;
+      }
+
       await changeEventStatus({
         id: row.original.id,
-        body: {
-          isHidden: !row.original.isHidden,
-        },
+        body: payload,
       }).unwrap();
     } catch {
       toast.error(
@@ -54,7 +62,10 @@ export function EventTableRowActions({ row }: EventTableRowActionsProps) {
         <Link href={`/admin/events/${row.original.id}/edit`} prefetch={false}>
           <DropdownMenuItem>Edit</DropdownMenuItem>
         </Link>
-        <DropdownMenuItem onClick={handleChangeEventStatus}>
+        <DropdownMenuItem onClick={() => handleChangeEventStatus("pin")}>
+          {row.original.isFeatured ? "Unpin" : "Pin"}
+        </DropdownMenuItem>
+        <DropdownMenuItem onClick={() => handleChangeEventStatus("archive")}>
           {row.original.isHidden ? "Publish" : "Archive"}
         </DropdownMenuItem>
       </DropdownMenuContent>

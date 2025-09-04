@@ -57,12 +57,14 @@ import {
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { EventCreatePayload } from "@/types/event";
+import { getIsoStringByTz } from "@/lib/date-utils";
 import { Calendar } from "@/components/ui/calendar";
 import { Textarea } from "@/components/ui/textarea";
 import { uploadAsset } from "@/services/asset-service";
 import { eventCategories } from "@/constants/event/event-categories";
 import { eventFormSchema, EventFormValues } from "@/schemas/event-schema";
 import { FileUploader, UploadedFileCard } from "@/components/ui/file-uploader";
+import { formatInTimeZone } from "date-fns-tz";
 
 export function EventEditForm() {
   const params = useParams<{ eventId: string }>();
@@ -107,9 +109,14 @@ export function EventEditForm() {
           date: null,
           time: "",
         },
-        entry: "",
+        entry: {
+          date: null,
+          time: "",
+        },
         timezone: "",
       },
+      isFree: "",
+      currency: "",
       tickets: [],
       organizer: {
         name: "",
@@ -158,6 +165,8 @@ export function EventEditForm() {
         cover,
         venue,
         schedule,
+        currency,
+        isFree,
         tickets,
         minimumAge,
         isTransferable,
@@ -179,26 +188,43 @@ export function EventEditForm() {
               : null,
         },
         schedule: {
-          ...schedule,
-          start: {
-            date: format(schedule.start.date ?? new Date(), "EEE, dd MMM yyyy"),
-            time: schedule.start.time,
-          },
-          end: {
-            date: format(schedule.end.date ?? new Date(), "EEE, dd MMM yyyy"),
-            time: schedule.end.time,
-          },
+          start: getIsoStringByTz(
+            schedule.start.date!,
+            schedule.start.time,
+            schedule.timezone
+          ),
+          end: getIsoStringByTz(
+            schedule.end.date!,
+            schedule.end.time,
+            schedule.timezone
+          ),
+          entry: getIsoStringByTz(
+            schedule.entry.date!,
+            schedule.entry.time,
+            schedule.timezone
+          ),
+          timezone: schedule.timezone,
         },
-        tickets: [
-          ...tickets.map((ticket) => ({
-            ...ticket,
-            price: parseFloat(ticket.price),
-            quantity: parseInt(ticket.quantity),
-          })),
-        ],
-        ...(!!minimumAge && {
-          minimumAge: parseInt(minimumAge),
-        }),
+        isFree: isFree === "yes",
+        ...(isFree === "yes"
+          ? { currency: null }
+          : {
+              currency: currency ?? null,
+            }),
+        tickets:
+          isFree === "yes"
+            ? []
+            : [
+                ...tickets.map((ticket) => ({
+                  ...ticket,
+                  price: parseFloat(ticket.price),
+                  total: parseInt(ticket.total),
+                })),
+              ],
+        ...(minimumAge &&
+          minimumAge.length > 0 && {
+            minimumAge: parseInt(minimumAge),
+          }),
         isTransferable: isTransferable === "yes",
       };
 
@@ -232,32 +258,77 @@ export function EventEditForm() {
             },
       });
       form.setValue("schedule", {
-        ...eventInfo.schedule,
         start: {
-          ...eventInfo.schedule.start,
-          date: new Date(eventInfo.schedule.start.date),
+          date: new Date(
+            formatInTimeZone(
+              eventInfo.schedule.start,
+              eventInfo.schedule.timezone,
+              "yyyy-MM-dd"
+            )
+          ),
+          time: formatInTimeZone(
+            eventInfo.schedule.start,
+            eventInfo.schedule.timezone,
+            "kk:mm"
+          ),
         },
         end: {
-          ...eventInfo.schedule.end,
-          date: new Date(eventInfo.schedule.end.date),
+          date: new Date(
+            formatInTimeZone(
+              eventInfo.schedule.end,
+              eventInfo.schedule.timezone,
+              "yyyy-MM-dd"
+            )
+          ),
+          time: formatInTimeZone(
+            eventInfo.schedule.end,
+            eventInfo.schedule.timezone,
+            "kk:mm"
+          ),
         },
+        entry: {
+          date: new Date(
+            formatInTimeZone(
+              eventInfo.schedule.entry,
+              eventInfo.schedule.timezone,
+              "yyyy-MM-dd"
+            )
+          ),
+          time: formatInTimeZone(
+            eventInfo.schedule.entry,
+            eventInfo.schedule.timezone,
+            "kk:mm"
+          ),
+        },
+        timezone: eventInfo.schedule.timezone,
       });
+      form.setValue("isFree", eventInfo.isFree ? "yes" : "no");
+      form.setValue(
+        "currency",
+        eventInfo.isFree ? "" : eventInfo.currency ?? ""
+      );
       form.setValue(
         "tickets",
         eventInfo.tickets.map((ticket) => ({
           ...ticket,
           price: ticket.price.toString(),
-          quantity: ticket.quantity.toString(),
+          total: ticket.total.toString(),
         }))
       );
       form.setValue("organizer", eventInfo.organizer);
-      form.setValue("refundPolicy", eventInfo.refundPolicy);
+      form.setValue(
+        "refundPolicy",
+        eventInfo.isFree ? "" : eventInfo.refundPolicy ?? ""
+      );
       form.setValue("tags", eventInfo.tags);
       form.setValue(
         "minimumAge",
         eventInfo.minimumAge ? eventInfo.minimumAge.toString() : ""
       );
-      form.setValue("isTransferable", eventInfo.isTransferable ? "yes" : "no");
+      form.setValue(
+        "isTransferable",
+        eventInfo.isFree ? "" : eventInfo.isTransferable ? "yes" : "no"
+      );
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [eventInfo]);
@@ -332,6 +403,44 @@ export function EventEditForm() {
             </FormItem>
           )}
         />
+
+        <FormField
+          control={form.control}
+          name="isFree"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Is the event free of charge?</FormLabel>
+              <Select value={field.value} onValueChange={field.onChange}>
+                <FormControl>
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Select an option" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  <SelectItem value="yes">Yes</SelectItem>
+                  <SelectItem value="no">No</SelectItem>
+                </SelectContent>
+              </Select>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        {form.watch("isFree") === "no" && (
+          <FormField
+            control={form.control}
+            name="currency"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Currency</FormLabel>
+                <FormControl>
+                  <Input placeholder="Enter currency" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        )}
 
         <FormField
           control={form.control}
@@ -624,7 +733,48 @@ export function EventEditForm() {
 
             <FormField
               control={form.control}
-              name="schedule.entry"
+              name="schedule.entry.date"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Entry date</FormLabel>
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <FormControl>
+                        <Button
+                          variant="outline"
+                          className={cn(
+                            "w-full pl-3 text-left font-normal hover:bg-background text-foreground hover:text-foreground",
+                            !field.value &&
+                              "text-muted-foreground hover:text-muted-foreground"
+                          )}
+                        >
+                          {field.value ? (
+                            format(field.value, "PPP")
+                          ) : (
+                            <span>Select a date</span>
+                          )}
+                          <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                        </Button>
+                      </FormControl>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                      <Calendar
+                        mode="single"
+                        selected={field.value ?? undefined}
+                        onSelect={field.onChange}
+                        disabled={[{ before: new Date() }]}
+                        autoFocus
+                      />
+                    </PopoverContent>
+                  </Popover>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="schedule.entry.time"
               render={({ field, fieldState }) => (
                 <FormItem>
                   <FormLabel>Entry time</FormLabel>
@@ -661,150 +811,138 @@ export function EventEditForm() {
           </CardContent>
         </Card>
 
-        <div className="flex flex-col gap-2 col-span-1 sm:col-span-2">
-          <Card
-            className={cn(
-              "py-4 gap-2 shadow-xs",
-              !!form.formState.errors.tickets && "border-destructive"
-            )}
-          >
-            <CardHeader className="px-4">
-              <CardTitle>Tickets</CardTitle>
-              <CardAction>
-                <Button
-                  type="button"
-                  size="sm"
-                  variant="outline"
-                  onClick={() =>
-                    appendTicket({
-                      variant: "",
-                      price: "",
-                      currency: "",
-                      quantity: "",
-                    })
-                  }
-                >
-                  <PlusIcon />
-                  Add Ticket
-                </Button>
-              </CardAction>
-            </CardHeader>
-            <CardContent className="px-4">
-              {form.watch("tickets").length === 0 ? (
-                <div className="flex flex-col gap-2 items-center justify-center py-12">
-                  <TicketXIcon className="size-9" />
-
-                  <div className="text-center">
-                    <h3 className="font-bold text-lg">No Tickets Added Yet</h3>
-                    <p className="text-sm text-muted-foreground max-w-md">
-                      Click &quot;Add Ticket&quot; to create your first ticket
-                      and start managing entries for your event.
-                    </p>
-                  </div>
-                </div>
-              ) : (
-                <div className="flex flex-col gap-4">
-                  {ticketFields.map((field, index) => {
-                    return (
-                      <div
-                        key={field.id}
-                        className="border rounded-lg p-4 space-y-2"
-                      >
-                        <div className="flex items-center justify-between gap-2">
-                          <p className="text-sm font-medium">
-                            Ticket {index + 1}
-                          </p>
-                          <Button
-                            type="button"
-                            size="icon"
-                            variant="outline"
-                            onClick={() => removeTicket(index)}
-                          >
-                            <TrashIcon />
-                          </Button>
-                        </div>
-
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                          <FormField
-                            control={form.control}
-                            name={`tickets.${index}.variant`}
-                            render={({ field }) => (
-                              <FormItem>
-                                <FormControl>
-                                  <Input
-                                    placeholder="Enter ticket type"
-                                    {...field}
-                                  />
-                                </FormControl>
-                                <FormMessage />
-                              </FormItem>
-                            )}
-                          />
-
-                          <FormField
-                            control={form.control}
-                            name={`tickets.${index}.price`}
-                            render={({ field }) => (
-                              <FormItem>
-                                <FormControl>
-                                  <Input
-                                    type="number"
-                                    placeholder="Enter price"
-                                    {...field}
-                                  />
-                                </FormControl>
-                                <FormMessage />
-                              </FormItem>
-                            )}
-                          />
-
-                          <FormField
-                            control={form.control}
-                            name={`tickets.${index}.currency`}
-                            render={({ field }) => (
-                              <FormItem>
-                                <FormControl>
-                                  <Input
-                                    placeholder="Enter currency"
-                                    {...field}
-                                  />
-                                </FormControl>
-                                <FormMessage />
-                              </FormItem>
-                            )}
-                          />
-
-                          <FormField
-                            control={form.control}
-                            name={`tickets.${index}.quantity`}
-                            render={({ field }) => (
-                              <FormItem>
-                                <FormControl>
-                                  <Input
-                                    type="number"
-                                    placeholder="Enter quantity"
-                                    {...field}
-                                  />
-                                </FormControl>
-                                <FormMessage />
-                              </FormItem>
-                            )}
-                          />
-                        </div>
-                      </div>
-                    );
-                  })}
-                </div>
+        {form.watch("isFree") === "no" && (
+          <div className="flex flex-col gap-2 col-span-1 sm:col-span-2">
+            <Card
+              className={cn(
+                "py-4 gap-2 shadow-xs",
+                !!form.formState.errors.tickets && "border-destructive"
               )}
-            </CardContent>
-          </Card>
+            >
+              <CardHeader className="px-4">
+                <CardTitle>Tickets</CardTitle>
+                <CardAction>
+                  <Button
+                    type="button"
+                    size="sm"
+                    variant="outline"
+                    disabled={form.watch("isFree") === "yes"}
+                    onClick={() =>
+                      appendTicket({
+                        variant: "",
+                        price: "",
+                        total: "",
+                      })
+                    }
+                  >
+                    <PlusIcon />
+                    Add Ticket
+                  </Button>
+                </CardAction>
+              </CardHeader>
+              <CardContent className="px-4">
+                {form.watch("tickets").length === 0 ? (
+                  <div className="flex flex-col gap-2 items-center justify-center py-12">
+                    <TicketXIcon className="size-9" />
 
-          {!!form.formState.errors.tickets && (
-            <p className="text-destructive text-sm">
-              {form.formState.errors.tickets.message}
-            </p>
-          )}
-        </div>
+                    <div className="text-center">
+                      <h3 className="font-bold text-lg">
+                        No Tickets Added Yet
+                      </h3>
+                      <p className="text-sm text-muted-foreground max-w-md">
+                        Click &quot;Add Ticket&quot; to create your first ticket
+                        and start managing entries for your event.
+                      </p>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="flex flex-col gap-4">
+                    {ticketFields.map((field, index) => {
+                      return (
+                        <div
+                          key={field.id}
+                          className="border rounded-lg p-4 space-y-2"
+                        >
+                          <div className="flex items-center justify-between gap-2">
+                            <p className="text-sm font-medium">
+                              Ticket {index + 1}
+                            </p>
+                            <Button
+                              type="button"
+                              size="icon"
+                              variant="outline"
+                              onClick={() => removeTicket(index)}
+                            >
+                              <TrashIcon />
+                            </Button>
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                            <FormField
+                              control={form.control}
+                              name={`tickets.${index}.variant`}
+                              render={({ field }) => (
+                                <FormItem>
+                                  <FormControl>
+                                    <Input
+                                      placeholder="Enter ticket type"
+                                      {...field}
+                                    />
+                                  </FormControl>
+                                  <FormMessage />
+                                </FormItem>
+                              )}
+                            />
+
+                            <FormField
+                              control={form.control}
+                              name={`tickets.${index}.price`}
+                              render={({ field }) => (
+                                <FormItem>
+                                  <FormControl>
+                                    <Input
+                                      type="number"
+                                      placeholder="Enter price"
+                                      {...field}
+                                    />
+                                  </FormControl>
+                                  <FormMessage />
+                                </FormItem>
+                              )}
+                            />
+
+                            <FormField
+                              control={form.control}
+                              name={`tickets.${index}.total`}
+                              render={({ field }) => (
+                                <FormItem>
+                                  <FormControl>
+                                    <Input
+                                      type="number"
+                                      placeholder="Enter total"
+                                      {...field}
+                                    />
+                                  </FormControl>
+                                  <FormMessage />
+                                </FormItem>
+                              )}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+
+            {!!form.formState.errors.tickets && (
+              <p className="text-destructive text-sm">
+                {form.formState.errors.tickets.message}
+              </p>
+            )}
+          </div>
+        )}
 
         <Card className="col-span-1 sm:col-span-2 py-4 gap-2 shadow-xs">
           <CardHeader className="px-4">
@@ -850,7 +988,7 @@ export function EventEditForm() {
               control={form.control}
               name="tags"
               render={({ field }) => (
-                <FormItem className="w-full sm:col-span-2">
+                <FormItem className="w-full col-span-1 sm:col-span-2">
                   <FormLabel>Tags</FormLabel>
                   <TagsInput
                     value={field.value}

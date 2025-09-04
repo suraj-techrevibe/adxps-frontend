@@ -8,7 +8,7 @@ import { getPublicEvents } from "@/services/event-service";
 import { RevealWrapper } from "@/components/shared/reveal-wrapper";
 
 export async function EventFeaturedSection() {
-  const events = await getPublicEvents();
+  const events = await getPublicEvents("limit=6&page=1&isFeatured=true");
 
   return (
     <section

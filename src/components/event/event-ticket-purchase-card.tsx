@@ -1,0 +1,220 @@
+"use client";
+
+import {
+  AlertCircleIcon,
+  Loader2Icon,
+  MinusIcon,
+  PlusIcon,
+  TicketIcon,
+} from "lucide-react";
+import React from "react";
+import { toast } from "sonner";
+
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { EventInfo } from "@/types/event";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { getCurrencySymbol } from "@/lib/currency-utils";
+import { Alert, AlertDescription } from "@/components/ui/alert";
+import { checkoutEventTickets } from "@/services/event-service";
+
+type EventTicketPurchaseCardProps = {
+  eventInfo: EventInfo;
+};
+
+export function EventTicketPurchaseCard({
+  eventInfo,
+}: EventTicketPurchaseCardProps) {
+  const [isBuying, setIsBuying] = React.useState<boolean>(false);
+  const [bookedTickets, setBookedTickets] = React.useState<
+    Record<string, number>
+  >({});
+
+  const totalAmount = React.useMemo(() => {
+    return Object.entries(bookedTickets).reduce(
+      (total, [variant, quantity]) => {
+        const ticket = eventInfo.tickets.find((t) => t.variant === variant);
+        return total + (ticket ? ticket.price * quantity : 0);
+      },
+      0
+    );
+  }, [bookedTickets, eventInfo.tickets]);
+
+  const totalTickets = React.useMemo(() => {
+    return Object.values(bookedTickets).reduce(
+      (sum, quantity) => sum + quantity,
+      0
+    );
+  }, [bookedTickets]);
+
+  function handleUpdateQuantity(
+    action: "add" | "remove",
+    ticketVariant: string
+  ) {
+    if (action === "add") {
+      setBookedTickets((prev) => {
+        const currentQuantity = prev[ticketVariant] ?? 0;
+        const totalQuantity = Object.values(prev).reduce(
+          (sum, quantity) => sum + quantity,
+          0
+        );
+
+        if (totalQuantity >= 10) {
+          return prev;
+        }
+
+        return {
+          ...prev,
+          [ticketVariant]: currentQuantity + 1,
+        };
+      });
+    }
+
+    if (action === "remove") {
+      setBookedTickets((prev) => {
+        const currentQuantity = prev[ticketVariant] ?? 0;
+
+        return {
+          ...prev,
+          [ticketVariant]: Math.max(currentQuantity - 1, 0),
+        };
+      });
+    }
+  }
+
+  async function handleBuyTickets() {
+    try {
+      setIsBuying(true);
+
+      if (totalTickets === 0 || totalTickets > 10) {
+        return;
+      }
+
+      const parsedBookedTickets = Object.entries(bookedTickets)
+        .map(([key, value]) => ({
+          variant: key,
+          quantity: value,
+        }))
+        .filter((ticket) => ticket.quantity > 0);
+
+      const res = await checkoutEventTickets(eventInfo.slug, {
+        tickets: parsedBookedTickets,
+      });
+      window.location.href = res.url;
+    } catch {
+      toast.error("Failed to buy tickets");
+    } finally {
+      setIsBuying(false);
+    }
+  }
+
+  return (
+    <Card className="gap-4 h-fit">
+      <CardHeader>
+        <CardTitle className="text-lg">Tickets</CardTitle>
+      </CardHeader>
+
+      <CardContent className="space-y-4">
+        {eventInfo.tickets.map((ticket, index) => {
+          return (
+            <div key={index} className="border p-4 rounded-lg space-y-2">
+              <div className="flex justify-between gap-2 items-start">
+                <div>
+                  <h5 className="font-semibold">{ticket.variant}</h5>
+                  <h4 className="text-xl font-bold">
+                    {eventInfo.currency
+                      ? getCurrencySymbol(eventInfo.currency)
+                      : ""}
+                    {ticket.price}
+                  </h4>
+                </div>
+
+                <Badge variant="outline" className="rounded-full">
+                  <TicketIcon />
+                  {ticket.total - ticket.sold}
+                </Badge>
+              </div>
+
+              <div className="flex gap-4 items-end justify-between">
+                <p className="text-sm text-muted-foreground">Quantity</p>
+                <div className="flex gap-4 items-center">
+                  <Button
+                    size="icon"
+                    variant="outline"
+                    disabled={
+                      !bookedTickets[ticket.variant] ||
+                      bookedTickets[ticket.variant] === 0
+                    }
+                    onClick={() =>
+                      handleUpdateQuantity("remove", ticket.variant)
+                    }
+                  >
+                    <MinusIcon />
+                  </Button>
+
+                  <p className="font-semibold">
+                    {bookedTickets[ticket.variant] ?? "0"}
+                  </p>
+
+                  <Button
+                    size="icon"
+                    variant="outline"
+                    disabled={totalTickets >= 10}
+                    onClick={() => handleUpdateQuantity("add", ticket.variant)}
+                  >
+                    <PlusIcon />
+                  </Button>
+                </div>
+              </div>
+            </div>
+          );
+        })}
+      </CardContent>
+
+      <CardFooter className="flex-col gap-3">
+        {totalTickets > 0 && (
+          <div className="flex justify-between gap-2 items-center w-full">
+            <div>
+              <p className="text-sm text-muted-foreground">Total</p>
+              <p className="text-sm text-muted-foreground">
+                ({totalTickets} tickets)
+              </p>
+            </div>
+
+            <h5 className="text-2xl font-extrabold">
+              {eventInfo.currency ? getCurrencySymbol(eventInfo.currency) : ""}
+              {totalAmount}
+            </h5>
+          </div>
+        )}
+
+        {totalTickets >= 10 && (
+          <Alert>
+            <AlertCircleIcon />
+            <AlertDescription>
+              Ticket limit exceeded. Maximum 10 per transaction.
+            </AlertDescription>
+          </Alert>
+        )}
+
+        <Button
+          className="w-full"
+          onClick={handleBuyTickets}
+          disabled={totalTickets === 0 || totalTickets > 10 || isBuying}
+        >
+          {isBuying ? (
+            <Loader2Icon className="size-4 animate-spin" />
+          ) : (
+            "Buy Tickets"
+          )}
+        </Button>
+      </CardFooter>
+    </Card>
+  );
+}

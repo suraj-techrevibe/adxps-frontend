@@ -3,26 +3,19 @@ import {
   CalendarXIcon,
   DoorOpenIcon,
   MapPinIcon,
-  MinusIcon,
-  PlusIcon,
 } from "lucide-react";
 import React from "react";
 import Image from "next/image";
+import { formatInTimeZone } from "date-fns-tz";
 
-import {
-  Card,
-  CardContent,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { EventInfo } from "@/types/event";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { getInitials } from "@/lib/get-initials";
+import { getInitials } from "@/lib/string-utils";
+import { getTzAbbreviation } from "@/lib/date-utils";
 import { Alert, AlertDescription } from "@/components/ui/alert";
-import { convertTo12HourFormat } from "@/lib/convert-to-12hour-format";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { EventTicketPurchaseCard } from "@/components/event/event-ticket-purchase-card";
+import { EventTicketRegistrationCard } from "@/components/event/event-ticket-registration-card";
 
 type EventDetailViewProps = { eventInfo: EventInfo };
 
@@ -37,7 +30,7 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
             alt="cover"
             width={640}
             height={640}
-            className="w-full md:max-w-3xl h-auto object-cover rounded-2xl md:rounded-none"
+            className="w-full md:max-w-3xl h-auto object-cover rounded-2xl md:rounded-none border"
           />
         </div>
 
@@ -61,9 +54,12 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
                     <div>
                       <p className="text-base font-medium">Start date</p>
                       <p className="text-sm text-muted-foreground">
-                        {eventInfo.schedule.start.date},&nbsp;
-                        {convertTo12HourFormat(eventInfo.schedule.start.time)}
-                        &nbsp; ({eventInfo.schedule.timezone})
+                        {formatInTimeZone(
+                          eventInfo.schedule.start,
+                          eventInfo.schedule.timezone,
+                          "EEE, dd MMM yyyy, hh:mm aa"
+                        )}
+                        &nbsp;({getTzAbbreviation(eventInfo.schedule.timezone)})
                       </p>
                     </div>
                   </div>
@@ -75,9 +71,12 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
                     <div>
                       <p className="text-base font-medium">End date</p>
                       <p className="text-sm text-muted-foreground">
-                        {eventInfo.schedule.end.date},&nbsp;
-                        {convertTo12HourFormat(eventInfo.schedule.end.time)}
-                        &nbsp; ({eventInfo.schedule.timezone})
+                        {formatInTimeZone(
+                          eventInfo.schedule.end,
+                          eventInfo.schedule.timezone,
+                          "EEE, dd MMM yyyy, hh:mm aa"
+                        )}
+                        &nbsp;({getTzAbbreviation(eventInfo.schedule.timezone)})
                       </p>
                     </div>
                   </div>
@@ -87,7 +86,11 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
                   <DoorOpenIcon className="text-muted-foreground!" />
                   <AlertDescription>
                     Entry opens at&nbsp;
-                    {convertTo12HourFormat(eventInfo.schedule.entry)}
+                    {formatInTimeZone(
+                      eventInfo.schedule.entry,
+                      eventInfo.schedule.timezone,
+                      "hh:mm aa"
+                    )}
                   </AlertDescription>
                 </Alert>
               </div>
@@ -117,7 +120,7 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
 
             <div className="space-y-3">
               <h4 className="text-xl font-bold">Policies</h4>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="border rounded-xl space-y-3 p-6">
                   <div>
                     <p className="text-sm font-medium">Age limit</p>
@@ -131,7 +134,11 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
                   <div>
                     <p className="text-sm font-medium">Ticket Transfer</p>
                     <p className="text-sm text-muted-foreground">
-                      {eventInfo.isTransferable ? "Allowed" : "Not Allowed"}
+                      {eventInfo.isFree
+                        ? "-"
+                        : eventInfo.isTransferable
+                        ? "Allowed"
+                        : "Not Allowed"}
                     </p>
                   </div>
                 </div>
@@ -139,7 +146,7 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
                 <div className="border rounded-xl p-6">
                   <p className="font-medium text-sm">Refund Policy</p>
                   <p className="text-muted-foreground text-sm">
-                    {eventInfo.refundPolicy}
+                    {eventInfo.isFree ? "-" : eventInfo.refundPolicy}
                   </p>
                 </div>
               </div>
@@ -185,43 +192,11 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
             </div>
           </div>
 
-          <Card className="gap-4 h-fit">
-            <CardHeader>
-              <CardTitle className="text-xl">Tickets</CardTitle>
-            </CardHeader>
-
-            <CardContent className="space-y-4">
-              {eventInfo.tickets.map((ticket, index) => {
-                return (
-                  <div key={index} className="border p-4 rounded-lg space-y-2">
-                    <div>
-                      <h5 className="font-semibold">{ticket.variant}</h5>
-                      <h4 className="text-xl font-bold">
-                        {ticket.currency} {ticket.price}
-                      </h4>
-                    </div>
-
-                    <div className="flex gap-4 items-center justify-between">
-                      <p className="text-sm text-muted-foreground">Quantity</p>
-                      <div className="flex gap-4 items-center">
-                        <Button size="icon" variant="outline">
-                          <MinusIcon />
-                        </Button>
-                        <p className="font-semibold">0</p>
-                        <Button size="icon" variant="outline">
-                          <PlusIcon />
-                        </Button>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </CardContent>
-
-            <CardFooter>
-              <Button className="w-full">Buy Tickets</Button>
-            </CardFooter>
-          </Card>
+          {eventInfo.isFree ? (
+            <EventTicketRegistrationCard />
+          ) : (
+            <EventTicketPurchaseCard eventInfo={eventInfo} />
+          )}
         </div>
       </div>
     </section>

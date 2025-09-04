@@ -22,23 +22,16 @@ export type EventVenue = {
 };
 
 export type EventSchedule = {
-  start: {
-    date: string;
-    time: string;
-  };
-  end: {
-    date: string;
-    time: string;
-  };
-  timezone: string;
+  start: string;
+  end: string;
   entry: string;
+  timezone: string;
 };
 
 export type EventTicket = {
   variant: string;
   price: number;
-  currency: string;
-  quantity: number;
+  total: number;
   sold: number;
 };
 
@@ -56,12 +49,15 @@ export type EventInfo = {
   cover: string;
   venue: EventVenue;
   schedule: EventSchedule;
+  isFree: boolean;
+  currency: string | null;
   tickets: EventTicket[];
   organizer: EventOrganizer;
-  refundPolicy: string;
+  refundPolicy: string | null;
   minimumAge: number | null;
-  isTransferable: boolean;
+  isTransferable: boolean | null;
   tags: string[];
+  isFeatured: boolean;
   isHidden: boolean;
   createdAt: string;
   updatedAt: string;
@@ -74,6 +70,8 @@ export type EventCreatePayload = {
   cover: string;
   venue: EventVenue;
   schedule: EventSchedule;
+  isFree: boolean;
+  currency: string | null;
   tickets: Omit<EventTicket, "sold">[];
   organizer: EventOrganizer;
   refundPolicy: string;
@@ -90,6 +88,18 @@ export type EventUpdatePayload = {
 export type EventChangeStatusPayload = {
   id: string;
   body: {
-    isHidden: boolean;
+    isHidden?: boolean;
+    isFeatured?: boolean;
   };
+};
+
+export type EventTicketsCheckoutPayload = {
+  tickets: Array<{
+    variant: string;
+    quantity: number;
+  }>;
+};
+
+export type EventTicketsCheckoutResponse = {
+  url: string;
 };

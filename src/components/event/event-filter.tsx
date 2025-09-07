@@ -1,8 +1,6 @@
 "use client";
 
 import React from "react";
-import { format } from "date-fns";
-import { CalendarIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 import {
@@ -12,16 +10,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { eventCategories } from "@/constants/event/event-categories";
 
@@ -29,7 +20,7 @@ type EventFilterState = {
   keywords: string;
   location: string;
   category: string;
-  date: Date | null;
+  // date: Date | null;
 };
 
 type EventFilterProps = {
@@ -37,7 +28,7 @@ type EventFilterProps = {
     keywords: string;
     location: string;
     category: string;
-    date: string;
+    // date: string;
   };
 };
 
@@ -47,9 +38,9 @@ export function EventFilter({ extractedSearchParams }: EventFilterProps) {
     keywords: extractedSearchParams.keywords,
     location: extractedSearchParams.location,
     category: extractedSearchParams.category,
-    date: extractedSearchParams.date.length
-      ? new Date(extractedSearchParams.date)
-      : null,
+    // date: extractedSearchParams.date.length
+    //   ? new Date(extractedSearchParams.date)
+    //   : null,
   });
 
   function handleSearchEvents() {
@@ -67,9 +58,9 @@ export function EventFilter({ extractedSearchParams }: EventFilterProps) {
       params.set("category", filters.category);
     }
 
-    if (filters.date) {
-      params.set("date", format(filters.date, "yyyy-MM-dd"));
-    }
+    // if (filters.date) {
+    //   params.set("date", format(filters.date, "yyyy-MM-dd"));
+    // }
 
     router.push(`/events/search?${params.toString()}`);
   }
@@ -79,7 +70,7 @@ export function EventFilter({ extractedSearchParams }: EventFilterProps) {
       keywords: "",
       location: "",
       category: "",
-      date: null,
+      // date: null,
     });
     router.push("/events/search");
   }
@@ -137,7 +128,7 @@ export function EventFilter({ extractedSearchParams }: EventFilterProps) {
             </Select>
           </div>
 
-          <div className="space-y-2">
+          {/* <div className="space-y-2">
             <Label>Date</Label>
             <Popover>
               <PopoverTrigger asChild>
@@ -169,7 +160,7 @@ export function EventFilter({ extractedSearchParams }: EventFilterProps) {
                 />
               </PopoverContent>
             </Popover>
-          </div>
+          </div> */}
         </div>
       </CardContent>
 

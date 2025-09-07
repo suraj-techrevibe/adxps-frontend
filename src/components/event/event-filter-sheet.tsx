@@ -3,7 +3,7 @@
 import React from "react";
 import { format } from "date-fns";
 import { useRouter } from "next/navigation";
-import { CalendarIcon, SlidersHorizontalIcon } from "lucide-react";
+import { SlidersHorizontalIcon } from "lucide-react";
 
 import {
   Sheet,
@@ -20,23 +20,16 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@/components/ui/popover";
-import { cn } from "@/lib/utils";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { Calendar } from "@/components/ui/calendar";
 import { eventCategories } from "@/constants/event/event-categories";
 
 type EventFilterState = {
   keywords: string;
   location: string;
   category: string;
-  date: Date | null;
+  // date: Date | null;
 };
 
 type EventFilterSheetProps = {
@@ -44,7 +37,7 @@ type EventFilterSheetProps = {
     keywords: string;
     location: string;
     category: string;
-    date: string;
+    // date: string;
   };
 };
 
@@ -56,9 +49,9 @@ export function EventFilterSheet({
     keywords: extractedSearchParams.keywords,
     location: extractedSearchParams.location,
     category: extractedSearchParams.category,
-    date: extractedSearchParams.date.length
-      ? new Date(extractedSearchParams.date)
-      : null,
+    // date: extractedSearchParams.date.length
+    //   ? new Date(extractedSearchParams.date)
+    //   : null,
   });
 
   function handleSearchEvents() {
@@ -76,9 +69,9 @@ export function EventFilterSheet({
       params.set("category", filters.category);
     }
 
-    if (filters.date) {
-      params.set("date", format(filters.date, "yyyy-MM-dd"));
-    }
+    // if (filters.date) {
+    //   params.set("date", format(filters.date, "yyyy-MM-dd"));
+    // }
 
     router.push(`/events/search?${params.toString()}`);
   }
@@ -88,7 +81,7 @@ export function EventFilterSheet({
       keywords: "",
       location: "",
       category: "",
-      date: null,
+      // date: null,
     });
     router.push("/events/search");
   }
@@ -153,7 +146,7 @@ export function EventFilterSheet({
             </Select>
           </div>
 
-          <div className="space-y-2">
+          {/* <div className="space-y-2">
             <Label>Date</Label>
             <Popover>
               <PopoverTrigger asChild>
@@ -185,7 +178,7 @@ export function EventFilterSheet({
                 />
               </PopoverContent>
             </Popover>
-          </div>
+          </div> */}
         </div>
 
         <SheetFooter>

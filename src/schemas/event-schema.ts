@@ -312,13 +312,13 @@ export const eventFormSchema = z
         }
       });
 
-      if (values?.refundPolicy?.length! === 0) {
+      if (values.refundPolicy && values.refundPolicy.length === 0) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           message: "Please enter refund policy.",
           path: ["refundPolicy"],
         });
-      } else if (values?.refundPolicy?.length! < 25) {
+      } else if (values.refundPolicy && values.refundPolicy.length < 25) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           message: "Refund policy must be at least 25 characters long.",
@@ -326,7 +326,7 @@ export const eventFormSchema = z
         });
       }
 
-      if (values?.isTransferable?.length === 0) {
+      if (values.isTransferable && values.isTransferable.length === 0) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           message: "Please select an option.",

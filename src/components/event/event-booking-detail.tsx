@@ -1,10 +1,10 @@
 "use client";
 
 import React from "react";
+import { format } from "date-fns";
 import { useParams } from "next/navigation";
+import { CheckIcon, CopyIcon } from "lucide-react";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useGetEventBookingByIdQuery } from "@/store/api/eventApi";
 import {
   Table,
   TableBody,
@@ -15,9 +15,9 @@ import {
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
 import { formatToTitleCase } from "@/lib/string-utils";
-import { format } from "date-fns";
-import { CheckCircleIcon, CheckIcon, CopyIcon } from "lucide-react";
 import { getCurrencySymbol } from "@/lib/currency-utils";
+import { useGetEventBookingByIdQuery } from "@/store/api/eventApi";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 
 export function EventBookingDetail() {
   const params = useParams<{ eventBookingId: string }>();

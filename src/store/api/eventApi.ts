@@ -1,4 +1,5 @@
 import {
+  EventBooking,
   EventChangeStatusPayload,
   EventCreatePayload,
   EventInfo,
@@ -39,7 +40,10 @@ const remitApi = apiSlice.injectEndpoints({
         method: "POST",
         body: payload,
       }),
-      invalidatesTags: [{ type: "Events", id: "PARTIAL-LIST" }],
+      invalidatesTags: [
+        { type: "Events", id: "PARTIAL-LIST" },
+        { type: "PublicEvents", id: "PARTIAL-LIST" },
+      ],
     }),
 
     updateEvent: builder.mutation<EventInfo, EventUpdatePayload>({
@@ -51,6 +55,8 @@ const remitApi = apiSlice.injectEndpoints({
       invalidatesTags: (response) => [
         { type: "Events", id: response?.id },
         { type: "Events", id: "PARTIAL-LIST" },
+        { type: "PublicEvents", id: response?.slug },
+        { type: "PublicEvents", id: "PARTIAL-LIST" },
       ],
     }),
 
@@ -63,6 +69,8 @@ const remitApi = apiSlice.injectEndpoints({
       invalidatesTags: (response) => [
         { type: "Events", id: response?.id },
         { type: "Events", id: "PARTIAL-LIST" },
+        { type: "PublicEvents", id: response?.slug },
+        { type: "PublicEvents", id: "PARTIAL-LIST" },
       ],
     }),
 
@@ -74,15 +82,42 @@ const remitApi = apiSlice.injectEndpoints({
         providesTags: (response) =>
           response
             ? [
-                ...response.results.map(({ id }) => ({
+                ...response.results.map(({ slug }) => ({
                   type: "PublicEvents" as const,
-                  id,
+                  id: slug,
                 })),
                 { type: "PublicEvents", id: "PARTIAL-LIST" },
               ]
             : [{ type: "PublicEvents", id: "PARTIAL-LIST" }],
       }
     ),
+
+    getEventBookings: builder.query<
+      PaginatedResponse<EventBooking>,
+      string | void
+    >({
+      query: (payload) => ({
+        url: payload ? `/events/bookings?${payload}` : `/events/bookings`,
+      }),
+      providesTags: (response) =>
+        response
+          ? [
+              ...response.results.map(({ id }) => ({
+                type: "EventBookings" as const,
+                id,
+              })),
+              { type: "EventBookings", id: "PARTIAL-LIST" },
+            ]
+          : [{ type: "EventBookings", id: "PARTIAL-LIST" }],
+    }),
+
+    getEventBookingById: builder.query<EventBooking, string>({
+      query: (id) => `/events/bookings/${id}`,
+      providesTags: (response) => [
+        { type: "EventBookings", id: response?.id },
+        { type: "EventBookings", id: "PARTIAL-LIST" },
+      ],
+    }),
   }),
 });
 
@@ -96,4 +131,8 @@ export const {
   useChangeEventStatusMutation,
   useGetPublicEventsQuery,
   useLazyGetPublicEventsQuery,
+  useGetEventBookingsQuery,
+  useLazyGetEventBookingsQuery,
+  useGetEventBookingByIdQuery,
+  useLazyGetEventBookingByIdQuery,
 } = remitApi;

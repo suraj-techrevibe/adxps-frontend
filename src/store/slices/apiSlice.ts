@@ -86,6 +86,7 @@ export const apiSlice = createApi({
     "RemitCurrencies",
     "Events",
     "PublicEvents",
+    "EventBookings",
   ],
   endpoints: () => ({}),
 });

@@ -32,9 +32,12 @@ export function EventTicketPurchaseCard({
   eventInfo,
 }: EventTicketPurchaseCardProps) {
   const [isBuying, setIsBuying] = React.useState<boolean>(false);
-  const [bookedTickets, setBookedTickets] = React.useState<
-    Record<string, number>
-  >({});
+  const [bookedTickets, setBookedTickets] = React.useState(
+    eventInfo.tickets.reduce((acc, ticket) => {
+      acc[ticket.variant] = 0;
+      return acc;
+    }, {} as Record<string, number>)
+  );
 
   const totalAmount = React.useMemo(() => {
     return Object.entries(bookedTickets).reduce(
@@ -107,8 +110,8 @@ export function EventTicketPurchaseCard({
         tickets: parsedBookedTickets,
       });
       window.location.href = res.url;
-    } catch {
-      toast.error("Failed to buy tickets");
+    } catch (error: any) {
+      toast.error(error?.message ?? "Failed to buy tickets");
     } finally {
       setIsBuying(false);
     }
@@ -122,6 +125,8 @@ export function EventTicketPurchaseCard({
 
       <CardContent className="space-y-4">
         {eventInfo.tickets.map((ticket, index) => {
+          const remainingTickets = ticket.total - ticket.sold;
+
           return (
             <div key={index} className="border p-4 rounded-lg space-y-2">
               <div className="flex justify-between gap-2 items-start">
@@ -137,7 +142,7 @@ export function EventTicketPurchaseCard({
 
                 <Badge variant="outline" className="rounded-full">
                   <TicketIcon />
-                  {ticket.total - ticket.sold}
+                  {remainingTickets}
                 </Badge>
               </div>
 
@@ -165,7 +170,10 @@ export function EventTicketPurchaseCard({
                   <Button
                     size="icon"
                     variant="outline"
-                    disabled={totalTickets >= 10}
+                    disabled={
+                      totalTickets >= 10 ||
+                      bookedTickets[ticket.variant] >= remainingTickets
+                    }
                     onClick={() => handleUpdateQuantity("add", ticket.variant)}
                   >
                     <PlusIcon />

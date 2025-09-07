@@ -1,4 +1,5 @@
 import {
+  AlertCircleIcon,
   CalendarCheckIcon,
   CalendarXIcon,
   DoorOpenIcon,
@@ -6,13 +7,14 @@ import {
 } from "lucide-react";
 import React from "react";
 import Image from "next/image";
+import { isBefore } from "date-fns";
 import { formatInTimeZone } from "date-fns-tz";
 
 import { EventInfo } from "@/types/event";
 import { Badge } from "@/components/ui/badge";
 import { getInitials } from "@/lib/string-utils";
 import { getTzAbbreviation } from "@/lib/date-utils";
-import { Alert, AlertDescription } from "@/components/ui/alert";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { EventTicketPurchaseCard } from "@/components/event/event-ticket-purchase-card";
 import { EventTicketRegistrationCard } from "@/components/event/event-ticket-registration-card";
@@ -20,9 +22,21 @@ import { EventTicketRegistrationCard } from "@/components/event/event-ticket-reg
 type EventDetailViewProps = { eventInfo: EventInfo };
 
 export function EventDetailView({ eventInfo }: EventDetailViewProps) {
+  const isSaleClosed = isBefore(new Date(eventInfo.schedule.end), new Date());
+
   return (
     <section className="w-full max-w-[80rem] mx-auto py-12 px-6 relative">
-      <div className="space-y-6">
+      {isSaleClosed && (
+        <Alert
+          variant="destructive"
+          className="flex justify-center border-destructive"
+        >
+          <AlertCircleIcon />
+          <AlertTitle>Sales for this event are now closed.</AlertTitle>
+        </Alert>
+      )}
+
+      <div className="space-y-6 mt-3">
         <div className="relative bg-gray-100 backdrop-blur-md rounded-2xl max-h-[440px] flex justify-center">
           <Image
             unoptimized={true}
@@ -192,10 +206,14 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
             </div>
           </div>
 
-          {eventInfo.isFree ? (
-            <EventTicketRegistrationCard />
-          ) : (
-            <EventTicketPurchaseCard eventInfo={eventInfo} />
+          {!isSaleClosed && (
+            <>
+              {eventInfo.isFree ? (
+                <EventTicketRegistrationCard />
+              ) : (
+                <EventTicketPurchaseCard eventInfo={eventInfo} />
+              )}
+            </>
           )}
         </div>
       </div>

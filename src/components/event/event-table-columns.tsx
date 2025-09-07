@@ -1,5 +1,6 @@
 "use client";
 
+import { PinIcon } from "lucide-react";
 import { formatInTimeZone } from "date-fns-tz";
 import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
 
@@ -15,7 +16,6 @@ import { formatToTitleCase } from "@/lib/string-utils";
 import { eventColumnHeaderrMaps } from "@/constants/event/event-column-headers";
 import { DataTableColumnHeader } from "@/components/ui/data-table-column-header";
 import { EventTableRowActions } from "@/components/event/event-table-row-actions";
-import { PinIcon } from "lucide-react";
 
 const columnHelper = createColumnHelper<EventInfo>();
 
@@ -84,7 +84,7 @@ export const eventTableColumns: ColumnDef<EventInfo, any>[] = [
       return <span className="truncate">{venue.name}</span>;
     },
     enableSorting: false,
-    enableHiding: false,
+    enableHiding: true,
   }),
 
   columnHelper.accessor("schedule", {
@@ -109,7 +109,7 @@ export const eventTableColumns: ColumnDef<EventInfo, any>[] = [
       );
     },
     enableSorting: false,
-    enableHiding: false,
+    enableHiding: true,
   }),
 
   columnHelper.accessor("organizer", {
@@ -125,7 +125,7 @@ export const eventTableColumns: ColumnDef<EventInfo, any>[] = [
       );
     },
     enableSorting: false,
-    enableHiding: false,
+    enableHiding: true,
   }),
 
   columnHelper.accessor("isFeatured", {
@@ -143,7 +143,7 @@ export const eventTableColumns: ColumnDef<EventInfo, any>[] = [
       );
     },
     enableSorting: false,
-    enableHiding: false,
+    enableHiding: true,
   }),
 
   columnHelper.accessor("isHidden", {
@@ -157,7 +157,7 @@ export const eventTableColumns: ColumnDef<EventInfo, any>[] = [
       return <span>{info.getValue<boolean>() ? "Archived" : "Published"}</span>;
     },
     enableSorting: false,
-    enableHiding: false,
+    enableHiding: true,
   }),
 
   columnHelper.display({

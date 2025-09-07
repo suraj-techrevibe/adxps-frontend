@@ -1,3 +1,5 @@
+import { PaymentStatusEnum } from "@/types/payment";
+
 export enum EventCategoryEnum {
   Music = "Music",
   Sports = "Sports",
@@ -102,4 +104,41 @@ export type EventTicketsCheckoutPayload = {
 
 export type EventTicketsCheckoutResponse = {
   url: string;
+};
+
+export enum EventBookingTicketStatusEnum {
+  VALID = "VALID",
+  USED = "USED",
+  REFUNDED = "REFUNDED",
+  CANCELLED = "CANCELLED",
+}
+
+export type EventBookingTicket = {
+  id: string;
+  variant: string;
+  price: number;
+  status: EventBookingTicketStatusEnum;
+};
+
+export type EventBooking = {
+  id: string;
+  referenceNumber: string;
+  eventId: string;
+  customer: {
+    name: string;
+    email: string;
+    phone: string;
+  };
+  currency: string;
+  totalAmount: number;
+  tickets: EventBookingTicket[];
+  payment: {
+    method: string;
+    status: PaymentStatusEnum;
+  };
+  sessionId: string;
+  paymentIntentId: string;
+  expiredAt: string;
+  createdAt: string;
+  updatedAt: string;
 };

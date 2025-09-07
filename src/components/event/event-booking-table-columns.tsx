@@ -1,0 +1,134 @@
+"use client";
+
+import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
+
+import { EventBooking } from "@/types/event";
+import { Badge } from "@/components/ui/badge";
+import { formatToTitleCase } from "@/lib/string-utils";
+import { EventBookingTableRowActions } from "./event-booking-table-row-actions";
+import { DataTableColumnHeader } from "@/components/ui/data-table-column-header";
+import { eventBookingColumnHeaderrMaps } from "@/constants/event/event-booking-column-headers";
+
+const columnHelper = createColumnHelper<EventBooking>();
+
+export const eventBookingTableColumns: ColumnDef<EventBooking, any>[] = [
+  columnHelper.accessor("id", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={eventBookingColumnHeaderrMaps}
+      />
+    ),
+    cell: (info) => {
+      const { pageIndex, pageSize } = info.table.getState().pagination;
+      const rowIndex = pageIndex * pageSize + info.row.index + 1;
+
+      return (
+        <div className="max-w-14">{rowIndex.toString().padStart(2, "0")}</div>
+      );
+    },
+    enableSorting: false,
+    enableHiding: false,
+  }),
+
+  columnHelper.accessor("referenceNumber", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={eventBookingColumnHeaderrMaps}
+      />
+    ),
+    cell: (info) => {
+      return <span className="truncate">#{info.getValue<string>()}</span>;
+    },
+    enableSorting: false,
+    enableHiding: false,
+  }),
+
+  columnHelper.accessor("customer", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={eventBookingColumnHeaderrMaps}
+      />
+    ),
+    cell: (info) => {
+      return <span className="truncate">{info.getValue().email}</span>;
+    },
+    enableSorting: false,
+    enableHiding: false,
+  }),
+
+  columnHelper.accessor("tickets", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={eventBookingColumnHeaderrMaps}
+      />
+    ),
+    cell: (info) => {
+      return <span className="truncate">{info.getValue().length}</span>;
+    },
+    enableSorting: false,
+    enableHiding: false,
+  }),
+
+  columnHelper.accessor("totalAmount", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={eventBookingColumnHeaderrMaps}
+      />
+    ),
+    cell: (info) => {
+      return <span className="truncate">{info.getValue()}</span>;
+    },
+    enableSorting: false,
+    enableHiding: false,
+  }),
+
+  columnHelper.accessor("payment.method", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={eventBookingColumnHeaderrMaps}
+      />
+    ),
+    cell: (info) => {
+      return (
+        <span className="truncate">{formatToTitleCase(info.getValue())}</span>
+      );
+    },
+    enableSorting: false,
+    enableHiding: false,
+  }),
+
+  columnHelper.accessor("payment.status", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={eventBookingColumnHeaderrMaps}
+      />
+    ),
+    cell: (info) => {
+      return (
+        <span className="truncate">
+          <Badge variant="secondary" className="capitalize">
+            {formatToTitleCase(info.getValue())}
+          </Badge>
+        </span>
+      );
+    },
+    enableSorting: false,
+    enableHiding: false,
+  }),
+
+  columnHelper.display({
+    id: "actions",
+    cell: (info) => {
+      return <EventBookingTableRowActions row={info.row} />;
+    },
+    enableSorting: false,
+    enableHiding: false,
+  }),
+];

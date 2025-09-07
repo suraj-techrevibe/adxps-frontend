@@ -3,6 +3,7 @@ import {
   CoinsIcon,
   LayoutGridIcon,
   PlaneIcon,
+  TicketsIcon,
   UsersIcon,
 } from "lucide-react";
 
@@ -31,6 +32,12 @@ export const adminNavLinks = [
     title: "Event",
     url: "/admin/events",
     icon: CalendarCogIcon,
+    roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+  },
+  {
+    title: "Event Booking",
+    url: "/admin/event-bookings",
+    icon: TicketsIcon,
     roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
   },
   {

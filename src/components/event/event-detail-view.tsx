@@ -14,7 +14,7 @@ import { EventInfo } from "@/types/event";
 import { Badge } from "@/components/ui/badge";
 import { getInitials } from "@/lib/string-utils";
 import { getTzAbbreviation } from "@/lib/date-utils";
-import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Alert, AlertTitle } from "@/components/ui/alert";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { EventTicketPurchaseCard } from "@/components/event/event-ticket-purchase-card";
 import { EventTicketRegistrationCard } from "@/components/event/event-ticket-registration-card";

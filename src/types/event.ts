@@ -35,6 +35,7 @@ export type EventTicket = {
   price: number;
   total: number;
   sold: number;
+  bookingFee: number;
 };
 
 export type EventGuest = {
@@ -138,6 +139,7 @@ export type EventBooking = {
   };
   currency: string;
   totalAmount: number;
+  totalBookingFee: number;
   tickets: EventBookingTicket[];
   payment: {
     method: string;

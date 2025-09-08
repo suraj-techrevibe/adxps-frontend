@@ -270,6 +270,16 @@ export function EventBookingDetail() {
 
             <div>
               <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+                Total Booking Fee
+              </p>
+              <p className="text-sm font-semibold">
+                {getCurrencySymbol(eventBookingInfo.currency)}
+                {eventBookingInfo.totalBookingFee}
+              </p>
+            </div>
+
+            <div>
+              <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
                 Payment Method
               </p>
               <p className="text-sm font-semibold">

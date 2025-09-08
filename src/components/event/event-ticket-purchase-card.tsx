@@ -23,6 +23,7 @@ import { Button } from "@/components/ui/button";
 import { getCurrencySymbol } from "@/lib/currency-utils";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { checkoutEventTickets } from "@/services/event-service";
+import { roundToDecimal } from "@/lib/math-utils";
 
 type EventTicketPurchaseCardProps = {
   eventInfo: EventInfo;
@@ -197,7 +198,7 @@ export function EventTicketPurchaseCard({
 
             <h5 className="text-2xl font-extrabold">
               {eventInfo.currency ? getCurrencySymbol(eventInfo.currency) : ""}
-              {totalAmount}
+              {roundToDecimal(totalAmount, 2)}
             </h5>
           </div>
         )}

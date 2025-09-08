@@ -235,6 +235,21 @@ export const eventFormSchema = z
           })
           .refine((value) => Number(value) > 0, {
             message: "Ticket count must be greater than 0.",
+          })
+          .refine((value) => Number.isInteger(Number(value)), {
+            message: "Ticket count must be an whole number.",
+          }),
+        bookingFee: z
+          .string()
+          .trim()
+          .nonempty({
+            message: "Please enter ticket booking fee.",
+          })
+          .refine((value) => !isNaN(Number(value)), {
+            message: "Ticket booking fee must be number.",
+          })
+          .refine((value) => Number(value) >= 0, {
+            message: "Ticket booking fee must not be less than 0.",
           }),
       })
     ),
@@ -281,7 +296,26 @@ export const eventFormSchema = z
         }),
     }),
     refundPolicy: z.string().trim().optional(),
-    minimumAge: z.string().trim().optional(),
+    minimumAge: z
+      .string()
+      .trim()
+      .optional()
+      .refine(
+        (value) => {
+          if (value === undefined) {
+            return true;
+          }
+
+          if (value.length === 0) {
+            return true;
+          }
+
+          return Number.isInteger(Number(value));
+        },
+        {
+          message: "Minimum age must be an whole number.",
+        }
+      ),
     isTransferable: z.string().optional(),
     tags: z.array(
       z.string().trim().nonempty({

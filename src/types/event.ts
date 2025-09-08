@@ -37,6 +37,11 @@ export type EventTicket = {
   sold: number;
 };
 
+export type EventGuest = {
+  name: string;
+  title: string;
+};
+
 export type EventOrganizer = {
   name: string;
   email: string;
@@ -47,13 +52,14 @@ export type EventInfo = {
   slug: string;
   title: string;
   description: string;
-  category: EventCategoryEnum;
+  categories: EventCategoryEnum[];
   cover: string;
   venue: EventVenue;
   schedule: EventSchedule;
   isFree: boolean;
   currency: string | null;
   tickets: EventTicket[];
+  guests: EventGuest[];
   organizer: EventOrganizer;
   refundPolicy: string | null;
   minimumAge: number | null;
@@ -68,13 +74,14 @@ export type EventInfo = {
 export type EventCreatePayload = {
   title: string;
   description: string;
-  category: string;
+  categories: string[];
   cover: string;
   venue: EventVenue;
   schedule: EventSchedule;
   isFree: boolean;
   currency: string | null;
   tickets: Omit<EventTicket, "sold">[];
+  guests: EventGuest[];
   organizer: EventOrganizer;
   refundPolicy: string | null;
   minimumAge?: number;

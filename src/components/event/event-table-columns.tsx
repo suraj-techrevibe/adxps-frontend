@@ -53,7 +53,7 @@ export const eventTableColumns: ColumnDef<EventInfo, any>[] = [
     enableHiding: false,
   }),
 
-  columnHelper.accessor("category", {
+  columnHelper.accessor("categories", {
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
@@ -62,9 +62,15 @@ export const eventTableColumns: ColumnDef<EventInfo, any>[] = [
     ),
     cell: (info) => {
       return (
-        <Badge variant="secondary">
-          {formatToTitleCase(info.getValue<string>())}
-        </Badge>
+        <div className="flex gap-2 flex-wrap">
+          {info.getValue<string[]>().map((category) => {
+            return (
+              <Badge key={category} variant="secondary">
+                {formatToTitleCase(category)}
+              </Badge>
+            );
+          })}
+        </div>
       );
     },
     enableSorting: false,

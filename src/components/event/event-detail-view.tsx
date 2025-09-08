@@ -37,7 +37,7 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
       )}
 
       <div className="space-y-6 mt-3">
-        <div className="relative bg-gray-100 backdrop-blur-md rounded-2xl max-h-[440px] flex justify-center">
+        <div className="relative bg-zinc-200 dark:bg-zinc-800 backdrop-blur-md rounded-2xl max-h-[440px] flex justify-center">
           <Image
             unoptimized={true}
             src={eventInfo.cover}
@@ -51,7 +51,11 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2 space-y-8">
             <div className="space-y-2">
-              <Badge>{eventInfo.category}</Badge>
+              <div className="flex items-center gap-2 flex-wrap">
+                {eventInfo.categories.map((category) => {
+                  return <Badge key={category}>{category}</Badge>;
+                })}
+              </div>
               <h1 className="text-4xl font-extrabold">{eventInfo.title}</h1>
               <p className="text-muted-foreground">{eventInfo.description}</p>
             </div>
@@ -59,54 +63,56 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
             <div className="space-y-3">
               <h4 className="text-xl font-bold">Event Schedule</h4>
 
-              <div className="space-y-4">
-                <div className="flex flex-col md:flex-row gap-3 md:gap-12 md:items-center">
-                  <div className="flex gap-2.5 items-center">
-                    <div className="size-10 bg-primary rounded-lg flex justify-center items-center">
-                      <CalendarCheckIcon className="size-5 text-white" />
-                    </div>
-                    <div>
-                      <p className="text-base font-medium">Start date</p>
-                      <p className="text-sm text-muted-foreground">
-                        {formatInTimeZone(
-                          eventInfo.schedule.start,
-                          eventInfo.schedule.timezone,
-                          "EEE, dd MMM yyyy, hh:mm aa"
-                        )}
-                        &nbsp;({getTzAbbreviation(eventInfo.schedule.timezone)})
-                      </p>
-                    </div>
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-2">
+                <div className="flex gap-2.5 items-center">
+                  <div className="size-10 bg-primary rounded-lg flex justify-center items-center">
+                    <CalendarCheckIcon className="size-5 text-background" />
                   </div>
-
-                  <div className="flex gap-2.5 items-center">
-                    <div className="size-10 bg-primary rounded-lg flex justify-center items-center">
-                      <CalendarXIcon className="size-5 text-white" />
-                    </div>
-                    <div>
-                      <p className="text-base font-medium">End date</p>
-                      <p className="text-sm text-muted-foreground">
-                        {formatInTimeZone(
-                          eventInfo.schedule.end,
-                          eventInfo.schedule.timezone,
-                          "EEE, dd MMM yyyy, hh:mm aa"
-                        )}
-                        &nbsp;({getTzAbbreviation(eventInfo.schedule.timezone)})
-                      </p>
-                    </div>
+                  <div>
+                    <p className="text-sm font-medium">Start date</p>
+                    <p className="text-sm text-muted-foreground">
+                      {formatInTimeZone(
+                        eventInfo.schedule.start,
+                        eventInfo.schedule.timezone,
+                        "EEE, dd MMM yyyy, hh:mm aa"
+                      )}
+                      &nbsp;({getTzAbbreviation(eventInfo.schedule.timezone)})
+                    </p>
                   </div>
                 </div>
 
-                <Alert>
-                  <DoorOpenIcon className="text-muted-foreground!" />
-                  <AlertDescription>
-                    Entry opens at&nbsp;
-                    {formatInTimeZone(
-                      eventInfo.schedule.entry,
-                      eventInfo.schedule.timezone,
-                      "hh:mm aa"
-                    )}
-                  </AlertDescription>
-                </Alert>
+                <div className="flex gap-2.5 items-center">
+                  <div className="size-10 bg-primary rounded-lg flex justify-center items-center">
+                    <CalendarXIcon className="size-5 text-background" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium">End date</p>
+                    <p className="text-sm text-muted-foreground">
+                      {formatInTimeZone(
+                        eventInfo.schedule.end,
+                        eventInfo.schedule.timezone,
+                        "EEE, dd MMM yyyy, hh:mm aa"
+                      )}
+                      &nbsp;({getTzAbbreviation(eventInfo.schedule.timezone)})
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex gap-2.5 items-center">
+                  <div className="size-10 bg-primary rounded-lg flex justify-center items-center">
+                    <DoorOpenIcon className="size-5 text-background" />
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium">Entry time</p>
+                    <p className="text-sm text-muted-foreground">
+                      {formatInTimeZone(
+                        eventInfo.schedule.entry,
+                        eventInfo.schedule.timezone,
+                        "hh:mm aa"
+                      )}
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -115,7 +121,7 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
 
               <div className="flex gap-2.5 items-center">
                 <div className="size-10 bg-primary rounded-lg flex justify-center items-center">
-                  <MapPinIcon className="size-5 text-white" />
+                  <MapPinIcon className="size-5 text-background" />
                 </div>
 
                 <div>
@@ -184,6 +190,35 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
             </div>
 
             <div className="space-y-3">
+              <h4 className="text-lg font-bold">Guests</h4>
+
+              <div className="flex flex-col sm:flex-row gap-2 flex-wrap">
+                {eventInfo.guests.map((guest, idx) => {
+                  return (
+                    <div
+                      key={idx}
+                      className="flex gap-2.5 items-center border p-6 rounded-xl shadow-xs sm:w-fit"
+                    >
+                      <Avatar className="border shadow-xs size-10">
+                        <AvatarImage src="" alt="cover" />
+                        <AvatarFallback className="text-sm font-bold">
+                          {getInitials(guest.name)}
+                        </AvatarFallback>
+                      </Avatar>
+
+                      <div>
+                        <p className="text-base font-semibold">{guest.name}</p>
+                        <p className="text-xs text-muted-foreground">
+                          {guest.title}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+
+            <div className="space-y-3">
               <h4 className="text-lg font-bold">Organized By</h4>
 
               <div className="flex gap-2.5 items-center border p-6 rounded-xl shadow-xs sm:w-fit">
@@ -198,8 +233,8 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
                   <p className="text-base font-semibold">
                     {eventInfo.organizer.name}
                   </p>
-                  <p className="text-sm text-muted-foreground">
-                    {eventInfo.organizer.email ?? "-"}
+                  <p className="text-xs text-muted-foreground">
+                    {eventInfo.organizer.email}
                   </p>
                 </div>
               </div>

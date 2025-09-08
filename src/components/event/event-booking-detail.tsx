@@ -14,6 +14,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { formatToTitleCase } from "@/lib/string-utils";
 import { getCurrencySymbol } from "@/lib/currency-utils";
 import { useGetEventBookingByIdQuery } from "@/store/api/eventApi";
@@ -57,24 +58,26 @@ export function EventBookingDetail() {
                 Reference Number
               </label>
               <div className="flex items-center space-x-2">
-                <span className="text-xs font-mono text-gray-900 bg-gray-100 px-3 py-2 rounded-lg flex-1">
+                <span className="text-xs font-mono border px-3 py-2 rounded-lg flex-1">
                   {eventBookingInfo.referenceNumber}
                 </span>
-                <button
+                <Button
+                  size="icon"
+                  variant="ghost"
                   onClick={() =>
                     copyToClipboard(
                       eventBookingInfo.referenceNumber,
                       "reference-number"
                     )
                   }
-                  className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                  className="rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-700"
                 >
                   {copiedField === "reference-number" ? (
                     <CheckIcon className="size-4 text-muted-foreground" />
                   ) : (
                     <CopyIcon className="size-4 text-muted-foreground" />
                   )}
-                </button>
+                </Button>
               </div>
             </div>
 
@@ -83,21 +86,23 @@ export function EventBookingDetail() {
                 Event ID
               </label>
               <div className="flex items-center space-x-2">
-                <span className="text-xs font-mono text-gray-900 bg-gray-100 px-3 py-2 rounded-lg flex-1">
+                <span className="text-xs font-mono border px-3 py-2 rounded-lg flex-1">
                   {eventBookingInfo.eventId}
                 </span>
-                <button
+                <Button
+                  size="icon"
+                  variant="ghost"
                   onClick={() =>
                     copyToClipboard(eventBookingInfo.eventId, "event-id")
                   }
-                  className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                  className="rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-700"
                 >
                   {copiedField === "event-id" ? (
                     <CheckIcon className="size-4 text-muted-foreground" />
                   ) : (
                     <CopyIcon className="size-4 text-muted-foreground" />
                   )}
-                </button>
+                </Button>
               </div>
             </div>
 
@@ -106,24 +111,26 @@ export function EventBookingDetail() {
                 Session ID
               </label>
               <div className="flex items-center space-x-2">
-                <span className="text-xs font-mono text-gray-900 bg-gray-100 px-3 py-2 rounded-lg flex-1 truncate">
+                <span className="text-xs font-mono border px-3 py-2 rounded-lg flex-1 truncate">
                   {eventBookingInfo.sessionId}
                 </span>
-                <button
+                <Button
+                  size="icon"
+                  variant="ghost"
                   onClick={() =>
                     copyToClipboard(
                       eventBookingInfo.sessionId,
                       "stripe-session"
                     )
                   }
-                  className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                  className="rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-700"
                 >
                   {copiedField === "stripe-session" ? (
                     <CheckIcon className="size-4 text-muted-foreground" />
                   ) : (
                     <CopyIcon className="size-4 text-muted-foreground" />
                   )}
-                </button>
+                </Button>
               </div>
             </div>
 
@@ -132,24 +139,26 @@ export function EventBookingDetail() {
                 Payment Intent ID
               </label>
               <div className="flex items-center space-x-2">
-                <span className="text-xs font-mono text-gray-900 bg-gray-100 px-3 py-2 rounded-lg flex-1 truncate">
+                <span className="text-xs font-mono border px-3 py-2 rounded-lg flex-1 truncate">
                   {eventBookingInfo.paymentIntentId}
                 </span>
-                <button
+                <Button
+                  size="icon"
+                  variant="ghost"
                   onClick={() =>
                     copyToClipboard(
                       eventBookingInfo.paymentIntentId,
                       "payment-intent"
                     )
                   }
-                  className="p-2 hover:bg-gray-100 rounded-lg transition-colors"
+                  className="rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-700"
                 >
                   {copiedField === "payment-intent" ? (
                     <CheckIcon className="size-4 text-muted-foreground" />
                   ) : (
                     <CopyIcon className="size-4 text-muted-foreground" />
                   )}
-                </button>
+                </Button>
               </div>
             </div>
 
@@ -157,7 +166,7 @@ export function EventBookingDetail() {
               <label className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">
                 Created At
               </label>
-              <p className="text-xs text-gray-900 bg-gray-100 px-3 py-2 rounded-lg">
+              <p className="text-xs border px-3 py-2 rounded-lg">
                 {format(eventBookingInfo.createdAt, "dd MMM yyyy, hh:mm aa")}
               </p>
             </div>
@@ -166,7 +175,7 @@ export function EventBookingDetail() {
               <label className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">
                 Expires At
               </label>
-              <p className="text-xs text-gray-900 bg-gray-100 px-3 py-2 rounded-lg">
+              <p className="text-xs border px-3 py-2 rounded-lg">
                 {format(eventBookingInfo.expiredAt, "dd MMM yyyy, hh:mm aa")}
               </p>
             </div>

@@ -3,7 +3,7 @@ const eventColumnHeaders = {
   slug: "Slug",
   title: "Title",
   description: "Description",
-  category: "Category",
+  categories: "Category",
   cover: "Cover Image",
   venue: "Venue",
   schedule: "Scheduled At",

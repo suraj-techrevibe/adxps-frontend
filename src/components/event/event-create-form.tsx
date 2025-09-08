@@ -2,11 +2,14 @@
 
 import {
   CalendarIcon,
+  CheckIcon,
+  ChevronsUpDownIcon,
   Clock2Icon,
   Loader2Icon,
   PlusIcon,
   TicketXIcon,
   TrashIcon,
+  UserX2Icon,
 } from "lucide-react";
 import React from "react";
 import { toast } from "sonner";
@@ -36,6 +39,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@/components/ui/command";
 import {
   Popover,
   PopoverContent,
@@ -74,7 +85,7 @@ export function EventCreateForm() {
     defaultValues: {
       title: "",
       description: "",
-      category: "",
+      categories: [],
       cover: {
         files: [],
         asset: undefined,
@@ -107,6 +118,7 @@ export function EventCreateForm() {
       isFree: "",
       currency: "",
       tickets: [],
+      guests: [],
       organizer: {
         name: "",
         email: "",
@@ -124,6 +136,15 @@ export function EventCreateForm() {
     remove: removeTicket,
   } = useFieldArray({
     name: "tickets",
+    control: form.control,
+  });
+
+  const {
+    fields: guestFields,
+    append: appendGuest,
+    remove: removeGuest,
+  } = useFieldArray({
+    name: "guests",
     control: form.control,
   });
 
@@ -241,26 +262,78 @@ export function EventCreateForm() {
 
         <FormField
           control={form.control}
-          name="category"
+          name="categories"
           render={({ field }) => (
-            <FormItem>
+            <FormItem className="flex flex-col">
               <FormLabel>Category</FormLabel>
-              <Select value={field.value} onValueChange={field.onChange}>
-                <FormControl>
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select an option" />
-                  </SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                  {eventCategories.map((category) => {
-                    return (
-                      <SelectItem key={category.value} value={category.value}>
-                        {category.value}
-                      </SelectItem>
-                    );
-                  })}
-                </SelectContent>
-              </Select>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <FormControl>
+                    <Button
+                      variant="outline"
+                      role="combobox"
+                      className={cn(
+                        "w-full justify-between hover:bg-transparent hover:text-foreground",
+                        !field.value.length &&
+                          "text-muted-foreground hover:text-muted-foreground"
+                      )}
+                    >
+                      {field.value.length > 0 ? (
+                        <p className="truncate">{field.value.join(", ")}</p>
+                      ) : (
+                        "Select category"
+                      )}
+                      <ChevronsUpDownIcon className="opacity-50" />
+                    </Button>
+                  </FormControl>
+                </PopoverTrigger>
+                <PopoverContent align="start" className="p-0">
+                  <Command>
+                    <CommandInput
+                      placeholder="Search category..."
+                      className="h-9"
+                    />
+                    <CommandList>
+                      <CommandEmpty>No category found.</CommandEmpty>
+                      <CommandGroup>
+                        {eventCategories.map((option) => {
+                          const isSelected = field.value.includes(option.value);
+                          return (
+                            <CommandItem
+                              value={option.label}
+                              key={option.value}
+                              onSelect={() => {
+                                if (isSelected) {
+                                  field.onChange(
+                                    field.value.filter(
+                                      (c) => c !== option.value
+                                    )
+                                  );
+                                } else {
+                                  field.onChange([
+                                    ...field.value,
+                                    option.value,
+                                  ]);
+                                }
+                              }}
+                            >
+                              {option.value}
+                              <CheckIcon
+                                className={cn(
+                                  "ml-auto",
+                                  field.value.includes(option.value)
+                                    ? "opacity-100"
+                                    : "opacity-0"
+                                )}
+                              />
+                            </CommandItem>
+                          );
+                        })}
+                      </CommandGroup>
+                    </CommandList>
+                  </Command>
+                </PopoverContent>
+              </Popover>
               <FormMessage />
             </FormItem>
           )}
@@ -805,6 +878,115 @@ export function EventCreateForm() {
             )}
           </div>
         )}
+
+        <div className="flex flex-col gap-2 col-span-1 sm:col-span-2">
+          <Card
+            className={cn(
+              "py-4 gap-2 shadow-xs",
+              !!form.formState.errors.guests && "border-destructive"
+            )}
+          >
+            <CardHeader className="px-4">
+              <CardTitle>Guests</CardTitle>
+              <CardAction>
+                <Button
+                  type="button"
+                  size="sm"
+                  variant="outline"
+                  onClick={() =>
+                    appendGuest({
+                      name: "",
+                      title: "",
+                    })
+                  }
+                >
+                  <PlusIcon />
+                  Add Guest
+                </Button>
+              </CardAction>
+            </CardHeader>
+            <CardContent className="px-4">
+              {form.watch("guests").length === 0 ? (
+                <div className="flex flex-col gap-2 items-center justify-center py-12">
+                  <UserX2Icon className="size-9" />
+
+                  <div className="text-center">
+                    <h3 className="font-bold text-lg">No Guests Added Yet</h3>
+                    <p className="text-sm text-muted-foreground max-w-md">
+                      Click &quot;Add Guest&quot; to include a new participant
+                      in the event.
+                    </p>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex flex-col gap-4">
+                  {guestFields.map((field, index) => {
+                    return (
+                      <div
+                        key={field.id}
+                        className="border rounded-lg p-4 space-y-2"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <p className="text-sm font-medium">
+                            Guest {index + 1}
+                          </p>
+                          <Button
+                            type="button"
+                            size="icon"
+                            variant="outline"
+                            onClick={() => removeGuest(index)}
+                          >
+                            <TrashIcon />
+                          </Button>
+                        </div>
+
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                          <FormField
+                            control={form.control}
+                            name={`guests.${index}.name`}
+                            render={({ field }) => (
+                              <FormItem>
+                                <FormControl>
+                                  <Input
+                                    placeholder="Enter guest name"
+                                    {...field}
+                                  />
+                                </FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )}
+                          />
+
+                          <FormField
+                            control={form.control}
+                            name={`guests.${index}.title`}
+                            render={({ field }) => (
+                              <FormItem>
+                                <FormControl>
+                                  <Input
+                                    placeholder="Enter guest title"
+                                    {...field}
+                                  />
+                                </FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )}
+                          />
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </CardContent>
+          </Card>
+
+          {!!form.formState.errors.guests && (
+            <p className="text-destructive text-sm">
+              {form.formState.errors.guests.message}
+            </p>
+          )}
+        </div>
 
         <Card className="col-span-1 sm:col-span-2 py-4 gap-2 shadow-xs">
           <CardHeader className="px-4">

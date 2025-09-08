@@ -21,8 +21,8 @@ export const eventFormSchema = z
       .min(50, {
         message: "Description must be at least 50 characters long.",
       }),
-    category: z.string().nonempty({
-      message: "Please select an option.",
+    categories: z.array(z.string()).min(1, {
+      message: "Please select at least one option.",
     }),
     cover: z
       .object({
@@ -235,6 +235,28 @@ export const eventFormSchema = z
           })
           .refine((value) => Number(value) > 0, {
             message: "Ticket count must be greater than 0.",
+          }),
+      })
+    ),
+    guests: z.array(
+      z.object({
+        name: z
+          .string()
+          .trim()
+          .nonempty({
+            message: "Please enter guest name.",
+          })
+          .min(2, {
+            message: "Guest name must be at least 2 characters long",
+          }),
+        title: z
+          .string()
+          .trim()
+          .nonempty({
+            message: "Please enter guest title.",
+          })
+          .min(2, {
+            message: "Guest title must be at least 2 characters long",
           }),
       })
     ),

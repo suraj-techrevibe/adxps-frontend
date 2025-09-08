@@ -30,9 +30,15 @@ export function EventCard({ eventInfo }: EventCardProps) {
           </AvatarFallback>
         </Avatar>
 
-        <Badge className="absolute top-4 right-4 rounded-full">
-          {eventInfo.category}
-        </Badge>
+        <div className="absolute top-4 right-4 flex gap-2 items-center flex-wrap">
+          {eventInfo.categories.map((category) => {
+            return (
+              <Badge key={category} className="rounded-full">
+                {category}
+              </Badge>
+            );
+          })}
+        </div>
 
         <CardHeader>
           <CardTitle className="line-clamp-2">{eventInfo.title}</CardTitle>

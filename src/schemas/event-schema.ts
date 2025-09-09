@@ -211,7 +211,16 @@ export const eventFormSchema = z
           })
           .min(2, {
             message: "Ticket name must be at least 2 charcters long.",
-          }),
+          })
+          .refine(
+            (value) =>
+              !["booking", "fee"].some((word) =>
+                value.toLowerCase().includes(word)
+              ),
+            {
+              message: "Please use another name for variant.",
+            }
+          ),
         price: z
           .string()
           .trim()

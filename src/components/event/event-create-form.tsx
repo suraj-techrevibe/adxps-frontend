@@ -862,7 +862,7 @@ function EventTicketsFormCard() {
                             <FormControl>
                               <Input
                                 type="number"
-                                placeholder="Enter price"
+                                placeholder="Enter ticket price"
                                 {...field}
                               />
                             </FormControl>
@@ -879,7 +879,7 @@ function EventTicketsFormCard() {
                             <FormControl>
                               <Input
                                 type="number"
-                                placeholder="Enter total"
+                                placeholder="Enter total number of tickets"
                                 {...field}
                               />
                             </FormControl>
@@ -896,7 +896,7 @@ function EventTicketsFormCard() {
                             <FormControl>
                               <Input
                                 type="number"
-                                placeholder="Enter booking fee"
+                                placeholder="Enter booking fee per ticket"
                                 {...field}
                               />
                             </FormControl>

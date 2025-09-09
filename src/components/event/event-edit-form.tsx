@@ -732,6 +732,7 @@ function EventScheduleFormCard() {
                   <Input
                     type="time"
                     placeholder="Enter time"
+                    step="0"
                     className="appearance-none pr-8 [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
                     aria-invalid={!!fieldState.error}
                     {...field}
@@ -796,6 +797,7 @@ function EventScheduleFormCard() {
                   <Input
                     type="time"
                     placeholder="Enter time"
+                    step="0"
                     className="appearance-none pr-8 [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
                     aria-invalid={!!fieldState.error}
                     {...field}
@@ -860,6 +862,7 @@ function EventScheduleFormCard() {
                   <Input
                     type="time"
                     placeholder="Enter time"
+                    step="0"
                     className="appearance-none pr-8 [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
                     aria-invalid={!!fieldState.error}
                     {...field}

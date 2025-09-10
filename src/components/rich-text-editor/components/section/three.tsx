@@ -1,7 +1,12 @@
+import {
+  BaselineIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  PaintBucketIcon,
+} from "lucide-react";
 import * as React from "react";
 import { useTheme } from "next-themes";
 import type { Editor } from "@tiptap/react";
-import { BaselineIcon, CheckIcon, ChevronDownIcon } from "lucide-react";
 import type { VariantProps } from "class-variance-authority";
 
 import {
@@ -28,9 +33,9 @@ interface ColorPalette {
 const COLORS: ColorPalette[] = [
   {
     label: "Palette 1",
-    inverse: "hsl(var(--background))",
+    inverse: "var(--background)",
     colors: [
-      { cssVar: "hsl(var(--foreground))", label: "Default" },
+      { cssVar: "var(--foreground)", label: "Default" },
       { cssVar: "var(--mt-accent-bold-blue)", label: "Bold blue" },
       { cssVar: "var(--mt-accent-bold-teal)", label: "Bold teal" },
       { cssVar: "var(--mt-accent-bold-green)", label: "Bold green" },
@@ -41,7 +46,7 @@ const COLORS: ColorPalette[] = [
   },
   {
     label: "Palette 2",
-    inverse: "hsl(var(--background))",
+    inverse: "var(--background)",
     colors: [
       { cssVar: "var(--mt-accent-gray)", label: "Gray" },
       { cssVar: "var(--mt-accent-blue)", label: "Blue" },
@@ -54,9 +59,9 @@ const COLORS: ColorPalette[] = [
   },
   {
     label: "Palette 3",
-    inverse: "hsl(var(--foreground))",
+    inverse: "var(--foreground)",
     colors: [
-      { cssVar: "hsl(var(--background))", label: "White", darkLabel: "Black" },
+      { cssVar: "var(--background)", label: "White", darkLabel: "Black" },
       { cssVar: "var(--mt-accent-blue-subtler)", label: "Blue subtle" },
       { cssVar: "var(--mt-accent-teal-subtler)", label: "Teal subtle" },
       { cssVar: "var(--mt-accent-green-subtler)", label: "Green subtle" },
@@ -128,12 +133,11 @@ const MemoizedColorPicker = React.memo<{
 ));
 
 MemoizedColorPicker.displayName = "MemoizedColorPicker";
-
 interface SectionThreeProps extends VariantProps<typeof toggleVariants> {
   editor: Editor;
 }
 
-export const SectionThree: React.FC<SectionThreeProps> = ({
+export const TextColorButton: React.FC<SectionThreeProps> = ({
   editor,
   size,
   variant,
@@ -161,9 +165,9 @@ export const SectionThree: React.FC<SectionThreeProps> = ({
     [editor]
   );
 
-  // React.useEffect(() => {
-  //   setSelectedColor(color);
-  // }, [color]);
+  React.useEffect(() => {
+    setSelectedColor(color);
+  }, [color]);
 
   return (
     <Popover>
@@ -193,6 +197,83 @@ export const SectionThree: React.FC<SectionThreeProps> = ({
         </div>
       </PopoverContent>
     </Popover>
+  );
+};
+
+export const HighlightButton: React.FC<SectionThreeProps> = ({
+  editor,
+  size,
+  variant,
+}) => {
+  const color =
+    editor.getAttributes("highlight")?.color || "hsl(var(--foreground))";
+  const [selectedHighlightColor, setSelectedHighlightColor] =
+    React.useState(color);
+
+  const handleColorHighlight = React.useCallback(
+    (value: string) => {
+      setSelectedHighlightColor(value);
+      if (editor.state.storedMarks) {
+        const highlightMarkType = editor.schema.marks.highlight;
+        if (highlightMarkType) {
+          editor.view.dispatch(
+            editor.state.tr.removeStoredMark(highlightMarkType)
+          );
+        }
+      }
+
+      setTimeout(() => {
+        editor.chain().setHighlight({ color: value }).run();
+      }, 0);
+    },
+    [editor]
+  );
+
+  React.useEffect(() => {
+    setSelectedHighlightColor(color);
+  }, [color]);
+
+  return (
+    <Popover>
+      <PopoverTrigger asChild>
+        <ToolbarButton
+          tooltip="Background color"
+          aria-label="Background color"
+          className="gap-0"
+          size={size}
+          variant={variant}
+        >
+          <PaintBucketIcon className="size-4" />
+          <ChevronDownIcon className="size-4" />
+        </ToolbarButton>
+      </PopoverTrigger>
+      <PopoverContent align="start" className="w-full">
+        <div className="space-y-1.5">
+          {COLORS.map((palette, index) => (
+            <MemoizedColorPicker
+              key={index}
+              palette={palette}
+              inverse={palette.inverse}
+              selectedColor={selectedHighlightColor}
+              onColorChange={handleColorHighlight}
+            />
+          ))}
+        </div>
+      </PopoverContent>
+    </Popover>
+  );
+};
+
+export const SectionThree: React.FC<SectionThreeProps> = ({
+  editor,
+  size,
+  variant,
+}) => {
+  return (
+    <div className="flex gap-0.5">
+      <TextColorButton editor={editor} size={size} variant={variant} />
+      <HighlightButton editor={editor} size={size} variant={variant} />
+    </div>
   );
 };
 

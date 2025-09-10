@@ -2,12 +2,14 @@ import * as React from "react";
 import { toast } from "sonner";
 import type { Editor } from "@tiptap/react";
 import { StarterKit } from "@tiptap/starter-kit";
+import { Highlight } from "@tiptap/extension-highlight";
 import { TextStyle } from "@tiptap/extension-text-style";
 import { useEditor, useEditorState } from "@tiptap/react";
 import { Typography } from "@tiptap/extension-typography";
 import { Placeholder, Selection } from "@tiptap/extensions";
 import type { Content, UseEditorOptions } from "@tiptap/react";
 
+import { cn } from "@/lib/utils";
 import {
   Image,
   HorizontalRule,
@@ -17,8 +19,8 @@ import {
   ResetMarksOnEnter,
   FileHandler,
 } from "@/components/rich-text-editor/extensions";
-import { cn } from "@/lib/utils";
 import { useThrottle } from "@/hooks/use-throttle";
+import { uploadAsset } from "@/services/asset-service";
 import { fileToBase64, getOutput, randomId } from "@/lib/rich-editor-utils";
 
 export interface useRichTextEditorProps extends UseEditorOptions {
@@ -32,16 +34,17 @@ export interface useRichTextEditorProps extends UseEditorOptions {
   uploader?: (file: File) => Promise<string>;
 }
 
-async function fakeuploader(file: File): Promise<string> {
-  // NOTE: This is a fake upload function. Replace this with your own upload logic.
-  // This function should return the uploaded image URL.
+async function uploadFileToCloud(file: File): Promise<string> {
+  try {
+    const formData = new FormData();
+    formData.append("file", file);
 
-  // wait 3s to simulate upload
-  await new Promise((resolve) => setTimeout(resolve, 3000));
-
-  const src = await fileToBase64(file);
-
-  return src;
+    const asset = await uploadAsset(formData);
+    return asset.url;
+  } catch {
+    toast.error("Failed to upload cover.");
+    return "";
+  }
 }
 
 const createExtensions = ({
@@ -83,10 +86,10 @@ const createExtensions = ({
   }),
   Image.configure({
     allowedMimeTypes: ["image/*"],
-    maxFileSize: 5 * 1024 * 1024,
+    maxFileSize: 0.2 * 1024 * 1024,
     allowBase64: true,
     uploadFn: async (file) => {
-      return uploader ? await uploader(file) : await fakeuploader(file);
+      return uploader ? await uploader(file) : await uploadFileToCloud(file);
     },
     onToggle(editor, files, pos) {
       editor.commands.insertContentAt(
@@ -145,7 +148,7 @@ const createExtensions = ({
   FileHandler.configure({
     allowBase64: true,
     allowedMimeTypes: ["image/*"],
-    maxFileSize: 5 * 1024 * 1024,
+    maxFileSize: 0.2 * 1024 * 1024,
     onDrop: (editor, files, pos) => {
       files.forEach(async (file) => {
         const src = await fileToBase64(file);
@@ -177,6 +180,9 @@ const createExtensions = ({
   TextStyle,
   Selection,
   Typography,
+  Highlight.configure({
+    multicolor: true,
+  }),
   UnsetAllMarks,
   HorizontalRule,
   ResetMarksOnEnter,

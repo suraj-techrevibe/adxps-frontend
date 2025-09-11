@@ -107,6 +107,10 @@
   @apply block flex-1 whitespace-pre-wrap;
 }
 
+.minimal-tiptap-editor .ProseMirror .text-node {
+  @apply text-sm;
+}
+
 .minimal-tiptap-editor .ProseMirror .block-node:not(:last-child),
 .minimal-tiptap-editor .ProseMirror .list-node:not(:last-child),
 .minimal-tiptap-editor .ProseMirror .text-node:not(:last-child) {

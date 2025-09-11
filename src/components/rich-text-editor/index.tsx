@@ -1,12 +1,14 @@
+"use client";
+
 import "./styles/index.css";
 
 import { EditorContent, type Content, type Editor } from "@tiptap/react";
 
+import { cn } from "@/lib/utils";
 import {
   type useRichTextEditorProps,
   useRichTextEditor,
 } from "@/hooks/use-rich-text-editor";
-import { cn } from "@/lib/utils";
 import { Separator } from "@/components/ui/separator";
 import { SectionOne } from "./components/section/one";
 import { SectionTwo } from "./components/section/two";

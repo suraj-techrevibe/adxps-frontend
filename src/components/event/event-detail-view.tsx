@@ -18,6 +18,7 @@ import { Alert, AlertTitle } from "@/components/ui/alert";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { EventTicketPurchaseCard } from "@/components/event/event-ticket-purchase-card";
 import { EventTicketRegistrationCard } from "@/components/event/event-ticket-registration-card";
+import { RichTextRenderer } from "../rich-text-editor/rich-text-renderer";
 
 type EventDetailViewProps = { eventInfo: EventInfo };
 
@@ -57,7 +58,7 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
                 })}
               </div>
               <h1 className="text-4xl font-extrabold">{eventInfo.title}</h1>
-              <p className="text-muted-foreground">{eventInfo.description}</p>
+              <RichTextRenderer content={eventInfo.description} />
             </div>
 
             <div className="space-y-3">
@@ -165,9 +166,13 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
 
                 <div className="border rounded-xl p-6">
                   <p className="font-medium text-sm">Refund Policy</p>
-                  <p className="text-muted-foreground text-sm">
-                    {eventInfo.isFree ? "-" : eventInfo.refundPolicy}
-                  </p>
+                  <div>
+                    {eventInfo.isFree ? (
+                      <p className="text-muted-foreground text-sm">"-"</p>
+                    ) : (
+                      <RichTextRenderer content={eventInfo.refundPolicy} />
+                    )}
+                  </div>
                 </div>
               </div>
             </div>

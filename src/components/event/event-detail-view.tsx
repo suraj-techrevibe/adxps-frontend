@@ -19,8 +19,7 @@ import { getTzAbbreviation } from "@/lib/date-utils";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { RichTextRenderer } from "@/components/rich-text-editor/rich-text-renderer";
-import { EventTicketPurchaseCard } from "@/components/event/event-ticket-purchase-card";
-import { EventTicketRegistrationCard } from "@/components/event/event-ticket-registration-card";
+import { EventTicketActionCard } from "@/components/event/event-ticket-action-card";
 
 type EventDetailViewProps = { eventInfo: EventInfo };
 
@@ -32,14 +31,14 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
       {isSaleClosed && (
         <Alert
           variant="destructive"
-          className="flex justify-center border-destructive"
+          className="flex justify-center border-destructive mb-3"
         >
           <AlertCircleIcon />
           <AlertTitle>Sales for this event are now closed.</AlertTitle>
         </Alert>
       )}
 
-      <div className="space-y-6 mt-3">
+      <div className="space-y-6">
         <div className="relative bg-zinc-200 dark:bg-zinc-800 backdrop-blur-md rounded-2xl max-h-[432px] flex justify-center">
           <Image
             unoptimized={true}
@@ -266,15 +265,7 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
             </div>
           </div>
 
-          {!isSaleClosed && (
-            <>
-              {eventInfo.isFree ? (
-                <EventTicketRegistrationCard />
-              ) : (
-                <EventTicketPurchaseCard eventInfo={eventInfo} />
-              )}
-            </>
-          )}
+          {!isSaleClosed && <EventTicketActionCard eventInfo={eventInfo} />}
         </div>
       </div>
     </section>

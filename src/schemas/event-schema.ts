@@ -236,36 +236,11 @@ export const eventFormSchema = z
           .refine((value) => !isNaN(Number(value)), {
             message: "Ticket price must be number.",
           })
-          .refine((value) => Number(value) > 0, {
-            message: "Ticket price must be greater than 0.",
-          }),
-        total: z
-          .string()
-          .trim()
-          .nonempty({
-            message: "Please enter ticket count.",
-          })
-          .refine((value) => !isNaN(Number(value)), {
-            message: "Ticket count must be number.",
-          })
-          .refine((value) => Number(value) > 0, {
-            message: "Ticket count must be greater than 0.",
-          })
-          .refine((value) => Number.isInteger(Number(value)), {
-            message: "Ticket count must be an whole number.",
-          }),
-        bookingFee: z
-          .string()
-          .trim()
-          .nonempty({
-            message: "Please enter ticket booking fee.",
-          })
-          .refine((value) => !isNaN(Number(value)), {
-            message: "Ticket booking fee must be number.",
-          })
           .refine((value) => Number(value) >= 0, {
-            message: "Ticket booking fee must not be less than 0.",
+            message: "Ticket price must not be less than 0.",
           }),
+        total: z.string().trim().optional(),
+        bookingFee: z.string().trim().optional(),
       })
     ),
     guests: z.array(
@@ -337,6 +312,10 @@ export const eventFormSchema = z
         message: "Please enter tag",
       })
     ),
+    isExternalEvent: z.string().nonempty({
+      message: "Please select an option",
+    }),
+    redirectLink: z.string().trim().optional(),
   })
   .superRefine((values, ctx) => {
     if (values.isFree === "no") {
@@ -416,6 +395,86 @@ export const eventFormSchema = z
           path: ["isTransferable"],
         });
       }
+    }
+
+    if (values.isExternalEvent === "yes") {
+      if (!values.redirectLink) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Please enter redirect link.",
+          path: ["redirectLink"],
+        });
+      } else if (values.redirectLink.length === 0) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Please enter redirect link.",
+          path: ["redirectLink"],
+        });
+      } else if (
+        !/^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/[^\s]*)?$/.test(
+          values.redirectLink
+        )
+      ) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Please enter a valid url.",
+          path: ["redirectLink"],
+        });
+      }
+    } else {
+      values.tickets.forEach((ticket, index) => {
+        if (!ticket.total) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Please enter number of tickets.",
+            path: ["tickets", index, "total"],
+          });
+        } else if (ticket.total.length === 0) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Please enter number of tickets.",
+            path: ["tickets", index, "total"],
+          });
+        } else if (isNaN(Number(ticket.total))) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Ticket total must be number.",
+            path: ["tickets", index, "total"],
+          });
+        } else if (Number(ticket.total) >= 0) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Ticket total must not be less than 0.",
+            path: ["tickets", index, "total"],
+          });
+        }
+
+        if (!ticket.bookingFee) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Please enter ticket booking fee.",
+            path: ["tickets", index, "bookingFee"],
+          });
+        } else if (ticket.bookingFee.length === 0) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Please enter ticket booking fee.",
+            path: ["tickets", index, "bookingFee"],
+          });
+        } else if (isNaN(Number(ticket.bookingFee))) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Ticket booking fee must be number.",
+            path: ["tickets", index, "bookingFee"],
+          });
+        } else if (Number(ticket.bookingFee) >= 0) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: "Ticket booking fee must not be less than 0.",
+            path: ["tickets", index, "bookingFee"],
+          });
+        }
+      });
     }
   });
 

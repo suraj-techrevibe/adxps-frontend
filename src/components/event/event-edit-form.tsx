@@ -140,6 +140,8 @@ export function EventEditForm() {
       minimumAge: "",
       isTransferable: "",
       tags: [],
+      isExternalEvent: "",
+      redirectLink: "",
     },
   });
 
@@ -155,6 +157,8 @@ export function EventEditForm() {
         minimumAge,
         isTransferable,
         refundPolicy,
+        isExternalEvent,
+        redirectLink,
         ...others
       } = formValues;
 
@@ -199,8 +203,10 @@ export function EventEditForm() {
                 ...tickets.map((ticket) => ({
                   ...ticket,
                   price: parseFloat(ticket.price),
-                  total: parseInt(ticket.total),
-                  bookingFee: parseFloat(ticket.bookingFee),
+                  total: ticket.total ? parseInt(ticket.total) : 0,
+                  bookingFee: ticket.bookingFee
+                    ? parseFloat(ticket.bookingFee)
+                    : 0,
                 })),
               ],
         ...(minimumAge && {
@@ -208,6 +214,8 @@ export function EventEditForm() {
         }),
         refundPolicy: isFree === "yes" ? null : refundPolicy!,
         isTransferable: isFree === "yes" ? null : isTransferable === "yes",
+        isExternalEvent: isExternalEvent === "yes",
+        redirectLink: isExternalEvent ? redirectLink : null,
       };
 
       await updateEvent({
@@ -305,6 +313,11 @@ export function EventEditForm() {
           : eventInfo.isTransferable
           ? "yes"
           : "no",
+        isExternalEvent: eventInfo.isExternalEvent ? "yes" : "no",
+        redirectLink:
+          eventInfo.isExternalEvent && eventInfo.redirectLink
+            ? eventInfo.redirectLink
+            : "",
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -501,6 +514,32 @@ function EventBasicInfoFormCard() {
         )}
       />
 
+      <FormField
+        control={form.control}
+        name="isExternalEvent"
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel>Is the event from external source?</FormLabel>
+            <Select
+              key={field.value}
+              value={field.value}
+              onValueChange={field.onChange}
+            >
+              <FormControl>
+                <SelectTrigger className="w-full">
+                  <SelectValue placeholder="Select an option" />
+                </SelectTrigger>
+              </FormControl>
+              <SelectContent>
+                <SelectItem value="yes">Yes</SelectItem>
+                <SelectItem value="no">No</SelectItem>
+              </SelectContent>
+            </Select>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+
       {form.watch("isFree") === "no" && (
         <FormField
           control={form.control}
@@ -510,6 +549,22 @@ function EventBasicInfoFormCard() {
               <FormLabel>Currency</FormLabel>
               <FormControl>
                 <Input placeholder="Enter currency" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+      )}
+
+      {form.watch("isExternalEvent") === "yes" && (
+        <FormField
+          control={form.control}
+          name="redirectLink"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Redirect link</FormLabel>
+              <FormControl>
+                <Input placeholder="Enter redirect link" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>

@@ -36,8 +36,8 @@ export type EventTicket = {
   variant: string;
   price: number;
   total: number;
-  sold: number;
   bookingFee: number;
+  sold: number;
 };
 
 export type EventGuest = {
@@ -68,6 +68,8 @@ export type EventInfo = {
   minimumAge: number | null;
   isTransferable: boolean | null;
   tags: string[];
+  isExternalEvent: boolean;
+  redirectLink: string | null;
   isFeatured: boolean;
   isHidden: boolean;
   createdAt: string;
@@ -82,14 +84,16 @@ export type EventCreatePayload = {
   venue: EventVenue;
   schedule: EventSchedule;
   isFree: boolean;
-  currency: string | null;
-  tickets: Omit<EventTicket, "sold">[];
+  currency?: string | null;
+  tickets?: Omit<EventTicket, "sold">[];
   guests: EventGuest[];
   organizer: EventOrganizer;
-  refundPolicy: string | null;
-  minimumAge?: number;
-  isTransferable: boolean | null;
-  tags: string[];
+  refundPolicy?: string | null;
+  minimumAge?: number | null;
+  isTransferable?: boolean | null;
+  tags?: string[];
+  isExternalEvent: boolean;
+  redirectLink?: string | null;
 };
 
 export type EventUpdatePayload = {

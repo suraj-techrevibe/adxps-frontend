@@ -72,8 +72,8 @@ import { isValidCoord } from "@/lib/math-utils";
 import { EventCreatePayload } from "@/types/event";
 import { getIsoStringByTz } from "@/lib/date-utils";
 import { Calendar } from "@/components/ui/calendar";
-import { Textarea } from "@/components/ui/textarea";
 import { uploadAsset } from "@/services/asset-service";
+import { RichTextEditor } from "@/components/rich-text-editor";
 import { eventCategories } from "@/constants/event/event-categories";
 import { eventFormSchema, EventFormValues } from "@/schemas/event-schema";
 import { FileUploader, UploadedFileCard } from "@/components/ui/file-uploader";
@@ -521,11 +521,18 @@ function EventBasicInfoFormCard() {
           <FormItem className="sm:col-span-2">
             <FormLabel>Description</FormLabel>
             <FormControl>
-              <Textarea
-                placeholder="Enter description"
-                rows={4}
-                className="resize-none"
+              <RichTextEditor
                 {...field}
+                throttleDelay={100}
+                className={cn("h-full min-h-56 w-full min-w-0 rounded-lg", {
+                  "border-destructive focus-within:border-destructive":
+                    form.formState.errors.description,
+                })}
+                editorContentClassName="overflow-auto h-full flex grow"
+                output="html"
+                placeholder="Enter description"
+                editable={true}
+                editorClassName="focus:outline-hidden px-3 py-3 h-full grow"
               />
             </FormControl>
             <FormMessage />
@@ -1308,11 +1315,18 @@ function EventAdditionalInfoFormCard() {
               <FormItem className="sm:col-span-2">
                 <FormLabel>Refund policy</FormLabel>
                 <FormControl>
-                  <Textarea
-                    placeholder="Enter refund policy"
-                    rows={4}
-                    className="resize-none"
+                  <RichTextEditor
                     {...field}
+                    throttleDelay={100}
+                    className={cn("h-full min-h-56 w-full min-w-0 rounded-lg", {
+                      "border-destructive focus-within:border-destructive":
+                        form.formState.errors.refundPolicy,
+                    })}
+                    editorContentClassName="overflow-auto h-full flex grow"
+                    output="html"
+                    placeholder="Enter refund policy"
+                    editable={true}
+                    editorClassName="focus:outline-hidden px-3 py-3 h-full grow"
                   />
                 </FormControl>
                 <FormMessage />

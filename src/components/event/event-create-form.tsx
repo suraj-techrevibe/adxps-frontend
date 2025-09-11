@@ -202,7 +202,7 @@ export function EventCreateForm() {
         refundPolicy: isFree === "yes" ? null : refundPolicy!,
         isTransferable: isFree === "yes" ? null : isTransferable === "yes",
         isExternalEvent: isExternalEvent === "yes",
-        redirectLink: isExternalEvent ? redirectLink : null,
+        redirectLink: isExternalEvent === "yes" ? redirectLink : null,
       };
 
       await createEvent(payload).unwrap();

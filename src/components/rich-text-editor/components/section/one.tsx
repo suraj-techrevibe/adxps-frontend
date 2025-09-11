@@ -1,6 +1,6 @@
 import * as React from "react";
 import type { Editor } from "@tiptap/react";
-import { CaretDownIcon } from "@radix-ui/react-icons";
+import { ChevronDownIcon, TypeIcon } from "lucide-react";
 import type { VariantProps } from "class-variance-authority";
 
 import { cn } from "@/lib/utils";
@@ -13,7 +13,6 @@ import {
 import { ToolbarButton } from "../toolbar-button";
 import type { FormatAction } from "@/types/rich-editor";
 import type { toggleVariants } from "@/components/ui/toggle";
-import { CaseSensitiveIcon, ChevronDownIcon, TypeIcon } from "lucide-react";
 
 type Level = 1 | 2 | 3 | 4 | 5 | 6;
 interface TextStyle

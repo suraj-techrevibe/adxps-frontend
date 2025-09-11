@@ -168,7 +168,7 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
                   <p className="font-medium text-sm">Refund Policy</p>
                   <div>
                     {eventInfo.isFree ? (
-                      <p className="text-muted-foreground text-sm">"-"</p>
+                      <p className="text-muted-foreground text-sm">-</p>
                     ) : (
                       <RichTextRenderer content={eventInfo.refundPolicy} />
                     )}

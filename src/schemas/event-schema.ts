@@ -441,7 +441,7 @@ export const eventFormSchema = z
             message: "Ticket total must be number.",
             path: ["tickets", index, "total"],
           });
-        } else if (Number(ticket.total) >= 0) {
+        } else if (Number(ticket.total) < 0) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
             message: "Ticket total must not be less than 0.",
@@ -467,7 +467,7 @@ export const eventFormSchema = z
             message: "Ticket booking fee must be number.",
             path: ["tickets", index, "bookingFee"],
           });
-        } else if (Number(ticket.bookingFee) >= 0) {
+        } else if (Number(ticket.bookingFee) < 0) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
             message: "Ticket booking fee must not be less than 0.",

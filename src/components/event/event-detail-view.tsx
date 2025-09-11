@@ -1,7 +1,7 @@
 import {
   AlertCircleIcon,
   CalendarCheckIcon,
-  CalendarXIcon,
+  ChevronRightIcon,
   DoorOpenIcon,
   MapPinIcon,
 } from "lucide-react";
@@ -12,13 +12,15 @@ import { formatInTimeZone } from "date-fns-tz";
 
 import { EventInfo } from "@/types/event";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { getInitials } from "@/lib/string-utils";
 import { getTzAbbreviation } from "@/lib/date-utils";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { RichTextRenderer } from "@/components/rich-text-editor/rich-text-renderer";
 import { EventTicketPurchaseCard } from "@/components/event/event-ticket-purchase-card";
 import { EventTicketRegistrationCard } from "@/components/event/event-ticket-registration-card";
-import { RichTextRenderer } from "../rich-text-editor/rich-text-renderer";
+import Link from "next/link";
 
 type EventDetailViewProps = { eventInfo: EventInfo };
 
@@ -62,49 +64,37 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
             </div>
 
             <div className="space-y-3">
-              <h4 className="text-xl font-bold">Event Schedule</h4>
+              <h4 className="text-xl font-bold">Date & Time</h4>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-2">
-                <div className="flex gap-2.5 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-2">
+                <div className="flex gap-2.5 items-start">
                   <div className="size-10 bg-primary rounded-lg flex justify-center items-center">
                     <CalendarCheckIcon className="size-5 text-background" />
                   </div>
                   <div>
-                    <p className="text-sm font-medium">Start date</p>
+                    <p className="text-sm font-medium">Event starts on</p>
                     <p className="text-sm text-muted-foreground">
                       {formatInTimeZone(
                         eventInfo.schedule.start,
                         eventInfo.schedule.timezone,
                         "EEE, dd MMM yyyy, hh:mm aa"
                       )}
-                      &nbsp;({getTzAbbreviation(eventInfo.schedule.timezone)})
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex gap-2.5 items-center">
-                  <div className="size-10 bg-primary rounded-lg flex justify-center items-center">
-                    <CalendarXIcon className="size-5 text-background" />
-                  </div>
-                  <div>
-                    <p className="text-sm font-medium">End date</p>
-                    <p className="text-sm text-muted-foreground">
                       {formatInTimeZone(
                         eventInfo.schedule.end,
                         eventInfo.schedule.timezone,
-                        "EEE, dd MMM yyyy, hh:mm aa"
+                        " - hh:mm aa"
                       )}
                       &nbsp;({getTzAbbreviation(eventInfo.schedule.timezone)})
                     </p>
                   </div>
                 </div>
 
-                <div className="flex gap-2.5 items-center">
+                <div className="flex gap-2.5 items-start">
                   <div className="size-10 bg-primary rounded-lg flex justify-center items-center">
                     <DoorOpenIcon className="size-5 text-background" />
                   </div>
                   <div>
-                    <p className="text-sm font-medium">Entry time</p>
+                    <p className="text-sm font-medium">Door opens at</p>
                     <p className="text-sm text-muted-foreground">
                       {formatInTimeZone(
                         eventInfo.schedule.entry,
@@ -120,12 +110,12 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
             <div className="space-y-3">
               <h4 className="text-xl font-bold">Location</h4>
 
-              <div className="flex gap-2.5 items-center">
+              <div className="flex gap-2.5 items-start">
                 <div className="size-10 bg-primary rounded-lg flex justify-center items-center">
                   <MapPinIcon className="size-5 text-background" />
                 </div>
 
-                <div>
+                <div className="space-y-0.5">
                   <p className="text-base font-medium">
                     {eventInfo.venue.name}
                   </p>
@@ -135,6 +125,21 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
                     ,&nbsp;
                     {eventInfo.venue.country}
                   </p>
+                  {eventInfo.venue.coordinates && (
+                    <Link
+                      prefetch={false}
+                      href={`https://www.google.com/maps?q=${eventInfo.venue.coordinates.lat},${eventInfo.venue.coordinates.lng}`}
+                      target="_blank"
+                    >
+                      <Button
+                        size="sm"
+                        variant="link"
+                        className="px-0 py-0 has-[>svg]:px-0 w-auto h-auto"
+                      >
+                        View on map <ChevronRightIcon className="size-4" />
+                      </Button>
+                    </Link>
+                  )}
                 </div>
               </div>
             </div>
@@ -179,48 +184,66 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
 
             <div className="space-y-3">
               <h4 className="text-xl font-bold">Tags</h4>
-              <div className="flex gap-2 items-center flex-wrap">
-                {eventInfo.tags.map((tag) => {
-                  return (
-                    <Badge
-                      key={tag}
-                      variant="outline"
-                      className="rounded-full text-xs px-4 py-2"
-                    >
-                      {tag}
-                    </Badge>
-                  );
-                })}
-              </div>
+              {eventInfo.tags.length === 0 ? (
+                <div>
+                  <p className="text-sm text-muted-foreground">
+                    This event doesn&apos;t have any tags assigned.
+                  </p>
+                </div>
+              ) : (
+                <div className="flex gap-2 items-center flex-wrap">
+                  {eventInfo.tags.map((tag) => {
+                    return (
+                      <Badge
+                        key={tag}
+                        variant="outline"
+                        className="rounded-full text-xs px-4 py-2"
+                      >
+                        {tag}
+                      </Badge>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             <div className="space-y-3">
               <h4 className="text-lg font-bold">Guests</h4>
 
-              <div className="flex flex-col sm:flex-row gap-2 flex-wrap">
-                {eventInfo.guests.map((guest, idx) => {
-                  return (
-                    <div
-                      key={idx}
-                      className="flex gap-2.5 items-center border p-6 rounded-xl shadow-xs sm:w-fit"
-                    >
-                      <Avatar className="border shadow-xs size-10">
-                        <AvatarImage src="" alt="cover" />
-                        <AvatarFallback className="text-sm font-bold">
-                          {getInitials(guest.name)}
-                        </AvatarFallback>
-                      </Avatar>
+              {eventInfo.guests.length === 0 ? (
+                <div>
+                  <p className="text-sm text-muted-foreground">
+                    This event does not have any guests listed at the moment.
+                  </p>
+                </div>
+              ) : (
+                <div className="flex flex-col sm:flex-row gap-2 flex-wrap">
+                  {eventInfo.guests.map((guest, idx) => {
+                    return (
+                      <div
+                        key={idx}
+                        className="flex gap-2.5 items-center border p-6 rounded-xl shadow-xs sm:w-fit"
+                      >
+                        <Avatar className="border shadow-xs size-10">
+                          <AvatarImage src="" alt="cover" />
+                          <AvatarFallback className="text-sm font-bold">
+                            {getInitials(guest.name)}
+                          </AvatarFallback>
+                        </Avatar>
 
-                      <div>
-                        <p className="text-base font-semibold">{guest.name}</p>
-                        <p className="text-xs text-muted-foreground">
-                          {guest.title}
-                        </p>
+                        <div>
+                          <p className="text-base font-semibold">
+                            {guest.name}
+                          </p>
+                          <p className="text-xs text-muted-foreground">
+                            {guest.title}
+                          </p>
+                        </div>
                       </div>
-                    </div>
-                  );
-                })}
-              </div>
+                    );
+                  })}
+                </div>
+              )}
             </div>
 
             <div className="space-y-3">

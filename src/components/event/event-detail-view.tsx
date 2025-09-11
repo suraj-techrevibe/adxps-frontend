@@ -6,6 +6,7 @@ import {
   MapPinIcon,
 } from "lucide-react";
 import React from "react";
+import Link from "next/link";
 import Image from "next/image";
 import { isBefore } from "date-fns";
 import { formatInTimeZone } from "date-fns-tz";
@@ -20,7 +21,6 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { RichTextRenderer } from "@/components/rich-text-editor/rich-text-renderer";
 import { EventTicketPurchaseCard } from "@/components/event/event-ticket-purchase-card";
 import { EventTicketRegistrationCard } from "@/components/event/event-ticket-registration-card";
-import Link from "next/link";
 
 type EventDetailViewProps = { eventInfo: EventInfo };
 
@@ -40,7 +40,7 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
       )}
 
       <div className="space-y-6 mt-3">
-        <div className="relative bg-zinc-200 dark:bg-zinc-800 backdrop-blur-md rounded-2xl max-h-[440px] flex justify-center">
+        <div className="relative bg-zinc-200 dark:bg-zinc-800 backdrop-blur-md rounded-2xl max-h-[432px] flex justify-center">
           <Image
             unoptimized={true}
             src={eventInfo.cover}
@@ -120,10 +120,7 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
                     {eventInfo.venue.name}
                   </p>
                   <p className="text-sm text-muted-foreground">
-                    {eventInfo.venue.address},&nbsp;
-                    {eventInfo.venue.city}
-                    ,&nbsp;
-                    {eventInfo.venue.country}
+                    {`${eventInfo.venue.name}, ${eventInfo.venue.streetAddress}, ${eventInfo.venue.city}, ${eventInfo.venue.state} ${eventInfo.venue.postalCode}, ${eventInfo.venue.country}`}
                   </p>
                   {eventInfo.venue.coordinates && (
                     <Link

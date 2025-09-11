@@ -77,6 +77,7 @@ import { RichTextEditor } from "@/components/rich-text-editor";
 import { eventCategories } from "@/constants/event/event-categories";
 import { eventFormSchema, EventFormValues } from "@/schemas/event-schema";
 import { FileUploader, UploadedFileCard } from "@/components/ui/file-uploader";
+import { australianStateOptions } from "@/constants/shared/australian-state-options";
 
 export function EventEditForm() {
   const params = useParams<{ eventId: string }>();
@@ -102,9 +103,11 @@ export function EventEditForm() {
       },
       venue: {
         name: "",
-        address: "",
+        streetAddress: "",
         city: "",
+        state: "",
         country: "",
+        postalCode: "",
         coordinates: {
           lat: "",
           lng: "",
@@ -606,12 +609,12 @@ function EventVenueFormCard() {
 
         <FormField
           control={form.control}
-          name="venue.address"
+          name="venue.streetAddress"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Address</FormLabel>
+              <FormLabel>Street Address</FormLabel>
               <FormControl>
-                <Input placeholder="Enter address" {...field} />
+                <Input placeholder="Enter street address" {...field} />
               </FormControl>
               <FormMessage />
             </FormItem>
@@ -634,12 +637,61 @@ function EventVenueFormCard() {
 
         <FormField
           control={form.control}
+          name="venue.state"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>State</FormLabel>
+              <Select
+                key={field.value}
+                onValueChange={field.onChange}
+                value={field.value}
+              >
+                <FormControl>
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Select state" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  {australianStateOptions.map((option) => {
+                    return (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    );
+                  })}
+                </SelectContent>
+              </Select>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
           name="venue.country"
           render={({ field }) => (
             <FormItem>
               <FormLabel>Country</FormLabel>
               <FormControl>
                 <Input placeholder="Enter country" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="venue.postalCode"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Postal code</FormLabel>
+              <FormControl>
+                <Input
+                  type="number"
+                  placeholder="Enter postal code"
+                  {...field}
+                />
               </FormControl>
               <FormMessage />
             </FormItem>

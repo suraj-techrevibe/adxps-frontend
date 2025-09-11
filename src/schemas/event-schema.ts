@@ -47,14 +47,14 @@ export const eventFormSchema = z
         .min(2, {
           message: "Venue name must be at least 2 characters long.",
         }),
-      address: z
+      streetAddress: z
         .string()
         .trim()
         .nonempty({
-          message: "Please enter address.",
+          message: "Please enter street address.",
         })
         .min(2, {
-          message: "Address must be at least 2 characters long.",
+          message: "Street Address must be at least 2 characters long.",
         }),
       city: z
         .string()
@@ -65,6 +65,9 @@ export const eventFormSchema = z
         .min(2, {
           message: "City must be at least 2 characters long.",
         }),
+      state: z.string().trim().nonempty({
+        message: "Please select an option.",
+      }),
       country: z
         .string()
         .trim()
@@ -74,6 +77,9 @@ export const eventFormSchema = z
         .min(2, {
           message: "Country must be at least 2 characters long.",
         }),
+      postalCode: z.string().trim().nonempty({
+        message: "Please enter postal code.",
+      }),
       coordinates: z.object({
         lat: z.string().trim().optional(),
         lng: z.string().trim().optional(),

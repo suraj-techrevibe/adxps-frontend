@@ -14,9 +14,11 @@ export enum EventCategoryEnum {
 
 export type EventVenue = {
   name: string;
-  address: string;
+  streetAddress: string;
   city: string;
+  state: string;
   country: string;
+  postalCode: string;
   coordinates: {
     lat: number;
     lng: number;

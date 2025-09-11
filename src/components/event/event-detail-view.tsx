@@ -67,7 +67,7 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-2">
                 <div className="flex gap-2.5 items-start">
-                  <div className="size-10 bg-primary rounded-lg flex justify-center items-center">
+                  <div className="size-10 bg-primary rounded-lg flex justify-center items-center shrink-0">
                     <CalendarCheckIcon className="size-5 text-background" />
                   </div>
                   <div>
@@ -89,7 +89,7 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
                 </div>
 
                 <div className="flex gap-2.5 items-start">
-                  <div className="size-10 bg-primary rounded-lg flex justify-center items-center">
+                  <div className="size-10 bg-primary rounded-lg flex justify-center items-center shrink-0">
                     <DoorOpenIcon className="size-5 text-background" />
                   </div>
                   <div>
@@ -110,7 +110,7 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
               <h4 className="text-xl font-bold">Location</h4>
 
               <div className="flex gap-2.5 items-start">
-                <div className="size-10 bg-primary rounded-lg flex justify-center items-center">
+                <div className="size-10 bg-primary rounded-lg flex justify-center items-center shrink-0">
                   <MapPinIcon className="size-5 text-background" />
                 </div>
 

@@ -22,6 +22,7 @@ export const RichTextRenderer = ({
 }: RichTextEditorProps) => {
   const editor = useRichTextEditor({
     value: content,
+    editable: false,
   });
 
   if (!editor) {
@@ -32,7 +33,6 @@ export const RichTextRenderer = ({
     <EditorContent
       editor={editor}
       className={cn("minimal-tiptap-editor", className)}
-      readOnly={true}
     />
   );
 };

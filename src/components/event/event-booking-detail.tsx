@@ -1,10 +1,15 @@
 "use client";
 
 import React from "react";
+import { toast } from "sonner";
 import { format } from "date-fns";
 import { useParams } from "next/navigation";
-import { CheckIcon, CopyIcon } from "lucide-react";
+import { CheckIcon, CopyIcon, EllipsisIcon } from "lucide-react";
 
+import {
+  useChangeEventTicketStatusByIdMutation,
+  useGetEventBookingByIdQuery,
+} from "@/store/api/eventApi";
 import {
   Table,
   TableBody,
@@ -13,12 +18,20 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatToTitleCase } from "@/lib/string-utils";
 import { getCurrencySymbol } from "@/lib/currency-utils";
-import { useGetEventBookingByIdQuery } from "@/store/api/eventApi";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { eventTicketStatuses } from "@/constants/event/event-ticket-statuses";
 
 export function EventBookingDetail() {
   const params = useParams<{ eventBookingId: string }>();
@@ -29,11 +42,27 @@ export function EventBookingDetail() {
     isLoading,
     isSuccess,
   } = useGetEventBookingByIdQuery(params.eventBookingId);
+  const [changeEventTicketStatus] = useChangeEventTicketStatusByIdMutation();
 
   async function copyToClipboard(text: string, field: string) {
     await navigator.clipboard.writeText(text);
     setCopiedField(field);
     setTimeout(() => setCopiedField(null), 2000);
+  }
+
+  async function handleChangeEventTicketStatus(id: string, status: string) {
+    try {
+      const payload = {
+        id,
+        body: {
+          status,
+        },
+      };
+      await changeEventTicketStatus(payload).unwrap();
+      toast.error("Change ticket status successfully");
+    } catch {
+      toast.error("Failed to change ticket status");
+    }
   }
 
   if (isLoading) {
@@ -195,6 +224,7 @@ export function EventBookingDetail() {
                   <TableHead>Variant</TableHead>
                   <TableHead>Price</TableHead>
                   <TableHead>Status</TableHead>
+                  <TableHead>Action</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -207,6 +237,41 @@ export function EventBookingDetail() {
                       <Badge variant="secondary">
                         {formatToTitleCase(ticket.status)}
                       </Badge>
+                    </TableCell>
+                    <TableCell>
+                      <DropdownMenu>
+                        <DropdownMenuTrigger asChild>
+                          <Button
+                            variant="ghost"
+                            className="flex h-8 w-8 p-0 data-[state=open]:bg-muted"
+                          >
+                            <EllipsisIcon className="h-4 w-4" />
+                            <span className="sr-only">Open menu</span>
+                          </Button>
+                        </DropdownMenuTrigger>
+                        <DropdownMenuContent align="end" className="w-36">
+                          <DropdownMenuLabel>Change Status</DropdownMenuLabel>
+                          <DropdownMenuGroup>
+                            {eventTicketStatuses.map((option) => {
+                              return (
+                                <DropdownMenuCheckboxItem
+                                  key={option.value}
+                                  checked={ticket.status === option.value}
+                                  onCheckedChange={(value) =>
+                                    value &&
+                                    handleChangeEventTicketStatus(
+                                      ticket.id,
+                                      option.value
+                                    )
+                                  }
+                                >
+                                  {option.label}
+                                </DropdownMenuCheckboxItem>
+                              );
+                            })}
+                          </DropdownMenuGroup>
+                        </DropdownMenuContent>
+                      </DropdownMenu>
                     </TableCell>
                   </TableRow>
                 ))}

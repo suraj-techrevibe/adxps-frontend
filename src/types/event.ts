@@ -122,7 +122,7 @@ export type EventTicketsCheckoutResponse = {
 
 export enum EventBookingTicketStatusEnum {
   VALID = "VALID",
-  USED = "USED",
+  CHECKED_IN = "CHECKED_IN",
   REFUNDED = "REFUNDED",
   CANCELLED = "CANCELLED",
 }
@@ -156,4 +156,11 @@ export type EventBooking = {
   expiredAt: string;
   createdAt: string;
   updatedAt: string;
+};
+
+export type EventTicketChangeStatusPayload = {
+  id: string;
+  body: {
+    status: string;
+  };
 };

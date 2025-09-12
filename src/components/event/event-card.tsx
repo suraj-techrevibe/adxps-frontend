@@ -19,11 +19,11 @@ export function EventCard({ eventInfo }: EventCardProps) {
   return (
     <Link prefetch={false} href={`/events/${eventInfo.slug}`}>
       <Card className="pt-0 gap-4 relative w-full h-full">
-        <Avatar className="w-full h-48 rounded-none rounded-t-xl">
+        <Avatar className="w-full h-auto rounded-none rounded-t-xl aspect-video">
           <AvatarImage
             src={eventInfo.cover}
             alt="cover"
-            className="object-cover object-center w-full h-full"
+            className="object-cover object-center"
           />
           <AvatarFallback className="rounded-none text-3xl font-bold bg-accent">
             {getInitials(eventInfo.title)}

@@ -7,7 +7,7 @@ import {
   EventUpdatePayload,
 } from "@/types/event";
 import { apiSlice } from "@/store/slices/apiSlice";
-import { EmptyResponse, PaginatedResponse } from "@/types/response";
+import { PaginatedResponse } from "@/types/response";
 
 const remitApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({

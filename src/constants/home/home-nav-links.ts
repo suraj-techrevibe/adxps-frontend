@@ -12,15 +12,15 @@ type HomeNavLinkItem = {
 
 export const homeNavLinks: HomeNavLinkItem[] = [
   {
-    href: "#home",
+    href: "/#home",
     title: "Home",
   },
   {
-    href: "#about",
+    href: "/#about",
     title: "About",
   },
   {
-    href: "#services",
+    href: "/#services",
     title: "Services",
     subItems: [
       {
@@ -62,11 +62,11 @@ export const homeNavLinks: HomeNavLinkItem[] = [
     ],
   },
   {
-    href: "#trusted-partners",
+    href: "/#trusted-partners",
     title: "Partners",
   },
   {
-    href: "#faqs",
+    href: "/#faqs",
     title: "FAQs",
   },
 ];

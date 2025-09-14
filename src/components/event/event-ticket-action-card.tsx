@@ -161,14 +161,8 @@ export function EventTicketActionCard({
                 return (
                   <div key={index} className="border p-4 rounded-lg space-y-2">
                     <div className="flex justify-between gap-2 items-start">
-                      <div
-                        className={cn(
-                          "flex flex-col",
-                          eventInfo.isExternalEvent &&
-                            "flex-row justify-between w-full items-center"
-                        )}
-                      >
-                        <h5 className="font-semibold">{ticket.variant}</h5>
+                      <div className="flex flex-col">
+                        <h5 className="font-medium">{ticket.variant}</h5>
                         <h4 className="text-xl font-bold">
                           {eventInfo.currency
                             ? getCurrencySymbol(eventInfo.currency)
@@ -366,14 +360,8 @@ export function EventTicketActionCard({
               return (
                 <div key={index} className="border p-4 rounded-lg space-y-2">
                   <div className="flex justify-between gap-2 items-start">
-                    <div
-                      className={cn(
-                        "flex flex-col",
-                        eventInfo.isExternalEvent &&
-                          "flex-row justify-between w-full items-center"
-                      )}
-                    >
-                      <h5 className="font-semibold">{ticket.variant}</h5>
+                    <div className="flex flex-col">
+                      <h5 className="font-medium">{ticket.variant}</h5>
                       <h4 className="text-xl font-bold">
                         {eventInfo.currency
                           ? getCurrencySymbol(eventInfo.currency)

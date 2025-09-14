@@ -142,7 +142,7 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
 
             <div className="space-y-3">
               <h4 className="text-xl font-bold">Policies</h4>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div className="border rounded-xl space-y-3 p-6">
                   <div>
                     <p className="text-sm font-medium">Age limit</p>
@@ -213,12 +213,12 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
                   </p>
                 </div>
               ) : (
-                <div className="flex flex-col sm:flex-row gap-2 flex-wrap">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {eventInfo.guests.map((guest, idx) => {
                     return (
                       <div
                         key={idx}
-                        className="flex gap-2.5 items-center border p-6 rounded-xl shadow-xs sm:w-fit"
+                        className="flex gap-2.5 items-center border p-4 rounded-xl shadow-xs"
                       >
                         <Avatar className="border shadow-xs size-10">
                           <AvatarImage src="" alt="cover" />
@@ -245,21 +245,23 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
             <div className="space-y-3">
               <h4 className="text-lg font-bold">Organized By</h4>
 
-              <div className="flex gap-2.5 items-center border p-6 rounded-xl shadow-xs sm:w-fit">
-                <Avatar className="border shadow-xs size-10">
-                  <AvatarImage src="" alt="cover" />
-                  <AvatarFallback className="text-sm font-bold">
-                    {getInitials(eventInfo.organizer.name)}
-                  </AvatarFallback>
-                </Avatar>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                <div className="flex gap-2.5 items-center border p-4 rounded-xl shadow-xs">
+                  <Avatar className="border shadow-xs size-10">
+                    <AvatarImage src="" alt="cover" />
+                    <AvatarFallback className="text-sm font-bold">
+                      {getInitials(eventInfo.organizer.name)}
+                    </AvatarFallback>
+                  </Avatar>
 
-                <div>
-                  <p className="text-base font-semibold">
-                    {eventInfo.organizer.name}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    {eventInfo.organizer.email}
-                  </p>
+                  <div>
+                    <p className="text-base font-semibold">
+                      {eventInfo.organizer.name}
+                    </p>
+                    <p className="text-xs text-muted-foreground">
+                      {eventInfo.organizer.email}
+                    </p>
+                  </div>
                 </div>
               </div>
             </div>

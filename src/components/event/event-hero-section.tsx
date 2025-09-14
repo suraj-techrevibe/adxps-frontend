@@ -1,11 +1,11 @@
 import React from "react";
+import Link from "next/link";
 import { TicketIcon } from "lucide-react";
 
 import { Badge } from "@/components/ui/badge";
 import { RevealWrapper } from "@/components/shared/reveal-wrapper";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { EventSearchForm } from "@/components/event/event-search-form";
-import Link from "next/link";
 
 const popularSearches = [
   "Concerts",
@@ -14,17 +14,17 @@ const popularSearches = [
   "Tech Conferences",
 ];
 
-const stats = [
-  { value: "50K+", label: "Event Listed" },
-  { value: "2M+", label: "Happy Customers" },
-  { value: "500+", label: "Cities Covered" },
-];
+// const stats = [
+//   { value: "10+", label: "Event Listed" },
+//   { value: "1k+", label: "Happy Customers" },
+//   { value: "5+", label: "Cities Covered" },
+// ];
 
 export function EventHeroSection() {
   return (
     <section
       id="home"
-      className="px-6 py-12 border-b border-border flex flex-col gap-12 items-center"
+      className="px-6 py-12 border-b border-border flex flex-col gap-12 justify-center items-center min-h-[85vh]"
     >
       <div className="flex flex-col items-center text-center gap-6 max-w-2xl">
         <div className="flex flex-col gap-4">
@@ -75,7 +75,7 @@ export function EventHeroSection() {
         </Card>
       </RevealWrapper>
 
-      <RevealWrapper delay={1} className="flex gap-4 sm:gap-12 items-center">
+      {/* <RevealWrapper delay={1} className="flex gap-4 sm:gap-12 items-center">
         {stats.map((stat) => {
           return (
             <div key={stat.label} className="text-center">
@@ -86,7 +86,7 @@ export function EventHeroSection() {
             </div>
           );
         })}
-      </RevealWrapper>
+      </RevealWrapper> */}
     </section>
   );
 }

@@ -8,6 +8,7 @@ import { formatToTitleCase } from "@/lib/string-utils";
 import { EventBookingTableRowActions } from "./event-booking-table-row-actions";
 import { DataTableColumnHeader } from "@/components/ui/data-table-column-header";
 import { eventBookingColumnHeaderrMaps } from "@/constants/event/event-booking-column-headers";
+import { format } from "date-fns";
 
 const columnHelper = createColumnHelper<EventBooking>();
 
@@ -70,7 +71,7 @@ export const eventBookingTableColumns: ColumnDef<EventBooking, any>[] = [
       return <span className="truncate">{info.getValue().length}</span>;
     },
     enableSorting: false,
-    enableHiding: false,
+    enableHiding: true,
   }),
 
   columnHelper.accessor("totalAmount", {
@@ -83,7 +84,7 @@ export const eventBookingTableColumns: ColumnDef<EventBooking, any>[] = [
     cell: (info) => {
       return <span className="truncate">{info.getValue()}</span>;
     },
-    enableSorting: false,
+    enableSorting: true,
     enableHiding: false,
   }),
 
@@ -100,7 +101,7 @@ export const eventBookingTableColumns: ColumnDef<EventBooking, any>[] = [
       );
     },
     enableSorting: false,
-    enableHiding: false,
+    enableHiding: true,
   }),
 
   columnHelper.accessor("payment.status", {
@@ -120,7 +121,21 @@ export const eventBookingTableColumns: ColumnDef<EventBooking, any>[] = [
       );
     },
     enableSorting: false,
-    enableHiding: false,
+    enableHiding: true,
+  }),
+
+  columnHelper.accessor("createdAt", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={eventBookingColumnHeaderrMaps}
+      />
+    ),
+    cell: (info) => {
+      return <span className="truncate">{format(info.getValue(), "PPp")}</span>;
+    },
+    enableSorting: true,
+    enableHiding: true,
   }),
 
   columnHelper.display({

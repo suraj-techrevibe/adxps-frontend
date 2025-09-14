@@ -2,29 +2,67 @@
 
 import React from "react";
 import {
+  ColumnFiltersState,
   PaginationState,
+  SortingState,
+  VisibilityState,
   getCoreRowModel,
+  getFacetedRowModel,
+  getFacetedUniqueValues,
+  getFilteredRowModel,
   getPaginationRowModel,
+  getSortedRowModel,
   useReactTable,
 } from "@tanstack/react-table";
 
 import { DataTable } from "@/components/ui/data-table";
 import { useGetEventBookingsQuery } from "@/store/api/eventApi";
 import { DataTablePagination } from "@/components/ui/data-table-pagination";
+import { EventBookingTableToolbar } from "@/components/event/event-booking-toolbar";
 import { eventBookingTableColumns } from "@/components/event/event-booking-table-columns";
 
 export function EventBookingTable() {
+  const [columnVisibility, setColumnVisibility] =
+    React.useState<VisibilityState>({
+      organizer: false,
+    });
+  const [sorting, setSorting] = React.useState<SortingState>([]);
   const [pagination, setPagination] = React.useState<PaginationState>({
     pageIndex: 0,
     pageSize: 10,
   });
+  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
+    []
+  );
 
-  const queryString = [
-    `limit=${pagination.pageSize}`,
-    `page=${pagination.pageIndex + 1}`,
-  ]
-    .filter(Boolean)
-    .join("&");
+  const queryString = React.useMemo(() => {
+    const filterParams = columnFilters
+      .filter((filter) => filter.value != null && filter.value !== "")
+      .flatMap((filter) => {
+        if (Array.isArray(filter.value)) {
+          return filter.value.map(
+            (v) => `${filter.id}=${encodeURIComponent(v)}`
+          );
+        }
+        return `${filter.id}=${encodeURIComponent(String(filter.value))}`;
+      })
+      .join("&");
+
+    const sortingParams = sorting
+      .map((sort) => `${sort.id}:${sort.desc ? "desc" : "asc"}`)
+      .join(",");
+
+    const resolvedQueryString = [
+      `limit=${pagination.pageSize}`,
+      `page=${pagination.pageIndex + 1}`,
+      filterParams ? `${filterParams}` : "",
+      sortingParams ? `sortBy=${sortingParams}` : "",
+    ]
+      .filter(Boolean)
+      .join("&");
+
+    return resolvedQueryString;
+  }, [columnFilters, sorting, pagination]);
 
   const { data: eventBookings, isLoading } =
     useGetEventBookingsQuery(queryString);
@@ -33,17 +71,30 @@ export function EventBookingTable() {
     data: eventBookings?.results ?? [],
     columns: eventBookingTableColumns,
     state: {
+      sorting,
       pagination,
+      columnFilters,
+      columnVisibility,
     },
     manualPagination: true,
+    manualFiltering: true,
+    manualSorting: true,
     rowCount: eventBookings?.totalResults ?? 0,
+    onSortingChange: setSorting,
     onPaginationChange: setPagination,
+    onColumnFiltersChange: setColumnFilters,
+    onColumnVisibilityChange: setColumnVisibility,
     getCoreRowModel: getCoreRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    getFacetedRowModel: getFacetedRowModel(),
+    getFacetedUniqueValues: getFacetedUniqueValues(),
   });
 
   return (
     <div className="space-y-4">
+      <EventBookingTableToolbar table={table} />
       <DataTable table={table} isLoading={isLoading} />
       <DataTablePagination table={table} />
     </div>

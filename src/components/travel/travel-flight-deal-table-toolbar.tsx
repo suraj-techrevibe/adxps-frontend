@@ -16,7 +16,7 @@ export function TravelFlightDealTableToolbar<TData>({
   table,
 }: TravelFlightDealTableToolbarProps<TData>) {
   return (
-    <div className="flex items-center justify-between">
+    <div className="flex gap-2 items-center justify-between">
       <div className="flex flex-1 items-center gap-2">
         {table.getColumn("travelType") && (
           <DataTableFacetedFilter

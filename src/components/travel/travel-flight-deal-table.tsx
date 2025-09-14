@@ -38,28 +38,34 @@ export function TravelFlightDealTable() {
     []
   );
 
-  const filterParams = columnFilters
-    .filter((filter) => filter.value != null && filter.value !== "")
-    .flatMap((filter) => {
-      if (Array.isArray(filter.value)) {
-        return filter.value.map((v) => `${filter.id}=${encodeURIComponent(v)}`);
-      }
-      return `${filter.id}=${encodeURIComponent(String(filter.value))}`;
-    })
-    .join("&");
+  const queryString = React.useMemo(() => {
+    const filterParams = columnFilters
+      .filter((filter) => filter.value != null && filter.value !== "")
+      .flatMap((filter) => {
+        if (Array.isArray(filter.value)) {
+          return filter.value.map(
+            (v) => `${filter.id}=${encodeURIComponent(v)}`
+          );
+        }
+        return `${filter.id}=${encodeURIComponent(String(filter.value))}`;
+      })
+      .join("&");
 
-  const sortingParams = sorting
-    .map((sort) => `${sort.id}:${sort.desc ? "desc" : "asc"}`)
-    .join(",");
+    const sortingParams = sorting
+      .map((sort) => `${sort.id}:${sort.desc ? "desc" : "asc"}`)
+      .join(",");
 
-  const queryString = [
-    `limit=${pagination.pageSize}`,
-    `page=${pagination.pageIndex + 1}`,
-    filterParams ? `${filterParams}` : "",
-    sortingParams ? `sortBy=${sortingParams}` : "",
-  ]
-    .filter(Boolean)
-    .join("&");
+    const resolvedQueryString = [
+      `limit=${pagination.pageSize}`,
+      `page=${pagination.pageIndex + 1}`,
+      filterParams ? `${filterParams}` : "",
+      sortingParams ? `sortBy=${sortingParams}` : "",
+    ]
+      .filter(Boolean)
+      .join("&");
+
+    return resolvedQueryString;
+  }, [columnFilters, sorting, pagination]);
 
   const { data: travelFlightDeals, isLoading } =
     useGetTravelFlightDealsQuery(queryString);

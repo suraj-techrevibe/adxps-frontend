@@ -26,7 +26,7 @@ export function DataTableViewOptions<TData>({
           <Columns3Icon />
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-40">
+      <DropdownMenuContent align="end" className="min-w-40">
         {table
           .getAllColumns()
           .filter(

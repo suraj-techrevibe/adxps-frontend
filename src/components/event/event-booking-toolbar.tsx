@@ -23,7 +23,7 @@ export function EventBookingTableToolbar<TData>({
 
   React.useEffect(() => {
     table.getColumn("referenceNumber")?.setFilterValue(debouncedSearchText);
-  }, [debouncedSearchText]);
+  }, [debouncedSearchText, table]);
 
   return (
     <div className="flex gap-2 items-center justify-between">

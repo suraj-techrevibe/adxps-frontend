@@ -100,8 +100,6 @@ export const eventTableColumns: ColumnDef<EventInfo, any>[] = [
       />
     ),
     cell: (info) => {
-      const schedule = info.getValue<EventSchedule>();
-
       return <span className="truncate">{format(info.getValue(), "PPp")}</span>;
     },
     enableSorting: true,

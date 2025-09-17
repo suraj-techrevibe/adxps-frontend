@@ -202,5 +202,42 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "yearly",
       priority: 0.9,
     },
+
+    {
+      url: `${homeSiteConfig.url}/events`,
+      lastModified: new Date("2025-09-07"),
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${homeSiteConfig.url}/events/search`,
+      lastModified: new Date("2025-09-10"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
+    {
+      url: `${homeSiteConfig.url}/events/checkout/success`,
+      lastModified: new Date("2025-09-12"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${homeSiteConfig.url}/events/checkout/cancel`,
+      lastModified: new Date("2025-09-12"),
+      changeFrequency: "monthly",
+      priority: 0.7,
+    },
+    {
+      url: `${homeSiteConfig.url}/events/privacy-policy`,
+      lastModified: new Date("2025-09-17"),
+      changeFrequency: "yearly",
+      priority: 0.6,
+    },
+    {
+      url: `${homeSiteConfig.url}/events/terms-of-service`,
+      lastModified: new Date("2025-09-17"),
+      changeFrequency: "yearly",
+      priority: 0.6,
+    },
   ];
 }

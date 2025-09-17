@@ -66,6 +66,7 @@ import { EventCreatePayload } from "@/types/event";
 import { Calendar } from "@/components/ui/calendar";
 import { getIsoStringByTz } from "@/lib/date-utils";
 import { uploadAsset } from "@/services/asset-service";
+import { currencies } from "@/constants/shared/currencies";
 import { useCreateEventMutation } from "@/store/api/eventApi";
 import { RichTextEditor } from "@/components/rich-text-editor";
 import { eventCategories } from "@/constants/event/event-categories";
@@ -340,9 +341,7 @@ function EventBasicInfoFormCard() {
                             <CheckIcon
                               className={cn(
                                 "ml-auto",
-                                field.value.includes(option.value)
-                                  ? "opacity-100"
-                                  : "opacity-0"
+                                isSelected ? "opacity-100" : "opacity-0"
                               )}
                             />
                           </CommandItem>
@@ -407,11 +406,66 @@ function EventBasicInfoFormCard() {
           control={form.control}
           name="currency"
           render={({ field }) => (
-            <FormItem>
+            <FormItem className="flex flex-col">
               <FormLabel>Currency</FormLabel>
-              <FormControl>
-                <Input placeholder="Enter currency" {...field} />
-              </FormControl>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <FormControl>
+                    <Button
+                      variant="outline"
+                      role="combobox"
+                      className={cn(
+                        "w-full justify-between hover:bg-transparent hover:text-foreground",
+                        !field.value &&
+                          "text-muted-foreground hover:text-muted-foreground"
+                      )}
+                    >
+                      {field.value ? (
+                        <p className="truncate">{field.value}</p>
+                      ) : (
+                        "Select currency"
+                      )}
+                      <ChevronsUpDownIcon className="opacity-50" />
+                    </Button>
+                  </FormControl>
+                </PopoverTrigger>
+                <PopoverContent align="start" className="p-0">
+                  <Command>
+                    <CommandInput
+                      placeholder="Search currency..."
+                      className="h-9"
+                    />
+                    <CommandList>
+                      <CommandEmpty>No currency found.</CommandEmpty>
+                      <CommandGroup>
+                        {currencies.map((option) => {
+                          const isSelected = field.value === option.code;
+
+                          return (
+                            <CommandItem
+                              key={option.code}
+                              value={option.code}
+                              keywords={[option.name]}
+                              onSelect={field.onChange}
+                            >
+                              <span className="text-muted-foreground w-8">
+                                {option.code}
+                              </span>
+                              {option.name}
+                              <CheckIcon
+                                className={cn(
+                                  "ml-auto",
+                                  isSelected ? "opacity-100" : "opacity-0"
+                                )}
+                              />
+                            </CommandItem>
+                          );
+                        })}
+                      </CommandGroup>
+                    </CommandList>
+                  </Command>
+                </PopoverContent>
+              </Popover>
               <FormMessage />
             </FormItem>
           )}

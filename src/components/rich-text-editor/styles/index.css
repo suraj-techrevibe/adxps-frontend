@@ -16,7 +16,7 @@
   --mt-pre-background: #ececec;
   --mt-pre-border: #e0e0e0;
   --mt-pre-color: #2f2f31;
-  --mt-hr: #dcdcdc;
+  --mt-hr: #e5e7eb;
   --mt-drag-handle-hover: #5c5c5e;
 
   --mt-accent-bold-blue: #05c;
@@ -26,7 +26,7 @@
   --mt-accent-bold-red: #ae2e24;
   --mt-accent-bold-purple: #5e4db2;
 
-  --mt-accent-gray: #758195;
+  --mt-accent-gray: #86849f;
   --mt-accent-blue: #1d7afc;
   --mt-accent-teal: #2898bd;
   --mt-accent-green: #22a06b;
@@ -62,7 +62,7 @@
   --mt-pre-background: #080808;
   --mt-pre-border: #23252a;
   --mt-pre-color: #e3e4e6;
-  --mt-hr: #26282d;
+  --mt-hr: #404040;
   --mt-drag-handle-hover: #969799;
 
   --mt-accent-bold-blue: #85b8ff;
@@ -72,7 +72,7 @@
   --mt-accent-bold-red: #fd9891;
   --mt-accent-bold-purple: #b8acf6;
 
-  --mt-accent-gray: #738496;
+  --mt-accent-gray: #a3a3a3;
   --mt-accent-blue: #388bff;
   --mt-accent-teal: #42b2d7;
   --mt-accent-green: #2abb7f;

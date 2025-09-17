@@ -83,7 +83,7 @@ export const RichTextEditor = ({
       as="div"
       name="editor"
       className={cn(
-        "border-input min-data-[orientation=vertical]:h-72 flex h-auto w-full flex-col rounded-md border shadow-xs",
+        "border-input min-data-[orientation=vertical]:h-72 flex h-auto w-full flex-col rounded-md border shadow-xs dark:bg-input/30",
         "focus-within:border-ring focus-within:ring-ring/50 focus-within:ring-[3px]",
         className
       )}

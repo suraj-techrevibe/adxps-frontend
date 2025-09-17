@@ -21,9 +21,11 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { RichTextRenderer } from "@/components/rich-text-editor/rich-text-renderer";
 import { EventTicketActionCard } from "@/components/event/event-ticket-action-card";
 
-type EventDetailViewProps = { eventInfo: EventInfo };
+type EventDetailPublicViewProps = { eventInfo: EventInfo };
 
-export function EventDetailView({ eventInfo }: EventDetailViewProps) {
+export function EventDetailPublicView({
+  eventInfo,
+}: EventDetailPublicViewProps) {
   const isSaleClosed = isBefore(new Date(eventInfo.schedule.end), new Date());
 
   return (

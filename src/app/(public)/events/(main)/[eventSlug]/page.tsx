@@ -3,7 +3,7 @@ import { Metadata } from "next";
 import { CloudAlertIcon } from "lucide-react";
 
 import { getPublicEventBySlug } from "@/services/event-service";
-import { EventDetailView } from "@/components/event/event-detail-view";
+import { EventDetailPublicView } from "@/components/event/event-detail-public-view";
 
 type EventDetailPageProps = {
   params: Promise<{
@@ -52,5 +52,5 @@ export default async function EventDetailPage({
     );
   }
 
-  return <EventDetailView eventInfo={eventInfo} />;
+  return <EventDetailPublicView eventInfo={eventInfo} />;
 }

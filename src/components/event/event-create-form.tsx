@@ -66,6 +66,7 @@ import { EventCreatePayload } from "@/types/event";
 import { Calendar } from "@/components/ui/calendar";
 import { getIsoStringByTz } from "@/lib/date-utils";
 import { uploadAsset } from "@/services/asset-service";
+import { timezones } from "@/constants/shared/timezones";
 import { currencies } from "@/constants/shared/currencies";
 import { useCreateEventMutation } from "@/store/api/eventApi";
 import { RichTextEditor } from "@/components/rich-text-editor";
@@ -909,11 +910,63 @@ function EventScheduleFormCard() {
           control={form.control}
           name="schedule.timezone"
           render={({ field }) => (
-            <FormItem>
+            <FormItem className="flex flex-col">
               <FormLabel>Timezone</FormLabel>
-              <FormControl>
-                <Input placeholder="Enter timezone" {...field} />
-              </FormControl>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <FormControl>
+                    <Button
+                      variant="outline"
+                      role="combobox"
+                      className={cn(
+                        "w-full justify-between hover:bg-transparent hover:text-foreground",
+                        !field.value &&
+                          "text-muted-foreground hover:text-muted-foreground"
+                      )}
+                    >
+                      {field.value ? (
+                        <p className="truncate">{field.value}</p>
+                      ) : (
+                        "Select timezone"
+                      )}
+                      <ChevronsUpDownIcon className="opacity-50" />
+                    </Button>
+                  </FormControl>
+                </PopoverTrigger>
+                <PopoverContent align="start" className="p-0">
+                  <Command>
+                    <CommandInput
+                      placeholder="Search timezone..."
+                      className="h-9"
+                    />
+                    <CommandList>
+                      <CommandEmpty>No timezone found.</CommandEmpty>
+                      <CommandGroup>
+                        {timezones.map((option) => {
+                          const isSelected = field.value === option.tzCode;
+
+                          return (
+                            <CommandItem
+                              key={option.tzCode}
+                              value={option.tzCode}
+                              keywords={[option.city]}
+                              onSelect={field.onChange}
+                            >
+                              {option.tzCode}
+                              <CheckIcon
+                                className={cn(
+                                  "ml-auto",
+                                  isSelected ? "opacity-100" : "opacity-0"
+                                )}
+                              />
+                            </CommandItem>
+                          );
+                        })}
+                      </CommandGroup>
+                    </CommandList>
+                  </Command>
+                </PopoverContent>
+              </Popover>
               <FormMessage />
             </FormItem>
           )}

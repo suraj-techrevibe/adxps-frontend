@@ -1,10 +1,16 @@
 "use client";
 
+import {
+  CheckIcon,
+  CloudAlertIcon,
+  CopyIcon,
+  EllipsisIcon,
+  Loader2Icon,
+} from "lucide-react";
 import React from "react";
 import { toast } from "sonner";
 import { format } from "date-fns";
 import { useParams } from "next/navigation";
-import { CheckIcon, CopyIcon, EllipsisIcon } from "lucide-react";
 
 import {
   useChangeEventTicketStatusByIdMutation,
@@ -66,11 +72,27 @@ export function EventBookingDetail() {
   }
 
   if (isLoading) {
-    return <p>Loading...</p>;
+    return (
+      <div className="w-full py-12 flex justify-center items-center">
+        <Loader2Icon className="size-5 animate-spin" />
+      </div>
+    );
   }
 
   if (!isSuccess) {
-    return <p>Failed to show event booking info</p>;
+    return (
+      <div className="flex flex-col gap-2 items-center justify-center py-12">
+        <CloudAlertIcon className="size-10" />
+
+        <div className="text-center">
+          <h3 className="font-bold text-xl">Unable to load event booking</h3>
+          <p className="text-sm text-muted-foreground max-w-md">
+            The specified event booking could not be found. Please verify that
+            the event booking ID is correct and try again.
+          </p>
+        </div>
+      </div>
+    );
   }
 
   return (

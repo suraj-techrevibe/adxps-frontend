@@ -8,6 +8,8 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
 export const metadata: Metadata = {
   title: "Payment Cancelled | AD Events",
+  description:
+    "Your payment was cancelled. If this was a mistake, please try again to complete your booking with AD Events.",
 };
 
 export default function EventCheckoutCancelPage() {

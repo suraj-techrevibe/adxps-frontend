@@ -26,7 +26,7 @@ export async function generateMetadata({
 
   return {
     title: `${eventInfo.title} - AD Events`,
-    description: eventInfo.description,
+    description: eventInfo.description.replace(/<[^>]*>/g, ""),
   };
 }
 

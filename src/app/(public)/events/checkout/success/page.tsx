@@ -8,6 +8,8 @@ import { Card, CardContent, CardFooter } from "@/components/ui/card";
 
 export const metadata: Metadata = {
   title: "Payment Successful | AD Events",
+  description:
+    "Payment completed successfully with AD Events. Your booking is confirmed—get ready to enjoy unforgettable experiences and seamless event management.",
 };
 
 export default function EventCheckoutSuccessPage() {

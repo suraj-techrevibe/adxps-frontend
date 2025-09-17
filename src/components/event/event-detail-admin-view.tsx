@@ -7,10 +7,8 @@ import {
   ChevronRightIcon,
   CloudAlertIcon,
   DoorOpenIcon,
-  EllipsisVerticalIcon,
   Loader2Icon,
   MapPinIcon,
-  PrinterIcon,
 } from "lucide-react";
 import React from "react";
 import Link from "next/link";
@@ -35,14 +33,13 @@ import { getCurrencySymbol } from "@/lib/currency-utils";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { useGetEventByIdQuery } from "@/store/api/eventApi";
 import { AdminViewLayout } from "@/components/shared/admin-view-layout";
-import { EventGenerateTicketDialog } from "./event-generate-ticket-dialog";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { RichTextRenderer } from "@/components/rich-text-editor/rich-text-renderer";
 
 export function EventDetailAdminView() {
   const params = useParams<{ eventId: string }>();
-  const [isTicketDialogOpen, setIsTicketDialogOpen] =
-    React.useState<boolean>(false);
+  // const [isTicketDialogOpen, setIsTicketDialogOpen] =
+  //   React.useState<boolean>(false);
 
   const {
     data: eventInfo,
@@ -58,16 +55,16 @@ export function EventDetailAdminView() {
       title="Event Detail"
       subtitle="Here's a detailed information about an event."
       fallbackRoute="/admin/events"
-      action={
-        <Button
-          variant="outline"
-          size="icon"
-          disabled={!isSuccess || eventInfo.isFree || eventInfo.isExternalEvent}
-          onClick={() => setIsTicketDialogOpen(true)}
-        >
-          <PrinterIcon className="h-4 w-4" />
-        </Button>
-      }
+      // action={
+      //   <Button
+      //     variant="outline"
+      //     size="icon"
+      //     disabled={!isSuccess || eventInfo.isFree || eventInfo.isExternalEvent}
+      //     onClick={() => setIsTicketDialogOpen(true)}
+      //   >
+      //     <PrinterIcon className="h-4 w-4" />
+      //   </Button>
+      // }
     >
       {isLoading ? (
         <div className="w-full py-12 flex justify-center items-center">
@@ -406,11 +403,11 @@ export function EventDetailAdminView() {
             </div>
           </div>
 
-          <EventGenerateTicketDialog
+          {/* <EventGenerateTicketDialog
             eventInfo={eventInfo}
             isDialogOpen={isTicketDialogOpen}
             handleChangeDialog={(value) => setIsTicketDialogOpen(value)}
-          />
+          /> */}
         </section>
       )}
     </AdminViewLayout>

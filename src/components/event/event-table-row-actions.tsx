@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { toast } from "sonner";
 import { EllipsisIcon } from "lucide-react";
 import { Row } from "@tanstack/react-table";
 
@@ -10,10 +11,9 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { EventChangeStatusPayload, EventInfo } from "@/types/event";
 import { Button } from "@/components/ui/button";
+import { EventChangeStatusPayload, EventInfo } from "@/types/event";
 import { useChangeEventStatusMutation } from "@/store/api/eventApi";
-import { toast } from "sonner";
 
 interface EventTableRowActionsProps {
   row: Row<EventInfo>;
@@ -59,6 +59,9 @@ export function EventTableRowActions({ row }: EventTableRowActionsProps) {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-36">
+        <Link href={`/admin/events/${row.original.id}`} prefetch={false}>
+          <DropdownMenuItem>View</DropdownMenuItem>
+        </Link>
         <Link href={`/admin/events/${row.original.id}/edit`} prefetch={false}>
           <DropdownMenuItem>Edit</DropdownMenuItem>
         </Link>

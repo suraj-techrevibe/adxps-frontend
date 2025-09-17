@@ -1,7 +1,7 @@
 "use client";
 
+import { format } from "date-fns";
 import { PinIcon } from "lucide-react";
-import { formatInTimeZone } from "date-fns-tz";
 import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
 
 import {
@@ -11,7 +11,6 @@ import {
   EventVenue,
 } from "@/types/event";
 import { Badge } from "@/components/ui/badge";
-import { getTzAbbreviation } from "@/lib/date-utils";
 import { formatToTitleCase } from "@/lib/string-utils";
 import { eventColumnHeaderrMaps } from "@/constants/event/event-column-headers";
 import { DataTableColumnHeader } from "@/components/ui/data-table-column-header";
@@ -49,7 +48,7 @@ export const eventTableColumns: ColumnDef<EventInfo, any>[] = [
     cell: (info) => {
       return <span className="truncate">{info.getValue<string>()}</span>;
     },
-    enableSorting: false,
+    enableSorting: true,
     enableHiding: false,
   }),
 
@@ -93,7 +92,7 @@ export const eventTableColumns: ColumnDef<EventInfo, any>[] = [
     enableHiding: true,
   }),
 
-  columnHelper.accessor("schedule", {
+  columnHelper.accessor("schedule.start", {
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
@@ -103,18 +102,9 @@ export const eventTableColumns: ColumnDef<EventInfo, any>[] = [
     cell: (info) => {
       const schedule = info.getValue<EventSchedule>();
 
-      return (
-        <span className="truncate">
-          {formatInTimeZone(
-            schedule.start,
-            schedule.timezone,
-            "EEE, dd MMM yyyy, hh:mm aa"
-          )}
-          &nbsp;({getTzAbbreviation(schedule.timezone)})
-        </span>
-      );
+      return <span className="truncate">{format(info.getValue(), "PPp")}</span>;
     },
-    enableSorting: false,
+    enableSorting: true,
     enableHiding: true,
   }),
 

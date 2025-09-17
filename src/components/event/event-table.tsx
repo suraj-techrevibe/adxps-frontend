@@ -2,35 +2,69 @@
 
 import React from "react";
 import {
+  ColumnFiltersState,
   PaginationState,
+  SortingState,
   VisibilityState,
   getCoreRowModel,
+  getFacetedRowModel,
+  getFacetedUniqueValues,
+  getFilteredRowModel,
   getPaginationRowModel,
+  getSortedRowModel,
   useReactTable,
 } from "@tanstack/react-table";
 
 import { DataTable } from "@/components/ui/data-table";
 import { useGetEventsQuery } from "@/store/api/eventApi";
 import { eventTableColumns } from "@/components/event/event-table-columns";
+import { EventTableToolbar } from "@/components/event/event-table-toolbar";
 import { DataTablePagination } from "@/components/ui/data-table-pagination";
-import { EventTableToolbar } from "./event-table-toolbar";
 
 export function EventTable() {
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({
       organizer: false,
     });
+  const [sorting, setSorting] = React.useState<SortingState>([]);
   const [pagination, setPagination] = React.useState<PaginationState>({
     pageIndex: 0,
     pageSize: 10,
   });
+  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
+    []
+  );
 
-  const queryString = [
-    `limit=${pagination.pageSize}`,
-    `page=${pagination.pageIndex + 1}`,
-  ]
-    .filter(Boolean)
-    .join("&");
+  const queryString = React.useMemo(() => {
+    const filterParams = columnFilters
+      .filter((filter) => filter.value != null && filter.value !== "")
+      .flatMap((filter) => {
+        if (Array.isArray(filter.value)) {
+          return filter.value.map(
+            (v) => `${filter.id}=${encodeURIComponent(v)}`
+          );
+        }
+        return `${filter.id}=${encodeURIComponent(String(filter.value))}`;
+      })
+      .join("&");
+
+    const sortingParams = sorting
+      .map(
+        (sort) => `${sort.id.replace("_", ".")}:${sort.desc ? "desc" : "asc"}`
+      )
+      .join(",");
+
+    const resolvedQueryString = [
+      `limit=${pagination.pageSize}`,
+      `page=${pagination.pageIndex + 1}`,
+      filterParams ? `${filterParams}` : "",
+      sortingParams ? `sortBy=${sortingParams}` : "",
+    ]
+      .filter(Boolean)
+      .join("&");
+
+    return resolvedQueryString;
+  }, [columnFilters, sorting, pagination]);
 
   const { data: events, isLoading } = useGetEventsQuery(queryString);
 
@@ -38,15 +72,25 @@ export function EventTable() {
     data: events?.results ?? [],
     columns: eventTableColumns,
     state: {
+      sorting,
       pagination,
+      columnFilters,
       columnVisibility,
     },
     manualPagination: true,
+    manualFiltering: true,
+    manualSorting: true,
     rowCount: events?.totalResults ?? 0,
+    onSortingChange: setSorting,
     onPaginationChange: setPagination,
+    onColumnFiltersChange: setColumnFilters,
     onColumnVisibilityChange: setColumnVisibility,
     getCoreRowModel: getCoreRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
     getPaginationRowModel: getPaginationRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    getFacetedRowModel: getFacetedRowModel(),
+    getFacetedUniqueValues: getFacetedUniqueValues(),
   });
 
   return (

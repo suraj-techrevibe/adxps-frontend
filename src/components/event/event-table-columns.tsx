@@ -4,14 +4,9 @@ import { format } from "date-fns";
 import { PinIcon } from "lucide-react";
 import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
 
-import {
-  EventInfo,
-  EventOrganizer,
-  EventSchedule,
-  EventVenue,
-} from "@/types/event";
 import { Badge } from "@/components/ui/badge";
 import { formatToTitleCase } from "@/lib/string-utils";
+import { EventInfo, EventOrganizer, EventVenue } from "@/types/event";
 import { eventColumnHeaderrMaps } from "@/constants/event/event-column-headers";
 import { DataTableColumnHeader } from "@/components/ui/data-table-column-header";
 import { EventTableRowActions } from "@/components/event/event-table-row-actions";

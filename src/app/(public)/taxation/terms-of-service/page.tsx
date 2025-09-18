@@ -96,7 +96,17 @@ export default function TaxationTermsOfServicePage() {
         </p>
       </div>
       <div className="space-y-2">
-        <h3 className="text-xl font-bold">8. Changes to These Terms</h3>
+        <h3 className="text-xl font-bold">8. Service Fee Policy</h3>
+        <Separator />
+        <p className="text-muted-foreground">
+          Once AD TAX has completed the preparation of your tax return, a
+          service fee will apply even if you choose not to proceed with lodging
+          through us. In such cases, 60% of the agreed service fee shall remain
+          payable.
+        </p>
+      </div>
+      <div className="space-y-2">
+        <h3 className="text-xl font-bold">9. Changes to These Terms</h3>
         <Separator />
         <p className="text-muted-foreground">
           We reserve the right to update these terms of services at any time
@@ -105,7 +115,7 @@ export default function TaxationTermsOfServicePage() {
         </p>
       </div>
       <div className="space-y-2">
-        <h3 className="text-xl font-bold">9. Contact Us</h3>
+        <h3 className="text-xl font-bold">10. Contact Us</h3>
         <Separator />
         <p className="text-muted-foreground">
           If you have any questions regarding these terms of services, please

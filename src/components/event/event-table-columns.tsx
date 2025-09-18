@@ -59,7 +59,7 @@ export const eventTableColumns: ColumnDef<EventInfo, any>[] = [
         <div className="flex gap-2 flex-wrap">
           {info.getValue<string[]>().map((category) => {
             return (
-              <Badge key={category} variant="secondary">
+              <Badge key={category} variant="outline">
                 {formatToTitleCase(category)}
               </Badge>
             );

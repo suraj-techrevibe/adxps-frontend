@@ -84,7 +84,7 @@ export const travelFlightDealTableColumns: ColumnDef<TravelFlightDeal, any>[] =
       ),
       cell: (info) => {
         return (
-          <Badge variant="secondary" className="capitalize">
+          <Badge variant="outline" className="capitalize">
             {formatToTitleCase(info.getValue())}
           </Badge>
         );
@@ -102,9 +102,7 @@ export const travelFlightDealTableColumns: ColumnDef<TravelFlightDeal, any>[] =
       ),
       cell: (info) => {
         return (
-          <Badge variant="secondary">
-            {formatToTitleCase(info.getValue())}
-          </Badge>
+          <Badge variant="outline">{formatToTitleCase(info.getValue())}</Badge>
         );
       },
       enableSorting: false,

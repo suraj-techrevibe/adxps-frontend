@@ -69,7 +69,7 @@ export const userTableColumns: ColumnDef<User, any>[] = [
     ),
     cell: (info) => {
       return (
-        <Badge variant="secondary" className="capitalize">
+        <Badge variant="outline" className="capitalize">
           {formatToTitleCase(info.getValue())}
         </Badge>
       );

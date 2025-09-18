@@ -1,5 +1,3 @@
-import { PaymentStatusEnum } from "@/types/payment";
-
 export enum EventCategoryEnum {
   Music = "Music",
   Sports = "Sports",
@@ -127,6 +125,12 @@ export enum EventBookingTicketStatusEnum {
   CANCELLED = "CANCELLED",
 }
 
+export enum EventBookingPaymentStatusEnum {
+  PENDING = "PENDING",
+  PAID = "PAID",
+  FAILED = "FAILED",
+}
+
 export type EventBookingTicket = {
   id: string;
   variant: string;
@@ -149,7 +153,7 @@ export type EventBooking = {
   tickets: EventBookingTicket[];
   payment: {
     method: string;
-    status: PaymentStatusEnum;
+    status: EventBookingPaymentStatusEnum;
   };
   sessionId: string;
   paymentIntentId: string;

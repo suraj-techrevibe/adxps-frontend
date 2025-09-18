@@ -1,5 +1,6 @@
 "use client";
 
+import { format } from "date-fns";
 import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
 
 import { EventBooking } from "@/types/event";
@@ -8,7 +9,7 @@ import { formatToTitleCase } from "@/lib/string-utils";
 import { EventBookingTableRowActions } from "./event-booking-table-row-actions";
 import { DataTableColumnHeader } from "@/components/ui/data-table-column-header";
 import { eventBookingColumnHeaderrMaps } from "@/constants/event/event-booking-column-headers";
-import { format } from "date-fns";
+import { eventBookingPaymentStatuses } from "@/constants/event/event-booking-payment-statuses";
 
 const columnHelper = createColumnHelper<EventBooking>();
 
@@ -112,10 +113,14 @@ export const eventBookingTableColumns: ColumnDef<EventBooking, any>[] = [
       />
     ),
     cell: (info) => {
+      const option = eventBookingPaymentStatuses.find(
+        (opt) => opt.value === info.getValue<string>()
+      );
+
       return (
         <span className="truncate">
-          <Badge variant="secondary" className="capitalize">
-            {formatToTitleCase(info.getValue())}
+          <Badge variant="default" className={option?.className}>
+            {option?.label}
           </Badge>
         </span>
       );

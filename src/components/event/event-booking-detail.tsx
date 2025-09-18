@@ -38,6 +38,7 @@ import { formatToTitleCase } from "@/lib/string-utils";
 import { getCurrencySymbol } from "@/lib/currency-utils";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { eventTicketStatuses } from "@/constants/event/event-ticket-statuses";
+import { eventBookingPaymentStatuses } from "@/constants/event/event-booking-payment-statuses";
 
 export function EventBookingDetail() {
   const params = useParams<{ eventBookingId: string }>();
@@ -94,6 +95,10 @@ export function EventBookingDetail() {
       </div>
     );
   }
+
+  const paymentStatusOption = eventBookingPaymentStatuses.find(
+    (opt) => opt.value === eventBookingInfo.payment.status
+  );
 
   return (
     <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
@@ -250,53 +255,62 @@ export function EventBookingDetail() {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {eventBookingInfo.tickets.map((ticket) => (
-                  <TableRow key={ticket.id}>
-                    <TableCell className="font-medium">{ticket.id}</TableCell>
-                    <TableCell>{ticket.variant}</TableCell>
-                    <TableCell>{ticket.price}</TableCell>
-                    <TableCell>
-                      <Badge variant="secondary">
-                        {formatToTitleCase(ticket.status)}
-                      </Badge>
-                    </TableCell>
-                    <TableCell>
-                      <DropdownMenu>
-                        <DropdownMenuTrigger asChild>
-                          <Button
-                            variant="ghost"
-                            className="flex h-8 w-8 p-0 data-[state=open]:bg-muted"
-                          >
-                            <EllipsisIcon className="h-4 w-4" />
-                            <span className="sr-only">Open menu</span>
-                          </Button>
-                        </DropdownMenuTrigger>
-                        <DropdownMenuContent align="end" className="w-36">
-                          <DropdownMenuLabel>Change Status</DropdownMenuLabel>
-                          <DropdownMenuGroup>
-                            {eventTicketStatuses.map((option) => {
-                              return (
-                                <DropdownMenuCheckboxItem
-                                  key={option.value}
-                                  checked={ticket.status === option.value}
-                                  onCheckedChange={(value) =>
-                                    value &&
-                                    handleChangeEventTicketStatus(
-                                      ticket.id,
-                                      option.value
-                                    )
-                                  }
-                                >
-                                  {option.label}
-                                </DropdownMenuCheckboxItem>
-                              );
-                            })}
-                          </DropdownMenuGroup>
-                        </DropdownMenuContent>
-                      </DropdownMenu>
-                    </TableCell>
-                  </TableRow>
-                ))}
+                {eventBookingInfo.tickets.map((ticket) => {
+                  const ticketStatusOption = eventTicketStatuses.find(
+                    (opt) => opt.value === ticket.status
+                  );
+
+                  return (
+                    <TableRow key={ticket.id}>
+                      <TableCell className="font-medium">{ticket.id}</TableCell>
+                      <TableCell>{ticket.variant}</TableCell>
+                      <TableCell>{ticket.price}</TableCell>
+                      <TableCell>
+                        <Badge
+                          variant="default"
+                          className={ticketStatusOption?.className}
+                        >
+                          {ticketStatusOption?.label}
+                        </Badge>
+                      </TableCell>
+                      <TableCell>
+                        <DropdownMenu>
+                          <DropdownMenuTrigger asChild>
+                            <Button
+                              variant="ghost"
+                              className="flex h-8 w-8 p-0 data-[state=open]:bg-muted"
+                            >
+                              <EllipsisIcon className="h-4 w-4" />
+                              <span className="sr-only">Open menu</span>
+                            </Button>
+                          </DropdownMenuTrigger>
+                          <DropdownMenuContent align="end" className="w-36">
+                            <DropdownMenuLabel>Change Status</DropdownMenuLabel>
+                            <DropdownMenuGroup>
+                              {eventTicketStatuses.map((option) => {
+                                return (
+                                  <DropdownMenuCheckboxItem
+                                    key={option.value}
+                                    checked={ticket.status === option.value}
+                                    onCheckedChange={(value) =>
+                                      value &&
+                                      handleChangeEventTicketStatus(
+                                        ticket.id,
+                                        option.value
+                                      )
+                                    }
+                                  >
+                                    {option.label}
+                                  </DropdownMenuCheckboxItem>
+                                );
+                              })}
+                            </DropdownMenuGroup>
+                          </DropdownMenuContent>
+                        </DropdownMenu>
+                      </TableCell>
+                    </TableRow>
+                  );
+                })}
               </TableBody>
             </Table>
           </CardContent>
@@ -378,8 +392,11 @@ export function EventBookingDetail() {
               <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
                 Payment Status
               </p>
-              <Badge variant="secondary">
-                {formatToTitleCase(eventBookingInfo.payment.status)}
+              <Badge
+                variant="default"
+                className={paymentStatusOption?.className}
+              >
+                {paymentStatusOption?.label}
               </Badge>
             </div>
           </CardContent>

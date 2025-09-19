@@ -36,8 +36,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatToTitleCase } from "@/lib/string-utils";
 import { getCurrencySymbol } from "@/lib/currency-utils";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { eventTicketStatuses } from "@/constants/event/event-ticket-statuses";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { eventBookingPaymentStatuses } from "@/constants/event/event-booking-payment-statuses";
 
 export function EventBookingDetail() {
@@ -66,7 +66,7 @@ export function EventBookingDetail() {
         },
       };
       await changeEventTicketStatus(payload).unwrap();
-      toast.error("Change ticket status successfully");
+      toast.success("Change ticket status successfully");
     } catch {
       toast.error("Failed to change ticket status");
     }

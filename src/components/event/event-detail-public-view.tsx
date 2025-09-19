@@ -8,8 +8,8 @@ import {
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { isBefore } from "date-fns";
 import { formatInTimeZone } from "date-fns-tz";
+import { format, isBefore, subDays } from "date-fns";
 
 import { cn } from "@/lib/utils";
 import { EventInfo } from "@/types/event";
@@ -206,13 +206,15 @@ export function EventDetailPublicView({
 
                 <div className="border rounded-xl p-6">
                   <p className="font-medium text-sm">Refund Policy</p>
-                  <div>
-                    {eventInfo.isFree ? (
-                      <p className="text-muted-foreground text-sm">-</p>
-                    ) : (
-                      <RichTextRenderer content={eventInfo.refundPolicy} />
-                    )}
-                  </div>
+
+                  <p className="text-muted-foreground text-sm">
+                    {eventInfo.isFree
+                      ? "Please note that payments are considered final and non-refundable."
+                      : `Please note that no refund requests will be accepted or processed after ${format(
+                          subDays(new Date(eventInfo.refundDealine ?? ""), 1),
+                          "do MMMM yyyy"
+                        )}.`}
+                  </p>
                 </div>
               </div>
             </div>

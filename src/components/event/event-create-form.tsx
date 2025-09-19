@@ -122,7 +122,7 @@ export function EventCreateForm() {
         name: "",
         email: "",
       },
-      refundPolicy: "",
+      refundDealine: null,
       minimumAge: "",
       isTransferable: "",
       tags: [],
@@ -142,7 +142,7 @@ export function EventCreateForm() {
         tickets,
         minimumAge,
         isTransferable,
-        refundPolicy,
+        refundDealine,
         isExternalEvent,
         redirectLink,
         ...others
@@ -200,7 +200,12 @@ export function EventCreateForm() {
         ...(minimumAge && {
           minimumAge: parseInt(minimumAge),
         }),
-        refundPolicy: isFree === "yes" ? null : refundPolicy!,
+        refundDealine:
+          isFree === "yes"
+            ? null
+            : refundDealine
+            ? refundDealine.toISOString()
+            : new Date().toISOString(),
         isTransferable: isFree === "yes" ? null : isTransferable === "yes",
         isExternalEvent: isExternalEvent === "yes",
         redirectLink: isExternalEvent === "yes" ? redirectLink : null,
@@ -1378,25 +1383,40 @@ function EventAdditionalInfoFormCard() {
         {form.watch("isFree") === "no" && (
           <FormField
             control={form.control}
-            name="refundPolicy"
+            name="refundDealine"
             render={({ field }) => (
-              <FormItem className="sm:col-span-2">
-                <FormLabel>Refund policy</FormLabel>
-                <FormControl>
-                  <RichTextEditor
-                    {...field}
-                    throttleDelay={100}
-                    className={cn("h-full min-h-56 w-full min-w-0 rounded-lg", {
-                      "border-destructive focus-within:border-destructive":
-                        form.formState.errors.refundPolicy,
-                    })}
-                    editorContentClassName="overflow-auto h-full flex grow"
-                    output="html"
-                    placeholder="Enter refund policy"
-                    editable={true}
-                    editorClassName="focus:outline-hidden px-3 py-3 h-full grow"
-                  />
-                </FormControl>
+              <FormItem>
+                <FormLabel>Refund dealine</FormLabel>
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <FormControl>
+                      <Button
+                        variant="outline"
+                        className={cn(
+                          "w-full pl-3 text-left font-normal hover:bg-background text-foreground hover:text-foreground",
+                          !field.value &&
+                            "text-muted-foreground hover:text-muted-foreground"
+                        )}
+                      >
+                        {field.value ? (
+                          format(field.value, "PPP")
+                        ) : (
+                          <span>Select a date</span>
+                        )}
+                        <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                      </Button>
+                    </FormControl>
+                  </PopoverTrigger>
+                  <PopoverContent className="w-auto p-0" align="start">
+                    <Calendar
+                      mode="single"
+                      selected={field.value ?? undefined}
+                      onSelect={field.onChange}
+                      disabled={[{ before: new Date() }]}
+                      autoFocus
+                    />
+                  </PopoverContent>
+                </Popover>
                 <FormMessage />
               </FormItem>
             )}

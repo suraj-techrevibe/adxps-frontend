@@ -272,7 +272,7 @@ export const eventFormSchema = z
           message: "Organizer email is invalid",
         }),
     }),
-    refundPolicy: z.string().trim().optional(),
+    refundDealine: z.date().nullable(),
     minimumAge: z
       .string()
       .trim()
@@ -349,23 +349,11 @@ export const eventFormSchema = z
         }
       });
 
-      if (!values.refundPolicy) {
+      if (!values.refundDealine) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
-          message: "Please enter refund policy.",
-          path: ["refundPolicy"],
-        });
-      } else if (values.refundPolicy.length === 0) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "Please enter refund policy.",
-          path: ["refundPolicy"],
-        });
-      } else if (values.refundPolicy.length < 25) {
-        ctx.addIssue({
-          code: z.ZodIssueCode.custom,
-          message: "Refund policy must be at least 25 characters long.",
-          path: ["refundPolicy"],
+          message: "Please select date.",
+          path: ["refundDealine"],
         });
       }
 

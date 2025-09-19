@@ -6,7 +6,7 @@ const eventColumnHeaders = {
   categories: "Category",
   cover: "Cover Image",
   venue: "Venue",
-  schedule_start: "Scheduled At",
+  schedule_occurrences: "Scheduled At",
   tickets: "Tickets",
   organizer: "Organizer",
   refundPolicy: "Refund Policy",

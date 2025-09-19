@@ -25,10 +25,12 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
+import { cn } from "@/lib/utils";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getInitials } from "@/lib/string-utils";
 import { getTzAbbreviation } from "@/lib/date-utils";
+import { Separator } from "@/components/ui/separator";
 import { getCurrencySymbol } from "@/lib/currency-utils";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { useGetEventByIdQuery } from "@/store/api/eventApi";
@@ -48,7 +50,17 @@ export function EventDetailAdminView() {
   } = useGetEventByIdQuery(params.eventId);
 
   const isSaleClosed =
-    isSuccess && isBefore(new Date(eventInfo.schedule.end), new Date());
+    isSuccess &&
+    isBefore(
+      new Date(
+        eventInfo.schedule.occurrences.length > 0
+          ? eventInfo.schedule.occurrences[
+              eventInfo.schedule.occurrences.length - 1
+            ].end
+          : ""
+      ),
+      new Date()
+    );
 
   return (
     <AdminViewLayout
@@ -142,57 +154,73 @@ export function EventDetailAdminView() {
               <div className="space-y-3">
                 <h4 className="text-xl font-bold">Date & Time</h4>
 
-                <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-4">
-                  <div className="flex gap-2.5 items-start">
-                    <div className="size-10 bg-primary rounded-lg flex justify-center items-center shrink-0">
-                      <CalendarCheckIcon className="size-5 text-background" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium">Start Date</p>
-                      <p className="text-sm text-muted-foreground">
-                        {formatInTimeZone(
-                          eventInfo.schedule.start,
-                          eventInfo.schedule.timezone,
-                          "EEE, dd MMM yyyy, hh:mm aa"
+                <div
+                  className={cn(
+                    "flex flex-col gap-4",
+                    eventInfo.schedule.occurrences.length > 1 &&
+                      "border p-4 rounded-xl"
+                  )}
+                >
+                  {eventInfo.schedule.occurrences.map((occurence, index) => {
+                    return (
+                      <div key={index}>
+                        {eventInfo.schedule.occurrences.length > 1 && (
+                          <h4 className="font-bold text-base mb-2">
+                            Day {index + 1}
+                          </h4>
                         )}
-                        &nbsp;({getTzAbbreviation(eventInfo.schedule.timezone)})
-                      </p>
-                    </div>
-                  </div>
 
-                  <div className="flex gap-2.5 items-start">
-                    <div className="size-10 bg-primary rounded-lg flex justify-center items-center shrink-0">
-                      <CalendarXIcon className="size-5 text-background" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium">End Date</p>
-                      <p className="text-sm text-muted-foreground">
-                        {formatInTimeZone(
-                          eventInfo.schedule.end,
-                          eventInfo.schedule.timezone,
-                          "EEE, dd MMM yyyy, hh:mm aa"
-                        )}
-                        &nbsp;({getTzAbbreviation(eventInfo.schedule.timezone)})
-                      </p>
-                    </div>
-                  </div>
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                          <div className="flex gap-2.5 items-start">
+                            <div className="size-10 bg-primary rounded-lg flex justify-center items-center shrink-0">
+                              <CalendarCheckIcon className="size-5 text-background" />
+                            </div>
+                            <div>
+                              <p className="text-sm font-medium">Schedule on</p>
+                              <p className="text-sm text-muted-foreground">
+                                {formatInTimeZone(
+                                  occurence.start,
+                                  eventInfo.schedule.timezone,
+                                  "EEE, dd MMM yyyy, hh:mm aa"
+                                )}
+                                {formatInTimeZone(
+                                  occurence.end,
+                                  eventInfo.schedule.timezone,
+                                  " - hh:mm aa"
+                                )}
+                                &nbsp;(
+                                {getTzAbbreviation(eventInfo.schedule.timezone)}
+                                )
+                              </p>
+                            </div>
+                          </div>
 
-                  <div className="flex gap-2.5 items-start">
-                    <div className="size-10 bg-primary rounded-lg flex justify-center items-center shrink-0">
-                      <DoorOpenIcon className="size-5 text-background" />
-                    </div>
-                    <div>
-                      <p className="text-sm font-medium">Entry Time</p>
-                      <p className="text-sm text-muted-foreground">
-                        {formatInTimeZone(
-                          eventInfo.schedule.entry,
-                          eventInfo.schedule.timezone,
-                          "EEE, dd MMM yyyy, hh:mm aa"
-                        )}
-                        &nbsp;({getTzAbbreviation(eventInfo.schedule.timezone)})
-                      </p>
-                    </div>
-                  </div>
+                          <div className="flex gap-2.5 items-start">
+                            <div className="size-10 bg-primary rounded-lg flex justify-center items-center shrink-0">
+                              <DoorOpenIcon className="size-5 text-background" />
+                            </div>
+                            <div>
+                              <p className="text-sm font-medium">
+                                Door opens at
+                              </p>
+                              <p className="text-sm text-muted-foreground">
+                                {formatInTimeZone(
+                                  occurence.entry,
+                                  eventInfo.schedule.timezone,
+                                  "hh:mm aa"
+                                )}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+
+                        {eventInfo.schedule.occurrences.length > 1 &&
+                          index < eventInfo.schedule.occurrences.length - 1 && (
+                            <Separator className="mt-4" />
+                          )}
+                      </div>
+                    );
+                  })}
                 </div>
               </div>
 

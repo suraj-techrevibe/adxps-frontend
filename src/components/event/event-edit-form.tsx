@@ -2,6 +2,7 @@
 
 import {
   CalendarIcon,
+  CalendarXIcon,
   CheckIcon,
   ChevronsUpDownIcon,
   Clock2Icon,
@@ -116,19 +117,15 @@ export function EventEditForm() {
         },
       },
       schedule: {
-        start: {
-          date: null,
-          time: "",
-        },
-        end: {
-          date: null,
-          time: "",
-        },
-        entry: {
-          date: null,
-          time: "",
-        },
         timezone: "",
+        occurrences: [
+          {
+            date: null,
+            startTime: "",
+            endTime: "",
+            entryTime: "",
+          },
+        ],
       },
       isFree: "",
       currency: "",
@@ -179,22 +176,24 @@ export function EventEditForm() {
               : null,
         },
         schedule: {
-          start: getIsoStringByTz(
-            schedule.start.date!,
-            schedule.start.time,
-            schedule.timezone
-          ),
-          end: getIsoStringByTz(
-            schedule.end.date!,
-            schedule.end.time,
-            schedule.timezone
-          ),
-          entry: getIsoStringByTz(
-            schedule.entry.date!,
-            schedule.entry.time,
-            schedule.timezone
-          ),
           timezone: schedule.timezone,
+          occurrences: schedule.occurrences.map((occurence) => ({
+            start: getIsoStringByTz(
+              occurence.date!,
+              occurence.startTime,
+              schedule.timezone
+            ),
+            end: getIsoStringByTz(
+              occurence.date!,
+              occurence.endTime,
+              schedule.timezone
+            ),
+            entry: getIsoStringByTz(
+              occurence.date!,
+              occurence.entryTime,
+              schedule.timezone
+            ),
+          })),
         },
         isFree: isFree === "yes",
         currency: isFree === "yes" ? null : currency!,
@@ -253,49 +252,31 @@ export function EventEditForm() {
               },
         },
         schedule: {
-          start: {
-            date: new Date(
-              formatInTimeZone(
-                eventInfo.schedule.start,
-                eventInfo.schedule.timezone,
-                "yyyy-MM-dd"
-              )
-            ),
-            time: formatInTimeZone(
-              eventInfo.schedule.start,
-              eventInfo.schedule.timezone,
-              "kk:mm"
-            ),
-          },
-          end: {
-            date: new Date(
-              formatInTimeZone(
-                eventInfo.schedule.end,
-                eventInfo.schedule.timezone,
-                "yyyy-MM-dd"
-              )
-            ),
-            time: formatInTimeZone(
-              eventInfo.schedule.end,
-              eventInfo.schedule.timezone,
-              "kk:mm"
-            ),
-          },
-          entry: {
-            date: new Date(
-              formatInTimeZone(
-                eventInfo.schedule.entry,
-                eventInfo.schedule.timezone,
-                "yyyy-MM-dd"
-              )
-            ),
-            time: formatInTimeZone(
-              eventInfo.schedule.entry,
-              eventInfo.schedule.timezone,
-              "kk:mm"
-            ),
-          },
           timezone: eventInfo.schedule.timezone,
+          occurrences: eventInfo.schedule.occurrences.map((occurence) => ({
+            date: new Date(
+              formatInTimeZone(
+                occurence.start,
+                eventInfo.schedule.timezone,
+                "yyyy-MM-dd"
+              )
+            ),
+            startTime: formatInTimeZone(
+              occurence.start,
+              eventInfo.schedule.timezone,
+              "kk:mm"
+            ),
+            endTime: formatInTimeZone(
+              occurence.end,
+              eventInfo.schedule.timezone,
+              "kk:mm"
+            ),
+            entryTime: formatInTimeZone(
+              occurence.entry,
+              eventInfo.schedule.timezone,
+              "kk:mm"
+            ),
+          })),
         },
         isFree: eventInfo.isFree ? "yes" : "no",
         currency: eventInfo.isFree ? "" : eventInfo.currency ?? "",
@@ -845,207 +826,39 @@ function EventVenueFormCard() {
 function EventScheduleFormCard() {
   const form = useFormContext<EventFormValues>();
 
+  const {
+    fields: occurrenceFields,
+    append: appendOccurrence,
+    remove: removeOccurrence,
+  } = useFieldArray({
+    name: "schedule.occurrences",
+    control: form.control,
+  });
+
   return (
     <Card className="col-span-1 sm:col-span-2 py-4 gap-2 shadow-xs">
       <CardHeader className="px-4">
         <CardTitle>Schedule Information</CardTitle>
+        <CardAction>
+          <Button
+            type="button"
+            size="sm"
+            variant="outline"
+            onClick={() =>
+              appendOccurrence({
+                date: null,
+                startTime: "",
+                endTime: "",
+                entryTime: "",
+              })
+            }
+          >
+            <PlusIcon />
+            Add Day
+          </Button>
+        </CardAction>
       </CardHeader>
-      <CardContent className="px-4 grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
-        <FormField
-          control={form.control}
-          name="schedule.start.date"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Start date</FormLabel>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <FormControl>
-                    <Button
-                      variant="outline"
-                      className={cn(
-                        "w-full pl-3 text-left font-normal hover:bg-background text-foreground hover:text-foreground",
-                        !field.value &&
-                          "text-muted-foreground hover:text-muted-foreground"
-                      )}
-                    >
-                      {field.value ? (
-                        format(field.value, "PPP")
-                      ) : (
-                        <span>Select a date</span>
-                      )}
-                      <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                    </Button>
-                  </FormControl>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0" align="start">
-                  <Calendar
-                    mode="single"
-                    selected={field.value ?? undefined}
-                    onSelect={field.onChange}
-                    disabled={[{ before: new Date() }]}
-                    autoFocus
-                  />
-                </PopoverContent>
-              </Popover>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          control={form.control}
-          name="schedule.start.time"
-          render={({ field, fieldState }) => (
-            <FormItem>
-              <FormLabel>Start time</FormLabel>
-              <FormControl>
-                <div className="relative flex w-full items-center gap-2">
-                  <Input
-                    type="time"
-                    placeholder="Enter time"
-                    step="0"
-                    className="appearance-none pr-8 [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
-                    aria-invalid={!!fieldState.error}
-                    {...field}
-                  />
-                  <Clock2Icon className="text-muted-foreground pointer-events-none absolute right-2.5 size-4 select-none" />
-                </div>
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          control={form.control}
-          name="schedule.end.date"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>End date</FormLabel>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <FormControl>
-                    <Button
-                      variant="outline"
-                      className={cn(
-                        "w-full pl-3 text-left font-normal hover:bg-background text-foreground hover:text-foreground",
-                        !field.value &&
-                          "text-muted-foreground hover:text-muted-foreground"
-                      )}
-                    >
-                      {field.value ? (
-                        format(field.value, "PPP")
-                      ) : (
-                        <span>Select a date</span>
-                      )}
-                      <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                    </Button>
-                  </FormControl>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0" align="start">
-                  <Calendar
-                    mode="single"
-                    selected={field.value ?? undefined}
-                    onSelect={field.onChange}
-                    disabled={[{ before: new Date() }]}
-                    autoFocus
-                  />
-                </PopoverContent>
-              </Popover>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          control={form.control}
-          name="schedule.end.time"
-          render={({ field, fieldState }) => (
-            <FormItem>
-              <FormLabel>End time</FormLabel>
-              <FormControl>
-                <div className="relative flex w-full items-center gap-2">
-                  <Input
-                    type="time"
-                    placeholder="Enter time"
-                    step="0"
-                    className="appearance-none pr-8 [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
-                    aria-invalid={!!fieldState.error}
-                    {...field}
-                  />
-                  <Clock2Icon className="text-muted-foreground pointer-events-none absolute right-2.5 size-4 select-none" />
-                </div>
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          control={form.control}
-          name="schedule.entry.date"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Entry date</FormLabel>
-              <Popover>
-                <PopoverTrigger asChild>
-                  <FormControl>
-                    <Button
-                      variant="outline"
-                      className={cn(
-                        "w-full pl-3 text-left font-normal hover:bg-background text-foreground hover:text-foreground",
-                        !field.value &&
-                          "text-muted-foreground hover:text-muted-foreground"
-                      )}
-                    >
-                      {field.value ? (
-                        format(field.value, "PPP")
-                      ) : (
-                        <span>Select a date</span>
-                      )}
-                      <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                    </Button>
-                  </FormControl>
-                </PopoverTrigger>
-                <PopoverContent className="w-auto p-0" align="start">
-                  <Calendar
-                    mode="single"
-                    selected={field.value ?? undefined}
-                    onSelect={field.onChange}
-                    disabled={[{ before: new Date() }]}
-                    autoFocus
-                  />
-                </PopoverContent>
-              </Popover>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          control={form.control}
-          name="schedule.entry.time"
-          render={({ field, fieldState }) => (
-            <FormItem>
-              <FormLabel>Entry time</FormLabel>
-              <FormControl>
-                <div className="relative flex w-full items-center gap-2">
-                  <Input
-                    type="time"
-                    placeholder="Enter time"
-                    step="0"
-                    className="appearance-none pr-8 [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
-                    aria-invalid={!!fieldState.error}
-                    {...field}
-                  />
-                  <Clock2Icon className="text-muted-foreground pointer-events-none absolute right-2.5 size-4 select-none" />
-                </div>
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
+      <CardContent className="px-4 grid grid-cols-1 gap-4 items-start">
         <FormField
           control={form.control}
           name="schedule.timezone"
@@ -1111,6 +924,165 @@ function EventScheduleFormCard() {
             </FormItem>
           )}
         />
+
+        {occurrenceFields.length === 0 ? (
+          <div>
+            <div className="flex flex-col gap-2 items-center justify-center py-12">
+              <CalendarXIcon className="size-9" />
+
+              <div className="text-center">
+                <h3 className="font-bold text-lg">No Day Added Yet</h3>
+                <p className="text-sm text-muted-foreground max-w-md">
+                  Click &quot;Add Dayt&quot; to include a new occurrence in the
+                  event.
+                </p>
+              </div>
+            </div>
+          </div>
+        ) : (
+          <div className="space-y-4">
+            {occurrenceFields.map((occurrenceField, index) => {
+              return (
+                <div
+                  key={occurrenceField.id}
+                  className="p-4 border rounded-lg space-y-2"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <p className="text-sm font-medium">Day {index + 1}</p>
+                    {index > 0 && (
+                      <Button
+                        type="button"
+                        size="icon"
+                        variant="outline"
+                        onClick={() => removeOccurrence(index)}
+                      >
+                        <TrashIcon />
+                      </Button>
+                    )}
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <FormField
+                      control={form.control}
+                      name={`schedule.occurrences.${index}.date`}
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Date</FormLabel>
+                          <Popover>
+                            <PopoverTrigger asChild>
+                              <FormControl>
+                                <Button
+                                  variant="outline"
+                                  className={cn(
+                                    "w-full pl-3 text-left font-normal hover:bg-background text-foreground hover:text-foreground",
+                                    !field.value &&
+                                      "text-muted-foreground hover:text-muted-foreground"
+                                  )}
+                                >
+                                  {field.value ? (
+                                    format(field.value, "PPP")
+                                  ) : (
+                                    <span>Select a date</span>
+                                  )}
+                                  <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                                </Button>
+                              </FormControl>
+                            </PopoverTrigger>
+                            <PopoverContent
+                              className="w-auto p-0"
+                              align="start"
+                            >
+                              <Calendar
+                                mode="single"
+                                selected={field.value ?? undefined}
+                                onSelect={field.onChange}
+                                disabled={[{ before: new Date() }]}
+                                autoFocus
+                              />
+                            </PopoverContent>
+                          </Popover>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name={`schedule.occurrences.${index}.entryTime`}
+                      render={({ field, fieldState }) => (
+                        <FormItem>
+                          <FormLabel>Entry time</FormLabel>
+                          <FormControl>
+                            <div className="relative flex w-full items-center gap-2">
+                              <Input
+                                type="time"
+                                placeholder="Enter entry time"
+                                step="0"
+                                className="appearance-none pr-8 [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
+                                aria-invalid={!!fieldState.error}
+                                {...field}
+                              />
+                              <Clock2Icon className="text-muted-foreground pointer-events-none absolute right-2.5 size-4 select-none" />
+                            </div>
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name={`schedule.occurrences.${index}.startTime`}
+                      render={({ field, fieldState }) => (
+                        <FormItem>
+                          <FormLabel>Start time</FormLabel>
+                          <FormControl>
+                            <div className="relative flex w-full items-center gap-2">
+                              <Input
+                                type="time"
+                                placeholder="Enter start time"
+                                step="0"
+                                className="appearance-none pr-8 [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
+                                aria-invalid={!!fieldState.error}
+                                {...field}
+                              />
+                              <Clock2Icon className="text-muted-foreground pointer-events-none absolute right-2.5 size-4 select-none" />
+                            </div>
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+
+                    <FormField
+                      control={form.control}
+                      name={`schedule.occurrences.${index}.endTime`}
+                      render={({ field, fieldState }) => (
+                        <FormItem>
+                          <FormLabel>End time</FormLabel>
+                          <FormControl>
+                            <div className="relative flex w-full items-center gap-2">
+                              <Input
+                                type="time"
+                                placeholder="Enter end time"
+                                step="0"
+                                className="appearance-none pr-8 [&::-webkit-calendar-picker-indicator]:hidden [&::-webkit-calendar-picker-indicator]:appearance-none"
+                                aria-invalid={!!fieldState.error}
+                                {...field}
+                              />
+                              <Clock2Icon className="text-muted-foreground pointer-events-none absolute right-2.5 size-4 select-none" />
+                            </div>
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        )}
       </CardContent>
     </Card>
   );
@@ -1197,6 +1169,7 @@ function EventTicketsFormCard() {
                         name={`tickets.${index}.variant`}
                         render={({ field }) => (
                           <FormItem>
+                            <FormLabel>Ticket type</FormLabel>
                             <FormControl>
                               <Input
                                 placeholder="Enter ticket type"
@@ -1213,6 +1186,7 @@ function EventTicketsFormCard() {
                         name={`tickets.${index}.price`}
                         render={({ field }) => (
                           <FormItem>
+                            <FormLabel>Ticket price</FormLabel>
                             <FormControl>
                               <Input
                                 type="number"
@@ -1230,6 +1204,7 @@ function EventTicketsFormCard() {
                         name={`tickets.${index}.total`}
                         render={({ field }) => (
                           <FormItem>
+                            <FormLabel>Total tickets</FormLabel>
                             <FormControl>
                               <Input
                                 type="number"
@@ -1247,6 +1222,7 @@ function EventTicketsFormCard() {
                         name={`tickets.${index}.bookingFee`}
                         render={({ field }) => (
                           <FormItem>
+                            <FormLabel>Booking fee</FormLabel>
                             <FormControl>
                               <Input
                                 type="number"
@@ -1354,6 +1330,7 @@ function EventGuestsFormCard() {
                         name={`guests.${index}.name`}
                         render={({ field }) => (
                           <FormItem>
+                            <FormLabel>Guest name</FormLabel>
                             <FormControl>
                               <Input
                                 placeholder="Enter guest name"
@@ -1370,6 +1347,7 @@ function EventGuestsFormCard() {
                         name={`guests.${index}.title`}
                         render={({ field }) => (
                           <FormItem>
+                            <FormLabel>Guest title</FormLabel>
                             <FormControl>
                               <Input
                                 placeholder="Enter guest title"

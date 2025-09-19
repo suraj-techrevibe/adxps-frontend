@@ -6,7 +6,12 @@ import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
 
 import { Badge } from "@/components/ui/badge";
 import { formatToTitleCase } from "@/lib/string-utils";
-import { EventInfo, EventOrganizer, EventVenue } from "@/types/event";
+import {
+  EventInfo,
+  EventOrganizer,
+  EventScheduleOccurence,
+  EventVenue,
+} from "@/types/event";
 import { eventColumnHeaderrMaps } from "@/constants/event/event-column-headers";
 import { DataTableColumnHeader } from "@/components/ui/data-table-column-header";
 import { EventTableRowActions } from "@/components/event/event-table-row-actions";
@@ -87,7 +92,7 @@ export const eventTableColumns: ColumnDef<EventInfo, any>[] = [
     enableHiding: true,
   }),
 
-  columnHelper.accessor("schedule.start", {
+  columnHelper.accessor("schedule.occurrences", {
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
@@ -95,7 +100,8 @@ export const eventTableColumns: ColumnDef<EventInfo, any>[] = [
       />
     ),
     cell: (info) => {
-      return <span className="truncate">{format(info.getValue(), "PPp")}</span>;
+      const startDate = info.getValue<EventScheduleOccurence[]>()[0]?.start;
+      return <span className="truncate">{format(startDate, "PPp")}</span>;
     },
     enableSorting: true,
     enableHiding: true,

@@ -23,10 +23,14 @@ export type EventVenue = {
   } | null;
 };
 
-export type EventSchedule = {
+export type EventScheduleOccurence = {
   start: string;
   end: string;
   entry: string;
+};
+
+export type EventSchedule = {
+  occurrences: EventScheduleOccurence[];
   timezone: string;
 };
 

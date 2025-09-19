@@ -85,124 +85,111 @@ export const eventFormSchema = z
         lng: z.string().trim().optional(),
       }),
     }),
-    schedule: z
-      .object({
-        start: z.object({
-          date: z
-            .date()
-            .nullable()
-            .refine((value) => value, {
-              message: "Please select start date.",
-            }),
-          time: z
-            .string()
-            .trim()
-            .nonempty({
-              message: "Please enter start time.",
-            })
-            .time({
-              message: "Start time is invalid.",
-            }),
-        }),
-        end: z.object({
-          date: z
-            .date()
-            .nullable()
-            .refine((value) => value, {
-              message: "Please select end date.",
-            }),
-          time: z
-            .string()
-            .trim()
-            .nonempty({
-              message: "Please enter end time.",
-            })
-            .time({
-              message: "End time is invalid.",
-            }),
-        }),
-        entry: z.object({
-          date: z
-            .date()
-            .nullable()
-            .refine((value) => value, {
-              message: "Please select entry date.",
-            }),
-          time: z
-            .string()
-            .trim()
-            .nonempty({
-              message: "Please enter entry time.",
-            })
-            .time({
-              message: "Entry time is invalid.",
-            }),
-        }),
-        timezone: z
-          .string()
-          .trim()
-          .nonempty({
-            message: "Please enter timezone.",
+    schedule: z.object({
+      occurrences: z.array(
+        z
+          .object({
+            date: z
+              .date()
+              .nullable()
+              .refine((value) => value, {
+                message: "Please select date.",
+              }),
+            startTime: z
+              .string()
+              .trim()
+              .nonempty({
+                message: "Please enter start time.",
+              })
+              .time({
+                message: "Start time is invalid.",
+              }),
+            endTime: z
+              .string()
+              .trim()
+              .nonempty({
+                message: "Please enter end time.",
+              })
+              .time({
+                message: "End time is invalid.",
+              }),
+            entryTime: z
+              .string()
+              .trim()
+              .nonempty({
+                message: "Please enter entry time.",
+              })
+              .time({
+                message: "Entry time is invalid.",
+              }),
           })
-          .refine(
-            (val) => {
-              const validTimezones = new Set(
-                Intl.supportedValuesOf("timeZone")
-              );
-              return validTimezones.has(val);
-            },
-            {
-              message: "Timezone is invalid",
+          .superRefine((values, ctx) => {
+            let startDateTime: Date | null = null;
+            let endDateTime: Date | null = null;
+            let entryDateTime: Date | null = null;
+
+            if (values.date && values.startTime.length > 0) {
+              const [sh, sm] = values.startTime.split(":").map(Number);
+              startDateTime = set(values.date, {
+                hours: sh,
+                minutes: sm,
+              });
             }
-          ),
-      })
-      .superRefine((values, ctx) => {
-        let startDateTime: Date | null = null;
-        let endDateTime: Date | null = null;
-        let entryDateTime: Date | null = null;
 
-        if (values.start.date && values.start.time.length > 0) {
-          const [sh, sm] = values.start.time.split(":").map(Number);
-          startDateTime = set(values.start.date, { hours: sh, minutes: sm });
-        }
+            if (values.date && values.endTime.length > 0) {
+              const [eh, em] = values.endTime.split(":").map(Number);
+              endDateTime = set(values.date, { hours: eh, minutes: em });
+            }
 
-        if (values.end.date && values.end.time.length > 0) {
-          const [eh, em] = values.end.time.split(":").map(Number);
-          endDateTime = set(values.end.date, { hours: eh, minutes: em });
-        }
+            if (values.date && values.entryTime.length > 0) {
+              const [enH, enM] = values.entryTime.split(":").map(Number);
+              entryDateTime = set(values.date, {
+                hours: enH,
+                minutes: enM,
+              });
+            }
 
-        if (values.entry.date && values.entry.time.length > 0) {
-          const [enH, enM] = values.entry.time.split(":").map(Number);
-          entryDateTime = set(values.entry.date, {
-            hours: enH,
-            minutes: enM,
-          });
-        }
+            if (
+              startDateTime &&
+              endDateTime &&
+              !isAfter(endDateTime, startDateTime)
+            ) {
+              ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "End time must be after start time.",
+                path: ["endTime"],
+              });
+            }
 
-        if (
-          startDateTime &&
-          endDateTime &&
-          !isAfter(endDateTime, startDateTime)
-        ) {
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            message: "End date must be after start date.",
-            path: ["end", "date"],
-          });
-        }
-
-        if (
-          startDateTime &&
-          entryDateTime &&
-          !isBefore(entryDateTime, startDateTime)
-        ) {
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            message: "Entry date must be before start date.",
-            path: ["entry", "date"],
-          });
-        }
-      }),
+            if (
+              startDateTime &&
+              entryDateTime &&
+              !isBefore(entryDateTime, startDateTime)
+            ) {
+              ctx.addIssue({
+                code: z.ZodIssueCode.custom,
+                message: "Entry time must be before start time.",
+                path: ["entryTime"],
+              });
+            }
+          })
+      ),
+      timezone: z
+        .string()
+        .trim()
+        .nonempty({
+          message: "Please enter timezone.",
+        })
+        .refine(
+          (val) => {
+            const validTimezones = new Set(Intl.supportedValuesOf("timeZone"));
+            return validTimezones.has(val);
+          },
+          {
+            message: "Timezone is invalid",
+          }
+        ),
+    }),
     isFree: z.string().nonempty({
       message: "Please select an option",
     }),

@@ -47,7 +47,7 @@ export function EventCard({ eventInfo }: EventCardProps) {
             <CalendarIcon className="size-3.5 text-muted-foreground" />
             <p className="text-sm text-muted-foreground">
               {formatInTimeZone(
-                eventInfo.schedule.start,
+                eventInfo.schedule.occurrences[0]?.start,
                 eventInfo.schedule.timezone,
                 "EEE, dd MMM yyyy, hh:mm aa"
               )}

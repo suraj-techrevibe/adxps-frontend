@@ -172,6 +172,14 @@ export type EventBooking = {
   updatedAt: string;
 };
 
+export type EventBookingChangePaymentPayload = {
+  id: string;
+  body: {
+    status?: string;
+    method?: string;
+  };
+};
+
 export type EventTicketChangeStatusPayload = {
   id: string;
   body: {

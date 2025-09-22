@@ -1,17 +1,24 @@
 "use client";
 
 import Link from "next/link";
+import { toast } from "sonner";
 import { EllipsisIcon } from "lucide-react";
 import { Row } from "@tanstack/react-table";
 
 import {
   DropdownMenu,
+  DropdownMenuCheckboxItem,
   DropdownMenuContent,
+  DropdownMenuGroup,
   DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { EventBooking } from "@/types/event";
 import { Button } from "@/components/ui/button";
+import { useChangeEventBookingPaymentByIdMutation } from "@/store/api/eventApi";
+import { eventBookingPaymentStatuses } from "@/constants/event/event-booking-payment-statuses";
 
 interface EventBookingTableRowActionsProps {
   row: Row<EventBooking>;
@@ -20,6 +27,23 @@ interface EventBookingTableRowActionsProps {
 export function EventBookingTableRowActions({
   row,
 }: EventBookingTableRowActionsProps) {
+  const [changePayment] = useChangeEventBookingPaymentByIdMutation();
+
+  async function handleChangeUserRole(status: string) {
+    try {
+      const payload = {
+        id: row.original.id,
+        body: {
+          status,
+        },
+      };
+      await changePayment(payload).unwrap();
+      toast.error("Change user role successfully");
+    } catch {
+      toast.error("Failed to change role");
+    }
+  }
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -38,6 +62,24 @@ export function EventBookingTableRowActions({
         >
           <DropdownMenuItem>View</DropdownMenuItem>
         </Link>
+
+        <DropdownMenuSeparator />
+        <DropdownMenuLabel>Change Status</DropdownMenuLabel>
+        <DropdownMenuGroup>
+          {eventBookingPaymentStatuses.map((option) => {
+            return (
+              <DropdownMenuCheckboxItem
+                key={option.value}
+                checked={row.original.payment.status === option.value}
+                onCheckedChange={(value) =>
+                  value && handleChangeUserRole(option.value)
+                }
+              >
+                {option.label}
+              </DropdownMenuCheckboxItem>
+            );
+          })}
+        </DropdownMenuGroup>
       </DropdownMenuContent>
     </DropdownMenu>
   );

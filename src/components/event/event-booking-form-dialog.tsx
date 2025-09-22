@@ -173,6 +173,9 @@ export function EventBookingFormDialog({
       };
 
       await createEventBooking(payload).unwrap();
+      form.reset();
+      setActiveTab("first");
+      handleChangeDialog(false);
       toast.success("Book event successfully");
     } catch (error: any) {
       toast.error(error?.message ?? "Failed to book event");

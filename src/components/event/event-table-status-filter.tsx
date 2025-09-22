@@ -46,7 +46,7 @@ export function EventTableStatusFilter<TData>({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant="outline" size="sm">
+        <Button variant="outline" size="default">
           <PlusCircleIcon />
           Status
           {activeCount > 0 && (

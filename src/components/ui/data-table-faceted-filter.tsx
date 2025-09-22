@@ -39,7 +39,7 @@ export function DataTableFacetedFilter<TData, TValue>({
   return (
     <Popover>
       <PopoverTrigger asChild>
-        <Button variant="outline" size="sm">
+        <Button variant="outline" size="default">
           <PlusCircleIcon />
           {title}
           {selectedValues.size > 0 && (

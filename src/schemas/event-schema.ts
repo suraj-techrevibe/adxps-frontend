@@ -1,4 +1,5 @@
 import { isAfter, isBefore, set } from "date-fns";
+import { isValidPhoneNumber } from "libphonenumber-js";
 import { z } from "zod";
 
 export const eventFormSchema = z
@@ -454,3 +455,42 @@ export const eventFormSchema = z
   });
 
 export type EventFormValues = z.infer<typeof eventFormSchema>;
+
+export const eventBookingFormSchema = z.object({
+  tickets: z
+    .record(z.string(), z.number())
+    .refine(
+      (value) =>
+        Object.values(value).reduce((sum, quantity) => sum + quantity, 0) > 0,
+      {
+        message: "Please add at least one ticket to proceed.",
+      }
+    ),
+  customer: z.object({
+    name: z.string().trim().nonempty({
+      message: "Please enter full name.",
+    }),
+    email: z
+      .string()
+      .trim()
+      .nonempty({
+        message: "Please enter email address.",
+      })
+      .email({
+        message: "Please enter a valid email.",
+      }),
+    phone: z
+      .string()
+      .nonempty({
+        message: "Please enter phone number.",
+      })
+      .refine((value) => isValidPhoneNumber(value), {
+        message: "Please enter a valid phone number.",
+      }),
+  }),
+  paymentMethod: z.string({}).trim().nonempty({
+    message: "Please select payment method.",
+  }),
+});
+
+export type EventBookingFormValues = z.infer<typeof eventBookingFormSchema>;

@@ -159,9 +159,10 @@ export type EventBooking = {
     method: string;
     status: EventBookingPaymentStatusEnum;
   };
-  sessionId: string;
-  paymentIntentId: string;
+  sessionId: string | null;
+  paymentIntentId: string | null;
   expiredAt: string;
+  createdBy: string | null;
   createdAt: string;
   updatedAt: string;
 };
@@ -172,3 +173,25 @@ export type EventTicketChangeStatusPayload = {
     status: string;
   };
 };
+
+export type EventBookingCreatePayload = {
+  eventId: string;
+  body: {
+    tickets: {
+      variant: string;
+      quantity: number;
+    }[];
+    customer: {
+      name: string;
+      email: string;
+      phone: string;
+    };
+    paymentMethod: string;
+  };
+};
+
+export enum EventBookingPaymentMethodEnum {
+  CARD = "CARD",
+  CASH = "CASH",
+  FREE = "FREE",
+}

@@ -3,19 +3,19 @@
 import {
   AlertCircleIcon,
   CalendarCheckIcon,
-  CalendarXIcon,
   ChevronRightIcon,
   CloudAlertIcon,
   DoorOpenIcon,
+  EllipsisVerticalIcon,
   Loader2Icon,
   MapPinIcon,
 } from "lucide-react";
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { format, isBefore, subDays } from "date-fns";
 import { useParams } from "next/navigation";
 import { formatInTimeZone } from "date-fns-tz";
+import { format, isBefore, subDays } from "date-fns";
 
 import {
   Table,
@@ -26,6 +26,12 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { getInitials } from "@/lib/string-utils";
@@ -37,11 +43,12 @@ import { useGetEventByIdQuery } from "@/store/api/eventApi";
 import { AdminViewLayout } from "@/components/shared/admin-view-layout";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { RichTextRenderer } from "@/components/rich-text-editor/rich-text-renderer";
+import { EventBookingFormDialog } from "@/components/event/event-booking-form-dialog";
 
 export function EventDetailAdminView() {
   const params = useParams<{ eventId: string }>();
-  // const [isTicketDialogOpen, setIsTicketDialogOpen] =
-  //   React.useState<boolean>(false);
+  const [isBookEventDialogOpen, setIsBookEventDialogOpen] =
+    React.useState<boolean>(false);
 
   const {
     data: eventInfo,
@@ -50,33 +57,30 @@ export function EventDetailAdminView() {
   } = useGetEventByIdQuery(params.eventId);
 
   const isSaleClosed =
-    isSuccess &&
-    isBefore(
-      new Date(
-        eventInfo.schedule.occurrences.length > 0
-          ? eventInfo.schedule.occurrences[
+    isSuccess && eventInfo.schedule.occurrences.length > 0
+      ? isBefore(
+          new Date(
+            eventInfo.schedule.occurrences[
               eventInfo.schedule.occurrences.length - 1
-            ].end
-          : ""
-      ),
-      new Date()
-    );
+            ]?.end
+          ),
+          new Date()
+        )
+      : false;
 
   return (
     <AdminViewLayout
       title="Event Detail"
       subtitle="Here's a detailed information about an event."
       fallbackRoute="/admin/events"
-      // action={
-      //   <Button
-      //     variant="outline"
-      //     size="icon"
-      //     disabled={!isSuccess || eventInfo.isFree || eventInfo.isExternalEvent}
-      //     onClick={() => setIsTicketDialogOpen(true)}
-      //   >
-      //     <PrinterIcon className="h-4 w-4" />
-      //   </Button>
-      // }
+      action={
+        <ActionButton
+          isDisabled={
+            !isSuccess || eventInfo.isFree || eventInfo.isExternalEvent
+          }
+          handleBookEvent={() => setIsBookEventDialogOpen(true)}
+        />
+      }
     >
       {isLoading ? (
         <div className="w-full py-12 flex justify-center items-center">
@@ -432,37 +436,37 @@ export function EventDetailAdminView() {
             </div>
           </div>
 
-          {/* <EventGenerateTicketDialog
+          <EventBookingFormDialog
             eventInfo={eventInfo}
-            isDialogOpen={isTicketDialogOpen}
-            handleChangeDialog={(value) => setIsTicketDialogOpen(value)}
-          /> */}
+            isDialogOpen={isBookEventDialogOpen}
+            handleChangeDialog={(value) => setIsBookEventDialogOpen(value)}
+          />
         </section>
       )}
     </AdminViewLayout>
   );
 }
 
-// function ActionButton({
-//   isDisabled,
-//   handleGenerateTickets,
-// }: {
-//   isDisabled: boolean;
-//   handleGenerateTickets: () => void;
-// }) {
-//   return (
-//     <DropdownMenu>
-//       <DropdownMenuTrigger asChild disabled={isDisabled}>
-//         <Button variant="outline" size="icon">
-//           <EllipsisVerticalIcon className="h-4 w-4" />
-//           <span className="sr-only">Open menu</span>
-//         </Button>
-//       </DropdownMenuTrigger>
-//       <DropdownMenuContent align="end" className="w-40">
-//         <DropdownMenuItem onClick={handleGenerateTickets}>
-//           Generate tickets
-//         </DropdownMenuItem>
-//       </DropdownMenuContent>
-//     </DropdownMenu>
-//   );
-// }
+function ActionButton({
+  isDisabled,
+  handleBookEvent,
+}: {
+  isDisabled: boolean;
+  handleBookEvent: () => void;
+}) {
+  return (
+    <DropdownMenu modal={false}>
+      <DropdownMenuTrigger asChild disabled={isDisabled}>
+        <Button variant="outline" size="icon">
+          <EllipsisVerticalIcon className="h-4 w-4" />
+          <span className="sr-only">Open menu</span>
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end" className="w-40">
+        <DropdownMenuItem onClick={handleBookEvent}>
+          Book event
+        </DropdownMenuItem>
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}

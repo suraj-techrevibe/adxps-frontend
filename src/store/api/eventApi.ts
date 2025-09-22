@@ -1,5 +1,6 @@
 import {
   EventBooking,
+  EventBookingCreatePayload,
   EventChangeStatusPayload,
   EventCreatePayload,
   EventInfo,
@@ -120,6 +121,23 @@ const remitApi = apiSlice.injectEndpoints({
       ],
     }),
 
+    createEventBooking: builder.mutation<
+      EventBooking,
+      EventBookingCreatePayload
+    >({
+      query: (payload) => ({
+        url: `/events/${payload.eventId}/bookings`,
+        method: "POST",
+        body: payload.body,
+      }),
+      invalidatesTags: (response) => [
+        { type: "EventBookings", id: response?.id },
+        { type: "EventBookings", id: "PARTIAL-LIST" },
+        { type: "Events", id: response?.eventId },
+        { type: "Events", id: "PARTIAL-LIST" },
+      ],
+    }),
+
     changeEventTicketStatusById: builder.mutation<
       EventBooking,
       EventTicketChangeStatusPayload
@@ -151,5 +169,6 @@ export const {
   useLazyGetEventBookingsQuery,
   useGetEventBookingByIdQuery,
   useLazyGetEventBookingByIdQuery,
+  useCreateEventBookingMutation,
   useChangeEventTicketStatusByIdMutation,
 } = remitApi;

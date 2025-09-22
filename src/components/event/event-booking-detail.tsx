@@ -1,16 +1,10 @@
 "use client";
 
-import {
-  CheckIcon,
-  CloudAlertIcon,
-  CopyIcon,
-  EllipsisIcon,
-  Loader2Icon,
-} from "lucide-react";
 import React from "react";
 import { toast } from "sonner";
 import { format } from "date-fns";
 import { useParams } from "next/navigation";
+import { CloudAlertIcon, EllipsisIcon, Loader2Icon } from "lucide-react";
 
 import {
   useChangeEventTicketStatusByIdMutation,
@@ -36,13 +30,13 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatToTitleCase } from "@/lib/string-utils";
 import { getCurrencySymbol } from "@/lib/currency-utils";
+import { ClipboardItem } from "@/components/shared/clipboard-item";
 import { eventTicketStatuses } from "@/constants/event/event-ticket-statuses";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { eventBookingPaymentStatuses } from "@/constants/event/event-booking-payment-statuses";
 
 export function EventBookingDetail() {
   const params = useParams<{ eventBookingId: string }>();
-  const [copiedField, setCopiedField] = React.useState<string | null>(null);
 
   const {
     data: eventBookingInfo,
@@ -50,12 +44,6 @@ export function EventBookingDetail() {
     isSuccess,
   } = useGetEventBookingByIdQuery(params.eventBookingId);
   const [changeEventTicketStatus] = useChangeEventTicketStatusByIdMutation();
-
-  async function copyToClipboard(text: string, field: string) {
-    await navigator.clipboard.writeText(text);
-    setCopiedField(field);
-    setTimeout(() => setCopiedField(null), 2000);
-  }
 
   async function handleChangeEventTicketStatus(id: string, status: string) {
     try {
@@ -113,109 +101,28 @@ export function EventBookingDetail() {
               <label className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">
                 Reference Number
               </label>
-              <div className="flex items-center space-x-2">
-                <span className="text-xs font-mono border px-3 py-2 rounded-lg flex-1">
-                  {eventBookingInfo.referenceNumber}
-                </span>
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  onClick={() =>
-                    copyToClipboard(
-                      eventBookingInfo.referenceNumber,
-                      "reference-number"
-                    )
-                  }
-                  className="rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-700"
-                >
-                  {copiedField === "reference-number" ? (
-                    <CheckIcon className="size-4 text-muted-foreground" />
-                  ) : (
-                    <CopyIcon className="size-4 text-muted-foreground" />
-                  )}
-                </Button>
-              </div>
+              <ClipboardItem text={eventBookingInfo.referenceNumber} />
             </div>
 
             <div>
               <label className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">
                 Event ID
               </label>
-              <div className="flex items-center space-x-2">
-                <span className="text-xs font-mono border px-3 py-2 rounded-lg flex-1">
-                  {eventBookingInfo.eventId}
-                </span>
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  onClick={() =>
-                    copyToClipboard(eventBookingInfo.eventId, "event-id")
-                  }
-                  className="rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-700"
-                >
-                  {copiedField === "event-id" ? (
-                    <CheckIcon className="size-4 text-muted-foreground" />
-                  ) : (
-                    <CopyIcon className="size-4 text-muted-foreground" />
-                  )}
-                </Button>
-              </div>
+              <ClipboardItem text={eventBookingInfo.eventId} />
             </div>
 
             <div>
               <label className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">
                 Session ID
               </label>
-              <div className="flex items-center space-x-2">
-                <span className="text-xs font-mono border px-3 py-2 rounded-lg flex-1 truncate">
-                  {eventBookingInfo.sessionId}
-                </span>
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  onClick={() =>
-                    copyToClipboard(
-                      eventBookingInfo.sessionId,
-                      "stripe-session"
-                    )
-                  }
-                  className="rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-700"
-                >
-                  {copiedField === "stripe-session" ? (
-                    <CheckIcon className="size-4 text-muted-foreground" />
-                  ) : (
-                    <CopyIcon className="size-4 text-muted-foreground" />
-                  )}
-                </Button>
-              </div>
+              <ClipboardItem text={eventBookingInfo.sessionId} />
             </div>
 
             <div>
               <label className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">
                 Payment Intent ID
               </label>
-              <div className="flex items-center space-x-2">
-                <span className="text-xs font-mono border px-3 py-2 rounded-lg flex-1 truncate">
-                  {eventBookingInfo.paymentIntentId}
-                </span>
-                <Button
-                  size="icon"
-                  variant="ghost"
-                  onClick={() =>
-                    copyToClipboard(
-                      eventBookingInfo.paymentIntentId,
-                      "payment-intent"
-                    )
-                  }
-                  className="rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-700"
-                >
-                  {copiedField === "payment-intent" ? (
-                    <CheckIcon className="size-4 text-muted-foreground" />
-                  ) : (
-                    <CopyIcon className="size-4 text-muted-foreground" />
-                  )}
-                </Button>
-              </div>
+              <ClipboardItem text={eventBookingInfo.paymentIntentId} />
             </div>
 
             <div>

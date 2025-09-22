@@ -24,7 +24,7 @@ import { eventBookingTableColumns } from "@/components/event/event-booking-table
 export function EventBookingTable() {
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({
-      organizer: false,
+      eventId: false,
     });
   const [sorting, setSorting] = React.useState<SortingState>([]);
   const [pagination, setPagination] = React.useState<PaginationState>({

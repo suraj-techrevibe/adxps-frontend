@@ -1,7 +1,7 @@
 const eventBookingColumnHeaders = {
   id: "S.N",
   referenceNumber: "Booking Id",
-  eventId: "eventId",
+  eventId: "Event Id",
   customer: "Customer",
   currency: "Currency",
   totalAmount: "Total Amount",

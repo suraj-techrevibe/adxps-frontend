@@ -47,6 +47,20 @@ export const eventBookingTableColumns: ColumnDef<EventBooking, any>[] = [
     enableHiding: false,
   }),
 
+  columnHelper.accessor("eventId", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={eventBookingColumnHeaderrMaps}
+      />
+    ),
+    cell: (info) => {
+      return <span className="truncate">#{info.getValue<string>()}</span>;
+    },
+    enableSorting: false,
+    enableHiding: true,
+  }),
+
   columnHelper.accessor("customer", {
     header: (info) => (
       <DataTableColumnHeader

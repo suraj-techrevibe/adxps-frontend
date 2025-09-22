@@ -13,9 +13,9 @@ import {
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { isBefore } from "date-fns";
 import { useParams } from "next/navigation";
 import { formatInTimeZone } from "date-fns-tz";
-import { format, isBefore, subDays } from "date-fns";
 
 import {
   Table,
@@ -334,14 +334,14 @@ export function EventDetailAdminView() {
 
                   <div className="border rounded-xl p-6">
                     <p className="font-medium text-sm">Refund Policy</p>
-                    <p className="text-muted-foreground text-sm">
-                      {eventInfo.isFree
-                        ? "Please note that payments are considered final and non-refundable."
-                        : `Please note that no refund requests will be accepted or processed after ${format(
-                            subDays(new Date(eventInfo.refundDealine ?? ""), 1),
-                            "do MMMM yyyy"
-                          )}.`}
-                    </p>
+
+                    {eventInfo.isFree ? (
+                      <p className="text-muted-foreground text-sm">-</p>
+                    ) : (
+                      <RichTextRenderer
+                        content={eventInfo.refundPolicy?.description}
+                      />
+                    )}
                   </div>
                 </div>
               </div>

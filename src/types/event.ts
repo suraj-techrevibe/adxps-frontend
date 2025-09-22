@@ -52,6 +52,11 @@ export type EventOrganizer = {
   email: string;
 };
 
+export type EventRefundPolicy = {
+  deadline: string;
+  description: string;
+};
+
 export type EventInfo = {
   id: string;
   slug: string;
@@ -66,7 +71,7 @@ export type EventInfo = {
   tickets: EventTicket[];
   guests: EventGuest[];
   organizer: EventOrganizer;
-  refundDealine: string | null;
+  refundPolicy: EventRefundPolicy | null;
   minimumAge: number | null;
   isTransferable: boolean | null;
   tags: string[];
@@ -90,7 +95,7 @@ export type EventCreatePayload = {
   tickets?: Omit<EventTicket, "sold">[];
   guests: EventGuest[];
   organizer: EventOrganizer;
-  refundDealine?: string | null;
+  refundPolicy?: EventRefundPolicy | null;
   minimumAge?: number | null;
   isTransferable?: boolean | null;
   tags?: string[];

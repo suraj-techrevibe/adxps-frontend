@@ -1,6 +1,6 @@
+import { z } from "zod";
 import { isAfter, isBefore, set } from "date-fns";
 import { isValidPhoneNumber } from "libphonenumber-js";
-import { z } from "zod";
 
 export const eventFormSchema = z
   .object({
@@ -273,7 +273,10 @@ export const eventFormSchema = z
           message: "Organizer email is invalid",
         }),
     }),
-    refundDealine: z.date().nullable(),
+    refundPolicy: z.object({
+      deadline: z.date().nullable(),
+      description: z.string().trim().optional(),
+    }),
     minimumAge: z
       .string()
       .trim()
@@ -350,11 +353,31 @@ export const eventFormSchema = z
         }
       });
 
-      if (!values.refundDealine) {
+      if (!values.refundPolicy.deadline) {
         ctx.addIssue({
           code: z.ZodIssueCode.custom,
           message: "Please select date.",
-          path: ["refundDealine"],
+          path: ["refundPolicy", "deadline"],
+        });
+      }
+
+      if (!values.refundPolicy.description) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Please enter refund policy.",
+          path: ["refundPolicy", "description"],
+        });
+      } else if (values.refundPolicy.description.length === 0) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Please enter refund policy.",
+          path: ["refundPolicy", "description"],
+        });
+      } else if (values.refundPolicy.description.length < 25) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: "Refund policy must be at least 25 characters long.",
+          path: ["refundPolicy", "description"],
         });
       }
 

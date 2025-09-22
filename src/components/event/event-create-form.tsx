@@ -122,7 +122,10 @@ export function EventCreateForm() {
         name: "",
         email: "",
       },
-      refundDealine: null,
+      refundPolicy: {
+        deadline: null,
+        description: "",
+      },
       minimumAge: "",
       isTransferable: "",
       tags: [],
@@ -142,7 +145,7 @@ export function EventCreateForm() {
         tickets,
         minimumAge,
         isTransferable,
-        refundDealine,
+        refundPolicy,
         isExternalEvent,
         redirectLink,
         ...others
@@ -200,12 +203,17 @@ export function EventCreateForm() {
         ...(minimumAge && {
           minimumAge: parseInt(minimumAge),
         }),
-        refundDealine:
+        refundPolicy:
           isFree === "yes"
             ? null
-            : refundDealine
-            ? refundDealine.toISOString()
-            : new Date().toISOString(),
+            : {
+                deadline: getIsoStringByTz(
+                  refundPolicy.deadline!,
+                  "00:00",
+                  schedule.timezone
+                ),
+                description: refundPolicy.description!,
+              },
         isTransferable: isFree === "yes" ? null : isTransferable === "yes",
         isExternalEvent: isExternalEvent === "yes",
         redirectLink: isExternalEvent === "yes" ? redirectLink : null,
@@ -1383,7 +1391,7 @@ function EventAdditionalInfoFormCard() {
         {form.watch("isFree") === "no" && (
           <FormField
             control={form.control}
-            name="refundDealine"
+            name="refundPolicy.deadline"
             render={({ field }) => (
               <FormItem>
                 <FormLabel>Refund dealine</FormLabel>
@@ -1417,6 +1425,34 @@ function EventAdditionalInfoFormCard() {
                     />
                   </PopoverContent>
                 </Popover>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        )}
+
+        {form.watch("isFree") === "no" && (
+          <FormField
+            control={form.control}
+            name="refundPolicy.description"
+            render={({ field }) => (
+              <FormItem className="sm:col-span-2">
+                <FormLabel>Refund policy</FormLabel>
+                <FormControl>
+                  <RichTextEditor
+                    {...field}
+                    throttleDelay={100}
+                    className={cn("h-full min-h-56 w-full min-w-0 rounded-lg", {
+                      "border-destructive focus-within:border-destructive":
+                        form.formState.errors.refundPolicy?.description,
+                    })}
+                    editorContentClassName="overflow-auto h-full flex grow"
+                    output="html"
+                    placeholder="Enter refund policy"
+                    editable={true}
+                    editorClassName="focus:outline-hidden px-3 py-3 h-full grow"
+                  />
+                </FormControl>
                 <FormMessage />
               </FormItem>
             )}

@@ -18,8 +18,8 @@ type EventCardProps = {
 export function EventCard({ eventInfo }: EventCardProps) {
   return (
     <Link prefetch={false} href={`/events/${eventInfo.slug}`}>
-      <Card className="pt-0 gap-4 relative w-full h-full">
-        <Avatar className="w-full h-auto rounded-none rounded-t-xl aspect-video">
+      <Card className="pt-0 gap-4 w-full h-full">
+        <Avatar className="w-full h-auto rounded-none rounded-t-xl aspect-video relative">
           <AvatarImage
             src={eventInfo.cover}
             alt="cover"
@@ -28,17 +28,23 @@ export function EventCard({ eventInfo }: EventCardProps) {
           <AvatarFallback className="rounded-none text-3xl font-bold bg-accent">
             {getInitials(eventInfo.title)}
           </AvatarFallback>
-        </Avatar>
 
-        <div className="absolute top-4 right-4 flex gap-2 items-center flex-wrap">
-          {eventInfo.categories.map((category) => {
-            return (
-              <Badge key={category} className="rounded-full">
-                {category}
-              </Badge>
-            );
-          })}
-        </div>
+          <div className="absolute top-4 left-4 flex gap-2 items-center flex-wrap">
+            <Badge className="rounded-full bg-purple-500 dark:bg-purple-600">
+              {eventInfo.hightlightText}
+            </Badge>
+          </div>
+
+          <div className="absolute bottom-4 right-4 flex gap-2 items-center flex-wrap">
+            {eventInfo.categories.map((category) => {
+              return (
+                <Badge key={category} className="rounded-full">
+                  {category}
+                </Badge>
+              );
+            })}
+          </div>
+        </Avatar>
 
         <CardHeader>
           <CardTitle className="line-clamp-2">{eventInfo.title}</CardTitle>

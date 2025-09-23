@@ -144,6 +144,7 @@ export function EventEditForm() {
       tags: [],
       isExternalEvent: "",
       redirectLink: "",
+      hightlightText: "",
     },
   });
 
@@ -327,6 +328,7 @@ export function EventEditForm() {
           eventInfo.isExternalEvent && eventInfo.redirectLink
             ? eventInfo.redirectLink
             : "",
+        hightlightText: eventInfo.hightlightText ?? "",
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -987,7 +989,7 @@ function EventScheduleFormCard() {
                     )}
                   </div>
 
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
                     <FormField
                       control={form.control}
                       name={`schedule.occurrences.${index}.date`}
@@ -1476,6 +1478,20 @@ function EventAdditionalInfoFormCard() {
                   </TagsInputList>
                 </FormControl>
               </TagsInput>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="hightlightText"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Hightlight Text</FormLabel>
+              <FormControl>
+                <Input placeholder="Enter hightlight text" {...field} />
+              </FormControl>
               <FormMessage />
             </FormItem>
           )}

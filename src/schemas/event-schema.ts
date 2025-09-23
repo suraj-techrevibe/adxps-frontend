@@ -307,6 +307,7 @@ export const eventFormSchema = z
       message: "Please select an option",
     }),
     redirectLink: z.string().trim().optional(),
+    hightlightText: z.string().trim().optional(),
   })
   .superRefine((values, ctx) => {
     if (values.isFree === "no") {

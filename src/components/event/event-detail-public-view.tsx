@@ -67,10 +67,15 @@ export function EventDetailPublicView({
           <div className="lg:col-span-2 space-y-8">
             <div className="space-y-2">
               <div className="flex items-center gap-2 flex-wrap">
+                <Badge className="bg-purple-500 dark:bg-purple-600">
+                  {eventInfo.hightlightText}
+                </Badge>
+
                 {eventInfo.categories.map((category) => {
                   return <Badge key={category}>{category}</Badge>;
                 })}
               </div>
+
               <h1 className="text-4xl font-extrabold">{eventInfo.title}</h1>
               <RichTextRenderer content={eventInfo.description} />
             </div>

@@ -77,6 +77,7 @@ export type EventInfo = {
   tags: string[];
   isExternalEvent: boolean;
   redirectLink: string | null;
+  hightlightText: string | null;
   isFeatured: boolean;
   isHidden: boolean;
   createdAt: string;
@@ -101,6 +102,7 @@ export type EventCreatePayload = {
   tags?: string[];
   isExternalEvent: boolean;
   redirectLink?: string | null;
+  hightlightText?: string | null;
 };
 
 export type EventUpdatePayload = {

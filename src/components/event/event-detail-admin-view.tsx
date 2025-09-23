@@ -76,7 +76,10 @@ export function EventDetailAdminView() {
       action={
         <ActionButton
           isDisabled={
-            !isSuccess || eventInfo.isFree || eventInfo.isExternalEvent
+            !isSuccess ||
+            eventInfo.isFree ||
+            eventInfo.isExternalEvent ||
+            eventInfo.isHidden
           }
           handleBookEvent={() => setIsBookEventDialogOpen(true)}
         />
@@ -147,9 +150,12 @@ export function EventDetailAdminView() {
             <div className="flex flex-col gap-8">
               <div className="space-y-2">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <Badge className="bg-purple-500 dark:bg-purple-600">
-                    {eventInfo.hightlightText}
-                  </Badge>
+                  {eventInfo.hightlightText &&
+                    eventInfo.hightlightText.length > 0 && (
+                      <Badge className="bg-purple-500 dark:bg-purple-600">
+                        {eventInfo.hightlightText}
+                      </Badge>
+                    )}
 
                   {eventInfo.categories.map((category) => {
                     return <Badge key={category}>{category}</Badge>;

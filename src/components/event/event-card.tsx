@@ -29,11 +29,13 @@ export function EventCard({ eventInfo }: EventCardProps) {
             {getInitials(eventInfo.title)}
           </AvatarFallback>
 
-          <div className="absolute top-4 left-4 flex gap-2 items-center flex-wrap">
-            <Badge className="rounded-full bg-purple-500 dark:bg-purple-600">
-              {eventInfo.hightlightText}
-            </Badge>
-          </div>
+          {eventInfo.hightlightText && eventInfo.hightlightText.length > 0 && (
+            <div className="absolute top-4 left-4 flex gap-2 items-center flex-wrap">
+              <Badge className="rounded-full bg-purple-500 dark:bg-purple-600">
+                {eventInfo.hightlightText}
+              </Badge>
+            </div>
+          )}
 
           <div className="absolute bottom-4 right-4 flex gap-2 items-center flex-wrap">
             {eventInfo.categories.map((category) => {

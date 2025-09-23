@@ -888,7 +888,6 @@ function EventScheduleFormCard() {
                                 mode="single"
                                 selected={field.value ?? undefined}
                                 onSelect={field.onChange}
-                                disabled={[{ before: new Date() }]}
                                 autoFocus
                               />
                             </PopoverContent>
@@ -1435,7 +1434,6 @@ function EventAdditionalInfoFormCard() {
                       mode="single"
                       selected={field.value ?? undefined}
                       onSelect={field.onChange}
-                      disabled={[{ before: new Date() }]}
                       autoFocus
                     />
                   </PopoverContent>

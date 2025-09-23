@@ -307,7 +307,7 @@ export function EventEditForm() {
             ? null
             : new Date(
                 formatInTimeZone(
-                  eventInfo.refundPolicy?.deadline!,
+                  eventInfo.refundPolicy?.deadline ?? "",
                   eventInfo.schedule.timezone,
                   "yyyy-MM-dd"
                 )

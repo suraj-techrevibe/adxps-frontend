@@ -33,7 +33,7 @@ export function UserTableRowActions({ row }: UserTableRowActionsProps) {
         },
       };
       await updateUser(payload).unwrap();
-      toast.error("Change user role successfully");
+      toast.success("Change user role successfully");
     } catch {
       toast.error("Failed to change role");
     }

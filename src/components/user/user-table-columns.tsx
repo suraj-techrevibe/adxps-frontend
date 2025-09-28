@@ -5,7 +5,7 @@ import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
 
 import { User } from "@/types/user";
 import { Badge } from "@/components/ui/badge";
-import { formatToTitleCase } from "@/lib/string-utils";
+import { formatString } from "@/helpers/format-string";
 import { userColumnHeaderMaps } from "@/constants/user/user-column-headers";
 import { UserTableRowActions } from "@/components/user/user-table-row-actions";
 import { DataTableColumnHeader } from "@/components/ui/data-table-column-header";
@@ -70,7 +70,7 @@ export const userTableColumns: ColumnDef<User, any>[] = [
     cell: (info) => {
       return (
         <Badge variant="outline" className="capitalize">
-          {formatToTitleCase(info.getValue())}
+          {formatString(info.getValue<string>(), "titleCase")}
         </Badge>
       );
     },

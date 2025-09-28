@@ -1,8 +1,8 @@
 import React from "react";
 
 import { cn } from "@/lib/utils";
-import { getInitials } from "@/lib/string-utils";
 import { OrganizationMember } from "@/types/shared";
+import { getInitials } from "@/helpers/get-initials";
 import { Separator } from "@/components/ui/separator";
 import { Card, CardContent } from "@/components/ui/card";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";

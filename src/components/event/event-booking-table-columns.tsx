@@ -5,7 +5,7 @@ import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
 
 import { EventBooking } from "@/types/event";
 import { Badge } from "@/components/ui/badge";
-import { formatToTitleCase } from "@/lib/string-utils";
+import { formatString } from "@/helpers/format-string";
 import { EventBookingTableRowActions } from "./event-booking-table-row-actions";
 import { DataTableColumnHeader } from "@/components/ui/data-table-column-header";
 import { eventBookingColumnHeaderrMaps } from "@/constants/event/event-booking-column-headers";
@@ -112,7 +112,9 @@ export const eventBookingTableColumns: ColumnDef<EventBooking, any>[] = [
     ),
     cell: (info) => {
       return (
-        <span className="truncate">{formatToTitleCase(info.getValue())}</span>
+        <span className="truncate">
+          {formatString(info.getValue(), "titleCase")}
+        </span>
       );
     },
     enableSorting: false,

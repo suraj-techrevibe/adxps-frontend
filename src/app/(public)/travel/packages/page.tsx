@@ -3,12 +3,9 @@ import Link from "next/link";
 import { Metadata } from "next";
 import { PackageOpenIcon } from "lucide-react";
 
-import {
-  parseSearchParamAsArray,
-  parseSearchParamAsString,
-} from "@/lib/object-utils";
 import { Button } from "@/components/ui/button";
 import travelPackages from "@/data/travel-packages.json";
+import { parseSearchParam } from "@/helpers/parse-search-params";
 import { TravelPackageCard } from "@/components/travel/travel-package-card";
 import { TravelPackageFilter } from "@/components/travel/travel-package-filter";
 import { TravelPackagePagination } from "@/components/travel/travel-package-pagination";
@@ -35,20 +32,21 @@ export default async function TravelPackageListPage({
 }: TravelPackageListPageProps) {
   const resolvedSearchParams = await searchParams;
 
-  const selectedCountries = parseSearchParamAsArray(
-    resolvedSearchParams.country
+  const selectedCountries = parseSearchParam(
+    resolvedSearchParams.country,
+    "array"
   );
   const minDuration = parseInt(
-    parseSearchParamAsString(resolvedSearchParams.minDuration, "1")
+    parseSearchParam(resolvedSearchParams.minDuration, "string", "1")
   );
   const maxDuration = parseInt(
-    parseSearchParamAsString(resolvedSearchParams.maxDuration, "30")
+    parseSearchParam(resolvedSearchParams.maxDuration, "string", "30")
   );
   const page = parseInt(
-    parseSearchParamAsString(resolvedSearchParams.page, "1")
+    parseSearchParam(resolvedSearchParams.page, "string", "1")
   );
   const limit = parseInt(
-    parseSearchParamAsString(resolvedSearchParams.limit, "6")
+    parseSearchParam(resolvedSearchParams.limit, "string", "6")
   );
 
   const filteredTravelPackages = travelPackages

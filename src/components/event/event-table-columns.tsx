@@ -4,14 +4,14 @@ import { format } from "date-fns";
 import { PinIcon } from "lucide-react";
 import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
 
-import { Badge } from "@/components/ui/badge";
-import { formatToTitleCase } from "@/lib/string-utils";
 import {
   EventInfo,
   EventOrganizer,
   EventScheduleOccurence,
   EventVenue,
 } from "@/types/event";
+import { Badge } from "@/components/ui/badge";
+import { formatString } from "@/helpers/format-string";
 import { eventColumnHeaderrMaps } from "@/constants/event/event-column-headers";
 import { DataTableColumnHeader } from "@/components/ui/data-table-column-header";
 import { EventTableRowActions } from "@/components/event/event-table-row-actions";
@@ -65,7 +65,7 @@ export const eventTableColumns: ColumnDef<EventInfo, any>[] = [
           {info.getValue<string[]>().map((category) => {
             return (
               <Badge key={category} variant="outline">
-                {formatToTitleCase(category)}
+                {formatString(category, "titleCase")}
               </Badge>
             );
           })}

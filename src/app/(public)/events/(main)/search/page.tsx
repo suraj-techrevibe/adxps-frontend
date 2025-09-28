@@ -5,7 +5,7 @@ import { CalendarXIcon, CloudAlertIcon } from "lucide-react";
 import { EventCard } from "@/components/event/event-card";
 import { getPublicEvents } from "@/services/event-service";
 import { EventFilter } from "@/components/event/event-filter";
-import { parseSearchParamAsString } from "@/lib/object-utils";
+import { parseSearchParam } from "@/helpers/parse-search-params";
 import { EventPagination } from "@/components/event/event-pagination";
 import { EventFilterSheet } from "@/components/event/event-filter-sheet";
 
@@ -27,13 +27,13 @@ type EventSearchPageProps = {
 };
 
 function extractParams(params: Awaited<EventSearchPageProps["searchParams"]>) {
-  const keywords = parseSearchParamAsString(params.keywords);
-  const location = parseSearchParamAsString(params.location);
-  const category = parseSearchParamAsString(params.category);
-  const date = parseSearchParamAsString(params.date);
+  const keywords = parseSearchParam(params.keywords, "string");
+  const location = parseSearchParam(params.location, "string");
+  const category = parseSearchParam(params.category, "string");
+  const date = parseSearchParam(params.date, "string");
 
-  const page = parseInt(parseSearchParamAsString(params.page, "1"), 10);
-  const limit = parseInt(parseSearchParamAsString(params.limit, "6"), 10);
+  const page = parseInt(parseSearchParam(params.page, "string", "1"), 10);
+  const limit = parseInt(parseSearchParam(params.limit, "string", "6"), 10);
 
   return { keywords, location, category, date, page, limit };
 }

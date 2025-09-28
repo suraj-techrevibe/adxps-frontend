@@ -30,10 +30,10 @@ import { cn } from "@/lib/utils";
 import { EventInfo } from "@/types/event";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { roundToDecimal } from "@/lib/math-utils";
-import { getCurrencySymbol } from "@/lib/currency-utils";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { checkoutEventTickets } from "@/services/event-service";
+import { getCurrencySymbol } from "@/helpers/get-currency-symbol";
+import { roundOffFractionalNumber } from "@/helpers/round-off-fractional-number";
 
 type EventTicketActionCardProps = {
   eventInfo: EventInfo;
@@ -253,7 +253,7 @@ export function EventTicketActionCard({
                     {eventInfo.currency
                       ? getCurrencySymbol(eventInfo.currency)
                       : ""}
-                    {roundToDecimal(totalAmount, 2)}
+                    {roundOffFractionalNumber(totalAmount, 2)}
                   </h5>
                 </div>
               )}
@@ -433,7 +433,7 @@ export function EventTicketActionCard({
                   {eventInfo.currency
                     ? getCurrencySymbol(eventInfo.currency)
                     : ""}
-                  {roundToDecimal(totalAmount, 2)}
+                  {roundOffFractionalNumber(totalAmount, 2)}
                 </h5>
               </div>
             )}

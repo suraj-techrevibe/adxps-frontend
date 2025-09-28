@@ -1,5 +1,5 @@
-import { parseNumber } from "@/lib/math-utils";
 import { TaxCalulatorFormValues } from "@/schemas/taxation-schema";
+import { convertStringToNumber } from "@/helpers/convert-string-to-number";
 
 // $18,201 – $45,000 : 16%
 // $45,001 – $135,000 : 30%
@@ -7,14 +7,14 @@ import { TaxCalulatorFormValues } from "@/schemas/taxation-schema";
 // Over $190,000 : 45%
 
 export function calculateTaxReturn(values: TaxCalulatorFormValues): number {
-  const grossAnnualIncome = parseNumber(values.grossAnnualIncome);
-  const totalTaxWithheld = parseNumber(values.totalTaxWithheld);
-  const businessIncome = parseNumber(values.businessIncome);
-  const totalDeduction = parseNumber(values.totalDeduction);
-  const reportableEmployerSuperContribution = parseNumber(
+  const grossAnnualIncome = convertStringToNumber(values.grossAnnualIncome);
+  const totalTaxWithheld = convertStringToNumber(values.totalTaxWithheld);
+  const businessIncome = convertStringToNumber(values.businessIncome);
+  const totalDeduction = convertStringToNumber(values.totalDeduction);
+  const reportableEmployerSuperContribution = convertStringToNumber(
     values.reportableEmployerSuperContribution
   );
-  const otherIncome = parseNumber(values.otherIncome);
+  const otherIncome = convertStringToNumber(values.otherIncome);
 
   let tax = 0;
   const totalIncome =

@@ -69,14 +69,14 @@ import {
 } from "@/components/ui/tags-input";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { isValidCoord } from "@/lib/math-utils";
 import { EventCreatePayload } from "@/types/event";
-import { getIsoStringByTz } from "@/lib/date-utils";
 import { Calendar } from "@/components/ui/calendar";
 import { uploadAsset } from "@/services/asset-service";
 import { timezones } from "@/constants/shared/timezones";
 import { currencies } from "@/constants/shared/currencies";
 import { RichTextEditor } from "@/components/rich-text-editor";
+import { isValidCoordinate } from "@/helpers/is-valid-coordinate";
+import { getIsoStringByTz } from "@/helpers/get-iso-string-by-tz";
 import { eventCategories } from "@/constants/event/event-categories";
 import { eventFormSchema, EventFormValues } from "@/schemas/event-schema";
 import { FileUploader, UploadedFileCard } from "@/components/ui/file-uploader";
@@ -171,8 +171,8 @@ export function EventEditForm() {
         venue: {
           ...venue,
           coordinates:
-            isValidCoord(venue?.coordinates?.lat) &&
-            isValidCoord(venue?.coordinates?.lng)
+            isValidCoordinate(venue?.coordinates?.lat) &&
+            isValidCoordinate(venue?.coordinates?.lng)
               ? {
                   lat: parseFloat(venue!.coordinates!.lat!),
                   lng: parseFloat(venue!.coordinates!.lng!),

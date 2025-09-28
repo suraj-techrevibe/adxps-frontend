@@ -34,12 +34,12 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { getInitials } from "@/lib/string-utils";
-import { getTzAbbreviation } from "@/lib/date-utils";
+import { getInitials } from "@/helpers/get-initials";
 import { Separator } from "@/components/ui/separator";
-import { getCurrencySymbol } from "@/lib/currency-utils";
 import { Alert, AlertTitle } from "@/components/ui/alert";
 import { useGetEventByIdQuery } from "@/store/api/eventApi";
+import { getTzAbbreviation } from "@/helpers/get-tz-abbrevation";
+import { getCurrencySymbol } from "@/helpers/get-currency-symbol";
 import { AdminViewLayout } from "@/components/shared/admin-view-layout";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { RichTextRenderer } from "@/components/rich-text-editor/rich-text-renderer";

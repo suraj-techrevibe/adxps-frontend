@@ -20,11 +20,11 @@ import {
 import { Input } from "@/components/ui/input";
 import { RemitCurrency } from "@/types/remit";
 import { Button } from "@/components/ui/button";
-import { roundToDecimal } from "@/lib/math-utils";
 import { Separator } from "@/components/ui/separator";
 import { useGetRemitCurrenciesQuery } from "@/store/api/remitApi";
 import { Card, CardContent, CardFooter } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem } from "@/components/ui/form";
+import { roundOffFractionalNumber } from "@/helpers/round-off-fractional-number";
 
 export function RemitCurrencyConvertor() {
   const [destinationCurrencies, setDestinationCurrencies] = React.useState<
@@ -255,7 +255,7 @@ export function RemitCurrencyConvertor() {
                 label="(Conversion rate)"
                 value={
                   sourceCurrency && destinationCurrency
-                    ? roundToDecimal(
+                    ? roundOffFractionalNumber(
                         destinationCurrency.rate / sourceCurrency.rate,
                         5
                       )
@@ -270,7 +270,7 @@ export function RemitCurrencyConvertor() {
                 className="w-full rounded-e-none rounded-s-md pointer-events-none"
                 value={
                   convertedAmount !== null
-                    ? roundToDecimal(convertedAmount, 5)
+                    ? roundOffFractionalNumber(convertedAmount, 5)
                     : ""
                 }
                 onChange={() => {}}

@@ -5,9 +5,9 @@ import { CalendarIcon, MapPinIcon } from "lucide-react";
 
 import { EventInfo } from "@/types/event";
 import { Badge } from "@/components/ui/badge";
-import { getInitials } from "@/lib/string-utils";
-import { getTzAbbreviation } from "@/lib/date-utils";
-import { getCurrencySymbol } from "@/lib/currency-utils";
+import { getInitials } from "@/helpers/get-initials";
+import { getTzAbbreviation } from "@/helpers/get-tz-abbrevation";
+import { getCurrencySymbol } from "@/helpers/get-currency-symbol";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Card, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 

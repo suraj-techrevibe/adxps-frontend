@@ -5,7 +5,7 @@ import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
 
 import { Badge } from "@/components/ui/badge";
 import { TravelFlightDeal } from "@/types/travel";
-import { formatToTitleCase } from "@/lib/string-utils";
+import { formatString } from "@/helpers/format-string";
 import { DataTableColumnHeader } from "@/components/ui/data-table-column-header";
 import { travelFlightDealColumnHeaderrMaps } from "@/constants/travel/travel-flight-deal-column-headers";
 import { TravelFlightDealTableRowActions } from "@/components/travel/travel-flight-deal-table-row-actions";
@@ -85,7 +85,7 @@ export const travelFlightDealTableColumns: ColumnDef<TravelFlightDeal, any>[] =
       cell: (info) => {
         return (
           <Badge variant="outline" className="capitalize">
-            {formatToTitleCase(info.getValue())}
+            {formatString(info.getValue<string>(), "titleCase")}
           </Badge>
         );
       },
@@ -102,7 +102,9 @@ export const travelFlightDealTableColumns: ColumnDef<TravelFlightDeal, any>[] =
       ),
       cell: (info) => {
         return (
-          <Badge variant="outline">{formatToTitleCase(info.getValue())}</Badge>
+          <Badge variant="outline">
+            {formatString(info.getValue<string>(), "titleCase")}
+          </Badge>
         );
       },
       enableSorting: false,

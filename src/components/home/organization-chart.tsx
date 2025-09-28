@@ -8,14 +8,14 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { getInitials } from "@/lib/string-utils";
-import { excludeField } from "@/lib/object-utils";
+import { cn } from "@/lib/utils";
 import { OrganizationMember } from "@/types/shared";
+import { getInitials } from "@/helpers/get-initials";
 import { Separator } from "@/components/ui/separator";
+import { excludeObjectField } from "@/helpers/exclude-object-field";
 import { organizationMembers } from "@/constants/home/organization-members";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { OrganizationMemberCard } from "@/components/home/organization-member-card";
-import { cn } from "@/lib/utils";
 
 export function OrganizationChart() {
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);
@@ -74,7 +74,7 @@ export function OrganizationChart() {
             />
             <div className="flex flex-col lg:flex-row gap-x-6 gap-y-6">
               {Object.entries(
-                excludeField(organizationMembers, "executive")
+                excludeObjectField(organizationMembers, "executive")
               ).map(([key, members]) => {
                 return (
                   <div key={key}>

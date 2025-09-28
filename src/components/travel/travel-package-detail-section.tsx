@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/accordion";
 import { TravelPackage } from "@/types/travel";
 import { Button } from "@/components/ui/button";
-import { getInitials } from "@/lib/string-utils";
+import { getInitials } from "@/helpers/get-initials";
 import { Separator } from "@/components/ui/separator";
 import { packageTabs } from "@/constants/travel/travel-package-tabs";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";

@@ -9,8 +9,8 @@ import {
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
 } from "@/components/ui/dropdown-menu";
-import { decamelize } from "@/lib/string-utils";
 import { Button } from "@/components/ui/button";
+import { formatString } from "@/helpers/format-string";
 
 export function DataTableViewOptions<TData>({
   table,
@@ -41,7 +41,8 @@ export function DataTableViewOptions<TData>({
                 checked={column.getIsVisible()}
                 onCheckedChange={(value) => column.toggleVisibility(!!value)}
               >
-                {columnHeaderMaps.get(column.id) ?? decamelize(column.id)}
+                {columnHeaderMaps.get(column.id) ??
+                  formatString(column.id, "decamelize")}
               </DropdownMenuCheckboxItem>
             );
           })}

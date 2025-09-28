@@ -37,11 +37,11 @@ import { EventInfo } from "@/types/event";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { roundToDecimal } from "@/lib/math-utils";
 import { Tabs, TabsContent } from "@/components/ui/tabs";
-import { getCurrencySymbol } from "@/lib/currency-utils";
 import { PhoneInput } from "@/components/ui/phone-input";
+import { getCurrencySymbol } from "@/helpers/get-currency-symbol";
 import { useCreateEventBookingMutation } from "@/store/api/eventApi";
+import { roundOffFractionalNumber } from "@/helpers/round-off-fractional-number";
 import { eventBookingPaymentMethods } from "@/constants/event/event-booking-payment-methods";
 
 type EventBookingFormDialogProps = {
@@ -286,7 +286,7 @@ export function EventBookingFormDialog({
                         {eventInfo.currency
                           ? getCurrencySymbol(eventInfo.currency)
                           : ""}
-                        {roundToDecimal(totalAmount, 2)}
+                        {roundOffFractionalNumber(totalAmount, 2)}
                       </h5>
                     </div>
                   )}

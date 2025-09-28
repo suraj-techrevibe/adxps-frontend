@@ -28,8 +28,8 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { formatToTitleCase } from "@/lib/string-utils";
-import { getCurrencySymbol } from "@/lib/currency-utils";
+import { formatString } from "@/helpers/format-string";
+import { getCurrencySymbol } from "@/helpers/get-currency-symbol";
 import { ClipboardItem } from "@/components/shared/clipboard-item";
 import { eventTicketStatuses } from "@/constants/event/event-ticket-statuses";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -291,7 +291,7 @@ export function EventBookingDetail() {
                 Payment Method
               </p>
               <p className="text-sm font-semibold">
-                {formatToTitleCase(eventBookingInfo.payment.method)}
+                {formatString(eventBookingInfo.payment.method, "titleCase")}
               </p>
             </div>
 

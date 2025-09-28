@@ -6,6 +6,7 @@ import {
   EventCreatePayload,
   EventInfo,
   EventTicketChangeStatusPayload,
+  EventTicketVerifyPayload,
   EventUpdatePayload,
 } from "@/types/event";
 import { apiSlice } from "@/store/slices/apiSlice";
@@ -168,6 +169,21 @@ const remitApi = apiSlice.injectEndpoints({
         { type: "EventBookings", id: "PARTIAL-LIST" },
       ],
     }),
+
+    verifyEventTicketById: builder.mutation<
+      EventBooking,
+      EventTicketVerifyPayload
+    >({
+      query: (payload) => ({
+        url: `/events/bookings/tickets/verify`,
+        method: "POST",
+        body: payload,
+      }),
+      invalidatesTags: (response) => [
+        { type: "EventBookings", id: response?.id },
+        { type: "EventBookings", id: "PARTIAL-LIST" },
+      ],
+    }),
   }),
 });
 
@@ -188,4 +204,5 @@ export const {
   useCreateEventBookingMutation,
   useChangeEventBookingPaymentByIdMutation,
   useChangeEventTicketStatusByIdMutation,
+  useVerifyEventTicketByIdMutation,
 } = remitApi;

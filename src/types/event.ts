@@ -189,6 +189,10 @@ export type EventTicketChangeStatusPayload = {
   };
 };
 
+export type EventTicketVerifyPayload = {
+  ticketId: string;
+};
+
 export type EventBookingCreatePayload = {
   eventId: string;
   body: {

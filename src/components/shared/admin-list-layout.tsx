@@ -1,20 +1,16 @@
 import React from "react";
-import Link from "next/link";
-import { PlusIcon } from "lucide-react";
-
-import { Button } from "@/components/ui/button";
 
 type AdminListLayoutProps = {
   title: string;
   subtitle: string;
-  createPagePathname?: string;
+  actionBar?: React.ReactNode;
   children: React.ReactNode;
 };
 
 export function AdminListLayout({
   title,
   subtitle,
-  createPagePathname,
+  actionBar = null,
   children,
 }: AdminListLayoutProps) {
   return (
@@ -27,14 +23,7 @@ export function AdminListLayout({
           </p>
         </div>
 
-        {createPagePathname && (
-          <Link prefetch={false} href={createPagePathname}>
-            <Button variant="outline" size="default" className="cursor-pointer">
-              <PlusIcon className="size-4" />
-              Create
-            </Button>
-          </Link>
-        )}
+        {actionBar}
       </div>
 
       {children}

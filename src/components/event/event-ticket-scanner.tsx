@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { toast } from "sonner";
-import { XIcon } from "lucide-react";
+import { Loader2Icon, XIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
 
 import { isObject } from "@/helpers/is-object";
@@ -12,12 +12,14 @@ import { IDetectedBarcode } from "@/types/scanner";
 import { Scanner } from "@/components/shared/scanner";
 import { trackerFunctions } from "@/constants/shared/scanner";
 import { useVerifyEventTicketByIdMutation } from "@/store/api/eventApi";
+import { cn } from "@/lib/utils";
 
 export function EventTicketScanner() {
   const [isPaused, setIsPaused] = React.useState<boolean>(false);
 
   const router = useRouter();
-  const [verifyEventTicket] = useVerifyEventTicketByIdMutation();
+  const [verifyEventTicket, { isLoading: isVerifying }] =
+    useVerifyEventTicketByIdMutation();
 
   async function handleScan(result: IDetectedBarcode[]) {
     try {
@@ -81,14 +83,25 @@ export function EventTicketScanner() {
         video: "bg-[#171717]",
       }}
       paused={isPaused}
+      scanDelay={1000}
       onScan={handleScan}
       onError={handleError}
     >
-      <Link href="/admin/event-bookings" className="absolute top-6 right-6">
+      <Link
+        href="/admin/event-bookings"
+        className={cn(
+          "absolute top-6 right-6",
+          isVerifying ? "pointer-events-none opacity-50" : "pointer-events-auto"
+        )}
+      >
         <button className="bg-white size-10 flex justify-center items-center rounded-full cursor-pointer">
           <XIcon className="text-black size-6" />
         </button>
       </Link>
+
+      {isVerifying && (
+        <Loader2Icon className="absolute top-1/2 left-1/2 -translate-x-1/2 animate-spin text-white size-8" />
+      )}
     </Scanner>
   );
 }

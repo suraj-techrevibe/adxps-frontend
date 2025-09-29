@@ -78,7 +78,7 @@ export function EventTicketScanner() {
       classNames={{
         container:
           "max-w-xl border-l-0 sm:border-l border-r-0 sm:border-r border-[#404040]",
-        video: "bg-[#171717] scale-x-[-1]",
+        video: "bg-[#171717]",
       }}
       paused={isPaused}
       onScan={handleScan}

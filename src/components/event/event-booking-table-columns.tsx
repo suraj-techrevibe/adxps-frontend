@@ -3,13 +3,15 @@
 import { format } from "date-fns";
 import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
 
-import { EventBooking } from "@/types/event";
 import { Badge } from "@/components/ui/badge";
-import { formatString } from "@/helpers/format-string";
-import { EventBookingTableRowActions } from "./event-booking-table-row-actions";
 import { DataTableColumnHeader } from "@/components/ui/data-table-column-header";
+import { EventBookingTableRowActions } from "@/components/event/event-booking-table-row-actions";
+
+import { EventBooking } from "@/types/event";
+import { formatString } from "@/helpers/format-string";
 import { eventBookingColumnHeaderrMaps } from "@/constants/event/event-booking-column-headers";
 import { eventBookingPaymentStatuses } from "@/constants/event/event-booking-payment-statuses";
+import { ShieldUserIcon } from "lucide-react";
 
 const columnHelper = createColumnHelper<EventBooking>();
 
@@ -41,7 +43,14 @@ export const eventBookingTableColumns: ColumnDef<EventBooking, any>[] = [
       />
     ),
     cell: (info) => {
-      return <span className="truncate">#{info.getValue<string>()}</span>;
+      return (
+        <div className="flex items-center gap-1">
+          #{info.getValue<string>()}
+          {info.row.original.createdBy && (
+            <ShieldUserIcon className="size-4.5 text-primary" />
+          )}
+        </div>
+      );
     },
     enableSorting: false,
     enableHiding: false,

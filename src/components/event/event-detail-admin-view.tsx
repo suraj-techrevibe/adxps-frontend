@@ -25,7 +25,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { cn } from "@/lib/utils";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -34,16 +33,18 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { getInitials } from "@/helpers/get-initials";
 import { Separator } from "@/components/ui/separator";
 import { Alert, AlertTitle } from "@/components/ui/alert";
-import { useGetEventByIdQuery } from "@/store/api/eventApi";
-import { getTzAbbreviation } from "@/helpers/get-tz-abbrevation";
-import { getCurrencySymbol } from "@/helpers/get-currency-symbol";
 import { AdminViewLayout } from "@/components/shared/admin-view-layout";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { RichTextRenderer } from "@/components/rich-text-editor/rich-text-renderer";
 import { EventBookingFormDialog } from "@/components/event/event-booking-form-dialog";
+
+import { cn } from "@/lib/utils";
+import { getInitials } from "@/helpers/get-initials";
+import { useGetEventByIdQuery } from "@/store/api/eventApi";
+import { getTzAbbreviation } from "@/helpers/get-tz-abbrevation";
+import { getCurrencySymbol } from "@/helpers/get-currency-symbol";
 
 export function EventDetailAdminView() {
   const params = useParams<{ eventId: string }>();
@@ -79,7 +80,8 @@ export function EventDetailAdminView() {
             !isSuccess ||
             eventInfo.isFree ||
             eventInfo.isExternalEvent ||
-            eventInfo.isHidden
+            eventInfo.isHidden ||
+            isSaleClosed
           }
           handleBookEvent={() => setIsBookEventDialogOpen(true)}
         />

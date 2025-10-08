@@ -1,10 +1,10 @@
 "use client";
 
-import { Loader2Icon, MinusIcon, PlusIcon, TicketIcon } from "lucide-react";
 import React from "react";
 import { toast } from "sonner";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { Loader2Icon, MinusIcon, PlusIcon, TicketIcon } from "lucide-react";
 
 import {
   Form,
@@ -29,20 +29,22 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { PhoneInput } from "@/components/ui/phone-input";
+import { Tabs, TabsContent } from "@/components/ui/tabs";
+
 import {
   eventBookingFormSchema,
   EventBookingFormValues,
 } from "@/schemas/event-schema";
 import { EventInfo } from "@/types/event";
-import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent } from "@/components/ui/tabs";
-import { PhoneInput } from "@/components/ui/phone-input";
 import { getCurrencySymbol } from "@/helpers/get-currency-symbol";
 import { useCreateEventBookingMutation } from "@/store/api/eventApi";
 import { roundOffFractionalNumber } from "@/helpers/round-off-fractional-number";
 import { eventBookingPaymentMethods } from "@/constants/event/event-booking-payment-methods";
+import { isBefore } from "date-fns";
 
 type EventBookingFormDialogProps = {
   eventInfo: EventInfo;
@@ -154,8 +156,25 @@ export function EventBookingFormDialog({
 
   async function handleBookEvent() {
     try {
-      const formValues = form.getValues();
+      const canBookEvent =
+        !eventInfo.isFree ||
+        !eventInfo.isExternalEvent ||
+        !eventInfo.isHidden ||
+        eventInfo.schedule.occurrences.length > 0 ||
+        !isBefore(
+          new Date(
+            eventInfo.schedule.occurrences[
+              eventInfo.schedule.occurrences.length - 1
+            ]?.end
+          ),
+          new Date()
+        );
 
+      if (!canBookEvent) {
+        throw new Error("Unable to book event");
+      }
+
+      const formValues = form.getValues();
       const parsedTickets = Object.entries(formValues.tickets)
         .map(([key, value]) => ({
           variant: key,
@@ -177,8 +196,12 @@ export function EventBookingFormDialog({
       setActiveTab("first");
       handleChangeDialog(false);
       toast.success("Book event successfully");
-    } catch (error: any) {
-      toast.error(error?.message ?? "Failed to book event");
+    } catch (error: unknown) {
+      if (error instanceof Error) {
+        toast.error(error.message);
+      } else {
+        toast.error("Failed to book event");
+      }
     }
   }
 

@@ -1,3 +1,5 @@
+import { User } from "./user";
+
 export enum EventCategoryEnum {
   Music = "Music",
   Sports = "Sports",
@@ -169,7 +171,7 @@ export type EventBooking = {
   sessionId: string | null;
   paymentIntentId: string | null;
   expiredAt: string;
-  createdBy: string | null;
+  createdBy: string | User | null;
   createdAt: string;
   updatedAt: string;
 };

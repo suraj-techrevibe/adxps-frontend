@@ -28,12 +28,14 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ClipboardItem } from "@/components/shared/clipboard-item";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+
 import { formatString } from "@/helpers/format-string";
 import { getCurrencySymbol } from "@/helpers/get-currency-symbol";
-import { ClipboardItem } from "@/components/shared/clipboard-item";
 import { eventTicketStatuses } from "@/constants/event/event-ticket-statuses";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { eventBookingPaymentStatuses } from "@/constants/event/event-booking-payment-statuses";
+import { isObject } from "motion/react";
 
 export function EventBookingDetail() {
   const params = useParams<{ eventBookingId: string }>();
@@ -111,19 +113,23 @@ export function EventBookingDetail() {
               <ClipboardItem text={eventBookingInfo.eventId} />
             </div>
 
-            <div>
-              <label className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">
-                Session ID
-              </label>
-              <ClipboardItem text={eventBookingInfo.sessionId} />
-            </div>
+            {!eventBookingInfo.createdBy && (
+              <div>
+                <label className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">
+                  Session ID
+                </label>
+                <ClipboardItem text={eventBookingInfo.sessionId} />
+              </div>
+            )}
 
-            <div>
-              <label className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">
-                Payment Intent ID
-              </label>
-              <ClipboardItem text={eventBookingInfo.paymentIntentId} />
-            </div>
+            {!eventBookingInfo.createdBy && (
+              <div>
+                <label className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">
+                  Payment Intent ID
+                </label>
+                <ClipboardItem text={eventBookingInfo.paymentIntentId} />
+              </div>
+            )}
 
             <div>
               <label className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">
@@ -142,6 +148,17 @@ export function EventBookingDetail() {
                 {format(eventBookingInfo.expiredAt, "dd MMM yyyy, hh:mm aa")}
               </p>
             </div>
+
+            {isObject(eventBookingInfo.createdBy) && (
+              <div>
+                <label className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">
+                  Booked by
+                </label>
+                <p className="text-xs border px-3 py-2 rounded-lg">
+                  {eventBookingInfo.createdBy.email ?? ""}
+                </p>
+              </div>
+            )}
           </CardContent>
         </Card>
 

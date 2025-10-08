@@ -197,11 +197,13 @@ export function EventBookingFormDialog({
       handleChangeDialog(false);
       toast.success("Book event successfully");
     } catch (error: unknown) {
+      let errorMessage = "Failed to book event";
+
       if (error instanceof Error) {
-        toast.error(error.message);
-      } else {
-        toast.error("Failed to book event");
+        errorMessage = error.message;
       }
+
+      toast.error(errorMessage);
     }
   }
 

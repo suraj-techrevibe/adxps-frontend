@@ -123,7 +123,13 @@ export function EventTicketActionCard({
       });
       window.location.href = res.url;
     } catch (error: any) {
-      toast.error(error?.message ?? "Failed to buy tickets");
+      let errorMessage = "Failed to buy tickets";
+
+      if (error instanceof Error) {
+        errorMessage = error.message;
+      }
+
+      toast.error(errorMessage);
     } finally {
       setIsBuying(false);
     }

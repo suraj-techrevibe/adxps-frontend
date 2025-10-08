@@ -20,7 +20,7 @@ import {
 import { useCamera } from "@/hooks/use-camera";
 import { useScanner } from "@/hooks/use-scanner";
 import { deepEqual } from "@/helpers/deep-equal";
-import { Finder } from "@/components/shared/scanner/finder";
+import { Finder } from "@/components/scanner/finder";
 
 export interface IScannerProps {
   onScan: (detectedCodes: IDetectedBarcode[]) => void;

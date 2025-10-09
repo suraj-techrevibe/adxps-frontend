@@ -22,12 +22,12 @@ export type LoginUserPayload = {
 
 export type Tokens = {
   access: {
-    expires: string;
     token: string;
+    expiredAt: string;
   };
   refresh: {
-    expires: string;
     token: string;
+    expiredAt: string;
   };
 };
 

@@ -350,6 +350,7 @@ export function Scanner(props: IScannerProps) {
           position: "absolute",
           width: "100%",
           height: "100%",
+          objectFit: "cover",
         }}
       />
 

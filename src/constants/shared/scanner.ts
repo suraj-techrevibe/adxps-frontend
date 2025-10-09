@@ -27,7 +27,7 @@ export const defaultStyles: IScannerStyles = {
     alignItems: "center",
     justifyContent: "center",
     overflow: "hidden",
-    aspectRatio: "1/1",
+    aspectRatio: "9/16",
   },
   video: {
     width: "100%",

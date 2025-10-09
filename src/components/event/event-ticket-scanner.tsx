@@ -1,29 +1,31 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { toast } from "sonner";
-import { Loader2Icon, XIcon } from "lucide-react";
 import { useRouter } from "next/navigation";
+import { Loader2Icon, XIcon } from "lucide-react";
 
+import { Scanner } from "@/components/scanner";
+
+import { cn } from "@/lib/utils";
 import { isObject } from "@/helpers/is-object";
 import { ErrorResponse } from "@/types/response";
 import { IDetectedBarcode } from "@/types/scanner";
-import { Scanner } from "@/components/shared/scanner";
 import { trackerFunctions } from "@/constants/shared/scanner";
 import { useVerifyEventTicketByIdMutation } from "@/store/api/eventApi";
-import { cn } from "@/lib/utils";
 
 export function EventTicketScanner() {
-  const [isPaused, setIsPaused] = React.useState<boolean>(false);
-
   const router = useRouter();
+
+  // const [isPaused, setIsPaused] = React.useState<boolean>(false);
+
   const [verifyEventTicket, { isLoading: isVerifying }] =
     useVerifyEventTicketByIdMutation();
 
   async function handleScan(result: IDetectedBarcode[]) {
     try {
-      setIsPaused(true);
+      // setIsPaused(true);
 
       if (result.length === 0) {
         throw new Error("Failed to scan qr code");
@@ -48,7 +50,10 @@ export function EventTicketScanner() {
       }
 
       toast.error(errorMessage, { position: "top-center" });
-      setIsPaused(false);
+
+      // setTimeout(() => {
+      //   setIsPaused(false);
+      // }, 1000);
     }
   }
 
@@ -64,26 +69,26 @@ export function EventTicketScanner() {
     <Scanner
       formats={["qr_code"]}
       allowMultiple={false}
-      sound={false}
+      sound={true}
       components={{
         tracker: trackerFunctions.outline,
         zoom: false,
         onOff: false,
-        torch: false,
+        torch: true,
         finder: true,
       }}
       constraints={{
         backgroundBlur: true,
         autoGainControl: true,
-        // facingMode: "user",
+        aspectRatio: 6 / 19,
       }}
       classNames={{
         container:
           "max-w-xl border-l-0 sm:border-l border-r-0 sm:border-r border-[#404040]",
         video: "bg-[#171717]",
       }}
-      paused={isPaused}
-      scanDelay={1000}
+      // paused={isPaused}
+      scanDelay={2000}
       onScan={handleScan}
       onError={handleError}
     >
@@ -100,7 +105,7 @@ export function EventTicketScanner() {
       </Link>
 
       {isVerifying && (
-        <Loader2Icon className="absolute top-1/2 left-1/2 -translate-x-1/2 animate-spin text-white size-8" />
+        <Loader2Icon className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 animate-spin text-white size-8" />
       )}
     </Scanner>
   );

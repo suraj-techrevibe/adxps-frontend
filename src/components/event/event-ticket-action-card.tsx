@@ -26,11 +26,13 @@ import {
   DrawerHeader,
   DrawerTitle,
 } from "@/components/ui/drawer";
-import { cn } from "@/lib/utils";
-import { EventInfo } from "@/types/event";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Alert, AlertDescription } from "@/components/ui/alert";
+import { FreeEventReserveFormDialog } from "@/components/event/free-event-reserve-form-dialog";
+
+import { cn } from "@/lib/utils";
+import { EventInfo } from "@/types/event";
 import { checkoutEventTickets } from "@/services/event-service";
 import { getCurrencySymbol } from "@/helpers/get-currency-symbol";
 import { roundOffFractionalNumber } from "@/helpers/round-off-fractional-number";
@@ -42,7 +44,10 @@ type EventTicketActionCardProps = {
 export function EventTicketActionCard({
   eventInfo,
 }: EventTicketActionCardProps) {
+  const [isFreeEventDialogOpen, setIsFreeEventDialogOpen] =
+    React.useState<boolean>(false);
   const [isDrawerOpen, setIsDrawerOpen] = React.useState<boolean>(false);
+
   const [isBuying, setIsBuying] = React.useState<boolean>(false);
   const [bookedTickets, setBookedTickets] = React.useState(
     eventInfo.tickets.reduce((acc, ticket) => {
@@ -153,10 +158,12 @@ export function EventTicketActionCard({
                   href={eventInfo.redirectLink ?? ""}
                   target="_blank"
                 >
-                  <Button>Get Tickets</Button>
+                  <Button>Get Ticket</Button>
                 </Link>
               ) : (
-                <Button>Get Tickets</Button>
+                <Button onClick={() => setIsFreeEventDialogOpen(true)}>
+                  Reserve Seat
+                </Button>
               )}
             </div>
           ) : (
@@ -289,6 +296,12 @@ export function EventTicketActionCard({
         </CardFooter>
       </Card>
 
+      <FreeEventReserveFormDialog
+        eventInfo={eventInfo}
+        isDialogOpen={isFreeEventDialogOpen}
+        handleChangeDialog={(value) => setIsFreeEventDialogOpen(value)}
+      />
+
       <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-background border-t px-6 w-full h-20 z-0">
         {eventInfo.isFree ? (
           <div className="flex items-center justify-between w-full h-full">
@@ -299,10 +312,12 @@ export function EventTicketActionCard({
                 href={eventInfo.redirectLink ?? ""}
                 target="_blank"
               >
-                <Button>Get Tickets</Button>
+                <Button>Get Ticket</Button>
               </Link>
             ) : (
-              <Button>Get Tickets</Button>
+              <Button onClick={() => setIsFreeEventDialogOpen(true)}>
+                Reserve Seat
+              </Button>
             )}
           </div>
         ) : (

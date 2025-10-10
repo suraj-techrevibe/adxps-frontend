@@ -2,6 +2,7 @@
 
 import React from "react";
 import { toast } from "sonner";
+import { isBefore } from "date-fns";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Loader2Icon, MinusIcon, PlusIcon, TicketIcon } from "lucide-react";
@@ -44,7 +45,6 @@ import { getCurrencySymbol } from "@/helpers/get-currency-symbol";
 import { useCreateEventBookingMutation } from "@/store/api/eventApi";
 import { roundOffFractionalNumber } from "@/helpers/round-off-fractional-number";
 import { eventBookingPaymentMethods } from "@/constants/event/event-booking-payment-methods";
-import { isBefore } from "date-fns";
 
 type EventBookingFormDialogProps = {
   eventInfo: EventInfo;
@@ -156,22 +156,33 @@ export function EventBookingFormDialog({
 
   async function handleBookEvent() {
     try {
-      const canBookEvent =
-        !eventInfo.isFree ||
-        !eventInfo.isExternalEvent ||
-        !eventInfo.isHidden ||
-        eventInfo.schedule.occurrences.length > 0 ||
-        !isBefore(
+      if (eventInfo.isHidden) {
+        throw new Error("Archived event cannot be reserved.");
+      }
+
+      if (eventInfo.isFree) {
+        throw new Error("Event is free.");
+      }
+
+      if (eventInfo.isExternalEvent) {
+        throw new Error("Event is organized by external party.");
+      }
+
+      if (eventInfo.schedule.occurrences.length === 0) {
+        throw new Error("Event doesnot contain any schedule details.");
+      }
+
+      if (
+        isBefore(
           new Date(
             eventInfo.schedule.occurrences[
               eventInfo.schedule.occurrences.length - 1
             ]?.end
           ),
           new Date()
-        );
-
-      if (!canBookEvent) {
-        throw new Error("Unable to book event");
+        )
+      ) {
+        throw new Error("Booking for this event is already closed.");
       }
 
       const formValues = form.getValues();

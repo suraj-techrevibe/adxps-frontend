@@ -160,7 +160,7 @@ export type EventBooking = {
     email: string;
     phone: string;
   };
-  currency: string;
+  currency: string | null;
   totalAmount: number;
   totalBookingFee: number;
   tickets: EventBookingTicket[];

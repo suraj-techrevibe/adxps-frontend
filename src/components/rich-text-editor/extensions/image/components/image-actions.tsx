@@ -1,10 +1,10 @@
 import {
-  ClipboardCopyIcon,
-  DotsHorizontalIcon,
+  ClipboardIcon,
+  EllipsisIcon,
   DownloadIcon,
-  Link2Icon,
-  SizeIcon,
-} from "@radix-ui/react-icons";
+  LinkIcon,
+  MoveDiagonalIcon,
+} from "lucide-react";
 import * as React from "react";
 
 import {
@@ -90,7 +90,7 @@ const ActionItems: Array<{
 }> = [
   {
     key: "onView",
-    icon: <SizeIcon />,
+    icon: <MoveDiagonalIcon />,
     tooltip: "View image",
   },
   {
@@ -100,12 +100,12 @@ const ActionItems: Array<{
   },
   {
     key: "onCopy",
-    icon: <ClipboardCopyIcon />,
+    icon: <ClipboardIcon />,
     tooltip: "Copy image to clipboard",
   },
   {
     key: "onCopyLink",
-    icon: <Link2Icon />,
+    icon: <LinkIcon />,
     tooltip: "Copy image link",
     isLink: true,
   },
@@ -138,7 +138,7 @@ export const ImageActions: React.FC<ImageActionsProps> = ({
         <DropdownMenu open={isOpen} onOpenChange={setIsOpen}>
           <DropdownMenuTrigger asChild>
             <ActionButton
-              icon={<DotsHorizontalIcon />}
+              icon={<EllipsisIcon />}
               tooltip="Open menu"
               onClick={(e) => e.preventDefault()}
             />

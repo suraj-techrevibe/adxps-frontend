@@ -1,6 +1,6 @@
 import * as React from "react";
 import { Loader2Icon } from "lucide-react";
-import { InfoCircledIcon, TrashIcon } from "@radix-ui/react-icons";
+import { InfoIcon, TrashIcon } from "lucide-react";
 import { NodeViewWrapper, type NodeViewProps } from "@tiptap/react";
 import { Controlled as ControlledZoom } from "react-medium-image-zoom";
 
@@ -251,7 +251,7 @@ export const ImageViewBlock: React.FC<NodeViewProps> = ({
 
               {imageState.error && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center">
-                  <InfoCircledIcon className="text-destructive size-8" />
+                  <InfoIcon className="text-destructive size-8" />
                   <p className="text-muted-foreground mt-2 text-sm">
                     Failed to load image
                   </p>

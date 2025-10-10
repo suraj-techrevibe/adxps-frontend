@@ -1,9 +1,5 @@
-import {
-  CopyIcon,
-  ExternalLinkIcon,
-  LinkBreak2Icon,
-} from "@radix-ui/react-icons";
 import * as React from "react";
+import { CopyIcon, ExternalLinkIcon, UnlinkIcon } from "lucide-react";
 
 import { ToolbarButton } from "../toolbar-button";
 import { Separator } from "@/components/ui/separator";
@@ -54,7 +50,7 @@ export const LinkPopoverBlock: React.FC<LinkPopoverBlockProps> = ({
         </ToolbarButton>
         <Separator orientation="vertical" />
         <ToolbarButton tooltip="Clear link" onClick={onClear}>
-          <LinkBreak2Icon />
+          <UnlinkIcon />
         </ToolbarButton>
         <Separator orientation="vertical" />
         <ToolbarButton

@@ -15,8 +15,8 @@ import { SectionTwo } from "./components/section/two";
 import { SectionThree } from "./components/section/three";
 import { SectionFour } from "./components/section/four";
 import { SectionFive } from "./components/section/five";
-import { LinkBubbleMenu } from "./components/bubble-menu/link-bubble-menu";
 import { MeasuredContainer } from "./components/measured-container";
+// import { LinkBubbleMenu } from "./components/bubble-menu/link-bubble-menu";
 
 export interface RichTextEditorProps
   extends Omit<useRichTextEditorProps, "onUpdate"> {
@@ -93,7 +93,7 @@ export const RichTextEditor = ({
         editor={editor}
         className={cn("minimal-tiptap-editor", editorContentClassName)}
       />
-      <LinkBubbleMenu editor={editor} />
+      {/* <LinkBubbleMenu editor={editor} /> */}
     </MeasuredContainer>
   );
 };

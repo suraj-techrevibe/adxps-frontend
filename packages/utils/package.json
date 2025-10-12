@@ -1,0 +1,21 @@
+{
+  "name": "@workspace/utils",
+  "type": "module",
+  "scripts": {
+    "dev": "tsc --watch",
+    "build": "tsc"
+  },
+  "exports": {
+    "./get-initials": {
+      "types": "./src/get-initials.ts",
+      "default": "./dist/get-initials.js"
+    },
+    "./exclude-object-field": {
+      "types": "./src/exclude-object-field.ts",
+      "default": "./dist/exclude-object-field.js"
+    }
+  },
+  "devDependencies": {
+    "@workspace/typescript-config": "workspace:*"
+  }
+}

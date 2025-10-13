@@ -1,0 +1,32 @@
+{
+  "name": "@workspace/types",
+  "type": "module",
+  "scripts": {
+    "dev": "tsc --watch",
+    "build": "tsc"
+  },
+  "exports": {
+    "./site-config": {
+      "types": "./src/site-config.ts",
+      "default": "./dist/site-config.js"
+    },
+    "./response": {
+      "types": "./src/response.ts",
+      "default": "./dist/response.js"
+    },
+     "./auth": {
+      "types": "./src/auth.ts",
+      "default": "./dist/auth.js"
+    },
+    "./user": {
+      "types": "./src/user.ts",
+      "default": "./dist/user.js"
+    }
+  },
+  "devDependencies": {
+    "@workspace/typescript-config": "workspace:*"
+  },
+  "dependencies": {
+    "zod": "^4.1.12"
+  }
+}

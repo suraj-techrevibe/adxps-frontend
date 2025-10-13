@@ -20,7 +20,7 @@ import {
   DialogTitle,
 } from "@workspace/ui/components/dialog";
 import { Separator } from "@workspace/ui/components/separator";
-import { OrganizationMemberCard } from "@/components/organization-member-card";
+import { OrganizationMemberCard } from "@/components/behind-the-scene/organization-member-card";
 
 export function OrganizationChart() {
   const [isDialogOpen, setIsDialogOpen] = React.useState(false);

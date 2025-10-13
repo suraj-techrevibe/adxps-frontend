@@ -6,6 +6,7 @@ import "@workspace/ui/styles/globals.css";
 import { siteConfig } from "@/constants/site-config";
 
 import { Toaster } from "@workspace/ui/components/sonner";
+import { StoreProvider } from "@/components/provider/store-provider";
 import { ThemeProvider } from "@workspace/ui/components/theme-provider";
 
 const fontSans = Geist({
@@ -40,15 +41,17 @@ export default function RootLayout({
       <body
         className={`${fontSans.variable} ${fontMono.variable} font-sans antialiased `}
       >
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="light"
-          enableSystem={false}
-          disableTransitionOnChange
-        >
-          {children}
-          <Toaster />
-        </ThemeProvider>
+        <StoreProvider>
+          <ThemeProvider
+            attribute="class"
+            defaultTheme="light"
+            enableSystem={false}
+            disableTransitionOnChange
+          >
+            {children}
+            <Toaster />
+          </ThemeProvider>
+        </StoreProvider>
       </body>
     </html>
   );

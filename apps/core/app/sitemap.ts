@@ -14,7 +14,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${siteConfig.url}/behind-the-scenes`,
       lastModified: new Date("2025-08-19"),
       changeFrequency: "monthly",
-      priority: 0.7,
+      priority: 0.8,
     },
     {
       url: `${siteConfig.url}/privacy-policy`,

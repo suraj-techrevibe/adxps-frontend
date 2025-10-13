@@ -30,18 +30,18 @@ const services: Service[] = [
     imageUrl:
       "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNoxl7Oviw06ayiHzsGNLgkSAWeVB7FMhR9xXn",
     link: {
-      url: "/travel",
+      url: process.env.NEXT_PUBLIC_DOMAIN_TRAVEL!,
       target: "_self",
     },
     buttons: {
       primary: {
         name: "Book flight",
-        href: "/travel/book-flight",
+        href: `${process.env.NEXT_PUBLIC_DOMAIN_TRAVEL}/travel/book-flight`,
         target: "_self",
       },
       secondary: {
         name: "Explore packages",
-        href: "/travel#top-destinations",
+        href: `${process.env.NEXT_PUBLIC_DOMAIN_TRAVEL}/travel#top-destinations`,
         target: "_self",
       },
     },
@@ -54,18 +54,18 @@ const services: Service[] = [
     imageUrl:
       "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNar82CNjcbDRNwdhsYeLSMWQ3ml0Auy465j8o",
     link: {
-      url: "/consult",
+      url: process.env.NEXT_PUBLIC_DOMAIN_CONSULT!,
       target: "_self",
     },
     buttons: {
       primary: {
         name: "Connect to expert",
-        href: "/consult/book-appointment",
+        href: `${process.env.NEXT_PUBLIC_DOMAIN_CONSULT}/book-appointment`,
         target: "_self",
       },
       secondary: {
         name: "Learn more",
-        href: "/consult",
+        href: process.env.NEXT_PUBLIC_DOMAIN_CONSULT!,
         target: "_self",
       },
     },
@@ -78,18 +78,18 @@ const services: Service[] = [
     imageUrl:
       "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNpYRz8hSPrBJ5L9bXw2ZNPGMSktHWFURKhz7n",
     link: {
-      url: "/taxation",
+      url: process.env.NEXT_PUBLIC_DOMAIN_TAX!,
       target: "_self",
     },
     buttons: {
       primary: {
         name: "Get a callback",
-        href: "/taxation/book-expert",
+        href: `${process.env.NEXT_PUBLIC_DOMAIN_TAX}/book-expert`,
         target: "_self",
       },
       secondary: {
         name: "Learn more",
-        href: "/taxation",
+        href: process.env.NEXT_PUBLIC_DOMAIN_TAX!,
         target: "_self",
       },
     },
@@ -102,14 +102,14 @@ const services: Service[] = [
     imageUrl:
       "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNDUtGN8bKS34zhdZkA1wNaIfbFTYpsRVrmiXo",
     link: {
-      url: "https://adremit.com.au/",
-      target: "_blank",
+      url: process.env.NEXT_PUBLIC_DOMAIN_REMIT!,
+      target: "_self",
     },
     buttons: {
       primary: {
         name: "Learn more",
-        href: "https://adremit.com.au/",
-        target: "_blank",
+        href: process.env.NEXT_PUBLIC_DOMAIN_REMIT!,
+        target: "_self",
       },
     },
   },
@@ -121,13 +121,13 @@ const services: Service[] = [
     imageUrl:
       "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNie3PhO53nVFOhsvYN42DwPzCAZWITc0m5rSK",
     link: {
-      url: "/events",
+      url: process.env.NEXT_PUBLIC_DOMAIN_EVENT!,
       target: "_self",
     },
     buttons: {
       primary: {
         name: "Explore now",
-        href: "/events",
+        href: process.env.NEXT_PUBLIC_DOMAIN_EVENT!,
         target: "_self",
       },
     },
@@ -140,13 +140,13 @@ const services: Service[] = [
     imageUrl:
       "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNiStyEQ53nVFOhsvYN42DwPzCAZWITc0m5rSK",
     link: {
-      url: "/it-solutions",
+      url: process.env.NEXT_PUBLIC_DOMAIN_IT!,
       target: "_self",
     },
     buttons: {
       primary: {
         name: "Learn more",
-        href: "https://techmandu.com.np",
+        href: process.env.NEXT_PUBLIC_DOMAIN_IT!,
         target: "_blank",
       },
     },

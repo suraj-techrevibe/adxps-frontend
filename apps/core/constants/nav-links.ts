@@ -27,37 +27,37 @@ const navLinks: NavLinkItem[] = [
         title: "Travel & Bookings",
         description:
           "Hassle-free travel planning, flight bookings, and personalized itinerary support.",
-        href: "/travel",
+        href: process.env.NEXT_PUBLIC_DOMAIN_TRAVEL!,
       },
       {
         title: "Education & Visa",
         description:
           "Expert guidance for students looking to pursue education or careers overseas.",
-        href: "/consult",
+        href: process.env.NEXT_PUBLIC_DOMAIN_CONSULT!,
       },
       {
         title: "Taxation & Finance",
         description:
           "Accurate and timely tax return filing to help you maximize your refunds.",
-        href: "/taxation",
+        href: process.env.NEXT_PUBLIC_DOMAIN_TAX!,
       },
       {
         title: "Remittance",
         description:
           "Fast, secure, and reliable international money transfer solutions.",
-        href: "https://adremit.com.au",
+        href: process.env.NEXT_PUBLIC_DOMAIN_REMIT!,
       },
       {
         title: "Events",
         description:
           "Easy access to tickets for shows, festivals, and other major events.",
-        href: "/events",
+        href: process.env.NEXT_PUBLIC_DOMAIN_EVENT!,
       },
       {
         title: "IT Solutions",
         description:
           "Smart digital solutions tailored to your business or personal needs.",
-        href: "/it-solutions",
+        href: process.env.NEXT_PUBLIC_DOMAIN_IT!,
       },
     ],
   },

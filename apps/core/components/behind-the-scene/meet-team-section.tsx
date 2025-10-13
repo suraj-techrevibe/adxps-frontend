@@ -2,8 +2,8 @@
 
 import React from "react";
 
-import { OrganizationChart } from "@/components/organization-chart";
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
+import { OrganizationChart } from "@/components/behind-the-scene/organization-chart";
 
 export function MeetTeamSection() {
   return (

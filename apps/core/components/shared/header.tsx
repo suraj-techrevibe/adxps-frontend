@@ -26,9 +26,11 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@workspace/ui/components/navigation-menu";
-import { Button } from "@workspace/ui/components/button";
+import { UserMenu } from "@/components/shared/user-menu";
+import { SheetButtons } from "@/components/shared/sheet-buttons";
 import { ScrollArea } from "@workspace/ui/components/scroll-area";
 
+import { cn } from "@workspace/ui/lib/utils";
 import { navLinks } from "@/constants/nav-links";
 
 export function Header() {
@@ -56,9 +58,10 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-background w-full max-w-[80rem] mx-auto h-18 px-6 flex justify-between items-center border-b border-border transition-transform duration-300 ${
+      className={cn(
+        "sticky top-0 z-50 bg-background w-full max-w-[80rem] mx-auto h-18 px-6 flex justify-between items-center border-b border-border transition-transform duration-300",
         showNavbar ? "translate-y-0" : "-translate-y-full"
-      }`}
+      )}
     >
       <Link prefetch={false} href="/" className="flex-1">
         <Image
@@ -90,11 +93,7 @@ export function Header() {
                           <Link
                             prefetch={false}
                             href={subItem.href}
-                            target={
-                              subItem.href.includes("https://")
-                                ? "_blank"
-                                : "_self"
-                            }
+                            target="_self"
                             className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
                           >
                             <div className="text-sm font-medium leading-none">
@@ -128,9 +127,7 @@ export function Header() {
       </NavigationMenu>
 
       <div className="flex items-center gap-2 flex-1 justify-end">
-        <Link href="/login" prefetch={false}>
-          <Button>Login</Button>
-        </Link>
+        <UserMenu />
 
         <Sheet>
           <SheetTrigger asChild className="inline lg:hidden">
@@ -202,9 +199,7 @@ export function Header() {
                   </NavigationMenuList>
                 </NavigationMenu>
 
-                <Link href="/login" prefetch={false}>
-                  <Button>Login</Button>
-                </Link>
+                <SheetButtons />
               </div>
             </ScrollArea>
           </SheetContent>

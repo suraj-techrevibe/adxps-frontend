@@ -13,6 +13,10 @@
     "./exclude-object-field": {
       "types": "./src/exclude-object-field.ts",
       "default": "./dist/exclude-object-field.js"
+    },
+    "./convert-string-to-number": {
+      "types": "./src/convert-string-to-number.ts",
+      "default": "./dist/convert-string-to-number.js"
     }
   },
   "devDependencies": {

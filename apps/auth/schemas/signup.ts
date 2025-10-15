@@ -1,0 +1,38 @@
+import { z } from "zod";
+
+import { passwordSchema } from "./password";
+
+const signupFormSchema = z
+  .object({
+    name: z
+      .string()
+      .nonempty({
+        message: "Please enter name.",
+      })
+      .min(2, {
+        message: "Please ensure the name contains a minimum of two characters.",
+      }),
+    email: z
+      .string()
+      .nonempty({
+        message: "Please enter email address.",
+      })
+      .email({
+        message: "Please enter a valid email address.",
+      }),
+    password: passwordSchema,
+    confirmPassword: passwordSchema,
+  })
+  .superRefine((values, ctx) => {
+    if (values.password !== values.confirmPassword) {
+      return ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: "Please ensure the passwords match exactly.",
+        path: ["confirmPassword"],
+      });
+    }
+  });
+
+type SignupFormValues = z.infer<typeof signupFormSchema>;
+
+export { signupFormSchema, type SignupFormValues };

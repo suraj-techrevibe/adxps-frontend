@@ -1,7 +1,7 @@
 import { User } from "@workspace/types/user";
-import { apiSlice } from "@/store/slices/apiSlice";
+import { apiSlice } from "@/store/slices/api-slice";
 
-const authApi = apiSlice.injectEndpoints({
+const userApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getProfile: builder.query<User, void>({
       query: () => ({
@@ -12,4 +12,4 @@ const authApi = apiSlice.injectEndpoints({
   }),
 });
 
-export const { useGetProfileQuery, useLazyGetProfileQuery } = authApi;
+export const { useGetProfileQuery, useLazyGetProfileQuery } = userApi;

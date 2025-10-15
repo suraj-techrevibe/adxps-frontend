@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { LayoutGridIcon, LogOutIcon, UserCircleIcon } from "lucide-react";
 
 import {
@@ -26,12 +25,10 @@ import { UserRoleEnum } from "@workspace/types/user";
 import { useAppSelector } from "@/hooks/use-app-selector";
 import { useAppDispatch } from "@/hooks/use-app-dispatch";
 import { getInitials } from "@workspace/utils/get-initials";
-import { useLogoutUserMutation } from "@/store/api/authApi";
-import { setProfileInfo } from "@/store/slices/profileSlice";
+import { useLogoutUserMutation } from "@/store/api/auth-api";
+import { setProfileInfo } from "@/store/slices/profile-slice";
 
 export function UserMenu() {
-  const router = useRouter();
-
   const dispatch = useAppDispatch();
   const profile = useAppSelector((state) => state.profile.info);
 
@@ -52,7 +49,7 @@ export function UserMenu() {
       localStorage.removeItem("accessToken");
       dispatch(setProfileInfo(null));
       toast.success("You've been logged out");
-      router.push("/login");
+      window.location.href = `${process.env.NEXT_PUBLIC_DOMAIN_AUTH}/login`;
     } catch {
       toast.error("Failed to logout");
     }
@@ -61,7 +58,10 @@ export function UserMenu() {
   if (!profile) {
     return (
       <div className="hidden lg:flex items-center gap-2">
-        <Link prefetch={false} href="/login">
+        <Link
+          prefetch={false}
+          href={`${process.env.NEXT_PUBLIC_DOMAIN_AUTH}/login`}
+        >
           <Button className="cursor-pointer">Login</Button>
         </Link>
       </div>

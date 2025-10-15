@@ -1,7 +1,7 @@
 import { configureStore } from "@reduxjs/toolkit";
 
-import { apiSlice } from "./slices/apiSlice";
-import profileReducer from "./slices/profileSlice";
+import { apiSlice } from "./slices/api-slice";
+import profileReducer from "./slices/profile-slice";
 
 export const store = configureStore({
   reducer: {

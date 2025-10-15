@@ -13,7 +13,7 @@ import { ErrorResponse } from "@workspace/types/response";
 const mutex = new Mutex();
 
 const baseQuery = fetchBaseQuery({
-  baseUrl: process.env.NEXT_PUBLIC_API_URL,
+  baseUrl: process.env.NEXT_PUBLIC_DOMAIN_API,
   prepareHeaders: (headers) => {
     const accessToken = localStorage.getItem("accessToken");
     if (accessToken) {
@@ -82,14 +82,6 @@ const baseQueryWithReauth: BaseQueryFn<
 export const apiSlice = createApi({
   reducerPath: "api",
   baseQuery: baseQueryWithReauth,
-  tagTypes: [
-    "Profile",
-    "TravelFlightDeals",
-    "Users",
-    "RemitCurrencies",
-    "Events",
-    "PublicEvents",
-    "EventBookings",
-  ],
+  tagTypes: ["Profile"],
   endpoints: () => ({}),
 });

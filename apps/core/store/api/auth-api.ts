@@ -1,4 +1,4 @@
-import { apiSlice } from "@/store/slices/apiSlice";
+import { apiSlice } from "@/store/slices/api-slice";
 import { LogoutUserPayload } from "@workspace/types/auth";
 import { EmptyResponse } from "@workspace/types/response";
 

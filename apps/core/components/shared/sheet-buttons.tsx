@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
 
 import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
@@ -10,13 +9,10 @@ import { Button } from "@workspace/ui/components/button";
 import { UserRoleEnum } from "@workspace/types/user";
 import { useAppSelector } from "@/hooks/use-app-selector";
 import { useAppDispatch } from "@/hooks/use-app-dispatch";
-import { useLogoutUserMutation } from "@/store/api/authApi";
-import { setProfileInfo } from "@/store/slices/profileSlice";
+import { useLogoutUserMutation } from "@/store/api/auth-api";
+import { setProfileInfo } from "@/store/slices/profile-slice";
 
 export function SheetButtons() {
-  const router = useRouter();
-  const pathname = usePathname();
-
   const dispatch = useAppDispatch();
   const profile = useAppSelector((state) => state.profile.info);
 
@@ -37,7 +33,7 @@ export function SheetButtons() {
       localStorage.removeItem("accessToken");
       dispatch(setProfileInfo(null));
       toast.success("You've been logged out");
-      router.push("/login");
+      window.location.href = `${process.env.NEXT_PUBLIC_DOMAIN_AUTH}/login`;
     } catch {
       toast.error("Failed to logout");
     }
@@ -64,7 +60,10 @@ export function SheetButtons() {
           </Button>
         </>
       ) : (
-        <Link prefetch={false} href="/login">
+        <Link
+          prefetch={false}
+          href={`${process.env.NEXT_PUBLIC_DOMAIN_AUTH}/login`}
+        >
           <Button>Login</Button>
         </Link>
       )}

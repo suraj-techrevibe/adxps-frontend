@@ -8,6 +8,7 @@ import { siteConfig } from "@/constants/site-config";
 import { Toaster } from "@workspace/ui/components/sonner";
 import { StoreProvider } from "@/components/provider/store-provider";
 import { ThemeProvider } from "@workspace/ui/components/theme-provider";
+import { ProfileProvider } from "@/components/provider/profile-provider";
 
 const fontSans = Geist({
   subsets: ["latin"],
@@ -48,7 +49,7 @@ export default function RootLayout({
             enableSystem={false}
             disableTransitionOnChange
           >
-            {children}
+            <ProfileProvider>{children}</ProfileProvider>
             <Toaster />
           </ThemeProvider>
         </StoreProvider>

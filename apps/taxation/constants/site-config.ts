@@ -5,7 +5,7 @@ const baseSiteConfig = {
   shortName: "AD Tax",
   description:
     "We are a trusted tax-return agency dedicated to providing accurate, reliable, and personalized tax services for individuals and businesses.",
-  url: process.env.NEXT_PUBLIC_DOMAIN_TAX! + "/taxation",
+  url: process.env.NEXT_PUBLIC_DOMAIN_TAX!,
   creator: "@techmandu",
   keywords: [
     "ad tax",

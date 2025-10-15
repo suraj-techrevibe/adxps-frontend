@@ -35,7 +35,7 @@ import { TaxFilingCreatePayload } from "@workspace/types/taxation";
 import { useCreateTaxFilingMutation } from "@/store/api/taxation-api";
 
 export function TaxFilingForm() {
-  const [activeTab, setActiveTab] = useState<string>("third");
+  const [activeTab, setActiveTab] = useState<string>("first");
   const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
 
   const [createTaxFiling, { isLoading: isFormSubmitting }] =
@@ -270,7 +270,7 @@ export function TaxFilingForm() {
           </p>
         </div>
 
-        <Link prefetch={false} href="/taxation">
+        <Link prefetch={false} href="/">
           <Button>Go to home</Button>
         </Link>
       </section>

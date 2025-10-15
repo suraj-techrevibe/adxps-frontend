@@ -105,7 +105,7 @@ export function ExpertBookingForm() {
           </p>
         </div>
 
-        <Link prefetch={false} href="/taxation">
+        <Link prefetch={false} href="/">
           <Button>Go to home</Button>
         </Link>
       </section>

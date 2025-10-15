@@ -18,6 +18,14 @@
       "types": "./src/auth.ts",
       "default": "./dist/auth.js"
     },
+    "./shared": {
+      "types": "./src/shared.ts",
+      "default": "./dist/shared.js"
+    },
+    "./taxation": {
+      "types": "./src/taxation.ts",
+      "default": "./dist/taxation.js"
+    },
     "./user": {
       "types": "./src/user.ts",
       "default": "./dist/user.js"

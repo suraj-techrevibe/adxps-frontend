@@ -1,4 +1,4 @@
 TODO:
 
-- fix broken links
-- fix favicon
+- update icons
+- update og image

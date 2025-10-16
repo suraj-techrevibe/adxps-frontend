@@ -30,6 +30,10 @@
       "types": "./src/travel.ts",
       "default": "./dist/travel.js"
     },
+    "./consult": {
+      "types": "./src/consult.ts",
+      "default": "./dist/consult.js"
+    },
     "./user": {
       "types": "./src/user.ts",
       "default": "./dist/user.js"

@@ -231,6 +231,61 @@ function CarouselNext({
   );
 }
 
+function CarouselIndicator({
+  className,
+  ...props
+}: React.HTMLAttributes<HTMLDivElement>) {
+  const { api } = useCarousel();
+
+  const [count, setCount] = React.useState<number>(0);
+  const [current, setCurrent] = React.useState<number>(0);
+
+  React.useEffect(() => {
+    if (!api) return;
+
+    onInit();
+
+    function onSelect() {
+      setCurrent(api?.selectedScrollSnap() ?? 0);
+    }
+
+    function onInit() {
+      setCount(api?.scrollSnapList().length ?? 0);
+      setCurrent(api?.selectedScrollSnap() ?? 0);
+    }
+
+    api.on("select", onSelect);
+    api.on("reInit", onInit);
+
+    return () => {
+      api?.off("select", onSelect);
+      api?.off("reInit", onInit);
+    };
+  }, [api]);
+
+  return (
+    <div
+      className={cn("flex gap-1.5 items-center justify-center pt-8", className)}
+      {...props}
+    >
+      {Array.from({ length: count }).map((_, index) => {
+        return (
+          <button
+            key={index}
+            className={cn(
+              "size-3 rounded-full",
+              index === current ? "bg-foreground" : "bg-foreground/40"
+            )}
+            onClick={() => api?.scrollTo(index)}
+          >
+            <span className="sr-only">Go to slide {index + 1}</span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 export {
   type CarouselApi,
   Carousel,
@@ -238,4 +293,5 @@ export {
   CarouselItem,
   CarouselPrevious,
   CarouselNext,
+  CarouselIndicator,
 };

@@ -23,6 +23,7 @@ import { UserMenu } from "@/components/shared/user-menu";
 import { SheetButtons } from "@/components/shared/sheet-buttons";
 import { ScrollArea } from "@workspace/ui/components/scroll-area";
 
+import { cn } from "@workspace/ui/lib/utils";
 import { navLinks } from "@/constants/nav-links";
 
 export function Header() {
@@ -49,9 +50,10 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-background w-full max-w-[80rem] mx-auto h-18 px-6 flex justify-between items-center border-b border-border transition-transform duration-300 ${
+      className={cn(
+        "sticky top-0 z-50 bg-background w-full max-w-[80rem] mx-auto h-18 px-6 flex justify-between items-center border-b border-border transition-transform duration-300",
         showNavbar ? "translate-y-0" : "-translate-y-full"
-      }`}
+      )}
     >
       <Link prefetch={false} href="/taxation" className="flex-1">
         <Image

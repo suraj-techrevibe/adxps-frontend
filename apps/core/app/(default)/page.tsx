@@ -4,7 +4,6 @@ import { FaqSection } from "@/components/landing/faq-section";
 import { HeroSection } from "@/components/landing/hero-section";
 import { AboutSection } from "@/components/landing/about-section";
 import { ServiceSection } from "@/components/landing/service-section";
-import { TaxationNoticeDialog } from "@/components/landing/taxation-notice-dialog";
 import { TrustedPartnerSection } from "@/components/landing/trusted-partner-section";
 
 export default function LandingPage() {
@@ -15,7 +14,6 @@ export default function LandingPage() {
       <ServiceSection />
       <TrustedPartnerSection />
       <FaqSection />
-      <TaxationNoticeDialog />
     </main>
   );
 }

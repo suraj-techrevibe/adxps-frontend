@@ -17,6 +17,10 @@
     "./convert-string-to-number": {
       "types": "./src/convert-string-to-number.ts",
       "default": "./dist/convert-string-to-number.js"
+    },
+    "./parse-search-params": {
+      "types": "./src/parse-search-params.ts",
+      "default": "./dist/parse-search-params.js"
     }
   },
   "devDependencies": {

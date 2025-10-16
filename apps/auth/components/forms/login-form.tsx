@@ -23,6 +23,7 @@ import { PasswordInput } from "@workspace/ui/components/password-input";
 import { UserRoleEnum } from "@workspace/types/user";
 import { useLoginUserMutation } from "@/store/api/auth-api";
 import { loginFormSchema, LoginFormValues } from "@/schemas/login";
+import { ApiErrorResponse } from "@workspace/types/response";
 
 export function LoginForm() {
   const router = useRouter();
@@ -40,8 +41,8 @@ export function LoginForm() {
   async function handleFormSubmit(formValues: LoginFormValues) {
     try {
       const res = await loginUser(formValues).unwrap();
-      localStorage.setItem("accessToken", res.tokens.access.token);
-      localStorage.setItem("refreshToken", res.tokens.refresh.token);
+      // localStorage.setItem("accessToken", res.tokens.access.token);
+      // localStorage.setItem("refreshToken", res.tokens.refresh.token);
 
       if (
         [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN].includes(
@@ -52,11 +53,22 @@ export function LoginForm() {
       } else {
         window.location.href = process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT!;
       }
-    } catch (error: any) {
-      toast.error(error?.data?.message ?? "Failed to login");
+    } catch (error) {
+      let errorMessage = "Failed to login";
 
-      if ("status" in error && error.status === 403) {
-        // TODO: send verification code when email isnot verified
+      if (typeof error === "object" && error !== null && "data" in error) {
+        errorMessage =
+          (error.data as ApiErrorResponse["data"])?.message || errorMessage;
+      }
+
+      toast.error(errorMessage);
+
+      if (
+        typeof error === "object" &&
+        error !== null &&
+        "status" in error &&
+        error.status === 403
+      ) {
         router.push(
           `/verify-account?email=${encodeURIComponent(formValues.email)}`
         );

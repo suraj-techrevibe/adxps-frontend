@@ -31,6 +31,7 @@ import {
   verifyAccountFormSchema,
   VerifyAccountFormValues,
 } from "@/schemas/verify-account";
+import { ApiErrorResponse } from "@workspace/types/response";
 
 export function VerifyAccountForm() {
   const router = useRouter();
@@ -64,7 +65,14 @@ export function VerifyAccountForm() {
       toast.success("Account verified successfully");
       router.push("/login");
     } catch (error: any) {
-      toast.error(error?.data?.message ?? "Failed to verify email");
+      let errorMessage = "Failed to verify account";
+
+      if (typeof error === "object" && error !== null && "data" in error) {
+        errorMessage =
+          (error.data as ApiErrorResponse["data"])?.message || errorMessage;
+      }
+
+      toast.error(errorMessage);
     }
   }
 

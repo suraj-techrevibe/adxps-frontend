@@ -35,6 +35,7 @@ import {
   ResetPasswordFormValues,
 } from "@/schemas/reset-password";
 import { cn } from "@workspace/ui/lib/utils";
+import { ApiErrorResponse } from "@workspace/types/response";
 
 type ResetPasswordFormTab = "code" | "password";
 
@@ -99,7 +100,14 @@ export function ResetPasswordForm() {
       toast.success("Password reset successfully.");
       router.push("/login");
     } catch (error: any) {
-      toast.error(error?.data?.message ?? "Failed to reset password.");
+      let errorMessage = "Failed to reset password";
+
+      if (typeof error === "object" && error !== null && "data" in error) {
+        errorMessage =
+          (error.data as ApiErrorResponse["data"])?.message || errorMessage;
+      }
+
+      toast.error(errorMessage);
     }
   }
 

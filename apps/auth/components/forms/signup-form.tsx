@@ -20,6 +20,7 @@ import { Button } from "@workspace/ui/components/button";
 import { PasswordInput } from "@workspace/ui/components/password-input";
 
 import { useSignupUserMutation } from "@/store/api/auth-api";
+import { ApiErrorResponse } from "@workspace/types/response";
 import { signupFormSchema, SignupFormValues } from "@/schemas/signup";
 
 export function SignupForm() {
@@ -45,7 +46,14 @@ export function SignupForm() {
         `/verify-account?email=${encodeURIComponent(formValues.email)}`
       );
     } catch (error: any) {
-      toast.error(error?.data?.message ?? "Failed to signup");
+      let errorMessage = "Failed to signup";
+
+      if (typeof error === "object" && error !== null && "data" in error) {
+        errorMessage =
+          (error.data as ApiErrorResponse["data"])?.message || errorMessage;
+      }
+
+      toast.error(errorMessage);
     }
   }
 

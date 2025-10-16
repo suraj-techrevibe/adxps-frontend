@@ -22,6 +22,7 @@ import {
   forgotPasswordFormSchema,
   ForgotPasswordFormValues,
 } from "@/schemas/forgot-password";
+import { ApiErrorResponse } from "@workspace/types/response";
 import { useForgotPasswordMutation } from "@/store/api/auth-api";
 
 export function ForgotPasswordForm() {
@@ -44,7 +45,14 @@ export function ForgotPasswordForm() {
         `/reset-password?email=${encodeURIComponent(formValues.email)}`
       );
     } catch (error: any) {
-      toast.error(error?.data?.message ?? "Failed to send code");
+      let errorMessage = "Failed to send code";
+
+      if (typeof error === "object" && error !== null && "data" in error) {
+        errorMessage =
+          (error.data as ApiErrorResponse["data"])?.message || errorMessage;
+      }
+
+      toast.error(errorMessage);
     }
   }
 

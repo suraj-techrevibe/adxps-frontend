@@ -1,8 +1,8 @@
-export type EmptyResponse = {
+type EmptyResponse = {
   message: string;
 };
 
-export type PaginatedResponse<RSchema> = {
+type PaginatedResponse<RSchema> = {
   results: RSchema[];
   limit: number;
   page: number;
@@ -10,6 +10,11 @@ export type PaginatedResponse<RSchema> = {
   totalResults: number;
 };
 
-export type ErrorResponse = {
-  message?: string;
+type ApiErrorResponse = {
+  status: number;
+  data: {
+    message: string;
+  };
 };
+
+export type { EmptyResponse, PaginatedResponse, ApiErrorResponse };

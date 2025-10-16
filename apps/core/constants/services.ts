@@ -36,12 +36,12 @@ const services: Service[] = [
     buttons: {
       primary: {
         name: "Book flight",
-        href: `${process.env.NEXT_PUBLIC_DOMAIN_TRAVEL}/travel/book-flight`,
+        href: `${process.env.NEXT_PUBLIC_DOMAIN_TRAVEL}/book-flight`,
         target: "_self",
       },
       secondary: {
         name: "Explore packages",
-        href: `${process.env.NEXT_PUBLIC_DOMAIN_TRAVEL}/travel#top-destinations`,
+        href: `${process.env.NEXT_PUBLIC_DOMAIN_TRAVEL}/#top-destinations`,
         target: "_self",
       },
     },

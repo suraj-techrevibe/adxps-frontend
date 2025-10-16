@@ -63,7 +63,7 @@ export function Header() {
         showNavbar ? "translate-y-0" : "-translate-y-full"
       )}
     >
-      <Link prefetch={false} href="/consult" className="flex-1">
+      <Link prefetch={false} href="/" className="flex-1">
         <Image
           unoptimized={true}
           src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNhcQ68Cp3B2OFvNa4VC7UEWMchizoJmIApluR"

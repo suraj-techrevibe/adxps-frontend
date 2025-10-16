@@ -55,7 +55,7 @@ export function Header() {
         showNavbar ? "translate-y-0" : "-translate-y-full"
       )}
     >
-      <Link prefetch={false} href="/taxation" className="flex-1">
+      <Link prefetch={false} href="/" className="flex-1">
         <Image
           unoptimized={true}
           src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRN0FH94znVdF8GQs6p1hBtMnlVyHgYjcm2PXRK"

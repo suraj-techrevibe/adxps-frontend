@@ -55,7 +55,7 @@ export function FlightBookingThirdForm() {
               I hereby acknowledge and agree to all the{" "}
               <Link
                 prefetch={false}
-                href="/travel/terms-of-service"
+                href="/terms-of-service"
                 className="text-primary hover:underline"
               >
                 terms of service
@@ -63,7 +63,7 @@ export function FlightBookingThirdForm() {
               as well as the{" "}
               <Link
                 prefetch={false}
-                href="/travel/privacy-policy"
+                href="/privacy-policy"
                 className="text-primary hover:underline"
               >
                 privacy policy

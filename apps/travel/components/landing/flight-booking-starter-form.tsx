@@ -149,7 +149,7 @@ export function FlightBookingStarterForm() {
                     <Separator />
                     <Link
                       prefetch={false}
-                      href={`/travel/book-flight?travelType=${TravelTypeEnum.MULTI_CITY}`}
+                      href={`/book-flight?travelType=${TravelTypeEnum.MULTI_CITY}`}
                     >
                       <Button
                         size="sm"

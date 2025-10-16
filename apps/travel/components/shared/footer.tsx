@@ -10,7 +10,7 @@ export function Footer() {
     <footer className="w-full max-w-[80rem] mx-auto">
       <div className="border-t border-border px-6 py-6 flex flex-col lg:flex-row justify-between gap-6">
         <div className="flex flex-col gap-2">
-          <Link prefetch={false} href="/travel">
+          <Link prefetch={false} href="/">
             <Image
               unoptimized={true}
               src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNLrzKMJ9c9esV7rxhb30JdIvutYKFjf5wqTaR"

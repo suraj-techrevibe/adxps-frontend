@@ -34,10 +34,10 @@ export default function PrivacyPolicyPage() {
           AD Travel and Tours (&apos;we&apos;, &apos;our&apos;, or
           &apos;us&apos;) is committed to protecting your privacy. This Privacy
           Policy explains how we collect, use, and safeguard your information
-          when you visit our website (https://www.adxps.com.au/travel) and
-          engage with our travel services. By accessing our website, you agree
-          to the collection and use of information in accordance with this
-          Privacy Policy.
+          when you visit our website (https://travel.adxps.com.au) and engage
+          with our travel services. By accessing our website, you agree to the
+          collection and use of information in accordance with this Privacy
+          Policy.
         </p>
       </div>
 

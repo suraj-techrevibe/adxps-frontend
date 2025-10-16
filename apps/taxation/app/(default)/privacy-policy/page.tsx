@@ -50,7 +50,7 @@ export default function PrivacyPolicyPage() {
           from clients, employees, contractors, and other individuals. It
           governs how we manage personal information collected in person,
           online, via telephone, email, or through our website:
-          https://www.adxps.com.au/taxation.
+          https://tax.adxps.com.au.
         </p>
       </div>
 
@@ -221,10 +221,10 @@ export default function PrivacyPolicyPage() {
           We may revise this policy. The latest version will be at &nbsp;
           <Link
             prefetch={false}
-            href="https://www.adxps.com.au/taxation/privacy-policy"
+            href="https://tax.adxps.com.au/privacy-policy"
             className="hover:underline break-all"
           >
-            https://www.adxps.com.au/taxation/privacy-policy
+            https://tax.adxps.com.au/privacy-policy
           </Link>
         </p>
       </div>

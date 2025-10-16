@@ -10,7 +10,7 @@ export function Footer() {
     <footer className="w-full max-w-[80rem] mx-auto">
       <div className="border-t border-border px-6 py-6 flex flex-col lg:flex-row justify-between gap-6">
         <div className="flex flex-col gap-2">
-          <Link prefetch={false} href="/taxation">
+          <Link prefetch={false} href="/">
             <Image
               unoptimized={true}
               src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRN0FH94znVdF8GQs6p1hBtMnlVyHgYjcm2PXRK"

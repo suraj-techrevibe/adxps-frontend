@@ -111,7 +111,7 @@ export default async function PackageListPage({
                 </p>
               </div>
 
-              <Link prefetch={false} href="/travel/book-package?custom=true">
+              <Link prefetch={false} href="/book-package?custom=true">
                 <Button variant="outline">Customize package</Button>
               </Link>
             </div>

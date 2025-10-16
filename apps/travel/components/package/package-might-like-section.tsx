@@ -45,7 +45,7 @@ export function PackageMightLikeSection({
               </p>
             </div>
 
-            <Link prefetch={false} href="/travel/packages">
+            <Link prefetch={false} href="/packages">
               <Button variant="outline">Explore more</Button>
             </Link>
           </div>

@@ -135,7 +135,7 @@ export function HotFlightDealSection() {
                   >
                     <Link
                       prefetch={false}
-                      href={`/travel/book-flight?${travelFlightDealParams.toString()}`}
+                      href={`/book-flight?${travelFlightDealParams.toString()}`}
                     >
                       <FlightDealCard travelFlightDealInfo={travelFlightDeal} />
                     </Link>

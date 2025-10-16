@@ -85,11 +85,11 @@ export function PackageDetailSection({
           <div className="flex gap-2">
             <Link
               prefetch={false}
-              href={`/travel/book-package?${searchParams.toString()}`}
+              href={`/book-package?${searchParams.toString()}`}
             >
               <Button>Book now</Button>
             </Link>
-            <Link prefetch={false} href="/travel/contact">
+            <Link prefetch={false} href="/contact">
               <Button variant="outline">Contact us</Button>
             </Link>
           </div>

@@ -280,7 +280,7 @@ export function TaxFilingThirdForm() {
             Please check the pricing for your service{" "}
             <Link
               prefetch={false}
-              href="/taxation/pricing"
+              href="/pricing"
               target="_blank"
               className="underline"
             >

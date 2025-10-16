@@ -127,7 +127,7 @@ export function ExpertBookingForm() {
         <AlertDescription className="block">
           Please note that the service you are want to book has a separate fee.
           Before filling the form, review our service charges{" "}
-          <Link prefetch={false} href="/taxation/pricing" className="underline">
+          <Link prefetch={false} href="/pricing" className="underline">
             here
           </Link>
           .
@@ -290,7 +290,7 @@ export function ExpertBookingForm() {
                       I hereby acknowledge and agree to all the{" "}
                       <Link
                         prefetch={false}
-                        href="/taxation/terms-of-service"
+                        href="/terms-of-service"
                         className="text-primary hover:underline"
                       >
                         terms of service
@@ -298,7 +298,7 @@ export function ExpertBookingForm() {
                       as well as the{" "}
                       <Link
                         prefetch={false}
-                        href="/taxation/privacy-policy"
+                        href="/privacy-policy"
                         className="text-primary hover:underline"
                       >
                         privacy policy

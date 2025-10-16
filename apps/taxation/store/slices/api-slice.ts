@@ -8,7 +8,7 @@ import {
 } from "@reduxjs/toolkit/query/react";
 
 import { Tokens } from "@workspace/types/auth";
-import { ErrorResponse } from "@workspace/types/response";
+import { ApiErrorResponse } from "@workspace/types/response";
 
 const mutex = new Mutex();
 
@@ -35,7 +35,8 @@ const baseQueryWithReauth: BaseQueryFn<
   if (
     result.error &&
     result.error.status === 401 &&
-    (result.error?.data as ErrorResponse)?.message === "Token expired"
+    (result.error?.data as ApiErrorResponse["data"])?.message ===
+      "Token expired"
   ) {
     if (!mutex.isLocked()) {
       const release = await mutex.acquire();

@@ -46,11 +46,17 @@ export function SheetButtons() {
           {[UserRoleEnum.SUPER_ADMIN, UserRoleEnum.ADMIN].includes(
             profile.role
           ) ? (
-            <Link prefetch={false} href="/admin/dashboard">
+            <Link
+              prefetch={false}
+              href={`${process.env.NEXT_PUBLIC_DOMAIN_ADMIN}/dashboard`}
+            >
               <Button>Go to Admin panel</Button>
             </Link>
           ) : (
-            <Link prefetch={false} href="/profile">
+            <Link
+              prefetch={false}
+              href={`${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/account`}
+            >
               <Button>Go to Profile</Button>
             </Link>
           )}

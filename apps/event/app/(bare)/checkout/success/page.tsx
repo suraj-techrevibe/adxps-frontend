@@ -30,7 +30,7 @@ export default function CheckoutSuccessPage() {
         </CardContent>
 
         <CardFooter>
-          <Link prefetch={false} href="/events" className="w-full">
+          <Link prefetch={false} href="/" className="w-full">
             <Button className="w-full">Go home</Button>
           </Link>
         </CardFooter>

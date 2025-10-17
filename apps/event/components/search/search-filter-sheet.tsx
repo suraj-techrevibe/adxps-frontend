@@ -91,7 +91,7 @@ export function SearchFilterSheet({
       category: "",
       date: null,
     });
-    router.push("/events/search");
+    router.push("/search");
   }
 
   return (

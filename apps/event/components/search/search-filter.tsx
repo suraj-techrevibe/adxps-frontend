@@ -82,7 +82,7 @@ export function SearchFilter({ extractedSearchParams }: SearchFilterProps) {
       category: "",
       date: null,
     });
-    router.push("/events/search");
+    router.push("/search");
   }
 
   return (

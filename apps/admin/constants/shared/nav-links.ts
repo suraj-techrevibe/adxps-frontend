@@ -1,0 +1,51 @@
+import {
+  CalendarCogIcon,
+  CoinsIcon,
+  LayoutGridIcon,
+  PlaneIcon,
+  TicketsIcon,
+  UsersIcon,
+} from "lucide-react";
+
+import { UserRoleEnum } from "@workspace/types/user";
+
+const navLinks = [
+  {
+    title: "Dasboard",
+    url: "/dashboard",
+    icon: LayoutGridIcon,
+    roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+  },
+  {
+    title: "Currency",
+    url: "/currencies",
+    icon: CoinsIcon,
+    roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+  },
+  {
+    title: "Flight Deal",
+    url: "/flight-deals",
+    icon: PlaneIcon,
+    roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+  },
+  {
+    title: "Event",
+    url: "/events",
+    icon: CalendarCogIcon,
+    roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+  },
+  {
+    title: "Event Booking",
+    url: "/event-bookings",
+    icon: TicketsIcon,
+    roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+  },
+  {
+    title: "Users",
+    url: "/users",
+    icon: UsersIcon,
+    roles: [UserRoleEnum.SUPER_ADMIN],
+  },
+];
+
+export { navLinks };

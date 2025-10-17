@@ -1,17 +1,18 @@
 import { SiteConfig } from "@workspace/types/site-config";
 
 const baseSiteConfig = {
-  name: "AD Express Services",
-  shortName: "ADXPS",
+  name: "AD Express Account",
+  shortName: "ADXPS Account",
   description:
-    "We provide smart, reliable solutions tailored to your life and business. Discover convenience, trust, and excellence with our all-in-one agency.",
-  url: process.env.NEXT_PUBLIC_DOMAIN_CORE!,
+    "Manage your AD Express Services account with ease. Access your dashboard, track services, and stay connected with your all-in-one agency.",
+  url: process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT!,
   creator: "@techmandu",
   keywords: [
+    "ad express accounts",
+    "adxps account",
+    "customer dashboard",
+    "account management",
     "ad express services",
-    "all-in-one agency",
-    "trusted agency",
-    "professional services",
   ],
   icons: {
     icon: "/icons/favicon.ico",

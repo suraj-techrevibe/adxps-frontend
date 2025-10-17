@@ -132,6 +132,9 @@ importers:
       async-mutex:
         specifier: ^0.5.0
         version: 0.5.0
+      axios:
+        specifier: ^1.12.2
+        version: 1.12.2
       barcode-detector:
         specifier: ^3.0.5
         version: 3.0.6(@types/emscripten@1.41.4)

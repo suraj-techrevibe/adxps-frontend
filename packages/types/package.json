@@ -34,6 +34,10 @@
       "types": "./src/consult.ts",
       "default": "./dist/consult.js"
     },
+    "./event": {
+      "types": "./src/event.ts",
+      "default": "./dist/event.js"
+    },
     "./user": {
       "types": "./src/user.ts",
       "default": "./dist/user.js"

@@ -21,6 +21,18 @@
     "./parse-search-params": {
       "types": "./src/parse-search-params.ts",
       "default": "./dist/parse-search-params.js"
+    },
+    "./get-currency-symbol": {
+      "types": "./src/get-currency-symbol.ts",
+      "default": "./dist/get-currency-symbol.js"
+    },
+    "./get-tz-abbrevation": {
+      "types": "./src/get-tz-abbrevation.ts",
+      "default": "./dist/get-tz-abbrevation.js"
+    },
+    "./round-off-fractional-number": {
+      "types": "./src/round-off-fractional-number.ts",
+      "default": "./dist/round-off-fractional-number.js"
     }
   },
   "devDependencies": {

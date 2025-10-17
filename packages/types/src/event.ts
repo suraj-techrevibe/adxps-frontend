@@ -1,0 +1,232 @@
+import { User } from "./user.js";
+
+export enum EventCategoryEnum {
+  Music = "Music",
+  Sports = "Sports",
+  Food = "Food",
+  Arts = "Art",
+  Business = "Business",
+  Community = "Community",
+  Health = "Health",
+  Tech = "Tech",
+  Other = "Other",
+}
+
+export type EventVenue = {
+  name: string;
+  streetAddress: string;
+  city: string;
+  state: string;
+  country: string;
+  postalCode: string;
+  coordinates: {
+    lat: number;
+    lng: number;
+  } | null;
+};
+
+export type EventScheduleOccurence = {
+  start: string;
+  end: string;
+  entry: string;
+};
+
+export type EventSchedule = {
+  occurrences: EventScheduleOccurence[];
+  timezone: string;
+};
+
+export type EventTicket = {
+  variant: string;
+  price: number;
+  total: number;
+  bookingFee: number;
+  sold: number;
+};
+
+export type EventGuest = {
+  name: string;
+  title: string;
+};
+
+export type EventOrganizer = {
+  name: string;
+  email: string;
+};
+
+export type EventRefundPolicy = {
+  deadline: string;
+  description: string;
+};
+
+export type EventInfo = {
+  id: string;
+  slug: string;
+  title: string;
+  description: string;
+  categories: EventCategoryEnum[];
+  cover: string;
+  venue: EventVenue;
+  schedule: EventSchedule;
+  isFree: boolean;
+  currency: string | null;
+  tickets: EventTicket[];
+  guests: EventGuest[];
+  organizer: EventOrganizer;
+  refundPolicy: EventRefundPolicy | null;
+  minimumAge: number | null;
+  isTransferable: boolean | null;
+  tags: string[];
+  isExternalEvent: boolean;
+  redirectLink: string | null;
+  hightlightText: string | null;
+  isFeatured: boolean;
+  isHidden: boolean;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type EventCreatePayload = {
+  title: string;
+  description: string;
+  categories: string[];
+  cover: string;
+  venue: EventVenue;
+  schedule: EventSchedule;
+  isFree: boolean;
+  currency?: string | null;
+  tickets?: Omit<EventTicket, "sold">[];
+  guests: EventGuest[];
+  organizer: EventOrganizer;
+  refundPolicy?: EventRefundPolicy | null;
+  minimumAge?: number | null;
+  isTransferable?: boolean | null;
+  tags?: string[];
+  isExternalEvent: boolean;
+  redirectLink?: string | null;
+  hightlightText?: string | null;
+};
+
+export type EventUpdatePayload = {
+  id: string;
+  body: EventCreatePayload;
+};
+
+export type EventChangeStatusPayload = {
+  id: string;
+  body: {
+    isHidden?: boolean;
+    isFeatured?: boolean;
+  };
+};
+
+export type EventTicketsCheckoutPayload = {
+  slug: string;
+  body: {
+    tickets: Array<{
+      variant: string;
+      quantity: number;
+    }>;
+  };
+};
+
+export type EventTicketsCheckoutResponse = {
+  url: string;
+};
+
+export type ReserveFreeEventPayload = {
+  slug: string;
+  body: {
+    customer: {
+      name: string;
+      email: string;
+      phone: string;
+    };
+  };
+};
+
+export enum EventBookingTicketStatusEnum {
+  VALID = "VALID",
+  CHECKED_IN = "CHECKED_IN",
+  REFUNDED = "REFUNDED",
+  CANCELLED = "CANCELLED",
+}
+
+export enum EventBookingPaymentStatusEnum {
+  PENDING = "PENDING",
+  PAID = "PAID",
+  FAILED = "FAILED",
+}
+
+export type EventBookingTicket = {
+  id: string;
+  variant: string;
+  price: number;
+  status: EventBookingTicketStatusEnum;
+};
+
+export type EventBooking = {
+  id: string;
+  referenceNumber: string;
+  eventId: string;
+  customer: {
+    name: string;
+    email: string;
+    phone: string;
+  };
+  currency: string | null;
+  totalAmount: number;
+  totalBookingFee: number;
+  tickets: EventBookingTicket[];
+  payment: {
+    method: string;
+    status: EventBookingPaymentStatusEnum;
+  };
+  sessionId: string | null;
+  paymentIntentId: string | null;
+  expiredAt: string;
+  createdBy: string | User | null;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type EventBookingChangePaymentPayload = {
+  id: string;
+  body: {
+    status?: string;
+    method?: string;
+  };
+};
+
+export type EventTicketChangeStatusPayload = {
+  id: string;
+  body: {
+    status: string;
+  };
+};
+
+export type EventTicketVerifyPayload = {
+  ticketId: string;
+};
+
+export type EventBookingCreatePayload = {
+  eventId: string;
+  body: {
+    tickets: {
+      variant: string;
+      quantity: number;
+    }[];
+    customer: {
+      name: string;
+      email: string;
+      phone: string;
+    };
+    paymentMethod: string;
+  };
+};
+
+export enum EventBookingPaymentMethodEnum {
+  CARD = "CARD",
+  CASH = "CASH",
+  FREE = "FREE",
+}

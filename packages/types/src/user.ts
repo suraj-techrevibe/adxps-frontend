@@ -15,4 +15,14 @@ type User = {
   updatedAt: string;
 };
 
-export { UserRoleEnum, type User };
+type UserUpdatePayload = {
+  id: string;
+  body: {
+    name?: string;
+    email?: string;
+    role?: string;
+    isEmailVerified?: boolean;
+  };
+};
+
+export { UserRoleEnum, type User, type UserUpdatePayload };

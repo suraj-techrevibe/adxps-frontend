@@ -18,7 +18,7 @@ export default function NotFoundPage() {
         </p>
       </div>
 
-      <Link prefetch={false} href="/">
+      <Link prefetch={false} href="/profile">
         <Button variant="outline" className="cursor-pointer">
           Back to Website
         </Button>

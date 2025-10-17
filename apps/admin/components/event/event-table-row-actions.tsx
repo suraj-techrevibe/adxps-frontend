@@ -60,10 +60,10 @@ export function EventTableRowActions({ row }: EventTableRowActionsProps) {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-36">
-        <Link href={`/admin/events/${row.original.id}`} prefetch={false}>
+        <Link href={`/events/${row.original.id}`} prefetch={false}>
           <DropdownMenuItem>View</DropdownMenuItem>
         </Link>
-        <Link href={`/admin/events/${row.original.id}/edit`} prefetch={false}>
+        <Link href={`/events/${row.original.id}/edit`} prefetch={false}>
           <DropdownMenuItem>Edit</DropdownMenuItem>
         </Link>
         <DropdownMenuItem onClick={() => handleChangeEventStatus("pin")}>

@@ -57,10 +57,7 @@ export function EventBookingTableRowActions({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-36">
-        <Link
-          href={`/admin/event-bookings/${row.original.id}`}
-          prefetch={false}
-        >
+        <Link href={`/event-bookings/${row.original.id}`} prefetch={false}>
           <DropdownMenuItem>View</DropdownMenuItem>
         </Link>
 

@@ -93,7 +93,7 @@ export function EventTicketScanner() {
       onError={handleError}
     >
       <Link
-        href="/admin/event-bookings"
+        href="/event-bookings"
         className={cn(
           "absolute top-6 right-6",
           isVerifying ? "pointer-events-none opacity-50" : "pointer-events-auto"

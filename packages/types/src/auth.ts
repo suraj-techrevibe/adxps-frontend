@@ -1,5 +1,3 @@
-import { User } from "./user.js";
-
 type Tokens = {
   access: {
     token: string;
@@ -31,11 +29,6 @@ type LoginUserPayload = {
   password: string;
 };
 
-type LoginUserResponse = {
-  tokens: Tokens;
-  account: User;
-};
-
 type ForgotPasswordPayload = {
   email: string;
 };
@@ -46,18 +39,12 @@ type ResetPasswordPayload = {
   password: string;
 };
 
-type LogoutUserPayload = {
-  refreshToken: string;
-};
-
 export type {
   Tokens,
   SignupUserPayload,
   SendVerificationCodePayload,
   VerifyAccountPayload,
   LoginUserPayload,
-  LoginUserResponse,
   ForgotPasswordPayload,
   ResetPasswordPayload,
-  LogoutUserPayload,
 };

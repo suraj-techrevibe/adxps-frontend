@@ -7,7 +7,6 @@ import {
   FetchBaseQueryError,
 } from "@reduxjs/toolkit/query/react";
 
-import { Tokens } from "@workspace/types/auth";
 import { ApiErrorResponse } from "@workspace/types/response";
 
 const mutex = new Mutex();
@@ -15,12 +14,10 @@ const mutex = new Mutex();
 const baseQuery = fetchBaseQuery({
   baseUrl: process.env.NEXT_PUBLIC_DOMAIN_API,
   prepareHeaders: (headers) => {
-    const accessToken = localStorage.getItem("accessToken");
-    if (accessToken) {
-      headers.set("Authorization", `Bearer ${accessToken}`);
-    }
+    headers.set("Content-Type", "application/json");
     return headers;
   },
+  credentials: "include",
 });
 
 const baseQueryWithReauth: BaseQueryFn<
@@ -42,13 +39,9 @@ const baseQueryWithReauth: BaseQueryFn<
       const release = await mutex.acquire();
 
       try {
-        const refreshToken = localStorage.getItem("refreshToken");
         const refreshResult = await baseQuery(
           {
             url: "/auth/refresh-token",
-            body: {
-              refreshToken,
-            },
             method: "POST",
           },
           api,
@@ -56,18 +49,7 @@ const baseQueryWithReauth: BaseQueryFn<
         );
 
         if (refreshResult.data) {
-          const { access: newAcccessToken, refresh: newRefreshToken } =
-            refreshResult.data as Tokens;
-          localStorage.setItem("accessToken", newAcccessToken.token);
-          localStorage.setItem("refreshToken", newRefreshToken.token);
-
           result = await baseQuery(args, api, extraOptions);
-        } else {
-          localStorage.removeItem("accessToken");
-          localStorage.removeItem("refreshToken");
-          window.location.replace(
-            `${process.env.NEXT_PUBLIC_DOMAIN_AUTH!}/login`
-          );
         }
       } finally {
         release();

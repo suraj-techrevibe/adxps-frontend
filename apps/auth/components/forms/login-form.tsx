@@ -22,8 +22,8 @@ import { PasswordInput } from "@workspace/ui/components/password-input";
 
 import { UserRoleEnum } from "@workspace/types/user";
 import { useLoginUserMutation } from "@/store/api/auth-api";
-import { loginFormSchema, LoginFormValues } from "@/schemas/login";
 import { ApiErrorResponse } from "@workspace/types/response";
+import { loginFormSchema, LoginFormValues } from "@/schemas/login";
 
 export function LoginForm() {
   const router = useRouter();
@@ -40,18 +40,12 @@ export function LoginForm() {
 
   async function handleFormSubmit(formValues: LoginFormValues) {
     try {
-      const res = await loginUser(formValues).unwrap();
-      // localStorage.setItem("accessToken", res.tokens.access.token);
-      // localStorage.setItem("refreshToken", res.tokens.refresh.token);
+      const user = await loginUser(formValues).unwrap();
 
-      if (
-        [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN].includes(
-          res.account.role
-        )
-      ) {
+      if ([UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN].includes(user.role)) {
         window.location.href = `${process.env.NEXT_PUBLIC_DOMAIN_ADMIN!}/dashboard`;
       } else {
-        window.location.href = process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT!;
+        window.location.href = `${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT!}/profile`;
       }
     } catch (error) {
       let errorMessage = "Failed to login";

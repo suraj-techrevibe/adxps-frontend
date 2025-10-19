@@ -1,13 +1,12 @@
 import {
   ForgotPasswordPayload,
   LoginUserPayload,
-  LoginUserResponse,
-  LogoutUserPayload,
   ResetPasswordPayload,
   SendVerificationCodePayload,
   SignupUserPayload,
   VerifyAccountPayload,
 } from "@workspace/types/auth";
+import { User } from "@workspace/types/user";
 import { apiSlice } from "@/store/slices/api-slice";
 import { EmptyResponse } from "@workspace/types/response";
 
@@ -40,7 +39,7 @@ const authApi = apiSlice.injectEndpoints({
       }),
     }),
 
-    loginUser: builder.mutation<LoginUserResponse, LoginUserPayload>({
+    loginUser: builder.mutation<User, LoginUserPayload>({
       query: (body) => ({
         url: "/auth/login",
         method: "POST",
@@ -63,14 +62,6 @@ const authApi = apiSlice.injectEndpoints({
         body,
       }),
     }),
-
-    logoutUser: builder.mutation<EmptyResponse, LogoutUserPayload>({
-      query: (body) => ({
-        url: "/auth/logout",
-        method: "POST",
-        body,
-      }),
-    }),
   }),
 });
 
@@ -81,5 +72,4 @@ export const {
   useLoginUserMutation,
   useForgotPasswordMutation,
   useResetPasswordMutation,
-  useLogoutUserMutation,
 } = authApi;

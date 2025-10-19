@@ -35,17 +35,7 @@ export function UserMenu() {
 
   async function handleLogout() {
     try {
-      const refreshToken = localStorage.getItem("refreshToken");
-
-      if (!refreshToken) {
-        throw new Error("Refresh token not found");
-      }
-
-      await logoutUser({
-        refreshToken,
-      }).unwrap();
-      localStorage.removeItem("refreshToken");
-      localStorage.removeItem("accessToken");
+      await logoutUser().unwrap();
       dispatch(setProfileInfo(null));
       toast.success("You've been logged out");
       window.location.href = `${process.env.NEXT_PUBLIC_DOMAIN_AUTH}/login`;
@@ -70,11 +60,11 @@ export function UserMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger>
-        <Avatar className="hidden lg:flex border shadow-xs size-8 rounded-lg cursor-pointer">
+        <Avatar className="border shadow-xs size-8 rounded-md cursor-pointer">
           <AvatarImage
             src={profile.avatar}
             alt="avatar"
-            className="rounded-lg"
+            className="rounded-md"
           />
           <AvatarFallback className="text-sm font-medium rounded-lg">
             {getInitials(profile.name)}

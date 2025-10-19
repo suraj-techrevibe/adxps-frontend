@@ -20,17 +20,7 @@ export function SheetButtons() {
 
   async function handleLogout() {
     try {
-      const refreshToken = localStorage.getItem("refreshToken");
-
-      if (!refreshToken) {
-        throw new Error("Refresh token not found");
-      }
-
-      await logoutUser({
-        refreshToken,
-      }).unwrap();
-      localStorage.removeItem("refreshToken");
-      localStorage.removeItem("accessToken");
+      await logoutUser().unwrap();
       dispatch(setProfileInfo(null));
       toast.success("You've been logged out");
       window.location.href = `${process.env.NEXT_PUBLIC_DOMAIN_AUTH}/login`;

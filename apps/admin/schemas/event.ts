@@ -3,7 +3,7 @@ import { isAfter, isBefore, set } from "date-fns";
 
 import { isValidPhoneNumber } from "@workspace/ui/components/phone-input";
 
-export const eventFormSchema = z
+const eventFormSchema = z
   .object({
     title: z
       .string()
@@ -157,7 +157,7 @@ export const eventFormSchema = z
               !isAfter(endDateTime, startDateTime)
             ) {
               ctx.addIssue({
-                code: z.ZodIssueCode.custom,
+                code: "custom",
                 message: "End time must be after start time.",
                 path: ["endTime"],
               });
@@ -169,7 +169,7 @@ export const eventFormSchema = z
               !isBefore(entryDateTime, startDateTime)
             ) {
               ctx.addIssue({
-                code: z.ZodIssueCode.custom,
+                code: "custom",
                 message: "Entry time must be before start time.",
                 path: ["entryTime"],
               });
@@ -314,13 +314,13 @@ export const eventFormSchema = z
     if (values.isFree === "no") {
       if (values?.currency?.length === 0) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "Please enter currency.",
           path: ["currency"],
         });
       } else if (!/^[A-Z]{3}$/.test(values.currency!)) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "Currency must be 3 uppercase letters.",
           path: ["currency"],
         });
@@ -328,7 +328,7 @@ export const eventFormSchema = z
 
       if (values.tickets.length === 0) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "Please add at least one ticket item.",
           path: ["tickets"],
         });
@@ -341,12 +341,12 @@ export const eventFormSchema = z
 
         if (seen.has(key)) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: "custom",
             message: "Ticket variant must be unique.",
             path: ["tickets", index, "variant"],
           });
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: "custom",
             message: "Duplicate of this ticket name exists.",
             path: ["tickets", seen.get(key)!, "variant"],
           });
@@ -357,7 +357,7 @@ export const eventFormSchema = z
 
       if (!values.refundPolicy.deadline) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "Please select date.",
           path: ["refundPolicy", "deadline"],
         });
@@ -365,19 +365,19 @@ export const eventFormSchema = z
 
       if (!values.refundPolicy.description) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "Please enter refund policy.",
           path: ["refundPolicy", "description"],
         });
       } else if (values.refundPolicy.description.length === 0) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "Please enter refund policy.",
           path: ["refundPolicy", "description"],
         });
       } else if (values.refundPolicy.description.length < 25) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "Refund policy must be at least 25 characters long.",
           path: ["refundPolicy", "description"],
         });
@@ -385,13 +385,13 @@ export const eventFormSchema = z
 
       if (!values.isTransferable) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "Please select an option.",
           path: ["isTransferable"],
         });
       } else if (values.isTransferable.length === 0) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "Please select an option.",
           path: ["isTransferable"],
         });
@@ -401,13 +401,13 @@ export const eventFormSchema = z
     if (values.isExternalEvent === "yes") {
       if (!values.redirectLink) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "Please enter redirect link.",
           path: ["redirectLink"],
         });
       } else if (values.redirectLink.length === 0) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "Please enter redirect link.",
           path: ["redirectLink"],
         });
@@ -417,7 +417,7 @@ export const eventFormSchema = z
         )
       ) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "Please enter a valid url.",
           path: ["redirectLink"],
         });
@@ -426,25 +426,25 @@ export const eventFormSchema = z
       values.tickets.forEach((ticket, index) => {
         if (!ticket.total) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: "custom",
             message: "Please enter number of tickets.",
             path: ["tickets", index, "total"],
           });
         } else if (ticket.total.length === 0) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: "custom",
             message: "Please enter number of tickets.",
             path: ["tickets", index, "total"],
           });
         } else if (isNaN(Number(ticket.total))) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: "custom",
             message: "Ticket total must be number.",
             path: ["tickets", index, "total"],
           });
         } else if (Number(ticket.total) < 0) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: "custom",
             message: "Ticket total must not be less than 0.",
             path: ["tickets", index, "total"],
           });
@@ -452,25 +452,25 @@ export const eventFormSchema = z
 
         if (!ticket.bookingFee) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: "custom",
             message: "Please enter ticket booking fee.",
             path: ["tickets", index, "bookingFee"],
           });
         } else if (ticket.bookingFee.length === 0) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: "custom",
             message: "Please enter ticket booking fee.",
             path: ["tickets", index, "bookingFee"],
           });
         } else if (isNaN(Number(ticket.bookingFee))) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: "custom",
             message: "Ticket booking fee must be number.",
             path: ["tickets", index, "bookingFee"],
           });
         } else if (Number(ticket.bookingFee) < 0) {
           ctx.addIssue({
-            code: z.ZodIssueCode.custom,
+            code: "custom",
             message: "Ticket booking fee must not be less than 0.",
             path: ["tickets", index, "bookingFee"],
           });
@@ -479,9 +479,9 @@ export const eventFormSchema = z
     }
   });
 
-export type EventFormValues = z.infer<typeof eventFormSchema>;
+type EventFormValues = z.infer<typeof eventFormSchema>;
 
-export const eventBookingFormSchema = z.object({
+const eventBookingFormSchema = z.object({
   tickets: z
     .record(z.string(), z.number())
     .refine(
@@ -518,4 +518,11 @@ export const eventBookingFormSchema = z.object({
   }),
 });
 
-export type EventBookingFormValues = z.infer<typeof eventBookingFormSchema>;
+type EventBookingFormValues = z.infer<typeof eventBookingFormSchema>;
+
+export {
+  eventFormSchema,
+  type EventFormValues,
+  eventBookingFormSchema,
+  type EventBookingFormValues,
+};

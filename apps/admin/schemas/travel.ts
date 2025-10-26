@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { TravelTypeEnum } from "@workspace/types/travel";
 
-export const travelFlightDealFormSchema = z
+const travelFlightDealFormSchema = z
   .object({
     airlines: z.string().nonempty({
       message: "Please enter airlines name.",
@@ -60,7 +60,7 @@ export const travelFlightDealFormSchema = z
   .superRefine((values, ctx) => {
     if (!values.departureDate) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         message: "Please select a date.",
         path: ["departureDate"],
       });
@@ -68,7 +68,7 @@ export const travelFlightDealFormSchema = z
 
     if (values.travelType === TravelTypeEnum.RETURN && !values.returnDate) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         message: "Please select a date.",
         path: ["returnDate"],
       });
@@ -76,13 +76,13 @@ export const travelFlightDealFormSchema = z
 
     if (!values.cover?.asset) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         message: "Please upload an image.",
         path: ["cover", "files"],
       });
     }
   });
 
-export type TravelFlightDealFormValues = z.infer<
-  typeof travelFlightDealFormSchema
->;
+type TravelFlightDealFormValues = z.infer<typeof travelFlightDealFormSchema>;
+
+export { travelFlightDealFormSchema, type TravelFlightDealFormValues };

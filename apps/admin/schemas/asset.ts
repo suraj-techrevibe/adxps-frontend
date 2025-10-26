@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const assetSchema = z.object({
+const assetSchema = z.object({
   id: z.string(),
   publicId: z.string(),
   resourceType: z.string(),
@@ -12,4 +12,6 @@ export const assetSchema = z.object({
   updatedAt: z.string(),
 });
 
-export type Asset = z.infer<typeof assetSchema>;
+type Asset = z.infer<typeof assetSchema>;
+
+export { assetSchema, type Asset };

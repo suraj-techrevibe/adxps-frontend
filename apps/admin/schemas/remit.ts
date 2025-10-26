@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const remitCurrencyFormSchema = z
+const remitCurrencyFormSchema = z
   .object({
     code: z
       .string()
@@ -51,7 +51,7 @@ export const remitCurrencyFormSchema = z
     if (values.isBaseCurrency) {
       if (Number(values.rate) !== 1) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           path: ["rate"],
           message:
             "Please set the rate to 1, as this currency serves as the base currency.",
@@ -63,7 +63,7 @@ export const remitCurrencyFormSchema = z
     values.conversionFees.forEach((fee, index) => {
       if (targetCurrencies.has(fee.targetCurrency)) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           path: ["conversionFees", index, "targetCurrency"],
           message: "Duplicate target currency is not allowed.",
         });
@@ -72,4 +72,6 @@ export const remitCurrencyFormSchema = z
     });
   });
 
-export type RemitCurrencyFormValues = z.infer<typeof remitCurrencyFormSchema>;
+type RemitCurrencyFormValues = z.infer<typeof remitCurrencyFormSchema>;
+
+export { remitCurrencyFormSchema, type RemitCurrencyFormValues };

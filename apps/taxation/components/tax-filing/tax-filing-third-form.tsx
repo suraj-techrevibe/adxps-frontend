@@ -1,7 +1,7 @@
 "use client";
 
+import React from "react";
 import Link from "next/link";
-import React, { useState } from "react";
 import { useFormContext } from "react-hook-form";
 import { UploadIcon, XIcon } from "lucide-react";
 
@@ -39,16 +39,14 @@ import { useUploadAssetMutation } from "@/store/api/asset-api";
 import { TaxFilingFormValues } from "@/schemas/tax-filing-form";
 
 export function TaxFilingThirdForm() {
-  const [isIdentificationDocUploading, setIsIdentificationDocUploading] =
-    useState<boolean>(false);
-  const [isPaymentDocUploading, setIsPaymentDocUploading] =
-    useState<boolean>(false);
-
-  const [uploadAsset] = useUploadAssetMutation();
+  const [uploadIdentificationDoc, { isLoading: isIdentificationDocUploading }] =
+    useUploadAssetMutation();
+  const [uploadPaymentDoc, { isLoading: isPaymentDocUploading }] =
+    useUploadAssetMutation();
 
   const form = useFormContext<TaxFilingFormValues>();
 
-  const onFileReject = React.useCallback((file: File, message: string) => {
+  const onFileReject = React.useCallback((_file: File, message: string) => {
     form.setError("identificationDoc.files", {
       type: "validate",
       message,
@@ -61,9 +59,8 @@ export function TaxFilingThirdForm() {
         const formData = new FormData();
         formData.append("file", files[0]);
 
-        setIsIdentificationDocUploading(true);
-        const asset = await uploadAsset(formData).unwrap();
-        form.setValue("identificationDoc.asset", asset.url);
+        const asset = await uploadIdentificationDoc(formData).unwrap();
+        form.setValue("identificationDoc", { asset: asset.url, files: [] });
         form.clearErrors("identificationDoc.files");
       }
     } catch (error) {
@@ -72,8 +69,7 @@ export function TaxFilingThirdForm() {
           ? error.message
           : "An unknown error occurred while uploading."
       );
-    } finally {
-      setIsIdentificationDocUploading(false);
+      form.setValue("identificationDoc.files", []);
     }
   }
 
@@ -83,9 +79,8 @@ export function TaxFilingThirdForm() {
         const formData = new FormData();
         formData.append("file", files[0]);
 
-        setIsPaymentDocUploading(true);
-        const asset = await uploadAsset(formData).unwrap();
-        form.setValue("paymentDoc.asset", asset.url);
+        const asset = await uploadPaymentDoc(formData).unwrap();
+        form.setValue("paymentDoc", { asset: asset.url, files: [] });
         form.clearErrors("paymentDoc.files");
       }
     } catch (error) {
@@ -94,8 +89,7 @@ export function TaxFilingThirdForm() {
           ? error.message
           : "An unknown error occurred while uploading."
       );
-    } finally {
-      setIsPaymentDocUploading(false);
+      form.setValue("paymentDoc.files", []);
     }
   }
 
@@ -263,6 +257,31 @@ export function TaxFilingThirdForm() {
                   </FileUploadList>
                 </FileUpload>
               </FormControl>
+
+              {form.watch("identificationDoc.asset") && (
+                <div className="flex flex-col gap-2">
+                  <div className="relative flex items-center justify-between gap-2.5 rounded-md border p-3">
+                    <img
+                      src={form.watch("identificationDoc.asset")}
+                      alt="cover"
+                      className="size-10 rounded border object-cover"
+                    />
+
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      className="size-7"
+                      onClick={() =>
+                        form.setValue("identificationDoc.asset", undefined)
+                      }
+                    >
+                      <XIcon />
+                    </Button>
+                  </div>
+                </div>
+              )}
+
               <FormDescription>
                 Please note that only image files in PNG, JPG, or JPEG format
                 are supported.
@@ -373,6 +392,31 @@ export function TaxFilingThirdForm() {
                     </FileUploadList>
                   </FileUpload>
                 </FormControl>
+
+                {form.watch("paymentDoc.asset") && (
+                  <div className="flex flex-col gap-2">
+                    <div className="relative flex items-center justify-between gap-2.5 rounded-md border p-3">
+                      <img
+                        src={form.watch("paymentDoc.asset")}
+                        alt="payment-doc"
+                        className="size-10 rounded border object-cover"
+                      />
+
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="size-7"
+                        onClick={() =>
+                          form.setValue("paymentDoc.asset", undefined)
+                        }
+                      >
+                        <XIcon />
+                      </Button>
+                    </div>
+                  </div>
+                )}
+
                 <FormDescription>
                   Please note that only image files in PNG, JPG, or JPEG format
                   are supported.

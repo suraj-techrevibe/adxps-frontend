@@ -297,6 +297,7 @@ function EventBasicInfoFormCard() {
       }
     } catch {
       toast.error("Failed to upload cover.");
+      form.setValue("cover.files", []);
     }
   }
 

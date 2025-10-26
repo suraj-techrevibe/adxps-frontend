@@ -119,6 +119,7 @@ export function TravelFlightDealEditForm() {
       }
     } catch {
       toast.error("Failed to upload cover.");
+      form.setValue("cover.files", []);
     }
   }
 

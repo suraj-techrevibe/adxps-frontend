@@ -7,17 +7,16 @@ import {
   FetchBaseQueryError,
 } from "@reduxjs/toolkit/query/react";
 
-import { Tokens } from "@workspace/types/auth";
 import { ApiErrorResponse } from "@workspace/types/response";
 
 const mutex = new Mutex();
 
 const baseQuery = fetchBaseQuery({
   baseUrl: process.env.NEXT_PUBLIC_DOMAIN_API,
-  prepareHeaders: (headers) => {
-    headers.set("Content-Type", "application/json");
-    return headers;
-  },
+  // prepareHeaders: (headers, ) => {
+  //   headers.set("Content-Type", "application/json");
+  //   return headers;
+  // },
   credentials: "include",
 });
 

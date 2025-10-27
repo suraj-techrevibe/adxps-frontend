@@ -87,7 +87,7 @@ export function Header() {
             <DropdownMenuSeparator />
 
             <DropdownMenuGroup>
-              <Link href="/">
+              <Link href={process.env.NEXT_PUBLIC_DOMAIN_CORE!}>
                 <DropdownMenuItem>
                   <HouseIcon /> Main Page
                 </DropdownMenuItem>

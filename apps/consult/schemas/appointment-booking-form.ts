@@ -75,7 +75,7 @@ export const appointmentBookingFormSchema = z
   .superRefine((values, ctx) => {
     if (!values.scheduledAt.date) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         path: ["scheduledAt", "date"],
         message: "Please select a date.",
       });

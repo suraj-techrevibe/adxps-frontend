@@ -81,7 +81,7 @@ const packageBookingFormSchema = z
   .superRefine((values, ctx) => {
     if (!values.departureDate) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         message: "Please select a date.",
         path: ["departureDate"],
       });

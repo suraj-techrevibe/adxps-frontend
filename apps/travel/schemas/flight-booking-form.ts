@@ -54,7 +54,7 @@ export const flightBookingFormSchema = z
   .superRefine((values, ctx) => {
     if (values.travelType === TravelTypeEnum.RETURN && !values.returnDate) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         message: "Please select a date.",
         path: ["returnDate"],
       });

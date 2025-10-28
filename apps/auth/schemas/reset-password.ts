@@ -18,7 +18,7 @@ const resetPasswordFormSchema = z
   .superRefine((values, ctx) => {
     if (values.password !== values.confirmPassword) {
       return ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         message: "Please ensure the passwords match exactly.",
         path: ["confirmPassword"],
       });

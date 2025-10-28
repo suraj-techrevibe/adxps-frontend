@@ -163,13 +163,13 @@ const taxFilingFormSchema = z
   .superRefine((values, ctx) => {
     if (!values.dateOfBirth) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         message: "Please select a date.",
         path: ["dateOfBirth"],
       });
     } else if (differenceInYears(new Date(), values.dateOfBirth) < 18) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         message: "You must be at least 18 years old.",
         path: ["dateOfBirth"],
       });
@@ -183,7 +183,7 @@ const taxFilingFormSchema = z
     ) {
       if (!values.hasMedicare) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "Please select an option.",
           path: ["hasMedicare"],
         });
@@ -193,13 +193,13 @@ const taxFilingFormSchema = z
     if (values.abn?.hasIncomeOnABN === "yes") {
       if (!values.abn.abnNumber) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "Please enter abn.",
           path: ["abn", "abnNumber"],
         });
       } else if (values.abn.abnNumber.length !== 11) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "ABN must be 11 characters long.",
           path: ["abn", "abnNumber"],
         });
@@ -207,7 +207,7 @@ const taxFilingFormSchema = z
 
       if (!values.abn.incomeOnABN) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "Please enter income.",
           path: ["abn", "incomeOnABN"],
         });
@@ -217,7 +217,7 @@ const taxFilingFormSchema = z
     if (values.shareMarket?.hasShareMarketTrade === "yes") {
       if (!values.shareMarket.incomeOnShareMarket) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "Please enter income.",
           path: ["shareMarket", "incomeOnShareMarket"],
         });
@@ -227,13 +227,13 @@ const taxFilingFormSchema = z
     if (values.spouse?.hasSpouseForFullYear === "yes") {
       if (values.spouse.firstName.length === 0) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "Please enter first name.",
           path: ["spouse", "firstName"],
         });
       } else if (values.spouse.firstName.length < 2) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "First name must be at least 2 characters long.",
           path: ["spouse", "firstName"],
         });
@@ -241,13 +241,13 @@ const taxFilingFormSchema = z
 
       if (values.spouse.lastName.length === 0) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "Please enter last name.",
           path: ["spouse", "lastName"],
         });
       } else if (values.spouse.lastName.length < 2) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "Last name must be at least 2 characters long.",
           path: ["spouse", "lastName"],
         });
@@ -255,7 +255,7 @@ const taxFilingFormSchema = z
 
       if (!values.spouse.dateOfBirth) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "Please select a date.",
           path: ["spouse", "dateOfBirth"],
         });
@@ -263,7 +263,7 @@ const taxFilingFormSchema = z
 
       if (!values.spouse.dateOfBirth) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "Please select a date.",
           path: ["spouse", "dateOfBirth"],
         });
@@ -271,7 +271,7 @@ const taxFilingFormSchema = z
 
       if (values.spouse.numberOfChildren.length === 0) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "Please enter number of children.",
           path: ["spouse", "numberOfChildren"],
         });
@@ -279,13 +279,13 @@ const taxFilingFormSchema = z
 
       if (values.spouse.taxFileNumber.length === 0) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "Please enter tax file number.",
           path: ["spouse", "taxFileNumber"],
         });
       } else if (values.spouse.taxFileNumber.length !== 9) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "Tax file number must be 9 characters long.",
           path: ["spouse", "taxFileNumber"],
         });
@@ -293,7 +293,7 @@ const taxFilingFormSchema = z
 
       if (values.spouse.hasResidency.length === 0) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "Please select an option.",
           path: ["spouse", "hasResidency"],
         });
@@ -301,7 +301,7 @@ const taxFilingFormSchema = z
 
       if (values.spouse.taxableIncome.length === 0) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: "custom",
           message: "Please enter amount.",
           path: ["spouse", "taxableIncome"],
         });
@@ -310,7 +310,7 @@ const taxFilingFormSchema = z
 
     if (!values.identificationDoc?.asset) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         message: "Please upload document.",
         path: ["identificationDoc", "files"],
       });
@@ -318,7 +318,7 @@ const taxFilingFormSchema = z
 
     if (!values.paymentDoc?.asset) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         message: "Please upload document.",
         path: ["paymentDoc", "files"],
       });

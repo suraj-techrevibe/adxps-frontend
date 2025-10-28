@@ -19,7 +19,7 @@ const flightSegmentFormSchema = z
   .superRefine((values, ctx) => {
     if (values.departureLocation === values.destinationLocation) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         message: "Please select a different location.",
         path: ["destinationLocation"],
       });
@@ -27,7 +27,7 @@ const flightSegmentFormSchema = z
 
     if (!values.departureDate) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         message: "Please select a date.",
         path: ["departureDate"],
       });

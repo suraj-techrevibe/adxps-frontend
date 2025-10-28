@@ -25,7 +25,7 @@ export const flightBookingStarterFormSchema = z
   .superRefine((values, ctx) => {
     if (values.departureLocation === values.destinationLocation) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         message: "Please select a different location.",
         path: ["destinationLocation"],
       });
@@ -33,7 +33,7 @@ export const flightBookingStarterFormSchema = z
 
     if (!values.date.from) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         message: "Please select departure date.",
         path: ["date"],
       });
@@ -41,7 +41,7 @@ export const flightBookingStarterFormSchema = z
 
     if (values.travelType === TravelTypeEnum.RETURN && !values.date.to) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: "custom",
         message: "Please select return date.",
         path: ["date"],
       });

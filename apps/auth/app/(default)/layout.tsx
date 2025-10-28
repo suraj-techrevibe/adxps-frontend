@@ -10,12 +10,11 @@ export default function DefaultLayout({
     <div className="grid min-h-dvh lg:grid-cols-2">
       <div className="bg-muted relative hidden lg:block">
         <Image
-          alt="Image"
-          unoptimized={true}
-          src="/images/placeholder.svg"
+          alt="cover"
+          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRN5pznpotShQ4L7GsX68zp2AEKbHBniPlVfxu1"
           width={600}
           height={600}
-          className="fixed inset-0 w-1/2 h-full object-cover dark:brightness-[0.2] dark:grayscale"
+          className="fixed inset-0 w-1/2 h-full object-cover object-bottom dark:brightness-[0.2] dark:grayscale"
         />
       </div>
 

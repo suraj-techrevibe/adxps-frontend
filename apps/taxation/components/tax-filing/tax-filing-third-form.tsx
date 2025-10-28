@@ -2,6 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useFormContext } from "react-hook-form";
 import { UploadIcon, XIcon } from "lucide-react";
 
@@ -46,12 +47,15 @@ export function TaxFilingThirdForm() {
 
   const form = useFormContext<TaxFilingFormValues>();
 
-  const onFileReject = React.useCallback((_file: File, message: string) => {
-    form.setError("identificationDoc.files", {
-      type: "validate",
-      message,
-    });
-  }, []);
+  const onFileReject = React.useCallback(
+    (_file: File, message: string) => {
+      form.setError("identificationDoc.files", {
+        type: "validate",
+        message,
+      });
+    },
+    [form]
+  );
 
   async function handleUploadIdentificationDoc(files: File[]) {
     try {
@@ -261,9 +265,12 @@ export function TaxFilingThirdForm() {
               {form.watch("identificationDoc.asset") && (
                 <div className="flex flex-col gap-2">
                   <div className="relative flex items-center justify-between gap-2.5 rounded-md border p-3">
-                    <img
-                      src={form.watch("identificationDoc.asset")}
-                      alt="cover"
+                    <Image
+                      src={form.watch("identificationDoc.asset") ?? ""}
+                      alt="identification-doc"
+                      width={40}
+                      height={40}
+                      unoptimized={true}
                       className="size-10 rounded border object-cover"
                     />
 
@@ -396,9 +403,12 @@ export function TaxFilingThirdForm() {
                 {form.watch("paymentDoc.asset") && (
                   <div className="flex flex-col gap-2">
                     <div className="relative flex items-center justify-between gap-2.5 rounded-md border p-3">
-                      <img
-                        src={form.watch("paymentDoc.asset")}
+                      <Image
+                        src={form.watch("paymentDoc.asset") ?? ""}
                         alt="payment-doc"
+                        width={40}
+                        height={40}
+                        unoptimized={true}
                         className="size-10 rounded border object-cover"
                       />
 

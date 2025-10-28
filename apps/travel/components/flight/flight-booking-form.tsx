@@ -154,35 +154,44 @@ export function FlightBookingForm({
 
   async function handleNextButton() {
     switch (activeTab) {
-      case "first":
+      case "first": {
         const isFirstFormValid = await form.trigger([
           "firstName",
           "lastName",
           "phone",
           "email",
         ]);
+
         if (isFirstFormValid) {
           setActiveTab("second");
         }
-        break;
 
-      case "second":
+        break;
+      }
+
+      case "second": {
         const isSecondFormValid = await form.trigger([
           "travelType",
           "segments",
           "returnDate",
         ]);
+
         if (isSecondFormValid) {
           setActiveTab("third");
         }
-        break;
 
-      case "third":
+        break;
+      }
+
+      case "third": {
         const isThirdFromValid = await form.trigger(["notes", "hasAgreed"]);
+
         if (isThirdFromValid) {
           handleBookFlight();
         }
+
         break;
+      }
 
       default:
         break;
@@ -405,7 +414,7 @@ export function FlightBookingForm({
         isDialogOpen={isPassengerDialogOpen}
         handleChangeDialog={handleChangePassengerDialog}
         handleSavePassengersInfo={handleSavePassengersInfo}
-        defaultValues={form.getValues().segments[selectedSegment]?.passengers!}
+        defaultValues={form.getValues().segments[selectedSegment]?.passengers}
       />
     </>
   );

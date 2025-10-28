@@ -70,21 +70,23 @@ export function AppointmentBookingForm() {
 
   async function handleNextButton() {
     switch (activeTab) {
-      case "first":
+      case "first": {
         const isFirstFormValid = await form.trigger(["appointmentType"]);
         if (isFirstFormValid) {
           setActiveTab("second");
         }
         break;
+      }
 
-      case "second":
+      case "second": {
         const isSecondFormValid = await form.trigger(["scheduledAt"]);
         if (isSecondFormValid) {
           setActiveTab("third");
         }
         break;
+      }
 
-      case "third":
+      case "third": {
         const isThirdFromValid = await form.trigger([
           "firstName",
           "lastName",
@@ -99,6 +101,7 @@ export function AppointmentBookingForm() {
           handleFormSubmit();
         }
         break;
+      }
 
       default:
         break;

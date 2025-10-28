@@ -44,7 +44,7 @@ export function ForgotPasswordForm() {
       router.push(
         `/reset-password?email=${encodeURIComponent(formValues.email)}`
       );
-    } catch (error: any) {
+    } catch (error: unknown) {
       let errorMessage = "Failed to send code";
 
       if (typeof error === "object" && error !== null && "data" in error) {

@@ -2,7 +2,7 @@
 
 import { format } from "date-fns";
 import { PinIcon } from "lucide-react";
-import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
+import { createColumnHelper } from "@tanstack/react-table";
 
 import { Badge } from "@workspace/ui/components/badge";
 import { EventTableRowActions } from "@/components/event/event-table-row-actions";
@@ -19,7 +19,7 @@ import { eventColumnHeaderrMaps } from "@/constants/event/event-column-headers";
 
 const columnHelper = createColumnHelper<EventInfo>();
 
-export const eventTableColumns: ColumnDef<EventInfo, any>[] = [
+export const eventTableColumns = [
   columnHelper.accessor("id", {
     header: (info) => (
       <DataTableColumnHeader
@@ -101,7 +101,8 @@ export const eventTableColumns: ColumnDef<EventInfo, any>[] = [
       />
     ),
     cell: (info) => {
-      const startDate = info.getValue<EventScheduleOccurence[]>()[0]?.start!;
+      const startDate =
+        info.getValue<EventScheduleOccurence[]>()[0]?.start ?? "";
       return <span className="truncate">{format(startDate, "PPp")}</span>;
     },
     enableSorting: true,

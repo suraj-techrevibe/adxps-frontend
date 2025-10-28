@@ -31,7 +31,12 @@ export function EventTicketScanner() {
         throw new Error("Failed to scan qr code");
       }
 
-      const ticketId = result[0]?.rawValue!;
+      const ticketId = result[0]?.rawValue ?? "";
+
+      if (ticketId.length === 0) {
+        throw new Error("Invalid qr code");
+      }
+
       const res = await verifyEventTicket({ ticketId }).unwrap();
       toast.success("Event ticket verified successfully", {
         position: "top-center",

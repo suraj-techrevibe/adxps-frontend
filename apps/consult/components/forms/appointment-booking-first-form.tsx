@@ -1,6 +1,6 @@
 import React from "react";
+import { SparklesIcon } from "lucide-react";
 import { useFormContext } from "react-hook-form";
-import { CircleIcon, SparklesIcon } from "lucide-react";
 
 import {
   FormControl,

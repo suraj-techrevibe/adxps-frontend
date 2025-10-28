@@ -1,6 +1,6 @@
 "use client";
 
-import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
+import { createColumnHelper } from "@tanstack/react-table";
 
 import { DataTableColumnHeader } from "@/components/shared/data-table-column-header";
 import { RemitCurrencyTableRowActions } from "@/components/remit/remit-currency-table-row-actions";
@@ -10,7 +10,7 @@ import { remitCurrencyColumnHeaderrMaps } from "@/constants/remit/remit-currency
 
 const columnHelper = createColumnHelper<RemitCurrency>();
 
-export const remitCurrencyTableColumns: ColumnDef<RemitCurrency, any>[] = [
+export const remitCurrencyTableColumns = [
   columnHelper.accessor("id", {
     header: (info) => (
       <DataTableColumnHeader

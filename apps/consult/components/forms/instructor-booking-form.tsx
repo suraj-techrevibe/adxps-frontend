@@ -73,7 +73,7 @@ export function InstructorBookingForm() {
 
   async function handleNextButton() {
     switch (activeTab) {
-      case "first":
+      case "first": {
         const isFirstFormValid = await form.trigger(["appointmentType"]);
 
         if (isFirstFormValid) {
@@ -81,8 +81,9 @@ export function InstructorBookingForm() {
         }
 
         break;
+      }
 
-      case "second":
+      case "second": {
         const isSecondFormValid = await form.trigger(["scheduledAt"]);
 
         if (isSecondFormValid) {
@@ -90,8 +91,9 @@ export function InstructorBookingForm() {
         }
 
         break;
+      }
 
-      case "third":
+      case "third": {
         const isThirdFromValid = await form.trigger([
           "firstName",
           "lastName",
@@ -111,6 +113,7 @@ export function InstructorBookingForm() {
         }
 
         break;
+      }
 
       default:
         break;

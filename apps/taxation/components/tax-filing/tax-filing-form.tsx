@@ -201,7 +201,7 @@ export function TaxFilingForm() {
 
   async function handleNextButton() {
     switch (activeTab) {
-      case "first":
+      case "first": {
         const isFirstFormValid = await form.trigger([
           "title",
           "firstName",
@@ -217,8 +217,9 @@ export function TaxFilingForm() {
           setActiveTab("second");
         }
         break;
+      }
 
-      case "second":
+      case "second": {
         const isSecondFormValid = await form.trigger([
           "visaStatus",
           "hasMedicare",
@@ -233,8 +234,9 @@ export function TaxFilingForm() {
           setActiveTab("third");
         }
         break;
+      }
 
-      case "third":
+      case "third": {
         const isThirdFromValid = await form.trigger([
           "bank",
           "identificationDoc",
@@ -246,6 +248,7 @@ export function TaxFilingForm() {
           handleFileTax();
         }
         break;
+      }
 
       default:
         break;

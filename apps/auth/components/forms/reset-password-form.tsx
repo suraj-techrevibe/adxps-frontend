@@ -99,7 +99,7 @@ export function ResetPasswordForm() {
       }).unwrap();
       toast.success("Password reset successfully.");
       router.push("/login");
-    } catch (error: any) {
+    } catch (error: unknown) {
       let errorMessage = "Failed to reset password";
 
       if (typeof error === "object" && error !== null && "data" in error) {

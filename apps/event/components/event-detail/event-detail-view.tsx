@@ -34,9 +34,9 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
   const isSaleClosed = isBefore(
     new Date(
       eventInfo.schedule.occurrences.length > 0
-        ? eventInfo.schedule.occurrences[
+        ? (eventInfo.schedule.occurrences[
             eventInfo.schedule.occurrences.length - 1
-          ]?.end!
+          ]?.end ?? "")
         : ""
     ),
     new Date()

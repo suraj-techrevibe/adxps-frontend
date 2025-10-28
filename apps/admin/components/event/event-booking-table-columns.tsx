@@ -2,7 +2,7 @@
 
 import { format } from "date-fns";
 import { ShieldIcon } from "lucide-react";
-import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
+import { createColumnHelper } from "@tanstack/react-table";
 
 import { Badge } from "@workspace/ui/components/badge";
 import { DataTableColumnHeader } from "@/components/shared/data-table-column-header";
@@ -15,7 +15,7 @@ import { eventBookingPaymentStatuses } from "@/constants/event/event-booking-pay
 
 const columnHelper = createColumnHelper<EventBooking>();
 
-export const eventBookingTableColumns: ColumnDef<EventBooking, any>[] = [
+export const eventBookingTableColumns = [
   columnHelper.accessor("id", {
     header: (info) => (
       <DataTableColumnHeader

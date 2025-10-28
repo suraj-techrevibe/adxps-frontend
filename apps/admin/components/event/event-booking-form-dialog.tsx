@@ -135,22 +135,28 @@ export function EventBookingFormDialog({
 
   async function handleNextButton() {
     switch (activeTab) {
-      case "first":
+      case "first": {
         const isFirstFormValid = await form.trigger(["tickets"]);
+
         if (isFirstFormValid) {
           setActiveTab("second");
         }
-        break;
 
-      case "second":
+        break;
+      }
+
+      case "second": {
         const isSecondFromValid = await form.trigger([
           "customer",
           "paymentMethod",
         ]);
+
         if (isSecondFromValid) {
           await handleBookEvent();
         }
+
         break;
+      }
 
       default:
         break;
@@ -180,7 +186,7 @@ export function EventBookingFormDialog({
           new Date(
             eventInfo.schedule.occurrences[
               eventInfo.schedule.occurrences.length - 1
-            ]?.end!
+            ]?.end ?? ""
           ),
           new Date()
         )

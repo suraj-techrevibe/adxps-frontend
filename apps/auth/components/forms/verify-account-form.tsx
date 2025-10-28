@@ -64,7 +64,7 @@ export function VerifyAccountForm() {
       }).unwrap();
       toast.success("Account verified successfully");
       router.push("/login");
-    } catch (error: any) {
+    } catch (error: unknown) {
       let errorMessage = "Failed to verify account";
 
       if (typeof error === "object" && error !== null && "data" in error) {

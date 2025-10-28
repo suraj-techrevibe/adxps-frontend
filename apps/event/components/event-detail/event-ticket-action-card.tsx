@@ -132,7 +132,7 @@ export function EventTicketActionCard({
         },
       }).unwrap();
       window.location.href = res.url;
-    } catch (error: any) {
+    } catch (error: unknown) {
       let errorMessage = "Failed to buy tickets";
 
       if (error instanceof Error) {

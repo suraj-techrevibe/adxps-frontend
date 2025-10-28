@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { format } from "date-fns";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -82,12 +83,15 @@ export function TravelFlightDealCreateForm() {
     },
   });
 
-  const onFileReject = React.useCallback((_file: File, message: string) => {
-    form.setError("cover.files", {
-      type: "validate",
-      message,
-    });
-  }, []);
+  const onFileReject = React.useCallback(
+    (_file: File, message: string) => {
+      form.setError("cover.files", {
+        type: "validate",
+        message,
+      });
+    },
+    [form]
+  );
 
   async function handleUploadCover(files: File[]) {
     try {
@@ -402,9 +406,12 @@ export function TravelFlightDealCreateForm() {
               {form.watch("cover.asset") && (
                 <div className="flex flex-col gap-2">
                   <div className="relative flex items-center justify-between gap-2.5 rounded-md border p-3">
-                    <img
-                      src={form.watch("cover.asset")}
+                    <Image
+                      src={form.watch("cover.asset") ?? ""}
                       alt="cover"
+                      width={100}
+                      height={100}
+                      unoptimized={true}
                       className="size-10 rounded border object-cover"
                     />
 

@@ -45,7 +45,7 @@ export function SignupForm() {
       router.push(
         `/verify-account?email=${encodeURIComponent(formValues.email)}`
       );
-    } catch (error: any) {
+    } catch (error: unknown) {
       let errorMessage = "Failed to signup";
 
       if (typeof error === "object" && error !== null && "data" in error) {

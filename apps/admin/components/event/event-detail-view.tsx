@@ -67,7 +67,7 @@ export function EventDetailView() {
           new Date(
             eventInfo.schedule.occurrences[
               eventInfo.schedule.occurrences.length - 1
-            ]?.end!
+            ]?.end ?? ""
           ),
           new Date()
         )

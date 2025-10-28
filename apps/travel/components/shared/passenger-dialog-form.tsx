@@ -31,16 +31,22 @@ import {
   PassengerFormValues,
 } from "@/schemas/passenger-form";
 
+const DEFAULT_VALUES = {
+  adults: [],
+  children: [],
+  infants: [],
+};
+
 type PassengerDialogFormProps = {
   isDialogOpen: boolean;
-  defaultValues: PassengerFormValues;
+  defaultValues?: PassengerFormValues;
   handleChangeDialog: (value: boolean) => void;
   handleSavePassengersInfo: (value: PassengerFormValues) => void;
 };
 
 export function PassengerDialogForm({
   isDialogOpen,
-  defaultValues,
+  defaultValues = DEFAULT_VALUES,
   handleChangeDialog,
   handleSavePassengersInfo,
 }: PassengerDialogFormProps) {

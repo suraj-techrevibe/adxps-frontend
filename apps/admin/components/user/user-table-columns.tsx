@@ -1,7 +1,7 @@
 "use client";
 
 import { format } from "date-fns";
-import { ColumnDef, createColumnHelper } from "@tanstack/react-table";
+import { createColumnHelper } from "@tanstack/react-table";
 
 import { Badge } from "@workspace/ui/components/badge";
 import { UserTableRowActions } from "@/components/user/user-table-row-actions";
@@ -13,7 +13,7 @@ import { userColumnHeaderMaps } from "@/constants/user/user-column-headers";
 
 const columnHelper = createColumnHelper<User>();
 
-export const userTableColumns: ColumnDef<User, any>[] = [
+export const userTableColumns = [
   columnHelper.accessor("id", {
     header: (info) => (
       <DataTableColumnHeader

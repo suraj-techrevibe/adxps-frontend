@@ -410,42 +410,33 @@ export function FlightBookingStarterForm() {
                     </FormControl>
                   </PopoverTrigger>
                   <PopoverContent className="w-auto p-0" align="start">
-                    <Calendar
-                      mode={
-                        (form.watch("travelType") === TravelTypeEnum.ONE_WAY
-                          ? "single"
-                          : "range") as any
-                      }
-                      selected={
-                        form.watch("travelType") === TravelTypeEnum.ONE_WAY
-                          ? (field.value?.from ?? undefined)
-                          : {
-                              from: field.value.from ?? undefined,
-                              to: field.value.to ?? undefined,
-                            }
-                      }
-                      onSelect={(
-                        value:
-                          | Date
-                          | {
-                              from: Date | undefined;
-                              to?: Date | undefined;
-                            }
-                      ) => {
-                        if (
-                          form.watch("travelType") === TravelTypeEnum.ONE_WAY
-                        ) {
+                    {form.watch("travelType") === TravelTypeEnum.ONE_WAY ? (
+                      <Calendar
+                        mode="single"
+                        selected={field.value?.from ?? undefined}
+                        onSelect={(value) => {
                           field.onChange({
                             from: value,
                             to: undefined,
                           });
-                        } else {
+                        }}
+                        disabled={(date) => date < new Date()}
+                        autoFocus
+                      />
+                    ) : (
+                      <Calendar
+                        mode="range"
+                        selected={{
+                          from: field.value.from ?? undefined,
+                          to: field.value.to ?? undefined,
+                        }}
+                        onSelect={(value) => {
                           field.onChange(value);
-                        }
-                      }}
-                      disabled={(date) => date < new Date()}
-                      autoFocus
-                    />
+                        }}
+                        disabled={(date) => date < new Date()}
+                        autoFocus
+                      />
+                    )}
                   </PopoverContent>
                 </Popover>
                 <FormMessage />

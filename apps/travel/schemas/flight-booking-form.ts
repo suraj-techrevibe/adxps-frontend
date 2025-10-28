@@ -36,9 +36,15 @@ export const flightBookingFormSchema = z
       .nonempty({
         message: "Please enter email address.",
       })
-      .email({
-        message: "Please enter a valid email address.",
-      }),
+      .refine(
+        (value) =>
+          value.match(
+            /^(?!\.)(?!.*\.\.)([a-z0-9_'+\-\.]*)[a-z0-9_+-]@([a-z0-9][a-z0-9\-]*\.)+[a-z]{2,}$/i
+          ),
+        {
+          error: "Please enter a valid email address.",
+        }
+      ),
     travelType: z.string().nonempty({
       message: "Please select an option.",
     }),

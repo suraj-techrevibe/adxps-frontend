@@ -97,33 +97,51 @@ const eventFormSchema = z
               .refine((value) => value, {
                 message: "Please select date.",
               }),
-            startTime: z
-              .string()
-              .trim()
-              .nonempty({
-                message: "Please enter start time.",
-              })
-              .time({
-                message: "Start time is invalid.",
-              }),
-            endTime: z
-              .string()
-              .trim()
-              .nonempty({
-                message: "Please enter end time.",
-              })
-              .time({
-                message: "End time is invalid.",
-              }),
             entryTime: z
               .string()
               .trim()
               .nonempty({
                 message: "Please enter entry time.",
               })
-              .time({
-                message: "Entry time is invalid.",
-              }),
+              .refine(
+                (value) =>
+                  value.match(
+                    /^(?:([01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?|(?:0?[1-9]|1[0-2]):[0-5]\d(?::[0-5]\d)?\s?[APap][Mm])$/
+                  ),
+                {
+                  error: "Please enter a valid entry time.",
+                }
+              ),
+            startTime: z
+              .string()
+              .trim()
+              .nonempty({
+                message: "Please enter start time.",
+              })
+              .refine(
+                (value) =>
+                  value.match(
+                    /^(?:([01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?|(?:0?[1-9]|1[0-2]):[0-5]\d(?::[0-5]\d)?\s?[APap][Mm])$/
+                  ),
+                {
+                  error: "Please enter a valid start time.",
+                }
+              ),
+            endTime: z
+              .string()
+              .trim()
+              .nonempty({
+                message: "Please enter end time.",
+              })
+              .refine(
+                (value) =>
+                  value.match(
+                    /^(?:([01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?|(?:0?[1-9]|1[0-2]):[0-5]\d(?::[0-5]\d)?\s?[APap][Mm])$/
+                  ),
+                {
+                  error: "Please enter a valid end time.",
+                }
+              ),
           })
           .superRefine((values, ctx) => {
             let startDateTime: Date | null = null;
@@ -270,9 +288,15 @@ const eventFormSchema = z
         .nonempty({
           message: "Please enter organizer email.",
         })
-        .email({
-          message: "Organizer email is invalid",
-        }),
+        .refine(
+          (value) =>
+            value.match(
+              /^(?!\.)(?!.*\.\.)([a-z0-9_'+\-\.]*)[a-z0-9_+-]@([a-z0-9][a-z0-9\-]*\.)+[a-z]{2,}$/i
+            ),
+          {
+            error: "Please enter a valid email.",
+          }
+        ),
     }),
     refundPolicy: z.object({
       deadline: z.date().nullable(),
@@ -501,9 +525,15 @@ const eventBookingFormSchema = z.object({
       .nonempty({
         message: "Please enter email address.",
       })
-      .email({
-        message: "Please enter a valid email.",
-      }),
+      .refine(
+        (value) =>
+          value.match(
+            /^(?!\.)(?!.*\.\.)([a-z0-9_'+\-\.]*)[a-z0-9_+-]@([a-z0-9][a-z0-9\-]*\.)+[a-z]{2,}$/i
+          ),
+        {
+          error: "Please enter a valid email address.",
+        }
+      ),
     phone: z
       .string()
       .nonempty({

@@ -64,7 +64,6 @@ import { TravelTypeEnum } from "@workspace/types/travel";
 import { useUploadAssetMutation } from "@/store/api/asset-api";
 import { travelTypeOptions } from "@/constants/travel/travel-type-options";
 import { ticketCategoryOptions } from "@/constants/travel/ticket-category-options";
-import { travelFlightDealStatuses } from "@/constants/travel/travel-flight-deal-statuses";
 
 export function TravelFlightDealEditForm() {
   const params = useParams<{ flightDealId: string }>();

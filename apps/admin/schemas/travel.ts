@@ -39,9 +39,6 @@ const travelFlightDealFormSchema = z
       files: z.array(z.instanceof(File)),
       asset: z.string().optional(),
     }),
-    status: z.string().nonempty({
-      message: "Please select an option.",
-    }),
     order: z
       .string()
       .min(1, {

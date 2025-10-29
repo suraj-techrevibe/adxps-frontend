@@ -7,8 +7,10 @@ import { Badge } from "@workspace/ui/components/badge";
 import { DataTableColumnHeader } from "@/components/shared/data-table-column-header";
 import { TravelFlightDealTableRowActions } from "@/components/travel/travel-flight-deal-table-row-actions";
 
+import { cn } from "@workspace/ui/lib/utils";
 import { TravelFlightDeal } from "@workspace/types/travel";
 import { formatString } from "@workspace/utils/format-string";
+import { travelFlightDealStatuses } from "@/constants/travel/travel-flight-deal-statuses";
 import { travelFlightDealColumnHeaderrMaps } from "@/constants/travel/travel-flight-deal-column-headers";
 
 const columnHelper = createColumnHelper<TravelFlightDeal>();
@@ -133,7 +135,15 @@ export const travelFlightDealTableColumns = [
       />
     ),
     cell: (info) => {
-      return <span>{info.getValue()}</span>;
+      const status = travelFlightDealStatuses.find(
+        (deal) => deal.value === info.getValue<string>()
+      );
+
+      return (
+        <Badge variant="outline" className={cn(status?.className)}>
+          {status?.label ?? "-"}
+        </Badge>
+      );
     },
     enableSorting: false,
     enableHiding: true,
@@ -184,9 +194,7 @@ export const travelFlightDealTableColumns = [
   columnHelper.display({
     id: "actions",
     cell: (info) => {
-      return (
-        <TravelFlightDealTableRowActions rowId={info.row.getValue("id")} />
-      );
+      return <TravelFlightDealTableRowActions row={info.row} />;
     },
     enableSorting: false,
     enableHiding: false,

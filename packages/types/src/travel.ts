@@ -157,6 +157,7 @@ export type TravelAirportOption = {
 };
 
 export enum TravelFlightDealStatusEnum {
+  DRAFT = "DRAFT",
   PUBLISHED = "PUBLISHED",
   ARCHIVED = "ARCHIVED",
 }
@@ -188,11 +189,17 @@ export type TravelFlightDealCreatePayload = {
   returnDate?: string;
   price: number;
   cover: string;
-  status: string;
   order: number;
 };
 
 export type TravelFlightDealUpdatePayload = {
   id: string;
   body: TravelFlightDealCreatePayload;
+};
+
+export type TravelFlightDealChangeStatusPayload = {
+  id: string;
+  body: {
+    status: string;
+  };
 };

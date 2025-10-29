@@ -1,5 +1,6 @@
 import {
   TravelFlightDeal,
+  TravelFlightDealChangeStatusPayload,
   TravelFlightDealCreatePayload,
   TravelFlightDealUpdatePayload,
 } from "@workspace/types/travel";
@@ -63,6 +64,21 @@ const travelApi = apiSlice.injectEndpoints({
         { type: "TravelFlightDeals", id: "PARTIAL-LIST" },
       ],
     }),
+
+    changeTravelFlightDealStatus: builder.mutation<
+      TravelFlightDeal,
+      TravelFlightDealChangeStatusPayload
+    >({
+      query: (payload) => ({
+        url: `/travel/flight-deals/${payload.id}/status`,
+        method: "PATCH",
+        body: payload.body,
+      }),
+      invalidatesTags: (response) => [
+        { type: "TravelFlightDeals", id: response?.id },
+        { type: "TravelFlightDeals", id: "PARTIAL-LIST" },
+      ],
+    }),
   }),
 });
 
@@ -73,4 +89,5 @@ export const {
   useLazyGetTravelFlightDealByIdQuery,
   useCreateTravelFlightDealMutation,
   useUpdateTravelFlightDealMutation,
+  useChangeTravelFlightDealStatusMutation,
 } = travelApi;

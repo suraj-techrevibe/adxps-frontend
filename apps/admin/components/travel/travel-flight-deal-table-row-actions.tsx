@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { EllipsisIcon } from "lucide-react";
+import { Row } from "@tanstack/react-table";
 
 import {
   DropdownMenu,
@@ -9,15 +10,47 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@workspace/ui/components/dropdown-menu";
+import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
 
+import {
+  TravelFlightDeal,
+  TravelFlightDealStatusEnum,
+} from "@workspace/types/travel";
+import { useChangeTravelFlightDealStatusMutation } from "@/store/api/travel-api";
+
 interface TravelFlightDealRowActionsProps {
-  rowId: string;
+  row: Row<TravelFlightDeal>;
 }
 
 export function TravelFlightDealTableRowActions({
-  rowId,
+  row,
 }: TravelFlightDealRowActionsProps) {
+  const [changeFlightDealStatus] = useChangeTravelFlightDealStatusMutation();
+
+  async function handleChangeFlightDealStatus(
+    status: TravelFlightDealStatusEnum
+  ) {
+    try {
+      await changeFlightDealStatus({
+        id: row.original.id,
+        body: {
+          status,
+        },
+      }).unwrap();
+    } catch {
+      let errorMessage = "Failed to change status";
+
+      if (status === TravelFlightDealStatusEnum.PUBLISHED) {
+        errorMessage = "Failed to publish flight deal";
+      } else if (status === TravelFlightDealStatusEnum.ARCHIVED) {
+        errorMessage = "Failed to archive flight deal";
+      }
+
+      toast.error(errorMessage);
+    }
+  }
+
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -30,10 +63,26 @@ export function TravelFlightDealTableRowActions({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-36">
-        <Link href={`/flight-deals/${rowId}/edit`} prefetch={false}>
+        <Link href={`/flight-deals/${row.original.id}/edit`} prefetch={false}>
           <DropdownMenuItem>Edit</DropdownMenuItem>
         </Link>
-        <DropdownMenuItem>Delete</DropdownMenuItem>
+        {row.original.status === TravelFlightDealStatusEnum.PUBLISHED ? (
+          <DropdownMenuItem
+            onClick={() =>
+              handleChangeFlightDealStatus(TravelFlightDealStatusEnum.ARCHIVED)
+            }
+          >
+            Archive
+          </DropdownMenuItem>
+        ) : (
+          <DropdownMenuItem
+            onClick={() =>
+              handleChangeFlightDealStatus(TravelFlightDealStatusEnum.PUBLISHED)
+            }
+          >
+            Publish
+          </DropdownMenuItem>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );

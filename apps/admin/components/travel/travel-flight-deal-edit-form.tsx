@@ -96,7 +96,6 @@ export function TravelFlightDealEditForm() {
         files: [],
         asset: undefined,
       },
-      status: "",
       order: "0",
     },
   });
@@ -142,7 +141,6 @@ export function TravelFlightDealEditForm() {
             returnDate: format(formValues.returnDate, "dd MMM, yyyy"),
           }),
         cover: formValues.cover.asset ?? "",
-        status: formValues.status,
         order: Number(formValues.order),
       };
 
@@ -171,7 +169,6 @@ export function TravelFlightDealEditForm() {
           files: [],
           asset: flightDealInfo.cover,
         },
-        status: flightDealInfo.status,
         order: flightDealInfo.order.toString(),
       });
     }
@@ -418,7 +415,7 @@ export function TravelFlightDealEditForm() {
                 <FileUpload
                   maxFiles={1}
                   multiple={false}
-                  maxSize={1 * 1024 * 1024}
+                  maxSize={0.2 * 1024 * 1024}
                   accept="image/png, image/jpg, image/jpeg"
                   className="w-full"
                   value={field.value}
@@ -436,7 +433,7 @@ export function TravelFlightDealEditForm() {
                         Drag & drop files here
                       </p>
                       <p className="text-muted-foreground text-xs">
-                        Or click to browse (max 1 files, up to 1MB each)
+                        Or click to browse (max 1 files, up to 200KB each)
                       </p>
                     </div>
                     <FileUploadTrigger asChild>
@@ -501,37 +498,6 @@ export function TravelFlightDealEditForm() {
                   </div>
                 </div>
               )}
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          control={form.control}
-          name="status"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Status</FormLabel>
-              <Select
-                key={field.value}
-                onValueChange={field.onChange}
-                value={field.value}
-              >
-                <FormControl>
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select an option" />
-                  </SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                  {travelFlightDealStatuses.map((option) => {
-                    return (
-                      <SelectItem key={option.value} value={option.value}>
-                        {option.label}
-                      </SelectItem>
-                    );
-                  })}
-                </SelectContent>
-              </Select>
               <FormMessage />
             </FormItem>
           )}

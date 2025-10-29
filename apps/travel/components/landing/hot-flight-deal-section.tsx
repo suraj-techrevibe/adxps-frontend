@@ -17,7 +17,6 @@ import { FlightDealCard } from "@/components/flight/flight-deal-card";
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 
 import { cn } from "@workspace/ui/lib/utils";
-import { TravelFlightDealStatusEnum } from "@workspace/types/travel";
 import { useGetTravelFlightDealsQuery } from "@/store/api/travel-api";
 
 export function HotFlightDealSection() {
@@ -25,9 +24,7 @@ export function HotFlightDealSection() {
     data: travelFlightDeals,
     isLoading,
     isSuccess,
-  } = useGetTravelFlightDealsQuery(
-    `page=1&limit=12&sortBy=order&status=${TravelFlightDealStatusEnum.PUBLISHED}`
-  );
+  } = useGetTravelFlightDealsQuery(`page=1&limit=12&sortBy=order`);
 
   const urlSearchParams = new URLSearchParams({
     purpose: "Hot flight deals",

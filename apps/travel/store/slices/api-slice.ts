@@ -7,7 +7,6 @@ import {
   FetchBaseQueryError,
 } from "@reduxjs/toolkit/query/react";
 
-import { Tokens } from "@workspace/types/auth";
 import { ApiErrorResponse } from "@workspace/types/response";
 
 const mutex = new Mutex();
@@ -66,6 +65,6 @@ const baseQueryWithReauth: BaseQueryFn<
 export const apiSlice = createApi({
   reducerPath: "api",
   baseQuery: baseQueryWithReauth,
-  tagTypes: ["Profile", "TravelFlightDeals"],
+  tagTypes: ["Profile", "PublicTravelFlightDeals"],
   endpoints: () => ({}),
 });

@@ -17,26 +17,26 @@ const travelApi = apiSlice.injectEndpoints({
     >({
       query: (payload) => ({
         url: payload
-          ? `/travel/flight-deals?${payload}`
-          : `/travel/flight-deals`,
+          ? `/travel/flight-deals/public?${payload}`
+          : `/travel/flight-deals/public`,
       }),
       providesTags: (response) =>
         response
           ? [
               ...response.results.map(({ id }) => ({
-                type: "TravelFlightDeals" as const,
+                type: "PublicTravelFlightDeals" as const,
                 id,
               })),
-              { type: "TravelFlightDeals", id: "PARTIAL-LIST" },
+              { type: "PublicTravelFlightDeals", id: "PARTIAL-LIST" },
             ]
-          : [{ type: "TravelFlightDeals", id: "PARTIAL-LIST" }],
+          : [{ type: "PublicTravelFlightDeals", id: "PARTIAL-LIST" }],
     }),
 
     getTravelFlightDealById: builder.query<TravelFlightDeal, string>({
-      query: (id) => `/travel/flight-deals/${id}`,
+      query: (id) => `/travel/flight-deals/public/${id}`,
       providesTags: (response) => [
-        { type: "TravelFlightDeals", id: response?.id },
-        { type: "TravelFlightDeals", id: "PARTIAL-LIST" },
+        { type: "PublicTravelFlightDeals", id: response?.id },
+        { type: "PublicTravelFlightDeals", id: "PARTIAL-LIST" },
       ],
     }),
 

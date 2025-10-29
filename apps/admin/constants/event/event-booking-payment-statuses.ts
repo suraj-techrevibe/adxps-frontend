@@ -12,7 +12,7 @@ export const eventBookingPaymentStatuses = [
     className: "bg-teal-500 dark:bg-teal-600 text-white",
   },
   {
-    label: "FAILED",
+    label: "Failed",
     value: EventBookingPaymentStatusEnum.FAILED,
     className: "bg-destructive text-white",
   },

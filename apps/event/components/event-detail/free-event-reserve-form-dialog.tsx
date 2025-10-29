@@ -31,8 +31,8 @@ import {
   freeEventReserveFormSchema,
   FreeEventReserveFormValues,
 } from "@/schemas/free-event-reserve-form";
-import { EventInfo } from "@workspace/types/event";
 import { useReserveFreeEventMutation } from "@/store/api/eventApi";
+import { EventInfo, EventStatusEnum } from "@workspace/types/event";
 
 type FreeEventReserveFormDialogProps = {
   eventInfo: EventInfo;
@@ -64,8 +64,8 @@ export function FreeEventReserveFormDialog({
     formValues: FreeEventReserveFormValues
   ) {
     try {
-      if (eventInfo.isHidden) {
-        throw new Error("Archived event cannot be reserved.");
+      if (eventInfo.status !== EventStatusEnum.PUBLISHED) {
+        throw new Error("Event is not published.");
       }
 
       if (!eventInfo.isFree) {

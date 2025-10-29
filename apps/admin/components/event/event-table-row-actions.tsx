@@ -13,8 +13,11 @@ import {
 import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
 
-import { useChangeEventStatusMutation } from "@/store/api/event-api";
-import { EventChangeStatusPayload, EventInfo } from "@workspace/types/event";
+import {
+  useChangeEventStatusMutation,
+  useFeatureEventMutation,
+} from "@/store/api/event-api";
+import { EventInfo, EventStatusEnum } from "@workspace/types/event";
 
 interface EventTableRowActionsProps {
   row: Row<EventInfo>;
@@ -22,28 +25,42 @@ interface EventTableRowActionsProps {
 
 export function EventTableRowActions({ row }: EventTableRowActionsProps) {
   const [changeEventStatus] = useChangeEventStatusMutation();
+  const [featureEvent] = useFeatureEventMutation();
 
-  async function handleChangeEventStatus(action: "pin" | "archive") {
+  async function handleChangeEventStatus(status: EventStatusEnum) {
     try {
-      const payload: EventChangeStatusPayload["body"] = {};
-
-      if (action === "pin") {
-        payload.isFeatured = !row.original.isFeatured;
-      }
-
-      if (action === "archive") {
-        payload.isHidden = !row.original.isHidden;
-      }
-
       await changeEventStatus({
         id: row.original.id,
-        body: payload,
+        body: {
+          status,
+        },
+      }).unwrap();
+    } catch {
+      let errorMessage = "Failed to change status";
+
+      if (status === EventStatusEnum.PUBLISHED) {
+        errorMessage = "Failed to publish event";
+      } else if (status === EventStatusEnum.ARCHIVED) {
+        errorMessage = "Failed to archive event";
+      }
+
+      toast.error(errorMessage);
+    }
+  }
+
+  async function handleFeatureEvent() {
+    try {
+      await featureEvent({
+        id: row.original.id,
+        body: {
+          isFeatured: !row.original.isFeatured,
+        },
       }).unwrap();
     } catch {
       toast.error(
-        row.original.isHidden
-          ? "Failed to publish event"
-          : "Failed to archive event"
+        row.original.isFeatured
+          ? "Failed to unpin event"
+          : "Failed to pin event"
       );
     }
   }
@@ -66,12 +83,25 @@ export function EventTableRowActions({ row }: EventTableRowActionsProps) {
         <Link href={`/events/${row.original.id}/edit`} prefetch={false}>
           <DropdownMenuItem>Edit</DropdownMenuItem>
         </Link>
-        <DropdownMenuItem onClick={() => handleChangeEventStatus("pin")}>
-          {row.original.isFeatured ? "Unpin" : "Pin"}
-        </DropdownMenuItem>
-        <DropdownMenuItem onClick={() => handleChangeEventStatus("archive")}>
-          {row.original.isHidden ? "Publish" : "Archive"}
-        </DropdownMenuItem>
+
+        {row.original.status === EventStatusEnum.PUBLISHED ? (
+          <>
+            <DropdownMenuItem onClick={handleFeatureEvent}>
+              {row.original.isFeatured ? "Unpin" : "Pin"}
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={() => handleChangeEventStatus(EventStatusEnum.ARCHIVED)}
+            >
+              Archive
+            </DropdownMenuItem>
+          </>
+        ) : (
+          <DropdownMenuItem
+            onClick={() => handleChangeEventStatus(EventStatusEnum.PUBLISHED)}
+          >
+            Publish
+          </DropdownMenuItem>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );

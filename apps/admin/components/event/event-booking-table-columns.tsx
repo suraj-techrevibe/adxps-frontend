@@ -1,7 +1,7 @@
 "use client";
 
 import { format } from "date-fns";
-import { ShieldIcon } from "lucide-react";
+import { UserCogIcon } from "lucide-react";
 import { createColumnHelper } from "@tanstack/react-table";
 
 import { Badge } from "@workspace/ui/components/badge";
@@ -47,7 +47,7 @@ export const eventBookingTableColumns = [
         <div className="flex items-center gap-1">
           #{info.getValue<string>()}
           {info.row.original.createdBy && (
-            <ShieldIcon className="size-4.5 text-primary" />
+            <UserCogIcon className="size-4.5 text-primary" />
           )}
         </div>
       );

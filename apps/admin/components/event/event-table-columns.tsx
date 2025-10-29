@@ -16,6 +16,8 @@ import {
 } from "@workspace/types/event";
 import { formatString } from "@workspace/utils/format-string";
 import { eventColumnHeaderrMaps } from "@/constants/event/event-column-headers";
+import { eventStatuses } from "@/constants/event/event-statuses";
+import { cn } from "@workspace/ui/lib/utils";
 
 const columnHelper = createColumnHelper<EventInfo>();
 
@@ -47,7 +49,7 @@ export const eventTableColumns = [
       />
     ),
     cell: (info) => {
-      return <span className="truncate">{info.getValue<string>()}</span>;
+      return <p className="w-48 text-wrap">{info.getValue<string>()}</p>;
     },
     enableSorting: true,
     enableHiding: false,
@@ -62,7 +64,7 @@ export const eventTableColumns = [
     ),
     cell: (info) => {
       return (
-        <div className="flex gap-2 flex-wrap">
+        <div className="flex gap-1 flex-wrap">
           {info.getValue<string[]>().map((category) => {
             return (
               <Badge key={category} variant="outline">
@@ -87,7 +89,7 @@ export const eventTableColumns = [
     cell: (info) => {
       const venue = info.getValue<EventVenue>();
 
-      return <span className="truncate">{venue.name}</span>;
+      return <p className="w-28 text-wrap">{venue.name}</p>;
     },
     enableSorting: false,
     enableHiding: true,
@@ -109,6 +111,30 @@ export const eventTableColumns = [
     enableHiding: true,
   }),
 
+  columnHelper.accessor("isFree", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={eventColumnHeaderrMaps}
+      />
+    ),
+    cell: (info) => {
+      return (
+        <div className="flex gap-1 flex-wrap">
+          <Badge variant="outline">
+            {info.getValue<boolean>() ? "Free" : "Paid"}
+          </Badge>
+
+          {info.row.original.isExternalEvent && (
+            <Badge variant="outline">External</Badge>
+          )}
+        </div>
+      );
+    },
+    enableSorting: false,
+    enableHiding: true,
+  }),
+
   columnHelper.accessor("organizer", {
     header: (info) => (
       <DataTableColumnHeader
@@ -118,7 +144,7 @@ export const eventTableColumns = [
     ),
     cell: (info) => {
       return (
-        <span className="truncate">{info.getValue<EventOrganizer>().name}</span>
+        <p className="w-20 text-wrap">{info.getValue<EventOrganizer>().name}</p>
       );
     },
     enableSorting: false,
@@ -143,7 +169,7 @@ export const eventTableColumns = [
     enableHiding: true,
   }),
 
-  columnHelper.accessor("isHidden", {
+  columnHelper.accessor("status", {
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
@@ -151,7 +177,15 @@ export const eventTableColumns = [
       />
     ),
     cell: (info) => {
-      return <span>{info.getValue<boolean>() ? "Archived" : "Published"}</span>;
+      const status = eventStatuses.find(
+        (event) => event.value === info.getValue<string>()
+      );
+
+      return (
+        <Badge variant="outline" className={cn(status?.className)}>
+          {status?.label ?? "-"}
+        </Badge>
+      );
     },
     enableSorting: false,
     enableHiding: true,

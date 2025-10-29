@@ -40,7 +40,7 @@ import {
   eventBookingFormSchema,
   EventBookingFormValues,
 } from "@/schemas/event";
-import { EventInfo } from "@workspace/types/event";
+import { EventInfo, EventStatusEnum } from "@workspace/types/event";
 import { useCreateEventBookingMutation } from "@/store/api/event-api";
 import { getCurrencySymbol } from "@workspace/utils/get-currency-symbol";
 import { roundOffFractionalNumber } from "@workspace/utils/round-off-fractional-number";
@@ -165,8 +165,8 @@ export function EventBookingFormDialog({
 
   async function handleBookEvent() {
     try {
-      if (eventInfo.isHidden) {
-        throw new Error("Archived event cannot be reserved.");
+      if (eventInfo.status !== EventStatusEnum.PUBLISHED) {
+        throw new Error("Event is not published.");
       }
 
       if (eventInfo.isFree) {

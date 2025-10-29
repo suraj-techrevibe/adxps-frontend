@@ -45,6 +45,7 @@ import { RichTextRenderer } from "@/rich-text-editor/rich-text-renderer";
 import { EventBookingFormDialog } from "@/components/event/event-booking-form-dialog";
 
 import { cn } from "@workspace/ui/lib/utils";
+import { EventStatusEnum } from "@workspace/types/event";
 import { getInitials } from "@workspace/utils/get-initials";
 import { useGetEventByIdQuery } from "@/store/api/event-api";
 import { getTzAbbreviation } from "@workspace/utils/get-tz-abbrevation";
@@ -84,7 +85,7 @@ export function EventDetailView() {
             !isSuccess ||
             eventInfo.isFree ||
             eventInfo.isExternalEvent ||
-            eventInfo.isHidden ||
+            eventInfo.status !== EventStatusEnum.PUBLISHED ||
             isSaleClosed
           }
           handleBookEvent={() => setIsBookEventDialogOpen(true)}
@@ -109,14 +110,37 @@ export function EventDetailView() {
         </div>
       ) : (
         <section className="w-full mx-auto relative">
-          {isSaleClosed && (
+          {eventInfo.status !== EventStatusEnum.PUBLISHED ? (
             <Alert
-              variant="destructive"
-              className="flex justify-center border-destructive mb-3 bg-transparent"
+              variant="default"
+              className={cn(
+                "flex justify-center mb-3 bg-transparent",
+                eventInfo.status === EventStatusEnum.DRAFT
+                  ? "border-primary text-primary"
+                  : "border-destructive text-destructive"
+              )}
             >
               <AlertCircleIcon />
-              <AlertTitle>Sales for this event are now closed.</AlertTitle>
+              <AlertTitle>
+                {eventInfo.status === EventStatusEnum.DRAFT
+                  ? "The following event is in draft."
+                  : "The following event is archived."}
+              </AlertTitle>
             </Alert>
+          ) : (
+            <>
+              {isSaleClosed && (
+                <Alert
+                  variant="destructive"
+                  className="flex justify-center border-destructive mb-3 bg-transparent"
+                >
+                  <AlertCircleIcon />
+                  <AlertTitle>
+                    Reservation for this event are now closed.
+                  </AlertTitle>
+                </Alert>
+              )}
+            </>
           )}
 
           {eventInfo.isExternalEvent && (
@@ -285,7 +309,7 @@ export function EventDetailView() {
                 {eventInfo.isFree ? (
                   <Alert
                     variant="default"
-                    className="flex justify-center bg-transparent"
+                    className="flex justify-center bg-transparent text-primary border-primary"
                   >
                     <AlertCircleIcon />
                     <AlertTitle>

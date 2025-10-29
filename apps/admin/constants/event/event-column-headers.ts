@@ -4,6 +4,7 @@ const eventColumnHeaders = {
   title: "Title",
   description: "Description",
   categories: "Category",
+  isFree: "Type",
   cover: "Cover Image",
   venue: "Venue",
   schedule_occurrences: "Scheduled At",
@@ -14,7 +15,7 @@ const eventColumnHeaders = {
   isTransferable: "Transferable",
   tags: "Tags",
   isFeatured: "Pinned",
-  isHidden: "Status",
+  status: "Status",
   createdAt: "Created At",
   updatedAt: "Last Updated",
 };

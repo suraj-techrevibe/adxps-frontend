@@ -4,6 +4,7 @@ import {
   EventBookingCreatePayload,
   EventChangeStatusPayload,
   EventCreatePayload,
+  EventFeaturePayload,
   EventInfo,
   EventTicketChangeStatusPayload,
   EventTicketVerifyPayload,
@@ -62,6 +63,18 @@ const eventApi = apiSlice.injectEndpoints({
     changeEventStatus: builder.mutation<EventInfo, EventChangeStatusPayload>({
       query: (payload) => ({
         url: `/events/${payload.id}/status`,
+        method: "PATCH",
+        body: payload.body,
+      }),
+      invalidatesTags: (response) => [
+        { type: "Events", id: response?.id },
+        { type: "Events", id: "PARTIAL-LIST" },
+      ],
+    }),
+
+    featureEvent: builder.mutation<EventInfo, EventFeaturePayload>({
+      query: (payload) => ({
+        url: `/events/${payload.id}/feature`,
         method: "PATCH",
         body: payload.body,
       }),
@@ -170,6 +183,7 @@ export const {
   useCreateEventMutation,
   useUpdateEventMutation,
   useChangeEventStatusMutation,
+  useFeatureEventMutation,
   useGetEventBookingsQuery,
   useLazyGetEventBookingsQuery,
   useGetEventBookingByIdQuery,

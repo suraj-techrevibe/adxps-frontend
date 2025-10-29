@@ -59,6 +59,12 @@ export type EventRefundPolicy = {
   description: string;
 };
 
+export enum EventStatusEnum {
+  DRAFT = "DRAFT",
+  PUBLISHED = "PUBLISHED",
+  ARCHIVED = "ARCHIVED",
+}
+
 export type EventInfo = {
   id: string;
   slug: string;
@@ -81,7 +87,7 @@ export type EventInfo = {
   redirectLink: string | null;
   hightlightText: string | null;
   isFeatured: boolean;
-  isHidden: boolean;
+  status: EventStatusEnum;
   createdAt: string;
   updatedAt: string;
 };
@@ -115,8 +121,14 @@ export type EventUpdatePayload = {
 export type EventChangeStatusPayload = {
   id: string;
   body: {
-    isHidden?: boolean;
-    isFeatured?: boolean;
+    status: EventStatusEnum;
+  };
+};
+
+export type EventFeaturePayload = {
+  id: string;
+  body: {
+    isFeatured: boolean;
   };
 };
 

@@ -3,9 +3,9 @@
 import { Table } from "@tanstack/react-table";
 
 import { DataTableViewOptions } from "@/components/shared/data-table-view-options";
-import { EventTableStatusFilter } from "@/components/event/event-table-status-filter";
 import { DataTableFacetedFilter } from "@/components/shared/data-table-faceted-filter";
 
+import { eventStatuses } from "@/constants/event/event-statuses";
 import { eventCategories } from "@/constants/event/event-categories";
 import { eventColumnHeaderrMaps } from "@/constants/event/event-column-headers";
 
@@ -27,7 +27,13 @@ export function EventTableToolbar<TData>({
           />
         )}
 
-        <EventTableStatusFilter table={table} />
+        {table.getColumn("status") && (
+          <DataTableFacetedFilter
+            column={table.getColumn("status")}
+            title="Status"
+            options={eventStatuses}
+          />
+        )}
       </div>
 
       <div className="flex items-center gap-2">

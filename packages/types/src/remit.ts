@@ -1,24 +1,27 @@
+export type CurrencyConversion = {
+  target: string;
+  rate: number;
+  fee: number;
+  isDefault: boolean;
+};
+
 export type RemitCurrency = {
   id: string;
   code: string;
-  rate: number;
-  countryCode: string;
-  isBaseCurrency: boolean;
-  isConversionRestricted: boolean;
-  allowedTargetCurrencies: string[];
-  conversionFees: Record<string, number>;
+  country: string;
+  isConversionAllowed: boolean;
+  conversions: CurrencyConversion[];
+  isDefault: boolean;
   createdAt: string;
   updatedAt: string;
 };
 
 export type RemitCurrencyCreatePayload = {
   code: string;
-  rate: number;
-  countryCode: string;
-  isBaseCurrency?: boolean;
-  isConversionRestricted?: boolean;
-  allowedTargetCurrencies?: string[];
-  conversionFees: Record<string, number>;
+  country: string;
+  isDefault?: boolean;
+  isConversionAllowed?: boolean;
+  conversions?: CurrencyConversion[];
 };
 
 export type RemitCurrencyUpdatePayload = {

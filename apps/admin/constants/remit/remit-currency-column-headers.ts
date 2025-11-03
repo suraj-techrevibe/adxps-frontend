@@ -1,8 +1,7 @@
 const remitCurrencyColumnHeaders = {
   id: "S.N",
   code: "Code",
-  rate: "Rate",
-  countryCode: "Country Code",
+  country: "Country",
   createdAt: "Created At",
   updatedAt: "Last Updated",
 };

@@ -5,8 +5,8 @@ import {
   ChevronsUpDownIcon,
   Loader2Icon,
   PlusIcon,
+  RefreshCwOffIcon,
   TrashIcon,
-  XIcon,
 } from "lucide-react";
 import React, { useState } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -41,7 +41,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@workspace/ui/components/popover";
-import { Badge } from "@workspace/ui/components/badge";
 import { Input } from "@workspace/ui/components/input";
 import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
@@ -56,6 +55,8 @@ import {
   useCreateRemitCurrencyMutation,
 } from "@/store/api/remit-api";
 import { cn } from "@workspace/ui/lib/utils";
+import { countries } from "@/constants/shared/countries";
+import { currencies } from "@/constants/shared/currencies";
 import { useDebounce } from "@workspace/ui/hooks/use-debounce";
 
 export function RemitCurrencyCreateForm() {
@@ -74,21 +75,19 @@ export function RemitCurrencyCreateForm() {
     resolver: zodResolver(remitCurrencyFormSchema),
     defaultValues: {
       code: "",
-      rate: "",
-      countryCode: "",
-      isBaseCurrency: false,
-      isConversionRestricted: false,
-      allowedTargetCurrencies: [],
-      conversionFees: [{ targetCurrency: "default", fee: "0" }],
+      country: "",
+      isDefault: false,
+      isConversionAllowed: false,
+      conversions: [],
     },
   });
 
   const {
-    fields: conversionFeeFields,
-    append: appendConversionFee,
-    remove: removeConversionFee,
+    fields: conversionFields,
+    append: appendConversion,
+    remove: removeConversion,
   } = useFieldArray({
-    name: "conversionFees",
+    name: "conversions",
     control: form.control,
   });
 
@@ -96,14 +95,11 @@ export function RemitCurrencyCreateForm() {
     try {
       const payload = {
         ...formValues,
-        rate: parseFloat(formValues.rate),
-        conversionFees: formValues.conversionFees.reduce(
-          (acc, { targetCurrency, fee }) => {
-            acc[targetCurrency] = parseFloat(fee);
-            return acc;
-          },
-          {} as Record<string, number>
-        ),
+        conversions: formValues.conversions.map((conv) => ({
+          ...conv,
+          rate: parseFloat(conv.rate),
+          fee: parseFloat(conv.fee),
+        })),
       };
 
       await createRemitCurrency(payload).unwrap();
@@ -124,336 +120,442 @@ export function RemitCurrencyCreateForm() {
           control={form.control}
           name="code"
           render={({ field }) => (
-            <FormItem>
-              <FormLabel>Code</FormLabel>
-              <FormControl>
-                <Input placeholder="Enter code" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          control={form.control}
-          name="rate"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Rate</FormLabel>
-              <FormControl>
-                <Input type="number" placeholder="Enter rate" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <FormField
-          control={form.control}
-          name="countryCode"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Country Code</FormLabel>
-              <FormControl>
-                <Input placeholder="Enter country code" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
-
-        <Card className="col-span-1 sm:col-span-2 py-4 gap-2 shadow-xs">
-          <CardHeader className="px-4">
-            <CardTitle>Currency Settings</CardTitle>
-          </CardHeader>
-          <CardContent className="px-4 grid grid-cols-1 gap-4">
-            <FormField
-              control={form.control}
-              name="isBaseCurrency"
-              render={({ field }) => (
-                <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs">
-                  <div className="space-y-0.5">
-                    <FormLabel>Base currency</FormLabel>
-                    <FormDescription>
-                      Mark this currency as the base for all exchange rates.
-                    </FormDescription>
-                  </div>
+            <FormItem className="flex flex-col">
+              <FormLabel>Currency</FormLabel>
+              <Popover>
+                <PopoverTrigger asChild>
                   <FormControl>
-                    <Switch
-                      checked={field.value}
-                      onCheckedChange={field.onChange}
-                    />
+                    <Button
+                      variant="outline"
+                      role="combobox"
+                      className={cn(
+                        "w-full justify-between hover:bg-transparent hover:text-foreground",
+                        !field.value &&
+                          "text-muted-foreground hover:text-muted-foreground"
+                      )}
+                    >
+                      {field.value ? (
+                        <p className="truncate">{field.value}</p>
+                      ) : (
+                        "Select currency"
+                      )}
+                      <ChevronsUpDownIcon className="opacity-50" />
+                    </Button>
                   </FormControl>
-                </FormItem>
-              )}
-            />
-
-            <FormField
-              control={form.control}
-              name="isConversionRestricted"
-              render={({ field }) => (
-                <FormItem className="flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs">
-                  <div className="space-y-0.5">
-                    <FormLabel>Conversion Restricted</FormLabel>
-                    <FormDescription>
-                      Enable restrictions on currency conversion.
-                    </FormDescription>
-                  </div>
-                  <FormControl>
-                    <Switch
-                      checked={field.value}
-                      onCheckedChange={field.onChange}
+                </PopoverTrigger>
+                <PopoverContent align="start" className="p-0">
+                  <Command>
+                    <CommandInput
+                      placeholder="Search currency..."
+                      className="h-9"
                     />
-                  </FormControl>
-                </FormItem>
-              )}
-            />
+                    <CommandList>
+                      <CommandEmpty>No currency found.</CommandEmpty>
+                      <CommandGroup>
+                        {currencies.map((option) => {
+                          const isSelected = field.value === option.code;
 
-            {form.watch("isConversionRestricted") && (
-              <FormField
-                control={form.control}
-                name="allowedTargetCurrencies"
-                render={({ field }) => (
-                  <FormItem className="flex flex-col">
-                    <FormLabel>Allowed Currencies</FormLabel>
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <FormControl>
-                          <Button
-                            variant="outline"
-                            role="combobox"
-                            className={cn(
-                              "w-full justify-between hover:bg-background hover:text-foreground",
-                              !field.value.length &&
-                                "text-muted-foreground hover:text-muted-foreground"
-                            )}
-                          >
-                            {field.value.length ? (
-                              <div className="flex gap-1">
-                                {field.value.map((currency) => {
-                                  return (
-                                    <Badge
-                                      key={currency}
-                                      variant="outline"
-                                      onClick={(e) => {
-                                        e.stopPropagation();
-                                        field.onChange(
-                                          field.value.filter(
-                                            (c) => c !== currency
-                                          )
-                                        );
-                                      }}
-                                    >
-                                      {currency}
-                                      <XIcon className="size-3" />
-                                    </Badge>
-                                  );
-                                })}
-                              </div>
-                            ) : (
-                              "Select currencies"
-                            )}
-
-                            <ChevronsUpDownIcon className="opacity-50" />
-                          </Button>
-                        </FormControl>
-                      </PopoverTrigger>
-                      <PopoverContent align="start" className="w-[300px] p-0">
-                        <Command>
-                          <CommandInput
-                            placeholder="Search currency..."
-                            className="h-9"
-                            value={searchText}
-                            onValueChange={setSearchText}
-                          />
-                          <CommandList>
-                            <CommandEmpty>No currency found.</CommandEmpty>
-                            <CommandGroup>
-                              {remitCurrencies?.results.map((currency) => {
-                                const isSelected = field.value.some(
-                                  (c) => c === currency.code
-                                );
-
-                                return (
-                                  <CommandItem
-                                    key={currency.code}
-                                    value={currency.code}
-                                    onSelect={() => {
-                                      field.onChange(
-                                        isSelected
-                                          ? field.value.filter(
-                                              (c) => c !== currency.code
-                                            )
-                                          : [...field.value, currency.code]
-                                      );
-                                    }}
-                                  >
-                                    {currency.code}
-                                    <CheckIcon
-                                      className={cn(
-                                        "ml-auto",
-                                        field.value.includes(currency.code)
-                                          ? "opacity-100"
-                                          : "opacity-0"
-                                      )}
-                                    />
-                                  </CommandItem>
-                                );
-                              })}
-                            </CommandGroup>
-                          </CommandList>
-                        </Command>
-                      </PopoverContent>
-                    </Popover>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-            )}
-          </CardContent>
-        </Card>
-
-        <Card className="col-span-1 sm:col-span-2 py-4 gap-3 shadow-xs">
-          <CardHeader className="px-4">
-            <CardTitle>Conversion Fees</CardTitle>
-            <CardAction>
-              <Button
-                type="button"
-                variant="outline"
-                size="sm"
-                onClick={() =>
-                  appendConversionFee({ targetCurrency: "", fee: "" })
-                }
-              >
-                <PlusIcon />
-                Add currency
-              </Button>
-            </CardAction>
-          </CardHeader>
-          <CardContent className="px-4 grid grid-cols-1 gap-2">
-            {conversionFeeFields.map((field, index) => {
-              return (
-                <div key={field.id} className="flex gap-2">
-                  <FormField
-                    control={form.control}
-                    name={`conversionFees.${index}.targetCurrency`}
-                    render={({ field }) => (
-                      <FormItem className="flex flex-col flex-1">
-                        <Popover>
-                          <PopoverTrigger asChild>
-                            <FormControl>
-                              <Button
-                                variant="outline"
-                                role="combobox"
+                          return (
+                            <CommandItem
+                              key={option.code}
+                              value={option.code}
+                              keywords={[option.name]}
+                              onSelect={field.onChange}
+                            >
+                              <span className="text-muted-foreground w-8">
+                                {option.code}
+                              </span>
+                              {option.name}
+                              <CheckIcon
                                 className={cn(
-                                  "w-full justify-between hover:bg-background hover:text-foreground",
-                                  !field.value.length &&
-                                    "text-muted-foreground hover:text-muted-foreground"
+                                  "ml-auto",
+                                  isSelected ? "opacity-100" : "opacity-0"
                                 )}
-                                disabled={index === 0}
-                              >
-                                {field.value.length
-                                  ? field.value
-                                  : "Select currency"}
-
-                                <ChevronsUpDownIcon className="opacity-50" />
-                              </Button>
-                            </FormControl>
-                          </PopoverTrigger>
-                          <PopoverContent
-                            align="start"
-                            className="w-[300px] p-0"
-                          >
-                            <Command>
-                              <CommandInput
-                                placeholder="Search currency..."
-                                className="h-9"
-                                value={searchText}
-                                onValueChange={setSearchText}
                               />
-                              <CommandList>
-                                <CommandEmpty>No currency found.</CommandEmpty>
-                                <CommandGroup>
-                                  {remitCurrencies?.results
-                                    .filter((currency) => {
-                                      const isRestricted = form.watch(
-                                        "isConversionRestricted"
-                                      );
-                                      const allowedCurrencies = form.watch(
-                                        "allowedTargetCurrencies"
-                                      );
+                            </CommandItem>
+                          );
+                        })}
+                      </CommandGroup>
+                    </CommandList>
+                  </Command>
+                </PopoverContent>
+              </Popover>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
 
-                                      if (
-                                        isRestricted &&
-                                        !allowedCurrencies.includes(
-                                          currency.code
-                                        )
-                                      ) {
-                                        return false;
-                                      }
+        <FormField
+          control={form.control}
+          name="country"
+          render={({ field }) => (
+            <FormItem className="flex flex-col">
+              <FormLabel>Country</FormLabel>
+              <Popover>
+                <PopoverTrigger asChild>
+                  <FormControl>
+                    <Button
+                      variant="outline"
+                      role="combobox"
+                      className={cn(
+                        "w-full justify-between hover:bg-transparent hover:text-foreground",
+                        !field.value &&
+                          "text-muted-foreground hover:text-muted-foreground"
+                      )}
+                    >
+                      {field.value ? (
+                        <p className="truncate">{field.value}</p>
+                      ) : (
+                        "Select country"
+                      )}
+                      <ChevronsUpDownIcon className="opacity-50" />
+                    </Button>
+                  </FormControl>
+                </PopoverTrigger>
+                <PopoverContent align="start" className="p-0">
+                  <Command>
+                    <CommandInput
+                      placeholder="Search country..."
+                      className="h-9"
+                    />
+                    <CommandList>
+                      <CommandEmpty>No country found.</CommandEmpty>
+                      <CommandGroup>
+                        {countries.map((option) => {
+                          const isSelected = field.value === option.code;
 
-                                      return true;
-                                    })
-                                    .map((currency) => {
-                                      return (
-                                        <CommandItem
-                                          key={currency.code}
-                                          value={currency.code}
-                                          onSelect={field.onChange}
-                                        >
-                                          {currency.code}
-                                          <CheckIcon
-                                            className={cn(
-                                              "ml-auto",
-                                              field.value === currency.code
-                                                ? "opacity-100"
-                                                : "opacity-0"
-                                            )}
-                                          />
-                                        </CommandItem>
-                                      );
-                                    })}
-                                </CommandGroup>
-                              </CommandList>
-                            </Command>
-                          </PopoverContent>
-                        </Popover>
-                        <FormMessage />
-                      </FormItem>
-                    )}
+                          return (
+                            <CommandItem
+                              key={option.code}
+                              value={option.code}
+                              keywords={[option.name]}
+                              onSelect={field.onChange}
+                            >
+                              <span className="text-muted-foreground w-8">
+                                {option.code}
+                              </span>
+                              {option.name}
+                              <CheckIcon
+                                className={cn(
+                                  "ml-auto",
+                                  isSelected ? "opacity-100" : "opacity-0"
+                                )}
+                              />
+                            </CommandItem>
+                          );
+                        })}
+                      </CommandGroup>
+                    </CommandList>
+                  </Command>
+                </PopoverContent>
+              </Popover>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="isDefault"
+          render={({ field }) => (
+            <FormItem className="col-span-1 sm:col-span-2">
+              <div
+                className={cn(
+                  "flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs",
+                  !!form.formState.errors.isDefault && "border-destructive"
+                )}
+              >
+                <div className="space-y-0.5">
+                  <FormLabel>Default currency</FormLabel>
+                  <FormDescription>
+                    Mark this if you want this currency to appear by default.
+                  </FormDescription>
+                </div>
+                <FormControl>
+                  <Switch
+                    checked={field.value}
+                    onCheckedChange={field.onChange}
                   />
+                </FormControl>
+              </div>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
 
-                  <FormField
-                    control={form.control}
-                    name={`conversionFees.${index}.fee`}
-                    render={({ field }) => (
-                      <FormItem className="flex-1">
-                        <FormControl>
-                          <Input
-                            type="number"
-                            placeholder="Enter fee"
-                            {...field}
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
+        <FormField
+          control={form.control}
+          name="isConversionAllowed"
+          render={({ field }) => (
+            <FormItem className="col-span-1 sm:col-span-2">
+              <div
+                className={cn(
+                  "flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs",
+                  !!form.formState.errors.isConversionAllowed &&
+                    "border-destructive"
+                )}
+              >
+                <div className="space-y-0.5">
+                  <FormLabel>Conversion Allowed</FormLabel>
+                  <FormDescription>
+                    Enable if this currency can be converted to other
+                    currencies.
+                  </FormDescription>
+                </div>
+                <FormControl>
+                  <Switch
+                    checked={field.value}
+                    onCheckedChange={field.onChange}
                   />
+                </FormControl>
+              </div>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
 
+        {form.watch("isConversionAllowed") && (
+          <div className="flex flex-col gap-2 col-span-1 sm:col-span-2">
+            <Card
+              className={cn(
+                "py-4 gap-2 shadow-xs",
+                !!form.formState.errors.conversions && "border-destructive"
+              )}
+            >
+              <CardHeader className="px-4">
+                <CardTitle>Conversions</CardTitle>
+                <CardAction>
                   <Button
                     type="button"
-                    size="icon"
                     variant="outline"
-                    disabled={index === 0}
-                    onClick={() => removeConversionFee(index)}
+                    size="sm"
+                    onClick={() =>
+                      appendConversion({
+                        target: "",
+                        rate: "",
+                        fee: "",
+                        isDefault: false,
+                      })
+                    }
                   >
-                    <TrashIcon />
+                    <PlusIcon />
+                    Add
                   </Button>
-                </div>
-              );
-            })}
-          </CardContent>
-        </Card>
+                </CardAction>
+              </CardHeader>
+
+              <CardContent className="px-4 grid grid-cols-1 gap-2">
+                {conversionFields.length === 0 ? (
+                  <div>
+                    <div className="flex flex-col gap-2 items-center justify-center py-12">
+                      <RefreshCwOffIcon className="size-9" />
+
+                      <div className="text-center">
+                        <h3 className="font-bold text-lg">
+                          No Conversion Added Yet
+                        </h3>
+                        <p className="text-sm text-muted-foreground max-w-md">
+                          Click &quot;Add&quot; to include a new conversion for
+                          this currency.
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-4">
+                    {conversionFields.map((conversionField, index) => {
+                      return (
+                        <div
+                          key={conversionField.id}
+                          className="p-4 border rounded-lg space-y-2"
+                        >
+                          <div className="flex items-start justify-between gap-2">
+                            <p className="text-sm font-medium">
+                              Conversion {index + 1}
+                            </p>
+                            <Button
+                              type="button"
+                              size="icon"
+                              variant="outline"
+                              onClick={() => removeConversion(index)}
+                            >
+                              <TrashIcon />
+                            </Button>
+                          </div>
+
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+                            <FormField
+                              control={form.control}
+                              name={`conversions.${index}.target`}
+                              render={({ field }) => (
+                                <FormItem className="flex flex-col flex-1 col-span-1 sm:col-span-2">
+                                  <FormLabel>Target Currency</FormLabel>
+                                  <Popover>
+                                    <PopoverTrigger asChild>
+                                      <FormControl>
+                                        <Button
+                                          variant="outline"
+                                          role="combobox"
+                                          className={cn(
+                                            "w-full justify-between hover:bg-background hover:text-foreground font-normal",
+                                            !field.value.length &&
+                                              "text-muted-foreground hover:text-muted-foreground"
+                                          )}
+                                        >
+                                          {field.value.length
+                                            ? field.value
+                                            : "Select currency"}
+
+                                          <ChevronsUpDownIcon className="opacity-50" />
+                                        </Button>
+                                      </FormControl>
+                                    </PopoverTrigger>
+                                    <PopoverContent
+                                      align="start"
+                                      className="w-[300px] p-0"
+                                    >
+                                      <Command>
+                                        <CommandInput
+                                          placeholder="Search currency..."
+                                          className="h-9"
+                                          value={searchText}
+                                          onValueChange={setSearchText}
+                                        />
+                                        <CommandList>
+                                          <CommandEmpty>
+                                            No currency found.
+                                          </CommandEmpty>
+                                          <CommandGroup>
+                                            {remitCurrencies?.results.map(
+                                              (currency) => {
+                                                return (
+                                                  <CommandItem
+                                                    key={currency.code}
+                                                    value={currency.code}
+                                                    onSelect={field.onChange}
+                                                  >
+                                                    {currency.code}
+                                                    <CheckIcon
+                                                      className={cn(
+                                                        "ml-auto",
+                                                        field.value ===
+                                                          currency.code
+                                                          ? "opacity-100"
+                                                          : "opacity-0"
+                                                      )}
+                                                    />
+                                                  </CommandItem>
+                                                );
+                                              }
+                                            )}
+                                          </CommandGroup>
+                                        </CommandList>
+                                      </Command>
+                                    </PopoverContent>
+                                  </Popover>
+                                  <FormDescription>
+                                    Pick the currency you want to convert to.
+                                    Each target must be unique.
+                                  </FormDescription>
+                                  <FormMessage />
+                                </FormItem>
+                              )}
+                            />
+
+                            <FormField
+                              control={form.control}
+                              name={`conversions.${index}.rate`}
+                              render={({ field }) => (
+                                <FormItem className="flex-1">
+                                  <FormLabel>Rate</FormLabel>
+                                  <FormControl>
+                                    <Input
+                                      type="number"
+                                      placeholder="Enter rate"
+                                      {...field}
+                                    />
+                                  </FormControl>
+                                  <FormDescription>
+                                    Set the conversion rate — how much of the
+                                    target currency equals one unit here.
+                                  </FormDescription>
+                                  <FormMessage />
+                                </FormItem>
+                              )}
+                            />
+
+                            <FormField
+                              control={form.control}
+                              name={`conversions.${index}.fee`}
+                              render={({ field }) => (
+                                <FormItem className="flex-1">
+                                  <FormLabel>Fee</FormLabel>
+                                  <FormControl>
+                                    <Input
+                                      type="number"
+                                      placeholder="Enter fee"
+                                      {...field}
+                                    />
+                                  </FormControl>
+                                  <FormDescription>
+                                    Set flat fee in source currency charged for
+                                    this conversion (enter 0 if no fee applies).
+                                  </FormDescription>
+                                  <FormMessage />
+                                </FormItem>
+                              )}
+                            />
+
+                            <FormField
+                              control={form.control}
+                              name={`conversions.${index}.isDefault`}
+                              render={({ field }) => (
+                                <FormItem className="col-span-1 sm:col-span-2">
+                                  <div
+                                    className={cn(
+                                      "flex flex-row items-center justify-between rounded-lg border p-3 shadow-xs",
+                                      !!form.formState.errors.conversions &&
+                                        !!form.formState.errors.conversions[
+                                          index
+                                        ]?.isDefault &&
+                                        "border-destructive"
+                                    )}
+                                  >
+                                    <div className="space-y-0.5">
+                                      <FormLabel>Default target</FormLabel>
+                                      <FormDescription>
+                                        Mark this target as the default
+                                        conversion option. Only one target can
+                                        be set as default.
+                                      </FormDescription>
+                                    </div>
+                                    <FormControl>
+                                      <Switch
+                                        checked={field.value}
+                                        onCheckedChange={field.onChange}
+                                      />
+                                    </FormControl>
+                                  </div>
+                                  <FormMessage />
+                                </FormItem>
+                              )}
+                            />
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </CardContent>
+            </Card>
+
+            {!!form.formState.errors.conversions && (
+              <p className="text-destructive text-sm">
+                {form.formState.errors.conversions.message}
+              </p>
+            )}
+          </div>
+        )}
 
         <div className="col-span-1 sm:col-span-2 flex justify-end">
           <Button

@@ -11,15 +11,7 @@ const remitCurrencyFormSchema = z
       .length(3, {
         message: "Currency code must be of 3 characters long.",
       }),
-    rate: z
-      .string()
-      .nonempty({
-        message: "Please enter currency rate.",
-      })
-      .refine((value) => Number(value) > 0, {
-        message: "Rate must be greater than 0.",
-      }),
-    countryCode: z
+    country: z
       .string()
       .nonempty({
         message: "Please enter country code.",
@@ -28,14 +20,21 @@ const remitCurrencyFormSchema = z
       .length(2, {
         message: "Country code must be of 2 characters long.",
       }),
-    isBaseCurrency: z.boolean(),
-    isConversionRestricted: z.boolean(),
-    allowedTargetCurrencies: z.array(z.string()),
-    conversionFees: z.array(
+    isDefault: z.boolean(),
+    isConversionAllowed: z.boolean(),
+    conversions: z.array(
       z.object({
-        targetCurrency: z.string().nonempty({
+        target: z.string().nonempty({
           message: "Please select an option.",
         }),
+        rate: z
+          .string()
+          .nonempty({
+            message: "Please enter currency rate.",
+          })
+          .refine((value) => Number(value) > 0, {
+            message: "Rate must be greater than 0.",
+          }),
         fee: z
           .string()
           .nonempty({
@@ -44,32 +43,48 @@ const remitCurrencyFormSchema = z
           .refine((value) => Number(value) >= 0, {
             message: "Fee must not be less than 0.",
           }),
+        isDefault: z.boolean(),
       })
     ),
   })
   .superRefine((values, ctx) => {
-    if (values.isBaseCurrency) {
-      if (Number(values.rate) !== 1) {
+    if (values.isConversionAllowed) {
+      if (values.conversions.length === 0) {
         ctx.addIssue({
           code: "custom",
-          path: ["rate"],
-          message:
-            "Please set the rate to 1, as this currency serves as the base currency.",
+          message: "Please add at least one conversion.",
+          path: ["conversions"],
         });
+      } else {
+        const targetCurrencies = new Set<string>();
+        const defaultIndexes: number[] = [];
+
+        values.conversions.forEach((conv, index) => {
+          if (targetCurrencies.has(conv.target)) {
+            ctx.addIssue({
+              code: "custom",
+              path: ["conversions", index, "target"],
+              message: "Duplicate target currency is not allowed.",
+            });
+          }
+          targetCurrencies.add(conv.target);
+
+          if (conv.isDefault) {
+            defaultIndexes.push(index);
+          }
+        });
+
+        if (defaultIndexes.length > 1) {
+          defaultIndexes.forEach((index) => {
+            ctx.addIssue({
+              code: "custom",
+              path: ["conversions", index, "isDefault"],
+              message: "Only one conversion can be marked as default.",
+            });
+          });
+        }
       }
     }
-
-    const targetCurrencies = new Set<string>();
-    values.conversionFees.forEach((fee, index) => {
-      if (targetCurrencies.has(fee.targetCurrency)) {
-        ctx.addIssue({
-          code: "custom",
-          path: ["conversionFees", index, "targetCurrency"],
-          message: "Duplicate target currency is not allowed.",
-        });
-      }
-      targetCurrencies.add(fee.targetCurrency);
-    });
   });
 
 type RemitCurrencyFormValues = z.infer<typeof remitCurrencyFormSchema>;

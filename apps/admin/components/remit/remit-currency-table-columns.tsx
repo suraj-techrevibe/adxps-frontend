@@ -44,21 +44,21 @@ export const remitCurrencyTableColumns = [
     enableHiding: false,
   }),
 
-  columnHelper.accessor("rate", {
-    header: (info) => (
-      <DataTableColumnHeader
-        column={info.column}
-        columnHeaderMaps={remitCurrencyColumnHeaderrMaps}
-      />
-    ),
-    cell: (info) => {
-      return <span>{info.getValue()}</span>;
-    },
-    enableSorting: false,
-    enableHiding: false,
-  }),
+  // columnHelper.accessor("rate", {
+  //   header: (info) => (
+  //     <DataTableColumnHeader
+  //       column={info.column}
+  //       columnHeaderMaps={remitCurrencyColumnHeaderrMaps}
+  //     />
+  //   ),
+  //   cell: (info) => {
+  //     return <span>{info.getValue()}</span>;
+  //   },
+  //   enableSorting: false,
+  //   enableHiding: false,
+  // }),
 
-  columnHelper.accessor("countryCode", {
+  columnHelper.accessor("country", {
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}

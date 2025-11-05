@@ -7,6 +7,7 @@ import { RemitCurrencyTableRowActions } from "@/components/remit/remit-currency-
 
 import { RemitCurrency } from "@workspace/types/remit";
 import { remitCurrencyColumnHeaderrMaps } from "@/constants/remit/remit-currency-column-headers";
+import { StarIcon } from "lucide-react";
 
 const columnHelper = createColumnHelper<RemitCurrency>();
 
@@ -38,25 +39,18 @@ export const remitCurrencyTableColumns = [
       />
     ),
     cell: (info) => {
-      return <span>{info.getValue()}</span>;
+      return (
+        <div className="flex gap-2 items-center">
+          <span>{info.getValue()}</span>
+          {info.row.original.isDefault && (
+            <StarIcon className="size-4 text-primary" />
+          )}
+        </div>
+      );
     },
     enableSorting: false,
     enableHiding: false,
   }),
-
-  // columnHelper.accessor("rate", {
-  //   header: (info) => (
-  //     <DataTableColumnHeader
-  //       column={info.column}
-  //       columnHeaderMaps={remitCurrencyColumnHeaderrMaps}
-  //     />
-  //   ),
-  //   cell: (info) => {
-  //     return <span>{info.getValue()}</span>;
-  //   },
-  //   enableSorting: false,
-  //   enableHiding: false,
-  // }),
 
   columnHelper.accessor("country", {
     header: (info) => (

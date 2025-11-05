@@ -43,6 +43,14 @@ const remitCurrencyFormSchema = z
           .refine((value) => Number(value) >= 0, {
             message: "Fee must not be less than 0.",
           }),
+        defaultAmount: z
+          .string()
+          .nonempty({
+            message: "Please enter default amount.",
+          })
+          .refine((value) => Number(value) >= 0, {
+            message: "Default amount must not be less than 0.",
+          }),
         isDefault: z.boolean(),
       })
     ),

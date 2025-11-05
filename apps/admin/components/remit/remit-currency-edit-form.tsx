@@ -120,11 +120,14 @@ export function RemitCurrencyEditForm() {
     try {
       const payload = {
         ...formValues,
-        conversions: formValues.conversions.map((conv) => ({
-          ...conv,
-          rate: parseFloat(conv.rate),
-          fee: parseFloat(conv.fee),
-        })),
+        conversions: formValues.isConversionAllowed
+          ? formValues.conversions.map((conv) => ({
+              ...conv,
+              rate: parseFloat(conv.rate),
+              fee: parseFloat(conv.fee),
+              defaultAmount: parseFloat(conv.defaultAmount),
+            }))
+          : [],
       };
 
       await updateRemitCurrency({
@@ -148,6 +151,7 @@ export function RemitCurrencyEditForm() {
           ...conv,
           rate: conv.rate.toString(),
           fee: conv.fee.toString(),
+          defaultAmount: conv.defaultAmount.toString(),
         })),
       });
     }
@@ -402,6 +406,7 @@ export function RemitCurrencyEditForm() {
                         target: "",
                         rate: "",
                         fee: "",
+                        defaultAmount: "",
                         isDefault: false,
                       })
                     }
@@ -456,7 +461,7 @@ export function RemitCurrencyEditForm() {
                               control={form.control}
                               name={`conversions.${index}.target`}
                               render={({ field }) => (
-                                <FormItem className="flex flex-col flex-1 col-span-1 sm:col-span-2">
+                                <FormItem className="flex flex-col flex-1">
                                   <FormLabel>Target Currency</FormLabel>
                                   <Popover>
                                     <PopoverTrigger asChild>
@@ -566,8 +571,32 @@ export function RemitCurrencyEditForm() {
                                     />
                                   </FormControl>
                                   <FormDescription>
-                                    Set flat fee in source currency charged for
-                                    this conversion (enter 0 if no fee applies).
+                                    Set a fixed fee in source currency charged
+                                    for this conversion (enter 0 if no fee
+                                    applies).
+                                  </FormDescription>
+                                  <FormMessage />
+                                </FormItem>
+                              )}
+                            />
+
+                            <FormField
+                              control={form.control}
+                              name={`conversions.${index}.defaultAmount`}
+                              render={({ field }) => (
+                                <FormItem className="flex-1">
+                                  <FormLabel>Default amount</FormLabel>
+                                  <FormControl>
+                                    <Input
+                                      type="number"
+                                      placeholder="Enter default amount"
+                                      {...field}
+                                    />
+                                  </FormControl>
+                                  <FormDescription>
+                                    Set a flat amount to be entered when
+                                    converting from the source currency to this
+                                    currency.
                                   </FormDescription>
                                   <FormMessage />
                                 </FormItem>

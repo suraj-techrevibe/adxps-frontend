@@ -2,6 +2,7 @@ export type CurrencyConversion = {
   target: string;
   rate: number;
   fee: number;
+  defaultAmount: number;
   isDefault: boolean;
 };
 

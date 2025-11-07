@@ -7,7 +7,7 @@ import { services } from "@/constants/services";
 
 import { Button } from "@workspace/ui/components/button";
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
-// import { RemitCurrencyConvertor } from "../remit/remit-currency-convertor";
+import { RemitCurrencyConvertor } from "@/components/landing/remit-currency-convertor";
 
 export function ServiceSection() {
   return (
@@ -57,24 +57,24 @@ export function ServiceSection() {
                   </RevealWrapper>
 
                   <RevealWrapper className="block lg:hidden w-full">
-                    {/* {service.title === "Remittance" ? (
+                    {service.title === "Remittance" ? (
                       <RemitCurrencyConvertor />
-                    ) : ( */}
-                    <Link
-                      prefetch={false}
-                      href={service.link.url}
-                      target={service.link.target}
-                    >
-                      <Image
-                        unoptimized={true}
-                        src={service.imageUrl}
-                        alt="cover"
-                        width={600}
-                        height={600}
-                        className="object-cover w-full rounded-2xl aspect-video border shadow-sm"
-                      />
-                    </Link>
-                    {/* )} */}
+                    ) : (
+                      <Link
+                        prefetch={false}
+                        href={service.link.url}
+                        target={service.link.target}
+                      >
+                        <Image
+                          unoptimized={true}
+                          src={service.imageUrl}
+                          alt="cover"
+                          width={600}
+                          height={600}
+                          className="object-cover w-full rounded-2xl aspect-video border shadow-sm"
+                        />
+                      </Link>
+                    )}
                   </RevealWrapper>
 
                   <RevealWrapper>
@@ -120,24 +120,24 @@ export function ServiceSection() {
                     : "order-1 lg:-order-1"
                 )}
               >
-                {/* {service.title === "Remittance" ? (
+                {service.title === "Remittance" ? (
                   <RemitCurrencyConvertor />
-                ) : ( */}
-                <Link
-                  prefetch={false}
-                  href={service.link.url}
-                  target={service.link.target}
-                >
-                  <Image
-                    unoptimized={true}
-                    src={service.imageUrl}
-                    alt="cover"
-                    width={600}
-                    height={600}
-                    className="object-cover w-full rounded-2xl aspect-video border shadow-sm"
-                  />
-                </Link>
-                {/* )} */}
+                ) : (
+                  <Link
+                    prefetch={false}
+                    href={service.link.url}
+                    target={service.link.target}
+                  >
+                    <Image
+                      unoptimized={true}
+                      src={service.imageUrl}
+                      alt="cover"
+                      width={600}
+                      height={600}
+                      className="object-cover w-full rounded-2xl aspect-video border shadow-sm"
+                    />
+                  </Link>
+                )}
               </RevealWrapper>
             </div>
           );

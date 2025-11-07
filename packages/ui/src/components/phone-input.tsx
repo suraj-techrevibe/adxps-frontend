@@ -1,6 +1,7 @@
 import * as React from "react";
 import flags from "react-phone-number-input/flags";
 import * as RPNInput from "react-phone-number-input";
+import type { Country } from "react-phone-number-input";
 import { CheckIcon, ChevronsUpDown } from "lucide-react";
 import { isValidPhoneNumber } from "react-phone-number-input";
 
@@ -201,4 +202,4 @@ const FlagComponent = ({ country, countryName }: RPNInput.FlagProps) => {
   );
 };
 
-export { PhoneInput, isValidPhoneNumber };
+export { PhoneInput, isValidPhoneNumber, flags, type Country };

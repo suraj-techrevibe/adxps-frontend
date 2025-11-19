@@ -1,97 +1,101 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { MailIcon, MapPinIcon, PhoneIcon } from "lucide-react";
+import { ArrowUpIcon } from "lucide-react";
 
-import { footerLinks } from "@/constants/footer-links";
+import { socialLinks } from "@/constants/social-links";
+import { Separator } from "@workspace/ui/components/separator";
 
 export function Footer() {
   return (
-    <footer className="w-full max-w-[80rem] mx-auto">
-      <div className="border-t border-border px-6 py-6 flex flex-col lg:flex-row justify-between gap-6">
-        <div className="flex flex-col gap-2">
-          <Link prefetch={false} href="/">
-            <Image
-              unoptimized={true}
-              src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNDN65xxbKS34zhdZkA1wNaIfbFTYpsRVrmiXo"
-              alt="logo"
-              width={100}
-              height={100}
-              className="w-24 h-auto"
-            />
-          </Link>
+    <footer id="footer" className="w-full border-t border-border">
+      <div className="max-w-[80rem] mx-auto px-6 pt-12 pb-6 flex flex-col gap-12">
+        <div className="flex flex-col gap-4">
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-2.5 items-center">
+            <Link href="/" prefetch={false} className="flex gap-2">
+              <Image
+                unoptimized={true}
+                src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNtJjbFMWQV3HATceW7Uf05v1CSaNu9wmoPsFg"
+                alt="logo"
+                width={100}
+                height={100}
+                className="w-8 h-auto"
+              />
 
-          <p className="text-sm text-muted-foreground max-w-[480px]">
-            A multi-service agency providing smart, reliable solutions tailored
-            to your life and business.
-          </p>
+              <h3 className="font-display font-bold text-xl">ADXPS</h3>
+            </Link>
 
-          <div className="flex flex-col gap-2">
-            <div className="flex gap-2 items-center">
-              <MapPinIcon className="size-4 text-muted-foreground" />
-              <p className="text-sm text-muted-foreground">
-                Level 1, 154 Marsden street, Parramatta 2150 NSW
-              </p>
-            </div>
+            <p className="text-sm font-semibold">+61 (02) 9059 8258</p>
 
-            <div className="flex gap-2 items-center">
-              <MailIcon className="size-4 text-muted-foreground" />
-              <Link prefetch={false} href="mailto:info@adxps.com.au">
-                <p className="text-sm text-muted-foreground">
-                  info@adxps.com.au
-                </p>
-              </Link>
-            </div>
+            <p className="text-sm font-semibold">
+              154 Marsden, Parramatta, NSW
+            </p>
 
-            <div className="flex gap-2 items-center">
-              <PhoneIcon className="size-4 text-muted-foreground" />
-              <div className="flex gap-1">
-                <Link prefetch={false} href="tel:+61290598258">
-                  <p className="text-sm text-muted-foreground">
-                    (02) 9059 8258
-                  </p>
-                </Link>
-                <p className="text-sm text-muted-foreground">/</p>
-                <Link prefetch={false} href="tel:+61451618045">
-                  <p className="text-sm text-muted-foreground">
-                    +61 451 618 045
-                  </p>
-                </Link>
+            <Link
+              href="#header"
+              prefetch={false}
+              className="hidden lg:block lg:justify-self-end"
+            >
+              <div className="size-8 border border-foreground/30 rounded-full flex justify-center items-center">
+                <ArrowUpIcon className="size-5" />
               </div>
+            </Link>
+          </div>
+
+          <Separator />
+
+          <div className="grid grid-cols-1 lg:grid-cols-4 gap-2.5 items-center">
+            <p className="text-sm font-semibold">
+              Copyright © {new Date().getFullYear()} ADXPS
+            </p>
+
+            <Link href="/terms-of-service" prefetch={false}>
+              <p className="text-sm font-semibold hover:underline">
+                Terms of Service
+              </p>
+            </Link>
+
+            <Link href="/privacy-policy" prefetch={false}>
+              <p className="text-sm font-semibold hover:underline">
+                Privacy Policy
+              </p>
+            </Link>
+
+            <div className="flex items-center gap-2 justify-self-start lg:justify-self-end">
+              {socialLinks.map((item) => {
+                return (
+                  <Link
+                    key={item.title}
+                    href={item.href}
+                    target="_blank"
+                    prefetch={false}
+                  >
+                    <item.icon className="size-5" />
+                  </Link>
+                );
+              })}
             </div>
           </div>
         </div>
 
-        <div className="flex flex-col sm:flex-row gap-6 sm:gap-20">
-          {footerLinks.map((item) => {
-            return (
-              <div key={item.title}>
-                <p className="text-base font-semibold">{item.title}</p>
-                <div className="flex flex-col gap-3 mt-2">
-                  {item.items.map((subItem) => {
-                    return (
-                      <Link
-                        prefetch={false}
-                        key={subItem.title}
-                        href={subItem.href}
-                        target={item.target}
-                        className="text-muted-foreground text-sm"
-                      >
-                        {subItem.title}
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
+        <div className="relative">
+          <Image
+            src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNCrMUJRI9MmkE7pJoV0dWzayZvCGhKLsUtDbP"
+            alt="footer-text-1"
+            width={640}
+            height={100}
+            className="w-full h-auto hidden sm:block pointer-events-none"
+          />
+          <Image
+            src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNO9q6ACfPUiyQshlYE3x7GCIaRM9nwJcVLkBD"
+            alt="footer-text-2"
+            width={640}
+            height={100}
+            className="w-full h-auto block sm:hidden pointer-events-none"
+          />
 
-      <div className="border-t border-border px-6 py-2">
-        <p className="text-sm text-muted-foreground text-center">
-          Copyright © {new Date().getFullYear()} AD Express Services
-        </p>
+          <div className="pointer-events-none absolute bottom-0 left-0 w-full h-full bg-gradient-to-t from-background/85 to-transparent" />
+        </div>
       </div>
     </footer>
   );

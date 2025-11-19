@@ -23,11 +23,12 @@ export function HeroSection() {
       <div className="space-y-6 px-6">
         <div className="w-full sm:max-w-xl space-y-4">
           <h1 className="text-4xl sm:text-5xl font-display font-bold text-center">
-            Comprehensive Solutions For Your Needs
+            Your One-Stop Hub For Global Needs
           </h1>
           <p className="text-center text-muted-foreground">
-            Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam
-            illum nobis, id aut reiciendis quaerat laboriosam repudiandae.
+            Enjoy a fast and reliable service experience from the moment you
+            start. Our focus is on simplifying your process with thoughtful
+            support.
           </p>
         </div>
 

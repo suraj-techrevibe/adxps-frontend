@@ -12,16 +12,12 @@ type NavLinkItem = {
 
 const navLinks: NavLinkItem[] = [
   {
-    href: "/#home",
     title: "Home",
+    href: "/",
   },
   {
-    href: "/#about",
-    title: "About",
-  },
-  {
-    href: "/#services",
     title: "Services",
+    href: "/services",
     subItems: [
       {
         title: "Travel & Bookings",
@@ -62,11 +58,15 @@ const navLinks: NavLinkItem[] = [
     ],
   },
   {
-    href: "/#trusted-partners",
-    title: "Partners",
+    href: "/team",
+    title: "Team",
   },
   {
-    href: "/#faqs",
+    href: "/carrer",
+    title: "Carrer",
+  },
+  {
+    href: "/faqs",
     title: "FAQs",
   },
 ];

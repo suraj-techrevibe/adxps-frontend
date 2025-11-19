@@ -1,145 +1,52 @@
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
+import { ChevronRightIcon } from "lucide-react";
 
-import { cn } from "@workspace/ui/lib/utils";
 import { services } from "@/constants/services";
 
-import { Button } from "@workspace/ui/components/button";
-import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
-import { RemitCurrencyConvertor } from "@/components/landing/remit-currency-convertor";
+import { Badge } from "@workspace/ui/components/badge";
 
 export function ServiceSection() {
   return (
-    <section id="services" className="px-6 py-12 border-b border-border">
-      <div className="grid md:grid-cols-3 gap-1 md:gap-6">
-        <RevealWrapper>
-          <h3 className="scroll-m-20 text-3xl font-bold tracking-tight">
-            What We Provide?
-          </h3>
-        </RevealWrapper>
+    <section
+      id="service-section"
+      className="px-6 py-12 max-w-[80rem] mx-auto space-y-12"
+    >
+      <div className="max-w-2xl mx-auto flex flex-col gap-2 items-center text-center">
+        <Badge variant="outline">What we provide?</Badge>
 
-        <div className="col-span-1 md:col-span-2 flex flex-col gap-4 items-start">
-          <RevealWrapper>
-            <p className="scroll-m-20 text-lg font-medium tracking-tight">
-              We offer a range of services to support your travel, career,
-              finance, and digital needs. Our services include travel and
-              bookings, study and work abroad consultancy, tax return
-              assistance, secure remittance, event booking, and IT solutions.
-              Whether you&apos;re planning a trip, seeking global opportunities,
-              managing finances, or building your digital presence—we&apos;re
-              here to help, every step of the way.
-            </p>
-          </RevealWrapper>
-        </div>
+        <h3 className="font-display text-3xl font-bold">Our Services</h3>
+
+        <p className="text-base text-muted-foreground">
+          We offer a range of services to support your travel, career, finance,
+          and digital needs—helping you plan, grow, and succeed every step of
+          the way.
+        </p>
       </div>
 
-      <div className="flex flex-col gap-6 lg:gap-12 mt-6 lg:mt-12">
-        {services.map((service, serviceIndex) => {
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {services.map((service) => {
           return (
-            <div
-              key={service.id}
-              className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center"
-            >
-              <div className="flex flex-col gap-4">
-                <div className="flex flex-col items-start gap-2">
-                  <RevealWrapper>
-                    <Link
-                      prefetch={false}
-                      href={service.link.url}
-                      target={service.link.target}
-                      className="hover:underline"
-                    >
-                      <h4 className="scroll-m-20 text-2xl font-semibold tracking-tight">
-                        {service.title}
-                      </h4>
-                    </Link>
-                  </RevealWrapper>
+            <Link key={service.id} href={service.link} prefetch={false}>
+              <div className="space-y-4 bg-[#FDEBCE] px-6 py-6 rounded-2xl">
+                <service.icon className="size-9" />
 
-                  <RevealWrapper className="block lg:hidden w-full">
-                    {service.title === "Remittance" ? (
-                      <RemitCurrencyConvertor />
-                    ) : (
-                      <Link
-                        prefetch={false}
-                        href={service.link.url}
-                        target={service.link.target}
-                      >
-                        <Image
-                          unoptimized={true}
-                          src={service.imageUrl}
-                          alt="cover"
-                          width={600}
-                          height={600}
-                          className="object-cover w-full rounded-2xl aspect-video border shadow-sm"
-                        />
-                      </Link>
-                    )}
-                  </RevealWrapper>
+                <div className="space-y-1">
+                  <h4 className="font-display text-xl font-bold">
+                    {service.title}
+                  </h4>
 
-                  <RevealWrapper>
-                    <p className="scroll-m-20 text-base font-medium tracking-tight mt-1">
-                      {service.description}
-                    </p>
-                  </RevealWrapper>
+                  <p className="line-clamp-2 text-sm text-muted-foreground">
+                    {service.description}
+                  </p>
                 </div>
 
-                <RevealWrapper className="flex gap-2">
-                  <Link
-                    prefetch={false}
-                    href={service.buttons.primary.href}
-                    target={service.buttons.primary.target}
-                  >
-                    <Button size="default" className="cursor-pointer">
-                      {service.buttons.primary.name}
-                    </Button>
-                  </Link>
-                  {service.buttons.secondary && (
-                    <Link
-                      prefetch={false}
-                      href={service.buttons.secondary.href}
-                      target={service.buttons.secondary.target}
-                    >
-                      <Button
-                        size="default"
-                        variant="outline"
-                        className="cursor-pointer"
-                      >
-                        {service.buttons.secondary.name}
-                      </Button>
-                    </Link>
-                  )}
-                </RevealWrapper>
+                <div className="flex gap-1 items-center">
+                  <p className="text-sm font-medium">Learn more</p>
+                  <ChevronRightIcon className="size-4" />
+                </div>
               </div>
-
-              <RevealWrapper
-                className={cn(
-                  "hidden lg:block",
-                  (serviceIndex + 1) % 2 === 0
-                    ? "order-1"
-                    : "order-1 lg:-order-1"
-                )}
-              >
-                {service.title === "Remittance" ? (
-                  <RemitCurrencyConvertor />
-                ) : (
-                  <Link
-                    prefetch={false}
-                    href={service.link.url}
-                    target={service.link.target}
-                  >
-                    <Image
-                      unoptimized={true}
-                      src={service.imageUrl}
-                      alt="cover"
-                      width={600}
-                      height={600}
-                      className="object-cover w-full rounded-2xl aspect-video border shadow-sm"
-                    />
-                  </Link>
-                )}
-              </RevealWrapper>
-            </div>
+            </Link>
           );
         })}
       </div>

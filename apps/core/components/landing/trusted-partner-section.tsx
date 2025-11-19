@@ -1,83 +1,46 @@
 import React from "react";
 import Image from "next/image";
 
+import {
+  Marquee,
+  MarqueeContent,
+  MarqueeEdge,
+  MarqueeItem,
+} from "@workspace/ui/components/marquee";
+
 import { cn } from "@workspace/ui/lib/utils";
 import { trustedPartners } from "@/constants/trusted-partners";
 
-import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
-
 export function TrustedPartnerSection() {
   return (
-    <section
-      id="trusted-partners"
-      className="px-6 py-12 border-b border-border"
-    >
-      <div className="grid md:grid-cols-3 gap-1 md:gap-6">
-        <RevealWrapper>
-          <h3 className="scroll-m-20 text-3xl font-bold tracking-tight">
-            Trusted Partners
-          </h3>
-        </RevealWrapper>
+    <section id="trusted-partner-section" className="py-12 space-y-6">
+      <p className="font-bold text-base text-center">Trusted Partners</p>
 
-        <div className="md:col-span-2 flex flex-col gap-4 items-start">
-          <RevealWrapper>
-            <p className="scroll-m-20 text-lg font-medium tracking-tight">
-              We&apos;re proud to collaborate with a network of trusted partners
-              who share our commitment to quality, reliability, and innovation.
-              These partnerships help us deliver exceptional products and
-              services while ensuring you get the best value and support.
-              Together, we&apos;re building stronger solutions for a better
-              experience.
-            </p>
-          </RevealWrapper>
-        </div>
-      </div>
-
-      <RevealWrapper>
-        <div className="mt-18 mb-6 w-full inline-flex flex-nowrap overflow-hidden [mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-24px),transparent_100%)] md:[mask-image:_linear-gradient(to_right,transparent_0,_black_128px,_black_calc(100%-200px),transparent_100%)]">
-          <ul className="flex items-center justify-center [&_li]:mx-10 animate-infinite-scroll">
-            {trustedPartners.map((partner) => {
-              return (
-                <li key={partner.id}>
-                  <Image
-                    unoptimized={true}
-                    src={partner.imageUrl}
-                    alt={partner.name}
-                    width={96}
-                    height={96}
-                    className={cn(
-                      "object-contain pointer-events-none",
-                      partner.className
-                    )}
-                  />
-                </li>
-              );
-            })}
-          </ul>
-          <ul
-            className="flex items-center justify-center [&_li]:mx-10 animate-infinite-scroll"
-            aria-hidden="true"
-          >
-            {trustedPartners.map((partner) => {
-              return (
-                <li key={partner.id}>
-                  <Image
-                    unoptimized={true}
-                    src={partner.imageUrl}
-                    alt={partner.name}
-                    width={96}
-                    height={96}
-                    className={cn(
-                      "object-contain pointer-events-none",
-                      partner.className
-                    )}
-                  />
-                </li>
-              );
-            })}
-          </ul>
-        </div>
-      </RevealWrapper>
+      <Marquee
+        pauseOnHover={false}
+        pauseOnKeyboard={false}
+        aria-label="trusted partner showcase"
+      >
+        <MarqueeContent>
+          {trustedPartners.map((item) => (
+            <MarqueeItem key={item.id} asChild className="mr-8">
+              <Image
+                unoptimized={true}
+                src={item.imageUrl}
+                alt={item.name}
+                width={96}
+                height={96}
+                className={cn(
+                  "object-contain pointer-events-none grayscale-100",
+                  item.className
+                )}
+              />
+            </MarqueeItem>
+          ))}
+        </MarqueeContent>
+        <MarqueeEdge side="left" />
+        <MarqueeEdge side="right" />
+      </Marquee>
     </section>
   );
 }

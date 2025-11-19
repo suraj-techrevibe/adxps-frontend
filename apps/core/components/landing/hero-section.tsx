@@ -1,52 +1,94 @@
 import React from "react";
+import Link from "next/link";
+import Image from "next/image";
 
-import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
+import {
+  Marquee,
+  MarqueeContent,
+  MarqueeItem,
+} from "@workspace/ui/components/marquee";
+import { Button } from "@workspace/ui/components/button";
+
+import {
+  agencyShowcaseOne,
+  agencyShowcaseTwo,
+} from "@/constants/agency-showcase";
 
 export function HeroSection() {
   return (
     <section
-      id="home"
-      className="px-6 py-12 flex flex-col items-center gap-6 md:gap-12 overflow-hidden"
+      id="hero-section"
+      className="flex flex-col items-center gap-12 py-12"
     >
-      <RevealWrapper
-        initialState={{ opacity: 0, y: "50%" }}
-        finalState={{ opacity: 1, y: "0%" }}
-        duration={1}
-        delay={0}
-        animateOnView={false}
-        className="w-full max-w-3xl"
-      >
-        <h1 className="text-4xl sm:text-5xl font-black text-center scroll-m-20 tracking-tight">
-          Comprehensive <span className="text-primary">Solutions</span> For Your
-          Needs
-        </h1>
-      </RevealWrapper>
+      <div className="space-y-6 px-6">
+        <div className="w-full sm:max-w-xl space-y-4">
+          <h1 className="text-4xl sm:text-5xl font-display font-bold text-center">
+            Comprehensive Solutions For Your Needs
+          </h1>
+          <p className="text-center text-muted-foreground">
+            Lorem ipsum dolor sit amet consectetur adipisicing elit. Veniam
+            illum nobis, id aut reiciendis quaerat laboriosam repudiandae.
+          </p>
+        </div>
 
-      <RevealWrapper
-        initialState={{ opacity: 0, y: "15%" }}
-        finalState={{ opacity: 1, y: "0%" }}
-        duration={1}
-        delay={0.5}
-        animateOnView={false}
-        className="w-full"
-      >
-        <video
-          controls={false}
-          muted
-          autoPlay
-          loop
-          disablePictureInPicture
-          disableRemotePlayback
-          preload="auto"
-          playsInline
-          className="pointer-events-none rounded-2xl md:rounded-4xl object-cover aspect-[3/4.5] sm:aspect-video border border-border shadow-sm min-w-full"
+        <div className="flex justify-center items-center gap-2 ">
+          <Button variant="default" asChild>
+            <Link href="/#service-section" prefetch={false}>
+              Explore now
+            </Link>
+          </Button>
+
+          <Button variant="outline" asChild>
+            <Link href="/contact" prefetch={false}>
+              Contact us
+            </Link>
+          </Button>
+        </div>
+      </div>
+
+      <div className="space-y-4">
+        <Marquee
+          dir="ltr"
+          pauseOnHover={false}
+          pauseOnKeyboard={false}
+          aria-label="agency showcase one"
         >
-          <source
-            src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNWu5P9se6exn8oZU4Atjf3wB1iJXgHq0p2Fl9"
-            type="video/mp4"
-          />
-        </video>
-      </RevealWrapper>
+          <MarqueeContent>
+            {agencyShowcaseOne.map((item) => (
+              <MarqueeItem key={item.title} asChild>
+                <Image
+                  src={item.url}
+                  alt={item.title}
+                  width={320}
+                  height={320}
+                  className="w-80 sm:w-96 h-50 sm:h-64 object-cover rounded-2xl pointer-events-none"
+                />
+              </MarqueeItem>
+            ))}
+          </MarqueeContent>
+        </Marquee>
+
+        <Marquee
+          dir="rtl"
+          pauseOnHover={false}
+          pauseOnKeyboard={false}
+          aria-label="hero showcase two"
+        >
+          <MarqueeContent>
+            {agencyShowcaseTwo.map((item) => (
+              <MarqueeItem key={item.title} asChild>
+                <Image
+                  src={item.url}
+                  alt={item.title}
+                  width={320}
+                  height={320}
+                  className="w-80 sm:w-96 h-50 sm:h-64 object-cover rounded-2xl"
+                />
+              </MarqueeItem>
+            ))}
+          </MarqueeContent>
+        </Marquee>
+      </div>
     </section>
   );
 }

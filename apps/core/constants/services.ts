@@ -1,155 +1,87 @@
+import {
+  CalendarClockIcon,
+  CircleDollarSignIcon,
+  CoinsIcon,
+  LightbulbIcon,
+  LucideIcon,
+  MessageSquareTextIcon,
+  PlaneIcon,
+} from "lucide-react";
+
 type Service = {
   id: string;
   title: string;
   description: string;
+  link: string;
   imageUrl: string;
-  link: {
-    url: string;
-    target: string;
-  };
-  buttons: {
-    primary: {
-      name: string;
-      href: string;
-      target: string;
-    };
-    secondary?: {
-      name: string;
-      href: string;
-      target: string;
-    };
-  };
+  icon: LucideIcon;
 };
 
 const services: Service[] = [
   {
     id: "1",
-    title: "Travel & Bookings",
+    title: "Financial & tax advisory",
     description:
-      "We take the stress out of travel by offering end-to-end booking solutions. Whether you're planning a holiday, a business trip, or a family visit abroad, we handle everything from flight reservations and hotel accommodations to visa assistance and travel insurance. Our personalized itineraries ensure you enjoy a seamless and memorable travel experience tailored to your needs and budget.",
-    imageUrl:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNoxl7Oviw06ayiHzsGNLgkSAWeVB7FMhR9xXn",
-    link: {
-      url: process.env.NEXT_PUBLIC_DOMAIN_TRAVEL!,
-      target: "_self",
-    },
-    buttons: {
-      primary: {
-        name: "Book flight",
-        href: `${process.env.NEXT_PUBLIC_DOMAIN_TRAVEL}/book-flight`,
-        target: "_self",
-      },
-      secondary: {
-        name: "Explore packages",
-        href: `${process.env.NEXT_PUBLIC_DOMAIN_TRAVEL}/#top-destinations`,
-        target: "_self",
-      },
-    },
-  },
-  {
-    id: "2",
-    title: "Education & Visa",
-    description:
-      "We provide expert consultation for students and professionals who aspire to study or work overseas. From helping you choose the right course and university to assisting with application processes, visa documentation, and interview preparation—we guide you every step of the way. For job seekers, we offer career counseling, CV refinement, and connections with trusted international recruitment agencies to help you launch a global career.",
-    imageUrl:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNar82CNjcbDRNwdhsYeLSMWQ3ml0Auy465j8o",
-    link: {
-      url: process.env.NEXT_PUBLIC_DOMAIN_CONSULT!,
-      target: "_self",
-    },
-    buttons: {
-      primary: {
-        name: "Connect to expert",
-        href: `${process.env.NEXT_PUBLIC_DOMAIN_CONSULT}/book-appointment`,
-        target: "_self",
-      },
-      secondary: {
-        name: "Learn more",
-        href: process.env.NEXT_PUBLIC_DOMAIN_CONSULT!,
-        target: "_self",
-      },
-    },
-  },
-  {
-    id: "3",
-    title: "Taxation & Finance",
-    description:
-      "Navigating tax systems can be complicated, but we make it easy. Our tax professionals assist individuals and businesses in filing accurate and timely tax returns, maximizing eligible deductions, and ensuring full compliance with local regulations. Whether you're self-employed, employed, or managing a business, we offer tailored support to simplify your financial obligations and give you peace of mind.",
+      "Navigate complex tax and finance matters with expert guidance.",
     imageUrl:
       "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNpYRz8hSPrBJ5L9bXw2ZNPGMSktHWFURKhz7n",
-    link: {
-      url: process.env.NEXT_PUBLIC_DOMAIN_TAX!,
-      target: "_self",
-    },
-    buttons: {
-      primary: {
-        name: "Get a callback",
-        href: `${process.env.NEXT_PUBLIC_DOMAIN_TAX}/book-expert`,
-        target: "_self",
-      },
-      secondary: {
-        name: "Learn more",
-        href: process.env.NEXT_PUBLIC_DOMAIN_TAX!,
-        target: "_self",
-      },
-    },
+    link: process.env.NEXT_PUBLIC_DOMAIN_TAX!,
+    icon: CircleDollarSignIcon,
   },
+
   {
-    id: "4",
-    title: "Remittance",
+    id: "2",
+    title: "Seamless travel booking service",
     description:
-      "We provide secure, fast, and affordable international money transfer services. Whether you're sending money to family, paying tuition fees abroad, or managing overseas business transactions, our remittance solutions ensure your funds arrive safely and promptly. We partner with reliable financial networks to offer competitive exchange rates and minimal transfer fees.",
+      "Enjoy smooth and hassle-free travel bookings with personalized support.",
     imageUrl:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNDUtGN8bKS34zhdZkA1wNaIfbFTYpsRVrmiXo",
-    link: {
-      url: process.env.NEXT_PUBLIC_DOMAIN_REMIT!,
-      target: "_self",
-    },
-    buttons: {
-      primary: {
-        name: "Learn more",
-        href: process.env.NEXT_PUBLIC_DOMAIN_REMIT!,
-        target: "_self",
-      },
-    },
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNoxl7Oviw06ayiHzsGNLgkSAWeVB7FMhR9xXn",
+    link: process.env.NEXT_PUBLIC_DOMAIN_TRAVEL!,
+    icon: PlaneIcon,
   },
+
   {
-    id: "5",
-    title: "Events",
+    id: "3",
+    title: "Event planning & booking",
     description:
-      "From small private gatherings to large-scale corporate functions, we offer professional event planning and booking services. Our team handles venue selection, logistics, vendor coordination, and on-site management to ensure your event runs smoothly. Whether it’s a wedding, seminar, product launch, or community event—we turn your vision into a flawless reality.",
+      "Navigate complex tax landscapes with professional guidance and support.",
     imageUrl:
       "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNie3PhO53nVFOhsvYN42DwPzCAZWITc0m5rSK",
-    link: {
-      url: process.env.NEXT_PUBLIC_DOMAIN_EVENT!,
-      target: "_self",
-    },
-    buttons: {
-      primary: {
-        name: "Explore now",
-        href: process.env.NEXT_PUBLIC_DOMAIN_EVENT!,
-        target: "_self",
-      },
-    },
+    link: process.env.NEXT_PUBLIC_DOMAIN_EVENT!,
+    icon: CalendarClockIcon,
   },
+
+  {
+    id: "4",
+    title: "Business & career consultancy",
+    description:
+      "Get professional advice and strategic solutions to help you grow.",
+    imageUrl:
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNar82CNjcbDRNwdhsYeLSMWQ3ml0Auy465j8o",
+    link: process.env.NEXT_PUBLIC_DOMAIN_CONSULT!,
+    icon: MessageSquareTextIcon,
+  },
+
+  {
+    id: "5",
+    title: "Secure money transfer",
+    description:
+      "Send and receive funds worldwide with fast, secure, and affordable remittance services.",
+    imageUrl:
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNDUtGN8bKS34zhdZkA1wNaIfbFTYpsRVrmiXo",
+    link: process.env.NEXT_PUBLIC_DOMAIN_REMIT!,
+    icon: CoinsIcon,
+  },
+
   {
     id: "6",
-    title: "IT Solutions",
+    title: "Hardware & software solution",
     description:
-      "In today’s digital world, we help individuals and businesses stay ahead through innovative IT solutions. Our services include website design and development, custom software applications, e-commerce platforms, system maintenance, and tech consultancy. Whether you’re starting a new venture or upgrading your current systems, we provide the tools and expertise to help you succeed online and offline.",
+      "Strengthen your online presence and operations with tech-driven services.",
     imageUrl:
       "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNiStyEQ53nVFOhsvYN42DwPzCAZWITc0m5rSK",
-    link: {
-      url: process.env.NEXT_PUBLIC_DOMAIN_IT!,
-      target: "_self",
-    },
-    buttons: {
-      primary: {
-        name: "Learn more",
-        href: process.env.NEXT_PUBLIC_DOMAIN_IT!,
-        target: "_blank",
-      },
-    },
+    link: process.env.NEXT_PUBLIC_DOMAIN_IT!,
+    icon: LightbulbIcon,
   },
 ];
 

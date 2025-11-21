@@ -64,7 +64,7 @@ export function TestimonialSection() {
                       alt={testimonial.name}
                       className="pointer-events-none"
                     />
-                    <AvatarFallback className="font-semibold text-sm bg-background">
+                    <AvatarFallback className="font-semibold text-sm">
                       {getInitials(testimonial.name)}
                     </AvatarFallback>
                   </Avatar>

@@ -36,7 +36,7 @@ export function Footer() {
               prefetch={false}
               className="hidden lg:block lg:justify-self-end"
             >
-              <div className="size-8 border border-foreground/30 rounded-full flex justify-center items-center">
+              <div className="size-8 border rounded-full flex justify-center items-center">
                 <ArrowUpIcon className="size-5" />
               </div>
             </Link>
@@ -70,7 +70,7 @@ export function Footer() {
                     target="_blank"
                     prefetch={false}
                   >
-                    <item.icon className="size-5" />
+                    <item.icon className="size-4" />
                   </Link>
                 );
               })}

@@ -188,7 +188,11 @@ export function ContactFormSection() {
               )}
             />
 
-            <Button type="submit" className="w-full col-span-1 sm:col-span-2">
+            <Button
+              type="submit"
+              variant="default"
+              className="w-full col-span-1 sm:col-span-2"
+            >
               {isFormSubmitting ? <Spinner /> : "Submit"}
             </Button>
           </form>

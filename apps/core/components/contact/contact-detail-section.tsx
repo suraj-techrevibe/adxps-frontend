@@ -29,7 +29,7 @@ export function ContactDetailSection() {
               key={item.id}
               className="bg-[#FDEBCE] rounded-2xl px-6 py-6 space-y-4"
             >
-              <div className="size-10 border border-foreground/20 rounded-lg flex justify-center items-center">
+              <div className="size-10 border rounded-lg flex justify-center items-center">
                 <item.icon className="size-5" />
               </div>
 

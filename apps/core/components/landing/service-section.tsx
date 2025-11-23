@@ -1,10 +1,17 @@
 import React from "react";
 import Link from "next/link";
-import { ChevronRightIcon } from "lucide-react";
+import Image from "next/image";
 
 import { services } from "@/constants/services";
 
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@workspace/ui/components/accordion";
 import { Badge } from "@workspace/ui/components/badge";
+import { Button } from "@workspace/ui/components/button";
 
 export function ServiceSection() {
   return (
@@ -24,7 +31,7 @@ export function ServiceSection() {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
         {services.map((service) => {
           return (
             <Link key={service.id} href={service.link} prefetch={false}>
@@ -49,7 +56,65 @@ export function ServiceSection() {
             </Link>
           );
         })}
-      </div>
+      </div> */}
+
+      <Accordion type="single" className="w-full" defaultValue="service-1">
+        {services.map((service, index) => {
+          return (
+            <AccordionItem key={service.id} value={service.id}>
+              <AccordionTrigger className="hover:no-underline">
+                <div className="flex flex-row gap-4 sm:gap-12 lg:gap-48 items-start">
+                  <p className="font-display font-bold text-2xl">
+                    {(index + 1).toString().padStart(2, "0")}
+                  </p>
+
+                  <p className="font-display font-bold text-2xl">
+                    {service.title}
+                  </p>
+                </div>
+              </AccordionTrigger>
+
+              <AccordionContent>
+                <div className="flex flex-col lg:flex-row items-start gap-6 pl-11 sm:pl-20 lg:pl-56">
+                  <Image
+                    src={service.imageUrl}
+                    alt={service.title}
+                    width={360}
+                    height={240}
+                    className="rounded-2xl object-cover"
+                  />
+
+                  <div className="space-y-4">
+                    <p className="text-muted-foreground">
+                      {service.description}
+                    </p>
+
+                    <div className="flex gap-2 items-center flex-wrap">
+                      <Link
+                        href={service.buttons.primary.link}
+                        prefetch={false}
+                      >
+                        <Button>{service.buttons.primary.name}</Button>
+                      </Link>
+
+                      {service.buttons.secondary && (
+                        <Link
+                          href={service.buttons.secondary.link}
+                          prefetch={false}
+                        >
+                          <Button variant="outline">
+                            {service.buttons.secondary.name}
+                          </Button>
+                        </Link>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </AccordionContent>
+            </AccordionItem>
+          );
+        })}
+      </Accordion>
     </section>
   );
 }

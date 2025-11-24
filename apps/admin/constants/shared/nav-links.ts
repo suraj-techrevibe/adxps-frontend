@@ -2,6 +2,7 @@ import {
   CalendarCogIcon,
   CoinsIcon,
   LayoutGridIcon,
+  MessageSquareQuoteIcon,
   PlaneIcon,
   TicketsIcon,
   UsersIcon,
@@ -38,6 +39,12 @@ const navLinks = [
     title: "Event Booking",
     url: "/event-bookings",
     icon: TicketsIcon,
+    roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+  },
+  {
+    title: "Testimonial",
+    url: "/testimonials",
+    icon: MessageSquareQuoteIcon,
     roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
   },
   {

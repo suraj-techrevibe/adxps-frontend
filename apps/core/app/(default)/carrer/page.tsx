@@ -22,7 +22,7 @@ export default function CarrerPage() {
         <div className="max-w-2xl mx-auto space-y-6">
           <div className="flex flex-col gap-2 items-center text-center">
             <RevealWrapper>
-              <Badge variant="outline">We're hiring!</Badge>
+              <Badge variant="outline">We&apos;re hiring!</Badge>
             </RevealWrapper>
 
             <RevealWrapper>

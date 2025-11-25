@@ -13,8 +13,8 @@ export function CarrerCta() {
             Want to work with us?
           </h3>
           <p className="text-sm sm:text-base text-muted-foreground">
-            Join our passionate team and be part of a company that's making a
-            real difference in connecting communities across Australia.
+            Join our passionate team and be part of a company that&apos;s making
+            a real difference in connecting communities across Australia.
           </p>
         </div>
 

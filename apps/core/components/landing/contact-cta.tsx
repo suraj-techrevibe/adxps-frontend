@@ -20,7 +20,7 @@ export function ContactCta() {
 
         <Link href="/contact" prefetch={false}>
           <Button size="lg" className="cursor-pointer">
-            Let's talk
+            Let&apos;s talk
           </Button>
         </Link>
       </RevealWrapper>

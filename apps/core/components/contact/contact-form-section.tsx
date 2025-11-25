@@ -26,10 +26,11 @@ import { Button } from "@workspace/ui/components/button";
 import { Spinner } from "@workspace/ui/components/spinner";
 import { Textarea } from "@workspace/ui/components/textarea";
 import { PhoneInput } from "@workspace/ui/components/phone-input";
+import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 
 import { contactPurposes } from "@/constants/contact-purposes";
-import { contactFormSchema, ContactFormValues } from "@/schemas/contact-schema";
 import { useSubmitInquiryMutation } from "@/store/api/inquiry-api";
+import { contactFormSchema, ContactFormValues } from "@/schemas/contact-schema";
 
 export function ContactFormSection() {
   const [submitInquiry, { isLoading: isFormSubmitting }] =
@@ -64,17 +65,23 @@ export function ContactFormSection() {
       className="px-6 py-12 max-w-[80rem] mx-auto space-y-12"
     >
       <div className="max-w-2xl mx-auto flex flex-col gap-2 items-center text-center">
-        <Badge variant="outline">Got any questions?</Badge>
+        <RevealWrapper>
+          <Badge variant="outline">Got any questions?</Badge>
+        </RevealWrapper>
 
-        <h3 className="font-display text-3xl font-bold">Send Message</h3>
+        <RevealWrapper>
+          <h3 className="font-display text-3xl font-bold">Send Message</h3>
+        </RevealWrapper>
 
-        <p className="text-base text-muted-foreground">
-          Use the form below to share your question or concern, and our support
-          team will assist you with accurate, timely information.
-        </p>
+        <RevealWrapper>
+          <p className="text-base text-muted-foreground">
+            Use the form below to share your question or concern, and our
+            support team will assist you with accurate, timely information.
+          </p>
+        </RevealWrapper>
       </div>
 
-      <div className="max-w-2xl mx-auto">
+      <RevealWrapper className="max-w-2xl mx-auto">
         <Form {...form}>
           <form
             className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full items-start"
@@ -197,7 +204,7 @@ export function ContactFormSection() {
             </Button>
           </form>
         </Form>
-      </div>
+      </RevealWrapper>
     </section>
   );
 }

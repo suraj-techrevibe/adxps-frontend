@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 
 import { Badge } from "@workspace/ui/components/badge";
+import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 
 import { contactChannels } from "@/constants/contact-channels";
 
@@ -12,20 +13,26 @@ export function ContactDetailSection() {
       className="px-6 py-12 max-w-[80rem] mx-auto space-y-12"
     >
       <div className="max-w-2xl mx-auto flex flex-col gap-2 items-center text-center">
-        <Badge variant="outline">Need help?</Badge>
+        <RevealWrapper>
+          <Badge variant="outline">Need help?</Badge>
+        </RevealWrapper>
 
-        <h3 className="font-display text-3xl font-bold">Contact us</h3>
+        <RevealWrapper>
+          <h3 className="font-display text-3xl font-bold">Contact us</h3>
+        </RevealWrapper>
 
-        <p className="text-base text-muted-foreground">
-          Have a question about our services or need assistance? Our team is
-          always ready to guide you and provide the support you need.
-        </p>
+        <RevealWrapper>
+          <p className="text-base text-muted-foreground">
+            Have a question about our services or need assistance? Our team is
+            always ready to guide you and provide the support you need.
+          </p>
+        </RevealWrapper>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {contactChannels.map((item) => {
           return (
-            <div
+            <RevealWrapper
               key={item.id}
               className="bg-[#FDEBCE] rounded-2xl px-6 py-6 space-y-4"
             >
@@ -45,7 +52,7 @@ export function ContactDetailSection() {
               <Link href={item.link.href} prefetch={false} target="_blank">
                 <p className="underline text-sm">{item.link.title}</p>
               </Link>
-            </div>
+            </RevealWrapper>
           );
         })}
       </div>

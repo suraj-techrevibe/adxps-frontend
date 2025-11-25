@@ -8,15 +8,9 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@workspace/ui/components/avatar";
-import {
-  Carousel,
-  CarouselContent,
-  CarouselItem,
-  CarouselNext,
-  CarouselPrevious,
-} from "@workspace/ui/components/carousel";
 import { Badge } from "@workspace/ui/components/badge";
 import { Skeleton } from "@workspace/ui/components/skeleton";
+import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 
 import { cn } from "@workspace/ui/lib/utils";
 import { Testimonial } from "@workspace/types/testimonial";
@@ -36,14 +30,20 @@ export function TestimonialSection() {
       className="px-6 py-12 max-w-[80rem] mx-auto space-y-12"
     >
       <div className="max-w-2xl mx-auto flex flex-col gap-2 items-center text-center">
-        <Badge variant="outline">What people say?</Badge>
+        <RevealWrapper>
+          <Badge variant="outline">What people say?</Badge>
+        </RevealWrapper>
 
-        <h3 className="font-display text-3xl font-bold">Our Testimonials</h3>
+        <RevealWrapper>
+          <h3 className="font-display text-3xl font-bold">Our Testimonials</h3>
+        </RevealWrapper>
 
-        <p className="text-base text-muted-foreground">
-          Discover how we&apos;ve helped clients in travel, career, finance, and
-          digital services thrive and reach goals.
-        </p>
+        <RevealWrapper>
+          <p className="text-base text-muted-foreground">
+            Discover how we&apos;ve helped clients in travel, career, finance,
+            and digital services thrive and reach goals.
+          </p>
+        </RevealWrapper>
       </div>
 
       {isLoading ? (
@@ -59,7 +59,7 @@ export function TestimonialSection() {
 
 function LoadingState() {
   return (
-    <div className="w-full">
+    <RevealWrapper className="w-full">
       <div className="flex flex-col gap-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {Array.from({ length: 3 }).map((_, index) => {
@@ -67,7 +67,7 @@ function LoadingState() {
               <Skeleton
                 key={index}
                 className={cn(
-                  "w-full h-[260px] rounded-xl",
+                  "w-full h-60 rounded-xl",
                   index === 2 && "hidden lg:block",
                   index === 1 && "hidden sm:block"
                 )}
@@ -76,18 +76,18 @@ function LoadingState() {
           })}
         </div>
 
-        <div className="flex gap-4 justify-center">
+        {/* <div className="flex gap-4 justify-center">
           <Skeleton className="size-8" />
           <Skeleton className="size-8" />
-        </div>
+        </div> */}
       </div>
-    </div>
+    </RevealWrapper>
   );
 }
 
 function ErrorState() {
   return (
-    <div className="flex flex-col gap-2 items-center justify-center py-8">
+    <RevealWrapper className="flex flex-col gap-2 items-center justify-center py-8">
       <CloudAlertIcon className="size-10" />
 
       <div className="text-center">
@@ -97,14 +97,14 @@ function ErrorState() {
           later!
         </p>
       </div>
-    </div>
+    </RevealWrapper>
   );
 }
 
 function SuccessState({ testimonials }: { testimonials: Testimonial[] }) {
   if (testimonials.length === 0) {
     return (
-      <div className="flex flex-col gap-2 items-center justify-center py-8">
+      <RevealWrapper className="flex flex-col gap-2 items-center justify-center py-8">
         <MessageSquareXIcon className="size-10" />
 
         <div className="text-center">
@@ -114,14 +114,14 @@ function SuccessState({ testimonials }: { testimonials: Testimonial[] }) {
             soon!
           </p>
         </div>
-      </div>
+      </RevealWrapper>
     );
   }
 
   return (
     <div className="columns-xs gap-x-4">
       {testimonials.map((testimonial) => (
-        <div key={testimonial.id} className="mb-4">
+        <RevealWrapper key={testimonial.id} className="mb-4">
           <div className="px-6 py-6 bg-background text-card-foreground shadow-sm border rounded-xl space-y-4">
             <div className="flex items-center gap-0.5">
               {Array.from({ length: 5 }).map((_, index) => (
@@ -155,7 +155,7 @@ function SuccessState({ testimonials }: { testimonials: Testimonial[] }) {
               </div>
             </div>
           </div>
-        </div>
+        </RevealWrapper>
       ))}
     </div>
   );

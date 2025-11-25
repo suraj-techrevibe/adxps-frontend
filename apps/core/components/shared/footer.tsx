@@ -4,7 +4,9 @@ import Image from "next/image";
 import { ArrowUpIcon } from "lucide-react";
 
 import { socialLinks } from "@/constants/social-links";
+
 import { Separator } from "@workspace/ui/components/separator";
+import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 
 export function Footer() {
   return (
@@ -78,24 +80,26 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="relative">
-          <Image
-            src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNCrMUJRI9MmkE7pJoV0dWzayZvCGhKLsUtDbP"
-            alt="footer-text-1"
-            width={640}
-            height={100}
-            className="w-full h-auto hidden sm:block pointer-events-none"
-          />
-          <Image
-            src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNO9q6ACfPUiyQshlYE3x7GCIaRM9nwJcVLkBD"
-            alt="footer-text-2"
-            width={640}
-            height={100}
-            className="w-full h-auto block sm:hidden pointer-events-none"
-          />
+        <RevealWrapper>
+          <div className="relative">
+            <Image
+              src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNCrMUJRI9MmkE7pJoV0dWzayZvCGhKLsUtDbP"
+              alt="footer-text-1"
+              width={640}
+              height={100}
+              className="w-full h-auto hidden sm:block pointer-events-none"
+            />
+            <Image
+              src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNO9q6ACfPUiyQshlYE3x7GCIaRM9nwJcVLkBD"
+              alt="footer-text-2"
+              width={640}
+              height={100}
+              className="w-full h-auto block sm:hidden pointer-events-none"
+            />
 
-          <div className="pointer-events-none absolute bottom-0 left-0 w-full h-full bg-gradient-to-t from-background/85 to-transparent" />
-        </div>
+            <div className="pointer-events-none absolute bottom-0 left-0 w-full h-full bg-gradient-to-t from-background/85 to-transparent" />
+          </div>
+        </RevealWrapper>
       </div>
     </footer>
   );

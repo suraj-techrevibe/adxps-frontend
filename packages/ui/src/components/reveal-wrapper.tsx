@@ -18,7 +18,7 @@ type RevealWrapperProps = {
 };
 
 export function RevealWrapper({
-  duration = 1,
+  duration = 0.75,
   delay = 0.25,
   initialState = { opacity: 0, y: 12 },
   finalState = { opacity: 1, y: 0 },

@@ -1,16 +1,17 @@
 import React from "react";
+import Link from "next/link";
 
-import { Badge } from "@workspace/ui/components/badge";
-import { departments } from "@/constants/departments";
-import { Separator } from "@workspace/ui/components/separator";
 import {
   Avatar,
   AvatarFallback,
   AvatarImage,
 } from "@workspace/ui/components/avatar";
-import { getInitials } from "@workspace/utils/get-initials";
-import Link from "next/link";
+import { Badge } from "@workspace/ui/components/badge";
 import { Icons } from "@workspace/ui/components/icons";
+import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
+
+import { departments } from "@/constants/departments";
+import { getInitials } from "@workspace/utils/get-initials";
 
 export function TeamMembersSection() {
   return (
@@ -19,20 +20,26 @@ export function TeamMembersSection() {
       className="px-6 py-12 max-w-[80rem] mx-auto space-y-12"
     >
       <div className="max-w-2xl mx-auto flex flex-col gap-2 items-center text-center">
-        <Badge variant="outline">Who supports you?</Badge>
+        <RevealWrapper>
+          <Badge variant="outline">Who supports you?</Badge>
+        </RevealWrapper>
 
-        <h3 className="font-display text-3xl font-bold">ADXPS Team</h3>
+        <RevealWrapper>
+          <h3 className="font-display text-3xl font-bold">ADXPS Team</h3>
+        </RevealWrapper>
 
-        <p className="text-base text-muted-foreground">
-          Explore the full roster of our team from customer support to
-          specialized service experts and learn who&apos;s ready to help you.
-        </p>
+        <RevealWrapper>
+          <p className="text-base text-muted-foreground">
+            Explore the full roster of our team from customer support to
+            specialized service experts and learn who&apos;s ready to help you.
+          </p>
+        </RevealWrapper>
       </div>
 
       <div className="space-y-12">
         {departments.map((department) => {
           return (
-            <div
+            <RevealWrapper
               key={department.name}
               className="flex flex-col gap-6 items-center"
             >
@@ -100,7 +107,7 @@ export function TeamMembersSection() {
                   );
                 })}
               </div>
-            </div>
+            </RevealWrapper>
           );
         })}
       </div>

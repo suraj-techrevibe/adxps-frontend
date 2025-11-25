@@ -69,7 +69,7 @@ export function HotFlightDealSection() {
                   <Skeleton
                     key={index}
                     className={cn(
-                      "w-full h-[260px] bg-zinc-200 rounded-xl",
+                      "w-full h-[260px] rounded-xl",
                       index === 2 && "hidden lg:block",
                       index === 1 && "hidden sm:block"
                     )}
@@ -79,8 +79,8 @@ export function HotFlightDealSection() {
             </div>
 
             <div className="flex gap-4 justify-center">
-              <Skeleton className="size-8 bg-zinc-200" />
-              <Skeleton className="size-8 bg-zinc-200" />
+              <Skeleton className="size-8" />
+              <Skeleton className="size-8" />
             </div>
           </div>
         </RevealWrapper>

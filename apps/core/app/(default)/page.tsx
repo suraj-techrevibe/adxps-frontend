@@ -1,5 +1,6 @@
 import React from "react";
 
+import { ContactCta } from "@/components/landing/contact-cta";
 import { HeroSection } from "@/components/landing/hero-section";
 import { AboutSection } from "@/components/landing/about-section";
 import { ServiceSection } from "@/components/landing/service-section";
@@ -14,6 +15,7 @@ export default function LandingPage() {
       <AboutSection />
       <TrustedPartnerSection />
       <TestimonialSection />
+      <ContactCta />
     </main>
   );
 }

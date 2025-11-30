@@ -17,11 +17,18 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
   FormMessage,
 } from "@workspace/ui/components/form";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@workspace/ui/components/card";
 import {
   Command,
   CommandEmpty,
@@ -86,13 +93,14 @@ export function TestimonialEditForm() {
       rating: 0,
       user: {
         name: "",
-        role: "",
+        tagline: "",
         avatar: {
           files: [],
           asset: undefined,
         },
       },
       siteScopes: [],
+      order: "",
     },
   });
 
@@ -129,10 +137,11 @@ export function TestimonialEditForm() {
         rating: formValues.rating,
         user: {
           name: formValues.user.name,
-          role: formValues.user.role,
+          tagline: formValues.user.tagline,
           avatar: formValues.user.avatar.asset ?? "",
         },
         siteScopes: formValues.siteScopes,
+        order: parseInt(formValues.order),
       };
 
       await updateTestimonial({
@@ -153,13 +162,14 @@ export function TestimonialEditForm() {
         quote: testimonialInfo.quote,
         user: {
           name: testimonialInfo.user.name,
-          role: testimonialInfo.user.role,
+          tagline: testimonialInfo.user.tagline,
           avatar: {
             files: [],
             asset: testimonialInfo.user.avatar,
           },
         },
         siteScopes: testimonialInfo.siteScopes,
+        order: testimonialInfo.order.toString(),
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -226,146 +236,169 @@ export function TestimonialEditForm() {
               <FormControl>
                 <Textarea placeholder="Enter quote" {...field} />
               </FormControl>
+              <FormDescription>
+                A short statement or feedback shared by the user.
+              </FormDescription>
               <FormMessage />
             </FormItem>
           )}
         />
 
-        <FormField
-          control={form.control}
-          name="user.name"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Name</FormLabel>
-              <FormControl>
-                <Input placeholder="Enter name" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        <Card className="col-span-1 sm:col-span-2 py-4 gap-2 shadow-xs">
+          <CardHeader className="px-4">
+            <CardTitle>User details</CardTitle>
+          </CardHeader>
+          <CardContent className="px-4 grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+            <FormField
+              control={form.control}
+              name="user.name"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Name</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Enter name" {...field} />
+                  </FormControl>
+                  <FormDescription>
+                    The full name of the person giving the testimonial.
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-        <FormField
-          control={form.control}
-          name="user.role"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Role</FormLabel>
-              <FormControl>
-                <Input placeholder="Enter role" {...field} />
-              </FormControl>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+            <FormField
+              control={form.control}
+              name="user.tagline"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Tagline</FormLabel>
+                  <FormControl>
+                    <Input placeholder="Enter tagline" {...field} />
+                  </FormControl>
+                  <FormDescription>
+                    A brief line describing the person, such as their role,
+                    location, or affiliation.
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
 
-        <FormField
-          control={form.control}
-          name="user.avatar.files"
-          render={({ field }) => (
-            <FormItem className="col-span-1 sm:col-span-2">
-              <FormLabel>Avatar</FormLabel>
-              <FormControl>
-                <FileUpload
-                  maxFiles={1}
-                  multiple={false}
-                  maxSize={0.05 * 1024 * 1024}
-                  accept="image/png, image/jpg, image/jpeg"
-                  className="w-full"
-                  value={field.value}
-                  onValueChange={field.onChange}
-                  onUpload={handleUploadCover}
-                  onFileReject={onFileReject}
-                  disabled={
-                    isCoverUploading || !!form.watch("user.avatar.asset")
-                  }
-                >
-                  <FileUploadDropzone>
-                    <div className="flex flex-col items-center gap-1 text-center">
-                      <div className="flex items-center justify-center rounded-full border p-2.5">
-                        <UploadIcon className="size-6 text-muted-foreground" />
-                      </div>
-                      <p className="font-medium text-sm">
-                        Drag & drop files here
-                      </p>
-                      <p className="text-muted-foreground text-xs">
-                        Or click to browse (max 1 files, up to 50KB each)
-                      </p>
-                    </div>
-                    <FileUploadTrigger asChild>
-                      <Button
-                        variant="outline"
-                        size="sm"
-                        className="mt-2 w-fit"
-                      >
-                        Browse files
-                      </Button>
-                    </FileUploadTrigger>
-                  </FileUploadDropzone>
-
-                  <FileUploadList>
-                    {field.value.map((file, index) => (
-                      <FileUploadItem key={index} value={file}>
-                        <FileUploadItemPreview />
-                        <FileUploadItemMetadata />
-                        <FileUploadItemDelete asChild>
-                          <Button
-                            type="button"
-                            variant="ghost"
-                            size="icon"
-                            className="size-7"
-                            onClick={() =>
-                              field.onChange(
-                                field.value.filter((_item, i) => i !== index)
-                              )
-                            }
-                            disabled={isCoverUploading}
-                          >
-                            {isCoverUploading ? <Spinner /> : <XIcon />}
-                          </Button>
-                        </FileUploadItemDelete>
-                      </FileUploadItem>
-                    ))}
-                  </FileUploadList>
-                </FileUpload>
-              </FormControl>
-
-              {form.watch("user.avatar.asset") && (
-                <div className="flex flex-col gap-2">
-                  <div className="relative flex items-center justify-between gap-2.5 rounded-md border p-3">
-                    <Image
-                      src={form.watch("user.avatar.asset") ?? ""}
-                      alt="cover"
-                      width={100}
-                      height={100}
-                      unoptimized={true}
-                      className="size-10 rounded border object-cover"
-                    />
-
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="icon"
-                      className="size-7"
-                      onClick={() =>
-                        form.setValue("user.avatar.asset", undefined)
+            <FormField
+              control={form.control}
+              name="user.avatar.files"
+              render={({ field }) => (
+                <FormItem className="col-span-1 sm:col-span-2">
+                  <FormLabel>Avatar</FormLabel>
+                  <FormControl>
+                    <FileUpload
+                      maxFiles={1}
+                      multiple={false}
+                      maxSize={0.05 * 1024 * 1024}
+                      accept="image/png, image/jpg, image/jpeg"
+                      className="w-full"
+                      value={field.value}
+                      onValueChange={field.onChange}
+                      onUpload={handleUploadCover}
+                      onFileReject={onFileReject}
+                      disabled={
+                        isCoverUploading || !!form.watch("user.avatar.asset")
                       }
                     >
-                      <XIcon />
-                    </Button>
-                  </div>
-                </div>
+                      <FileUploadDropzone>
+                        <div className="flex flex-col items-center gap-1 text-center">
+                          <div className="flex items-center justify-center rounded-full border p-2.5">
+                            <UploadIcon className="size-6 text-muted-foreground" />
+                          </div>
+                          <p className="font-medium text-sm">
+                            Drag & drop files here
+                          </p>
+                          <p className="text-muted-foreground text-xs">
+                            Or click to browse (max 1 files, up to 50KB each)
+                          </p>
+                        </div>
+                        <FileUploadTrigger asChild>
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            className="mt-2 w-fit"
+                          >
+                            Browse files
+                          </Button>
+                        </FileUploadTrigger>
+                      </FileUploadDropzone>
+
+                      <FileUploadList>
+                        {field.value.map((file, index) => (
+                          <FileUploadItem key={index} value={file}>
+                            <FileUploadItemPreview />
+                            <FileUploadItemMetadata />
+                            <FileUploadItemDelete asChild>
+                              <Button
+                                type="button"
+                                variant="ghost"
+                                size="icon"
+                                className="size-7"
+                                onClick={() =>
+                                  field.onChange(
+                                    field.value.filter(
+                                      (_item, i) => i !== index
+                                    )
+                                  )
+                                }
+                                disabled={isCoverUploading}
+                              >
+                                {isCoverUploading ? <Spinner /> : <XIcon />}
+                              </Button>
+                            </FileUploadItemDelete>
+                          </FileUploadItem>
+                        ))}
+                      </FileUploadList>
+                    </FileUpload>
+                  </FormControl>
+
+                  {form.watch("user.avatar.asset") && (
+                    <div className="flex flex-col gap-2">
+                      <div className="relative flex items-center justify-between gap-2.5 rounded-md border p-3">
+                        <Image
+                          src={form.watch("user.avatar.asset") ?? ""}
+                          alt="cover"
+                          width={100}
+                          height={100}
+                          unoptimized={true}
+                          className="size-10 rounded border object-cover"
+                        />
+
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          className="size-7"
+                          onClick={() =>
+                            form.setValue("user.avatar.asset", undefined)
+                          }
+                        >
+                          <XIcon />
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+                  <FormDescription>
+                    Upload a profile photo to visually identify the person
+                    giving the testimonial.
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
               )}
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+            />
+          </CardContent>
+        </Card>
 
         <FormField
           control={form.control}
           name="siteScopes"
           render={({ field }) => (
-            <FormItem className="flex flex-col col-span-1 sm:col-span-2">
+            <FormItem className="flex flex-col">
               <FormLabel>Site scopes</FormLabel>
               <Popover>
                 <PopoverTrigger asChild>
@@ -433,6 +466,28 @@ export function TestimonialEditForm() {
                   </Command>
                 </PopoverContent>
               </Popover>
+              <FormDescription>
+                The specific sites where this testimonial should be displayed.
+                Use this to control visibility across sites.
+              </FormDescription>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="order"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Order</FormLabel>
+              <FormControl>
+                <Input type="number" placeholder="Enter order" {...field} />
+              </FormControl>
+              <FormDescription>
+                A number that determines this testimonial&apos;s position when
+                displayed. Lower numbers appear first.
+              </FormDescription>
               <FormMessage />
             </FormItem>
           )}
@@ -447,7 +502,7 @@ export function TestimonialEditForm() {
             {isFormSubmitting ? (
               <Loader2Icon className="size-5 animate-spin" />
             ) : (
-              "Submit"
+              "Update"
             )}
           </Button>
         </div>

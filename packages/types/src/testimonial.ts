@@ -10,11 +10,12 @@ export type Testimonial = {
   rating: number;
   user: {
     name: string;
-    role: string;
+    tagline: string;
     avatar: string;
   };
   siteScopes: string[];
   status: TestimonialStatusEnum;
+  order: number;
   createdAt: string;
   updatedAt: string;
 };
@@ -24,10 +25,11 @@ export type TestimonialCreatePayload = {
   rating: number;
   user: {
     name: string;
-    role: string;
+    tagline: string;
     avatar: string;
   };
   siteScopes: string[];
+  order: number;
 };
 
 export type TestimonialUpdatePayload = {

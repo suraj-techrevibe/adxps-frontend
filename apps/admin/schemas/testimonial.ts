@@ -24,7 +24,7 @@ const testimonialFormSchema = z.object({
     name: z.string().nonempty({
       error: "Please enter name of the user.",
     }),
-    role: z.string().nonempty({
+    tagline: z.string().nonempty({
       error: "Plase enter role of the user.",
     }),
     avatar: z
@@ -44,6 +44,7 @@ const testimonialFormSchema = z.object({
   siteScopes: z.array(z.string()).min(1, {
     error: "Please select at least one option.",
   }),
+  order: z.string(),
 });
 
 type TestimonialFormValues = z.infer<typeof testimonialFormSchema>;

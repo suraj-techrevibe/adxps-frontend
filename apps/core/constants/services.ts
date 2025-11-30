@@ -30,30 +30,6 @@ type Service = {
 const services: Service[] = [
   {
     id: "service-1",
-    // title: "Financial & tax advisory",
-    // description:
-    //   "Navigate complex tax and finance matters with expert guidance.",
-    title: "Taxation & Finance",
-    description:
-      "Navigating tax systems can be complicated, but we make it easy. Our tax professionals assist individuals and businesses in filing accurate and timely tax returns, maximizing eligible deductions, and ensuring full compliance with local regulations.",
-    imageUrl:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNpYRz8hSPrBJ5L9bXw2ZNPGMSktHWFURKhz7n",
-    link: process.env.NEXT_PUBLIC_DOMAIN_TAX!,
-    icon: CircleDollarSignIcon,
-    buttons: {
-      primary: {
-        name: "Get a callback",
-        link: `${process.env.NEXT_PUBLIC_DOMAIN_TAX}/book-expert`,
-      },
-      secondary: {
-        name: "Learn more",
-        link: process.env.NEXT_PUBLIC_DOMAIN_TAX!,
-      },
-    },
-  },
-
-  {
-    id: "service-2",
     // title: "Seamless travel booking service",
     // description:
     //   "Enjoy smooth and hassle-free travel bookings with personalized support.",
@@ -77,27 +53,7 @@ const services: Service[] = [
   },
 
   {
-    id: "service-3",
-    // title: "Event planning & booking",
-    // description:
-    //   "Navigate complex tax landscapes with professional guidance and support.",
-    title: "Events",
-    description:
-      "From small private gatherings to large-scale corporate functions, we offer professional event planning and booking services. Our team handles venue selection, logistics, vendor coordination, and on-site management to ensure your event runs smoothly.",
-    imageUrl:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNie3PhO53nVFOhsvYN42DwPzCAZWITc0m5rSK",
-    link: process.env.NEXT_PUBLIC_DOMAIN_EVENT!,
-    icon: CalendarClockIcon,
-    buttons: {
-      primary: {
-        name: "Explore now",
-        link: process.env.NEXT_PUBLIC_DOMAIN_EVENT!,
-      },
-    },
-  },
-
-  {
-    id: "service-4",
+    id: "service-2",
     // title: "Business & career consultancy",
     // description:
     //   "Get professional advice and strategic solutions to help you grow.",
@@ -121,7 +77,31 @@ const services: Service[] = [
   },
 
   {
-    id: "service-5",
+    id: "service-3",
+    // title: "Financial & tax advisory",
+    // description:
+    //   "Navigate complex tax and finance matters with expert guidance.",
+    title: "Taxation & Finance",
+    description:
+      "Navigating tax systems can be complicated, but we make it easy. Our tax professionals assist individuals and businesses in filing accurate and timely tax returns, maximizing eligible deductions, and ensuring full compliance with local regulations.",
+    imageUrl:
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNpYRz8hSPrBJ5L9bXw2ZNPGMSktHWFURKhz7n",
+    link: process.env.NEXT_PUBLIC_DOMAIN_TAX!,
+    icon: CircleDollarSignIcon,
+    buttons: {
+      primary: {
+        name: "Get a callback",
+        link: `${process.env.NEXT_PUBLIC_DOMAIN_TAX}/book-expert`,
+      },
+      secondary: {
+        name: "Learn more",
+        link: process.env.NEXT_PUBLIC_DOMAIN_TAX!,
+      },
+    },
+  },
+
+  {
+    id: "service-4",
     // title: "Secure money transfer",
     // description:
     //   "Send and receive funds worldwide with fast, secure, and affordable remittance services.",
@@ -136,6 +116,26 @@ const services: Service[] = [
       primary: {
         name: "Learn more",
         link: process.env.NEXT_PUBLIC_DOMAIN_REMIT!,
+      },
+    },
+  },
+
+  {
+    id: "service-5",
+    // title: "Event planning & booking",
+    // description:
+    //   "Navigate complex tax landscapes with professional guidance and support.",
+    title: "Events",
+    description:
+      "From small private gatherings to large-scale corporate functions, we offer professional event planning and booking services. Our team handles venue selection, logistics, vendor coordination, and on-site management to ensure your event runs smoothly.",
+    imageUrl:
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNie3PhO53nVFOhsvYN42DwPzCAZWITc0m5rSK",
+    link: process.env.NEXT_PUBLIC_DOMAIN_EVENT!,
+    icon: CalendarClockIcon,
+    buttons: {
+      primary: {
+        name: "Explore now",
+        link: process.env.NEXT_PUBLIC_DOMAIN_EVENT!,
       },
     },
   },

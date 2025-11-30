@@ -140,7 +140,7 @@ function SuccessState({ testimonials }: { testimonials: Testimonial[] }) {
                 <AvatarImage
                   src={testimonial.user.avatar}
                   alt={testimonial.user.name}
-                  className="pointer-events-none"
+                  className="pointer-events-none object-cover"
                 />
                 <AvatarFallback className="font-semibold text-sm">
                   {getInitials(testimonial.user.name)}

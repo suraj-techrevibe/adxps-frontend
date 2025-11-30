@@ -14,10 +14,10 @@ import {
   EventScheduleOccurence,
   EventVenue,
 } from "@workspace/types/event";
-import { formatString } from "@workspace/utils/format-string";
-import { eventColumnHeaderrMaps } from "@/constants/event/event-column-headers";
-import { eventStatuses } from "@/constants/event/event-statuses";
 import { cn } from "@workspace/ui/lib/utils";
+import { formatString } from "@workspace/utils/format-string";
+import { eventStatuses } from "@/constants/event/event-statuses";
+import { eventColumnHeaderrMaps } from "@/constants/event/event-column-headers";
 
 const columnHelper = createColumnHelper<EventInfo>();
 

@@ -22,7 +22,9 @@ export function TestimonialSection() {
     data: testimonialResult,
     isLoading,
     isSuccess,
-  } = useGetPublicTestimonialsQuery("limit=6&page=1&siteScopes=adxps.com.au");
+  } = useGetPublicTestimonialsQuery(
+    "limit=6&page=1&siteScopes=adxps.com.au&sortBy=order:asc"
+  );
 
   return (
     <section
@@ -150,7 +152,7 @@ function SuccessState({ testimonials }: { testimonials: Testimonial[] }) {
               <div>
                 <p className="text-sm font-semibold">{testimonial.user.name}</p>
                 <p className="text-sm text-muted-foreground">
-                  {testimonial.user.role}
+                  {testimonial.user.tagline}
                 </p>
               </div>
             </div>

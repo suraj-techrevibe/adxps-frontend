@@ -1,5 +1,6 @@
 "use client";
 
+import { StarIcon } from "lucide-react";
 import { createColumnHelper } from "@tanstack/react-table";
 
 import { Badge } from "@workspace/ui/components/badge";
@@ -56,12 +57,60 @@ export const testimonialTableColumns = [
     ),
     cell: (info) => {
       return (
+        <div className="flex items-center gap-0.5 w-auto sm:w-40">
+          {Array.from({ length: 5 }).map((_, index) => (
+            <StarIcon
+              key={index}
+              fill={index < info.getValue() ? "#2a2662" : "none"}
+              className="size-4"
+            />
+          ))}
+        </div>
+      );
+    },
+    enableSorting: false,
+    enableHiding: true,
+  }),
+
+  columnHelper.accessor("siteScopes", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={testimonialColumnHeaderrMaps}
+      />
+    ),
+    cell: (info) => {
+      return (
+        <div className="flex gap-1 flex-wrap">
+          {info.getValue<string[]>().map((site) => {
+            return (
+              <Badge key={site} variant="outline">
+                {site}
+              </Badge>
+            );
+          })}
+        </div>
+      );
+    },
+    enableSorting: false,
+    enableHiding: true,
+  }),
+
+  columnHelper.accessor("order", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={testimonialColumnHeaderrMaps}
+      />
+    ),
+    cell: (info) => {
+      return (
         <div className="w-auto sm:w-28">
           <p>{info.getValue()}</p>
         </div>
       );
     },
-    enableSorting: false,
+    enableSorting: true,
     enableHiding: true,
   }),
 

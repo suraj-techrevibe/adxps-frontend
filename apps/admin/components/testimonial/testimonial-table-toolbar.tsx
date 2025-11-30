@@ -5,6 +5,7 @@ import { Table } from "@tanstack/react-table";
 import { DataTableViewOptions } from "@/components/shared/data-table-view-options";
 import { DataTableFacetedFilter } from "@/components/shared/data-table-faceted-filter";
 
+import { siteScopes } from "@/constants/shared/site-scopes";
 import { testimonialStatuses } from "@/constants/testimonial/testimonial-statuses";
 import { travelFlightDealColumnHeaderrMaps } from "@/constants/travel/travel-flight-deal-column-headers";
 
@@ -23,6 +24,14 @@ export function TestimonialTableToolbar<TData>({
             column={table.getColumn("status")}
             title="Status"
             options={testimonialStatuses}
+          />
+        )}
+
+        {table.getColumn("siteScopes") && (
+          <DataTableFacetedFilter
+            column={table.getColumn("siteScopes")}
+            title="Site Scopes"
+            options={siteScopes}
           />
         )}
       </div>

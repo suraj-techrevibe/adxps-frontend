@@ -5,6 +5,7 @@ const testimonialColumnHeaders = {
   user: "User",
   siteScopes: "Site Scopes",
   status: "Status",
+  order: "Order",
   createdAt: "Created At",
   updatedAt: "Last Updated",
 };

@@ -10,11 +10,11 @@ export function Header() {
       <Link prefetch={false} href={process.env.NEXT_PUBLIC_DOMAIN_CORE!}>
         <Image
           unoptimized={true}
-          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNDN65xxbKS34zhdZkA1wNaIfbFTYpsRVrmiXo"
+          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNtJjbFMWQV3HATceW7Uf05v1CSaNu9wmoPsFg"
           alt="logo"
           width={100}
           height={100}
-          className="w-18 h-auto"
+          className="w-10 h-auto"
         />
       </Link>
 

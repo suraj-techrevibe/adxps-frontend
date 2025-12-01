@@ -17,7 +17,7 @@ const teamShowcase = [
   },
   {
     id: "5",
-    url: "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNxcUBDDlG5zfw0PSrhmg9ci4V3HTLsCnM1Fov",
+    url: "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNC13RXxI9MmkE7pJoV0dWzayZvCGhKLsUtDbP",
   },
   {
     id: "6",

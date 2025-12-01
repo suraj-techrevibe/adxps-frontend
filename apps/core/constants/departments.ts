@@ -49,38 +49,9 @@ const departments: Department[] = [
 
       {
         name: "Saru Khadka",
-        role: "Office Administrator",
+        role: "Office Admin",
         avatar:
           "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNoHfafaiw06ayiHzsGNLgkSAWeVB7FMhR9xXn",
-        socials: {
-          facebook: "https://facebook.com",
-          instagram: "https://instagram.com",
-          linkedin: "https://linkedin.com",
-        },
-      },
-    ],
-  },
-
-  {
-    name: "Other Members",
-    members: [
-      {
-        name: "Sushma Khadka",
-        role: "Social Media Handler",
-        avatar:
-          "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNzpSBLRMBLpCrAdnsMUy3zSD1kwo9VRIlZhj5",
-        socials: {
-          facebook: "https://facebook.com",
-          instagram: "https://instagram.com",
-          linkedin: "https://linkedin.com",
-        },
-      },
-
-      {
-        name: "Sujata Khadka",
-        role: "Content Scheduler",
-        avatar:
-          "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNGH7r3ew4KXpsTAhqznkG95cewCvWDm7Pf38o",
         socials: {
           facebook: "https://facebook.com",
           instagram: "https://instagram.com",
@@ -99,12 +70,53 @@ const departments: Department[] = [
           linkedin: "https://linkedin.com",
         },
       },
+    ],
+  },
+
+  {
+    name: "Core teams",
+    members: [
+      {
+        name: "Sony Khadka",
+        role: "Accountant",
+        avatar:
+          "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNzpSBLRMBLpCrAdnsMUy3zSD1kwo9VRIlZhj5",
+        socials: {
+          facebook: "https://facebook.com",
+          instagram: "https://instagram.com",
+          linkedin: "https://linkedin.com",
+        },
+      },
 
       {
         name: "Barsha Karki",
         role: "UI/UX Designer",
         avatar:
           "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNRFsknHxLvaDgkG568NrxUbO213t4JwEqMRTm",
+        socials: {
+          facebook: "https://facebook.com",
+          instagram: "https://instagram.com",
+          linkedin: "https://linkedin.com",
+        },
+      },
+
+      {
+        name: "Sisir Regmi",
+        role: "Event Planner",
+        avatar:
+          "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNC13RXxI9MmkE7pJoV0dWzayZvCGhKLsUtDbP",
+        socials: {
+          facebook: "https://facebook.com",
+          instagram: "https://instagram.com",
+          linkedin: "https://linkedin.com",
+        },
+      },
+
+      {
+        name: "Sushma Khadka",
+        role: "Social Media Handler",
+        avatar:
+          "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNGH7r3ew4KXpsTAhqznkG95cewCvWDm7Pf38o",
         socials: {
           facebook: "https://facebook.com",
           instagram: "https://instagram.com",

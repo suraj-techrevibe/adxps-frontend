@@ -27,7 +27,7 @@ export function TrustedPartnerSection() {
         >
           <MarqueeContent>
             {trustedPartners.map((item) => (
-              <MarqueeItem key={item.id} asChild className="mr-8">
+              <MarqueeItem key={item.id} asChild className="mr-10">
                 <Image
                   unoptimized={true}
                   src={item.imageUrl}

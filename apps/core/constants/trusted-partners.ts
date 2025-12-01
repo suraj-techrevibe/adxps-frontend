@@ -8,10 +8,13 @@ type TrustedPartner = {
 const trustedPartners: TrustedPartner[] = [
   {
     id: "1",
-    name: "AD Remit",
+    // name: "AD Remit",
+    // imageUrl:
+    //   "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNRMGrWvxLvaDgkG568NrxUbO213t4JwEqMRTm",
+    name: "Xpress Sewa",
     imageUrl:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNRMGrWvxLvaDgkG568NrxUbO213t4JwEqMRTm",
-    className: "w-16 h-auto",
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNgRx9qNnIRGHDTF1r9tmyZoJxkuXhAL0pKQsV",
+    className: "w-28 h-auto",
   },
   {
     id: "2",

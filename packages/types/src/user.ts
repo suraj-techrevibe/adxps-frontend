@@ -8,9 +8,11 @@ type User = {
   id: string;
   name: string;
   email: string;
+  phone: string;
   role: UserRoleEnum;
   avatar: string;
   isEmailVerified: boolean;
+  isPhoneVerified: boolean;
   createdAt: string;
   updatedAt: string;
 };
@@ -20,8 +22,10 @@ type UserUpdatePayload = {
   body: {
     name?: string;
     email?: string;
+    phone?: string;
     role?: string;
     isEmailVerified?: boolean;
+    isPhoneVerified?: boolean;
   };
 };
 

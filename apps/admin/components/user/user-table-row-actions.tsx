@@ -16,6 +16,7 @@ import { Button } from "@workspace/ui/components/button";
 
 import { User } from "@workspace/types/user";
 import { userRoles } from "@/constants/user/user-roles";
+import { useAppSelector } from "@/hooks/use-app-selector";
 import { useUpdateUserMutation } from "@/store/api/user-api";
 
 interface UserTableRowActionsProps {
@@ -23,6 +24,8 @@ interface UserTableRowActionsProps {
 }
 
 export function UserTableRowActions({ row }: UserTableRowActionsProps) {
+  const profile = useAppSelector((state) => state.profile.info);
+
   const [updateUser] = useUpdateUserMutation();
 
   async function handleChangeUserRole(role: string) {
@@ -62,6 +65,7 @@ export function UserTableRowActions({ row }: UserTableRowActionsProps) {
                 onCheckedChange={(value) =>
                   value && handleChangeUserRole(role.value)
                 }
+                disabled={profile?.id === row.original.id}
               >
                 {role.label}
               </DropdownMenuCheckboxItem>

@@ -61,6 +61,20 @@ export const userTableColumns = [
     enableHiding: false,
   }),
 
+  columnHelper.accessor("phone", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={userColumnHeaderMaps}
+      />
+    ),
+    cell: (info) => {
+      return <span className="truncate">{info.getValue()}</span>;
+    },
+    enableSorting: false,
+    enableHiding: false,
+  }),
+
   columnHelper.accessor("role", {
     header: (info) => (
       <DataTableColumnHeader

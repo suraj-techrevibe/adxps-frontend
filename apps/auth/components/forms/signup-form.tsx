@@ -22,6 +22,7 @@ import { PasswordInput } from "@workspace/ui/components/password-input";
 import { useSignupUserMutation } from "@/store/api/auth-api";
 import { ApiErrorResponse } from "@workspace/types/response";
 import { signupFormSchema, SignupFormValues } from "@/schemas/signup";
+import { PhoneInput } from "@workspace/ui/components/phone-input";
 
 export function SignupForm() {
   const router = useRouter();
@@ -33,6 +34,7 @@ export function SignupForm() {
     defaultValues: {
       name: "",
       email: "",
+      phone: "",
       password: "",
       confirmPassword: "",
     },
@@ -85,6 +87,26 @@ export function SignupForm() {
               <FormLabel>Email</FormLabel>
               <FormControl>
                 <Input placeholder="Enter email" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="phone"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Phone</FormLabel>
+              <FormControl>
+                <PhoneInput
+                  value={field.value}
+                  onChange={field.onChange}
+                  placeholder="Enter phone number"
+                  defaultCountry="AU"
+                  className="w-full"
+                />
               </FormControl>
               <FormMessage />
             </FormItem>

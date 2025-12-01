@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 import { passwordSchema } from "./password";
+import { isValidPhoneNumber } from "@workspace/ui/components/phone-input";
 
 const signupFormSchema = z
   .object({
@@ -26,6 +27,14 @@ const signupFormSchema = z
           error: "Please enter a valid email address.",
         }
       ),
+    phone: z
+      .string()
+      .nonempty({
+        message: "Please enter phone number.",
+      })
+      .refine((value) => isValidPhoneNumber(value), {
+        message: "Please enter a valid phone number.",
+      }),
     password: passwordSchema,
     confirmPassword: passwordSchema,
   })

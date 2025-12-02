@@ -25,6 +25,7 @@ import { Tabs, TabsContent } from "@workspace/ui/components/tabs";
 import { AppointmentBookingFirstForm } from "@/components/forms/appointment-booking-first-form";
 import { AppointmentBookingSecondForm } from "@/components/forms/appointment-booking-second-form";
 import { AppointmentBookingThirdForm } from "@/components/forms/appointment-booking-thrid-form";
+import { appointmentTypes } from "@/constants/appointment-types";
 
 export function AppointmentBookingForm() {
   const [activeTab, setActiveTab] = React.useState<string>("first");
@@ -113,6 +114,9 @@ export function AppointmentBookingForm() {
       const formValues = form.getValues();
       const payload = {
         ...formValues,
+        appointmentType:
+          appointmentTypes.find((i) => i.id === formValues.appointmentType)
+            ?.title ?? "",
         scheduledAt:
           format(formValues.scheduledAt.date ?? new Date(), "dd MMM yyyy") +
           " " +

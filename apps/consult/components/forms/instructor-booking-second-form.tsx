@@ -9,6 +9,11 @@ import {
   FormItem,
   FormLabel,
 } from "@workspace/ui/components/form";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@workspace/ui/components/tooltip";
 import { Button } from "@workspace/ui/components/button";
 import { Calendar } from "@workspace/ui/components/calendar";
 import { Card, CardContent, CardFooter } from "@workspace/ui/components/card";
@@ -67,24 +72,54 @@ export function InstructorBookingSecondForm() {
                   </div>
                   <div className="no-scrollbar inset-y-0 right-0 flex max-h-72 w-full scroll-pb-6 flex-col gap-4 overflow-y-auto border-t p-6 md:absolute md:max-h-none md:w-48 md:border-t-0 md:border-l">
                     <div className="grid gap-2">
-                      {timeSlots.map((time) => (
-                        <Button
-                          key={time}
-                          type="button"
-                          variant={
-                            field.value.time === time ? "default" : "outline"
-                          }
-                          onClick={() =>
-                            field.onChange({
-                              ...field.value,
-                              time,
-                            })
-                          }
-                          className="w-full shadow-none"
-                        >
-                          {time}
-                        </Button>
-                      ))}
+                      {timeSlots.map((timeSlot) => {
+                        const bookedTimeSlots = [
+                          "10:00",
+                          "10:15",
+                          "10:30",
+                          "10:45",
+                        ];
+
+                        if (bookedTimeSlots.includes(timeSlot)) {
+                          return (
+                            <Tooltip key={timeSlot}>
+                              <TooltipTrigger asChild>
+                                <Button
+                                  type="button"
+                                  variant="outline"
+                                  className="w-full shadow-none opacity-50"
+                                >
+                                  {timeSlot}
+                                </Button>
+                              </TooltipTrigger>
+                              <TooltipContent>
+                                <p>Already booked.</p>
+                              </TooltipContent>
+                            </Tooltip>
+                          );
+                        }
+
+                        return (
+                          <Button
+                            key={timeSlot}
+                            type="button"
+                            variant={
+                              field.value.time === timeSlot
+                                ? "default"
+                                : "outline"
+                            }
+                            onClick={() =>
+                              field.onChange({
+                                ...field.value,
+                                time: timeSlot,
+                              })
+                            }
+                            className="w-full shadow-none"
+                          >
+                            {timeSlot}
+                          </Button>
+                        );
+                      })}
                     </div>
                   </div>
                 </CardContent>

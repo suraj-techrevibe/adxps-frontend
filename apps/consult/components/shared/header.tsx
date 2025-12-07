@@ -29,6 +29,7 @@ import {
 import { UserMenu } from "@/components/shared/user-menu";
 import { SheetButtons } from "@/components/shared/sheet-buttons";
 import { ScrollArea } from "@workspace/ui/components/scroll-area";
+import { DomainNavigationPopover } from "@workspace/ui/components/domain-navigation-popover";
 
 import { cn } from "@workspace/ui/lib/utils";
 import { navLinks } from "@/constants/nav-links";
@@ -120,6 +121,8 @@ export function Header() {
       </NavigationMenu>
 
       <div className="flex items-center gap-2 flex-1 justify-end">
+        <DomainNavigationPopover />
+
         <UserMenu />
 
         <Sheet>

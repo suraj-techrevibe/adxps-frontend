@@ -1,9 +1,14 @@
 "use client";
 
+import {
+  AlignRightIcon,
+  ChevronDownIcon,
+  ChevronRightIcon,
+  ChevronUpIcon,
+} from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
-import { AlignRightIcon, ChevronDownIcon } from "lucide-react";
 
 import {
   Sheet,
@@ -36,6 +41,8 @@ import { navLinks } from "@/constants/nav-links";
 export function Header() {
   const [lastScrollY, setLastScrollY] = useState<number>(0);
   const [showNavbar, setShowNavbar] = useState<boolean>(true);
+
+  const [isServiceOpen, setIsSerivceOpen] = useState<boolean>(false);
 
   function handleScroll() {
     const currentScrollY = window.scrollY;
@@ -142,28 +149,38 @@ export function Header() {
               </SheetHeader>
 
               <ScrollArea className="h-[100dvh] w-full py-12">
-                <div className="flex flex-col gap-4 items-center justify-center">
-                  <NavigationMenu className="max-h-max">
-                    <NavigationMenuList className="flex flex-col gap-4 items-center">
+                <div className="flex flex-col gap-4 items-start justify-center w-full px-4">
+                  <div className="max-h-max w-full">
+                    <div className="flex flex-col items-start w-full">
                       {navLinks.map((item) => {
                         if (item.subItems) {
                           return (
                             <Collapsible
                               key={item.title}
-                              className="flex flex-col gap-4"
+                              className="flex flex-col w-full"
+                              open={isServiceOpen}
+                              onOpenChange={(value) => setIsSerivceOpen(value)}
                             >
                               <CollapsibleTrigger asChild>
-                                <div className="flex gap-2 items-center justify-center w-full px-4 py-2">
-                                  <p className="font-medium text-sm">
+                                <div className="flex gap-2 items-center justify-between w-full border-b py-3">
+                                  <p className="font-semibold text-sm">
                                     {item.title}
                                   </p>
-                                  <ChevronDownIcon className="h-4 w-4" />
+                                  {isServiceOpen ? (
+                                    <ChevronUpIcon className="size-4" />
+                                  ) : (
+                                    <ChevronDownIcon className="size-4" />
+                                  )}
                                 </div>
                               </CollapsibleTrigger>
+
                               <CollapsibleContent>
-                                <ul className="flex flex-col gap-4 items-center">
+                                <ul className="flex flex-col items-start w-full">
                                   {item.subItems.map((subItem) => (
-                                    <li key={subItem.title}>
+                                    <li
+                                      key={subItem.title}
+                                      className="w-full border-b py-3 pl-6"
+                                    >
                                       <Link
                                         prefetch={false}
                                         href={subItem.href}
@@ -172,9 +189,12 @@ export function Header() {
                                             ? "_blank"
                                             : "_self"
                                         }
-                                        className={navigationMenuTriggerStyle()}
+                                        className="flex gap-2 justify-between items-center"
                                       >
-                                        {subItem.title}
+                                        <p className="text-sm font-medium">
+                                          {subItem.title}
+                                        </p>
+                                        <ChevronRightIcon className="size-4" />
                                       </Link>
                                     </li>
                                   ))}
@@ -185,19 +205,21 @@ export function Header() {
                         }
 
                         return (
-                          <NavigationMenuItem key={item.title}>
-                            <Link
-                              prefetch={false}
-                              href={item.href}
-                              className={navigationMenuTriggerStyle()}
-                            >
+                          <Link
+                            key={item.title}
+                            prefetch={false}
+                            href={item.href}
+                            className="flex gap-2 justify-between items-center w-full border-b py-3"
+                          >
+                            <p className="text-sm font-semibold">
                               {item.title}
-                            </Link>
-                          </NavigationMenuItem>
+                            </p>
+                            <ChevronRightIcon className="size-4" />
+                          </Link>
                         );
                       })}
-                    </NavigationMenuList>
-                  </NavigationMenu>
+                    </div>
+                  </div>
 
                   <SheetButtons />
                 </div>

@@ -30,7 +30,7 @@ export function SheetButtons() {
   }
 
   return (
-    <>
+    <div className="flex flex-col gap-2 w-full">
       {profile ? (
         <>
           {[UserRoleEnum.SUPER_ADMIN, UserRoleEnum.ADMIN].includes(
@@ -39,19 +39,21 @@ export function SheetButtons() {
             <Link
               prefetch={false}
               href={`${process.env.NEXT_PUBLIC_DOMAIN_ADMIN}/dashboard`}
+              className="w-full"
             >
-              <Button>Go to Admin panel</Button>
+              <Button className="w-full">Go to Admin panel</Button>
             </Link>
           ) : (
             <Link
               prefetch={false}
               href={`${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/profile`}
+              className="w-full"
             >
-              <Button>Go to Profile</Button>
+              <Button className="w-full">Go to Profile</Button>
             </Link>
           )}
 
-          <Button variant="outline" onClick={handleLogout}>
+          <Button variant="outline" className="w-full" onClick={handleLogout}>
             Logout
           </Button>
         </>
@@ -59,10 +61,11 @@ export function SheetButtons() {
         <Link
           prefetch={false}
           href={`${process.env.NEXT_PUBLIC_DOMAIN_AUTH}/login`}
+          className="w-full"
         >
-          <Button>Login</Button>
+          <Button className="w-full">Login</Button>
         </Link>
       )}
-    </>
+    </div>
   );
 }

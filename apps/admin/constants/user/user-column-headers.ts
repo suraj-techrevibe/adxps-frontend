@@ -2,7 +2,7 @@ const userColumnHeaders = {
   id: "S.N",
   name: "Name",
   email: "Email",
-  phone: "phone",
+  phone: "Phone",
   role: "Role",
   avatar: "Avatar",
   isEmailVerified: "Status",

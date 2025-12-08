@@ -58,7 +58,7 @@ const domains = [
 
   {
     id: "domain-7",
-    title: "Techmandu",
+    title: "Techrevibe",
     avatar:
       "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNz58Y0fMBLpCrAdnsMUy3zSD1kwo9VRIlZhj5",
     url: process.env.NEXT_PUBLIC_DOMAIN_IT!,

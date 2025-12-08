@@ -10,9 +10,9 @@ import {
 } from "@workspace/ui/components/empty";
 import { Badge } from "@workspace/ui/components/badge";
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
-import { CarrerCategoryMenu } from "@/components/carrer/carrer-category-menu";
+import { CareerCategoryMenu } from "@/components/career/career-category-menu";
 
-export default function CarrerPage() {
+export default function CareerPage() {
   return (
     <main>
       <section
@@ -42,7 +42,7 @@ export default function CarrerPage() {
           </div>
 
           <RevealWrapper>
-            <CarrerCategoryMenu />
+            <CareerCategoryMenu />
           </RevealWrapper>
         </div>
 

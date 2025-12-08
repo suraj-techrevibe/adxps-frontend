@@ -1,4 +1,4 @@
-const carrerCategories = [
+const careerCategories = [
   "All",
   "Development",
   "Design",
@@ -7,4 +7,4 @@ const carrerCategories = [
   "Finance",
 ];
 
-export { carrerCategories };
+export { careerCategories };

@@ -100,7 +100,6 @@ export function Header() {
                             <Link
                               prefetch={false}
                               href={subItem.href}
-                              target="_self"
                               className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
                             >
                               <div className="text-sm font-medium leading-none">
@@ -184,11 +183,6 @@ export function Header() {
                                       <Link
                                         prefetch={false}
                                         href={subItem.href}
-                                        target={
-                                          subItem.href.includes("https://")
-                                            ? "_blank"
-                                            : "_self"
-                                        }
                                         className="flex gap-2 justify-between items-center"
                                       >
                                         <p className="text-sm font-medium">

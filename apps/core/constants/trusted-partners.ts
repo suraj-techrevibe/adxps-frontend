@@ -7,16 +7,6 @@ type TrustedPartner = {
 
 const trustedPartners: TrustedPartner[] = [
   {
-    id: "1",
-    // name: "AD Remit",
-    // imageUrl:
-    //   "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNRMGrWvxLvaDgkG568NrxUbO213t4JwEqMRTm",
-    name: "Xpress Sewa",
-    imageUrl:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNgRx9qNnIRGHDTF1r9tmyZoJxkuXhAL0pKQsV",
-    className: "w-28 h-auto",
-  },
-  {
     id: "2",
     name: "AD Travel",
     imageUrl:
@@ -66,6 +56,13 @@ const trustedPartners: TrustedPartner[] = [
     className: "w-12 h-auto",
   },
   {
+    id: "1",
+    name: "Xpress Sewa",
+    imageUrl:
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNgRx9qNnIRGHDTF1r9tmyZoJxkuXhAL0pKQsV",
+    className: "w-28 h-auto",
+  },
+  {
     id: "9",
     name: "TechRevibe",
     imageUrl:
@@ -91,6 +88,20 @@ const trustedPartners: TrustedPartner[] = [
     name: "Techmandu",
     imageUrl:
       "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNz58Y0fMBLpCrAdnsMUy3zSD1kwo9VRIlZhj5",
+    className: "w-22 h-auto",
+  },
+  {
+    id: "13",
+    name: "Wealth Finance",
+    imageUrl:
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNY1t4J06Su47B0RTPyAwMgDlr2jQiShVJKxkf",
+    className: "w-22 h-auto",
+  },
+  {
+    id: "14",
+    name: "English Firm",
+    imageUrl:
+      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRN2AydeEmrbadDlzneOfK25ow0QYTsjByc3UuC",
     className: "w-22 h-auto",
   },
 ];

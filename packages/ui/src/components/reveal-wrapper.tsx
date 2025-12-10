@@ -1,11 +1,11 @@
 "use client";
 
-import React from "react";
 import {
   motion,
   type TargetAndTransition,
   type VariantLabels,
 } from "motion/react";
+import React from "react";
 
 type RevealWrapperProps = {
   duration?: number;
@@ -14,7 +14,9 @@ type RevealWrapperProps = {
   finalState?: TargetAndTransition | VariantLabels;
   animateOnView?: boolean;
   className?: string;
-  children: React.ReactNode;
+  children?: React.ReactNode;
+  style?: React.CSSProperties;
+  handleClick?: React.MouseEventHandler;
 };
 
 export function RevealWrapper({
@@ -25,6 +27,8 @@ export function RevealWrapper({
   animateOnView = true,
   className,
   children,
+  style,
+  handleClick,
 }: RevealWrapperProps) {
   return (
     <motion.div
@@ -37,6 +41,8 @@ export function RevealWrapper({
         delay,
       }}
       className={className}
+      style={style}
+      onClick={handleClick}
     >
       {children}
     </motion.div>

@@ -64,18 +64,20 @@ export function Footer() {
             </Link>
 
             <div className="flex items-center gap-2 justify-self-start lg:justify-self-end">
-              {socialLinks.map((item) => {
-                return (
-                  <Link
-                    key={item.title}
-                    href={item.href}
-                    target="_blank"
-                    prefetch={false}
-                  >
-                    <item.icon className="size-4" />
-                  </Link>
-                );
-              })}
+              {socialLinks
+                .filter((i) => i.placement.includes("footer"))
+                .map((item) => {
+                  return (
+                    <Link
+                      key={item.title}
+                      href={item.href}
+                      target="_blank"
+                      prefetch={false}
+                    >
+                      <item.icon className="size-4" />
+                    </Link>
+                  );
+                })}
             </div>
           </div>
         </div>

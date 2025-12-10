@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { intlFormatDistance } from "date-fns";
 import { CloudAlertIcon, MessageSquareXIcon, StarIcon } from "lucide-react";
 
 import {
@@ -8,12 +9,18 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@workspace/ui/components/avatar";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+} from "@workspace/ui/components/carousel";
 import { Badge } from "@workspace/ui/components/badge";
 import { Skeleton } from "@workspace/ui/components/skeleton";
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 
 import { cn } from "@workspace/ui/lib/utils";
-import { Masonry } from "@workspace/ui/components/masonry";
 import { Testimonial } from "@workspace/types/testimonial";
 import { getInitials } from "@workspace/utils/get-initials";
 import { useGetPublicTestimonialsQuery } from "@/store/api/testimonial-api";
@@ -97,39 +104,53 @@ function ErrorState() {
   );
 }
 
-function TestimonialCard({ data }: { data: Testimonial }) {
+function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
   return (
-    <RevealWrapper className="px-6 py-6 bg-background text-card-foreground shadow-sm border rounded-xl space-y-4">
-      <div className="flex items-center gap-0.5">
-        {Array.from({ length: 5 }).map((_, index) => (
-          <StarIcon
-            key={index}
-            fill={index < data.rating ? "#2a2662" : "none"}
-            className="size-4"
-          />
-        ))}
-      </div>
+    <div className="w-full h-full p-2 bg-accent rounded-2xl border shadow-sm">
+      <div className="px-6 py-6 w-full h-full bg-background text-card-foreground border rounded-xl flex flex-col gap-4 justify-between">
+        <div className="space-y-4">
+          <div className="flex items-center gap-4">
+            <div className="flex items-center gap-0.5">
+              {Array.from({ length: 5 }).map((_, index) => (
+                <StarIcon
+                  key={index}
+                  fill={index < testimonial.rating ? "#2a2662" : "none"}
+                  className="size-4"
+                />
+              ))}
+            </div>
 
-      <p className="text-sm">&quot;{data.quote}&quot;</p>
+            <p className="text-sm text-muted-foreground">
+              {intlFormatDistance(new Date(testimonial.createdAt), new Date(), {
+                numeric: "always",
+              })}
+            </p>
+          </div>
 
-      <div className="flex items-center gap-2">
-        <Avatar className="size-10 border shadow-xs">
-          <AvatarImage
-            src={data.user.avatar}
-            alt={data.user.name}
-            className="pointer-events-none object-cover"
-          />
-          <AvatarFallback className="font-semibold text-sm">
-            {getInitials(data.user.name)}
-          </AvatarFallback>
-        </Avatar>
+          <p className="text-sm">&quot;{testimonial.quote}&quot;</p>
+        </div>
 
-        <div>
-          <p className="text-sm font-semibold">{data.user.name}</p>
-          <p className="text-sm text-muted-foreground">{data.user.tagline}</p>
+        <div className="flex items-center gap-2">
+          <Avatar className="size-10 border shadow-xs">
+            <AvatarImage
+              src={testimonial.user.avatar}
+              alt={testimonial.user.name}
+              className="pointer-events-none object-cover"
+            />
+            <AvatarFallback className="font-semibold text-sm">
+              {getInitials(testimonial.user.name)}
+            </AvatarFallback>
+          </Avatar>
+
+          <div>
+            <p className="text-sm font-semibold">{testimonial.user.name}</p>
+            <p className="text-sm text-muted-foreground">
+              {testimonial.user.tagline}
+            </p>
+          </div>
         </div>
       </div>
-    </RevealWrapper>
+    </div>
   );
 }
 
@@ -151,11 +172,26 @@ function SuccessState({ testimonials }: { testimonials: Testimonial[] }) {
   }
 
   return (
-    <Masonry
-      items={testimonials}
-      render={TestimonialCard}
-      columnGutter={16}
-      columnWidth={300}
-    />
+    <RevealWrapper>
+      <Carousel className="w-full">
+        <CarouselContent className="-ml-4">
+          {testimonials.map((testimonial) => {
+            return (
+              <CarouselItem
+                key={testimonial.id}
+                className="sm:basis-1/2 lg:basis-1/3 pl-4"
+              >
+                <TestimonialCard testimonial={testimonial} />
+              </CarouselItem>
+            );
+          })}
+        </CarouselContent>
+
+        <div className="w-full flex gap-4 items-center justify-center mt-6">
+          <CarouselPrevious className="relative top-0 left-0 translate-0 rounded-md" />
+          <CarouselNext className="relative top-0 right-0 translate-0 rounded-md" />
+        </div>
+      </Carousel>
+    </RevealWrapper>
   );
 }

@@ -38,33 +38,6 @@ export function ServiceSection() {
         </RevealWrapper>
       </div>
 
-      {/* <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {services.map((service) => {
-          return (
-            <Link key={service.id} href={service.link} prefetch={false}>
-              <div className="space-y-4 bg-[#FDEBCE] px-6 py-6 rounded-2xl">
-                <service.icon className="size-9" />
-
-                <div className="space-y-1">
-                  <h4 className="font-display text-xl font-bold">
-                    {service.title}
-                  </h4>
-
-                  <p className="line-clamp-2 text-sm text-muted-foreground">
-                    {service.description}
-                  </p>
-                </div>
-
-                <div className="flex gap-1 items-center">
-                  <p className="text-sm font-medium">Learn more</p>
-                  <ChevronRightIcon className="size-4" />
-                </div>
-              </div>
-            </Link>
-          );
-        })}
-      </div> */}
-
       <Accordion type="single" className="w-full" defaultValue="service-1">
         {services.map((service, index) => {
           return (
@@ -92,7 +65,7 @@ export function ServiceSection() {
                       alt={service.title}
                       width={360}
                       height={240}
-                      className="rounded-2xl object-cover"
+                      className="rounded-2xl object-cover pointer-events-none"
                     />
 
                     <div className="space-y-4">

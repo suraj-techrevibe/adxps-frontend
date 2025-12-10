@@ -16,7 +16,7 @@ export function AboutSection() {
             alt="about-cover"
             width={360}
             height={360}
-            className="w-full h-auto max-h-120 object-cover rounded-2xl"
+            className="w-full h-auto max-h-120 object-cover rounded-2xl pointer-events-none"
           />
         </RevealWrapper>
 

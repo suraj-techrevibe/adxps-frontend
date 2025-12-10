@@ -13,6 +13,7 @@ import {
 import { Badge } from "@workspace/ui/components/badge";
 import { Button } from "@workspace/ui/components/button";
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
+import { RemitCurrencyConvertor } from "@/components/landing/remit-currency-convertor";
 
 export function ServiceSection() {
   return (
@@ -59,38 +60,46 @@ export function ServiceSection() {
                 </AccordionTrigger>
 
                 <AccordionContent>
-                  <div className="flex flex-col lg:flex-row items-start gap-6 pl-11 sm:pl-20 lg:pl-56">
-                    <Image
-                      src={service.imageUrl}
-                      alt={service.title}
-                      width={360}
-                      height={240}
-                      className="rounded-2xl object-cover pointer-events-none"
-                    />
+                  <div className="pl-0 sm:pl-20 lg:pl-56">
+                    <div className="flex flex-col lg:flex-row items-start gap-6">
+                      <div className="w-full md:min-w-105 md:max-w-105">
+                        {service.title === "Remittance" ? (
+                          <RemitCurrencyConvertor />
+                        ) : (
+                          <Image
+                            src={service.imageUrl}
+                            alt={service.title}
+                            width={360}
+                            height={240}
+                            className="w-full h-auto aspect-video rounded-2xl object-cover pointer-events-none"
+                          />
+                        )}
+                      </div>
 
-                    <div className="space-y-4">
-                      <p className="text-muted-foreground">
-                        {service.description}
-                      </p>
+                      <div className="space-y-4">
+                        <p className="text-muted-foreground">
+                          {service.description}
+                        </p>
 
-                      <div className="flex gap-2 items-center flex-wrap">
-                        <Link
-                          href={service.buttons.primary.link}
-                          prefetch={false}
-                        >
-                          <Button>{service.buttons.primary.name}</Button>
-                        </Link>
-
-                        {service.buttons.secondary && (
+                        <div className="flex gap-2 items-center flex-wrap">
                           <Link
-                            href={service.buttons.secondary.link}
+                            href={service.buttons.primary.link}
                             prefetch={false}
                           >
-                            <Button variant="outline">
-                              {service.buttons.secondary.name}
-                            </Button>
+                            <Button>{service.buttons.primary.name}</Button>
                           </Link>
-                        )}
+
+                          {service.buttons.secondary && (
+                            <Link
+                              href={service.buttons.secondary.link}
+                              prefetch={false}
+                            >
+                              <Button variant="outline">
+                                {service.buttons.secondary.name}
+                              </Button>
+                            </Link>
+                          )}
+                        </div>
                       </div>
                     </div>
                   </div>

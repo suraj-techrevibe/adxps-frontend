@@ -30,22 +30,28 @@ export function SocialMediaSection() {
       </div>
 
       <div className="max-w-3xl mx-auto space-y-6">
-        <div className="flex items-center justify-center gap-4 flex-wrap">
+        <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
           {socialLinks
             .filter((i) => i.placement.includes("team"))
-            .map((social, index) => {
+            .map((social) => {
               const Icon = social.icon;
 
               return (
                 <Link
-                  key={index}
+                  key={social.id}
                   href={social.href}
                   prefetch={false}
                   target="_blank"
-                  className="min-w-36 flex flex-col gap-3 items-center justify-center p-8 rounded-2xl border border-boder shadow hover:shadow-2xl hover:scale-[1.05] bg-background transition-all duration-300"
+                  className="flex flex-col gap-4 items-center justify-center p-6 rounded-2xl border border-boder shadow hover:shadow-2xl hover:scale-[1.05] bg-background transition-all duration-300"
                 >
                   <Icon className="size-12" />
-                  <p className="font-semibold">{social.title}</p>
+
+                  <div className="text-center">
+                    <p className="font-semibold">{social.title}</p>
+                    <p className="text-sm text-muted-foreground">
+                      {social.subtitle}
+                    </p>
+                  </div>
                 </Link>
               );
             })}

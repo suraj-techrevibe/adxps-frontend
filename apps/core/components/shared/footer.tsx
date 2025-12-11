@@ -69,7 +69,7 @@ export function Footer() {
                 .map((item) => {
                   return (
                     <Link
-                      key={item.title}
+                      key={item.id}
                       href={item.href}
                       target="_blank"
                       prefetch={false}

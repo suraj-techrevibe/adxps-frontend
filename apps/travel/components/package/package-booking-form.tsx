@@ -33,6 +33,8 @@ type PackageBookingFormProps = {
   searchOptions: {
     packageName?: string;
     duration?: string;
+    address?: string;
+    departureDate?: string;
     destinationLocation?: string;
     custom?: string;
   };
@@ -166,6 +168,17 @@ export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
 
     if (searchOptions.duration && !isNaN(Number(searchOptions.duration))) {
       form.setValue("duration", searchOptions.duration);
+    }
+
+    if (searchOptions.address) {
+      form.setValue("address", searchOptions.address);
+    }
+
+    if (
+      searchOptions.departureDate &&
+      !isNaN(new Date(searchOptions.departureDate).getTime())
+    ) {
+      form.setValue("departureDate", new Date(searchOptions.departureDate));
     }
 
     if (

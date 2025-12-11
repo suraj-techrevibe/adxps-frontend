@@ -39,13 +39,13 @@ export function HotFlightDealSection() {
         <div className="space-y-1">
           <RevealWrapper>
             <h2 className="scroll-m-20 text-3xl font-bold tracking-tight">
-              Hot Flight Deals
+              Hot Deals
             </h2>
           </RevealWrapper>
           <RevealWrapper>
             <p className="text-muted-foreground">
-              Curious where you can fly for less? Explore our hottest flight
-              deals and take off on your next adventure with ease.
+              Curious where you can fly for less? Explore our hottest deals and
+              take off on your next adventure with ease.
             </p>
           </RevealWrapper>
         </div>
@@ -115,15 +115,25 @@ export function HotFlightDealSection() {
           <Carousel className="w-full">
             <CarouselContent className="-ml-6">
               {travelFlightDeals.results.map((travelFlightDeal) => {
-                const travelFlightDealParams = new URLSearchParams({
-                  travelType: travelFlightDeal.travelType,
-                  ticketCategory: travelFlightDeal.ticketCategory,
-                  departureLocation: travelFlightDeal.departureLocation,
-                  destinationLocation: travelFlightDeal.destinationLocation,
-                  dealId: travelFlightDeal.id,
-                  departureDate: travelFlightDeal.departureDate,
-                  returnDate: travelFlightDeal.returnDate,
-                });
+                const travelFlightDealParams =
+                  travelFlightDeal.targetForm === "FLIGHT"
+                    ? new URLSearchParams({
+                        travelType: travelFlightDeal.travelType,
+                        ticketCategory: travelFlightDeal.ticketCategory,
+                        departureLocation: travelFlightDeal.departureLocation,
+                        destinationLocation:
+                          travelFlightDeal.destinationLocation,
+                        dealId: travelFlightDeal.id,
+                        departureDate: travelFlightDeal.departureDate,
+                        returnDate: travelFlightDeal.returnDate,
+                      })
+                    : new URLSearchParams({
+                        packageName: `${travelFlightDeal.departureLocation} - ${travelFlightDeal.travelType}`,
+                        departureDate: travelFlightDeal.departureDate,
+                        address: travelFlightDeal.departureLocation,
+                        destinationLocation:
+                          travelFlightDeal.destinationLocation,
+                      });
 
                 return (
                   <CarouselItem
@@ -132,7 +142,11 @@ export function HotFlightDealSection() {
                   >
                     <Link
                       prefetch={false}
-                      href={`/book-flight?${travelFlightDealParams.toString()}`}
+                      href={
+                        travelFlightDeal.targetForm === "FLIGHT"
+                          ? `/book-flight?${travelFlightDealParams.toString()}`
+                          : `/book-package?${travelFlightDealParams.toString()}`
+                      }
                     >
                       <FlightDealCard travelFlightDealInfo={travelFlightDeal} />
                     </Link>

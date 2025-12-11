@@ -48,6 +48,8 @@ export function PackageDetailSection({
     destinationLocation: packageInfo.location,
   });
 
+  const packagePriceTitles = Object.keys(packageInfo.pricing[0]?.prices ?? {});
+
   return (
     <section className="py-12 grid grid-cols-1 gap-6 border-b">
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -264,12 +266,26 @@ export function PackageDetailSection({
                 <Table>
                   <TableHeader>
                     <TableRow>
-                      <TableHead className="font-bold">Hotel Option</TableHead>
-                      <TableHead className="font-bold">Type of Room</TableHead>
-                      <TableHead className="font-bold">Total Nights</TableHead>
-                      <TableHead className="text-right font-bold">
-                        Twin Share
+                      <TableHead className="font-bold">HOTEL OPTION</TableHead>
+                      <TableHead className="font-bold">AREA</TableHead>
+                      <TableHead className="font-bold">TYPE OF ROOM</TableHead>
+                      <TableHead
+                        colSpan={packagePriceTitles.length}
+                        className="font-bold text-center"
+                      >
+                        PACKAGE PRICE PER PERSON IN AUS DOLLAR
                       </TableHead>
+                    </TableRow>
+
+                    <TableRow>
+                      <TableHead className="font-bold"></TableHead>
+                      <TableHead className="font-bold"></TableHead>
+                      <TableHead className="font-bold"></TableHead>
+                      {packagePriceTitles.map((title, i) => (
+                        <TableHead key={i} className="font-bold">
+                          {title}
+                        </TableHead>
+                      ))}
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -279,11 +295,13 @@ export function PackageDetailSection({
                           <TableCell className="font-medium">
                             {item.hotelOption}
                           </TableCell>
+                          <TableCell>{item.area}</TableCell>
                           <TableCell>{item.roomType}</TableCell>
-                          <TableCell>{item.nights}</TableCell>
-                          <TableCell className="text-right">
-                            ${item.price}
-                          </TableCell>
+                          {packagePriceTitles.map((title, idx) => (
+                            <TableCell key={idx}>
+                              {item.prices[title]}
+                            </TableCell>
+                          ))}
                         </TableRow>
                       );
                     })}

@@ -123,9 +123,9 @@ export type TravelPackageItinerary = {
 
 export type TravelPackagePricing = {
   hotelOption: string;
+  area: string;
   roomType: string;
-  price: number;
-  nights: number;
+  prices: Record<string, number>;
 };
 
 export type TravelPackage = {

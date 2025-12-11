@@ -13,16 +13,24 @@ export function ContactCta() {
             Looking for an assistance?
           </h3>
           <p className="text-sm sm:text-base text-muted-foreground">
-            Whether you&apos;re planning, building, or refining, we&apos;re here
-            to support you with reliable, human-centered guidance.
+            Whether you&apos;re sending love back home, booking your next
+            flight, navigating visa or tax paperwork, or shaping your digital
+            presence — we&apos;ve got you covered.&nbsp;
+            <span className="font-semibold">
+              One community. Many solutions.
+            </span>
           </p>
         </div>
 
         <Link href="/contact" prefetch={false}>
           <Button size="lg" className="cursor-pointer">
-            Let&apos;s talk
+            Let&apos;s connect
           </Button>
         </Link>
+
+        <p className="text-xs text-muted-foreground">
+          Support available in English & नेपाली (Nepali)
+        </p>
       </RevealWrapper>
     </section>
   );

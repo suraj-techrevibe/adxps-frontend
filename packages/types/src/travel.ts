@@ -175,6 +175,7 @@ export type TravelFlightDeal = {
   cover: string;
   status: string;
   order: number;
+  targetForm: string;
   createdAt: string;
   updatedAt: string;
 };
@@ -190,6 +191,7 @@ export type TravelFlightDealCreatePayload = {
   price: number;
   cover: string;
   order: number;
+  targetForm: string;
 };
 
 export type TravelFlightDealUpdatePayload = {

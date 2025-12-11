@@ -96,6 +96,7 @@ export function TravelFlightDealEditForm() {
         asset: undefined,
       },
       order: "0",
+      targetForm: "",
     },
   });
 
@@ -141,6 +142,7 @@ export function TravelFlightDealEditForm() {
           }),
         cover: formValues.cover.asset ?? "",
         order: Number(formValues.order),
+        targetForm: formValues.targetForm,
       };
 
       await updateTravelFlightDeal({
@@ -169,6 +171,7 @@ export function TravelFlightDealEditForm() {
           asset: flightDealInfo.cover,
         },
         order: flightDealInfo.order.toString(),
+        targetForm: flightDealInfo.targetForm,
       });
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -403,6 +406,32 @@ export function TravelFlightDealEditForm() {
             )}
           />
         )}
+
+        <FormField
+          control={form.control}
+          name="targetForm"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Target Form</FormLabel>
+              <Select
+                key={field.value}
+                onValueChange={field.onChange}
+                value={field.value}
+              >
+                <FormControl>
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Select an option" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  <SelectItem value="FLIGHT">Flight</SelectItem>
+                  <SelectItem value="PACKAGE">Package</SelectItem>
+                </SelectContent>
+              </Select>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
 
         <FormField
           control={form.control}

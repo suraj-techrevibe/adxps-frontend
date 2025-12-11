@@ -53,6 +53,14 @@ const travelFlightDealFormSchema = z
           message: "Order must not be less than 0.",
         }
       ),
+    targetForm: z
+      .string({
+        message: "Target form must be string",
+      })
+      .trim()
+      .nonempty({
+        message: "Target form must not be empty",
+      }),
   })
   .superRefine((values, ctx) => {
     if (!values.departureDate) {

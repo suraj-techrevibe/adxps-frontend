@@ -1,7 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
 
-import { CarrerCta } from "@/components/team/carrer-cta";
+import { CareerCta } from "@/components/team/career-cta";
 import { MeetTeamSection } from "@/components/team/meet-team-section";
 import { TeamMembersSection } from "@/components/team/team-members-section";
 import { SocialMediaSection } from "@/components/team/social-media-section";
@@ -18,7 +18,7 @@ export default function TeamPage() {
       <MeetTeamSection />
       <TeamMembersSection />
       <SocialMediaSection />
-      <CarrerCta />
+      <CareerCta />
     </main>
   );
 }

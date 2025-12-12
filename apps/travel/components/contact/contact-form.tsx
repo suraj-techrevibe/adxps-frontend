@@ -26,8 +26,8 @@ import { Button } from "@workspace/ui/components/button";
 import { Textarea } from "@workspace/ui/components/textarea";
 import { PhoneInput } from "@workspace/ui/components/phone-input";
 
+import { useSubmitTravelInquiryMutation } from "@/store/api/travel-api";
 import { contactFormSchema, ContactFormValues } from "@/schemas/contact-form";
-import { useSubmitTravelContactMutation } from "@/store/api/travel-api";
 
 const purposeOptions = [
   "My flight bookings",
@@ -44,8 +44,8 @@ type ContactFormProps = {
 };
 
 export function ContactForm({ searchOptions }: ContactFormProps) {
-  const [submitTravelContact, { isLoading: isFormSubmitting }] =
-    useSubmitTravelContactMutation();
+  const [submitTravelInquiry, { isLoading: isFormSubmitting }] =
+    useSubmitTravelInquiryMutation();
 
   const form = useForm<ContactFormValues>({
     mode: "onSubmit",
@@ -65,7 +65,7 @@ export function ContactForm({ searchOptions }: ContactFormProps) {
 
   async function handleFormSubmit(values: ContactFormValues) {
     try {
-      await submitTravelContact(values).unwrap();
+      await submitTravelInquiry(values).unwrap();
       toast.success("Submit general inquiry successfully");
       form.reset();
     } catch {
@@ -146,8 +146,12 @@ export function ContactForm({ searchOptions }: ContactFormProps) {
           name="purpose"
           render={({ field }) => (
             <FormItem className="col-span-1 sm:col-span-2">
-              <FormLabel>I am inquiry about</FormLabel>
-              <Select onValueChange={field.onChange} value={field.value}>
+              <FormLabel>Reason for inquiry</FormLabel>
+              <Select
+                key={field.value}
+                value={field.value}
+                onValueChange={field.onChange}
+              >
                 <FormControl>
                   <SelectTrigger className="w-full">
                     <SelectValue placeholder="Select an option" />

@@ -1,8 +1,8 @@
 import {
-  TravelContactSubmitPayload,
   TravelFlightBooking,
   TravelFlightBookingCreatePayload,
   TravelFlightDeal,
+  TravelInquirySubmitPayload,
   TravelPackageBooking,
   TravelPackageBookingCreatePayload,
 } from "@workspace/types/travel";
@@ -62,12 +62,12 @@ const travelApi = apiSlice.injectEndpoints({
       }),
     }),
 
-    submitTravelContact: builder.mutation<
+    submitTravelInquiry: builder.mutation<
       EmptyResponse,
-      TravelContactSubmitPayload
+      TravelInquirySubmitPayload
     >({
       query: (payload) => ({
-        url: "/travel/contact",
+        url: "/travel/inquiry",
         method: "POST",
         body: payload,
       }),
@@ -82,5 +82,5 @@ export const {
   useLazyGetTravelFlightDealByIdQuery,
   useCreateFlightBookingMutation,
   useCreatePackageBookingMutation,
-  useSubmitTravelContactMutation,
+  useSubmitTravelInquiryMutation,
 } = travelApi;

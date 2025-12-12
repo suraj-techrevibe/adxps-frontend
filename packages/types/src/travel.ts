@@ -106,7 +106,7 @@ export type TravelPackageBookingCreatePayload = {
   hasAgreed: boolean;
 };
 
-export type TravelContactSubmitPayload = {
+export type TravelInquirySubmitPayload = {
   firstName: string;
   lastName: string;
   phone: string;

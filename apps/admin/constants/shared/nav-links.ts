@@ -12,46 +12,71 @@ import { UserRoleEnum } from "@workspace/types/user";
 
 const navLinks = [
   {
-    title: "Dasboard",
-    url: "/dashboard",
-    icon: LayoutGridIcon,
-    roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+    title: "Analytics",
+    sublinks: [
+      {
+        title: "Dasboard",
+        url: "/dashboard",
+        icon: LayoutGridIcon,
+        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+      },
+    ],
   },
   {
-    title: "Currency",
-    url: "/currencies",
-    icon: CoinsIcon,
-    roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+    title: "Remittance",
+    sublinks: [
+      {
+        title: "Currency",
+        url: "/currencies",
+        icon: CoinsIcon,
+        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+      },
+    ],
   },
   {
-    title: "Flight Deal",
-    url: "/flight-deals",
-    icon: PlaneIcon,
-    roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+    title: "Travel",
+    sublinks: [
+      {
+        title: "Flight Deal",
+        url: "/flight-deals",
+        icon: PlaneIcon,
+        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+      },
+    ],
   },
   {
     title: "Event",
-    url: "/events",
-    icon: CalendarCogIcon,
-    roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+    sublinks: [
+      {
+        title: "Event",
+        url: "/events",
+        icon: CalendarCogIcon,
+        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+      },
+      {
+        title: "Event Booking",
+        url: "/event-bookings",
+        icon: TicketsIcon,
+        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+      },
+    ],
   },
   {
-    title: "Event Booking",
-    url: "/event-bookings",
-    icon: TicketsIcon,
-    roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
-  },
-  {
-    title: "Testimonial",
-    url: "/testimonials",
-    icon: MessageSquareQuoteIcon,
-    roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
-  },
-  {
-    title: "Users",
-    url: "/users",
-    icon: UsersIcon,
-    roles: [UserRoleEnum.SUPER_ADMIN],
+    title: "Others",
+    sublinks: [
+      {
+        title: "Testimonial",
+        url: "/testimonials",
+        icon: MessageSquareQuoteIcon,
+        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+      },
+      {
+        title: "Users",
+        url: "/users",
+        icon: UsersIcon,
+        roles: [UserRoleEnum.SUPER_ADMIN],
+      },
+    ],
   },
 ];
 

@@ -13,6 +13,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarGroupLabel,
 } from "@workspace/ui/components/sidebar";
 
 import { navLinks } from "@/constants/shared/nav-links";
@@ -52,32 +53,37 @@ export function Sidebar({
       </SidebarHeader>
 
       <SidebarContent>
-        <SidebarGroup>
-          <SidebarGroupContent>
-            <SidebarMenu className="gap-2">
-              {navLinks.map((item) => {
-                if (profile?.role && item.roles.includes(profile.role)) {
-                  return (
-                    <SidebarMenuItem key={item.title}>
-                      <SidebarMenuButton
-                        asChild
-                        isActive={pathname.startsWith(item.url)}
-                        className="data-[active=true]:bg-sidebar-primary data-[active=true]:text-sidebar-primary-foreground"
-                      >
-                        <Link href={item.url}>
-                          <item.icon />
-                          <span>{item.title}</span>
-                        </Link>
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
-                  );
-                }
+        {navLinks.map((item) => {
+          return (
+            <SidebarGroup key={item.title} className="py-0">
+              <SidebarGroupLabel>{item.title}</SidebarGroupLabel>
+              <SidebarGroupContent>
+                <SidebarMenu>
+                  {item.sublinks.map((subitem) => {
+                    if (profile?.role && subitem.roles.includes(profile.role)) {
+                      return (
+                        <SidebarMenuItem key={subitem.title}>
+                          <SidebarMenuButton
+                            asChild
+                            isActive={pathname.startsWith(subitem.url)}
+                            className="data-[active=true]:bg-sidebar-primary data-[active=true]:text-sidebar-primary-foreground"
+                          >
+                            <Link href={subitem.url}>
+                              <subitem.icon />
+                              <span>{subitem.title}</span>
+                            </Link>
+                          </SidebarMenuButton>
+                        </SidebarMenuItem>
+                      );
+                    }
 
-                return null;
-              })}
-            </SidebarMenu>
-          </SidebarGroupContent>
-        </SidebarGroup>
+                    return null;
+                  })}
+                </SidebarMenu>
+              </SidebarGroupContent>
+            </SidebarGroup>
+          );
+        })}
       </SidebarContent>
     </SidebarRoot>
   );

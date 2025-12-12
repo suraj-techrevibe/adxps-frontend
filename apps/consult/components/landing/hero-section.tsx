@@ -30,7 +30,12 @@ export function HeroSection() {
 
         <RevealWrapper delay={0.75} className="flex items-center gap-2">
           <Link prefetch={false} href="/book-appointment">
-            <Button size="lg">Book an appointment</Button>
+            <Button size="lg">Book appointment</Button>
+          </Link>
+          <Link prefetch={false} href="/contact">
+            <Button variant="outline" size="lg">
+              Contact us
+            </Button>
           </Link>
         </RevealWrapper>
       </div>

@@ -1,10 +1,12 @@
 import {
   ConsultAppointmentBooking,
   ConsultAppointmentBookingCreatePayload,
+  ConsultInquirySubmitPayload,
   ConsultInstructorBooking,
   ConsultInstructorBookingCreatePayload,
 } from "@workspace/types/consult";
 import { apiSlice } from "@/store/slices/api-slice";
+import { EmptyResponse } from "@workspace/types/response";
 
 const consultApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
@@ -29,10 +31,21 @@ const consultApi = apiSlice.injectEndpoints({
         body,
       }),
     }),
+
+    submitInquiry: builder.mutation<EmptyResponse, ConsultInquirySubmitPayload>(
+      {
+        query: (payload) => ({
+          url: "/consult/inquiry",
+          method: "POST",
+          body: payload,
+        }),
+      }
+    ),
   }),
 });
 
 export const {
   useCreateAppointmentBookingMutation,
   useCreateInstructorBookingMutation,
+  useSubmitInquiryMutation,
 } = consultApi;

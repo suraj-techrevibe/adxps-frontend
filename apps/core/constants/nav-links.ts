@@ -62,7 +62,7 @@ const navLinks: NavLinkItem[] = [
     title: "Team",
   },
   {
-    href: "/career",
+    href: "/careers",
     title: "Career",
   },
   {

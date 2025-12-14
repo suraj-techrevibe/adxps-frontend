@@ -18,7 +18,7 @@ export function CareerCta() {
           </p>
         </div>
 
-        <Link href="/career" prefetch={false}>
+        <Link href="/careers" prefetch={false}>
           <Button size="lg" className="cursor-pointer">
             Join now
           </Button>

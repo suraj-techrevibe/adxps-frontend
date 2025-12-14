@@ -1,24 +1,30 @@
 import React from "react";
-import { BriefcaseBusinessIcon } from "lucide-react";
 
-import {
-  Empty,
-  EmptyDescription,
-  EmptyHeader,
-  EmptyMedia,
-  EmptyTitle,
-} from "@workspace/ui/components/empty";
 import { Badge } from "@workspace/ui/components/badge";
+import { CareerList } from "@/components/career/career-list";
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
-import { CareerCategoryMenu } from "@/components/career/career-category-menu";
+import { CareerDepartmentFilter } from "@/components/career/career-department-filter";
+import { parseSearchParam } from "@workspace/utils/parse-search-params";
 
-export default function CareerPage() {
+type CareersPageProps = {
+  searchParams: Promise<{
+    department?: string | string[];
+    limit?: string | string[];
+    page?: string | string[];
+  }>;
+};
+
+export default async function CareersPage({ searchParams }: CareersPageProps) {
+  const resolvedSearchParams = await searchParams;
+
+  const department = parseSearchParam(
+    resolvedSearchParams.department,
+    "string"
+  );
+
   return (
     <main>
-      <section
-        id="faq-section"
-        className="px-6 py-12 max-w-[80rem] mx-auto space-y-12"
-      >
+      <section className="px-6 py-12 max-w-[80rem] mx-auto space-y-12">
         <div className="max-w-2xl mx-auto space-y-6">
           <div className="flex flex-col gap-2 items-center text-center">
             <RevealWrapper>
@@ -42,24 +48,11 @@ export default function CareerPage() {
           </div>
 
           <RevealWrapper>
-            <CareerCategoryMenu />
+            <CareerDepartmentFilter filters={{ department }} />
           </RevealWrapper>
         </div>
 
-        <RevealWrapper>
-          <Empty>
-            <EmptyHeader>
-              <EmptyMedia variant="icon">
-                <BriefcaseBusinessIcon />
-              </EmptyMedia>
-              <EmptyTitle>No Jobs Available</EmptyTitle>
-              <EmptyDescription>
-                There are no openings available right now. Please check back
-                later.
-              </EmptyDescription>
-            </EmptyHeader>
-          </Empty>
-        </RevealWrapper>
+        <CareerList filters={{ department }} />
       </section>
     </main>
   );

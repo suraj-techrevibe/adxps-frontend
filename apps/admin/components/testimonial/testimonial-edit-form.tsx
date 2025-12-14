@@ -4,7 +4,6 @@ import {
   CheckIcon,
   ChevronsUpDownIcon,
   CloudAlertIcon,
-  Loader2Icon,
   UploadIcon,
   XIcon,
 } from "lucide-react";
@@ -178,7 +177,7 @@ export function TestimonialEditForm() {
   if (isLoading) {
     return (
       <div className="w-full py-12 flex justify-center items-center">
-        <Loader2Icon className="size-5 animate-spin" />
+        <Spinner />
       </div>
     );
   }
@@ -499,11 +498,7 @@ export function TestimonialEditForm() {
             className="min-w-24"
             disabled={isFormSubmitting}
           >
-            {isFormSubmitting ? (
-              <Loader2Icon className="size-5 animate-spin" />
-            ) : (
-              "Update"
-            )}
+            {isFormSubmitting ? <Spinner /> : "Update"}
           </Button>
         </div>
       </form>

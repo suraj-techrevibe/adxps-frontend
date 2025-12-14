@@ -1,16 +1,10 @@
 "use client";
 
-import {
-  CheckIcon,
-  ChevronsUpDownIcon,
-  Loader2Icon,
-  UploadIcon,
-  XIcon,
-} from "lucide-react";
 import React from "react";
 import Image from "next/image";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { CheckIcon, ChevronsUpDownIcon, UploadIcon, XIcon } from "lucide-react";
 
 import {
   Form,
@@ -440,11 +434,7 @@ export function TestimonialCreateForm() {
             className="min-w-24"
             disabled={isFormSubmitting}
           >
-            {isFormSubmitting ? (
-              <Loader2Icon className="size-5 animate-spin" />
-            ) : (
-              "Submit"
-            )}
+            {isFormSubmitting ? <Spinner /> : "Submit"}
           </Button>
         </div>
       </form>

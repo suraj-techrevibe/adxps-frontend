@@ -46,9 +46,13 @@
       "types": "./src/user.ts",
       "default": "./dist/user.js"
     },
-     "./testimonial": {
+    "./testimonial": {
       "types": "./src/testimonial.ts",
       "default": "./dist/testimonial.js"
+    },
+    "./career": {
+      "types": "./src/career.ts",
+      "default": "./dist/career.js"
     }
   },
   "devDependencies": {

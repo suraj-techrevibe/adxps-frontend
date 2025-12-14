@@ -1,7 +1,9 @@
 import {
+  BriefcaseBusinessIcon,
   CalendarCogIcon,
   CoinsIcon,
   LayoutGridIcon,
+  LucideIcon,
   MessageSquareQuoteIcon,
   PlaneIcon,
   TicketsIcon,
@@ -10,7 +12,19 @@ import {
 
 import { UserRoleEnum } from "@workspace/types/user";
 
-const navLinks = [
+type NavSublink = {
+  title: string;
+  url: string;
+  icon: LucideIcon;
+  roles: UserRoleEnum[];
+};
+
+type NavLink = {
+  title: string;
+  sublinks: NavSublink[];
+};
+
+const navLinks: NavLink[] = [
   {
     title: "Analytics",
     sublinks: [
@@ -57,6 +71,17 @@ const navLinks = [
         title: "Event Booking",
         url: "/event-bookings",
         icon: TicketsIcon,
+        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+      },
+    ],
+  },
+  {
+    title: "Careers",
+    sublinks: [
+      {
+        title: "Openings",
+        url: "/careers",
+        icon: BriefcaseBusinessIcon,
         roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
       },
     ],

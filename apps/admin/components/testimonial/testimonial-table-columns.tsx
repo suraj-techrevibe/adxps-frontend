@@ -9,7 +9,7 @@ import { TestimonialTableRowActions } from "@/components/testimonial/testimonial
 
 import { cn } from "@workspace/ui/lib/utils";
 import { Testimonial } from "@workspace/types/testimonial";
-import { travelFlightDealStatuses } from "@/constants/travel/travel-flight-deal-statuses";
+import { testimonialStatuses } from "@/constants/testimonial/testimonial-statuses";
 import { testimonialColumnHeaderrMaps } from "@/constants/testimonial/testimonial-column-headers";
 
 const columnHelper = createColumnHelper<Testimonial>();
@@ -122,8 +122,8 @@ export const testimonialTableColumns = [
       />
     ),
     cell: (info) => {
-      const status = travelFlightDealStatuses.find(
-        (deal) => deal.value === info.getValue<string>()
+      const status = testimonialStatuses.find(
+        (item) => item.value === info.getValue<string>()
       );
 
       return (

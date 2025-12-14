@@ -7,7 +7,7 @@ import {
 import { apiSlice } from "@/store/slices/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
 
-const travelApi = apiSlice.injectEndpoints({
+const testimonialApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getTestimonials: builder.query<
       PaginatedResponse<Testimonial>,
@@ -82,4 +82,4 @@ export const {
   useCreateTestimonialMutation,
   useUpdateTestimonialMutation,
   useChangeTestimonialStatusMutation,
-} = travelApi;
+} = testimonialApi;

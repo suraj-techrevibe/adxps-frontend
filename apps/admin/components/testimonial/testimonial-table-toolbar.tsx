@@ -7,7 +7,7 @@ import { DataTableFacetedFilter } from "@/components/shared/data-table-faceted-f
 
 import { siteScopes } from "@/constants/shared/site-scopes";
 import { testimonialStatuses } from "@/constants/testimonial/testimonial-statuses";
-import { travelFlightDealColumnHeaderrMaps } from "@/constants/travel/travel-flight-deal-column-headers";
+import { testimonialColumnHeaderrMaps } from "@/constants/testimonial/testimonial-column-headers";
 
 interface TestimonialTableToolbarProps<TData> {
   table: Table<TData>;
@@ -39,7 +39,7 @@ export function TestimonialTableToolbar<TData>({
       <div className="flex items-center gap-2">
         <DataTableViewOptions
           table={table}
-          columnHeaderMaps={travelFlightDealColumnHeaderrMaps}
+          columnHeaderMaps={testimonialColumnHeaderrMaps}
         />
       </div>
     </div>

@@ -15,7 +15,7 @@ export function HeroSection() {
         <div className="w-full sm:max-w-xl space-y-4">
           <RevealWrapper animateOnView={false}>
             <h1 className="text-4xl sm:text-5xl font-display font-bold text-center">
-              Your One-Stop Hub For Global Needs
+              Where Your Jounery Meets The Right Support
             </h1>
           </RevealWrapper>
 

@@ -5,6 +5,7 @@ import { CareerList } from "@/components/career/career-list";
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 import { CareerDepartmentFilter } from "@/components/career/career-department-filter";
 import { parseSearchParam } from "@workspace/utils/parse-search-params";
+import { getPublicCareers } from "@/services/get-public-events";
 
 type CareersPageProps = {
   searchParams: Promise<{
@@ -14,13 +15,30 @@ type CareersPageProps = {
   }>;
 };
 
+function extractParams(params: Awaited<CareersPageProps["searchParams"]>) {
+  const department = parseSearchParam(params.department, "string");
+
+  const page = parseInt(parseSearchParam(params.page, "string", "1"), 10);
+  const limit = parseInt(parseSearchParam(params.limit, "string", "6"), 10);
+
+  return { department, page, limit };
+}
+
 export default async function CareersPage({ searchParams }: CareersPageProps) {
   const resolvedSearchParams = await searchParams;
+  const extractedSearchParams = extractParams(resolvedSearchParams);
 
-  const department = parseSearchParam(
-    resolvedSearchParams.department,
-    "string"
+  const queryParams = new URLSearchParams(
+    Object.entries({
+      page: extractedSearchParams.page.toString(),
+      limit: extractedSearchParams.limit.toString(),
+      ...(extractedSearchParams.department.length && {
+        department: extractedSearchParams.department,
+      }),
+    })
   );
+
+  const careerResult = await getPublicCareers(queryParams.toString());
 
   return (
     <main>
@@ -48,11 +66,16 @@ export default async function CareersPage({ searchParams }: CareersPageProps) {
           </div>
 
           <RevealWrapper>
-            <CareerDepartmentFilter filters={{ department }} />
+            <CareerDepartmentFilter
+              filters={{ department: extractedSearchParams.department }}
+            />
           </RevealWrapper>
         </div>
 
-        <CareerList filters={{ department }} />
+        <CareerList
+          careerResult={careerResult}
+          searchParams={resolvedSearchParams}
+        />
       </section>
     </main>
   );

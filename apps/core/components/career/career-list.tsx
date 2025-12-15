@@ -14,15 +14,15 @@ import {
   EmptyTitle,
 } from "@workspace/ui/components/empty";
 import { Button } from "@workspace/ui/components/button";
+import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
+import { CareerPagination } from "@/components/career/career-list-pagination";
 
+import { cn } from "@workspace/ui/lib/utils";
+import { Career } from "@workspace/types/career";
+import { PaginatedResponse } from "@workspace/types/response";
 import { workSettingOptions } from "@/constants/work-setting-options";
 import { employmentTypeOptions } from "@/constants/employment-type-options";
 import { experienceLevelOptions } from "@/constants/experience-level-options";
-import { PaginatedResponse } from "@workspace/types/response";
-import { Career } from "@workspace/types/career";
-import { CareerPagination } from "@/components/career/career-list-pagination";
-import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
-import { cn } from "@workspace/ui/lib/utils";
 
 type CareerListProps = {
   careerResult: PaginatedResponse<Career> | null;

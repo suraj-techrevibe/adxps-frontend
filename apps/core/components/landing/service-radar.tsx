@@ -6,6 +6,11 @@ import Image from "next/image";
 import { cn } from "@workspace/ui/lib/utils";
 import { services } from "@/constants/services";
 
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@workspace/ui/components/popover";
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 
 export default function ServiceRadar() {
@@ -54,7 +59,7 @@ export default function ServiceRadar() {
         </div>
 
         <div className="absolute bottom-0 left-1/2 -translate-x-1/2 -translate-y-1/2">
-          <div className="size-[28rem] sm:size-[40rem] rounded-full absolute inset-0 left-1/2 top-1/2  -translate-x-1/2 -translate-y-1/2 transform bg-[conic-gradient(rgba(245,158,11,0)_0deg,rgba(245,158,11,0)_90deg,rgba(245,158,11,0.4)_180deg,rgba(245,158,11,0)_180deg,rgba(245,158,11,0)_360deg)] animate-radar-spin" />
+          <div className="size-[28rem] sm:size-[40rem] rounded-full absolute inset-0 left-1/2 top-1/2  -translate-x-1/2 -translate-y-1/2 transform bg-[conic-gradient(rgba(245,158,11,0)_0deg,rgba(245,158,11,0)_90deg,rgba(245,158,11,0.4)_180deg,rgba(245,158,11,0)_180deg,rgba(245,158,11,0)_360deg)] animate-radar-spin pointer-events-none" />
         </div>
       </div>
 
@@ -79,11 +84,13 @@ export default function ServiceRadar() {
   );
 }
 
-type RadarCircleProps = React.ComponentProps<"div"> & {
+type RadarCircleProps = {
   delay: number;
+  className?: string;
+  style?: React.CSSProperties;
 };
 
-function RadarCircle({ delay, className, style, ...props }: RadarCircleProps) {
+function RadarCircle({ delay, className, style }: RadarCircleProps) {
   return (
     <RevealWrapper
       delay={delay}
@@ -95,16 +102,17 @@ function RadarCircle({ delay, className, style, ...props }: RadarCircleProps) {
         "absolute inset-0 left-1/2 top-1/2  -translate-x-1/2 -translate-y-1/2 transform rounded-full border border-primary bg-[radial-gradient(circle,rgba(249,197,109,0)_0%,rgba(249,197,109,0.3)_80%,rgba(249,197,109,0.6)_100%)]",
         className
       )}
-      {...props}
     />
   );
 }
 
-type RadarLineProps = React.ComponentProps<"div"> & {
+type RadarLineProps = {
   delay: number;
+  className?: string;
+  style?: React.CSSProperties;
 };
 
-function RadarLine({ delay, className, style, ...props }: RadarLineProps) {
+function RadarLine({ delay, className, style }: RadarLineProps) {
   return (
     <RevealWrapper
       delay={delay}
@@ -116,15 +124,17 @@ function RadarLine({ delay, className, style, ...props }: RadarLineProps) {
         "bg-primary absolute inset-0 w-[14rem] sm:w-[20rem] h-px origin-left",
         className
       )}
-      {...props}
     />
   );
 }
 
-type ServiceItemProps = React.ComponentProps<"div"> & {
+type ServiceItemProps = {
   blinkDelay: string;
   serviceTitle: string;
   serviceSubtitle: string;
+  className?: string;
+  style?: React.CSSProperties;
+  children: React.ReactNode;
 };
 
 function ServiceItem({
@@ -133,7 +143,6 @@ function ServiceItem({
   serviceSubtitle,
   className,
   children,
-  ...props
 }: ServiceItemProps) {
   return (
     <RevealWrapper
@@ -145,7 +154,6 @@ function ServiceItem({
         "relative bg-background size-10 sm:size-16 flex justify-center items-center rounded-full shadow-[0px_4px_6px_-1px_rgba(245,158,11,0.4)]",
         className
       )}
-      {...props}
     >
       <div
         style={{
@@ -153,7 +161,20 @@ function ServiceItem({
         }}
         className="absolute bg-transparent w-full h-full rounded-full shadow-[0px_0px_12px_4px_rgba(245,158,11,0.5)] animate-radar-blink opacity-0 pointer-events-none"
       />
+
       {children}
+
+      <Popover>
+        <PopoverTrigger asChild>
+          <div className="w-full h-full absolute" />
+        </PopoverTrigger>
+        <PopoverContent align="center" className="w-48 p-2">
+          <div className="text-center">
+            <p className="text-sm font-semibold">{serviceTitle}</p>
+            <p className="text-xs text-muted-foreground">{serviceSubtitle}</p>
+          </div>
+        </PopoverContent>
+      </Popover>
     </RevealWrapper>
   );
 }

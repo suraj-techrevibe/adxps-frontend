@@ -28,8 +28,7 @@ const services: Service[] = [
   {
     id: "service-1",
     title: "Travel & Bookings",
-    subtitle:
-      "Enjoy smooth and hassle-free travel bookings with personalized support.",
+    subtitle: "Enjoy smooth travel bookings with personalized support.",
     description:
       "We take the stress out of travel by offering end-to-end booking solutions. Whether you're planning a holiday, a business trip, or a family visit abroad, we handle everything from flight reservations and hotel accommodations to visa assistance and travel insurance.",
     imageUrl:
@@ -53,8 +52,7 @@ const services: Service[] = [
   {
     id: "service-2",
     title: "Education & Visa",
-    subtitle:
-      "Get professional advice and strategic solutions to help you grow.",
+    subtitle: "Get professional advice and solutions to help you grow.",
     description:
       "We provide expert consultation for students and professionals who aspire to study or work overseas. From helping you choose the right course and university to assisting with application processes, visa documentation, and interview preparation—we guide you every step of the way.",
     imageUrl:
@@ -78,7 +76,7 @@ const services: Service[] = [
   {
     id: "service-3",
     title: "Taxation & Finance",
-    subtitle: "Navigate complex tax and finance matters with expert guidance.",
+    subtitle: "Navigate finance matters with expert guidance.",
     description:
       "Navigating tax systems can be complicated, but we make it easy. Our tax professionals assist individuals and businesses in filing accurate and timely tax returns, maximizing eligible deductions, and ensuring full compliance with local regulations.",
     imageUrl:
@@ -102,8 +100,7 @@ const services: Service[] = [
   {
     id: "service-4",
     title: "Remittance",
-    subtitle:
-      "Send and receive funds worldwide with fast, secure, and affordable remittance services.",
+    subtitle: "Transfer funds globally with reliability and speed.",
     description:
       "We provide secure, fast, and affordable international money transfer services. Whether you're sending money to family, paying tuition fees abroad, or managing overseas business transactions, our remittance solutions ensure your funds arrive safely and promptly.",
     imageUrl:
@@ -123,8 +120,7 @@ const services: Service[] = [
   {
     id: "service-5",
     title: "Events",
-    subtitle:
-      "Navigate complex tax landscapes with professional guidance and support.",
+    subtitle: "Plan and attend events with a smooth, reliable platform.",
     description:
       "From small private gatherings to large-scale corporate functions, we offer professional event planning and booking services. Our team handles venue selection, logistics, vendor coordination, and on-site management to ensure your event runs smoothly.",
     imageUrl:
@@ -144,8 +140,7 @@ const services: Service[] = [
   {
     id: "service-6",
     title: "IT Solutions",
-    subtitle:
-      "Strengthen your online presence and operations with tech-driven services.",
+    subtitle: "Empower your business with seamless digital services.",
     description:
       "In today’s digital world, we help individuals and businesses stay ahead through innovative IT solutions. Our services include website design and development, custom software applications, e-commerce platforms, system maintenance, and tech consultancy.",
     imageUrl:

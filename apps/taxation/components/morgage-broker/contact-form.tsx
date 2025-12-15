@@ -27,6 +27,7 @@ import { Textarea } from "@workspace/ui/components/textarea";
 import { PhoneInput } from "@workspace/ui/components/phone-input";
 
 import { contactFormSchema, ContactFormValues } from "@/schemas/contact-form";
+import { useSubmitMortgageBrokerInquiryMutation } from "@/store/api/inquiry-api";
 
 const purposeOptions = [
   "Home Loan",
@@ -45,8 +46,8 @@ type ContactFormProps = {
 };
 
 export function ContactForm({ searchOptions }: ContactFormProps) {
-  //   const [submitTravelInquiry, { isLoading: isFormSubmitting }] =
-  //     useSubmitTravelInquiryMutation();
+  const [submitInquiry, { isLoading: isFormSubmitting }] =
+    useSubmitMortgageBrokerInquiryMutation();
 
   const form = useForm<ContactFormValues>({
     mode: "onSubmit",
@@ -66,7 +67,7 @@ export function ContactForm({ searchOptions }: ContactFormProps) {
 
   async function handleFormSubmit(values: ContactFormValues) {
     try {
-      //   await submitTravelInquiry(values).unwrap();
+      await submitInquiry(values).unwrap();
       toast.success("Submit general inquiry successfully");
       form.reset();
     } catch {
@@ -194,12 +195,11 @@ export function ContactForm({ searchOptions }: ContactFormProps) {
 
         <div className="flex gap-2 justify-end col-span-1 sm:col-span-2">
           <Button type="submit" className="w-24">
-            {/* {isFormSubmitting ? (
+            {isFormSubmitting ? (
               <Icons.spinner className="w-4 h-4 animate-spin" />
             ) : (
               "Submit"
-            )} */}
-            Submit
+            )}
           </Button>
         </div>
       </form>

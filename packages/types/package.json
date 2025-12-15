@@ -53,6 +53,10 @@
     "./career": {
       "types": "./src/career.ts",
       "default": "./dist/career.js"
+    },
+    "./inquiry": {
+      "types": "./src/inquiry.ts",
+      "default": "./dist/inquiry.js"
     }
   },
   "devDependencies": {

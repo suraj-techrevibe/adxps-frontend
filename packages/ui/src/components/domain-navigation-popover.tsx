@@ -7,65 +7,18 @@ import {
 } from "@workspace/ui/components/popover";
 import { Button } from "@workspace/ui/components/button";
 
-const domains = [
-  {
-    id: "domain-1",
-    title: "AD Express",
-    avatar:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNtJjbFMWQV3HATceW7Uf05v1CSaNu9wmoPsFg",
-    url: process.env.NEXT_PUBLIC_DOMAIN_CORE!,
-  },
+type DomainNavigationPopoverProps = {
+  domainNavItems: Array<{
+    id: string;
+    title: string;
+    avatar: string;
+    url: string;
+  }>;
+};
 
-  {
-    id: "domain-2",
-    title: "AD Travel",
-    avatar:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNLrzKMJ9c9esV7rxhb30JdIvutYKFjf5wqTaR",
-    url: process.env.NEXT_PUBLIC_DOMAIN_TRAVEL!,
-  },
-
-  {
-    id: "domain-3",
-    title: "AD Consult",
-    avatar:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNhcQ68Cp3B2OFvNa4VC7UEWMchizoJmIApluR",
-    url: process.env.NEXT_PUBLIC_DOMAIN_CONSULT!,
-  },
-
-  {
-    id: "domain-4",
-    title: "AD Tax",
-    avatar:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRN0FH94znVdF8GQs6p1hBtMnlVyHgYjcm2PXRK",
-    url: process.env.NEXT_PUBLIC_DOMAIN_TAX!,
-  },
-
-  {
-    id: "domain-5",
-    title: "AD Remit",
-    avatar:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNRMGrWvxLvaDgkG568NrxUbO213t4JwEqMRTm",
-    url: process.env.NEXT_PUBLIC_DOMAIN_REMIT!,
-  },
-
-  {
-    id: "domain-6",
-    title: "AD Event",
-    avatar:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNn0OGrydWE5botg386TuMpDnq4RSdw0xzfXZN",
-    url: process.env.NEXT_PUBLIC_DOMAIN_EVENT!,
-  },
-
-  {
-    id: "domain-7",
-    title: "Techrevibe",
-    avatar:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNNL2Vf5gGGuRJ2F1rPgak79hdq8CYnljmcbx3",
-    url: process.env.NEXT_PUBLIC_DOMAIN_IT!,
-  },
-];
-
-export function DomainNavigationPopover() {
+export function DomainNavigationPopover({
+  domainNavItems,
+}: DomainNavigationPopoverProps) {
   return (
     <Popover>
       <PopoverTrigger asChild>
@@ -75,7 +28,7 @@ export function DomainNavigationPopover() {
       </PopoverTrigger>
       <PopoverContent align="end" className="w-70">
         <div className="grid grid-cols-2 gap-1">
-          {domains.map((item) => {
+          {domainNavItems.map((item) => {
             return (
               <a
                 key={item.id}

@@ -26,6 +26,7 @@ import { DomainNavigationPopover } from "@workspace/ui/components/domain-navigat
 
 import { cn } from "@workspace/ui/lib/utils";
 import { navLinks } from "@/constants/nav-links";
+import { domainNavItems } from "@/constants/domain-nav-items";
 
 export function Header() {
   const [lastScrollY, setLastScrollY] = useState<number>(0);
@@ -86,7 +87,7 @@ export function Header() {
       </NavigationMenu>
 
       <div className="flex items-center gap-2 flex-1 justify-end">
-        <DomainNavigationPopover />
+        <DomainNavigationPopover domainNavItems={domainNavItems} />
 
         <UserMenu />
 

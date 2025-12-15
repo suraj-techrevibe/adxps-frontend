@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Mono, Open_Sans, Outfit } from "next/font/google";
 
 import "@workspace/ui/styles/globals.css";
 
@@ -10,14 +10,20 @@ import { StoreProvider } from "@/components/provider/store-provider";
 import { ThemeProvider } from "@workspace/ui/components/theme-provider";
 import { ProfileProvider } from "@/components/provider/profile-provider";
 
-const fontSans = Geist({
+const fontSans = Open_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
 });
 
-const fontMono = Geist_Mono({
+const fontDisplay = Outfit({
+  subsets: ["latin"],
+  variable: "--font-display",
+});
+
+const fontMono = IBM_Plex_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
+  weight: "400",
 });
 
 export const metadata: Metadata = {
@@ -40,7 +46,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <body
-        className={`${fontSans.variable} ${fontMono.variable} font-sans antialiased `}
+        className={`${fontSans.variable} ${fontDisplay.variable} ${fontMono.variable} font-sans antialiased `}
       >
         <StoreProvider>
           <ThemeProvider

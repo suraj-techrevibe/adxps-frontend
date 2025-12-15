@@ -4,6 +4,7 @@ import { FaqSection } from "@/components/landing/faq-section";
 import { WhySection } from "@/components/landing/why-section";
 import { HeroSection } from "@/components/landing/hero-section";
 import { CalculatorSection } from "@/components/landing/calculator-section";
+import { MortgageBrokerSection } from "@/components/landing/mortgage-broker-section";
 
 export default function LandingPage() {
   return (
@@ -11,6 +12,7 @@ export default function LandingPage() {
       <HeroSection />
       <WhySection />
       <CalculatorSection />
+      <MortgageBrokerSection />
       <FaqSection />
     </main>
   );

@@ -1,15 +1,16 @@
 "use client";
 
-import React from "react";
-import { format } from "date-fns";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
 import {
   CalendarIcon,
   CheckIcon,
   ChevronsUpDownIcon,
   CloudAlertIcon,
 } from "lucide-react";
+import React from "react";
+import { format } from "date-fns";
+import { useForm } from "react-hook-form";
+import { useParams } from "next/navigation";
+import { zodResolver } from "@hookform/resolvers/zod";
 
 import {
   Form,
@@ -21,42 +22,18 @@ import {
   FormMessage,
 } from "@workspace/ui/components/form";
 import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@workspace/ui/components/card";
+import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
 } from "@workspace/ui/components/select";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@workspace/ui/components/popover";
-import { Input } from "@workspace/ui/components/input";
-import { toast } from "@workspace/ui/components/sonner";
-import { Button } from "@workspace/ui/components/button";
-import { Spinner } from "@workspace/ui/components/spinner";
-import { Calendar } from "@workspace/ui/components/calendar";
-import { Textarea } from "@workspace/ui/components/textarea";
-
-import { cn } from "@workspace/ui/lib/utils";
-import { CareerCreatePayload } from "@workspace/types/career";
-import {
-  useCreateCareerMutation,
-  useGetCareerByIdQuery,
-  useUpdateCareerMutation,
-} from "@/store/api/career-api";
-import { careerFormSchema, CareerFormValues } from "@/schemas/career";
-import { careerDepartments } from "@/constants/career/career-departments";
-import { workSettingOptions } from "@/constants/career/work-setting-options";
-import { employmentTypeOptions } from "@/constants/career/employment-type-options";
-import { experienceLevelOptions } from "@/constants/career/experience-level-options";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@workspace/ui/components/card";
 import {
   Command,
   CommandEmpty,
@@ -65,10 +42,31 @@ import {
   CommandItem,
   CommandList,
 } from "@workspace/ui/components/command";
-import { currencies } from "@/constants/shared/currencies";
-import { Switch } from "@workspace/ui/components/switch";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@workspace/ui/components/popover";
 import { RichTextEditor } from "@/rich-text-editor";
-import { useParams } from "next/navigation";
+import { Input } from "@workspace/ui/components/input";
+import { toast } from "@workspace/ui/components/sonner";
+import { Button } from "@workspace/ui/components/button";
+import { Switch } from "@workspace/ui/components/switch";
+import { Spinner } from "@workspace/ui/components/spinner";
+import { Calendar } from "@workspace/ui/components/calendar";
+import { Textarea } from "@workspace/ui/components/textarea";
+
+import { cn } from "@workspace/ui/lib/utils";
+import {
+  useGetCareerByIdQuery,
+  useUpdateCareerMutation,
+} from "@/store/api/career-api";
+import { currencies } from "@/constants/shared/currencies";
+import { careerFormSchema, CareerFormValues } from "@/schemas/career";
+import { careerDepartments } from "@/constants/career/career-departments";
+import { workSettingOptions } from "@/constants/career/work-setting-options";
+import { employmentTypeOptions } from "@/constants/career/employment-type-options";
+import { experienceLevelOptions } from "@/constants/career/experience-level-options";
 
 export function CareerEditForm() {
   const params = useParams<{ careerId: string }>();
@@ -133,7 +131,9 @@ export function CareerEditForm() {
         qualifications: formValues.qualifications,
         responsibilities: formValues.responsibilities,
         location: formValues.location ?? "",
-        deadline: formValues.deadline?.toISOString()!,
+        deadline: formValues.deadline
+          ? formValues.deadline.toISOString()
+          : new Date().toISOString(),
       };
 
       await updateCareer({

@@ -30,7 +30,7 @@ export function ClipboardItem({ text }: ClipboardItemProps) {
         variant="ghost"
         onClick={copyToClipboard}
         disabled={!text}
-        className="rounded-lg hover:bg-zinc-100 dark:hover:bg-zinc-700"
+        className="rounded-lg hover:bg-accent"
       >
         {isCopied ? (
           <CheckIcon className="size-4 text-muted-foreground" />

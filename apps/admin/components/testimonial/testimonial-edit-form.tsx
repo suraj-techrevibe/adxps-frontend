@@ -147,7 +147,6 @@ export function TestimonialEditForm() {
         id: params.testimonialId,
         body: payload,
       }).unwrap();
-      form.reset();
       toast.success("Update testimonial successfully");
     } catch {
       toast.error("Failed to update testimonial");

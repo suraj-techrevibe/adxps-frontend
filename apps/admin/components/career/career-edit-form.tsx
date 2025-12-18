@@ -140,7 +140,6 @@ export function CareerEditForm() {
         id: params.careerId,
         body: payload,
       }).unwrap();
-      form.reset();
       toast.success("Update career opening successfully");
     } catch {
       toast.error("Failed to update career opening");

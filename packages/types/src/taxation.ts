@@ -1,6 +1,16 @@
-import { GenderEnum, SalutationEnum, VisaStatusEnum } from "./shared.js";
+import {
+  BookingPayment,
+  BookingPaymentStatusEnum,
+  BookingWorkflow,
+  BookingWorkflowStatusEnum,
+  GenderEnum,
+  SalutationEnum,
+  VisaStatusEnum,
+} from "./shared.js";
 
 type TaxFiling = {
+  id: string;
+  referenceNumber: string;
   title: SalutationEnum;
   firstName: string;
   middleName: string | null;
@@ -50,7 +60,8 @@ type TaxFiling = {
   paymentDoc: string;
   notes: string | null;
   hasAgreed: boolean;
-  referenceNumber: string;
+  workflow: BookingWorkflow;
+  payment: BookingPayment;
 };
 
 type TaxFilingCreatePayload = {

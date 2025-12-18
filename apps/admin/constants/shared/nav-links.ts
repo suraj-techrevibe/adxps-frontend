@@ -2,6 +2,7 @@ import {
   BriefcaseBusinessIcon,
   CalendarCogIcon,
   CoinsIcon,
+  FileEditIcon,
   LayoutGridIcon,
   LucideIcon,
   MessageSquareQuoteIcon,
@@ -37,12 +38,12 @@ const navLinks: NavLink[] = [
     ],
   },
   {
-    title: "Remittance",
+    title: "Taxation",
     sublinks: [
       {
-        title: "Currency",
-        url: "/currencies",
-        icon: CoinsIcon,
+        title: "File Tax",
+        url: "/tax-filings",
+        icon: FileEditIcon,
         roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
       },
     ],
@@ -54,6 +55,17 @@ const navLinks: NavLink[] = [
         title: "Flight Deal",
         url: "/flight-deals",
         icon: PlaneIcon,
+        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+      },
+    ],
+  },
+  {
+    title: "Remittance",
+    sublinks: [
+      {
+        title: "Currency",
+        url: "/currencies",
+        icon: CoinsIcon,
         roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
       },
     ],

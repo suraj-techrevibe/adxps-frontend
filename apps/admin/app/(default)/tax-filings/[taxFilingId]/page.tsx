@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   title: "File Tax Detail - Admin Panel",
 };
 
-export default function EventBookingDetailPage() {
+export default function TaxFilingDetailPage() {
   return (
     <ViewLayout
       title="File Tax Detail"

@@ -63,12 +63,3 @@ export type ConsultInstructorBooking = {
   createdAt: string;
   updateAt: string;
 };
-
-export type ConsultInquirySubmitPayload = {
-  firstName: string;
-  lastName: string;
-  phone: string;
-  email: string;
-  purpose: string;
-  notes: string;
-};

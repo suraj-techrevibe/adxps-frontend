@@ -26,14 +26,14 @@ import { Button } from "@workspace/ui/components/button";
 import { Textarea } from "@workspace/ui/components/textarea";
 import { PhoneInput } from "@workspace/ui/components/phone-input";
 
-import { useSubmitTravelInquiryMutation } from "@/store/api/travel-api";
+import { useSubmitTravelInquiryMutation } from "@/store/api/inquiry-api";
 import { contactFormSchema, ContactFormValues } from "@/schemas/contact-form";
 
 const purposeOptions = [
   "My flight bookings",
   "Hot flight deals",
   "More travel packages",
-  "Update on my travel visa",
+  "Inquiry on my travel visa",
   "Other",
 ];
 

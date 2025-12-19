@@ -2,12 +2,11 @@ import {
   TravelFlightBooking,
   TravelFlightBookingCreatePayload,
   TravelFlightDeal,
-  TravelInquirySubmitPayload,
   TravelPackageBooking,
   TravelPackageBookingCreatePayload,
 } from "@workspace/types/travel";
 import { apiSlice } from "@/store/slices/api-slice";
-import { EmptyResponse, PaginatedResponse } from "@workspace/types/response";
+import { PaginatedResponse } from "@workspace/types/response";
 
 const travelApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
@@ -61,17 +60,6 @@ const travelApi = apiSlice.injectEndpoints({
         body: payload,
       }),
     }),
-
-    submitTravelInquiry: builder.mutation<
-      EmptyResponse,
-      TravelInquirySubmitPayload
-    >({
-      query: (payload) => ({
-        url: "/travel/inquiry",
-        method: "POST",
-        body: payload,
-      }),
-    }),
   }),
 });
 
@@ -82,5 +70,4 @@ export const {
   useLazyGetTravelFlightDealByIdQuery,
   useCreateFlightBookingMutation,
   useCreatePackageBookingMutation,
-  useSubmitTravelInquiryMutation,
 } = travelApi;

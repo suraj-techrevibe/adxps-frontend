@@ -27,12 +27,12 @@ import { Textarea } from "@workspace/ui/components/textarea";
 import { PhoneInput } from "@workspace/ui/components/phone-input";
 
 import { inquiryPurposes } from "@/constants/inquiry-purposes";
-import { useSubmitInquiryMutation } from "@/store/api/consult-api";
+import { useSubmitConsultInquiryMutation } from "@/store/api/inquiry-api";
 import { inquiryFormSchema, InquiryFormValues } from "@/schemas/inquiry-form";
 
 export function InquiryForm() {
   const [submitInquiry, { isLoading: isFormSubmitting }] =
-    useSubmitInquiryMutation();
+    useSubmitConsultInquiryMutation();
 
   const form = useForm<InquiryFormValues>({
     mode: "onSubmit",

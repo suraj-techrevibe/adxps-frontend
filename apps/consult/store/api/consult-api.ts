@@ -1,7 +1,6 @@
 import {
   ConsultAppointmentBooking,
   ConsultAppointmentBookingCreatePayload,
-  ConsultInquirySubmitPayload,
   ConsultInstructorBooking,
   ConsultInstructorBookingCreatePayload,
 } from "@workspace/types/consult";
@@ -31,21 +30,10 @@ const consultApi = apiSlice.injectEndpoints({
         body,
       }),
     }),
-
-    submitInquiry: builder.mutation<EmptyResponse, ConsultInquirySubmitPayload>(
-      {
-        query: (payload) => ({
-          url: "/consult/inquiry",
-          method: "POST",
-          body: payload,
-        }),
-      }
-    ),
   }),
 });
 
 export const {
   useCreateAppointmentBookingMutation,
   useCreateInstructorBookingMutation,
-  useSubmitInquiryMutation,
 } = consultApi;

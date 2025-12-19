@@ -2,7 +2,7 @@ import { apiSlice } from "@/store/slices/api-slice";
 import { EmptyResponse } from "@workspace/types/response";
 import { MortgageBrokerInquirySubmitPayload } from "@workspace/types/inquiry";
 
-const taxationApi = apiSlice.injectEndpoints({
+const inquiryApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     submitMortgageBrokerInquiry: builder.mutation<
       EmptyResponse,
@@ -17,4 +17,4 @@ const taxationApi = apiSlice.injectEndpoints({
   }),
 });
 
-export const { useSubmitMortgageBrokerInquiryMutation } = taxationApi;
+export const { useSubmitMortgageBrokerInquiryMutation } = inquiryApi;

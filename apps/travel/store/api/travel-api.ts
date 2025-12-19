@@ -44,7 +44,7 @@ const travelApi = apiSlice.injectEndpoints({
       TravelFlightBookingCreatePayload
     >({
       query: (payload) => ({
-        url: "/travel/flight-booking",
+        url: "/travel/flight-bookings",
         method: "POST",
         body: payload,
       }),
@@ -55,7 +55,7 @@ const travelApi = apiSlice.injectEndpoints({
       TravelPackageBookingCreatePayload
     >({
       query: (payload) => ({
-        url: "/travel/package-booking",
+        url: "/travel/package-bookings",
         method: "POST",
         body: payload,
       }),

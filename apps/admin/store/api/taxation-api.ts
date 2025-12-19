@@ -10,9 +10,7 @@ const taxationApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getTaxFilings: builder.query<PaginatedResponse<TaxFiling>, string | void>({
       query: (payload) => ({
-        url: payload
-          ? `/taxation/tax-filings?${payload}`
-          : `/taxation/tax-filings`,
+        url: payload ? `/taxation/filings?${payload}` : `/taxation/filings`,
       }),
       providesTags: (response) =>
         response
@@ -27,7 +25,7 @@ const taxationApi = apiSlice.injectEndpoints({
     }),
 
     getTaxFilingById: builder.query<TaxFiling, string>({
-      query: (id) => `/taxation/tax-filings/${id}`,
+      query: (id) => `/taxation/filings/${id}`,
       providesTags: (response) => [
         { type: "TaxFilings", id: response?.id },
         { type: "TaxFilings", id: "PARTIAL-LIST" },
@@ -39,7 +37,7 @@ const taxationApi = apiSlice.injectEndpoints({
       BookingWorkflowUpdatePayload
     >({
       query: (payload) => ({
-        url: `/taxation/tax-filings/${payload.id}/workflow`,
+        url: `/taxation/filings/${payload.id}/workflow`,
         method: "PATCH",
         body: payload.body,
       }),
@@ -54,7 +52,7 @@ const taxationApi = apiSlice.injectEndpoints({
       BookingPaymentUpdatePayload
     >({
       query: (payload) => ({
-        url: `/taxation/tax-filings/${payload.id}/payment`,
+        url: `/taxation/filings/${payload.id}/payment`,
         method: "PATCH",
         body: payload.body,
       }),

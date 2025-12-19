@@ -10,7 +10,7 @@ const taxationApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     createTaxFiling: builder.mutation<TaxFiling, TaxFilingCreatePayload>({
       query: (body) => ({
-        url: "/taxation/tax-filings",
+        url: "/taxation/filings",
         method: "POST",
         body,
       }),

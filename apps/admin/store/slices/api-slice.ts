@@ -79,6 +79,7 @@ export const apiSlice = createApi({
     "Testimonials",
     "Careers",
     "TaxFilings",
+    "TaxExpertBookings",
   ],
   endpoints: () => ({}),
 });

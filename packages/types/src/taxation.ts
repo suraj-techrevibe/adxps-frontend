@@ -1,8 +1,6 @@
 import {
   BookingPayment,
-  BookingPaymentStatusEnum,
   BookingWorkflow,
-  BookingWorkflowStatusEnum,
   GenderEnum,
   SalutationEnum,
   VisaStatusEnum,
@@ -62,6 +60,8 @@ type TaxFiling = {
   hasAgreed: boolean;
   workflow: BookingWorkflow;
   payment: BookingPayment;
+  createdAt: string;
+  updatedAt: string;
 };
 
 type TaxFilingCreatePayload = {
@@ -117,6 +117,8 @@ type TaxFilingCreatePayload = {
 };
 
 type TaxExpertBooking = {
+  id: string;
+  referenceNumber: string;
   firstName: string;
   lastName: string;
   phone: string;
@@ -125,7 +127,10 @@ type TaxExpertBooking = {
   state: string;
   notes: string | null;
   hasAgreed: boolean;
-  referenceNumber: string;
+  workflow: BookingWorkflow;
+  payment: BookingPayment;
+  createdAt: string;
+  updatedAt: string;
 };
 
 type TaxExpertBookingCreatePayload = {

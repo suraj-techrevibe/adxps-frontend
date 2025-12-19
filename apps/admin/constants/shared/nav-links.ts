@@ -1,4 +1,5 @@
 import {
+  BookUserIcon,
   BriefcaseBusinessIcon,
   CalendarCogIcon,
   CoinsIcon,
@@ -44,6 +45,12 @@ const navLinks: NavLink[] = [
         title: "File Tax",
         url: "/tax-filings",
         icon: FileEditIcon,
+        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+      },
+      {
+        title: "Expert Booking",
+        url: "/tax-expert-bookings",
+        icon: BookUserIcon,
         roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
       },
     ],

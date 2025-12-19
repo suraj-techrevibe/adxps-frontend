@@ -3,8 +3,8 @@ import {
   BookingWorkflowUpdatePayload,
 } from "@workspace/types/shared";
 import { apiSlice } from "@/store/slices/api-slice";
-import { TaxFiling } from "@workspace/types/taxation";
 import { PaginatedResponse } from "@workspace/types/response";
+import { TaxExpertBooking, TaxFiling } from "@workspace/types/taxation";
 
 const taxationApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
@@ -63,6 +63,65 @@ const taxationApi = apiSlice.injectEndpoints({
         { type: "TaxFilings", id: "PARTIAL-LIST" },
       ],
     }),
+
+    getTaxExpertBookings: builder.query<
+      PaginatedResponse<TaxExpertBooking>,
+      string | void
+    >({
+      query: (payload) => ({
+        url: payload
+          ? `/taxation/expert-bookings?${payload}`
+          : `/taxation/expert-bookings`,
+      }),
+      providesTags: (response) =>
+        response
+          ? [
+              ...response.results.map(({ id }) => ({
+                type: "TaxExpertBookings" as const,
+                id,
+              })),
+              { type: "TaxExpertBookings", id: "PARTIAL-LIST" },
+            ]
+          : [{ type: "TaxExpertBookings", id: "PARTIAL-LIST" }],
+    }),
+
+    getTaxExpertBookingById: builder.query<TaxExpertBooking, string>({
+      query: (id) => `/taxation/expert-bookings/${id}`,
+      providesTags: (response) => [
+        { type: "TaxExpertBookings", id: response?.id },
+        { type: "TaxExpertBookings", id: "PARTIAL-LIST" },
+      ],
+    }),
+
+    updateTaxExpertBookingWorkflow: builder.mutation<
+      TaxExpertBooking,
+      BookingWorkflowUpdatePayload
+    >({
+      query: (payload) => ({
+        url: `/taxation/expert-bookings/${payload.id}/workflow`,
+        method: "PATCH",
+        body: payload.body,
+      }),
+      invalidatesTags: (response) => [
+        { type: "TaxExpertBookings", id: response?.id },
+        { type: "TaxExpertBookings", id: "PARTIAL-LIST" },
+      ],
+    }),
+
+    updateTaxExpertBookingPayment: builder.mutation<
+      TaxExpertBooking,
+      BookingPaymentUpdatePayload
+    >({
+      query: (payload) => ({
+        url: `/taxation/expert-bookings/${payload.id}/payment`,
+        method: "PATCH",
+        body: payload.body,
+      }),
+      invalidatesTags: (response) => [
+        { type: "TaxExpertBookings", id: response?.id },
+        { type: "TaxExpertBookings", id: "PARTIAL-LIST" },
+      ],
+    }),
   }),
 });
 
@@ -73,4 +132,10 @@ export const {
   useLazyGetTaxFilingByIdQuery,
   useUpdateTaxFilingWorkflowMutation,
   useUpdateTaxFilingPaymentMutation,
+  useGetTaxExpertBookingsQuery,
+  useLazyGetTaxExpertBookingsQuery,
+  useGetTaxExpertBookingByIdQuery,
+  useLazyGetTaxExpertBookingByIdQuery,
+  useUpdateTaxExpertBookingWorkflowMutation,
+  useUpdateTaxExpertBookingPaymentMutation,
 } = taxationApi;

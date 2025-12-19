@@ -63,7 +63,10 @@ export function TravelFlightDealTableRowActions({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-36">
-        <Link href={`/flight-deals/${row.original.id}/edit`} prefetch={false}>
+        <Link
+          href={`/travel-flight-deals/${row.original.id}/edit`}
+          prefetch={false}
+        >
           <DropdownMenuItem>Edit</DropdownMenuItem>
         </Link>
         {row.original.status === TravelFlightDealStatusEnum.PUBLISHED ? (

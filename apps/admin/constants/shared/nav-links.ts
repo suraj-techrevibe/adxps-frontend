@@ -60,7 +60,7 @@ const navLinks: NavLink[] = [
     sublinks: [
       {
         title: "Flight Deal",
-        url: "/flight-deals",
+        url: "/travel-flight-deals",
         icon: PlaneIcon,
         roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
       },

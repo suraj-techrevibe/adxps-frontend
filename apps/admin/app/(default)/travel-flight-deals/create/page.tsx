@@ -13,7 +13,7 @@ export default function TravelFlightDealCreatePage() {
     <FormLayout
       title="Create Flight Deal"
       subtitle="Fill details to create a new flight deal"
-      fallbackRoute="/flight-deals"
+      fallbackRoute="/travel-flight-deals"
     >
       <TravelFlightDealCreateForm />
     </FormLayout>

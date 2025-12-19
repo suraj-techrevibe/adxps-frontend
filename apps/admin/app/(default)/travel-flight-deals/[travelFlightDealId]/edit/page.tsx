@@ -8,12 +8,12 @@ export const metadata: Metadata = {
   title: "Edit Flight Deal - Admin Panel",
 };
 
-export default function FlightDealEditPage() {
+export default function TravelFlightDealEditPage() {
   return (
     <FormLayout
       title="Edit Flight Deal"
       subtitle="Modify existing details to update flight deal"
-      fallbackRoute="/flight-deals"
+      fallbackRoute="/travel-flight-deals"
     >
       <TravelFlightDealEditForm />
     </FormLayout>

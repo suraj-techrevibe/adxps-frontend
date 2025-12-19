@@ -11,13 +11,13 @@ export const metadata: Metadata = {
   title: "Flight Deals - Admin Panel",
 };
 
-export default function FligtDealListPage() {
+export default function TravelFlightDealListPage() {
   return (
     <ListLayout
       title="Flight Deal"
       subtitle="Here's a list of all the flight deals."
       actionBar={
-        <Link prefetch={false} href="/flight-deals/create">
+        <Link prefetch={false} href="/travel-flight-deals/create">
           <Button variant="outline" size="default" className="cursor-pointer">
             <PlusIcon className="size-4" />
             Create

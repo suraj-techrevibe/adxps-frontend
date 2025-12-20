@@ -1,4 +1,5 @@
 import {
+  TravelFlightBooking,
   TravelFlightDeal,
   TravelFlightDealChangeStatusPayload,
   TravelFlightDealCreatePayload,
@@ -6,9 +7,72 @@ import {
 } from "@workspace/types/travel";
 import { apiSlice } from "@/store/slices/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
+import {
+  BookingPaymentUpdatePayload,
+  BookingWorkflowUpdatePayload,
+} from "@workspace/types/shared";
 
 const travelApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
+    getTravelFlightBookings: builder.query<
+      PaginatedResponse<TravelFlightBooking>,
+      string | void
+    >({
+      query: (payload) => ({
+        url: payload
+          ? `/travel/flight-bookings?${payload}`
+          : `/travel/flight-bookings`,
+      }),
+      providesTags: (response) =>
+        response
+          ? [
+              ...response.results.map(({ id }) => ({
+                type: "TravelFlightBookings" as const,
+                id,
+              })),
+              { type: "TravelFlightBookings", id: "PARTIAL-LIST" },
+            ]
+          : [{ type: "TravelFlightBookings", id: "PARTIAL-LIST" }],
+    }),
+
+    getTravelFlightBookingById: builder.query<TravelFlightBooking, string>({
+      query: (id) => `/travel/flight-bookings/${id}`,
+      providesTags: (response) => [
+        { type: "TravelFlightBookings", id: response?.id },
+        { type: "TravelFlightBookings", id: "PARTIAL-LIST" },
+      ],
+    }),
+
+    updateTravelFlightBookingWorkflow: builder.mutation<
+      TravelFlightBooking,
+      BookingWorkflowUpdatePayload
+    >({
+      query: (payload) => ({
+        url: `/travel/flight-bookings/${payload.id}/workflow`,
+        method: "PATCH",
+        body: payload.body,
+      }),
+      invalidatesTags: (response) => [
+        { type: "TravelFlightBookings", id: response?.id },
+        { type: "TravelFlightBookings", id: "PARTIAL-LIST" },
+      ],
+    }),
+
+    updateTravelFlightBookingPayment: builder.mutation<
+      TravelFlightBooking,
+      BookingPaymentUpdatePayload
+    >({
+      query: (payload) => ({
+        url: `/travel/flight-bookings/${payload.id}/payment`,
+        method: "PATCH",
+        body: payload.body,
+      }),
+      invalidatesTags: (response) => [
+        { type: "TravelFlightBookings", id: response?.id },
+        { type: "TravelFlightBookings", id: "PARTIAL-LIST" },
+      ],
+    }),
+
     getTravelFlightDeals: builder.query<
       PaginatedResponse<TravelFlightDeal>,
       string | void
@@ -83,6 +147,12 @@ const travelApi = apiSlice.injectEndpoints({
 });
 
 export const {
+  useGetTravelFlightBookingsQuery,
+  useLazyGetTravelFlightBookingsQuery,
+  useGetTravelFlightBookingByIdQuery,
+  useLazyGetTravelFlightBookingByIdQuery,
+  useUpdateTravelFlightBookingWorkflowMutation,
+  useUpdateTravelFlightBookingPaymentMutation,
   useGetTravelFlightDealsQuery,
   useLazyGetTravelFlightDealsQuery,
   useGetTravelFlightDealByIdQuery,

@@ -1,3 +1,5 @@
+import { BookingPayment, BookingWorkflow } from "./shared.js";
+
 export enum TravelTypeEnum {
   ONE_WAY = "ONE_WAY",
   RETURN = "RETURN",
@@ -34,6 +36,7 @@ export type TravelFlightSegmentModified = Omit<
 
 export type TravelFlightBooking = {
   id: string;
+  referenceNumber: string;
   firstName: string;
   lastName: string;
   phone: string;
@@ -45,14 +48,15 @@ export type TravelFlightBooking = {
     id: string;
     airlines: string;
     departureDate: string;
-    returnDate: string;
+    returnDate: string | null;
     price: number;
-  };
+  } | null;
   notes: string | null;
   hasAgreed: boolean;
+  workflow: BookingWorkflow;
+  payment: BookingPayment;
   createdAt: string;
   updatedAt: string;
-  referenceNumber: string;
 };
 
 export type TravelFlightBookingCreatePayload = {

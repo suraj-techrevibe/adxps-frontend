@@ -9,6 +9,7 @@ import {
   MessageSquareQuoteIcon,
   PlaneIcon,
   TicketsIcon,
+  TicketsPlaneIcon,
   UsersIcon,
 } from "lucide-react";
 
@@ -62,6 +63,12 @@ const navLinks: NavLink[] = [
         title: "Flight Deal",
         url: "/travel-flight-deals",
         icon: PlaneIcon,
+        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+      },
+      {
+        title: "Flight Booking",
+        url: "/travel-flight-bookings",
+        icon: TicketsPlaneIcon,
         roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
       },
     ],

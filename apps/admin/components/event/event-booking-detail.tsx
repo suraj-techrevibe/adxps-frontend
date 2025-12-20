@@ -115,7 +115,7 @@ export function EventBookingDetail() {
             <CardTitle>Transaction Details</CardTitle>
           </CardHeader>
 
-          <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div>
               <label className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-2">
                 Reference Number

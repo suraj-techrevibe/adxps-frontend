@@ -154,7 +154,7 @@ function PersonalInfoCard({ taxFilingInfo }: { taxFilingInfo: TaxFiling }) {
         <CardTitle>Personal Info</CardTitle>
       </CardHeader>
 
-      <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div>
           <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
             Title
@@ -224,7 +224,7 @@ function ContactInfoCard({ taxFilingInfo }: { taxFilingInfo: TaxFiling }) {
         <CardTitle>Contact Info</CardTitle>
       </CardHeader>
 
-      <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div>
           <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
             Email
@@ -278,7 +278,7 @@ function EmploymentInfoCard({ taxFilingInfo }: { taxFilingInfo: TaxFiling }) {
         <CardTitle>Employment Info</CardTitle>
       </CardHeader>
 
-      <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div>
           <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
             Work Position
@@ -313,7 +313,7 @@ function ABNInfoCard({ taxFilingInfo }: { taxFilingInfo: TaxFiling }) {
         <CardTitle>ABN Info</CardTitle>
       </CardHeader>
 
-      <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div>
           <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
             Has ABN Income?
@@ -374,7 +374,7 @@ function ShareMarketInfoCard({ taxFilingInfo }: { taxFilingInfo: TaxFiling }) {
         <CardTitle>Share Market Info</CardTitle>
       </CardHeader>
 
-      <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div>
           <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
             Has Share Market Trading?
@@ -408,7 +408,7 @@ function SpouseInfoCard({ taxFilingInfo }: { taxFilingInfo: TaxFiling }) {
         <CardTitle>Spouse Info</CardTitle>
       </CardHeader>
 
-      <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div>
           <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
             Has Spouse For Full Year?
@@ -520,7 +520,7 @@ function BankDetailsCard({ taxFilingInfo }: { taxFilingInfo: TaxFiling }) {
         <CardTitle>Bank Details</CardTitle>
       </CardHeader>
 
-      <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div>
           <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
             Account Holder
@@ -560,7 +560,7 @@ function DocumentsCard({ taxFilingInfo }: { taxFilingInfo: TaxFiling }) {
         <CardTitle>Documents</CardTitle>
       </CardHeader>
 
-      <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div>
           <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
             Identification
@@ -595,10 +595,10 @@ function AdditionalInfoCard({ taxFilingInfo }: { taxFilingInfo: TaxFiling }) {
   return (
     <Card className="gap-4">
       <CardHeader>
-        <CardTitle>AdditionalInfo</CardTitle>
+        <CardTitle>Additional Info</CardTitle>
       </CardHeader>
 
-      <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="col-span-1 lg:col-span-2">
           <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
             Notes

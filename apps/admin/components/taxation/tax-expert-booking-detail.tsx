@@ -148,7 +148,7 @@ function BookingInfoCard({
         <CardTitle>Booking Info</CardTitle>
       </CardHeader>
 
-      <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div>
           <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
             First Name

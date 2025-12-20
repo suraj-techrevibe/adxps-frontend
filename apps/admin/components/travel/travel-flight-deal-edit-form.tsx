@@ -66,13 +66,13 @@ import { travelTypeOptions } from "@/constants/travel/travel-type-options";
 import { ticketCategoryOptions } from "@/constants/travel/ticket-category-options";
 
 export function TravelFlightDealEditForm() {
-  const params = useParams<{ flightDealId: string }>();
+  const params = useParams<{ travelFlightDealId: string }>();
 
   const {
     data: flightDealInfo,
     isLoading,
     isError,
-  } = useGetTravelFlightDealByIdQuery(params.flightDealId);
+  } = useGetTravelFlightDealByIdQuery(params.travelFlightDealId);
 
   const [uploadAsset, { isLoading: isCoverUploading }] =
     useUploadAssetMutation();
@@ -146,7 +146,7 @@ export function TravelFlightDealEditForm() {
       };
 
       await updateTravelFlightDeal({
-        id: params.flightDealId,
+        id: params.travelFlightDealId,
         body: payload,
       }).unwrap();
       toast.success("Update flight deal successfully");

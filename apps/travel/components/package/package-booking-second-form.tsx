@@ -40,7 +40,7 @@ export function PackageBookingSecondForm({
   const form = useFormContext<PackageBookingFormValues>();
 
   return (
-    <div className="grid grid-cols-1 gap-4">
+    <div className="grid grid-cols-1 gap-4 px-0.5">
       <FormField
         control={form.control}
         name="packageName"

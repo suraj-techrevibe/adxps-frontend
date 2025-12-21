@@ -267,10 +267,14 @@ function BookingInfoCard({
                 Departure Date
               </p>
               <ClipboardItem
-                text={format(
-                  travelFlightBookingInfo.segments[0]?.departureDate ?? "",
-                  "PP"
-                )}
+                text={
+                  travelFlightBookingInfo.segments[0]?.departureDate
+                    ? format(
+                        travelFlightBookingInfo.segments[0].departureDate,
+                        "PP"
+                      )
+                    : "-"
+                }
               />
             </div>
 
@@ -281,7 +285,11 @@ function BookingInfoCard({
                     Return Date
                   </p>
                   <ClipboardItem
-                    text={format(travelFlightBookingInfo.returnDate, "PP")}
+                    text={
+                      travelFlightBookingInfo.returnDate
+                        ? format(travelFlightBookingInfo.returnDate, "PP")
+                        : "-"
+                    }
                   />
                 </div>
               )}
@@ -336,7 +344,11 @@ function BookingInfoCard({
                       Departure Date
                     </p>
                     <ClipboardItem
-                      text={format(segment.departureDate ?? "", "PP")}
+                      text={
+                        segment.departureDate
+                          ? format(segment.departureDate, "PP")
+                          : "-"
+                      }
                     />
                   </div>
 
@@ -467,7 +479,11 @@ function FlightDealInfoCard({
             Departure Date
           </p>
           <ClipboardItem
-            text={format(travelFlightDealInfo.departureDate, "PP")}
+            text={
+              travelFlightDealInfo.departureDate
+                ? format(travelFlightDealInfo.departureDate, "PP")
+                : "-"
+            }
           />
         </div>
 
@@ -476,7 +492,11 @@ function FlightDealInfoCard({
             Return date
           </p>
           <ClipboardItem
-            text={format(travelFlightDealInfo.returnDate ?? "", "PP")}
+            text={
+              travelFlightDealInfo.returnDate
+                ? format(travelFlightDealInfo.returnDate, "PP")
+                : "-"
+            }
           />
         </div>
 

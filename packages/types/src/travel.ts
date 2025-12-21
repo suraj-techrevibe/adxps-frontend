@@ -74,6 +74,7 @@ export type TravelFlightBookingCreatePayload = {
 
 export type TravelPackageBooking = {
   id: string;
+  referenceNumber: string;
   firstName: string;
   lastName: string;
   phone: string;
@@ -88,9 +89,10 @@ export type TravelPackageBooking = {
   includeHotelBooking: boolean;
   notes: string | null;
   hasAgreed: boolean;
+  workflow: BookingWorkflow;
+  payment: BookingPayment;
   createdAt: string;
   updatedAt: string;
-  referenceNumber: string;
 };
 
 export type TravelPackageBookingCreatePayload = {

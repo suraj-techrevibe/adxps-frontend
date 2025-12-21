@@ -1,4 +1,6 @@
 import {
+  BookHeadphonesIcon,
+  BookMarkedIcon,
   BookUserIcon,
   BriefcaseBusinessIcon,
   CalendarCogIcon,
@@ -81,12 +83,18 @@ const navLinks: NavLink[] = [
     ],
   },
   {
-    title: "Remittance",
+    title: "Consult",
     sublinks: [
       {
-        title: "Currency",
-        url: "/currencies",
-        icon: CoinsIcon,
+        title: "Appointment Booking",
+        url: "/consult-appointment-bookings",
+        icon: BookHeadphonesIcon,
+        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+      },
+      {
+        title: "Instructor Booking",
+        url: "/consult-instructor-bookings",
+        icon: BookMarkedIcon,
         roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
       },
     ],
@@ -104,6 +112,17 @@ const navLinks: NavLink[] = [
         title: "Event Booking",
         url: "/event-bookings",
         icon: TicketsIcon,
+        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+      },
+    ],
+  },
+  {
+    title: "Remittance",
+    sublinks: [
+      {
+        title: "Currency",
+        url: "/currencies",
+        icon: CoinsIcon,
         roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
       },
     ],

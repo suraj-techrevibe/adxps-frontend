@@ -1,0 +1,101 @@
+"use client";
+
+import React from "react";
+import {
+  ColumnFiltersState,
+  PaginationState,
+  SortingState,
+  VisibilityState,
+  getCoreRowModel,
+  getFacetedRowModel,
+  getFacetedUniqueValues,
+  getFilteredRowModel,
+  getPaginationRowModel,
+  getSortedRowModel,
+  useReactTable,
+} from "@tanstack/react-table";
+
+import { DataTable } from "@/components/shared/data-table";
+import { DataTablePagination } from "@/components/shared/data-table-pagination";
+import { consultAppointmentBookingTableColumns } from "@/components/consult/consult-appointment-booking-table-columns";
+import { ConsultAppointmentBookingTableToolbar } from "@/components/consult/consult-appointment-booking-table-toolbar";
+
+import { useGetConsultAppointmentBookingsQuery } from "@/store/api/consult-api";
+
+export function ConsultAppointmentBookingTable() {
+  const [columnVisibility, setColumnVisibility] =
+    React.useState<VisibilityState>({});
+  const [sorting, setSorting] = React.useState<SortingState>([]);
+  const [pagination, setPagination] = React.useState<PaginationState>({
+    pageIndex: 0,
+    pageSize: 10,
+  });
+  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
+    []
+  );
+
+  const queryString = React.useMemo(() => {
+    const filterParams = columnFilters
+      .filter((filter) => filter.value != null && filter.value !== "")
+      .flatMap((filter) => {
+        if (Array.isArray(filter.value)) {
+          return filter.value.map(
+            (v) => `${filter.id}=${encodeURIComponent(v)}`
+          );
+        }
+        return `${filter.id}=${encodeURIComponent(String(filter.value))}`;
+      })
+      .join("&");
+
+    const sortingParams = sorting
+      .map((sort) => `${sort.id}:${sort.desc ? "desc" : "asc"}`)
+      .join(",");
+
+    const resolvedQueryString = [
+      `limit=${pagination.pageSize}`,
+      `page=${pagination.pageIndex + 1}`,
+      filterParams ? `${filterParams}` : "",
+      sortingParams ? `sortBy=${sortingParams}` : "",
+    ]
+      .filter(Boolean)
+      .join("&");
+
+    return resolvedQueryString;
+  }, [columnFilters, sorting, pagination]);
+
+  const { data: consultAppointmentBookings, isLoading } =
+    useGetConsultAppointmentBookingsQuery(queryString);
+
+  const table = useReactTable({
+    data: consultAppointmentBookings?.results ?? [],
+    columns: consultAppointmentBookingTableColumns,
+    state: {
+      sorting,
+      columnVisibility,
+      columnFilters,
+      pagination,
+    },
+    manualPagination: true,
+    manualFiltering: true,
+    manualSorting: true,
+    rowCount: consultAppointmentBookings?.totalResults ?? 0,
+    onSortingChange: setSorting,
+    onColumnFiltersChange: setColumnFilters,
+    onColumnVisibilityChange: setColumnVisibility,
+    onPaginationChange: setPagination,
+    getCoreRowModel: getCoreRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
+    getPaginationRowModel: getPaginationRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    getFacetedRowModel: getFacetedRowModel(),
+    getFacetedUniqueValues: getFacetedUniqueValues(),
+  });
+
+  return (
+    <div className="space-y-4">
+      <ConsultAppointmentBookingTableToolbar table={table} />
+      <DataTable table={table} isLoading={isLoading} />
+      <DataTablePagination table={table} />
+    </div>
+  );
+}

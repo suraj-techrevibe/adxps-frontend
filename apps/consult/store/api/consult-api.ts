@@ -14,7 +14,7 @@ const consultApi = apiSlice.injectEndpoints({
       ConsultAppointmentBookingCreatePayload
     >({
       query: (body) => ({
-        url: "/consult/appointment-booking",
+        url: "/consult/appointment-bookings",
         method: "POST",
         body,
       }),
@@ -25,7 +25,7 @@ const consultApi = apiSlice.injectEndpoints({
       ConsultInstructorBookingCreatePayload
     >({
       query: (body) => ({
-        url: "/consult/instructor-booking",
+        url: "/consult/instructor-bookings",
         method: "POST",
         body,
       }),

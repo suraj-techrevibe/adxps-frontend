@@ -70,7 +70,7 @@ export function AppointmentBookingFirstForm() {
                         >
                           <RadioGroupItem
                             id={item.id}
-                            value={item.title}
+                            value={item.id}
                             aria-label={item.title}
                           />
 

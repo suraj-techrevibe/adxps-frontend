@@ -1,6 +1,6 @@
 export const appointmentTypes = [
   {
-    id: "online-migration-consultaion",
+    id: "online-migration-consultation",
     title: "Video or Phone Consultation",
     category: "migration",
     duration: "45 minutes",
@@ -8,7 +8,7 @@ export const appointmentTypes = [
     description: "(Registered Migration Agent or Lawyer)",
   },
   {
-    id: "physical-migration-consultaion",
+    id: "physical-migration-consultation",
     title: "Face-to-Face Consultation",
     category: "migration",
     duration: "45 minutes",
@@ -16,7 +16,7 @@ export const appointmentTypes = [
     description: "(Registered Migration Agent or Lawyer)",
   },
   {
-    id: "online-education-consultaion",
+    id: "online-education-consultation",
     title: "Video or Phone Consultation",
     category: "education",
     duration: "45 minutes",
@@ -24,7 +24,7 @@ export const appointmentTypes = [
     description: "(Registered Education Counsellor)",
   },
   {
-    id: "physical-education-consultaion",
+    id: "physical-education-consultation",
     title: "Face-to-Face Consultation",
     category: "education",
     duration: "45 minutes",

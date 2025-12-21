@@ -1,0 +1,801 @@
+"use client";
+
+import {
+  CheckIcon,
+  ChevronsUpDownIcon,
+  CloudAlertIcon,
+  PencilIcon,
+} from "lucide-react";
+import React from "react";
+import { format } from "date-fns";
+import { useForm } from "react-hook-form";
+import { useParams } from "next/navigation";
+import { zodResolver } from "@hookform/resolvers/zod";
+
+import {
+  Card,
+  CardAction,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@workspace/ui/components/card";
+import {
+  Form,
+  FormControl,
+  FormDescription,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@workspace/ui/components/form";
+import {
+  Dialog,
+  DialogClose,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+} from "@workspace/ui/components/dialog";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@workspace/ui/components/select";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@workspace/ui/components/popover";
+import {
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+} from "@workspace/ui/components/command";
+import { Input } from "@workspace/ui/components/input";
+import { Badge } from "@workspace/ui/components/badge";
+import { toast } from "@workspace/ui/components/sonner";
+import { Button } from "@workspace/ui/components/button";
+import { Spinner } from "@workspace/ui/components/spinner";
+import { Textarea } from "@workspace/ui/components/textarea";
+import { ClipboardItem } from "@/components/shared/clipboard-item";
+
+import {
+  updateBookingPaymentFormSchema,
+  UpdateBookingPaymentFormValues,
+  updateBookingWorkflowFormSchema,
+  UpdateBookingWorkflowFormValues,
+} from "@/schemas/shared";
+import {
+  BookingPaymentStatusEnum,
+  BookingPaymentUpdatePayload,
+  BookingWorkflowStatusEnum,
+} from "@workspace/types/shared";
+import {
+  useGetConsultInstructorBookingByIdQuery,
+  useUpdateConsultInstructorBookingPaymentMutation,
+  useUpdateConsultInstructorBookingWorkflowMutation,
+} from "@/store/api/consult-api";
+import { cn } from "@workspace/ui/lib/utils";
+import { currencies } from "@/constants/shared/currencies";
+import { ConsultInstructorBooking } from "@workspace/types/consult";
+import { getCurrencySymbol } from "@workspace/utils/get-currency-symbol";
+import { bookingPaymentStatuses } from "@/constants/shared/booking-payment-statuses";
+import { bookingWorkflowStatuses } from "@/constants/shared/booking-workflow-statuses";
+
+export function ConsultInstructorBookingDetail() {
+  const params = useParams<{ consultInstructorBookingId: string }>();
+
+  const {
+    data: consultInstructorBookingInfo,
+    isLoading,
+    isSuccess,
+  } = useGetConsultInstructorBookingByIdQuery(
+    params.consultInstructorBookingId
+  );
+
+  if (isLoading) {
+    return (
+      <div className="w-full py-12 flex justify-center items-center">
+        <Spinner className="size-5" />
+      </div>
+    );
+  }
+
+  if (!isSuccess) {
+    return (
+      <div className="flex flex-col gap-2 items-center justify-center py-12">
+        <CloudAlertIcon className="size-10" />
+
+        <div className="text-center">
+          <h3 className="font-bold text-xl">
+            Unable to load consult instructor booking
+          </h3>
+          <p className="text-sm text-muted-foreground max-w-md">
+            The specified consult instructor booking could not be found. Please
+            verify that the consult instructor booking Id is correct and try
+            again.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
+      <div className="flex flex-col gap-6 col-span-1 lg:col-span-2">
+        <CustomerInfoCard
+          consultInstructorBookingInfo={consultInstructorBookingInfo}
+        />
+        <BookingInfoCard
+          consultInstructorBookingInfo={consultInstructorBookingInfo}
+        />
+      </div>
+
+      <div className="flex flex-col gap-6">
+        <WorkflowInfoCard
+          consultInstructorBookingInfo={consultInstructorBookingInfo}
+        />
+        <PaymentInfoCard
+          consultInstructorBookingInfo={consultInstructorBookingInfo}
+        />
+      </div>
+    </div>
+  );
+}
+
+function CustomerInfoCard({
+  consultInstructorBookingInfo,
+}: {
+  consultInstructorBookingInfo: ConsultInstructorBooking;
+}) {
+  return (
+    <Card className="gap-4">
+      <CardHeader>
+        <CardTitle>Customer Info</CardTitle>
+      </CardHeader>
+
+      <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div>
+          <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+            First Name
+          </p>
+          <ClipboardItem text={consultInstructorBookingInfo.firstName} />
+        </div>
+
+        <div>
+          <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+            Last Name
+          </p>
+          <ClipboardItem text={consultInstructorBookingInfo.lastName} />
+        </div>
+
+        <div>
+          <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+            Email
+          </p>
+          <ClipboardItem text={consultInstructorBookingInfo.email} />
+        </div>
+
+        <div>
+          <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+            Phone
+          </p>
+          <ClipboardItem text={consultInstructorBookingInfo.phone} />
+        </div>
+
+        <div>
+          <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+            Address
+          </p>
+          <ClipboardItem text={consultInstructorBookingInfo.address} />
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function BookingInfoCard({
+  consultInstructorBookingInfo,
+}: {
+  consultInstructorBookingInfo: ConsultInstructorBooking;
+}) {
+  return (
+    <Card className="gap-4">
+      <CardHeader>
+        <CardTitle>Booking Info</CardTitle>
+      </CardHeader>
+
+      <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div>
+          <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+            Appointment Type
+          </p>
+          <ClipboardItem text={consultInstructorBookingInfo.appointmentType} />
+        </div>
+
+        <div>
+          <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+            Departure Date
+          </p>
+          <ClipboardItem
+            text={
+              consultInstructorBookingInfo.scheduledAt
+                ? format(consultInstructorBookingInfo.scheduledAt, "PPp")
+                : "-"
+            }
+          />
+        </div>
+
+        <div>
+          <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+            Service
+          </p>
+          <ClipboardItem text={consultInstructorBookingInfo.service} />
+        </div>
+
+        <div>
+          <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+            Desired Score
+          </p>
+          <ClipboardItem text={consultInstructorBookingInfo.desiredScore} />
+        </div>
+
+        <div>
+          <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+            Goal
+          </p>
+          <ClipboardItem text={consultInstructorBookingInfo.goal} />
+        </div>
+
+        <div>
+          <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+            Class Mode
+          </p>
+          <ClipboardItem text={consultInstructorBookingInfo.classMode} />
+        </div>
+
+        <div className="col-span-1 lg:col-span-2">
+          <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+            Notes
+          </p>
+          <p className="text-xs border px-3 py-2 rounded-lg">
+            {consultInstructorBookingInfo.notes}
+          </p>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function WorkflowInfoCard({
+  consultInstructorBookingInfo,
+}: {
+  consultInstructorBookingInfo: ConsultInstructorBooking;
+}) {
+  const [showWorkflowDialog, setShowWorkflowDialog] =
+    React.useState<boolean>(false);
+
+  const handleOpenWorkflowInfoDialog = React.useCallback((value: boolean) => {
+    setShowWorkflowDialog(value);
+  }, []);
+
+  const workflowStatusOption = bookingWorkflowStatuses.find(
+    (opt) => opt.value === consultInstructorBookingInfo.workflow.status
+  );
+
+  return (
+    <Card className="gap-4">
+      <CardHeader>
+        <CardTitle>Workflow Info</CardTitle>
+        <CardAction>
+          <Button
+            size="icon-sm"
+            variant="ghost"
+            onClick={() => handleOpenWorkflowInfoDialog(true)}
+          >
+            <PencilIcon />
+          </Button>
+        </CardAction>
+      </CardHeader>
+
+      <CardContent className="flex flex-col gap-3">
+        <div>
+          <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+            Status
+          </p>
+          <Badge variant="default" className={workflowStatusOption?.className}>
+            {workflowStatusOption?.label}
+          </Badge>
+        </div>
+
+        <div>
+          <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+            Completed At
+          </p>
+          <p className="font-semibold text-sm">
+            {consultInstructorBookingInfo.workflow.status ===
+              BookingWorkflowStatusEnum.COMPLETED &&
+            consultInstructorBookingInfo.workflow.completedAt
+              ? format(consultInstructorBookingInfo.workflow.completedAt, "PPp")
+              : "-"}
+          </p>
+        </div>
+
+        <div>
+          <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+            Cancelled At
+          </p>
+          <p className="font-semibold text-sm">
+            {consultInstructorBookingInfo.workflow.status ===
+              BookingWorkflowStatusEnum.CANCELLED &&
+            consultInstructorBookingInfo.workflow.cancelledAt
+              ? format(consultInstructorBookingInfo.workflow.cancelledAt, "PPp")
+              : "-"}
+          </p>
+        </div>
+
+        <div>
+          <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+            Admin Notes
+          </p>
+          <p className="font-semibold text-sm">
+            {consultInstructorBookingInfo.workflow.adminNotes ?? "-"}
+          </p>
+        </div>
+      </CardContent>
+
+      <EditWorkflowInfoDialog
+        isOpen={showWorkflowDialog}
+        onOpen={handleOpenWorkflowInfoDialog}
+        consultInstructorBookingInfo={consultInstructorBookingInfo}
+      />
+    </Card>
+  );
+}
+
+function EditWorkflowInfoDialog({
+  isOpen,
+  onOpen,
+  consultInstructorBookingInfo,
+}: {
+  isOpen: boolean;
+  onOpen: (value: boolean) => void;
+  consultInstructorBookingInfo: ConsultInstructorBooking;
+}) {
+  const params = useParams<{ consultInstructorBookingId: string }>();
+
+  const [updateConsultInstructorBookingWorkflow, { isLoading: isUpdating }] =
+    useUpdateConsultInstructorBookingWorkflowMutation();
+
+  const form = useForm<UpdateBookingWorkflowFormValues>({
+    mode: "onSubmit",
+    resolver: zodResolver(updateBookingWorkflowFormSchema),
+    defaultValues: {
+      status: "",
+      adminNotes: "",
+    },
+  });
+
+  async function handleFormSubmit(formValues: UpdateBookingWorkflowFormValues) {
+    try {
+      await updateConsultInstructorBookingWorkflow({
+        id: params.consultInstructorBookingId,
+        body: formValues,
+      }).unwrap();
+      onOpen(false);
+      toast.success("Update workflow info successfully");
+    } catch {
+      toast.error("Failed to update workflow info");
+    }
+  }
+
+  React.useEffect(() => {
+    form.reset({
+      status: consultInstructorBookingInfo.workflow.status,
+      adminNotes: consultInstructorBookingInfo.workflow.adminNotes ?? "",
+    });
+  }, [consultInstructorBookingInfo, form]);
+
+  return (
+    <Dialog open={isOpen} onOpenChange={onOpen}>
+      <DialogContent className="sm:max-w-[425px]">
+        <DialogHeader>
+          <DialogTitle>Edit Workflow Info</DialogTitle>
+          <DialogDescription>
+            Modify the booking&apos;s current workflow state.
+          </DialogDescription>
+        </DialogHeader>
+
+        <Form {...form}>
+          <form className="space-y-4">
+            <FormField
+              control={form.control}
+              name="status"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Status</FormLabel>
+                  <Select
+                    key={field.value}
+                    onValueChange={field.onChange}
+                    value={field.value}
+                  >
+                    <FormControl>
+                      <SelectTrigger className="w-full">
+                        <SelectValue placeholder="Select an option" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {bookingWorkflowStatuses.map((option) => {
+                        return (
+                          <SelectItem key={option.value} value={option.value}>
+                            {option.label}
+                          </SelectItem>
+                        );
+                      })}
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            <FormField
+              control={form.control}
+              name="adminNotes"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Admin Notes</FormLabel>
+                  <FormControl>
+                    <Textarea placeholder="Enter notes" {...field} />
+                  </FormControl>
+                  <FormDescription>
+                    Internal notes for administrators.
+                  </FormDescription>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+          </form>
+        </Form>
+
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button type="button" variant="outline">
+              Cancel
+            </Button>
+          </DialogClose>
+          <Button
+            type="button"
+            disabled={isUpdating}
+            onClick={form.handleSubmit(handleFormSubmit)}
+          >
+            {isUpdating ? <Spinner /> : "Update"}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+function PaymentInfoCard({
+  consultInstructorBookingInfo,
+}: {
+  consultInstructorBookingInfo: ConsultInstructorBooking;
+}) {
+  const [showPaymentDialog, setShowPaymentDialog] =
+    React.useState<boolean>(false);
+
+  const handleOpenPaymentInfoDialog = React.useCallback((value: boolean) => {
+    setShowPaymentDialog(value);
+  }, []);
+
+  const paymentStatusOption = bookingPaymentStatuses.find(
+    (opt) => opt.value === consultInstructorBookingInfo.payment.status
+  );
+
+  return (
+    <Card className="gap-4">
+      <CardHeader>
+        <CardTitle>Payment Info</CardTitle>
+        <CardAction>
+          <Button
+            size="icon-sm"
+            variant="ghost"
+            onClick={() => handleOpenPaymentInfoDialog(true)}
+          >
+            <PencilIcon />
+          </Button>
+        </CardAction>
+      </CardHeader>
+
+      <CardContent className="flex flex-col gap-3">
+        <div>
+          <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+            Status
+          </p>
+          <Badge variant="default" className={paymentStatusOption?.className}>
+            {paymentStatusOption?.label}
+          </Badge>
+        </div>
+
+        <div>
+          <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+            Amount
+          </p>
+          <p className="font-semibold text-sm">
+            {[
+              BookingPaymentStatusEnum.PAID,
+              BookingPaymentStatusEnum.REFUNDED,
+            ].includes(consultInstructorBookingInfo.payment.status) &&
+            consultInstructorBookingInfo.payment.amount &&
+            consultInstructorBookingInfo.payment.currency
+              ? `${getCurrencySymbol(consultInstructorBookingInfo.payment.currency)}${consultInstructorBookingInfo.payment.amount}`
+              : "-"}
+          </p>
+        </div>
+
+        <div>
+          <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+            Paid At
+          </p>
+          <p className="font-semibold text-sm">
+            {consultInstructorBookingInfo.payment.status ===
+              BookingPaymentStatusEnum.PAID &&
+            consultInstructorBookingInfo.payment.paidAt
+              ? format(consultInstructorBookingInfo.payment.paidAt, "PPp")
+              : "-"}
+          </p>
+        </div>
+
+        <div>
+          <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+            Refunded At
+          </p>
+          <p className="font-semibold text-sm">
+            {consultInstructorBookingInfo.payment.status ===
+              BookingPaymentStatusEnum.REFUNDED &&
+            consultInstructorBookingInfo.payment.refundedAt
+              ? format(consultInstructorBookingInfo.payment.refundedAt, "PPp")
+              : "-"}
+          </p>
+        </div>
+      </CardContent>
+
+      <EditPaymentInfoDialog
+        isOpen={showPaymentDialog}
+        onOpen={handleOpenPaymentInfoDialog}
+        consultInstructorBookingInfo={consultInstructorBookingInfo}
+      />
+    </Card>
+  );
+}
+
+function EditPaymentInfoDialog({
+  isOpen,
+  onOpen,
+  consultInstructorBookingInfo,
+}: {
+  isOpen: boolean;
+  onOpen: (value: boolean) => void;
+  consultInstructorBookingInfo: ConsultInstructorBooking;
+}) {
+  const params = useParams<{ consultInstructorBookingId: string }>();
+
+  const [updateConsultInstructorBookingPayment, { isLoading: isUpdating }] =
+    useUpdateConsultInstructorBookingPaymentMutation();
+
+  const form = useForm<UpdateBookingPaymentFormValues>({
+    mode: "onSubmit",
+    resolver: zodResolver(updateBookingPaymentFormSchema),
+    defaultValues: {
+      status: "",
+      amount: "",
+      currency: "",
+    },
+  });
+
+  async function handleFormSubmit(formValues: UpdateBookingPaymentFormValues) {
+    try {
+      const payload: BookingPaymentUpdatePayload["body"] = {
+        status: formValues.status,
+        amount: [
+          BookingPaymentStatusEnum.PAID,
+          BookingPaymentStatusEnum.REFUNDED,
+        ].includes(formValues.status as BookingPaymentStatusEnum)
+          ? parseFloat(formValues.amount ?? "")
+          : null,
+        currency: [
+          BookingPaymentStatusEnum.PAID,
+          BookingPaymentStatusEnum.REFUNDED,
+        ].includes(formValues.status as BookingPaymentStatusEnum)
+          ? (formValues.currency ?? "")
+          : null,
+      };
+
+      await updateConsultInstructorBookingPayment({
+        id: params.consultInstructorBookingId,
+        body: payload,
+      }).unwrap();
+      onOpen(false);
+      toast.success("Update payment info successfully");
+    } catch {
+      toast.error("Failed to update payment info");
+    }
+  }
+
+  React.useEffect(() => {
+    form.reset({
+      status: consultInstructorBookingInfo.payment.status,
+      amount: consultInstructorBookingInfo.payment.amount
+        ? consultInstructorBookingInfo.payment.amount.toString()
+        : "",
+      currency: consultInstructorBookingInfo.payment.currency ?? "",
+    });
+  }, [consultInstructorBookingInfo, form]);
+
+  return (
+    <Dialog open={isOpen} onOpenChange={onOpen}>
+      <DialogContent className="sm:max-w-[425px]">
+        <DialogHeader>
+          <DialogTitle>Edit Payment Info</DialogTitle>
+          <DialogDescription>
+            Modify the booking&apos;s payment details.
+          </DialogDescription>
+        </DialogHeader>
+
+        <Form {...form}>
+          <form className="space-y-4">
+            <FormField
+              control={form.control}
+              name="status"
+              render={({ field }) => (
+                <FormItem>
+                  <FormLabel>Status</FormLabel>
+                  <Select
+                    key={field.value}
+                    onValueChange={field.onChange}
+                    value={field.value}
+                  >
+                    <FormControl>
+                      <SelectTrigger className="w-full">
+                        <SelectValue placeholder="Select an option" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {bookingPaymentStatuses.map((option) => {
+                        return (
+                          <SelectItem key={option.value} value={option.value}>
+                            {option.label}
+                          </SelectItem>
+                        );
+                      })}
+                    </SelectContent>
+                  </Select>
+                  <FormMessage />
+                </FormItem>
+              )}
+            />
+
+            {[
+              BookingPaymentStatusEnum.PAID,
+              BookingPaymentStatusEnum.REFUNDED,
+            ].includes(form.watch("status") as BookingPaymentStatusEnum) && (
+              <>
+                <FormField
+                  control={form.control}
+                  name="amount"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel>Amount</FormLabel>
+                      <FormControl>
+                        <Input
+                          type="number"
+                          placeholder="Enter amount"
+                          {...field}
+                        />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
+                  name="currency"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-col">
+                      <FormLabel>Currency</FormLabel>
+                      <Popover>
+                        <PopoverTrigger asChild>
+                          <FormControl>
+                            <Button
+                              variant="outline"
+                              role="combobox"
+                              className={cn(
+                                "w-full justify-between hover:bg-transparent hover:text-foreground",
+                                !field.value &&
+                                  "text-muted-foreground hover:text-muted-foreground"
+                              )}
+                            >
+                              {field.value ? (
+                                <p className="truncate">{field.value}</p>
+                              ) : (
+                                "Select currency"
+                              )}
+                              <ChevronsUpDownIcon className="opacity-50" />
+                            </Button>
+                          </FormControl>
+                        </PopoverTrigger>
+                        <PopoverContent align="start" className="p-0">
+                          <Command>
+                            <CommandInput
+                              placeholder="Search currency..."
+                              className="h-9"
+                            />
+                            <CommandList>
+                              <CommandEmpty>No currency found.</CommandEmpty>
+                              <CommandGroup>
+                                {currencies.map((option) => {
+                                  const isSelected =
+                                    field.value === option.code;
+
+                                  return (
+                                    <CommandItem
+                                      key={option.code}
+                                      value={option.code}
+                                      keywords={[option.name]}
+                                      onSelect={field.onChange}
+                                    >
+                                      <span className="text-muted-foreground w-8">
+                                        {option.code}
+                                      </span>
+                                      {option.name}
+                                      <CheckIcon
+                                        className={cn(
+                                          "ml-auto",
+                                          isSelected
+                                            ? "opacity-100"
+                                            : "opacity-0"
+                                        )}
+                                      />
+                                    </CommandItem>
+                                  );
+                                })}
+                              </CommandGroup>
+                            </CommandList>
+                          </Command>
+                        </PopoverContent>
+                      </Popover>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+              </>
+            )}
+          </form>
+        </Form>
+
+        <DialogFooter>
+          <DialogClose asChild>
+            <Button type="button" variant="outline">
+              Cancel
+            </Button>
+          </DialogClose>
+          <Button
+            type="button"
+            disabled={isUpdating}
+            onClick={form.handleSubmit(handleFormSubmit)}
+          >
+            {isUpdating ? <Spinner /> : "Update"}
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
+  );
+}

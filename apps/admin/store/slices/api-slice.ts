@@ -77,6 +77,8 @@ export const apiSlice = createApi({
     "TravelFlightDeals",
     "TravelFlightBookings",
     "TravelPackageBookings",
+    "ConsultAppointmentBookings",
+    "ConsultInstructorBookings",
     "Events",
     "EventBookings",
     "RemitCurrencies",

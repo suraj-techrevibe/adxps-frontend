@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Row } from "@tanstack/react-table";
 import { EllipsisIcon } from "lucide-react";
 
@@ -8,6 +9,7 @@ import {
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuGroup,
+  DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@workspace/ui/components/dropdown-menu";
@@ -17,7 +19,7 @@ import { Button } from "@workspace/ui/components/button";
 import { User } from "@workspace/types/user";
 import { userRoles } from "@/constants/user/user-roles";
 import { useAppSelector } from "@/hooks/use-app-selector";
-import { useUpdateUserMutation } from "@/store/api/user-api";
+import { useUpdateUserRoleByIdMutation } from "@/store/api/user-api";
 
 interface UserTableRowActionsProps {
   row: Row<User>;
@@ -26,7 +28,7 @@ interface UserTableRowActionsProps {
 export function UserTableRowActions({ row }: UserTableRowActionsProps) {
   const profile = useAppSelector((state) => state.profile.info);
 
-  const [updateUser] = useUpdateUserMutation();
+  const [updateUserRole] = useUpdateUserRoleByIdMutation();
 
   async function handleChangeUserRole(role: string) {
     try {
@@ -36,7 +38,7 @@ export function UserTableRowActions({ row }: UserTableRowActionsProps) {
           role,
         },
       };
-      await updateUser(payload).unwrap();
+      await updateUserRole(payload).unwrap();
       toast.success("Change user role successfully");
     } catch {
       toast.error("Failed to change role");
@@ -55,6 +57,10 @@ export function UserTableRowActions({ row }: UserTableRowActionsProps) {
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-40">
+        <Link href={`/users/${row.original.id}`} prefetch={false}>
+          <DropdownMenuItem>View</DropdownMenuItem>
+        </Link>
+
         <DropdownMenuLabel>Change Role</DropdownMenuLabel>
         <DropdownMenuGroup>
           {userRoles.map((role) => {

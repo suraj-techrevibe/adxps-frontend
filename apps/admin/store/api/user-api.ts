@@ -27,9 +27,17 @@ const authApi = apiSlice.injectEndpoints({
           : [{ type: "Users", id: "PARTIAL-LIST" }],
     }),
 
-    updateUser: builder.mutation<User, UserUpdatePayload>({
+    getUserById: builder.query<User, string>({
+      query: (id) => `/users/${id}`,
+      providesTags: (response) => [
+        { type: "Users", id: response?.id },
+        { type: "Users", id: "PARTIAL-LIST" },
+      ],
+    }),
+
+    updateUserRoleById: builder.mutation<User, UserUpdatePayload>({
       query: (payload) => ({
-        url: `/users/${payload.id}`,
+        url: `/users/${payload.id}/role`,
         method: "PATCH",
         body: payload.body,
       }),
@@ -46,5 +54,7 @@ export const {
   useLazyGetProfileQuery,
   useGetUsersQuery,
   useLazyGetUsersQuery,
-  useUpdateUserMutation,
+  useGetUserByIdQuery,
+  useLazyGetUserByIdQuery,
+  useUpdateUserRoleByIdMutation,
 } = authApi;

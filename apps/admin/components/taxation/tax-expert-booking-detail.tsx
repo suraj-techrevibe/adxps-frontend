@@ -1,6 +1,8 @@
 "use client";
 
 import {
+  AlertCircleIcon,
+  ArrowUpRightIcon,
   CheckIcon,
   ChevronsUpDownIcon,
   CloudAlertIcon,
@@ -64,6 +66,7 @@ import { Button } from "@workspace/ui/components/button";
 import { Spinner } from "@workspace/ui/components/spinner";
 import { Textarea } from "@workspace/ui/components/textarea";
 import { ClipboardItem } from "@/components/shared/clipboard-item";
+import { Alert, AlertTitle } from "@workspace/ui/components/alert";
 
 import {
   updateBookingPaymentFormSchema,
@@ -87,6 +90,7 @@ import { TaxExpertBooking } from "@workspace/types/taxation";
 import { getCurrencySymbol } from "@workspace/utils/get-currency-symbol";
 import { bookingPaymentStatuses } from "@/constants/shared/booking-payment-statuses";
 import { bookingWorkflowStatuses } from "@/constants/shared/booking-workflow-statuses";
+import Link from "next/link";
 
 export function TaxExpertBookingDetail() {
   const params = useParams<{ taxExpertBookingId: string }>();
@@ -124,12 +128,25 @@ export function TaxExpertBookingDetail() {
   }
 
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-      <div className="flex flex-col gap-6 col-span-1 lg:col-span-2">
+    <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
+      <div className="flex flex-col gap-4 col-span-1 lg:col-span-2">
+        {taxExpertBookingInfo.userId && (
+          <Alert variant="default">
+            <AlertCircleIcon />
+            <AlertTitle className="line-clamp-none">
+              The following booking was created from a logged-in user account.
+              <Link href={`/users/${taxExpertBookingInfo.userId}`}>
+                <Button size="sm" variant="link" className="py-0 px-0.5 h-auto">
+                  View user <ArrowUpRightIcon />
+                </Button>
+              </Link>
+            </AlertTitle>
+          </Alert>
+        )}
         <BookingInfoCard taxExpertBookingInfo={taxExpertBookingInfo} />
       </div>
 
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-4">
         <WorkflowInfoCard taxExpertBookingInfo={taxExpertBookingInfo} />
         <PaymentInfoCard taxExpertBookingInfo={taxExpertBookingInfo} />
       </div>

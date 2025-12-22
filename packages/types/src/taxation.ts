@@ -60,6 +60,7 @@ type TaxFiling = {
   hasAgreed: boolean;
   workflow: BookingWorkflow;
   payment: BookingPayment;
+  userId: string | null;
   createdAt: string;
   updatedAt: string;
 };
@@ -129,6 +130,7 @@ type TaxExpertBooking = {
   hasAgreed: boolean;
   workflow: BookingWorkflow;
   payment: BookingPayment;
+  userId: string | null;
   createdAt: string;
   updatedAt: string;
 };

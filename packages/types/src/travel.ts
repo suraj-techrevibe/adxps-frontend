@@ -55,6 +55,7 @@ export type TravelFlightBooking = {
   hasAgreed: boolean;
   workflow: BookingWorkflow;
   payment: BookingPayment;
+  userId: string | null;
   createdAt: string;
   updatedAt: string;
 };
@@ -91,6 +92,7 @@ export type TravelPackageBooking = {
   hasAgreed: boolean;
   workflow: BookingWorkflow;
   payment: BookingPayment;
+  userId: string | null;
   createdAt: string;
   updatedAt: string;
 };

@@ -1,12 +1,15 @@
 "use client";
 
 import {
+  AlertCircleIcon,
+  ArrowUpRightIcon,
   CheckIcon,
   ChevronsUpDownIcon,
   CloudAlertIcon,
   PencilIcon,
 } from "lucide-react";
 import React from "react";
+import Link from "next/link";
 import { format } from "date-fns";
 import { useForm } from "react-hook-form";
 import { useParams } from "next/navigation";
@@ -64,6 +67,7 @@ import { Button } from "@workspace/ui/components/button";
 import { Spinner } from "@workspace/ui/components/spinner";
 import { Textarea } from "@workspace/ui/components/textarea";
 import { ClipboardItem } from "@/components/shared/clipboard-item";
+import { Alert, AlertTitle } from "@workspace/ui/components/alert";
 
 import {
   updateBookingPaymentFormSchema,
@@ -127,8 +131,21 @@ export function ConsultAppointmentBookingDetail() {
   }
 
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-      <div className="flex flex-col gap-6 col-span-1 lg:col-span-2">
+    <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
+      <div className="flex flex-col gap-4 col-span-1 lg:col-span-2">
+        {consultAppointmentBookingInfo.userId && (
+          <Alert variant="default">
+            <AlertCircleIcon />
+            <AlertTitle className="line-clamp-none">
+              The following booking was created from a logged-in user account.{" "}
+              <Link href={`/users/${consultAppointmentBookingInfo.userId}`}>
+                <Button size="sm" variant="link" className="py-0 px-0.5 h-auto">
+                  View user <ArrowUpRightIcon />
+                </Button>
+              </Link>
+            </AlertTitle>
+          </Alert>
+        )}
         <CustomerInfoCard
           consultAppointmentBookingInfo={consultAppointmentBookingInfo}
         />
@@ -137,7 +154,7 @@ export function ConsultAppointmentBookingDetail() {
         />
       </div>
 
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-4">
         <WorkflowInfoCard
           consultAppointmentBookingInfo={consultAppointmentBookingInfo}
         />

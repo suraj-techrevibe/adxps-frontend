@@ -15,6 +15,7 @@ export type ConsultAppointmentBooking = {
   hasAgreed: boolean;
   workflow: BookingWorkflow;
   payment: BookingPayment;
+  userId: string | null;
   createdAt: string;
   updateAt: string;
 };
@@ -50,6 +51,7 @@ export type ConsultInstructorBooking = {
   hasAgreed: boolean;
   workflow: BookingWorkflow;
   payment: BookingPayment;
+  userId: string | null;
   createdAt: string;
   updateAt: string;
 };

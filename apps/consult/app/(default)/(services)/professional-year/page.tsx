@@ -18,7 +18,6 @@ export default function ProfessionalYearPage() {
         <h1 className="text-3xl font-bold">Professional Year</h1>
 
         <Image
-          unoptimized={true}
           alt="professional-year"
           src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNvItygC0KYahNx34yDJLZm6wgfT7kXrjlRn1z"
           width={480}

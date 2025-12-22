@@ -19,7 +19,6 @@ export default function CollegeAdmissionsPage() {
         <h1 className="text-3xl font-bold">College Admissions</h1>
 
         <Image
-          unoptimized={true}
           alt="college-admissions"
           src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNZv1PZyEPhlYHqvMnmUpOz7CR0XSa1Ikj2uTK"
           width={480}

@@ -19,7 +19,6 @@ export default function MigrationCounsellingPage() {
         <h1 className="text-3xl font-bold">Migration Counselling</h1>
 
         <Image
-          unoptimized={true}
           alt="migration-counselling"
           src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNYcIfAgSu47B0RTPyAwMgDlr2jQiShVJKxkfd"
           width={480}

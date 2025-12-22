@@ -34,7 +34,6 @@ export function ServiceSection() {
               <RevealWrapper className="relative w-full h-[400px] rounded-xl border shadow-sm px-6 py-6 flex flex-col gap-2 justify-end">
                 <div className="absolute inset-x-0 top-0 h-full w-full overflow-hidden rounded-xl z-0">
                   <Image
-                    unoptimized={true}
                     src={option.imageUrl}
                     alt="cover"
                     width={400}

@@ -137,7 +137,6 @@ export function ExpertBookingForm() {
       <Image
         src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNl3hw4Ea257OyEiRKspv3PwbNfGLdHzQmuoJW"
         alt="banner"
-        unoptimized={true}
         width={480}
         height={480}
         className="w-full h-auto object-cover rounded-lg border shadow-sm"

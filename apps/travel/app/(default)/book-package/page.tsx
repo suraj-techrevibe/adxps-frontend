@@ -29,7 +29,6 @@ export default async function BookPackagePage({
       <Image
         src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNbgjMKqO8lOBJy5IwL3PA9mHuE1NGcTfC6dpV"
         alt="cover"
-        unoptimized={true}
         width={500}
         height={500}
         className="w-full h-auto rounded-3xl hidden lg:inline border border-border shadow aspect-[3/4] object-cover"

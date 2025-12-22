@@ -18,7 +18,6 @@ export default function PtePreparationPage() {
         <h1 className="text-3xl font-bold">PTE/NAATI Preparation</h1>
 
         <Image
-          unoptimized={true}
           alt="professional-year"
           src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNo2UNBEiw06ayiHzsGNLgkSAWeVB7FMhR9xXn"
           width={480}

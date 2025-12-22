@@ -19,7 +19,6 @@ export default function EducationCounsellingPage() {
         <h1 className="text-3xl font-bold">Education Counselling</h1>
 
         <Image
-          unoptimized={true}
           alt="education-counselling"
           src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRN5QUxrEtShQ4L7GsX68zp2AEKbHBniPlVfxu1"
           width={480}

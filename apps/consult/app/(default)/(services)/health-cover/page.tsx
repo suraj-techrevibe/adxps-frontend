@@ -18,7 +18,6 @@ export default function HealthCoverPage() {
         <h1 className="text-3xl font-bold">Health Cover</h1>
 
         <Image
-          unoptimized={true}
           alt="health-cover"
           src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNoW2SSBiw06ayiHzsGNLgkSAWeVB7FMhR9xXn"
           width={480}

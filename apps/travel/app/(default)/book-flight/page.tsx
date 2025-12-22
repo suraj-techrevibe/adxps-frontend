@@ -35,7 +35,6 @@ export default async function BookFlightPage({
       <Image
         src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNXx8VbMYOKH5ua1GTtxd9Bi7EVRjkhmy2UNwZ"
         alt="cover"
-        unoptimized={true}
         width={500}
         height={500}
         className="w-full h-auto rounded-3xl hidden lg:inline border border-border shadow aspect-[3/4] object-cover"

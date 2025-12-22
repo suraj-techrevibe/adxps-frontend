@@ -5,7 +5,7 @@ import { CareerList } from "@/components/career/career-list";
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 import { CareerDepartmentFilter } from "@/components/career/career-department-filter";
 
-import { getPublicCareers } from "@/services/get-public-events";
+import { getPublicCareers } from "@/services/get-public-careers";
 import { parseSearchParam } from "@workspace/utils/parse-search-params";
 
 type CareersPageProps = {

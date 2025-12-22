@@ -31,8 +31,8 @@ import { Badge } from "@workspace/ui/components/badge";
 import { careerDepartments } from "@/constants/career-departments";
 import { workSettingOptions } from "@/constants/work-setting-options";
 import { getCurrencySymbol } from "@workspace/utils/get-currency-symbol";
-import { getPublicCareerBySlug } from "@/services/get-public-event-by-slug";
 import { employmentTypeOptions } from "@/constants/employment-type-options";
+import { getPublicCareerBySlug } from "@/services/get-public-career-by-slug";
 import { experienceLevelOptions } from "@/constants/experience-level-options";
 
 type CareerDetailPageProps = {

@@ -61,6 +61,10 @@
     "./deep-equal": {
       "types": "./src/deep-equal.ts",
       "default": "./dist/deep-equal.js"
+    },
+    "./extract-name": {
+      "types": "./src/extract-name.ts",
+      "default": "./dist/extract-name.js"
     }
   },
   "devDependencies": {

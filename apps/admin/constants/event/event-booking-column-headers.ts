@@ -15,6 +15,6 @@ const eventBookingColumnHeaders = {
   updatedAt: "Last Updated",
 };
 
-export const eventBookingColumnHeaderrMaps = new Map(
+export const eventBookingColumnHeaderMaps = new Map(
   Object.entries(eventBookingColumnHeaders)
 );

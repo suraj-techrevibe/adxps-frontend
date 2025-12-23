@@ -17,7 +17,7 @@ import {
 import { cn } from "@workspace/ui/lib/utils";
 import { formatString } from "@workspace/utils/format-string";
 import { eventStatuses } from "@/constants/event/event-statuses";
-import { eventColumnHeaderrMaps } from "@/constants/event/event-column-headers";
+import { eventColumnHeaderMaps } from "@/constants/event/event-column-headers";
 
 const columnHelper = createColumnHelper<EventInfo>();
 
@@ -26,7 +26,7 @@ export const eventTableColumns = [
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
-        columnHeaderMaps={eventColumnHeaderrMaps}
+        columnHeaderMaps={eventColumnHeaderMaps}
       />
     ),
     cell: (info) => {
@@ -45,7 +45,7 @@ export const eventTableColumns = [
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
-        columnHeaderMaps={eventColumnHeaderrMaps}
+        columnHeaderMaps={eventColumnHeaderMaps}
       />
     ),
     cell: (info) => {
@@ -59,7 +59,7 @@ export const eventTableColumns = [
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
-        columnHeaderMaps={eventColumnHeaderrMaps}
+        columnHeaderMaps={eventColumnHeaderMaps}
       />
     ),
     cell: (info) => {
@@ -83,7 +83,7 @@ export const eventTableColumns = [
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
-        columnHeaderMaps={eventColumnHeaderrMaps}
+        columnHeaderMaps={eventColumnHeaderMaps}
       />
     ),
     cell: (info) => {
@@ -99,7 +99,7 @@ export const eventTableColumns = [
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
-        columnHeaderMaps={eventColumnHeaderrMaps}
+        columnHeaderMaps={eventColumnHeaderMaps}
       />
     ),
     cell: (info) => {
@@ -115,7 +115,7 @@ export const eventTableColumns = [
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
-        columnHeaderMaps={eventColumnHeaderrMaps}
+        columnHeaderMaps={eventColumnHeaderMaps}
       />
     ),
     cell: (info) => {
@@ -139,7 +139,7 @@ export const eventTableColumns = [
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
-        columnHeaderMaps={eventColumnHeaderrMaps}
+        columnHeaderMaps={eventColumnHeaderMaps}
       />
     ),
     cell: (info) => {
@@ -155,7 +155,7 @@ export const eventTableColumns = [
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
-        columnHeaderMaps={eventColumnHeaderrMaps}
+        columnHeaderMaps={eventColumnHeaderMaps}
       />
     ),
     cell: (info) => {
@@ -173,7 +173,7 @@ export const eventTableColumns = [
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
-        columnHeaderMaps={eventColumnHeaderrMaps}
+        columnHeaderMaps={eventColumnHeaderMaps}
       />
     ),
     cell: (info) => {

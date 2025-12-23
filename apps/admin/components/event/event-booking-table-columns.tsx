@@ -10,7 +10,7 @@ import { EventBookingTableRowActions } from "@/components/event/event-booking-ta
 
 import { EventBooking } from "@workspace/types/event";
 import { formatString } from "@workspace/utils/format-string";
-import { eventBookingColumnHeaderrMaps } from "@/constants/event/event-booking-column-headers";
+import { eventBookingColumnHeaderMaps } from "@/constants/event/event-booking-column-headers";
 import { eventBookingPaymentStatuses } from "@/constants/event/event-booking-payment-statuses";
 
 const columnHelper = createColumnHelper<EventBooking>();
@@ -20,7 +20,7 @@ export const eventBookingTableColumns = [
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
-        columnHeaderMaps={eventBookingColumnHeaderrMaps}
+        columnHeaderMaps={eventBookingColumnHeaderMaps}
       />
     ),
     cell: (info) => {
@@ -39,7 +39,7 @@ export const eventBookingTableColumns = [
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
-        columnHeaderMaps={eventBookingColumnHeaderrMaps}
+        columnHeaderMaps={eventBookingColumnHeaderMaps}
       />
     ),
     cell: (info) => {
@@ -60,7 +60,7 @@ export const eventBookingTableColumns = [
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
-        columnHeaderMaps={eventBookingColumnHeaderrMaps}
+        columnHeaderMaps={eventBookingColumnHeaderMaps}
       />
     ),
     cell: (info) => {
@@ -74,7 +74,7 @@ export const eventBookingTableColumns = [
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
-        columnHeaderMaps={eventBookingColumnHeaderrMaps}
+        columnHeaderMaps={eventBookingColumnHeaderMaps}
       />
     ),
     cell: (info) => {
@@ -88,7 +88,7 @@ export const eventBookingTableColumns = [
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
-        columnHeaderMaps={eventBookingColumnHeaderrMaps}
+        columnHeaderMaps={eventBookingColumnHeaderMaps}
       />
     ),
     cell: (info) => {
@@ -102,7 +102,7 @@ export const eventBookingTableColumns = [
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
-        columnHeaderMaps={eventBookingColumnHeaderrMaps}
+        columnHeaderMaps={eventBookingColumnHeaderMaps}
       />
     ),
     cell: (info) => {
@@ -116,7 +116,7 @@ export const eventBookingTableColumns = [
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
-        columnHeaderMaps={eventBookingColumnHeaderrMaps}
+        columnHeaderMaps={eventBookingColumnHeaderMaps}
       />
     ),
     cell: (info) => {
@@ -134,7 +134,7 @@ export const eventBookingTableColumns = [
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
-        columnHeaderMaps={eventBookingColumnHeaderrMaps}
+        columnHeaderMaps={eventBookingColumnHeaderMaps}
       />
     ),
     cell: (info) => {
@@ -158,7 +158,7 @@ export const eventBookingTableColumns = [
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
-        columnHeaderMaps={eventBookingColumnHeaderrMaps}
+        columnHeaderMaps={eventBookingColumnHeaderMaps}
       />
     ),
     cell: (info) => {

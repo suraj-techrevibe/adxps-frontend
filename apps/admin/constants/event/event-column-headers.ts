@@ -20,6 +20,6 @@ const eventColumnHeaders = {
   updatedAt: "Last Updated",
 };
 
-export const eventColumnHeaderrMaps = new Map(
+export const eventColumnHeaderMaps = new Map(
   Object.entries(eventColumnHeaders)
 );

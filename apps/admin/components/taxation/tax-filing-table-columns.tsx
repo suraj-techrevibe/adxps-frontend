@@ -1,5 +1,6 @@
 "use client";
 
+import { format } from "date-fns";
 import { createColumnHelper } from "@tanstack/react-table";
 
 import { Badge } from "@workspace/ui/components/badge";
@@ -141,6 +142,20 @@ export const taxFilingTableColumns = [
       );
     },
     enableSorting: false,
+    enableHiding: true,
+  }),
+
+  columnHelper.accessor("createdAt", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={taxFilingColumnHeaderMaps}
+      />
+    ),
+    cell: (info) => {
+      return <span className="truncate">{format(info.getValue(), "PPp")}</span>;
+    },
+    enableSorting: true,
     enableHiding: true,
   }),
 

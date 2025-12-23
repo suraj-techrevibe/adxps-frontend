@@ -6,7 +6,7 @@ const taxExpertBookingColumnHeaders = {
   phone: "Phone",
   workflow_status: "Status",
   payment_status: "Payment Status",
-  createdAt: "Created At",
+  createdAt: "Submitted At",
   updatedAt: "Last Updated",
 };
 

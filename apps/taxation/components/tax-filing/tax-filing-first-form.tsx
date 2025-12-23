@@ -27,6 +27,7 @@ import {
 import { Input } from "@workspace/ui/components/input";
 import { Button } from "@workspace/ui/components/button";
 import { Calendar } from "@workspace/ui/components/calendar";
+import { PhoneInput } from "@workspace/ui/components/phone-input";
 
 import { cn } from "@workspace/ui/lib/utils";
 import { genderOptions } from "@/constants/gender-options";
@@ -291,10 +292,12 @@ export function TaxFilingFirstForm() {
               <FormItem>
                 <FormLabel>Phone</FormLabel>
                 <FormControl>
-                  <Input
-                    type="number"
+                  <PhoneInput
+                    value={field.value}
+                    onChange={field.onChange}
                     placeholder="Enter phone number"
-                    {...field}
+                    defaultCountry="AU"
+                    className="w-full"
                   />
                 </FormControl>
                 <FormMessage />

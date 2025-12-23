@@ -5,10 +5,10 @@ import {
   ChevronRightIcon,
   PartyPopperIcon,
 } from "lucide-react";
+import React from "react";
 import Link from "next/link";
 import { format } from "date-fns";
 import { useForm } from "react-hook-form";
-import React, { useState, useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { Form } from "@workspace/ui/components/form";
@@ -30,6 +30,8 @@ import {
   flightBookingFormSchema,
   FlightBookingFormValues,
 } from "@/schemas/flight-booking-form";
+import { useAppSelector } from "@/hooks/use-app-selector";
+import { extractName } from "@workspace/utils/extract-name";
 import { PassengerFormValues } from "@/schemas/passenger-form";
 import { FlightSegmentFormValues } from "@/schemas/flight-segment-form";
 import { useCreateFlightBookingMutation } from "@/store/api/travel-api";
@@ -52,12 +54,14 @@ type TravelFlightBookingFormProps = {
 export function FlightBookingForm({
   searchOptions,
 }: TravelFlightBookingFormProps) {
-  const [activeTab, setActiveTab] = useState<string>("first");
-  const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
+  const [activeTab, setActiveTab] = React.useState<string>("first");
+  const [isFormSubmitted, setIsFormSubmitted] = React.useState<boolean>(false);
 
-  const [selectedSegment, setSelectedSegment] = useState<number>(0);
+  const [selectedSegment, setSelectedSegment] = React.useState<number>(0);
   const [isPassengerDialogOpen, setIsPassengerDialogOpen] =
-    useState<boolean>(false);
+    React.useState<boolean>(false);
+
+  const profile = useAppSelector((state) => state.profile.info);
 
   const [createFlightBooking, { isLoading: isFormSubmitting }] =
     useCreateFlightBookingMutation();
@@ -224,7 +228,7 @@ export function FlightBookingForm({
     setSelectedSegment(0);
   }
 
-  useEffect(() => {
+  React.useEffect(() => {
     if (
       searchOptions.travelType &&
       Object.values(TravelTypeEnum).includes(
@@ -320,7 +324,18 @@ export function FlightBookingForm({
       }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchOptions]);
+  }, [searchOptions, form]);
+
+  React.useEffect(() => {
+    if (profile) {
+      const { firstName, lastName } = extractName(profile.name);
+
+      form.setValue("firstName", firstName);
+      form.setValue("lastName", lastName);
+      form.setValue("email", profile.email);
+      form.setValue("phone", profile.phone);
+    }
+  }, [profile, form]);
 
   if (isFormSubmitted) {
     return (

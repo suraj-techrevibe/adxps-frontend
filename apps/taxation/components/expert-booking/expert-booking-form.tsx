@@ -1,8 +1,8 @@
 "use client";
 
+import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { PartyPopperIcon } from "lucide-react";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -41,16 +41,21 @@ import { Button } from "@workspace/ui/components/button";
 import { Spinner } from "@workspace/ui/components/spinner";
 import { Checkbox } from "@workspace/ui/components/checkbox";
 import { Textarea } from "@workspace/ui/components/textarea";
+import { PhoneInput } from "@workspace/ui/components/phone-input";
 
 import {
   taxExpertBookingFormSchema,
   TaxExpertBookingFormValues,
 } from "@/schemas/expert-booking-form";
+import { useAppSelector } from "@/hooks/use-app-selector";
+import { extractName } from "@workspace/utils/extract-name";
 import { useCreateTaxExpertBookingMutation } from "@/store/api/taxation-api";
 import { australianStateOptions } from "@/constants/australian-state-options";
 
 export function ExpertBookingForm() {
-  const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
+  const [isFormSubmitted, setIsFormSubmitted] = React.useState<boolean>(false);
+
+  const profile = useAppSelector((state) => state.profile.info);
 
   const [createTaxExpertBooking, { isLoading: isFormSubmitting }] =
     useCreateTaxExpertBookingMutation();
@@ -86,6 +91,17 @@ export function ExpertBookingForm() {
       toast.error("Failed to book an expert.");
     }
   }
+
+  React.useEffect(() => {
+    if (profile) {
+      const { firstName, lastName } = extractName(profile.name);
+
+      form.setValue("firstName", firstName);
+      form.setValue("lastName", lastName);
+      form.setValue("email", profile.email);
+      form.setValue("phone", profile.phone);
+    }
+  }, [profile, form]);
 
   if (isFormSubmitted) {
     return (
@@ -189,10 +205,12 @@ export function ExpertBookingForm() {
                   <FormItem>
                     <FormLabel>Phone</FormLabel>
                     <FormControl>
-                      <Input
-                        type="number"
+                      <PhoneInput
+                        value={field.value}
+                        onChange={field.onChange}
                         placeholder="Enter phone number"
-                        {...field}
+                        defaultCountry="AU"
+                        className="w-full"
                       />
                     </FormControl>
                     <FormMessage />

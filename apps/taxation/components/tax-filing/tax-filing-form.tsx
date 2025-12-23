@@ -5,9 +5,9 @@ import {
   ChevronRightIcon,
   PartyPopperIcon,
 } from "lucide-react";
+import React from "react";
 import Link from "next/link";
 import { format } from "date-fns";
-import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
@@ -31,12 +31,16 @@ import {
   TaxFilingFormValues,
 } from "@/schemas/tax-filing-form";
 import { VisaStatusEnum } from "@workspace/types/shared";
+import { useAppSelector } from "@/hooks/use-app-selector";
+import { extractName } from "@workspace/utils/extract-name";
 import { TaxFilingCreatePayload } from "@workspace/types/taxation";
 import { useCreateTaxFilingMutation } from "@/store/api/taxation-api";
 
 export function TaxFilingForm() {
-  const [activeTab, setActiveTab] = useState<string>("first");
-  const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
+  const [activeTab, setActiveTab] = React.useState<string>("first");
+  const [isFormSubmitted, setIsFormSubmitted] = React.useState<boolean>(false);
+
+  const profile = useAppSelector((state) => state.profile.info);
 
   const [createTaxFiling, { isLoading: isFormSubmitting }] =
     useCreateTaxFilingMutation();
@@ -254,6 +258,18 @@ export function TaxFilingForm() {
         break;
     }
   }
+
+  React.useEffect(() => {
+    if (profile) {
+      const { firstName, middleName, lastName } = extractName(profile.name);
+
+      form.setValue("firstName", firstName);
+      form.setValue("middleName", middleName);
+      form.setValue("lastName", lastName);
+      form.setValue("email", profile.email);
+      form.setValue("phone", profile.phone);
+    }
+  }, [profile, form]);
 
   if (isFormSubmitted) {
     return (

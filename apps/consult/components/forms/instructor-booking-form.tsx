@@ -24,11 +24,15 @@ import {
   instructorBookingFormSchema,
   InstructorBookingFormValues,
 } from "@/schemas/instructor-booking-form";
+import { useAppSelector } from "@/hooks/use-app-selector";
+import { extractName } from "@workspace/utils/extract-name";
 import { useCreateInstructorBookingMutation } from "@/store/api/consult-api";
 
 export function InstructorBookingForm() {
   const [activeTab, setActiveTab] = React.useState<string>("first");
   const [isFormSubmitted, setIsFormSubmitted] = React.useState<boolean>(false);
+
+  const profile = useAppSelector((state) => state.profile.info);
 
   const [createInstructorBooking, { isLoading: isFormSubmitting }] =
     useCreateInstructorBookingMutation();
@@ -139,6 +143,17 @@ export function InstructorBookingForm() {
       toast.error("Failed to book instructor");
     }
   }
+
+  React.useEffect(() => {
+    if (profile) {
+      const { firstName, lastName } = extractName(profile.name);
+
+      form.setValue("firstName", firstName);
+      form.setValue("lastName", lastName);
+      form.setValue("email", profile.email);
+      form.setValue("phone", profile.phone);
+    }
+  }, [profile, form]);
 
   if (isFormSubmitted) {
     return (

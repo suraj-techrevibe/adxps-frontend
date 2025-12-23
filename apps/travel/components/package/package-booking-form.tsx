@@ -5,10 +5,10 @@ import {
   ChevronRightIcon,
   PartyPopperIcon,
 } from "lucide-react";
+import React from "react";
 import Link from "next/link";
 import { format } from "date-fns";
 import { useForm } from "react-hook-form";
-import React, { useState, useEffect } from "react";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import { Form } from "@workspace/ui/components/form";
@@ -25,6 +25,8 @@ import {
   packageBookingFormSchema,
   PackageBookingFormValues,
 } from "@/schemas/package-booking-form";
+import { useAppSelector } from "@/hooks/use-app-selector";
+import { extractName } from "@workspace/utils/extract-name";
 import { PassengerFormValues } from "@/schemas/passenger-form";
 import { useCreatePackageBookingMutation } from "@/store/api/travel-api";
 import { TravelPackageBookingCreatePayload } from "@workspace/types/travel";
@@ -41,10 +43,12 @@ type PackageBookingFormProps = {
 };
 
 export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
-  const [activeTab, setActiveTab] = useState<string>("first");
-  const [isFormSubmitted, setIsFormSubmitted] = useState<boolean>(false);
+  const [activeTab, setActiveTab] = React.useState<string>("first");
+  const [isFormSubmitted, setIsFormSubmitted] = React.useState<boolean>(false);
   const [isPassengerDialogOpen, setIsPassengerDialogOpen] =
-    useState<boolean>(false);
+    React.useState<boolean>(false);
+
+  const profile = useAppSelector((state) => state.profile.info);
 
   const [createPackageBooking, { isLoading: isFormSubmitting }] =
     useCreatePackageBookingMutation();
@@ -157,7 +161,7 @@ export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
     form.setValue("passengers", value);
   }
 
-  useEffect(() => {
+  React.useEffect(() => {
     if (searchOptions.custom === "true") {
       form.setValue("packageName", "Let Me Customize My Trip");
     }
@@ -188,7 +192,18 @@ export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
       form.setValue("destinationLocation", [searchOptions.destinationLocation]);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchOptions]);
+  }, [searchOptions, form]);
+
+  React.useEffect(() => {
+    if (profile) {
+      const { firstName, lastName } = extractName(profile.name);
+
+      form.setValue("firstName", firstName);
+      form.setValue("lastName", lastName);
+      form.setValue("email", profile.email);
+      form.setValue("phone", profile.phone);
+    }
+  }, [profile, form]);
 
   if (isFormSubmitted) {
     return (

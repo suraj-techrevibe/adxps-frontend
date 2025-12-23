@@ -7,6 +7,7 @@ import { useFormContext } from "react-hook-form";
 
 import {
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -97,6 +98,9 @@ export function PackageBookingSecondForm({
                 </TagsInputList>
               </FormControl>
             </TagsInput>
+            <FormDescription>
+              Type a location, then tap Enter or Done to add it.
+            </FormDescription>
             <FormMessage />
           </FormItem>
         )}

@@ -12,12 +12,6 @@ import { format } from "date-fns";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import {
-  appointmentBookingFormSchema,
-  AppointmentBookingFormValues,
-} from "@/schemas/appointment-booking-form";
-import { useCreateAppointmentBookingMutation } from "@/store/api/consult-api";
-
 import { Form } from "@workspace/ui/components/form";
 import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
@@ -25,11 +19,21 @@ import { Tabs, TabsContent } from "@workspace/ui/components/tabs";
 import { AppointmentBookingFirstForm } from "@/components/forms/appointment-booking-first-form";
 import { AppointmentBookingSecondForm } from "@/components/forms/appointment-booking-second-form";
 import { AppointmentBookingThirdForm } from "@/components/forms/appointment-booking-thrid-form";
+
+import {
+  appointmentBookingFormSchema,
+  AppointmentBookingFormValues,
+} from "@/schemas/appointment-booking-form";
+import { useAppSelector } from "@/hooks/use-app-selector";
+import { extractName } from "@workspace/utils/extract-name";
 import { appointmentTypes } from "@/constants/appointment-types";
+import { useCreateAppointmentBookingMutation } from "@/store/api/consult-api";
 
 export function AppointmentBookingForm() {
   const [activeTab, setActiveTab] = React.useState<string>("first");
   const [isFormSubmitted, setIsFormSubmitted] = React.useState<boolean>(false);
+
+  const profile = useAppSelector((state) => state.profile.info);
 
   const [createAppointmentBooking, { isLoading: isFormSubmitting }] =
     useCreateAppointmentBookingMutation();
@@ -131,6 +135,17 @@ export function AppointmentBookingForm() {
       toast.error("Failed to book appointment");
     }
   }
+
+  React.useEffect(() => {
+    if (profile) {
+      const { firstName, lastName } = extractName(profile.name);
+
+      form.setValue("firstName", firstName);
+      form.setValue("lastName", lastName);
+      form.setValue("email", profile.email);
+      form.setValue("phone", profile.phone);
+    }
+  }, [profile, form]);
 
   if (isFormSubmitted) {
     return (

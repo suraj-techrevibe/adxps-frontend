@@ -4,31 +4,31 @@ const taxExpertBookingFormSchema = z.object({
   firstName: z
     .string()
     .nonempty({
-      message: "Please enter first name.",
+      error: "Please enter first name.",
     })
     .min(2, {
-      message: "First name must be at least 2 characters long.",
+      error: "First name must be at least 2 characters long.",
     }),
   lastName: z
     .string()
     .nonempty({
-      message: "Please enter last name.",
+      error: "Please enter last name.",
     })
     .min(2, {
-      message: "Last name must be at least 2 characters long.",
+      error: "Last name must be at least 2 characters long.",
     }),
   phone: z
     .string()
     .nonempty({
-      message: "Please enter phone number.",
+      error: "Please enter phone number.",
     })
     .regex(/^(?:\+?61|0)4\d{8}$/, {
-      message: "Please enter a valid phone number.",
+      error: "Phone number must be a valid Australian phone number.",
     }),
   email: z
     .string()
     .nonempty({
-      message: "Please enter email address.",
+      error: "Please enter email address.",
     })
     .refine(
       (value) =>
@@ -42,17 +42,17 @@ const taxExpertBookingFormSchema = z.object({
   city: z
     .string()
     .nonempty({
-      message: "Please enter city.",
+      error: "Please enter city.",
     })
     .min(2, {
-      message: "City must be at least 2 characters long.",
+      error: "City must be at least 2 characters long.",
     }),
   state: z.string().nonempty({
-    message: "Please select a state.",
+    error: "Please select a state.",
   }),
   notes: z.string().optional(),
   hasAgreed: z.boolean().refine((value) => value, {
-    message: "Please provide your consent to proceed.",
+    error: "Please provide your consent to proceed.",
   }),
 });
 

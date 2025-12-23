@@ -6,70 +6,70 @@ import { VisaStatusEnum } from "@workspace/types/shared";
 const taxFilingFormSchema = z
   .object({
     title: z.string().nonempty({
-      message: "Please select an option.",
+      error: "Please select an option.",
     }),
     firstName: z
       .string()
       .nonempty({
-        message: "Please enter first name.",
+        error: "Please enter first name.",
       })
       .min(2, {
-        message: "First name must be at least 2 characters long.",
+        error: "First name must be at least 2 characters long.",
       }),
     middleName: z.string(),
     lastName: z
       .string()
       .nonempty({
-        message: "Please enter last name.",
+        error: "Please enter last name.",
       })
       .min(2, {
-        message: "Last name must be at least 2 characters long.",
+        error: "Last name must be at least 2 characters long.",
       }),
     dateOfBirth: z.date().nullable(),
     gender: z.string().nonempty({
-      message: "Please select an option.",
+      error: "Please select an option.",
     }),
     address: z.object({
       streetAddress: z
         .string()
         .nonempty({
-          message: "Please enter street address.",
+          error: "Please enter street address.",
         })
         .min(2, {
-          message: "Street address must be at least 2 characters long.",
+          error: "Street address must be at least 2 characters long.",
         }),
       city: z
         .string()
         .nonempty({
-          message: "Please enter city.",
+          error: "Please enter city.",
         })
         .min(2, {
-          message: "City must be at least 2 characters long.",
+          error: "City must be at least 2 characters long.",
         }),
       state: z.string().nonempty({
-        message: "Please select a state.",
+        error: "Please select a state.",
       }),
       postalCode: z
         .string()
         .nonempty({
-          message: "Please enter postal code.",
+          error: "Please enter postal code.",
         })
         .regex(/^\d{4}$/, {
-          message: "Please enter a valid postal code.",
+          error: "Please enter a valid postal code.",
         }),
     }),
     phone: z
       .string()
       .nonempty({
-        message: "Please enter phone number.",
+        error: "Please enter phone number.",
       })
       .regex(/^(?:\+?61|0)4\d{8}$/, {
-        message: "Please enter a valid phone number.",
+        error: "Phone number must be a valid Australian phone number.",
       }),
     email: z
       .string()
       .nonempty({
-        message: "Please enter email address.",
+        error: "Please enter email address.",
       })
       .refine(
         (value) =>
@@ -81,31 +81,31 @@ const taxFilingFormSchema = z
         }
       ),
     visaStatus: z.string().nonempty({
-      message: "Please select an option.",
+      error: "Please select an option.",
     }),
     hasMedicare: z.string().optional(),
     workPosition: z
       .string()
       .nonempty({
-        message: "Please enter work position.",
+        error: "Please enter work position.",
       })
       .min(2, {
-        message: "Work position must be at least 2 characters long.",
+        error: "Work position must be at least 2 characters long.",
       }),
     taxFileNumber: z
       .string()
       .nonempty({
-        message: "Please enter tax file number.",
+        error: "Please enter tax file number.",
       })
       .length(9, {
-        message: "Tax file number must be 9 characters long.",
+        error: "Tax file number must be 9 characters long.",
       }),
     numberOfJobsOnTax: z.string().nonempty({
-      message: "Please enter number of jobs on tax.",
+      error: "Please enter number of jobs on tax.",
     }),
     abn: z.object({
       hasIncomeOnABN: z.string().nonempty({
-        message: "Please select an option.",
+        error: "Please select an option.",
       }),
       abnNumber: z.string(),
       incomeOnABN: z.string(),
@@ -113,13 +113,13 @@ const taxFilingFormSchema = z
     }),
     shareMarket: z.object({
       hasShareMarketTrade: z.string().nonempty({
-        message: "Please select an option.",
+        error: "Please select an option.",
       }),
       incomeOnShareMarket: z.string(),
     }),
     spouse: z.object({
       hasSpouseForFullYear: z.string().nonempty({
-        message: "Please select an option.",
+        error: "Please select an option.",
       }),
       firstName: z.string(),
       lastName: z.string(),
@@ -133,24 +133,24 @@ const taxFilingFormSchema = z
       accountHolderName: z
         .string()
         .nonempty({
-          message: "Please enter account holder name.",
+          error: "Please enter account holder name.",
         })
         .min(2, {
-          message: "Account holder name must be at least 2 characters long.",
+          error: "Account holder name must be at least 2 characters long.",
         }),
       bsbNumber: z.string().nonempty({
-        message: "Please enter BSB number.",
+        error: "Please enter BSB number.",
       }),
       accountNumber: z.string().nonempty({
-        message: "Please enter account number.",
+        error: "Please enter account number.",
       }),
       bankName: z
         .string()
         .nonempty({
-          message: "Please enter bank name.",
+          error: "Please enter bank name.",
         })
         .min(2, {
-          message: "Bank name must be at least 2 characters long.",
+          error: "Bank name must be at least 2 characters long.",
         }),
     }),
     identificationDoc: z.object({
@@ -163,7 +163,7 @@ const taxFilingFormSchema = z
     }),
     notes: z.string().optional(),
     hasAgreed: z.boolean().refine((value) => value, {
-      message: "Please provide your consent to proceed.",
+      error: "Please provide your consent to proceed.",
     }),
   })
   .superRefine((values, ctx) => {

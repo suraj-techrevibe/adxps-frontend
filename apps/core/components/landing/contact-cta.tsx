@@ -15,7 +15,8 @@ export function ContactCta() {
           <p className="text-sm sm:text-base text-muted-foreground">
             Whether you&apos;re sending love back home, booking your next
             flight, navigating visa or tax paperwork, or shaping your digital
-            presence — we&apos;ve got you covered.&nbsp;
+            presence — we&apos;ve got you covered.
+            <br />
             <span className="font-semibold">
               One community. Many solutions.
             </span>

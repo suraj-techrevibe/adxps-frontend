@@ -13,8 +13,8 @@ export default function LandingPage() {
       <HeroSection />
       <ServiceSection />
       <AboutSection />
-      <TrustedPartnerSection />
       <TestimonialSection />
+      <TrustedPartnerSection />
       <ContactCta />
     </main>
   );

@@ -31,7 +31,7 @@ export function TestimonialSection() {
     isLoading,
     isSuccess,
   } = useGetPublicTestimonialsQuery(
-    "limit=9&page=1&siteScopes=adxps.com.au&sortBy=order:asc"
+    "limit=12&page=1&siteScopes=adxps.com.au&sortBy=order:asc"
   );
 
   return (

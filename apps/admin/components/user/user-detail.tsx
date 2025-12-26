@@ -4,13 +4,8 @@ import React from "react";
 import { useParams } from "next/navigation";
 import { CloudAlertIcon } from "lucide-react";
 
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle,
-} from "@workspace/ui/components/card";
 import { Spinner } from "@workspace/ui/components/spinner";
+import { Card, CardContent } from "@workspace/ui/components/card";
 
 import { useGetUserByIdQuery } from "@/store/api/user-api";
 import { format } from "date-fns";

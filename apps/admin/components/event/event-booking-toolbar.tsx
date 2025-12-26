@@ -7,7 +7,7 @@ import { DataTableViewOptions } from "@/components/shared/data-table-view-option
 import { EventBookingTableSearchInput } from "@/components/event/event-booking-table-search-input";
 import { EventBookingTableEventFilter } from "@/components/event/event-booking-table-event-filter";
 
-import { eventBookingColumnHeaderrMaps } from "@/constants/event/event-booking-column-headers";
+import { eventBookingColumnHeaderMaps } from "@/constants/event/event-booking-column-headers";
 
 interface EventBookingTableToolbarProps<TData> {
   table: Table<TData>;
@@ -28,7 +28,7 @@ export function EventBookingTableToolbar<TData>({
       <div className="flex items-center gap-2">
         <DataTableViewOptions
           table={table}
-          columnHeaderMaps={eventBookingColumnHeaderrMaps}
+          columnHeaderMaps={eventBookingColumnHeaderMaps}
         />
       </div>
     </div>

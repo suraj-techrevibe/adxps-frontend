@@ -7,7 +7,7 @@ import { DataTableFacetedFilter } from "@/components/shared/data-table-faceted-f
 
 import { eventStatuses } from "@/constants/event/event-statuses";
 import { eventCategories } from "@/constants/event/event-categories";
-import { eventColumnHeaderrMaps } from "@/constants/event/event-column-headers";
+import { eventColumnHeaderMaps } from "@/constants/event/event-column-headers";
 
 interface EventTableToolbarProps<TData> {
   table: Table<TData>;
@@ -39,7 +39,7 @@ export function EventTableToolbar<TData>({
       <div className="flex items-center gap-2">
         <DataTableViewOptions
           table={table}
-          columnHeaderMaps={eventColumnHeaderrMaps}
+          columnHeaderMaps={eventColumnHeaderMaps}
         />
       </div>
     </div>

@@ -191,7 +191,6 @@ export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
     ) {
       form.setValue("destinationLocation", [searchOptions.destinationLocation]);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchOptions, form]);
 
   React.useEffect(() => {

@@ -383,18 +383,16 @@ function PassengerGroup({
 }: {
   passengers?: TravelPassengerGroup | null;
 }) {
-  if (!passengers) {
-    return null;
-  }
-
   const totalPassengers = React.useMemo(() => {
+    if (!passengers) return 0;
+
     return Object.values(passengers).reduce(
       (total, list) => total + (list?.length ?? 0),
       0
     );
   }, [passengers]);
 
-  if (totalPassengers === 0) {
+  if (!passengers || totalPassengers === 0) {
     return null;
   }
 

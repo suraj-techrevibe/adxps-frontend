@@ -323,7 +323,6 @@ export function FlightBookingForm({
         form.setValue("returnDate", new Date(searchOptions.returnDate));
       }
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchOptions, form]);
 
   React.useEffect(() => {

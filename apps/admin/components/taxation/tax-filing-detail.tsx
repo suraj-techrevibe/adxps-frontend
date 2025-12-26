@@ -211,7 +211,7 @@ function PersonalInfoCard({ taxFilingInfo }: { taxFilingInfo: TaxFiling }) {
           <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
             Date of birth
           </p>
-          <ClipboardItem text={format(taxFilingInfo.dateOfBirth, "PP")} />
+          <ClipboardItem text={taxFilingInfo.dateOfBirth} />
         </div>
 
         <div>

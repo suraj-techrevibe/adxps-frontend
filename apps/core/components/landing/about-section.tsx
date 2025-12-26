@@ -86,7 +86,7 @@ export function AboutSection() {
       </div>
 
       <div className="px-6 max-w-[80rem] mx-auto grid grid-cols-1  md:grid-cols-2 gap-6">
-        <div className="space-y-2 font-medium">
+        <RevealWrapper className="space-y-2 font-medium">
           <p>
             We are AD Express Services — a community‑first agency built to
             support international students and migrants throughout their entire
@@ -107,7 +107,7 @@ export function AboutSection() {
           <p className="font-semibold">
             One community. Many solutions. Life’s journey, made easier—together.
           </p>
-        </div>
+        </RevealWrapper>
 
         <div className="grid grid-cols-2 gap-4 h-min">
           {aboutStats.map((item) => {

@@ -97,6 +97,8 @@ import { ticketCategoryOptions } from "@/constants/travel/ticket-category-option
 import { bookingPaymentStatuses } from "@/constants/shared/booking-payment-statuses";
 import { bookingWorkflowStatuses } from "@/constants/shared/booking-workflow-statuses";
 import { travelTypeWithMulticityOptions } from "@/constants/travel/travel-type-options";
+import { bookingPaymentStatusTransitions } from "@/constants/shared/booking-payment-status-transitions";
+import { bookingWorkflowStatusTransitions } from "@/constants/shared/booking-workflow-status-transitions";
 
 export function TravelFlightBookingDetail() {
   const params = useParams<{ travelFlightBookingId: string }>();
@@ -649,6 +651,19 @@ function EditWorkflowInfoDialog({
   const [updateTravelFlightBookingWorkflow, { isLoading: isUpdating }] =
     useUpdateTravelFlightBookingWorkflowMutation();
 
+  const statusOptions = React.useMemo(() => {
+    const allowedStatuses =
+      bookingWorkflowStatusTransitions[travelFlightBookingInfo.workflow.status];
+
+    return bookingWorkflowStatuses.filter((i) =>
+      allowedStatuses.includes(i.value)
+    );
+  }, [
+    travelFlightBookingInfo,
+    bookingWorkflowStatusTransitions,
+    bookingWorkflowStatuses,
+  ]);
+
   const form = useForm<UpdateBookingWorkflowFormValues>({
     mode: "onSubmit",
     resolver: zodResolver(updateBookingWorkflowFormSchema),
@@ -707,7 +722,7 @@ function EditWorkflowInfoDialog({
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {bookingWorkflowStatuses.map((option) => {
+                      {statusOptions.map((option) => {
                         return (
                           <SelectItem key={option.value} value={option.value}>
                             {option.label}
@@ -866,6 +881,19 @@ function EditPaymentInfoDialog({
   const [updateTravelFlightBookingPayment, { isLoading: isUpdating }] =
     useUpdateTravelFlightBookingPaymentMutation();
 
+  const statusOptions = React.useMemo(() => {
+    const allowedStatuses =
+      bookingPaymentStatusTransitions[travelFlightBookingInfo.payment.status];
+
+    return bookingPaymentStatuses.filter((i) =>
+      allowedStatuses.includes(i.value)
+    );
+  }, [
+    travelFlightBookingInfo,
+    bookingPaymentStatusTransitions,
+    bookingPaymentStatuses,
+  ]);
+
   const form = useForm<UpdateBookingPaymentFormValues>({
     mode: "onSubmit",
     resolver: zodResolver(updateBookingPaymentFormSchema),
@@ -944,7 +972,7 @@ function EditPaymentInfoDialog({
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {bookingPaymentStatuses.map((option) => {
+                      {statusOptions.map((option) => {
                         return (
                           <SelectItem key={option.value} value={option.value}>
                             {option.label}

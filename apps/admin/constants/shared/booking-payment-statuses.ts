@@ -19,7 +19,7 @@ export const bookingPaymentStatuses = [
   {
     label: "Refunded",
     value: BookingPaymentStatusEnum.REFUNDED,
-    className: "bg-violet-500 dark:bg-violet-600 text-white",
+    className: "bg-destructive text-white",
   },
   {
     label: "Failed",

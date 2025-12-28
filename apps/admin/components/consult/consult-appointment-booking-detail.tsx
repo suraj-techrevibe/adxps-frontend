@@ -91,6 +91,8 @@ import { ConsultAppointmentBooking } from "@workspace/types/consult";
 import { getCurrencySymbol } from "@workspace/utils/get-currency-symbol";
 import { bookingPaymentStatuses } from "@/constants/shared/booking-payment-statuses";
 import { bookingWorkflowStatuses } from "@/constants/shared/booking-workflow-statuses";
+import { bookingPaymentStatusTransitions } from "@/constants/shared/booking-payment-status-transitions";
+import { bookingWorkflowStatusTransitions } from "@/constants/shared/booking-workflow-status-transitions";
 
 export function ConsultAppointmentBookingDetail() {
   const params = useParams<{ consultAppointmentBookingId: string }>();
@@ -384,6 +386,21 @@ function EditWorkflowInfoDialog({
     },
   });
 
+  const statusOptions = React.useMemo(() => {
+    const allowedStatuses =
+      bookingWorkflowStatusTransitions[
+        consultAppointmentBookingInfo.workflow.status
+      ];
+
+    return bookingWorkflowStatuses.filter((i) =>
+      allowedStatuses.includes(i.value)
+    );
+  }, [
+    consultAppointmentBookingInfo,
+    bookingWorkflowStatusTransitions,
+    bookingWorkflowStatuses,
+  ]);
+
   async function handleFormSubmit(formValues: UpdateBookingWorkflowFormValues) {
     try {
       await updateConsultAppointmentBookingWorkflow({
@@ -433,7 +450,7 @@ function EditWorkflowInfoDialog({
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {bookingWorkflowStatuses.map((option) => {
+                      {statusOptions.map((option) => {
                         return (
                           <SelectItem key={option.value} value={option.value}>
                             {option.label}
@@ -592,6 +609,21 @@ function EditPaymentInfoDialog({
   const [updateConsultAppointmentBookingPayment, { isLoading: isUpdating }] =
     useUpdateConsultAppointmentBookingPaymentMutation();
 
+  const statusOptions = React.useMemo(() => {
+    const allowedStatuses =
+      bookingPaymentStatusTransitions[
+        consultAppointmentBookingInfo.payment.status
+      ];
+
+    return bookingPaymentStatuses.filter((i) =>
+      allowedStatuses.includes(i.value)
+    );
+  }, [
+    consultAppointmentBookingInfo,
+    bookingPaymentStatusTransitions,
+    bookingPaymentStatuses,
+  ]);
+
   const form = useForm<UpdateBookingPaymentFormValues>({
     mode: "onSubmit",
     resolver: zodResolver(updateBookingPaymentFormSchema),
@@ -670,7 +702,7 @@ function EditPaymentInfoDialog({
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {bookingPaymentStatuses.map((option) => {
+                      {statusOptions.map((option) => {
                         return (
                           <SelectItem key={option.value} value={option.value}>
                             {option.label}

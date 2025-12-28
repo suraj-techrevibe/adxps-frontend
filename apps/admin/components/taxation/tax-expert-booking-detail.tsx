@@ -9,6 +9,7 @@ import {
   PencilIcon,
 } from "lucide-react";
 import React from "react";
+import Link from "next/link";
 import { format } from "date-fns";
 import { useForm } from "react-hook-form";
 import { useParams } from "next/navigation";
@@ -90,7 +91,8 @@ import { TaxExpertBooking } from "@workspace/types/taxation";
 import { getCurrencySymbol } from "@workspace/utils/get-currency-symbol";
 import { bookingPaymentStatuses } from "@/constants/shared/booking-payment-statuses";
 import { bookingWorkflowStatuses } from "@/constants/shared/booking-workflow-statuses";
-import Link from "next/link";
+import { bookingWorkflowStatusTransitions } from "@/constants/shared/booking-workflow-status-transitions";
+import { bookingPaymentStatusTransitions } from "@/constants/shared/booking-payment-status-transitions";
 
 export function TaxExpertBookingDetail() {
   const params = useParams<{ taxExpertBookingId: string }>();
@@ -321,6 +323,19 @@ function EditWorkflowInfoDialog({
   const [updateTaxExpertBookingWorkflow, { isLoading: isUpdating }] =
     useUpdateTaxExpertBookingWorkflowMutation();
 
+  const statusOptions = React.useMemo(() => {
+    const allowedStatuses =
+      bookingWorkflowStatusTransitions[taxExpertBookingInfo.workflow.status];
+
+    return bookingWorkflowStatuses.filter((i) =>
+      allowedStatuses.includes(i.value)
+    );
+  }, [
+    taxExpertBookingInfo,
+    bookingWorkflowStatusTransitions,
+    bookingWorkflowStatuses,
+  ]);
+
   const form = useForm<UpdateBookingWorkflowFormValues>({
     mode: "onSubmit",
     resolver: zodResolver(updateBookingWorkflowFormSchema),
@@ -379,7 +394,7 @@ function EditWorkflowInfoDialog({
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {bookingWorkflowStatuses.map((option) => {
+                      {statusOptions.map((option) => {
                         return (
                           <SelectItem key={option.value} value={option.value}>
                             {option.label}
@@ -538,6 +553,19 @@ function EditPaymentInfoDialog({
   const [updateTaxExpertBookingPayment, { isLoading: isUpdating }] =
     useUpdateTaxExpertBookingPaymentMutation();
 
+  const statusOptions = React.useMemo(() => {
+    const allowedStatuses =
+      bookingPaymentStatusTransitions[taxExpertBookingInfo.payment.status];
+
+    return bookingPaymentStatuses.filter((i) =>
+      allowedStatuses.includes(i.value)
+    );
+  }, [
+    taxExpertBookingInfo,
+    bookingPaymentStatusTransitions,
+    bookingPaymentStatuses,
+  ]);
+
   const form = useForm<UpdateBookingPaymentFormValues>({
     mode: "onSubmit",
     resolver: zodResolver(updateBookingPaymentFormSchema),
@@ -616,7 +644,7 @@ function EditPaymentInfoDialog({
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {bookingPaymentStatuses.map((option) => {
+                      {statusOptions.map((option) => {
                         return (
                           <SelectItem key={option.value} value={option.value}>
                             {option.label}

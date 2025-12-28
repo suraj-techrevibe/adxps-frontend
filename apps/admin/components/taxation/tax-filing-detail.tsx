@@ -95,6 +95,8 @@ import { currencies } from "@/constants/shared/currencies";
 import { getCurrencySymbol } from "@workspace/utils/get-currency-symbol";
 import { bookingPaymentStatuses } from "@/constants/shared/booking-payment-statuses";
 import { bookingWorkflowStatuses } from "@/constants/shared/booking-workflow-statuses";
+import { bookingWorkflowStatusTransitions } from "@/constants/shared/booking-workflow-status-transitions";
+import { bookingPaymentStatusTransitions } from "@/constants/shared/booking-payment-status-transitions";
 
 export function TaxFilingDetail() {
   const params = useParams<{ taxFilingId: string }>();
@@ -725,6 +727,19 @@ function EditWorkflowInfoDialog({
   const [updateTaxFilingWorkflow, { isLoading: isUpdating }] =
     useUpdateTaxFilingWorkflowMutation();
 
+  const statusOptions = React.useMemo(() => {
+    const allowedStatuses =
+      bookingWorkflowStatusTransitions[taxFilingInfo.workflow.status];
+
+    return bookingWorkflowStatuses.filter((i) =>
+      allowedStatuses.includes(i.value)
+    );
+  }, [
+    taxFilingInfo,
+    bookingWorkflowStatusTransitions,
+    bookingWorkflowStatuses,
+  ]);
+
   const form = useForm<UpdateBookingWorkflowFormValues>({
     mode: "onSubmit",
     resolver: zodResolver(updateBookingWorkflowFormSchema),
@@ -783,7 +798,7 @@ function EditWorkflowInfoDialog({
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {bookingWorkflowStatuses.map((option) => {
+                      {statusOptions.map((option) => {
                         return (
                           <SelectItem key={option.value} value={option.value}>
                             {option.label}
@@ -937,6 +952,15 @@ function EditPaymentInfoDialog({
   const [updateTaxFilingPayment, { isLoading: isUpdating }] =
     useUpdateTaxFilingPaymentMutation();
 
+  const statusOptions = React.useMemo(() => {
+    const allowedStatuses =
+      bookingPaymentStatusTransitions[taxFilingInfo.payment.status];
+
+    return bookingPaymentStatuses.filter((i) =>
+      allowedStatuses.includes(i.value)
+    );
+  }, [taxFilingInfo, bookingPaymentStatusTransitions, bookingPaymentStatuses]);
+
   const form = useForm<UpdateBookingPaymentFormValues>({
     mode: "onSubmit",
     resolver: zodResolver(updateBookingPaymentFormSchema),
@@ -1015,7 +1039,7 @@ function EditPaymentInfoDialog({
                       </SelectTrigger>
                     </FormControl>
                     <SelectContent>
-                      {bookingPaymentStatuses.map((option) => {
+                      {statusOptions.map((option) => {
                         return (
                           <SelectItem key={option.value} value={option.value}>
                             {option.label}

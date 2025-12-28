@@ -45,6 +45,12 @@ const taxationApi = apiSlice.injectEndpoints({
         { type: "TaxFilings", id: response?.id },
         { type: "TaxFilings", id: "PARTIAL-LIST" },
         { type: "LoyaltyTransactions", id: "PARTIAL-LIST" },
+        ...(response?.userId
+          ? [
+              { type: "Users" as const, id: response.userId },
+              { type: "Users" as const, id: "PARTIAL-LIST" },
+            ]
+          : []),
       ],
     }),
 
@@ -105,6 +111,12 @@ const taxationApi = apiSlice.injectEndpoints({
         { type: "TaxExpertBookings", id: response?.id },
         { type: "TaxExpertBookings", id: "PARTIAL-LIST" },
         { type: "LoyaltyTransactions", id: "PARTIAL-LIST" },
+        ...(response?.userId
+          ? [
+              { type: "Users" as const, id: response.userId },
+              { type: "Users" as const, id: "PARTIAL-LIST" },
+            ]
+          : []),
       ],
     }),
 

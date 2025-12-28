@@ -56,6 +56,12 @@ const consultApi = apiSlice.injectEndpoints({
         { type: "ConsultAppointmentBookings", id: response?.id },
         { type: "ConsultAppointmentBookings", id: "PARTIAL-LIST" },
         { type: "LoyaltyTransactions", id: "PARTIAL-LIST" },
+        ...(response?.userId
+          ? [
+              { type: "Users" as const, id: response.userId },
+              { type: "Users" as const, id: "PARTIAL-LIST" },
+            ]
+          : []),
       ],
     }),
 
@@ -119,6 +125,12 @@ const consultApi = apiSlice.injectEndpoints({
         { type: "ConsultInstructorBookings", id: response?.id },
         { type: "ConsultInstructorBookings", id: "PARTIAL-LIST" },
         { type: "LoyaltyTransactions", id: "PARTIAL-LIST" },
+        ...(response?.userId
+          ? [
+              { type: "Users" as const, id: response.userId },
+              { type: "Users" as const, id: "PARTIAL-LIST" },
+            ]
+          : []),
       ],
     }),
 

@@ -57,6 +57,12 @@ const travelApi = apiSlice.injectEndpoints({
         { type: "TravelFlightBookings", id: response?.id },
         { type: "TravelFlightBookings", id: "PARTIAL-LIST" },
         { type: "LoyaltyTransactions", id: "PARTIAL-LIST" },
+        ...(response?.userId
+          ? [
+              { type: "Users" as const, id: response.userId },
+              { type: "Users" as const, id: "PARTIAL-LIST" },
+            ]
+          : []),
       ],
     }),
 
@@ -188,6 +194,12 @@ const travelApi = apiSlice.injectEndpoints({
         { type: "TravelPackageBookings", id: response?.id },
         { type: "TravelPackageBookings", id: "PARTIAL-LIST" },
         { type: "LoyaltyTransactions", id: "PARTIAL-LIST" },
+        ...(response?.userId
+          ? [
+              { type: "Users" as const, id: response.userId },
+              { type: "Users" as const, id: "PARTIAL-LIST" },
+            ]
+          : []),
       ],
     }),
 

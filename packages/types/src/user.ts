@@ -4,6 +4,12 @@ enum UserRoleEnum {
   SUPER_ADMIN = "SUPER_ADMIN",
 }
 
+type UserLoyaltyPoints = {
+  available: number;
+  expired: number;
+  total: number;
+};
+
 type User = {
   id: string;
   name: string;
@@ -13,6 +19,7 @@ type User = {
   avatar: string;
   isEmailVerified: boolean;
   isPhoneVerified: boolean;
+  loyaltyPoints: UserLoyaltyPoints;
   createdAt: string;
   updatedAt: string;
 };

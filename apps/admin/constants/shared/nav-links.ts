@@ -7,6 +7,7 @@ import {
   CoinsIcon,
   FileBoxIcon,
   FileEditIcon,
+  HistoryIcon,
   LayoutGridIcon,
   LucideIcon,
   MessageSquareQuoteIcon,
@@ -134,6 +135,17 @@ const navLinks: NavLink[] = [
         title: "Openings",
         url: "/careers",
         icon: BriefcaseBusinessIcon,
+        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+      },
+    ],
+  },
+  {
+    title: "AD Coins",
+    sublinks: [
+      {
+        title: "History",
+        url: "/loyalty/transactions",
+        icon: HistoryIcon,
         roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
       },
     ],

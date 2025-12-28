@@ -1,14 +1,20 @@
 "use client";
 
 import React from "react";
+import { format } from "date-fns";
 import { useParams } from "next/navigation";
 import { CloudAlertIcon } from "lucide-react";
 
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@workspace/ui/components/card";
 import { Spinner } from "@workspace/ui/components/spinner";
-import { Card, CardContent } from "@workspace/ui/components/card";
 
+import { User } from "@workspace/types/user";
 import { useGetUserByIdQuery } from "@/store/api/user-api";
-import { format } from "date-fns";
 
 export function UserDetail() {
   const params = useParams<{ userId: string }>();
@@ -46,7 +52,24 @@ export function UserDetail() {
   }
 
   return (
+    <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
+      <div className="flex flex-col gap-4 col-span-1 lg:col-span-2">
+        <ProfileInfoCard userInfo={userInfo} />
+      </div>
+
+      <div className="flex flex-col gap-4">
+        <RewardSummaryCard userInfo={userInfo} />
+      </div>
+    </div>
+  );
+}
+
+function ProfileInfoCard({ userInfo }: { userInfo: User }) {
+  return (
     <Card className="gap-4">
+      <CardHeader>
+        <CardTitle>Profile Info</CardTitle>
+      </CardHeader>
       <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div>
           <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
@@ -113,6 +136,36 @@ export function UserDetail() {
           </p>
           <p className="text-xs border px-3 py-2 rounded-lg">
             {format(userInfo.updatedAt, "PPp")}
+          </p>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function RewardSummaryCard({ userInfo }: { userInfo: User }) {
+  return (
+    <Card className="gap-4">
+      <CardHeader>
+        <CardTitle>AD Coins Overview</CardTitle>
+      </CardHeader>
+
+      <CardContent className="flex flex-col gap-3">
+        <div>
+          <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+            Balance
+          </p>
+          <p className="font-semibold text-sm">
+            {userInfo.loyaltyPoints.available}
+          </p>
+        </div>
+
+        <div>
+          <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+            Total Earned
+          </p>
+          <p className="font-semibold text-sm">
+            {userInfo.loyaltyPoints.total}
           </p>
         </div>
       </CardContent>

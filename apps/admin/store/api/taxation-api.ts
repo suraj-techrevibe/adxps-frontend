@@ -44,6 +44,7 @@ const taxationApi = apiSlice.injectEndpoints({
       invalidatesTags: (response) => [
         { type: "TaxFilings", id: response?.id },
         { type: "TaxFilings", id: "PARTIAL-LIST" },
+        { type: "LoyaltyTransactions", id: "PARTIAL-LIST" },
       ],
     }),
 
@@ -103,6 +104,7 @@ const taxationApi = apiSlice.injectEndpoints({
       invalidatesTags: (response) => [
         { type: "TaxExpertBookings", id: response?.id },
         { type: "TaxExpertBookings", id: "PARTIAL-LIST" },
+        { type: "LoyaltyTransactions", id: "PARTIAL-LIST" },
       ],
     }),
 

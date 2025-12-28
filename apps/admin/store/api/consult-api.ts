@@ -55,6 +55,7 @@ const consultApi = apiSlice.injectEndpoints({
       invalidatesTags: (response) => [
         { type: "ConsultAppointmentBookings", id: response?.id },
         { type: "ConsultAppointmentBookings", id: "PARTIAL-LIST" },
+        { type: "LoyaltyTransactions", id: "PARTIAL-LIST" },
       ],
     }),
 
@@ -117,6 +118,7 @@ const consultApi = apiSlice.injectEndpoints({
       invalidatesTags: (response) => [
         { type: "ConsultInstructorBookings", id: response?.id },
         { type: "ConsultInstructorBookings", id: "PARTIAL-LIST" },
+        { type: "LoyaltyTransactions", id: "PARTIAL-LIST" },
       ],
     }),
 

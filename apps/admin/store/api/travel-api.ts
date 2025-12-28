@@ -56,6 +56,7 @@ const travelApi = apiSlice.injectEndpoints({
       invalidatesTags: (response) => [
         { type: "TravelFlightBookings", id: response?.id },
         { type: "TravelFlightBookings", id: "PARTIAL-LIST" },
+        { type: "LoyaltyTransactions", id: "PARTIAL-LIST" },
       ],
     }),
 
@@ -186,6 +187,7 @@ const travelApi = apiSlice.injectEndpoints({
       invalidatesTags: (response) => [
         { type: "TravelPackageBookings", id: response?.id },
         { type: "TravelPackageBookings", id: "PARTIAL-LIST" },
+        { type: "LoyaltyTransactions", id: "PARTIAL-LIST" },
       ],
     }),
 

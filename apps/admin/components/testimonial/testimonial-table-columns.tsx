@@ -10,7 +10,7 @@ import { TestimonialTableRowActions } from "@/components/testimonial/testimonial
 import { cn } from "@workspace/ui/lib/utils";
 import { Testimonial } from "@workspace/types/testimonial";
 import { testimonialStatuses } from "@/constants/testimonial/testimonial-statuses";
-import { testimonialColumnHeaderrMaps } from "@/constants/testimonial/testimonial-column-headers";
+import { testimonialColumnHeaderMaps } from "@/constants/testimonial/testimonial-column-headers";
 
 const columnHelper = createColumnHelper<Testimonial>();
 
@@ -19,7 +19,7 @@ export const testimonialTableColumns = [
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
-        columnHeaderMaps={testimonialColumnHeaderrMaps}
+        columnHeaderMaps={testimonialColumnHeaderMaps}
       />
     ),
     cell: (info) => {
@@ -38,7 +38,7 @@ export const testimonialTableColumns = [
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
-        columnHeaderMaps={testimonialColumnHeaderrMaps}
+        columnHeaderMaps={testimonialColumnHeaderMaps}
       />
     ),
     cell: (info) => {
@@ -52,7 +52,7 @@ export const testimonialTableColumns = [
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
-        columnHeaderMaps={testimonialColumnHeaderrMaps}
+        columnHeaderMaps={testimonialColumnHeaderMaps}
       />
     ),
     cell: (info) => {
@@ -76,7 +76,7 @@ export const testimonialTableColumns = [
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
-        columnHeaderMaps={testimonialColumnHeaderrMaps}
+        columnHeaderMaps={testimonialColumnHeaderMaps}
       />
     ),
     cell: (info) => {
@@ -100,7 +100,7 @@ export const testimonialTableColumns = [
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
-        columnHeaderMaps={testimonialColumnHeaderrMaps}
+        columnHeaderMaps={testimonialColumnHeaderMaps}
       />
     ),
     cell: (info) => {
@@ -118,7 +118,7 @@ export const testimonialTableColumns = [
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
-        columnHeaderMaps={testimonialColumnHeaderrMaps}
+        columnHeaderMaps={testimonialColumnHeaderMaps}
       />
     ),
     cell: (info) => {

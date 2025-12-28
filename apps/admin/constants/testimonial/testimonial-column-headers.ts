@@ -10,6 +10,6 @@ const testimonialColumnHeaders = {
   updatedAt: "Last Updated",
 };
 
-export const testimonialColumnHeaderrMaps = new Map(
+export const testimonialColumnHeaderMaps = new Map(
   Object.entries(testimonialColumnHeaders)
 );

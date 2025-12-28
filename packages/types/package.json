@@ -57,6 +57,10 @@
     "./inquiry": {
       "types": "./src/inquiry.ts",
       "default": "./dist/inquiry.js"
+    },
+     "./loyalty": {
+      "types": "./src/loyalty.ts",
+      "default": "./dist/loyalty.js"
     }
   },
   "devDependencies": {

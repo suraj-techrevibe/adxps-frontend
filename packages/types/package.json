@@ -58,9 +58,13 @@
       "types": "./src/inquiry.ts",
       "default": "./dist/inquiry.js"
     },
-     "./loyalty": {
+    "./loyalty": {
       "types": "./src/loyalty.ts",
       "default": "./dist/loyalty.js"
+    },
+    "./voucher": {
+      "types": "./src/voucher.ts",
+      "default": "./dist/voucher.js"
     }
   },
   "devDependencies": {

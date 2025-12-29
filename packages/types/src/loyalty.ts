@@ -18,6 +18,7 @@ export enum LoyaltyTransactionSourceEnum {
   "CONSULT_INSTRUCTOR_BOOKING" = "CONSULT_INSTRUCTOR_BOOKING",
   "EVENT_BOOKING" = "EVENT_BOOKING",
   "REMITTANCE" = "REMITTANCE",
+  "VOUCHER" = "VOUCHER",
 }
 
 export type LoyaltyTransaction = {

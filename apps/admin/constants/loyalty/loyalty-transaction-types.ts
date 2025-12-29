@@ -19,7 +19,7 @@ export const LoyaltyTransactionTypes = [
   {
     label: "Expired",
     value: LoyaltyTransactionTypeEnum.EXPIRE,
-    className: "bg-gray-500 dark:bg-gray-600 text-black",
+    className: "bg-gray-300 dark:bg-gray-2d00 text-black",
   },
   {
     label: "Refunded",

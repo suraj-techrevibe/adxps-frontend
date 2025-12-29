@@ -41,4 +41,8 @@ export const LoyaltyTransactionSources = [
     label: "Remittance",
     value: LoyaltyTransactionSourceEnum.REMITTANCE,
   },
+  {
+    label: "Voucher",
+    value: LoyaltyTransactionSourceEnum.VOUCHER,
+  },
 ];

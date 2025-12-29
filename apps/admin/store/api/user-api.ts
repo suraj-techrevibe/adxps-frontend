@@ -2,7 +2,7 @@ import { apiSlice } from "@/store/slices/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
 import { User, UserUpdatePayload } from "@workspace/types/user";
 
-const authApi = apiSlice.injectEndpoints({
+const userApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getProfile: builder.query<User, void>({
       query: () => ({
@@ -57,4 +57,4 @@ export const {
   useGetUserByIdQuery,
   useLazyGetUserByIdQuery,
   useUpdateUserRoleByIdMutation,
-} = authApi;
+} = userApi;

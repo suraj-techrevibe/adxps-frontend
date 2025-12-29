@@ -1,5 +1,6 @@
 "use client";
 
+import { format } from "date-fns";
 import { createColumnHelper } from "@tanstack/react-table";
 
 import { Badge } from "@workspace/ui/components/badge";
@@ -11,7 +12,6 @@ import { LoyaltyTransaction } from "@workspace/types/loyalty";
 import { loyaltyTransactionColumnHeaderMaps } from "@/constants/loyalty/loyalty-transaction-column-headers";
 import { LoyaltyTransactionTypes } from "@/constants/loyalty/loyalty-transaction-types";
 import { LoyaltyTransactionSources } from "@/constants/loyalty/loyalty-transaction-sources";
-import { format } from "date-fns";
 
 const columnHelper = createColumnHelper<LoyaltyTransaction>();
 
@@ -62,11 +62,9 @@ export const loyaltyTransactionTableColumns = [
       );
 
       return (
-        <div className="w-auto sm:w-28">
-          <Badge variant="outline" className={cn(item?.className)}>
-            {item?.label ?? "-"}
-          </Badge>
-        </div>
+        <Badge variant="outline" className={cn(item?.className)}>
+          {item?.label ?? "-"}
+        </Badge>
       );
     },
     enableSorting: false,

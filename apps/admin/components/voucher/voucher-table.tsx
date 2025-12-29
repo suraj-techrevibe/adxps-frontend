@@ -1,0 +1,98 @@
+"use client";
+
+import React from "react";
+import {
+  ColumnFiltersState,
+  PaginationState,
+  SortingState,
+  VisibilityState,
+  getCoreRowModel,
+  getFacetedRowModel,
+  getFacetedUniqueValues,
+  getFilteredRowModel,
+  getPaginationRowModel,
+  getSortedRowModel,
+  useReactTable,
+} from "@tanstack/react-table";
+
+import { DataTable } from "@/components/shared/data-table";
+import { voucherTableColumns } from "@/components/voucher/voucher-table-columns";
+import { VoucherTableToolbar } from "@/components/voucher/voucher-table-toolbar";
+import { DataTablePagination } from "@/components/shared/data-table-pagination";
+
+import { useGetVouchersQuery } from "@/store/api/voucher-api";
+
+export function VoucherTable() {
+  const [columnVisibility, setColumnVisibility] =
+    React.useState<VisibilityState>({
+      userId: false,
+      createdAt: false,
+      updatedAt: false,
+    });
+  const [sorting, setSorting] = React.useState<SortingState>([]);
+  const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
+    []
+  );
+  const [pagination, setPagination] = React.useState<PaginationState>({
+    pageIndex: 0,
+    pageSize: 10,
+  });
+
+  const filterParams = columnFilters
+    .filter((filter) => filter.value != null && filter.value !== "")
+    .flatMap((filter) => {
+      if (Array.isArray(filter.value)) {
+        return filter.value.map((v) => `${filter.id}=${encodeURIComponent(v)}`);
+      }
+      return `${filter.id}=${encodeURIComponent(String(filter.value))}`;
+    })
+    .join("&");
+
+  const sortingParams = sorting
+    .map((sort) => `${sort.id}:${sort.desc ? "desc" : "asc"}`)
+    .join(",");
+
+  const queryString = [
+    `limit=${pagination.pageSize}`,
+    `page=${pagination.pageIndex + 1}`,
+    filterParams ? `${filterParams}` : "",
+    sortingParams ? `sortBy=${sortingParams}` : "",
+  ]
+    .filter(Boolean)
+    .join("&");
+
+  const { data: vouchers, isLoading } = useGetVouchersQuery(queryString);
+
+  const table = useReactTable({
+    data: vouchers?.results ?? [],
+    columns: voucherTableColumns,
+    state: {
+      sorting,
+      columnVisibility,
+      columnFilters,
+      pagination,
+    },
+    manualPagination: true,
+    manualFiltering: true,
+    manualSorting: true,
+    rowCount: vouchers?.totalResults ?? 0,
+    onSortingChange: setSorting,
+    onColumnFiltersChange: setColumnFilters,
+    onColumnVisibilityChange: setColumnVisibility,
+    onPaginationChange: setPagination,
+    getCoreRowModel: getCoreRowModel(),
+    getFilteredRowModel: getFilteredRowModel(),
+    getPaginationRowModel: getPaginationRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+    getFacetedRowModel: getFacetedRowModel(),
+    getFacetedUniqueValues: getFacetedUniqueValues(),
+  });
+
+  return (
+    <div className="space-y-4">
+      <VoucherTableToolbar table={table} />
+      <DataTable table={table} isLoading={isLoading} />
+      <DataTablePagination table={table} />
+    </div>
+  );
+}

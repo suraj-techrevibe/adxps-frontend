@@ -395,11 +395,7 @@ function EditWorkflowInfoDialog({
     return bookingWorkflowStatuses.filter((i) =>
       allowedStatuses.includes(i.value)
     );
-  }, [
-    consultAppointmentBookingInfo,
-    bookingWorkflowStatusTransitions,
-    bookingWorkflowStatuses,
-  ]);
+  }, [consultAppointmentBookingInfo]);
 
   async function handleFormSubmit(formValues: UpdateBookingWorkflowFormValues) {
     try {
@@ -618,11 +614,7 @@ function EditPaymentInfoDialog({
     return bookingPaymentStatuses.filter((i) =>
       allowedStatuses.includes(i.value)
     );
-  }, [
-    consultAppointmentBookingInfo,
-    bookingPaymentStatusTransitions,
-    bookingPaymentStatuses,
-  ]);
+  }, [consultAppointmentBookingInfo]);
 
   const form = useForm<UpdateBookingPaymentFormValues>({
     mode: "onSubmit",

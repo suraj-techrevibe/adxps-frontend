@@ -330,11 +330,7 @@ function EditWorkflowInfoDialog({
     return bookingWorkflowStatuses.filter((i) =>
       allowedStatuses.includes(i.value)
     );
-  }, [
-    taxExpertBookingInfo,
-    bookingWorkflowStatusTransitions,
-    bookingWorkflowStatuses,
-  ]);
+  }, [taxExpertBookingInfo]);
 
   const form = useForm<UpdateBookingWorkflowFormValues>({
     mode: "onSubmit",
@@ -560,11 +556,7 @@ function EditPaymentInfoDialog({
     return bookingPaymentStatuses.filter((i) =>
       allowedStatuses.includes(i.value)
     );
-  }, [
-    taxExpertBookingInfo,
-    bookingPaymentStatusTransitions,
-    bookingPaymentStatuses,
-  ]);
+  }, [taxExpertBookingInfo]);
 
   const form = useForm<UpdateBookingPaymentFormValues>({
     mode: "onSubmit",

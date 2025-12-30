@@ -24,3 +24,7 @@ export type VoucherChangeStatusPayload = {
     status: string;
   };
 };
+
+export type ConvertLoyaltyPointsPayload = {
+  points: number;
+};

@@ -1,16 +1,17 @@
 import React from "react";
 import { Metadata } from "next";
 
-import { ProfileDetail } from "@/components/profile/profile-detail";
+import { ProfileOverview } from "@/components/profile/profile-overview";
 
 export const metadata: Metadata = {
-  title: "Profile",
+  title: "Profile - ADXPS Account",
 };
 
 export default function ProfilePage() {
   return (
-    <main className="w-full max-w-[80rem] mx-auto">
-      <ProfileDetail />
-    </main>
+    <section className="space-y-4 w-full">
+      <h2 className="text-lg font-bold">Profile Overview</h2>
+      <ProfileOverview />
+    </section>
   );
 }

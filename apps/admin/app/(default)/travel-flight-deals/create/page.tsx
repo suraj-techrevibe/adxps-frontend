@@ -5,14 +5,14 @@ import { FormLayout } from "@/components/layout/form-layout";
 import { TravelFlightDealCreateForm } from "@/components/travel/travel-flight-deal-create-form";
 
 export const metadata: Metadata = {
-  title: "Create Flight Deal - Admin Panel",
+  title: "Create Hot Deal - Admin Panel",
 };
 
 export default function TravelFlightDealCreatePage() {
   return (
     <FormLayout
-      title="Create Flight Deal"
-      subtitle="Fill details to create a new flight deal"
+      title="Create Hot Deal"
+      subtitle="Fill details to create a new hot deal"
       fallbackRoute="/travel-flight-deals"
     >
       <TravelFlightDealCreateForm />

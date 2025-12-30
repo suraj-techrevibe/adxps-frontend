@@ -8,14 +8,14 @@ import { ListLayout } from "@/components/layout/list-layout";
 import { TravelFlightDealTable } from "@/components/travel/travel-flight-deal-table";
 
 export const metadata: Metadata = {
-  title: "Flight Deals - Admin Panel",
+  title: "Hot Deals - Admin Panel",
 };
 
 export default function TravelFlightDealListPage() {
   return (
     <ListLayout
-      title="Flight Deal"
-      subtitle="Here's a list of all the flight deals."
+      title="Hot Deal"
+      subtitle="Here's a list of all the hot deals."
       actionBar={
         <Link prefetch={false} href="/travel-flight-deals/create">
           <Button variant="outline" size="default" className="cursor-pointer">

@@ -68,7 +68,7 @@ export function Sidebar({
                             isActive={pathname.startsWith(subitem.url)}
                             className="data-[active=true]:bg-sidebar-primary data-[active=true]:text-sidebar-primary-foreground"
                           >
-                            <Link href={subitem.url}>
+                            <Link href={subitem.url} prefetch={false}>
                               <subitem.icon />
                               <span>{subitem.title}</span>
                             </Link>

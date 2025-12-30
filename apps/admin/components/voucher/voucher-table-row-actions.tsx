@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { Row } from "@tanstack/react-table";
 import { EllipsisIcon } from "lucide-react";
 
@@ -9,7 +8,6 @@ import {
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuGroup,
-  DropdownMenuItem,
   DropdownMenuLabel,
   DropdownMenuTrigger,
 } from "@workspace/ui/components/dropdown-menu";

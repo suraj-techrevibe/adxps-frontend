@@ -18,7 +18,12 @@ const profileSlice = createSlice({
   reducers: {
     setProfileInfo: (state, action: PayloadAction<User | null>) => {
       state.info = action.payload;
-      state.isLoading = false;
+
+      if (action.payload === null) {
+        state.isLoading = true;
+      } else {
+        state.isLoading = false;
+      }
     },
   },
 });

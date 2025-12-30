@@ -1,0 +1,33 @@
+import { apiSlice } from "@/store/slices/api-slice";
+import { PaginatedResponse } from "@workspace/types/response";
+import { LoyaltyTransaction } from "@workspace/types/loyalty";
+
+const loyaltyApi = apiSlice.injectEndpoints({
+  endpoints: (builder) => ({
+    getMyLoyaltyTransactions: builder.query<
+      PaginatedResponse<LoyaltyTransaction>,
+      string | void
+    >({
+      query: (payload) => ({
+        url: payload
+          ? `/loyalty/transactions/me?${payload}`
+          : `/loyalty/transactions/me`,
+      }),
+      providesTags: (response) =>
+        response
+          ? [
+              ...response.results.map(({ id }) => ({
+                type: "MyLoyaltyTransactions" as const,
+                id,
+              })),
+              { type: "MyLoyaltyTransactions", id: "PARTIAL-LIST" },
+            ]
+          : [{ type: "MyLoyaltyTransactions", id: "PARTIAL-LIST" }],
+    }),
+  }),
+});
+
+export const {
+  useGetMyLoyaltyTransactionsQuery,
+  useLazyGetMyLoyaltyTransactionsQuery,
+} = loyaltyApi;

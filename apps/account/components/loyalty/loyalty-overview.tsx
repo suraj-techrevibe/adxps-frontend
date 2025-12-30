@@ -4,11 +4,6 @@ import React from "react";
 import { AlertCircleIcon, CoinsIcon, MinusIcon, PlusIcon } from "lucide-react";
 
 import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-} from "@workspace/ui/components/alert";
-import {
   Dialog,
   DialogClose,
   DialogContent,
@@ -21,6 +16,7 @@ import { Button } from "@workspace/ui/components/button";
 import { Spinner } from "@workspace/ui/components/spinner";
 import { Separator } from "@workspace/ui/components/separator";
 import { Card, CardContent } from "@workspace/ui/components/card";
+import { Alert, AlertDescription } from "@workspace/ui/components/alert";
 
 import { useAppSelector } from "@/hooks/use-app-selector";
 import { useConverLoyaltyPointsMutation } from "@/store/api/voucher-api";
@@ -42,10 +38,14 @@ export function LoyaltyOverview() {
 
   const handleChangePoints = React.useCallback(
     (action: "increment" | "decrement") => {
+      if (!profile) {
+        return;
+      }
+
       if (action === "increment") {
         if (
           pointsToConvert + LOYALTY_REDEMPTION_COUNTER_STEP <
-          profile?.loyaltyPoints.available!
+          profile.loyaltyPoints.available
         ) {
           setPointsToConvert((prev) => prev + LOYALTY_REDEMPTION_COUNTER_STEP);
         }
@@ -55,14 +55,17 @@ export function LoyaltyOverview() {
         }
       }
     },
-    [pointsToConvert]
+    [pointsToConvert, profile]
   );
 
   const handleConvertPoints = React.useCallback(async () => {
     try {
+      if (!profile) {
+        return;
+      }
+
       if (
-        profile?.loyaltyPoints.available! >=
-        LOYALTY_REDEMPTION_MINIMUM_THRESHOLD
+        profile.loyaltyPoints.available >= LOYALTY_REDEMPTION_MINIMUM_THRESHOLD
       ) {
         await convertLoyaltyPoints({
           points: pointsToConvert,
@@ -71,10 +74,14 @@ export function LoyaltyOverview() {
         setPointsToConvert(LOYALTY_REDEMPTION_MINIMUM_THRESHOLD);
         toast.success("Redeem AD Coins successfully.");
       }
-    } catch (error) {
+    } catch {
       toast.error("Failed to redeem AD Coins.");
     }
-  }, [pointsToConvert]);
+  }, [pointsToConvert, profile, convertLoyaltyPoints]);
+
+  if (!profile) {
+    return null;
+  }
 
   return (
     <>
@@ -83,7 +90,7 @@ export function LoyaltyOverview() {
           <div className="space-y-2">
             <div className="flex items-center gap-4">
               <h1 className="text-4xl font-bold">
-                {profile?.loyaltyPoints.available}
+                {profile.loyaltyPoints.available}
               </h1>
               <CoinsIcon className="size-9" />
             </div>
@@ -141,7 +148,7 @@ export function LoyaltyOverview() {
                 size="icon-lg"
                 disabled={
                   pointsToConvert + LOYALTY_REDEMPTION_COUNTER_STEP >=
-                  profile?.loyaltyPoints.available!
+                  profile.loyaltyPoints.available
                 }
                 onClick={() => handleChangePoints("increment")}
               >
@@ -149,7 +156,7 @@ export function LoyaltyOverview() {
               </Button>
             </div>
 
-            {profile?.loyaltyPoints.available! <
+            {profile.loyaltyPoints.available <
             LOYALTY_REDEMPTION_MINIMUM_THRESHOLD ? (
               <Alert variant="destructive">
                 <AlertCircleIcon />
@@ -174,7 +181,7 @@ export function LoyaltyOverview() {
                 <div className="flex items-center justify-between gap-2">
                   <p className="font-medium text-sm">Remaining Coins</p>
                   <p className="font-bold text-lg">
-                    {profile?.loyaltyPoints.available! - pointsToConvert}
+                    {profile.loyaltyPoints.available - pointsToConvert}
                   </p>
                 </div>
               </div>
@@ -190,7 +197,7 @@ export function LoyaltyOverview() {
             <Button
               type="button"
               disabled={
-                profile?.loyaltyPoints.available! <
+                profile.loyaltyPoints.available <
                   LOYALTY_REDEMPTION_MINIMUM_THRESHOLD || isLoading
               }
               onClick={handleConvertPoints}

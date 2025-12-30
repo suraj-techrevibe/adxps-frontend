@@ -58,7 +58,7 @@ export function TeamMembersSection() {
                         <AvatarImage
                           src={member.avatar}
                           alt={member.name}
-                          className="object-cover pointer-events-none"
+                          className="object-cover object-center pointer-events-none"
                         />
                         <AvatarFallback className="font-bold text-3xl bg-background">
                           {getInitials(member.name)}

@@ -22,11 +22,9 @@ const departments: Department[] = [
         name: "Aasish Adhikari",
         role: "CEO & Founder",
         avatar:
-          "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNhv33D4p3B2OFvNa4VC7UEWMchizoJmIApluR",
+          "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNtqInT5WQV3HATceW7Uf05v1CSaNu9wmoPsFg",
         socials: {
-          facebook: "https://facebook.com",
-          instagram: "https://instagram.com",
-          linkedin: "https://linkedin.com",
+          linkedin: "https://www.linkedin.com/in/ad7aashis",
         },
       },
     ],
@@ -39,11 +37,9 @@ const departments: Department[] = [
         name: "Aasish Shrestha",
         role: "Manager",
         avatar:
-          "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNx7gXtjlG5zfw0PSrhmg9ci4V3HTLsCnM1Fov",
+          "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNjdcmV0CY8I2r4eVwQt3CT6AnWdkPO7LsHvNu",
         socials: {
-          facebook: "https://facebook.com",
-          instagram: "https://instagram.com",
-          linkedin: "https://linkedin.com",
+          linkedin: "https://www.linkedin.com/company/ad-express-services",
         },
       },
 
@@ -51,11 +47,9 @@ const departments: Department[] = [
         name: "Saru Khadka",
         role: "Office Admin",
         avatar:
-          "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNoHfafaiw06ayiHzsGNLgkSAWeVB7FMhR9xXn",
+          "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNy28bcAHsGaYkIMrH0UfOq3769WdVP2cxmnX8",
         socials: {
-          facebook: "https://facebook.com",
-          instagram: "https://instagram.com",
-          linkedin: "https://linkedin.com",
+          linkedin: "https://www.linkedin.com/in/saru-khadka-75931a2a3",
         },
       },
 
@@ -63,11 +57,9 @@ const departments: Department[] = [
         name: "Bibash Magar",
         role: "IT Head",
         avatar:
-          "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNJJqsBBNQmhidjqwE56PKJSeR7CIgVpYu4nr8",
+          "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNPby6auXMrn4F2LaRSsix03fdUWV7ThEQbeAD",
         socials: {
-          facebook: "https://facebook.com",
-          instagram: "https://instagram.com",
-          linkedin: "https://linkedin.com",
+          linkedin: "https://www.linkedin.com/in/bibashmgr",
         },
       },
     ],
@@ -80,11 +72,9 @@ const departments: Department[] = [
         name: "Sony Khadka",
         role: "Accountant",
         avatar:
-          "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNzpSBLRMBLpCrAdnsMUy3zSD1kwo9VRIlZhj5",
+          "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNCXa1DQI9MmkE7pJoV0dWzayZvCGhKLsUtDbP",
         socials: {
-          facebook: "https://facebook.com",
-          instagram: "https://instagram.com",
-          linkedin: "https://linkedin.com",
+          linkedin: "https://www.linkedin.com/in/sony-khadka-398a69267",
         },
       },
 
@@ -92,11 +82,9 @@ const departments: Department[] = [
         name: "Barsha Karki",
         role: "UI/UX Designer",
         avatar:
-          "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNRFsknHxLvaDgkG568NrxUbO213t4JwEqMRTm",
+          "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNwRnRMhLAy2EfkN0X8qcPHnd14VzGepYSFLht",
         socials: {
-          facebook: "https://facebook.com",
-          instagram: "https://instagram.com",
-          linkedin: "https://linkedin.com",
+          linkedin: "https://www.linkedin.com/in/barsha-karki-webdesign",
         },
       },
 
@@ -104,11 +92,9 @@ const departments: Department[] = [
         name: "Sisir Regmi",
         role: "Event Planner",
         avatar:
-          "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNC13RXxI9MmkE7pJoV0dWzayZvCGhKLsUtDbP",
+          "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNdRbbT8hIpFQeUT65umsZY7c3LDtjvhVC8kWJ",
         socials: {
-          facebook: "https://facebook.com",
-          instagram: "https://instagram.com",
-          linkedin: "https://linkedin.com",
+          linkedin: "https://www.linkedin.com/company/ad-express-services",
         },
       },
 
@@ -116,11 +102,9 @@ const departments: Department[] = [
         name: "Sushma Khadka",
         role: "Social Media Handler",
         avatar:
-          "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNGH7r3ew4KXpsTAhqznkG95cewCvWDm7Pf38o",
+          "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNayf6uYjcbDRNwdhsYeLSMWQ3ml0Auy465j8o",
         socials: {
-          facebook: "https://facebook.com",
-          instagram: "https://instagram.com",
-          linkedin: "https://linkedin.com",
+          linkedin: "https://www.linkedin.com/in/sushma-khadka-83106431a",
         },
       },
     ],

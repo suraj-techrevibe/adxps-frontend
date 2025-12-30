@@ -48,7 +48,7 @@ export function MeetTeamSection() {
                 alt={`team-showcase-${item.id}`}
                 width={240}
                 height={240}
-                className="w-full h-full object-cover rounded-full pointer-events-none"
+                className="w-full h-full object-cover object-center rounded-full pointer-events-none"
               />
             </RevealWrapper>
           );

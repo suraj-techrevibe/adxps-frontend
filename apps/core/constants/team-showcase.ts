@@ -1,35 +1,35 @@
 const teamShowcase = [
   {
     id: "1",
-    url: "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNhv33D4p3B2OFvNa4VC7UEWMchizoJmIApluR",
+    url: "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNtqInT5WQV3HATceW7Uf05v1CSaNu9wmoPsFg",
   },
   {
     id: "2",
-    url: "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNoHfafaiw06ayiHzsGNLgkSAWeVB7FMhR9xXn",
+    url: "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNCXa1DQI9MmkE7pJoV0dWzayZvCGhKLsUtDbP",
   },
   {
     id: "3",
-    url: "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNJJqsBBNQmhidjqwE56PKJSeR7CIgVpYu4nr8",
+    url: "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNy28bcAHsGaYkIMrH0UfOq3769WdVP2cxmnX8",
   },
   {
     id: "4",
-    url: "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNzpSBLRMBLpCrAdnsMUy3zSD1kwo9VRIlZhj5",
+    url: "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNPby6auXMrn4F2LaRSsix03fdUWV7ThEQbeAD",
   },
   {
     id: "5",
-    url: "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNC13RXxI9MmkE7pJoV0dWzayZvCGhKLsUtDbP",
+    url: "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNjdcmV0CY8I2r4eVwQt3CT6AnWdkPO7LsHvNu",
   },
   {
     id: "6",
-    url: "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNx7gXtjlG5zfw0PSrhmg9ci4V3HTLsCnM1Fov",
+    url: "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNdRbbT8hIpFQeUT65umsZY7c3LDtjvhVC8kWJ",
   },
   {
     id: "7",
-    url: "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNRFsknHxLvaDgkG568NrxUbO213t4JwEqMRTm",
+    url: "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNwRnRMhLAy2EfkN0X8qcPHnd14VzGepYSFLht",
   },
   {
     id: "8",
-    url: "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNGH7r3ew4KXpsTAhqznkG95cewCvWDm7Pf38o",
+    url: "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNayf6uYjcbDRNwdhsYeLSMWQ3ml0Auy465j8o",
   },
 ];
 

@@ -1,8 +1,13 @@
 "use client";
 
+import {
+  CoinsIcon,
+  LayoutGridIcon,
+  LogOutIcon,
+  UserCircleIcon,
+} from "lucide-react";
 import React from "react";
 import Link from "next/link";
-import { LayoutGridIcon, LogOutIcon, UserCircleIcon } from "lucide-react";
 
 import {
   Avatar,
@@ -97,14 +102,24 @@ export function UserMenu() {
               </DropdownMenuItem>
             </Link>
           ) : (
-            <Link
-              href={`${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/profile`}
-              prefetch={false}
-            >
-              <DropdownMenuItem className="cursor-pointer">
-                <UserCircleIcon /> Profile
-              </DropdownMenuItem>
-            </Link>
+            <>
+              <Link
+                href={`${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/profile`}
+                prefetch={false}
+              >
+                <DropdownMenuItem className="cursor-pointer">
+                  <UserCircleIcon /> Profile
+                </DropdownMenuItem>
+              </Link>
+              <Link
+                href={`${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/ad-coins`}
+                prefetch={false}
+              >
+                <DropdownMenuItem className="cursor-pointer">
+                  <CoinsIcon /> AD Coins
+                </DropdownMenuItem>
+              </Link>
+            </>
           )}
         </DropdownMenuGroup>
         <DropdownMenuSeparator />

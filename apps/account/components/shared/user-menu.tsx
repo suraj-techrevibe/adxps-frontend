@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { HouseIcon, LogOutIcon, UserCircleIcon } from "lucide-react";
+import { CoinsIcon, HouseIcon, LogOutIcon, UserCircleIcon } from "lucide-react";
 
 import {
   Avatar,
@@ -90,6 +90,15 @@ export function UserMenu() {
           >
             <DropdownMenuItem className="cursor-pointer">
               <UserCircleIcon /> Profile
+            </DropdownMenuItem>
+          </Link>
+
+          <Link
+            href={`${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/ad-coins`}
+            prefetch={false}
+          >
+            <DropdownMenuItem className="cursor-pointer">
+              <CoinsIcon /> AD Coins
             </DropdownMenuItem>
           </Link>
 

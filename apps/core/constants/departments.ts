@@ -47,7 +47,7 @@ const departments: Department[] = [
         name: "Saru Khadka",
         role: "Office Admin",
         avatar:
-          "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNy28bcAHsGaYkIMrH0UfOq3769WdVP2cxmnX8",
+          "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNernF4WJZXQDdt2ifGUyj0MgY3OKR5PxaTS9b",
         socials: {
           linkedin: "https://www.linkedin.com/in/saru-khadka-75931a2a3",
         },

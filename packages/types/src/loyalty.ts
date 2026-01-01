@@ -32,3 +32,19 @@ export type LoyaltyTransaction = {
   createdAt: string;
   updatedAt: string;
 };
+
+export type ModifiedLoyaltyTransaction = {
+  id: string;
+  user: {
+    id: string;
+    name: string;
+    email: string;
+  };
+  transactionType: LoyaltyTransactionTypeEnum;
+  points: number;
+  source: LoyaltyTransactionSourceEnum;
+  referenceId: string;
+  expiresAt: string;
+  createdAt: string;
+  updatedAt: string;
+};

@@ -1,11 +1,11 @@
 import { apiSlice } from "@/store/slices/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
-import { LoyaltyTransaction } from "@workspace/types/loyalty";
+import { ModifiedLoyaltyTransaction } from "@workspace/types/loyalty";
 
 const loyaltyApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getLoyaltyTransactions: builder.query<
-      PaginatedResponse<LoyaltyTransaction>,
+      PaginatedResponse<ModifiedLoyaltyTransaction>,
       string | void
     >({
       query: (payload) => ({

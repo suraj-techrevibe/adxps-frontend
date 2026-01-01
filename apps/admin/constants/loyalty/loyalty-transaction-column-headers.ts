@@ -1,6 +1,6 @@
 const loyaltyTransactionColumnHeaders = {
   id: "S.N",
-  userId: "User Id",
+  user: "User",
   transactionType: "Type",
   points: "Points",
   source: "Source",

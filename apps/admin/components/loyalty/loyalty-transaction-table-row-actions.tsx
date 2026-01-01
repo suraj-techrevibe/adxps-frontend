@@ -12,10 +12,10 @@ import {
 } from "@workspace/ui/components/dropdown-menu";
 import { Button } from "@workspace/ui/components/button";
 
-import { LoyaltyTransaction } from "@workspace/types/loyalty";
+import { ModifiedLoyaltyTransaction } from "@workspace/types/loyalty";
 
 interface LoyaltyTransactionTableRowActionsProps {
-  row: Row<LoyaltyTransaction>;
+  row: Row<ModifiedLoyaltyTransaction>;
 }
 
 export function LoyaltyTransactionTableRowActions({
@@ -33,7 +33,7 @@ export function LoyaltyTransactionTableRowActions({
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-36">
-        <Link href={`/users/${row.original.userId}`} prefetch={false}>
+        <Link href={`/users/${row.original.user.id}`} prefetch={false}>
           <DropdownMenuItem>View user info</DropdownMenuItem>
         </Link>
       </DropdownMenuContent>

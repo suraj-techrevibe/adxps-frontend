@@ -8,12 +8,12 @@ import { DataTableColumnHeader } from "@/components/shared/data-table-column-hea
 import { LoyaltyTransactionTableRowActions } from "@/components/loyalty/loyalty-transaction-table-row-actions";
 
 import { cn } from "@workspace/ui/lib/utils";
-import { LoyaltyTransaction } from "@workspace/types/loyalty";
-import { loyaltyTransactionColumnHeaderMaps } from "@/constants/loyalty/loyalty-transaction-column-headers";
+import { ModifiedLoyaltyTransaction } from "@workspace/types/loyalty";
 import { LoyaltyTransactionTypes } from "@/constants/loyalty/loyalty-transaction-types";
+import { loyaltyTransactionColumnHeaderMaps } from "@/constants/loyalty/loyalty-transaction-column-headers";
 import { LoyaltyTransactionSources } from "@/constants/loyalty/loyalty-transaction-sources";
 
-const columnHelper = createColumnHelper<LoyaltyTransaction>();
+const columnHelper = createColumnHelper<ModifiedLoyaltyTransaction>();
 
 export const loyaltyTransactionTableColumns = [
   columnHelper.accessor("id", {
@@ -35,7 +35,7 @@ export const loyaltyTransactionTableColumns = [
     enableHiding: false,
   }),
 
-  columnHelper.accessor("userId", {
+  columnHelper.accessor("user", {
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
@@ -43,7 +43,7 @@ export const loyaltyTransactionTableColumns = [
       />
     ),
     cell: (info) => {
-      return <span className="truncate">{info.getValue()}</span>;
+      return <span className="truncate">{info.getValue().email}</span>;
     },
     enableSorting: false,
     enableHiding: true,
@@ -127,7 +127,7 @@ export const loyaltyTransactionTableColumns = [
     cell: (info) => {
       return <span className="truncate">{format(info.getValue(), "PPp")}</span>;
     },
-    enableSorting: true,
+    enableSorting: false,
     enableHiding: true,
   }),
 

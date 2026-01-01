@@ -963,7 +963,7 @@ function EditPaymentInfoDialog({
     defaultValues: {
       status: "",
       amount: "",
-      currency: "",
+      currency: "AUD",
     },
   });
 
@@ -981,7 +981,7 @@ function EditPaymentInfoDialog({
           BookingPaymentStatusEnum.PAID,
           BookingPaymentStatusEnum.REFUNDED,
         ].includes(formValues.status as BookingPaymentStatusEnum)
-          ? (formValues.currency ?? "")
+          ? (formValues.currency ?? "AUD")
           : null,
       };
 
@@ -1002,7 +1002,7 @@ function EditPaymentInfoDialog({
       amount: taxFilingInfo.payment.amount
         ? taxFilingInfo.payment.amount.toString()
         : "",
-      currency: taxFilingInfo.payment.currency ?? "",
+      currency: taxFilingInfo.payment.currency ?? "AUD",
     });
   }, [taxFilingInfo, form]);
 
@@ -1108,32 +1108,34 @@ function EditPaymentInfoDialog({
                             <CommandList>
                               <CommandEmpty>No currency found.</CommandEmpty>
                               <CommandGroup>
-                                {currencies.map((option) => {
-                                  const isSelected =
-                                    field.value === option.code;
+                                {currencies
+                                  .sort((a, b) => a.order - b.order)
+                                  .map((option) => {
+                                    const isSelected =
+                                      field.value === option.code;
 
-                                  return (
-                                    <CommandItem
-                                      key={option.code}
-                                      value={option.code}
-                                      keywords={[option.name]}
-                                      onSelect={field.onChange}
-                                    >
-                                      <span className="text-muted-foreground w-8">
-                                        {option.code}
-                                      </span>
-                                      {option.name}
-                                      <CheckIcon
-                                        className={cn(
-                                          "ml-auto",
-                                          isSelected
-                                            ? "opacity-100"
-                                            : "opacity-0"
-                                        )}
-                                      />
-                                    </CommandItem>
-                                  );
-                                })}
+                                    return (
+                                      <CommandItem
+                                        key={option.code}
+                                        value={option.code}
+                                        keywords={[option.name]}
+                                        onSelect={field.onChange}
+                                      >
+                                        <span className="text-muted-foreground w-8">
+                                          {option.code}
+                                        </span>
+                                        {option.name}
+                                        <CheckIcon
+                                          className={cn(
+                                            "ml-auto",
+                                            isSelected
+                                              ? "opacity-100"
+                                              : "opacity-0"
+                                          )}
+                                        />
+                                      </CommandItem>
+                                    );
+                                  })}
                               </CommandGroup>
                             </CommandList>
                           </Command>

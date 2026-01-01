@@ -133,8 +133,8 @@ export function ConsultInstructorBookingDetail() {
   }
 
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-      <div className="flex flex-col gap-6 col-span-1 lg:col-span-2">
+    <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
+      <div className="flex flex-col gap-4 col-span-1 lg:col-span-2">
         {consultInstructorBookingInfo.userId && (
           <Alert variant="default">
             <AlertCircleIcon />
@@ -156,7 +156,7 @@ export function ConsultInstructorBookingDetail() {
         />
       </div>
 
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-4">
         <WorkflowInfoCard
           consultInstructorBookingInfo={consultInstructorBookingInfo}
         />
@@ -637,7 +637,7 @@ function EditPaymentInfoDialog({
     defaultValues: {
       status: "",
       amount: "",
-      currency: "",
+      currency: "AUD",
     },
   });
 
@@ -655,7 +655,7 @@ function EditPaymentInfoDialog({
           BookingPaymentStatusEnum.PAID,
           BookingPaymentStatusEnum.REFUNDED,
         ].includes(formValues.status as BookingPaymentStatusEnum)
-          ? (formValues.currency ?? "")
+          ? (formValues.currency ?? "AUD")
           : null,
       };
 
@@ -676,7 +676,7 @@ function EditPaymentInfoDialog({
       amount: consultInstructorBookingInfo.payment.amount
         ? consultInstructorBookingInfo.payment.amount.toString()
         : "",
-      currency: consultInstructorBookingInfo.payment.currency ?? "",
+      currency: consultInstructorBookingInfo.payment.currency ?? "AUD",
     });
   }, [consultInstructorBookingInfo, form]);
 
@@ -782,32 +782,34 @@ function EditPaymentInfoDialog({
                             <CommandList>
                               <CommandEmpty>No currency found.</CommandEmpty>
                               <CommandGroup>
-                                {currencies.map((option) => {
-                                  const isSelected =
-                                    field.value === option.code;
+                                {currencies
+                                  .sort((a, b) => a.order - b.order)
+                                  .map((option) => {
+                                    const isSelected =
+                                      field.value === option.code;
 
-                                  return (
-                                    <CommandItem
-                                      key={option.code}
-                                      value={option.code}
-                                      keywords={[option.name]}
-                                      onSelect={field.onChange}
-                                    >
-                                      <span className="text-muted-foreground w-8">
-                                        {option.code}
-                                      </span>
-                                      {option.name}
-                                      <CheckIcon
-                                        className={cn(
-                                          "ml-auto",
-                                          isSelected
-                                            ? "opacity-100"
-                                            : "opacity-0"
-                                        )}
-                                      />
-                                    </CommandItem>
-                                  );
-                                })}
+                                    return (
+                                      <CommandItem
+                                        key={option.code}
+                                        value={option.code}
+                                        keywords={[option.name]}
+                                        onSelect={field.onChange}
+                                      >
+                                        <span className="text-muted-foreground w-8">
+                                          {option.code}
+                                        </span>
+                                        {option.name}
+                                        <CheckIcon
+                                          className={cn(
+                                            "ml-auto",
+                                            isSelected
+                                              ? "opacity-100"
+                                              : "opacity-0"
+                                          )}
+                                        />
+                                      </CommandItem>
+                                    );
+                                  })}
                               </CommandGroup>
                             </CommandList>
                           </Command>

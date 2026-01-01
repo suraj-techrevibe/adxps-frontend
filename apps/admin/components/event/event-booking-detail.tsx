@@ -108,8 +108,8 @@ export function EventBookingDetail() {
   );
 
   return (
-    <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
-      <div className="flex flex-col gap-6 col-span-1 lg:col-span-2">
+    <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
+      <div className="flex flex-col gap-4 col-span-1 lg:col-span-2">
         <Card className="gap-4">
           <CardHeader>
             <CardTitle>Transaction Details</CardTitle>
@@ -277,7 +277,7 @@ export function EventBookingDetail() {
         </Card>
       </div>
 
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-4">
         <Card className="gap-4">
           <CardHeader>
             <CardTitle>Customer</CardTitle>

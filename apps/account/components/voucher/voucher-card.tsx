@@ -10,11 +10,11 @@ import { Separator } from "@workspace/ui/components/separator";
 import { Card, CardContent } from "@workspace/ui/components/card";
 
 import { cn } from "@workspace/ui/lib/utils";
-import { Voucher } from "@workspace/types/voucher";
+import { ModifiedVoucher } from "@workspace/types/voucher";
 import { voucherStatuses } from "@/constants/voucher-statuses";
 import { getCurrencySymbol } from "@workspace/utils/get-currency-symbol";
 
-export default function VoucherCard({ voucher }: { voucher: Voucher }) {
+export default function VoucherCard({ voucher }: { voucher: ModifiedVoucher }) {
   const statusOption = voucherStatuses.find((i) => i.value === voucher.status);
 
   const [isCodeCopied, setIsCodeCopied] = React.useState<boolean>(false);

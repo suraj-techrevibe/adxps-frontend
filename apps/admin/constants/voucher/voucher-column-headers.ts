@@ -3,7 +3,7 @@ const voucherColumnHeaders = {
   code: "Code",
   amount: "Amount",
   pointsUsed: "Used Coins",
-  userId: "User Id",
+  user: "User",
   status: "Status",
   expiresAt: "Expiration Date",
   createdAt: "Created At",

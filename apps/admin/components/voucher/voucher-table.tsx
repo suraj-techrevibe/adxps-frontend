@@ -25,9 +25,8 @@ import { useGetVouchersQuery } from "@/store/api/voucher-api";
 export function VoucherTable() {
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({
-      userId: false,
+      pointsUsed: false,
       createdAt: false,
-      updatedAt: false,
     });
   const [sorting, setSorting] = React.useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(

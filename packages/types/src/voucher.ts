@@ -18,6 +18,14 @@ export type Voucher = {
   updatedAt: string;
 };
 
+export type ModifiedVoucher = Omit<Voucher, "userId"> & {
+  user: {
+    id: string;
+    name: string;
+    email: string;
+  };
+};
+
 export type VoucherChangeStatusPayload = {
   id: string;
   body: {

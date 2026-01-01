@@ -14,13 +14,13 @@ import {
 import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
 
-import { Voucher } from "@workspace/types/voucher";
 import { useAppSelector } from "@/hooks/use-app-selector";
+import { ModifiedVoucher } from "@workspace/types/voucher";
 import { voucherStatuses } from "@/constants/voucher/voucher-statuses";
 import { useChangeVoucherStatusByIdMutation } from "@/store/api/voucher-api";
 
 interface VoucherTableRowActionsProps {
-  row: Row<Voucher>;
+  row: Row<ModifiedVoucher>;
 }
 
 export function VoucherTableRowActions({ row }: VoucherTableRowActionsProps) {

@@ -1,10 +1,17 @@
 import { apiSlice } from "@/store/slices/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
-import { Voucher, VoucherChangeStatusPayload } from "@workspace/types/voucher";
+import {
+  ModifiedVoucher,
+  Voucher,
+  VoucherChangeStatusPayload,
+} from "@workspace/types/voucher";
 
 const voucherApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
-    getVouchers: builder.query<PaginatedResponse<Voucher>, string | void>({
+    getVouchers: builder.query<
+      PaginatedResponse<ModifiedVoucher>,
+      string | void
+    >({
       query: (payload) => ({
         url: payload ? `/vouchers?${payload}` : `/vouchers`,
       }),
@@ -18,14 +25,6 @@ const voucherApi = apiSlice.injectEndpoints({
               { type: "Vouchers", id: "PARTIAL-LIST" },
             ]
           : [{ type: "Vouchers", id: "PARTIAL-LIST" }],
-    }),
-
-    getVoucherById: builder.query<Voucher, string>({
-      query: (id) => `/vouchers/${id}`,
-      providesTags: (response) => [
-        { type: "Vouchers", id: response?.id },
-        { type: "Vouchers", id: "PARTIAL-LIST" },
-      ],
     }),
 
     changeVoucherStatusById: builder.mutation<
@@ -48,7 +47,5 @@ const voucherApi = apiSlice.injectEndpoints({
 export const {
   useGetVouchersQuery,
   useLazyGetVouchersQuery,
-  useGetVoucherByIdQuery,
-  useLazyGetVoucherByIdQuery,
   useChangeVoucherStatusByIdMutation,
 } = voucherApi;

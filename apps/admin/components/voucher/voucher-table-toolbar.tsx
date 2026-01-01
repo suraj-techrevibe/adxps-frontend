@@ -7,6 +7,7 @@ import { voucherColumnHeaderMaps } from "@/constants/voucher/voucher-column-head
 
 import { DataTableViewOptions } from "@/components/shared/data-table-view-options";
 import { DataTableFacetedFilter } from "@/components/shared/data-table-faceted-filter";
+import { VoucherTableSearchInput } from "@/components/voucher/voucher-table-search-input";
 
 interface VoucherTableToolbarProps<TData> {
   table: Table<TData>;
@@ -18,6 +19,8 @@ export function VoucherTableToolbar<TData>({
   return (
     <div className="flex items-center justify-between">
       <div className="flex flex-1 items-center gap-2">
+        <VoucherTableSearchInput column={table.getColumn("code")} />
+
         {table.getColumn("status") && (
           <DataTableFacetedFilter
             column={table.getColumn("status")}

@@ -1,10 +1,17 @@
+import {
+  ConvertLoyaltyPointsPayload,
+  ModifiedVoucher,
+  Voucher,
+} from "@workspace/types/voucher";
 import { apiSlice } from "@/store/slices/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
-import { ConvertLoyaltyPointsPayload, Voucher } from "@workspace/types/voucher";
 
 const voucherApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
-    getMyVouchers: builder.query<PaginatedResponse<Voucher>, string | void>({
+    getMyVouchers: builder.query<
+      PaginatedResponse<ModifiedVoucher>,
+      string | void
+    >({
       query: (payload) => ({
         url: payload ? `/vouchers/me?${payload}` : `/vouchers/me`,
       }),

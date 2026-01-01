@@ -33,7 +33,9 @@ export function VoucherList() {
     data: vouchers,
     isLoading,
     isSuccess,
-  } = useGetMyVouchersQuery(`limit=5&page=1`);
+  } = useGetMyVouchersQuery(
+    `limit=${pagination.limit}&page=${pagination.page}`
+  );
 
   if (isLoading) {
     return (

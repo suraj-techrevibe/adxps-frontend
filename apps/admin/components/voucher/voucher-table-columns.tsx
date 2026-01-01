@@ -8,12 +8,12 @@ import { VoucherTableRowActions } from "@/components/voucher/voucher-table-row-a
 import { DataTableColumnHeader } from "@/components/shared/data-table-column-header";
 
 import { cn } from "@workspace/ui/lib/utils";
-import { Voucher } from "@workspace/types/voucher";
+import { ModifiedVoucher } from "@workspace/types/voucher";
 import { voucherStatuses } from "@/constants/voucher/voucher-statuses";
 import { getCurrencySymbol } from "@workspace/utils/get-currency-symbol";
 import { voucherColumnHeaderMaps } from "@/constants/voucher/voucher-column-headers";
 
-const columnHelper = createColumnHelper<Voucher>();
+const columnHelper = createColumnHelper<ModifiedVoucher>();
 
 export const voucherTableColumns = [
   columnHelper.accessor("id", {
@@ -77,11 +77,11 @@ export const voucherTableColumns = [
     cell: (info) => {
       return <span className="truncate">{info.getValue()}</span>;
     },
-    enableSorting: true,
-    enableHiding: false,
+    enableSorting: false,
+    enableHiding: true,
   }),
 
-  columnHelper.accessor("userId", {
+  columnHelper.accessor("user", {
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
@@ -89,7 +89,7 @@ export const voucherTableColumns = [
       />
     ),
     cell: (info) => {
-      return <span className="truncate">{info.getValue()}</span>;
+      return <span className="truncate">{info.getValue().email}</span>;
     },
     enableSorting: false,
     enableHiding: true,
@@ -129,7 +129,7 @@ export const voucherTableColumns = [
     cell: (info) => {
       return <span>{format(info.getValue(), "PPp")}</span>;
     },
-    enableSorting: true,
+    enableSorting: false,
     enableHiding: false,
   }),
 
@@ -143,21 +143,7 @@ export const voucherTableColumns = [
     cell: (info) => {
       return <span>{format(info.getValue(), "PPp")}</span>;
     },
-    enableSorting: true,
-    enableHiding: true,
-  }),
-
-  columnHelper.accessor("updatedAt", {
-    header: (info) => (
-      <DataTableColumnHeader
-        column={info.column}
-        columnHeaderMaps={voucherColumnHeaderMaps}
-      />
-    ),
-    cell: (info) => {
-      return <span>{format(info.getValue(), "PPp")}</span>;
-    },
-    enableSorting: true,
+    enableSorting: false,
     enableHiding: true,
   }),
 

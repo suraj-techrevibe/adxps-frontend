@@ -33,18 +33,10 @@ export type LoyaltyTransaction = {
   updatedAt: string;
 };
 
-export type ModifiedLoyaltyTransaction = {
-  id: string;
+export type ModifiedLoyaltyTransaction = Omit<LoyaltyTransaction, "userId"> & {
   user: {
     id: string;
     name: string;
     email: string;
   };
-  transactionType: LoyaltyTransactionTypeEnum;
-  points: number;
-  source: LoyaltyTransactionSourceEnum;
-  referenceId: string;
-  expiresAt: string;
-  createdAt: string;
-  updatedAt: string;
 };

@@ -197,7 +197,8 @@ export type EventBooking = {
   sessionId: string | null;
   paymentIntentId: string | null;
   expiredAt: string;
-  createdBy: string | User | null;
+  userId: string | User | null;
+  isAdminBooking: boolean;
   createdAt: string;
   updatedAt: string;
 };

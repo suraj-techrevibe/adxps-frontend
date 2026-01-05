@@ -46,7 +46,7 @@ export const eventBookingTableColumns = [
       return (
         <div className="flex items-center gap-1">
           #{info.getValue<string>()}
-          {info.row.original.createdBy && (
+          {info.row.original.isAdminBooking && (
             <UserCogIcon className="size-4.5 text-primary" />
           )}
         </div>

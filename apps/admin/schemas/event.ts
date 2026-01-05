@@ -194,21 +194,18 @@ const eventFormSchema = z
             }
           })
       ),
-      timezone: z
-        .string()
-        .trim()
-        .nonempty({
-          message: "Please enter timezone.",
-        })
-        .refine(
-          (val) => {
-            const validTimezones = new Set(Intl.supportedValuesOf("timeZone"));
-            return validTimezones.has(val);
-          },
-          {
-            message: "Timezone is invalid",
-          }
-        ),
+      timezone: z.string().trim().nonempty({
+        message: "Please enter timezone.",
+      }),
+      // .refine(
+      //   (val) => {
+      //     const validTimezones = new Set(Intl.supportedValuesOf("timeZone"));
+      //     return validTimezones.has(val);
+      //   },
+      //   {
+      //     message: "Timezone is invalid",
+      //   }
+      // ),
     }),
     isFree: z.string().nonempty({
       message: "Please select an option",

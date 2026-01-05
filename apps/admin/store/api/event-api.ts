@@ -116,7 +116,7 @@ const eventApi = apiSlice.injectEndpoints({
       EventBookingCreatePayload
     >({
       query: (payload) => ({
-        url: `/events/${payload.eventId}/bookings`,
+        url: `/events/${payload.eventId}/book`,
         method: "POST",
         body: payload.body,
       }),

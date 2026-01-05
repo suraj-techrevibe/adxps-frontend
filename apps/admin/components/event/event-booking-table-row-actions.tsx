@@ -20,6 +20,7 @@ import { Button } from "@workspace/ui/components/button";
 import { EventBooking } from "@workspace/types/event";
 import { useChangeEventBookingPaymentByIdMutation } from "@/store/api/event-api";
 import { eventBookingPaymentStatuses } from "@/constants/event/event-booking-payment-statuses";
+import { eventBookingPaymentStatusTransitions } from "@/constants/event/event-booking-payment-status-transitions";
 
 interface EventBookingTableRowActionsProps {
   row: Row<EventBooking>;
@@ -39,9 +40,9 @@ export function EventBookingTableRowActions({
         },
       };
       await changePayment(payload).unwrap();
-      toast.success("Change user role successfully");
+      toast.success("Change payment status successfully");
     } catch {
-      toast.error("Failed to change role");
+      toast.error("Failed to change payment status");
     }
   }
 
@@ -71,6 +72,11 @@ export function EventBookingTableRowActions({
                 checked={row.original.payment.status === option.value}
                 onCheckedChange={(value) =>
                   value && handleChangeUserRole(option.value)
+                }
+                disabled={
+                  !eventBookingPaymentStatusTransitions[
+                    row.original.payment.status
+                  ].includes(option.value)
                 }
               >
                 {option.label}

@@ -1,6 +1,6 @@
 import { EventBookingTicketStatusEnum } from "@workspace/types/event";
 
-export const eventTicketStatuses = [
+export const eventBookingTicketStatuses = [
   {
     label: "Valid",
     value: EventBookingTicketStatusEnum.VALID,
@@ -14,7 +14,7 @@ export const eventTicketStatuses = [
   {
     label: "Refunded",
     value: EventBookingTicketStatusEnum.REFUNDED,
-    className: "bg-primary text-white",
+    className: "bg-destructive text-white",
   },
   {
     label: "Cancelled",

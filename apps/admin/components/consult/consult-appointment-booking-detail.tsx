@@ -140,7 +140,10 @@ export function ConsultAppointmentBookingDetail() {
             <AlertCircleIcon />
             <AlertTitle className="line-clamp-none">
               The following booking was created from a logged-in user account.{" "}
-              <Link href={`/users/${consultAppointmentBookingInfo.userId}`}>
+              <Link
+                href={`/users/${consultAppointmentBookingInfo.userId}`}
+                prefetch={false}
+              >
                 <Button size="sm" variant="link" className="py-0 px-0.5 h-auto">
                   View user <ArrowUpRightIcon />
                 </Button>

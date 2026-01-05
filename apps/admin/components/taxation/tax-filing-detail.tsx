@@ -139,7 +139,7 @@ export function TaxFilingDetail() {
             <AlertCircleIcon />
             <AlertTitle className="line-clamp-none">
               The following booking was created from a logged-in user account.{" "}
-              <Link href={`/users/${taxFilingInfo.userId}`}>
+              <Link href={`/users/${taxFilingInfo.userId}`} prefetch={false}>
                 <Button size="sm" variant="link" className="py-0 px-0.5 h-auto">
                   View user <ArrowUpRightIcon />
                 </Button>

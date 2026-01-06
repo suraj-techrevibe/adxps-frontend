@@ -1,12 +1,12 @@
 import { LoyaltyTransactionSourceEnum } from "@workspace/types/loyalty";
 
-export const LoyaltyTransactionSources = [
+export const loyaltyTransactionSources = [
   {
-    label: "Signup",
+    label: "Signing up",
     value: LoyaltyTransactionSourceEnum.SIGNUP,
   },
   {
-    label: "Referral",
+    label: "A referral",
     value: LoyaltyTransactionSourceEnum.REFERAL,
   },
   {
@@ -14,35 +14,35 @@ export const LoyaltyTransactionSources = [
     value: LoyaltyTransactionSourceEnum.TAX_FILING,
   },
   {
-    label: "Tax expert booking",
+    label: "Booking a tax expert",
     value: LoyaltyTransactionSourceEnum.TAX_EXPERT_BOOKING,
   },
   {
-    label: "Flight booking",
+    label: "Booking a flight",
     value: LoyaltyTransactionSourceEnum.TRAVEL_FLIGHT_BOOKING,
   },
   {
-    label: "Travel package booking",
+    label: "Booking a travel package",
     value: LoyaltyTransactionSourceEnum.TRAVEL_PACKAGE_BOOKING,
   },
   {
-    label: "Consultation appointment",
+    label: "Booking a consult appointment",
     value: LoyaltyTransactionSourceEnum.CONSULT_APPOINTMENT_BOOKING,
   },
   {
-    label: "Consult Instructor booking",
+    label: "Booking an consult instructor",
     value: LoyaltyTransactionSourceEnum.CONSULT_INSTRUCTOR_BOOKING,
   },
   {
-    label: "Event booking",
+    label: "Booking an event ticket",
     value: LoyaltyTransactionSourceEnum.EVENT_BOOKING,
   },
   {
-    label: "Remittance",
+    label: "A remittance",
     value: LoyaltyTransactionSourceEnum.REMITTANCE,
   },
   {
-    label: "Voucher",
+    label: "A voucher",
     value: LoyaltyTransactionSourceEnum.VOUCHER,
   },
 ];

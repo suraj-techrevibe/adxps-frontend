@@ -34,11 +34,41 @@ import {
 } from "@workspace/ui/components/pagination";
 import { Skeleton } from "@workspace/ui/components/skeleton";
 
+import {
+  LoyaltyTransactionTypeEnum,
+  ModifiedLoyaltyTransaction,
+} from "@workspace/types/loyalty";
 import { cn } from "@workspace/ui/lib/utils";
-import { LoyaltyTransactionTypeEnum } from "@workspace/types/loyalty";
 import { useGetMyLoyaltyTransactionsQuery } from "@/store/api/loyalty-api";
-import { LoyaltyTransactionTypes } from "@/constants/loyalty-transaction-types";
-import { LoyaltyTransactionSources } from "@/constants/loyalty-transaction-sources";
+import { loyaltyTransactionTypes } from "@/constants/loyalty-transaction-types";
+import { loyaltyTransactionSources } from "@/constants/loyalty-transaction-sources";
+
+function getLoyaltyTransactionDescription(
+  transaction: ModifiedLoyaltyTransaction
+): string {
+  const { transactionType, source } = transaction;
+  const points = Math.abs(transaction.points);
+
+  if (transactionType === LoyaltyTransactionTypeEnum.EXPIRE) {
+    return `${points} coins expired.`;
+  }
+
+  const verb = loyaltyTransactionTypes.find((t) => t.value === transactionType);
+  const context = loyaltyTransactionSources.find((s) => s.value === source);
+
+  if (!verb || !context) {
+    return source;
+  }
+
+  if (
+    transactionType === LoyaltyTransactionTypeEnum.REFUND ||
+    transactionType === LoyaltyTransactionTypeEnum.CANCEL
+  ) {
+    return `${points} coins were ${verb.label.toLowerCase()} for ${context.label.toLocaleLowerCase()}.`;
+  }
+
+  return `You ${verb.label.toLowerCase()} ${points} coins for ${context.label.toLowerCase()}.`;
+}
 
 export function LoyaltyTransactionList() {
   const [pagination, setPagination] = React.useState({
@@ -127,13 +157,18 @@ export function LoyaltyTransactionList() {
       <CardContent className="space-y-4">
         <ItemGroup className="gap-2">
           {loyaltyTransactions.results.map((item) => {
-            const typeOption = LoyaltyTransactionTypes.find(
+            const transactionTypeOption = loyaltyTransactionTypes.find(
               (i) => i.value === item.transactionType
             );
 
+            const transactionLabel = getLoyaltyTransactionDescription(item);
+
             return (
               <Item variant="outline" key={item.id}>
-                <ItemMedia variant="icon" className={cn(typeOption?.className)}>
+                <ItemMedia
+                  variant="icon"
+                  className={cn(transactionTypeOption?.className)}
+                >
                   {item.transactionType === LoyaltyTransactionTypeEnum.EARN ? (
                     <TrendingUpIcon />
                   ) : (
@@ -142,9 +177,7 @@ export function LoyaltyTransactionList() {
                 </ItemMedia>
                 <ItemContent>
                   <ItemTitle className="line-clamp-1">
-                    {LoyaltyTransactionSources.find(
-                      (i) => i.value === item.source
-                    )?.label ?? "N/A"}
+                    {transactionLabel}
                   </ItemTitle>
                   <ItemDescription>
                     {format(item.createdAt, "PPp")}

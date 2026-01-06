@@ -129,7 +129,7 @@ export function FreeEventReserveFormDialog({
                 name="customer.name"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Customer name</FormLabel>
+                    <FormLabel>Full name</FormLabel>
                     <FormControl>
                       <Input placeholder="Enter full name" {...field} />
                     </FormControl>
@@ -143,7 +143,7 @@ export function FreeEventReserveFormDialog({
                 name="customer.email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Customer email</FormLabel>
+                    <FormLabel>Email</FormLabel>
                     <FormControl>
                       <Input placeholder="Enter email" {...field} />
                     </FormControl>
@@ -157,7 +157,7 @@ export function FreeEventReserveFormDialog({
                 name="customer.phone"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Customer phone</FormLabel>
+                    <FormLabel>Phone</FormLabel>
                     <FormControl>
                       <PhoneInput
                         value={field.value}

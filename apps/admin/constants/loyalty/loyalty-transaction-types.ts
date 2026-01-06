@@ -1,6 +1,6 @@
 import { LoyaltyTransactionTypeEnum } from "@workspace/types/loyalty";
 
-export const LoyaltyTransactionTypes = [
+export const loyaltyTransactionTypes = [
   {
     label: "Earned",
     value: LoyaltyTransactionTypeEnum.EARN,

@@ -9,9 +9,9 @@ import { LoyaltyTransactionTableRowActions } from "@/components/loyalty/loyalty-
 
 import { cn } from "@workspace/ui/lib/utils";
 import { ModifiedLoyaltyTransaction } from "@workspace/types/loyalty";
-import { LoyaltyTransactionTypes } from "@/constants/loyalty/loyalty-transaction-types";
+import { loyaltyTransactionTypes } from "@/constants/loyalty/loyalty-transaction-types";
 import { loyaltyTransactionColumnHeaderMaps } from "@/constants/loyalty/loyalty-transaction-column-headers";
-import { LoyaltyTransactionSources } from "@/constants/loyalty/loyalty-transaction-sources";
+import { loyaltyTransactionSources } from "@/constants/loyalty/loyalty-transaction-sources";
 
 const columnHelper = createColumnHelper<ModifiedLoyaltyTransaction>();
 
@@ -57,7 +57,7 @@ export const loyaltyTransactionTableColumns = [
       />
     ),
     cell: (info) => {
-      const item = LoyaltyTransactionTypes.find(
+      const item = loyaltyTransactionTypes.find(
         (item) => item.value === info.getValue<string>()
       );
 
@@ -93,7 +93,7 @@ export const loyaltyTransactionTableColumns = [
       />
     ),
     cell: (info) => {
-      const item = LoyaltyTransactionSources.find(
+      const item = loyaltyTransactionSources.find(
         (item) => item.value === info.getValue<string>()
       );
 

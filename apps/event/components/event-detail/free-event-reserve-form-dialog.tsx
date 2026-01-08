@@ -33,6 +33,14 @@ import {
 } from "@/schemas/free-event-reserve-form";
 import { useReserveFreeEventMutation } from "@/store/api/eventApi";
 import { EventInfo, EventStatusEnum } from "@workspace/types/event";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@workspace/ui/components/select";
+import { useAppSelector } from "@/hooks/use-app-selector";
 
 type FreeEventReserveFormDialogProps = {
   eventInfo: EventInfo;
@@ -45,12 +53,15 @@ export function FreeEventReserveFormDialog({
   isDialogOpen,
   handleChangeDialog,
 }: FreeEventReserveFormDialogProps) {
+  const profile = useAppSelector((state) => state.profile.info);
+
   const [reserveFreeEvent, { isLoading: isFormSubmitting }] =
     useReserveFreeEventMutation();
 
   const form = useForm<FreeEventReserveFormValues>({
     mode: "onSubmit",
     defaultValues: {
+      ticketVariant: "",
       customer: {
         name: "",
         email: "",
@@ -111,6 +122,14 @@ export function FreeEventReserveFormDialog({
     }
   }
 
+  React.useEffect(() => {
+    if (profile) {
+      form.setValue("customer.name", profile.name);
+      form.setValue("customer.email", profile.email);
+      form.setValue("customer.phone", profile.phone);
+    }
+  }, [profile, form]);
+
   return (
     <Dialog open={isDialogOpen} onOpenChange={handleChangeDialog}>
       <DialogContent>
@@ -124,6 +143,40 @@ export function FreeEventReserveFormDialog({
         <Form {...form}>
           <form onSubmit={form.handleSubmit(handleReserveFreeEvent)}>
             <div className="grid grid-cols-1 gap-4">
+              <FormField
+                control={form.control}
+                name="ticketVariant"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Ticket Type</FormLabel>
+                    <Select
+                      key={field.value}
+                      value={field.value}
+                      onValueChange={field.onChange}
+                    >
+                      <FormControl>
+                        <SelectTrigger className="w-full">
+                          <SelectValue placeholder="Select an option" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {eventInfo.tickets.map((ticket) => {
+                          return (
+                            <SelectItem
+                              key={ticket.variant}
+                              value={ticket.variant}
+                            >
+                              {ticket.variant}
+                            </SelectItem>
+                          );
+                        })}
+                      </SelectContent>
+                    </Select>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
               <FormField
                 control={form.control}
                 name="customer.name"

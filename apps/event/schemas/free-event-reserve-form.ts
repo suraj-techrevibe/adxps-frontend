@@ -3,15 +3,18 @@ import { z } from "zod";
 import { isValidPhoneNumber } from "@workspace/ui/components/phone-input";
 
 export const freeEventReserveFormSchema = z.object({
+  ticketVariant: z.string().nonempty({
+    error: "Please select an option.",
+  }),
   customer: z.object({
     name: z.string().trim().nonempty({
-      message: "Please enter full name.",
+      error: "Please enter full name.",
     }),
     email: z
       .string()
       .trim()
       .nonempty({
-        message: "Please enter email address.",
+        error: "Please enter email address.",
       })
       .refine(
         (value) =>
@@ -25,10 +28,10 @@ export const freeEventReserveFormSchema = z.object({
     phone: z
       .string()
       .nonempty({
-        message: "Please enter phone number.",
+        error: "Please enter phone number.",
       })
       .refine((value) => isValidPhoneNumber(value), {
-        message: "Please enter a valid phone number.",
+        error: "Please enter a valid phone number.",
       }),
   }),
 });

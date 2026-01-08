@@ -151,100 +151,79 @@ export function EventTicketActionCard({
         </CardHeader>
 
         <CardContent>
-          {eventInfo.isFree ? (
-            <div className="flex justify-between gap-2 items-center">
-              <h4 className="text-xl font-bold">Free</h4>
+          <div className="space-y-4">
+            {eventInfo.tickets.map((ticket, index) => {
+              const remainingTickets = ticket.total - ticket.sold;
 
-              {eventInfo.isExternalEvent ? (
-                <Link
-                  prefetch={false}
-                  href={eventInfo.redirectLink ?? ""}
-                  target="_blank"
-                >
-                  <Button>Get Ticket</Button>
-                </Link>
-              ) : (
-                <Button onClick={() => setIsFreeEventDialogOpen(true)}>
-                  Reserve Seat
-                </Button>
-              )}
-            </div>
-          ) : (
-            <div className="space-y-4">
-              {eventInfo.tickets.map((ticket, index) => {
-                const remainingTickets = ticket.total - ticket.sold;
-
-                return (
-                  <div key={index} className="border p-4 rounded-lg space-y-2">
-                    <div className="flex justify-between gap-2 items-start">
-                      <div className="flex flex-col">
-                        <h5 className="font-medium">{ticket.variant}</h5>
-                        <h4 className="text-xl font-bold">
-                          {eventInfo.currency
-                            ? getCurrencySymbol(eventInfo.currency)
-                            : ""}
-                          {ticket.price}
-                        </h4>
-                      </div>
-
-                      {!eventInfo.isExternalEvent && (
-                        <Badge variant="outline" className="rounded-full">
-                          <TicketIcon />
-                          {remainingTickets}
-                        </Badge>
-                      )}
+              return (
+                <div key={index} className="border p-4 rounded-lg space-y-2">
+                  <div className="flex justify-between gap-2 items-start">
+                    <div className="flex flex-col">
+                      <h5 className="font-medium">{ticket.variant}</h5>
+                      <h4 className="text-xl font-bold">
+                        {eventInfo.isFree
+                          ? "Free"
+                          : `${
+                              eventInfo.currency
+                                ? getCurrencySymbol(eventInfo.currency)
+                                : ""
+                            }${ticket.price}`}
+                      </h4>
                     </div>
 
-                    {!eventInfo.isExternalEvent && (
-                      <div className="flex gap-4 items-end justify-between">
-                        <p className="text-sm text-muted-foreground">
-                          Quantity
-                        </p>
-                        <div className="flex gap-4 items-center">
-                          <Button
-                            size="icon"
-                            variant="outline"
-                            disabled={
-                              !bookedTickets[ticket.variant] ||
-                              bookedTickets[ticket.variant] === 0
-                            }
-                            onClick={() =>
-                              handleUpdateQuantity("remove", ticket.variant)
-                            }
-                          >
-                            <MinusIcon />
-                          </Button>
-
-                          <p className="font-semibold">
-                            {bookedTickets[ticket.variant] ?? "0"}
-                          </p>
-
-                          <Button
-                            size="icon"
-                            variant="outline"
-                            disabled={
-                              totalTickets >= 10 ||
-                              bookedTickets[ticket.variant]! >= remainingTickets
-                            }
-                            onClick={() =>
-                              handleUpdateQuantity("add", ticket.variant)
-                            }
-                          >
-                            <PlusIcon />
-                          </Button>
-                        </div>
-                      </div>
+                    {(!eventInfo.isExternalEvent || ticket.isLimited) && (
+                      <Badge variant="outline" className="rounded-full">
+                        <TicketIcon />
+                        {remainingTickets}
+                      </Badge>
                     )}
                   </div>
-                );
-              })}
-            </div>
-          )}
+
+                  {!eventInfo.isExternalEvent && !eventInfo.isFree && (
+                    <div className="flex gap-4 items-end justify-between">
+                      <p className="text-sm text-muted-foreground">Quantity</p>
+                      <div className="flex gap-4 items-center">
+                        <Button
+                          size="icon"
+                          variant="outline"
+                          disabled={
+                            !bookedTickets[ticket.variant] ||
+                            bookedTickets[ticket.variant] === 0
+                          }
+                          onClick={() =>
+                            handleUpdateQuantity("remove", ticket.variant)
+                          }
+                        >
+                          <MinusIcon />
+                        </Button>
+
+                        <p className="font-semibold">
+                          {bookedTickets[ticket.variant] ?? "0"}
+                        </p>
+
+                        <Button
+                          size="icon"
+                          variant="outline"
+                          disabled={
+                            totalTickets >= 10 ||
+                            bookedTickets[ticket.variant]! >= remainingTickets
+                          }
+                          onClick={() =>
+                            handleUpdateQuantity("add", ticket.variant)
+                          }
+                        >
+                          <PlusIcon />
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </CardContent>
 
-        <CardFooter
-          className={cn("flex-col gap-3", eventInfo.isFree && "hidden")}
-        >
+        <CardFooter className="flex-col gap-3">
           {eventInfo.isExternalEvent ? (
             <Link
               prefetch={false}
@@ -256,44 +235,57 @@ export function EventTicketActionCard({
             </Link>
           ) : (
             <>
-              {totalTickets > 0 && (
-                <div className="flex justify-between gap-2 items-center w-full">
-                  <div>
-                    <p className="text-sm text-muted-foreground">Total</p>
-                    <p className="text-sm text-muted-foreground">
-                      ({totalTickets} tickets)
-                    </p>
-                  </div>
+              {eventInfo.isFree ? (
+                <Button
+                  className="w-full"
+                  onClick={() => setIsFreeEventDialogOpen(true)}
+                >
+                  Reserve Seat
+                </Button>
+              ) : (
+                <>
+                  {totalTickets > 0 && (
+                    <div className="flex justify-between gap-2 items-center w-full">
+                      <div>
+                        <p className="text-sm text-muted-foreground">Total</p>
+                        <p className="text-sm text-muted-foreground">
+                          ({totalTickets} tickets)
+                        </p>
+                      </div>
 
-                  <h5 className="text-2xl font-extrabold">
-                    {eventInfo.currency
-                      ? getCurrencySymbol(eventInfo.currency)
-                      : ""}
-                    {roundOffFractionalNumber(totalAmount, 2)}
-                  </h5>
-                </div>
+                      <h5 className="text-2xl font-extrabold">
+                        {eventInfo.currency
+                          ? getCurrencySymbol(eventInfo.currency)
+                          : ""}
+                        {roundOffFractionalNumber(totalAmount, 2)}
+                      </h5>
+                    </div>
+                  )}
+
+                  {totalTickets >= 10 && (
+                    <Alert>
+                      <AlertCircleIcon />
+                      <AlertDescription>
+                        Ticket limit exceeded. Maximum 10 per transaction.
+                      </AlertDescription>
+                    </Alert>
+                  )}
+
+                  <Button
+                    className="w-full"
+                    onClick={handleBuyTickets}
+                    disabled={
+                      totalTickets === 0 || totalTickets > 10 || isBuying
+                    }
+                  >
+                    {isBuying ? (
+                      <Loader2Icon className="size-4 animate-spin" />
+                    ) : (
+                      "Buy Tickets"
+                    )}
+                  </Button>
+                </>
               )}
-
-              {totalTickets >= 10 && (
-                <Alert>
-                  <AlertCircleIcon />
-                  <AlertDescription>
-                    Ticket limit exceeded. Maximum 10 per transaction.
-                  </AlertDescription>
-                </Alert>
-              )}
-
-              <Button
-                className="w-full"
-                onClick={handleBuyTickets}
-                disabled={totalTickets === 0 || totalTickets > 10 || isBuying}
-              >
-                {isBuying ? (
-                  <Loader2Icon className="size-4 animate-spin" />
-                ) : (
-                  "Buy Tickets"
-                )}
-              </Button>
             </>
           )}
         </CardFooter>
@@ -306,66 +298,53 @@ export function EventTicketActionCard({
       />
 
       <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-background border-t px-6 w-full h-20 z-0">
-        {eventInfo.isFree ? (
-          <div className="flex items-center justify-between w-full h-full">
-            <h3 className="text-2xl font-extrabold">Free</h3>
-            {eventInfo.isExternalEvent ? (
-              <Link
-                prefetch={false}
-                href={eventInfo.redirectLink ?? ""}
-                target="_blank"
-              >
-                <Button>Get Ticket</Button>
-              </Link>
+        <div className="flex items-center justify-between w-full h-full">
+          <div>
+            {eventInfo.isFree ? (
+              <h3 className="text-xl font-extrabold">Free</h3>
             ) : (
-              <Button onClick={() => setIsFreeEventDialogOpen(true)}>
-                Reserve Seat
-              </Button>
-            )}
-          </div>
-        ) : (
-          <div className="flex items-center justify-between w-full h-full">
-            <div>
-              {totalTickets > 0 ? (
-                <div>
-                  <div className="text-sm text-muted-foreground">
-                    {totalTickets} ticket{totalTickets > 1 ? "s" : ""}
-                    &nbsp;selected
+              <>
+                {totalTickets > 0 ? (
+                  <div>
+                    <div className="text-sm text-muted-foreground">
+                      {totalTickets} ticket{totalTickets > 1 ? "s" : ""}
+                      &nbsp;selected
+                    </div>
+                    <div className="text-xl font-extrabold">${totalAmount}</div>
                   </div>
-                  <div className="text-xl font-extrabold">${totalAmount}</div>
-                </div>
-              ) : (
-                <h3 className="text-xl font-extrabold">
-                  {eventInfo.currency
-                    ? getCurrencySymbol(eventInfo.currency)
-                    : ""}
-                  {eventInfo.tickets.length > 0
-                    ? Math.min(
-                        ...eventInfo.tickets.map((ticket) => ticket.price)
-                      )
-                    : 0}
-                  <span className="text-sm text-muted-foreground font-normal ml-1">
-                    onwards
-                  </span>
-                </h3>
-              )}
-            </div>
-
-            {eventInfo.isExternalEvent ? (
-              <Link
-                prefetch={false}
-                href={eventInfo.redirectLink ?? ""}
-                target="_blank"
-              >
-                <Button>Get Tickets</Button>
-              </Link>
-            ) : (
-              <Button onClick={() => setIsDrawerOpen(true)}>
-                Select Tickets
-              </Button>
+                ) : (
+                  <h3 className="text-xl font-extrabold">
+                    {eventInfo.currency
+                      ? getCurrencySymbol(eventInfo.currency)
+                      : ""}
+                    {eventInfo.tickets.length > 0
+                      ? Math.min(
+                          ...eventInfo.tickets.map((ticket) => ticket.price)
+                        )
+                      : 0}
+                    <span className="text-sm text-muted-foreground font-normal ml-1">
+                      onwards
+                    </span>
+                  </h3>
+                )}
+              </>
             )}
           </div>
-        )}
+
+          {eventInfo.isExternalEvent ? (
+            <Link
+              prefetch={false}
+              href={eventInfo.redirectLink ?? ""}
+              target="_blank"
+            >
+              <Button>Get Tickets</Button>
+            </Link>
+          ) : (
+            <Button onClick={() => setIsDrawerOpen(true)}>
+              Select Tickets
+            </Button>
+          )}
+        </div>
       </div>
 
       <Drawer open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
@@ -387,14 +366,17 @@ export function EventTicketActionCard({
                     <div className="flex flex-col">
                       <h5 className="font-medium">{ticket.variant}</h5>
                       <h4 className="text-xl font-bold">
-                        {eventInfo.currency
-                          ? getCurrencySymbol(eventInfo.currency)
-                          : ""}
-                        {ticket.price}
+                        {eventInfo.isFree
+                          ? "Free"
+                          : `${
+                              eventInfo.currency
+                                ? getCurrencySymbol(eventInfo.currency)
+                                : ""
+                            }${ticket.price}`}
                       </h4>
                     </div>
 
-                    {!eventInfo.isExternalEvent && (
+                    {(!eventInfo.isExternalEvent || ticket.isLimited) && (
                       <Badge variant="outline" className="rounded-full">
                         <TicketIcon />
                         {remainingTickets}
@@ -402,7 +384,7 @@ export function EventTicketActionCard({
                     )}
                   </div>
 
-                  {!eventInfo.isExternalEvent && (
+                  {!eventInfo.isExternalEvent && !eventInfo.isFree && (
                     <div className="flex gap-4 items-end justify-between">
                       <p className="text-sm text-muted-foreground">Quantity</p>
                       <div className="flex gap-4 items-center">
@@ -473,16 +455,35 @@ export function EventTicketActionCard({
           </div>
 
           <DrawerFooter>
-            <Button
-              onClick={handleBuyTickets}
-              disabled={totalTickets === 0 || totalTickets > 10 || isBuying}
-            >
-              {isBuying ? (
-                <Loader2Icon className="size-4 animate-spin" />
-              ) : (
-                "Buy Tickets"
-              )}
-            </Button>
+            {!eventInfo.isExternalEvent && (
+              <>
+                {eventInfo.isFree ? (
+                  <Button
+                    className="w-full"
+                    onClick={() => {
+                      setIsDrawerOpen(false);
+                      setIsFreeEventDialogOpen(true);
+                    }}
+                  >
+                    Reserve Seat
+                  </Button>
+                ) : (
+                  <Button
+                    onClick={handleBuyTickets}
+                    disabled={
+                      totalTickets === 0 || totalTickets > 10 || isBuying
+                    }
+                  >
+                    {isBuying ? (
+                      <Loader2Icon className="size-4 animate-spin" />
+                    ) : (
+                      "Buy Tickets"
+                    )}
+                  </Button>
+                )}
+              </>
+            )}
+
             <Button variant="outline" onClick={() => setIsDrawerOpen(false)}>
               Close
             </Button>

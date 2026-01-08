@@ -135,10 +135,7 @@ export function EventCreateForm() {
         name: "",
         email: "",
       },
-      refundPolicy: {
-        deadline: null,
-        description: "",
-      },
+      policy: "",
       minimumAge: "",
       isTransferable: "",
       tags: [],
@@ -159,7 +156,7 @@ export function EventCreateForm() {
         tickets,
         minimumAge,
         isTransferable,
-        refundPolicy,
+        policy,
         isExternalEvent,
         redirectLink,
         ...others
@@ -201,34 +198,27 @@ export function EventCreateForm() {
         },
         isFree: isFree === "yes",
         currency: isFree === "yes" ? null : currency!,
-        tickets:
-          isFree === "yes"
-            ? []
-            : [
-                ...tickets.map((ticket) => ({
-                  ...ticket,
-                  price: parseFloat(ticket.price),
-                  total: ticket.total ? parseInt(ticket.total) : 0,
-                  bookingFee: ticket.bookingFee
-                    ? parseFloat(ticket.bookingFee)
-                    : 0,
-                })),
-              ],
-        ...(minimumAge && {
-          minimumAge: parseInt(minimumAge),
-        }),
-        refundPolicy:
-          isFree === "yes"
-            ? null
-            : {
-                deadline: getIsoStringByTz(
-                  refundPolicy.deadline!,
-                  "00:00",
-                  schedule.timezone
-                ),
-                description: refundPolicy.description!,
-              },
-        isTransferable: isFree === "yes" ? null : isTransferable === "yes",
+        tickets: tickets.map((ticket) => ({
+          variant: ticket.variant,
+          price:
+            isFree === "yes" ? 0 : ticket.price ? parseFloat(ticket.price) : 0,
+          bookingFee:
+            isFree === "yes"
+              ? 0
+              : ticket.bookingFee
+                ? parseFloat(ticket.bookingFee)
+                : 0,
+          isLimited: ticket.isLimited === "yes",
+          total:
+            ticket.isLimited === "yes"
+              ? ticket.total
+                ? parseInt(ticket.total)
+                : 0
+              : 0,
+        })),
+        minimumAge: minimumAge ? parseInt(minimumAge) : null,
+        policy: formValues.policy ?? null,
+        isTransferable: isTransferable === "yes",
         isExternalEvent: isExternalEvent === "yes",
         redirectLink: isExternalEvent === "yes" ? redirectLink : null,
       };
@@ -250,7 +240,7 @@ export function EventCreateForm() {
         <EventBasicInfoFormCard />
         <EventVenueFormCard />
         <EventScheduleFormCard />
-        {form.watch("isFree") === "no" && <EventTicketsFormCard />}
+        <EventTicketsFormCard />
         <EventGuestsFormCard />
         <EventOrganizerFormCard />
         <EventAdditionalInfoFormCard />
@@ -1068,13 +1058,13 @@ function EventTicketsFormCard() {
               type="button"
               size="sm"
               variant="outline"
-              disabled={form.watch("isFree") === "yes"}
               onClick={() =>
                 appendTicket({
                   variant: "",
                   price: "",
-                  total: "",
                   bookingFee: "",
+                  isLimited: "",
+                  total: "",
                 })
               }
             >
@@ -1144,24 +1134,7 @@ function EventTicketsFormCard() {
                               <Input
                                 type="number"
                                 placeholder="Enter ticket price"
-                                {...field}
-                              />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-
-                      <FormField
-                        control={form.control}
-                        name={`tickets.${index}.total`}
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Total tickets</FormLabel>
-                            <FormControl>
-                              <Input
-                                type="number"
-                                placeholder="Enter total number of tickets"
+                                disabled={form.watch("isFree") === "yes"}
                                 {...field}
                               />
                             </FormControl>
@@ -1180,6 +1153,7 @@ function EventTicketsFormCard() {
                               <Input
                                 type="number"
                                 placeholder="Enter booking fee per ticket"
+                                disabled={form.watch("isFree") === "yes"}
                                 {...field}
                               />
                             </FormControl>
@@ -1187,6 +1161,51 @@ function EventTicketsFormCard() {
                           </FormItem>
                         )}
                       />
+
+                      <FormField
+                        control={form.control}
+                        name={`tickets.${index}.isLimited`}
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Is seat limited?</FormLabel>
+                            <Select
+                              value={field.value}
+                              onValueChange={field.onChange}
+                            >
+                              <FormControl>
+                                <SelectTrigger className="w-full">
+                                  <SelectValue placeholder="Select an option" />
+                                </SelectTrigger>
+                              </FormControl>
+                              <SelectContent>
+                                <SelectItem value="yes">Yes</SelectItem>
+                                <SelectItem value="no">No</SelectItem>
+                              </SelectContent>
+                            </Select>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+
+                      {form.watch(`tickets.${index}.isLimited`) === "yes" && (
+                        <FormField
+                          control={form.control}
+                          name={`tickets.${index}.total`}
+                          render={({ field }) => (
+                            <FormItem>
+                              <FormLabel>Total tickets</FormLabel>
+                              <FormControl>
+                                <Input
+                                  type="number"
+                                  placeholder="Enter total number of tickets"
+                                  {...field}
+                                />
+                              </FormControl>
+                              <FormMessage />
+                            </FormItem>
+                          )}
+                        />
+                      )}
                     </div>
                   </div>
                 );
@@ -1383,7 +1402,7 @@ function EventAdditionalInfoFormCard() {
           control={form.control}
           name="tags"
           render={({ field }) => (
-            <FormItem className="w-full col-span-1 sm:col-span-2">
+            <FormItem>
               <FormLabel>Tags</FormLabel>
               <TagsInput
                 value={field.value}
@@ -1440,99 +1459,53 @@ function EventAdditionalInfoFormCard() {
           )}
         />
 
-        {form.watch("isFree") === "no" && (
-          <FormField
-            control={form.control}
-            name="isTransferable"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Is the ticket transferable?</FormLabel>
-                <Select value={field.value} onValueChange={field.onChange}>
-                  <FormControl>
-                    <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Select an option" />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    <SelectItem value="yes">Yes</SelectItem>
-                    <SelectItem value="no">No</SelectItem>
-                  </SelectContent>
-                </Select>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        )}
-
-        {form.watch("isFree") === "no" && (
-          <FormField
-            control={form.control}
-            name="refundPolicy.deadline"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Refund dealine</FormLabel>
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <FormControl>
-                      <Button
-                        variant="outline"
-                        className={cn(
-                          "w-full pl-3 text-left font-normal hover:bg-background text-foreground hover:text-foreground",
-                          !field.value &&
-                            "text-muted-foreground hover:text-muted-foreground"
-                        )}
-                      >
-                        {field.value ? (
-                          format(field.value, "PPP")
-                        ) : (
-                          <span>Select a date</span>
-                        )}
-                        <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                      </Button>
-                    </FormControl>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0" align="start">
-                    <Calendar
-                      mode="single"
-                      selected={field.value ?? undefined}
-                      onSelect={field.onChange}
-                      autoFocus
-                    />
-                  </PopoverContent>
-                </Popover>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        )}
-
-        {form.watch("isFree") === "no" && (
-          <FormField
-            control={form.control}
-            name="refundPolicy.description"
-            render={({ field }) => (
-              <FormItem className="sm:col-span-2">
-                <FormLabel>Refund policy</FormLabel>
+        <FormField
+          control={form.control}
+          name="isTransferable"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Is the ticket transferable?</FormLabel>
+              <Select value={field.value} onValueChange={field.onChange}>
                 <FormControl>
-                  <RichTextEditor
-                    {...field}
-                    throttleDelay={100}
-                    className={cn("h-full min-h-56 w-full min-w-0 rounded-lg", {
-                      "border-destructive focus-within:border-destructive":
-                        form.formState.errors.refundPolicy?.description,
-                    })}
-                    editorContentClassName="overflow-auto h-full flex grow"
-                    output="html"
-                    placeholder="Enter refund policy"
-                    editable={true}
-                    editorClassName="focus:outline-hidden px-3 py-3 h-full grow"
-                  />
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Select an option" />
+                  </SelectTrigger>
                 </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        )}
+                <SelectContent>
+                  <SelectItem value="yes">Yes</SelectItem>
+                  <SelectItem value="no">No</SelectItem>
+                </SelectContent>
+              </Select>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="policy"
+          render={({ field }) => (
+            <FormItem className="sm:col-span-2">
+              <FormLabel>Policy</FormLabel>
+              <FormControl>
+                <RichTextEditor
+                  {...field}
+                  throttleDelay={100}
+                  className={cn("h-full min-h-56 w-full min-w-0 rounded-lg", {
+                    "border-destructive focus-within:border-destructive":
+                      form.formState.errors.policy,
+                  })}
+                  editorContentClassName="overflow-auto h-full flex grow"
+                  output="html"
+                  placeholder="Enter refund policy"
+                  editable={true}
+                  editorClassName="focus:outline-hidden px-3 py-3 h-full grow"
+                />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
       </CardContent>
     </Card>
   );

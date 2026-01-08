@@ -39,8 +39,9 @@ export type EventSchedule = {
 export type EventTicket = {
   variant: string;
   price: number;
-  total: number;
   bookingFee: number;
+  isLimited: boolean;
+  total: number;
   sold: number;
 };
 
@@ -52,11 +53,6 @@ export type EventGuest = {
 export type EventOrganizer = {
   name: string;
   email: string;
-};
-
-export type EventRefundPolicy = {
-  deadline: string;
-  description: string;
 };
 
 export enum EventStatusEnum {
@@ -79,9 +75,9 @@ export type EventInfo = {
   tickets: EventTicket[];
   guests: EventGuest[];
   organizer: EventOrganizer;
-  refundPolicy: EventRefundPolicy | null;
+  policy: string | null;
   minimumAge: number | null;
-  isTransferable: boolean | null;
+  isTransferable: boolean;
   tags: string[];
   isExternalEvent: boolean;
   redirectLink: string | null;
@@ -104,7 +100,7 @@ export type EventCreatePayload = {
   tickets?: Omit<EventTicket, "sold">[];
   guests: EventGuest[];
   organizer: EventOrganizer;
-  refundPolicy?: EventRefundPolicy | null;
+  policy: string | null;
   minimumAge?: number | null;
   isTransferable?: boolean | null;
   tags?: string[];

@@ -9,22 +9,22 @@ const eventFormSchema = z
       .string()
       .trim()
       .nonempty({
-        message: "Please enter title.",
+        error: "Please enter title.",
       })
       .min(10, {
-        message: "Title must be at least 10 characters long.",
+        error: "Title must be at least 10 characters long.",
       }),
     description: z
       .string()
       .trim()
       .nonempty({
-        message: "Please enter description.",
+        error: "Please enter description.",
       })
       .min(50, {
-        message: "Description must be at least 50 characters long.",
+        error: "Description must be at least 50 characters long.",
       }),
     categories: z.array(z.string()).min(1, {
-      message: "Please select at least one option.",
+      error: "Please select at least one option.",
     }),
     cover: z
       .object({
@@ -32,11 +32,11 @@ const eventFormSchema = z
         asset: z.string().trim().optional(),
       })
       .refine((values) => values.asset, {
-        message: "Please upload cover image",
+        error: "Please upload cover image",
         path: ["files"],
       })
       .refine((values) => z.string().url().safeParse(values.asset).success, {
-        message: "Cover image must be an url",
+        error: "Cover image must be an url",
         path: ["files"],
       }),
     venue: z.object({
@@ -44,43 +44,43 @@ const eventFormSchema = z
         .string()
         .trim()
         .nonempty({
-          message: "Please enter venue name.",
+          error: "Please enter venue name.",
         })
         .min(2, {
-          message: "Venue name must be at least 2 characters long.",
+          error: "Venue name must be at least 2 characters long.",
         }),
       streetAddress: z
         .string()
         .trim()
         .nonempty({
-          message: "Please enter street address.",
+          error: "Please enter street address.",
         })
         .min(2, {
-          message: "Street Address must be at least 2 characters long.",
+          error: "Street Address must be at least 2 characters long.",
         }),
       city: z
         .string()
         .trim()
         .nonempty({
-          message: "Please enter city.",
+          error: "Please enter city.",
         })
         .min(2, {
-          message: "City must be at least 2 characters long.",
+          error: "City must be at least 2 characters long.",
         }),
       state: z.string().trim().nonempty({
-        message: "Please select an option.",
+        error: "Please select an option.",
       }),
       country: z
         .string()
         .trim()
         .nonempty({
-          message: "Please enter country.",
+          error: "Please enter country.",
         })
         .min(2, {
-          message: "Country must be at least 2 characters long.",
+          error: "Country must be at least 2 characters long.",
         }),
       postalCode: z.string().trim().nonempty({
-        message: "Please enter postal code.",
+        error: "Please enter postal code.",
       }),
       coordinates: z.object({
         lat: z.string().trim().optional(),
@@ -95,13 +95,13 @@ const eventFormSchema = z
               .date()
               .nullable()
               .refine((value) => value, {
-                message: "Please select date.",
+                error: "Please select date.",
               }),
             entryTime: z
               .string()
               .trim()
               .nonempty({
-                message: "Please enter entry time.",
+                error: "Please enter entry time.",
               })
               .refine(
                 (value) =>
@@ -116,7 +116,7 @@ const eventFormSchema = z
               .string()
               .trim()
               .nonempty({
-                message: "Please enter start time.",
+                error: "Please enter start time.",
               })
               .refine(
                 (value) =>
@@ -131,7 +131,7 @@ const eventFormSchema = z
               .string()
               .trim()
               .nonempty({
-                message: "Please enter end time.",
+                error: "Please enter end time.",
               })
               .refine(
                 (value) =>
@@ -176,7 +176,7 @@ const eventFormSchema = z
             ) {
               ctx.addIssue({
                 code: "custom",
-                message: "End time must be after start time.",
+                error: "End time must be after start time.",
                 path: ["endTime"],
               });
             }
@@ -188,14 +188,14 @@ const eventFormSchema = z
             ) {
               ctx.addIssue({
                 code: "custom",
-                message: "Entry time must be before start time.",
+                error: "Entry time must be before start time.",
                 path: ["entryTime"],
               });
             }
           })
       ),
       timezone: z.string().trim().nonempty({
-        message: "Please enter timezone.",
+        error: "Please enter timezone.",
       }),
       // .refine(
       //   (val) => {
@@ -203,69 +203,65 @@ const eventFormSchema = z
       //     return validTimezones.has(val);
       //   },
       //   {
-      //     message: "Timezone is invalid",
+      //     error: "Timezone is invalid",
       //   }
       // ),
     }),
     isFree: z.string().nonempty({
-      message: "Please select an option",
+      error: "Please select an option",
     }),
     currency: z.string().trim().optional(),
-    tickets: z.array(
-      z.object({
-        variant: z
-          .string()
-          .trim()
-          .nonempty({
-            message: "Please enter ticket name.",
-          })
-          .min(2, {
-            message: "Ticket name must be at least 2 charcters long.",
-          })
-          .refine(
-            (value) =>
-              !["booking", "fee"].some((word) =>
-                value.toLowerCase().includes(word)
-              ),
-            {
-              message: "Please use another name for variant.",
-            }
-          ),
-        price: z
-          .string()
-          .trim()
-          .nonempty({
-            message: "Please enter ticket price.",
-          })
-          .refine((value) => !isNaN(Number(value)), {
-            message: "Ticket price must be number.",
-          })
-          .refine((value) => Number(value) >= 0, {
-            message: "Ticket price must not be less than 0.",
+    tickets: z
+      .array(
+        z.object({
+          variant: z
+            .string()
+            .trim()
+            .nonempty({
+              error: "Please enter ticket name.",
+            })
+            .min(2, {
+              error: "Ticket name must be at least 2 charcters long.",
+            })
+            .refine(
+              (value) =>
+                !["booking", "fee"].some((word) =>
+                  value.toLowerCase().includes(word)
+                ),
+              {
+                error: "Please use another name for variant.",
+              }
+            ),
+          price: z.string().trim().optional(),
+          bookingFee: z.string().trim().optional(),
+          isLimited: z.string().nonempty({
+            error: "Please select an option.",
           }),
-        total: z.string().trim().optional(),
-        bookingFee: z.string().trim().optional(),
-      })
-    ),
+          total: z.string().trim().optional(),
+        })
+      )
+      .min(1, {
+        error: "Please add at least one ticket item.",
+      }),
     guests: z.array(
       z.object({
         name: z
           .string()
           .trim()
           .nonempty({
-            message: "Please enter guest name.",
+            error: "Please enter guest name.",
           })
           .min(2, {
-            message: "Guest name must be at least 2 characters long",
+            error: "Guest name must be at least 2 characters long",
           }),
         title: z
           .string()
           .trim()
           .nonempty({
-            message: "Please enter guest title.",
+            error: "Please enter guest title.",
           })
           .min(2, {
-            message: "Guest title must be at least 2 characters long",
+            error: "Guest title must be at least 2 characters long",
           }),
       })
     ),
@@ -274,16 +270,16 @@ const eventFormSchema = z
         .string()
         .trim()
         .nonempty({
-          message: "Please enter organizer name.",
+          error: "Please enter organizer name.",
         })
         .min(2, {
-          message: "Organizer name must be at least 2 characters long",
+          error: "Organizer name must be at least 2 characters long",
         }),
       email: z
         .string()
         .trim()
         .nonempty({
-          message: "Please enter organizer email.",
+          error: "Please enter organizer email.",
         })
         .refine(
           (value) =>
@@ -295,14 +291,10 @@ const eventFormSchema = z
           }
         ),
     }),
-    refundPolicy: z.object({
-      deadline: z.date().nullable(),
-      description: z.string().trim().optional(),
-    }),
+    policy: z.string().trim().optional(),
     minimumAge: z
       .string()
       .trim()
-      .optional()
       .refine(
         (value) => {
           if (value === undefined) {
@@ -316,17 +308,20 @@ const eventFormSchema = z
           return Number.isInteger(Number(value));
         },
         {
-          message: "Minimum age must be an whole number.",
+          error: "Minimum age must be an whole number.",
         }
-      ),
-    isTransferable: z.string().optional(),
+      )
+      .optional(),
+    isTransferable: z.string().nonempty({
+      error: "Please select an option.",
+    }),
     tags: z.array(
       z.string().trim().nonempty({
-        message: "Please enter tag",
+        error: "Please enter tag.",
       })
     ),
     isExternalEvent: z.string().nonempty({
-      message: "Please select an option",
+      error: "Please select an option.",
     }),
     redirectLink: z.string().trim().optional(),
     hightlightText: z.string().trim().optional(),
@@ -336,100 +331,111 @@ const eventFormSchema = z
       if (values?.currency?.length === 0) {
         ctx.addIssue({
           code: "custom",
-          message: "Please enter currency.",
+          error: "Please enter currency.",
           path: ["currency"],
         });
       } else if (!/^[A-Z]{3}$/.test(values.currency!)) {
         ctx.addIssue({
           code: "custom",
-          message: "Currency must be 3 uppercase letters.",
+          error: "Currency must be 3 uppercase letters.",
           path: ["currency"],
         });
       }
 
-      if (values.tickets.length === 0) {
-        ctx.addIssue({
-          code: "custom",
-          message: "Please add at least one ticket item.",
-          path: ["tickets"],
-        });
-      }
-
-      const seen = new Map<string, number>();
-
       values.tickets.forEach((ticket, index) => {
-        const key = ticket.variant.trim().toLowerCase();
+        if (!ticket.price) {
+          ctx.addIssue({
+            code: "custom",
+            error: "Please enter ticket price.",
+            path: ["tickets", index, "price"],
+          });
+        } else if (ticket.price.length === 0) {
+          ctx.addIssue({
+            code: "custom",
+            error: "Please enter ticket price.",
+            path: ["tickets", index, "price"],
+          });
+        } else if (isNaN(Number(ticket.price))) {
+          ctx.addIssue({
+            code: "custom",
+            error: "Ticket price must be number.",
+            path: ["tickets", index, "price"],
+          });
+        } else if (Number(ticket.price) < 0) {
+          ctx.addIssue({
+            code: "custom",
+            error: "Ticket price must not be less than 0.",
+            path: ["tickets", index, "price"],
+          });
+        }
 
-        if (seen.has(key)) {
+        if (!ticket.bookingFee) {
           ctx.addIssue({
             code: "custom",
-            message: "Ticket variant must be unique.",
-            path: ["tickets", index, "variant"],
+            error: "Please enter ticket booking fee.",
+            path: ["tickets", index, "bookingFee"],
           });
+        } else if (ticket.bookingFee.length === 0) {
           ctx.addIssue({
             code: "custom",
-            message: "Duplicate of this ticket name exists.",
-            path: ["tickets", seen.get(key)!, "variant"],
+            error: "Please enter ticket booking fee.",
+            path: ["tickets", index, "bookingFee"],
           });
-        } else {
-          seen.set(key, index);
+        } else if (isNaN(Number(ticket.bookingFee))) {
+          ctx.addIssue({
+            code: "custom",
+            error: "Ticket booking fee must be number.",
+            path: ["tickets", index, "bookingFee"],
+          });
+        } else if (Number(ticket.bookingFee) < 0) {
+          ctx.addIssue({
+            code: "custom",
+            error: "Ticket booking fee must not be less than 0.",
+            path: ["tickets", index, "bookingFee"],
+          });
+        }
+
+        if (ticket.isLimited === "yes") {
+          if (!ticket.total) {
+            ctx.addIssue({
+              code: "custom",
+              error: "Please enter number of tickets.",
+              path: ["tickets", index, "total"],
+            });
+          } else if (ticket.total.length === 0) {
+            ctx.addIssue({
+              code: "custom",
+              error: "Please enter number of tickets.",
+              path: ["tickets", index, "total"],
+            });
+          } else if (isNaN(Number(ticket.total))) {
+            ctx.addIssue({
+              code: "custom",
+              error: "Ticket total must be number.",
+              path: ["tickets", index, "total"],
+            });
+          } else if (Number(ticket.total) < 0) {
+            ctx.addIssue({
+              code: "custom",
+              error: "Ticket total must not be less than 0.",
+              path: ["tickets", index, "total"],
+            });
+          }
         }
       });
-
-      if (!values.refundPolicy.deadline) {
-        ctx.addIssue({
-          code: "custom",
-          message: "Please select date.",
-          path: ["refundPolicy", "deadline"],
-        });
-      }
-
-      if (!values.refundPolicy.description) {
-        ctx.addIssue({
-          code: "custom",
-          message: "Please enter refund policy.",
-          path: ["refundPolicy", "description"],
-        });
-      } else if (values.refundPolicy.description.length === 0) {
-        ctx.addIssue({
-          code: "custom",
-          message: "Please enter refund policy.",
-          path: ["refundPolicy", "description"],
-        });
-      } else if (values.refundPolicy.description.length < 25) {
-        ctx.addIssue({
-          code: "custom",
-          message: "Refund policy must be at least 25 characters long.",
-          path: ["refundPolicy", "description"],
-        });
-      }
-
-      if (!values.isTransferable) {
-        ctx.addIssue({
-          code: "custom",
-          message: "Please select an option.",
-          path: ["isTransferable"],
-        });
-      } else if (values.isTransferable.length === 0) {
-        ctx.addIssue({
-          code: "custom",
-          message: "Please select an option.",
-          path: ["isTransferable"],
-        });
-      }
     }
 
     if (values.isExternalEvent === "yes") {
       if (!values.redirectLink) {
         ctx.addIssue({
           code: "custom",
-          message: "Please enter redirect link.",
+          error: "Please enter redirect link.",
           path: ["redirectLink"],
         });
       } else if (values.redirectLink.length === 0) {
         ctx.addIssue({
           code: "custom",
-          message: "Please enter redirect link.",
+          error: "Please enter redirect link.",
           path: ["redirectLink"],
         });
       } else if (
@@ -439,64 +445,10 @@ const eventFormSchema = z
       ) {
         ctx.addIssue({
           code: "custom",
-          message: "Please enter a valid url.",
+          error: "Please enter a valid url.",
           path: ["redirectLink"],
         });
       }
-    } else {
-      values.tickets.forEach((ticket, index) => {
-        if (!ticket.total) {
-          ctx.addIssue({
-            code: "custom",
-            message: "Please enter number of tickets.",
-            path: ["tickets", index, "total"],
-          });
-        } else if (ticket.total.length === 0) {
-          ctx.addIssue({
-            code: "custom",
-            message: "Please enter number of tickets.",
-            path: ["tickets", index, "total"],
-          });
-        } else if (isNaN(Number(ticket.total))) {
-          ctx.addIssue({
-            code: "custom",
-            message: "Ticket total must be number.",
-            path: ["tickets", index, "total"],
-          });
-        } else if (Number(ticket.total) < 0) {
-          ctx.addIssue({
-            code: "custom",
-            message: "Ticket total must not be less than 0.",
-            path: ["tickets", index, "total"],
-          });
-        }
-
-        if (!ticket.bookingFee) {
-          ctx.addIssue({
-            code: "custom",
-            message: "Please enter ticket booking fee.",
-            path: ["tickets", index, "bookingFee"],
-          });
-        } else if (ticket.bookingFee.length === 0) {
-          ctx.addIssue({
-            code: "custom",
-            message: "Please enter ticket booking fee.",
-            path: ["tickets", index, "bookingFee"],
-          });
-        } else if (isNaN(Number(ticket.bookingFee))) {
-          ctx.addIssue({
-            code: "custom",
-            message: "Ticket booking fee must be number.",
-            path: ["tickets", index, "bookingFee"],
-          });
-        } else if (Number(ticket.bookingFee) < 0) {
-          ctx.addIssue({
-            code: "custom",
-            message: "Ticket booking fee must not be less than 0.",
-            path: ["tickets", index, "bookingFee"],
-          });
-        }
-      });
     }
   });
 
@@ -509,18 +461,18 @@ const eventBookingFormSchema = z.object({
       (value) =>
         Object.values(value).reduce((sum, quantity) => sum + quantity, 0) > 0,
       {
-        message: "Please add at least one ticket to proceed.",
+        error: "Please add at least one ticket to proceed.",
       }
     ),
   customer: z.object({
     name: z.string().trim().nonempty({
-      message: "Please enter full name.",
+      error: "Please enter full name.",
     }),
     email: z
       .string()
       .trim()
       .nonempty({
-        message: "Please enter email address.",
+        error: "Please enter email address.",
       })
       .refine(
         (value) =>
@@ -534,14 +486,14 @@ const eventBookingFormSchema = z.object({
     phone: z
       .string()
       .nonempty({
-        message: "Please enter phone number.",
+        error: "Please enter phone number.",
       })
       .refine((value) => isValidPhoneNumber(value), {
-        message: "Please enter a valid phone number.",
+        error: "Please enter a valid phone number.",
       }),
   }),
   paymentMethod: z.string({}).trim().nonempty({
-    message: "Please select payment method.",
+    error: "Please select payment method.",
   }),
 });
 

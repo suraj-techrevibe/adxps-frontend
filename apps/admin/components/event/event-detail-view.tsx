@@ -330,9 +330,9 @@ export function EventDetailView() {
                             : `${eventInfo.currency && getCurrencySymbol(eventInfo.currency)}${ticket.bookingFee}`}
                         </TableCell>
                         <TableCell>
-                          {ticket.isLimited
+                          {!ticket.isLimited
                             ? "-"
-                            : `{ticket.sold}/{ticket.total}`}
+                            : `${ticket.sold}/${ticket.total}`}
                         </TableCell>
                       </TableRow>
                     ))}

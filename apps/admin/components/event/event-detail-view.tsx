@@ -306,50 +306,42 @@ export function EventDetailView() {
               <div className="space-y-3">
                 <h4 className="text-xl font-bold">Tickets</h4>
 
-                {eventInfo.isFree ? (
-                  <Alert
-                    variant="default"
-                    className="flex justify-center bg-transparent text-primary border-primary"
-                  >
-                    <AlertCircleIcon />
-                    <AlertTitle>
-                      There is no fee required to attend this event.
-                    </AlertTitle>
-                  </Alert>
-                ) : (
-                  <Table>
-                    <TableHeader>
-                      <TableRow>
-                        <TableHead>Ticket Type</TableHead>
-                        <TableHead>Price</TableHead>
-                        <TableHead>Booking Fee</TableHead>
-                        <TableHead>Sales</TableHead>
+                <Table>
+                  <TableHeader>
+                    <TableRow>
+                      <TableHead>Ticket Type</TableHead>
+                      <TableHead>Price</TableHead>
+                      <TableHead>Booking Fee</TableHead>
+                      <TableHead>Sales</TableHead>
+                    </TableRow>
+                  </TableHeader>
+                  <TableBody>
+                    {eventInfo.tickets.map((ticket) => (
+                      <TableRow key={ticket.variant}>
+                        <TableCell>{ticket.variant}</TableCell>
+                        <TableCell>
+                          {eventInfo.isFree
+                            ? "Free"
+                            : `${eventInfo.currency && getCurrencySymbol(eventInfo.currency)}${ticket.price}`}
+                        </TableCell>
+                        <TableCell>
+                          {eventInfo.isFree
+                            ? "-"
+                            : `${eventInfo.currency && getCurrencySymbol(eventInfo.currency)}${ticket.bookingFee}`}
+                        </TableCell>
+                        <TableCell>
+                          {ticket.isLimited
+                            ? "-"
+                            : `{ticket.sold}/{ticket.total}`}
+                        </TableCell>
                       </TableRow>
-                    </TableHeader>
-                    <TableBody>
-                      {eventInfo.tickets.map((ticket) => (
-                        <TableRow key={ticket.variant}>
-                          <TableCell>{ticket.variant}</TableCell>
-                          <TableCell>
-                            {getCurrencySymbol(eventInfo.currency ?? "")}
-                            {ticket.price}
-                          </TableCell>
-                          <TableCell>
-                            {getCurrencySymbol(eventInfo.currency ?? "")}
-                            {ticket.bookingFee}
-                          </TableCell>
-                          <TableCell>
-                            {ticket.sold}/{ticket.total}
-                          </TableCell>
-                        </TableRow>
-                      ))}
-                    </TableBody>
-                  </Table>
-                )}
+                    ))}
+                  </TableBody>
+                </Table>
               </div>
 
               <div className="space-y-3">
-                <h4 className="text-xl font-bold">Policies</h4>
+                <h4 className="text-xl font-bold">Additional Information</h4>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="border rounded-xl space-y-3 p-6">
                     <div>
@@ -364,24 +356,18 @@ export function EventDetailView() {
                     <div>
                       <p className="text-sm font-medium">Ticket Transfer</p>
                       <p className="text-sm text-muted-foreground">
-                        {eventInfo.isFree
-                          ? "-"
-                          : eventInfo.isTransferable
-                            ? "Allowed"
-                            : "Not Allowed"}
+                        {eventInfo.isTransferable ? "Allowed" : "Not Allowed"}
                       </p>
                     </div>
                   </div>
 
                   <div className="border rounded-xl p-6">
-                    <p className="font-medium text-sm">Refund Policy</p>
+                    <p className="font-medium text-sm">Policy</p>
 
-                    {eventInfo.isFree ? (
+                    {!eventInfo.policy ? (
                       <p className="text-muted-foreground text-sm">-</p>
                     ) : (
-                      <RichTextRenderer
-                        content={eventInfo.refundPolicy?.description}
-                      />
+                      <RichTextRenderer content={eventInfo.policy} />
                     )}
                   </div>
                 </div>

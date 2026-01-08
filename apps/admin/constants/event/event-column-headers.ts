@@ -10,7 +10,7 @@ const eventColumnHeaders = {
   schedule_occurrences: "Scheduled At",
   tickets: "Tickets",
   organizer: "Organizer",
-  refundPolicy: "Refund Policy",
+  policy: "Policy",
   minimumAge: "Minimum Age",
   isTransferable: "Transferable",
   tags: "Tags",

@@ -41,7 +41,7 @@ export function EventTicketScanner() {
       toast.success("Event ticket verified successfully", {
         position: "top-center",
       });
-      router.push(`/admin/event-bookings/${res.id}`);
+      router.push(`/event-bookings/${res.id}`);
     } catch (error: unknown) {
       let errorMessage = "An unknown error has occurred";
 

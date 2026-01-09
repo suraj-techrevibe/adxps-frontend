@@ -174,7 +174,7 @@ export function EventTicketActionCard({
                     {(!eventInfo.isExternalEvent || ticket.isLimited) && (
                       <Badge variant="outline" className="rounded-full">
                         <TicketIcon />
-                        {remainingTickets}
+                        {remainingTickets}&nbsp;left
                       </Badge>
                     )}
                   </div>
@@ -379,7 +379,7 @@ export function EventTicketActionCard({
                     {(!eventInfo.isExternalEvent || ticket.isLimited) && (
                       <Badge variant="outline" className="rounded-full">
                         <TicketIcon />
-                        {remainingTickets}
+                        {remainingTickets}&nbsp;left
                       </Badge>
                     )}
                   </div>

@@ -165,6 +165,9 @@ export function FreeEventReserveFormDialog({
                             <SelectItem
                               key={ticket.variant}
                               value={ticket.variant}
+                              disabled={
+                                ticket.isLimited && ticket.sold >= ticket.total
+                              }
                             >
                               {ticket.variant}
                             </SelectItem>

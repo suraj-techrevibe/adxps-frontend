@@ -7,25 +7,25 @@ import { Input } from "@workspace/ui/components/input";
 import { useDebounce } from "@workspace/ui/hooks/use-debounce";
 
 interface EventBookingTableSearchInputProps<TData, TValue> {
-  column?: Column<TData, TValue>;
+  text: string;
+  handleChangeText: (value: string) => void;
 }
 
 export function EventBookingTableSearchInput<TData, TValue>({
-  column,
+  text,
+  handleChangeText,
 }: EventBookingTableSearchInputProps<TData, TValue>) {
-  const [searchText, setSearchText] = React.useState(
-    (column?.getFilterValue() as string) ?? ""
-  );
+  const [searchText, setSearchText] = React.useState(text);
 
   const debouncedSearchText = useDebounce(searchText);
 
   React.useEffect(() => {
-    column?.setFilterValue(debouncedSearchText);
-  }, [debouncedSearchText, column]);
+    handleChangeText(debouncedSearchText);
+  }, [debouncedSearchText]);
 
   return (
     <Input
-      placeholder="Search by Id"
+      placeholder="Search..."
       className="w-full sm:w-auto sm:min-w-64"
       value={searchText}
       onChange={(event) => setSearchText(event.target.value)}

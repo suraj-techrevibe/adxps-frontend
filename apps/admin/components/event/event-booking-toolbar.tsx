@@ -11,17 +11,17 @@ import { eventBookingColumnHeaderMaps } from "@/constants/event/event-booking-co
 
 interface EventBookingTableToolbarProps<TData> {
   table: Table<TData>;
+  children: React.ReactNode;
 }
 
 export function EventBookingTableToolbar<TData>({
   table,
+  children,
 }: EventBookingTableToolbarProps<TData>) {
   return (
     <div className="flex gap-2 items-center justify-between">
       <div className="flex flex-1 items-center gap-2">
-        <EventBookingTableSearchInput
-          column={table.getColumn("referenceNumber")}
-        />
+        {children}
         <EventBookingTableEventFilter column={table.getColumn("eventId")} />
       </div>
 

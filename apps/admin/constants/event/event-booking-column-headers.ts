@@ -2,7 +2,9 @@ const eventBookingColumnHeaders = {
   id: "S.N",
   referenceNumber: "Booking Id",
   eventId: "Event Id",
-  customer: "Customer",
+  customer_name: "Customer Name",
+  customer_email: "Customer Email",
+  customer_phone: "Customer Phone",
   currency: "Currency",
   totalAmount: "Total Amount",
   tickets: "Total Tickets",
@@ -16,5 +18,5 @@ const eventBookingColumnHeaders = {
 };
 
 export const eventBookingColumnHeaderMaps = new Map(
-  Object.entries(eventBookingColumnHeaders)
+  Object.entries(eventBookingColumnHeaders),
 );

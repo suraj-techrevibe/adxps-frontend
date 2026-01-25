@@ -70,7 +70,7 @@ export const eventBookingTableColumns = [
     enableHiding: true,
   }),
 
-  columnHelper.accessor("customer", {
+  columnHelper.accessor("customer.name", {
     header: (info) => (
       <DataTableColumnHeader
         column={info.column}
@@ -78,7 +78,35 @@ export const eventBookingTableColumns = [
       />
     ),
     cell: (info) => {
-      return <span className="truncate">{info.getValue().email}</span>;
+      return <span className="truncate">{info.getValue()}</span>;
+    },
+    enableSorting: false,
+    enableHiding: true,
+  }),
+
+  columnHelper.accessor("customer.email", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={eventBookingColumnHeaderMaps}
+      />
+    ),
+    cell: (info) => {
+      return <span className="truncate">{info.getValue()}</span>;
+    },
+    enableSorting: false,
+    enableHiding: false,
+  }),
+
+  columnHelper.accessor("customer.phone", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={eventBookingColumnHeaderMaps}
+      />
+    ),
+    cell: (info) => {
+      return <span className="truncate">{info.getValue()}</span>;
     },
     enableSorting: false,
     enableHiding: false,
@@ -139,7 +167,7 @@ export const eventBookingTableColumns = [
     ),
     cell: (info) => {
       const option = eventBookingPaymentStatuses.find(
-        (opt) => opt.value === info.getValue<string>()
+        (opt) => opt.value === info.getValue<string>(),
       );
 
       return (

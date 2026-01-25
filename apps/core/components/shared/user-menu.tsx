@@ -59,6 +59,14 @@ export function UserMenu() {
         >
           <Button className="cursor-pointer">Login</Button>
         </Link>
+        <Link
+          prefetch={false}
+          href={`${process.env.NEXT_PUBLIC_DOMAIN_AUTH}/signup`}
+        >
+          <Button variant="outline" className="cursor-pointer">
+            Sign up
+          </Button>
+        </Link>
       </div>
     );
   }
@@ -91,7 +99,7 @@ export function UserMenu() {
 
         <DropdownMenuGroup>
           {[UserRoleEnum.SUPER_ADMIN, UserRoleEnum.ADMIN].includes(
-            profile.role
+            profile.role,
           ) ? (
             <Link
               href={`${process.env.NEXT_PUBLIC_DOMAIN_ADMIN!}/dashboard`}

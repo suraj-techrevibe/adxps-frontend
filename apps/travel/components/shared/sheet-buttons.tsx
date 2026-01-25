@@ -34,7 +34,7 @@ export function SheetButtons() {
       {profile ? (
         <>
           {[UserRoleEnum.SUPER_ADMIN, UserRoleEnum.ADMIN].includes(
-            profile.role
+            profile.role,
           ) ? (
             <Link
               prefetch={false}
@@ -56,12 +56,22 @@ export function SheetButtons() {
           </Button>
         </>
       ) : (
-        <Link
-          prefetch={false}
-          href={`${process.env.NEXT_PUBLIC_DOMAIN_AUTH}/login`}
-        >
-          <Button>Login</Button>
-        </Link>
+        <>
+          <Link
+            prefetch={false}
+            href={`${process.env.NEXT_PUBLIC_DOMAIN_AUTH}/login`}
+          >
+            <Button className="cursor-pointer">Login</Button>
+          </Link>
+          <Link
+            prefetch={false}
+            href={`${process.env.NEXT_PUBLIC_DOMAIN_AUTH}/signup`}
+          >
+            <Button variant="outline" className="cursor-pointer">
+              Sign up
+            </Button>
+          </Link>
+        </>
       )}
     </>
   );

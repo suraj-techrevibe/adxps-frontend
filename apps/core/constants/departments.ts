@@ -107,6 +107,16 @@ const departments: Department[] = [
           linkedin: "https://www.linkedin.com/in/sushma-khadka-83106431a",
         },
       },
+
+      {
+        name: "Bindesh Adhikari",
+        role: "Marketing Officer",
+        avatar:
+          "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNtSXJ3TWQV3HATceW7Uf05v1CSaNu9wmoPsFg",
+        socials: {
+          linkedin: "https://www.linkedin.com/company/ad-express-services",
+        },
+      },
     ],
   },
 ];

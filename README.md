@@ -28,7 +28,7 @@ This repo includes the following packages/apps:
 - `event`: Event management and registration
 
 ### Packages
-- `@workspace/ui`: Shared React component library styled with Tailwind CSS
+- `@workspace/ui`: Shared React component library styled with Tailwind CSS (shadcn/ui)
 - `@workspace/utils`: Common utility and helper functions
 - `@workspace/types`: Shared TypeScript types and interfaces
 - `@workspace/eslint-config`: Centralized ESLint configuration for the entire monorepo
@@ -69,5 +69,6 @@ then,
 cd apps/core
 pnpm start
 ```
+
 
 

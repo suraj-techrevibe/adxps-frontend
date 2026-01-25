@@ -182,17 +182,17 @@ export function EventCreateForm() {
             start: getIsoStringByTz(
               occurence.date!,
               occurence.startTime,
-              schedule.timezone
+              schedule.timezone,
             ),
             end: getIsoStringByTz(
               occurence.date!,
               occurence.endTime,
-              schedule.timezone
+              schedule.timezone,
             ),
             entry: getIsoStringByTz(
               occurence.date!,
               occurence.entryTime,
-              schedule.timezone
+              schedule.timezone,
             ),
           })),
         },
@@ -217,7 +217,7 @@ export function EventCreateForm() {
               : 0,
         })),
         minimumAge: minimumAge ? parseInt(minimumAge) : null,
-        policy: formValues.policy ?? null,
+        policy: policy ?? null,
         isTransferable: isTransferable === "yes",
         isExternalEvent: isExternalEvent === "yes",
         redirectLink: isExternalEvent === "yes" ? redirectLink : null,
@@ -276,7 +276,7 @@ function EventBasicInfoFormCard() {
         message,
       });
     },
-    [form]
+    [form],
   );
 
   async function handleUploadCover(files: File[]) {
@@ -326,7 +326,7 @@ function EventBasicInfoFormCard() {
                     className={cn(
                       "w-full justify-between hover:bg-transparent hover:text-foreground",
                       !field.value.length &&
-                        "text-muted-foreground hover:text-muted-foreground"
+                        "text-muted-foreground hover:text-muted-foreground",
                     )}
                   >
                     {field.value.length > 0 ? (
@@ -356,7 +356,7 @@ function EventBasicInfoFormCard() {
                             onSelect={() => {
                               if (isSelected) {
                                 field.onChange(
-                                  field.value.filter((c) => c !== option.value)
+                                  field.value.filter((c) => c !== option.value),
                                 );
                               } else {
                                 field.onChange([...field.value, option.value]);
@@ -367,7 +367,7 @@ function EventBasicInfoFormCard() {
                             <CheckIcon
                               className={cn(
                                 "ml-auto",
-                                isSelected ? "opacity-100" : "opacity-0"
+                                isSelected ? "opacity-100" : "opacity-0",
                               )}
                             />
                           </CommandItem>
@@ -443,7 +443,7 @@ function EventBasicInfoFormCard() {
                       className={cn(
                         "w-full justify-between hover:bg-transparent hover:text-foreground",
                         !field.value &&
-                          "text-muted-foreground hover:text-muted-foreground"
+                          "text-muted-foreground hover:text-muted-foreground",
                       )}
                     >
                       {field.value ? (
@@ -481,7 +481,7 @@ function EventBasicInfoFormCard() {
                               <CheckIcon
                                 className={cn(
                                   "ml-auto",
-                                  isSelected ? "opacity-100" : "opacity-0"
+                                  isSelected ? "opacity-100" : "opacity-0",
                                 )}
                               />
                             </CommandItem>
@@ -591,7 +591,7 @@ function EventBasicInfoFormCard() {
                           className="size-7"
                           onClick={() =>
                             field.onChange(
-                              field.value.filter((_item, i) => i !== index)
+                              field.value.filter((_item, i) => i !== index),
                             )
                           }
                           disabled={isCoverUploading}
@@ -818,7 +818,7 @@ function EventScheduleFormCard() {
                       className={cn(
                         "w-full justify-between hover:bg-transparent hover:text-foreground",
                         !field.value &&
-                          "text-muted-foreground hover:text-muted-foreground"
+                          "text-muted-foreground hover:text-muted-foreground",
                       )}
                     >
                       {field.value ? (
@@ -853,7 +853,7 @@ function EventScheduleFormCard() {
                               <CheckIcon
                                 className={cn(
                                   "ml-auto",
-                                  isSelected ? "opacity-100" : "opacity-0"
+                                  isSelected ? "opacity-100" : "opacity-0",
                                 )}
                               />
                             </CommandItem>
@@ -920,7 +920,7 @@ function EventScheduleFormCard() {
                                   className={cn(
                                     "w-full pl-3 text-left font-normal hover:bg-background text-foreground hover:text-foreground",
                                     !field.value &&
-                                      "text-muted-foreground hover:text-muted-foreground"
+                                      "text-muted-foreground hover:text-muted-foreground",
                                   )}
                                 >
                                   {field.value ? (
@@ -1048,7 +1048,7 @@ function EventTicketsFormCard() {
       <Card
         className={cn(
           "py-4 gap-2 shadow-xs",
-          !!form.formState.errors.tickets && "border-destructive"
+          !!form.formState.errors.tickets && "border-destructive",
         )}
       >
         <CardHeader className="px-4">
@@ -1241,7 +1241,7 @@ function EventGuestsFormCard() {
       <Card
         className={cn(
           "py-4 gap-2 shadow-xs",
-          !!form.formState.errors.guests && "border-destructive"
+          !!form.formState.errors.guests && "border-destructive",
         )}
       >
         <CardHeader className="px-4">

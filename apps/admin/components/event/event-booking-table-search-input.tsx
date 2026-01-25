@@ -1,27 +1,26 @@
 "use client";
 
 import React from "react";
-import { Column } from "@tanstack/react-table";
 
 import { Input } from "@workspace/ui/components/input";
 import { useDebounce } from "@workspace/ui/hooks/use-debounce";
 
-interface EventBookingTableSearchInputProps<TData, TValue> {
+interface EventBookingTableSearchInputProps {
   text: string;
   handleChangeText: (value: string) => void;
 }
 
-export function EventBookingTableSearchInput<TData, TValue>({
+export function EventBookingTableSearchInput({
   text,
   handleChangeText,
-}: EventBookingTableSearchInputProps<TData, TValue>) {
+}: EventBookingTableSearchInputProps) {
   const [searchText, setSearchText] = React.useState(text);
 
   const debouncedSearchText = useDebounce(searchText);
 
   React.useEffect(() => {
     handleChangeText(debouncedSearchText);
-  }, [debouncedSearchText]);
+  }, [debouncedSearchText, handleChangeText]);
 
   return (
     <Input

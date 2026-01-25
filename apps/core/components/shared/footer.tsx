@@ -33,7 +33,7 @@ export function Footer() {
               154 Marsden, Parramatta, NSW
             </p>
 
-            <Link
+            {/* <Link
               href="#header"
               prefetch={false}
               className="hidden lg:block lg:justify-self-end"
@@ -41,7 +41,24 @@ export function Footer() {
               <div className="size-8 border rounded-full flex justify-center items-center">
                 <ArrowUpIcon className="size-5" />
               </div>
-            </Link>
+            </Link> */}
+
+            <div className="flex items-center gap-2 justify-self-start lg:justify-self-end">
+              {socialLinks
+                .filter((i) => i.placement.includes("footer"))
+                .map((item) => {
+                  return (
+                    <Link
+                      key={item.id}
+                      href={item.href}
+                      target="_blank"
+                      prefetch={false}
+                    >
+                      <item.icon className="size-4" />
+                    </Link>
+                  );
+                })}
+            </div>
           </div>
 
           <Separator />
@@ -63,22 +80,15 @@ export function Footer() {
               </p>
             </Link>
 
-            <div className="flex items-center gap-2 justify-self-start lg:justify-self-end">
-              {socialLinks
-                .filter((i) => i.placement.includes("footer"))
-                .map((item) => {
-                  return (
-                    <Link
-                      key={item.id}
-                      href={item.href}
-                      target="_blank"
-                      prefetch={false}
-                    >
-                      <item.icon className="size-4" />
-                    </Link>
-                  );
-                })}
-            </div>
+            <Link
+              href="/ad-coins-policy"
+              prefetch={false}
+              className="lg:justify-self-end"
+            >
+              <p className="text-sm font-semibold hover:underline">
+                AD Coins Policy
+              </p>
+            </Link>
           </div>
         </div>
 

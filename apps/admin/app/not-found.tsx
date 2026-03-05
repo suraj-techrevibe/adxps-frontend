@@ -23,6 +23,11 @@ export default function NotFoundPage() {
           Back to Website
         </Button>
       </Link>
+      <Link prefetch={false} href="/dashboard">
+        <Button variant="outline" className="cursor-pointer">
+          Back to Dashboard
+        </Button>
+      </Link>
     </section>
   );
 }

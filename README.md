@@ -1,5 +1,4 @@
 # Adxps Frontend Documentation
-# Adxps Frontend Documentation
 
 Adxps Frontend is a scalable frontend monorepo powered by Turborepo, Next.js, and Tailwind CSS. It hosts multiple domain specific applications and shared packages, enabling fast development, consistent UI, and code reuse across teams.
 
@@ -70,7 +69,6 @@ then,
 cd apps/core
 pnpm start
 ```
-
 
 
 

@@ -27,6 +27,26 @@ const userApi = apiSlice.injectEndpoints({
           : [{ type: "Users", id: "PARTIAL-LIST" }],
     }),
 
+    searchUsers: builder.query<User[], string>({
+      query: (searchTerm) => ({
+        url: `/users?search=${encodeURIComponent(searchTerm)}`,
+      }),
+      transformResponse: (response: User[]) => {
+        console.log("searchUsers response:", response);
+        return response;
+      },
+      providesTags: (response) =>
+        response
+          ? [
+              ...(response as any)?.results?.map((user:any) => ({
+                type: "Users" as const,
+                id: user.id,
+              })),
+              { type: "Users", id: "PARTIAL-LIST" },
+            ]
+          : [{ type: "Users", id: "PARTIAL-LIST" }],
+    }),
+
     getUserById: builder.query<User, string>({
       query: (id) => `/users/${id}`,
       providesTags: (response) => [
@@ -54,6 +74,8 @@ export const {
   useLazyGetProfileQuery,
   useGetUsersQuery,
   useLazyGetUsersQuery,
+  useSearchUsersQuery,
+  useLazySearchUsersQuery,
   useGetUserByIdQuery,
   useLazyGetUserByIdQuery,
   useUpdateUserRoleByIdMutation,

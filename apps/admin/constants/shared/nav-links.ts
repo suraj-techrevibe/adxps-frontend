@@ -16,6 +16,8 @@ import {
   TicketsIcon,
   TicketsPlaneIcon,
   UsersIcon,
+  Users2Icon,
+  BarChart3Icon,
 } from "lucide-react";
 
 import { UserRoleEnum } from "@workspace/types/user";
@@ -37,9 +39,26 @@ const navLinks: NavLink[] = [
     title: "Analytics",
     sublinks: [
       {
-        title: "Dasboard",
+        title: "Dashboard",
         url: "/dashboard",
         icon: LayoutGridIcon,
+        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+      }
+    ],
+  },
+  {
+    title: "Agent Management",
+    sublinks: [
+      {
+        title: "Agents",
+        url: "/analytics",
+        icon: BarChart3Icon,
+        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+      },
+      {
+        title: "Agent & User",
+        url: "/agents",
+        icon: Users2Icon,
         roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
       },
     ],

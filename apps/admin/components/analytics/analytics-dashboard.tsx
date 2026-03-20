@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Button } from "@workspace/ui/components/button";
+import { useAppSelector } from "@/hooks/use-app-selector";
 import { Skeleton } from "@workspace/ui/components/skeleton";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@workspace/ui/components/tabs";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@workspace/ui/components/card";
@@ -19,7 +20,26 @@ const AnalyticsDashboard: React.FC = () => {
   const { data: travelData, isLoading: travelLoading, error: travelError } = useGetTravelAnalyticsQuery(period);
   const { data: consultData, isLoading: consultLoading, error: consultError } = useGetConsultAnalyticsQuery(period);
   const { data: taxationData, isLoading: taxationLoading, error: taxationError } = useGetTaxationAnalyticsQuery(period);
-  
+  const { info, isLoading: isProfileLoading } = useAppSelector((state) => state.profile);
+    
+  // Access control check
+  if (info?.role !== "SUPER_ADMIN" && info?.role !== "ADMIN") {
+    return (
+      <div className="w-full min-h-dvh flex flex-col justify-center items-center gap-6 px-6">
+        <div className="text-center">
+          <h1 className="text-8xl font-bold text-foreground">403</h1>
+          <h2 className="text-lg font-normal text-muted-foreground">
+            You are not authorized to access this content.
+          </h2>
+        </div>
+
+        <Button variant="outline" className="cursor-pointer" onClick={() => window.location.href = "/"}>
+          Back to home
+        </Button>
+      </div>
+    );
+  }
+    
   const formatCurrency = (amount: number) => {
     return new Intl.NumberFormat('en-US', {
       style: 'currency',
@@ -44,7 +64,7 @@ const AnalyticsDashboard: React.FC = () => {
     }
   };
 
-  const isLoading = dashboardLoading || eventLoading || travelLoading || consultLoading || taxationLoading;
+  const isLoading = isProfileLoading || dashboardLoading || eventLoading || travelLoading || consultLoading || taxationLoading;
 
   const data = getCurrentData() as any;
 

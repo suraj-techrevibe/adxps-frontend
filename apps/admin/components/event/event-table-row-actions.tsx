@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { EllipsisIcon } from "lucide-react";
+import { EllipsisIcon, UsersIcon } from "lucide-react";
 import { Row } from "@tanstack/react-table";
 
 import {
@@ -18,6 +18,8 @@ import {
   useFeatureEventMutation,
 } from "@/store/api/event-api";
 import { EventInfo, EventStatusEnum } from "@workspace/types/event";
+import { useAppSelector } from "@/hooks/use-app-selector";
+import { UserRoleEnum } from "@workspace/types/user";
 
 interface EventTableRowActionsProps {
   row: Row<EventInfo>;
@@ -26,6 +28,7 @@ interface EventTableRowActionsProps {
 export function EventTableRowActions({ row }: EventTableRowActionsProps) {
   const [changeEventStatus] = useChangeEventStatusMutation();
   const [featureEvent] = useFeatureEventMutation();
+  const profile = useAppSelector((state) => state.profile.info);
 
   async function handleChangeEventStatus(status: EventStatusEnum) {
     try {
@@ -76,13 +79,28 @@ export function EventTableRowActions({ row }: EventTableRowActionsProps) {
           <span className="sr-only">Open menu</span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-36">
+      <DropdownMenuContent align="end" className="w-48">
         <Link href={`/events/${row.original.id}`} prefetch={false}>
           <DropdownMenuItem>View</DropdownMenuItem>
         </Link>
         <Link href={`/events/${row.original.id}/edit`} prefetch={false}>
           <DropdownMenuItem>Edit</DropdownMenuItem>
         </Link>
+
+        {/* Show Manage Users button only for super admin and module admin (not agents) */}
+        {profile && 
+         (profile.role === UserRoleEnum.SUPER_ADMIN || 
+          profile.role === UserRoleEnum.EVENT_ADMIN ||
+          profile.role === UserRoleEnum.TRAVEL_ADMIN ||
+          profile.role === UserRoleEnum.CONSULT_ADMIN ||
+          profile.role === UserRoleEnum.TAXATION_ADMIN) && (
+          <Link href={`/events/${row.original.id}/manage-users`} prefetch={false}>
+            <DropdownMenuItem>
+              <UsersIcon className="mr-2 h-4 w-4" />
+              Manage Users
+            </DropdownMenuItem>
+          </Link>
+        )}
 
         {row.original.status === EventStatusEnum.PUBLISHED ? (
           <>

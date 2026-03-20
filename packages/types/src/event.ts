@@ -61,6 +61,12 @@ export enum EventStatusEnum {
   ARCHIVED = "ARCHIVED",
 }
 
+export type EventManagementUser = {
+  userId: string;
+  role: "organizer" | "planner" | "coordinator" | "manager";
+  assignedAt: string;
+};
+
 export type EventInfo = {
   id: string;
   slug: string;
@@ -84,6 +90,7 @@ export type EventInfo = {
   hightlightText: string | null;
   isFeatured: boolean;
   status: EventStatusEnum;
+  managementUsers: EventManagementUser[];
   createdAt: string;
   updatedAt: string;
 };

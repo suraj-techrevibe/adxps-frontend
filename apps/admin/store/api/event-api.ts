@@ -6,6 +6,7 @@ import {
   EventCreatePayload,
   EventFeaturePayload,
   EventInfo,
+  EventManagementUser,
   EventTicketChangeStatusPayload,
   EventTicketVerifyPayload,
   EventUpdatePayload,
@@ -172,6 +173,44 @@ const eventApi = apiSlice.injectEndpoints({
         { type: "EventBookings", id: "PARTIAL-LIST" },
       ],
     }),
+
+    // Event User Management
+    getEventManagementUsers: builder.query<EventManagementUser[], string>({
+      query: (eventId) => `/events/${eventId}/management-users`,
+      providesTags: (response) =>
+        response
+          ? [
+              ...response.map(({ userId }) => ({
+                type: "EventManagementUsers" as const,
+                id: userId,
+              })),
+              { type: "EventManagementUsers", id: "PARTIAL-LIST" },
+            ]
+          : [{ type: "EventManagementUsers", id: "PARTIAL-LIST" }],
+    }),
+
+    assignUserToEvent: builder.mutation<
+      EventManagementUser,
+      { eventId: string; userId: string; role: string }
+    >({
+      query: ({ eventId, ...body }) => ({
+        url: `/events/${eventId}/management-users`,
+        method: "POST",
+        body,
+      }),
+      invalidatesTags: [{ type: "EventManagementUsers", id: "PARTIAL-LIST" }],
+    }),
+
+    removeUserFromEvent: builder.mutation<
+      void,
+      { eventId: string; userId: string }
+    >({
+      query: ({ eventId, userId }) => ({
+        url: `/events/${eventId}/management-users/${userId}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: [{ type: "EventManagementUsers", id: "PARTIAL-LIST" }],
+    }),
   }),
 });
 
@@ -192,4 +231,7 @@ export const {
   useChangeEventBookingPaymentByIdMutation,
   useChangeEventTicketStatusByIdMutation,
   useVerifyEventTicketByIdMutation,
+  useGetEventManagementUsersQuery,
+  useAssignUserToEventMutation,
+  useRemoveUserFromEventMutation,
 } = eventApi;

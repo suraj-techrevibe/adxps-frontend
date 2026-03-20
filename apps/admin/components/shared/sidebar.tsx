@@ -54,6 +54,16 @@ export function Sidebar({
 
       <SidebarContent>
         {navLinks.map((item) => {
+          // Check if user has access to any sublinks in this group
+          const hasAccessToAnySublink = item.sublinks.some(
+            (subitem) => profile?.role && subitem.roles.includes(profile.role)
+          );
+
+          // Only render the group if user has access to at least one sublink
+          if (!hasAccessToAnySublink) {
+            return null;
+          }
+
           return (
             <SidebarGroup key={item.title} className="py-0">
               <SidebarGroupLabel>{item.title}</SidebarGroupLabel>

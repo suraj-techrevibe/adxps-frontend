@@ -59,7 +59,14 @@ export default function RootLayout({
           >
             <ProfileProvider>
               <AccessControlLayout
-                allowedRoles={[UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN]}
+                allowedRoles={[
+                  UserRoleEnum.ADMIN,
+                  UserRoleEnum.SUPER_ADMIN,
+                  UserRoleEnum.EVENT_ADMIN,
+                  UserRoleEnum.TRAVEL_ADMIN,
+                  UserRoleEnum.CONSULT_ADMIN,
+                  UserRoleEnum.TAXATION_ADMIN
+                ]}
               >
                 {children}
               </AccessControlLayout>

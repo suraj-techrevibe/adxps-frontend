@@ -1,5 +1,6 @@
-import { useGetAgentsByAdminQuery, useUpdateAgentStatusMutation } from "@/store/api/agent-api";
 import { useState } from "react";
+import { useGetManagedUsersByAgentQuery } from "@/store/api/user-api";
+import { useGetAgentsByAdminQuery, useUpdateAgentStatusMutation } from "@/store/api/agent-api";
 
 interface AgentListProps {
   moduleId?: string;
@@ -14,6 +15,18 @@ export function AgentList({ moduleId }: AgentListProps) {
     skip: false // Always fetch, even when moduleId changes
   });
   const agents = data?.data?.agents || [];
+
+  // Fetch managed user counts for each agent
+  const agentUserCounts = agents.reduce((acc: Record<string, any>, agent: any) => {
+    acc[agent.id] = useGetManagedUsersByAgentQuery({
+      agentId: agent.id,
+      page: 1,
+      limit: 1
+    }, {
+      skip: !agent.id
+    });
+    return acc;
+  }, {});
 
   const [updateAgentStatus] = useUpdateAgentStatusMutation();
   const [showAlert, setShowAlert] = useState(false);
@@ -112,6 +125,9 @@ export function AgentList({ moduleId }: AgentListProps) {
                   Module
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
+                  Managed Users
+                </th>
+                <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                   Status
                 </th>
                 <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
@@ -133,6 +149,11 @@ export function AgentList({ moduleId }: AgentListProps) {
                   <td className="px-6 py-4 whitespace-nowrap">
                     <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
                       {getModuleDisplayName(agent.moduleId)}
+                    </span>
+                  </td>
+                  <td className="px-6 py-4 whitespace-nowrap">
+                    <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-purple-100 text-purple-800">
+                      {agentUserCounts[agent.id]?.data?.total || 0} users
                     </span>
                   </td>
                   <td className="px-6 py-4 whitespace-nowrap">

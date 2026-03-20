@@ -44,6 +44,13 @@ export function LoginForm() {
 
       if ([UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN].includes(user.role)) {
         window.location.href = `${process.env.NEXT_PUBLIC_DOMAIN_ADMIN!}/dashboard`;
+      } else if ([
+        UserRoleEnum.EVENT_AGENT,
+        UserRoleEnum.TRAVEL_AGENT,
+        UserRoleEnum.CONSULT_AGENT,
+        UserRoleEnum.TAXATION_AGENT
+      ].includes(user.role)) {
+        window.location.href = `${process.env.NEXT_PUBLIC_DOMAIN_ADMIN!}/dashboard`;
       } else {
         window.location.href = process.env.NEXT_PUBLIC_DOMAIN_CORE!;
       }

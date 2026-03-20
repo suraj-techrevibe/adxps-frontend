@@ -13,6 +13,7 @@ export interface UserFields {
 }
 
 export const agentApi = apiSlice.injectEndpoints({
+  overrideExisting: true,
   endpoints: (builder) => ({
     // Agent Management - Optimized with field selection
     getAgentsByAdmin: builder.query({

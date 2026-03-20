@@ -1,11 +1,15 @@
-enum UserRoleEnum {
+export enum UserRoleEnum {
   USER = "USER",
   ADMIN = "ADMIN",
   SUPER_ADMIN = "SUPER_ADMIN",
-  AGENT_EVENTS = "AGENT_EVENTS",
-  AGENT_TRAVEL = "AGENT_TRAVEL",
-  AGENT_CONSULT = "AGENT_CONSULT",
-  AGENT_TAXATION = "AGENT_TAXATION",
+  EVENT_ADMIN = "EVENT_ADMIN",
+  TRAVEL_ADMIN = "TRAVEL_ADMIN",
+  CONSULT_ADMIN = "CONSULT_ADMIN",
+  TAXATION_ADMIN = "TAXATION_ADMIN",
+  EVENT_AGENT = "EVENT_AGENT",
+  TRAVEL_AGENT = "TRAVEL_AGENT",
+  CONSULT_AGENT = "CONSULT_AGENT",
+  TAXATION_AGENT = "TAXATION_AGENT",
 }
 
 enum AgentStatusEnum {
@@ -82,7 +86,6 @@ type UserUpdatePayload = {
 };
 
 export { 
-  UserRoleEnum, 
   AgentStatusEnum,
   type User, 
   type Agent,

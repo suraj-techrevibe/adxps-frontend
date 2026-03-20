@@ -22,6 +22,21 @@ import {
 
 import { UserRoleEnum } from "@workspace/types/user";
 
+// Force all enum values to be included in bundle to prevent tree-shaking
+const ALL_USER_ROLES = [
+  UserRoleEnum.USER,
+  UserRoleEnum.ADMIN,
+  UserRoleEnum.SUPER_ADMIN,
+  UserRoleEnum.EVENT_ADMIN,
+  UserRoleEnum.TRAVEL_ADMIN,
+  UserRoleEnum.CONSULT_ADMIN,
+  UserRoleEnum.TAXATION_ADMIN,
+  UserRoleEnum.EVENT_AGENT,
+  UserRoleEnum.TRAVEL_AGENT,
+  UserRoleEnum.CONSULT_AGENT,
+  UserRoleEnum.TAXATION_AGENT,
+];
+
 type NavSublink = {
   title: string;
   url: string;
@@ -42,7 +57,10 @@ const navLinks: NavLink[] = [
         title: "Dashboard",
         url: "/dashboard",
         icon: LayoutGridIcon,
-        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+        roles: [
+          UserRoleEnum.ADMIN,
+          UserRoleEnum.SUPER_ADMIN,
+        ],
       }
     ],
   },
@@ -70,13 +88,21 @@ const navLinks: NavLink[] = [
         title: "File Tax",
         url: "/tax-filings",
         icon: FileEditIcon,
-        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+        roles: [
+          UserRoleEnum.ADMIN,
+          UserRoleEnum.SUPER_ADMIN,
+          UserRoleEnum.TAXATION_ADMIN,
+        ],
       },
       {
         title: "Expert Booking",
         url: "/tax-expert-bookings",
         icon: BookUserIcon,
-        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+        roles: [
+          UserRoleEnum.ADMIN,
+          UserRoleEnum.SUPER_ADMIN,
+          UserRoleEnum.TAXATION_ADMIN,
+        ],
       },
     ],
   },
@@ -87,19 +113,31 @@ const navLinks: NavLink[] = [
         title: "Hot Deal",
         url: "/travel-flight-deals",
         icon: PlaneIcon,
-        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+        roles: [
+          UserRoleEnum.ADMIN,
+          UserRoleEnum.SUPER_ADMIN,
+          UserRoleEnum.TRAVEL_ADMIN,
+        ],
       },
       {
         title: "Flight Booking",
         url: "/travel-flight-bookings",
         icon: TicketsPlaneIcon,
-        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+        roles: [
+          UserRoleEnum.ADMIN,
+          UserRoleEnum.SUPER_ADMIN,
+          UserRoleEnum.TRAVEL_ADMIN,
+        ],
       },
       {
         title: "Package Booking",
         url: "/travel-package-bookings",
         icon: FileBoxIcon,
-        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+        roles: [
+          UserRoleEnum.ADMIN,
+          UserRoleEnum.SUPER_ADMIN,
+          UserRoleEnum.TRAVEL_ADMIN,
+        ],
       },
     ],
   },
@@ -110,13 +148,21 @@ const navLinks: NavLink[] = [
         title: "Appointment Booking",
         url: "/consult-appointment-bookings",
         icon: BookHeadphonesIcon,
-        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+        roles: [
+          UserRoleEnum.ADMIN,
+          UserRoleEnum.SUPER_ADMIN,
+          UserRoleEnum.CONSULT_ADMIN,
+        ],
       },
       {
         title: "Instructor Booking",
         url: "/consult-instructor-bookings",
         icon: BookMarkedIcon,
-        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+        roles: [
+          UserRoleEnum.ADMIN,
+          UserRoleEnum.SUPER_ADMIN,
+          UserRoleEnum.CONSULT_ADMIN,
+        ],
       },
     ],
   },
@@ -127,13 +173,21 @@ const navLinks: NavLink[] = [
         title: "Event",
         url: "/events",
         icon: CalendarCogIcon,
-        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+        roles: [
+          UserRoleEnum.ADMIN,
+          UserRoleEnum.SUPER_ADMIN,
+          UserRoleEnum.EVENT_ADMIN,
+        ],
       },
       {
         title: "Event Booking",
         url: "/event-bookings",
         icon: TicketsIcon,
-        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+        roles: [
+          UserRoleEnum.ADMIN,
+          UserRoleEnum.SUPER_ADMIN,
+          UserRoleEnum.EVENT_ADMIN,
+        ],
       },
     ],
   },

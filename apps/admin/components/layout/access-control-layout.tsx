@@ -29,6 +29,10 @@ export function AccessControlLayout({
     );
   }
 
+  console.log("allowedRoles", allowedRoles);
+  console.log("profile", profile);
+  console.log("UserRoleEnum", UserRoleEnum);
+
   if (!profile) {
     return (
       <section className="w-full min-h-dvh flex flex-col justify-center items-center gap-6 px-6">
@@ -58,9 +62,9 @@ export function AccessControlLayout({
           </h2>
         </div>
 
-        <Link href="/">
+        <Link href="/dashboard">
           <Button variant="outline" className="cursor-pointer">
-            Back to home
+            Back to Dashboard
           </Button>
         </Link>
       </section>

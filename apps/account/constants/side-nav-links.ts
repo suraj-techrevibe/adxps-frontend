@@ -1,8 +1,8 @@
-import { CoinsIcon, ReceiptIcon, UserCircleIcon } from "lucide-react";
+import { CoinsIcon, ReceiptIcon, UserCircleIcon, MapPinIcon, BellIcon, UsersIcon, HelpCircleIcon } from "lucide-react";
 
 const sideNavLinks = [
   {
-    title: "Profile",
+    title: "Account Details",
     url: "/profile",
     icon: UserCircleIcon,
   },
@@ -12,9 +12,29 @@ const sideNavLinks = [
     icon: CoinsIcon,
   },
   {
-    title: "Vouchers",
+    title: "My Address",
+    url: "/my-address",
+    icon: MapPinIcon,
+  },
+  {
+    title: "Notification Setting",
+    url: "/notifications",
+    icon: BellIcon,
+  },
+  {
+    title: "Refer Friends",
+    url: "/refer-friends",
+    icon: UsersIcon,
+  },
+  {
+    title: "My Vouchers",
     url: "/vouchers",
     icon: ReceiptIcon,
+  },
+  {
+    title: "Help Center",
+    url: "/help-center",
+    icon: HelpCircleIcon,
   },
 ];
 

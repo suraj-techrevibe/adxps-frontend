@@ -1,9 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronRightIcon, LogOutIcon } from "lucide-react";
+import { LogOutIcon } from "lucide-react";
 
 import {
   Avatar,
@@ -19,6 +19,7 @@ import { useAppSelector } from "@/hooks/use-app-selector";
 import { getInitials } from "@workspace/utils/get-initials";
 import { useLogoutUserMutation } from "@/store/api/auth-api";
 import { setProfileInfo } from "@/store/slices/profile-slice";
+import { Logout } from "@/components/modals/Logout";
 
 export function SideNav() {
   const pathname = usePathname();
@@ -27,6 +28,7 @@ export function SideNav() {
   const profile = useAppSelector((state) => state.profile.info);
 
   const [logoutUser] = useLogoutUserMutation();
+  const [showLogoutModal, setShowLogoutModal] = useState(false);
 
   async function handleLogout() {
     try {
@@ -39,66 +41,92 @@ export function SideNav() {
     }
   }
 
+  function handleLogoutConfirm() {
+    handleLogout();
+    setShowLogoutModal(false);
+  }
+
+  function handleLogoutCancel() {
+    setShowLogoutModal(false);
+  }
+
   return (
     <aside
       className={cn(
-        "md:px-4 md:py-4 md:border md:rounded-xl md:shadow-sm space-y-4  md:min-w-68 w-full md:w-auto h-min",
-        pathname === "/" ? "block" : "hidden md:block"
+        "flex flex-col py-6 px-3 min-w-52 h-full",
+        pathname === "/" ? "block" : "hidden md:flex"
       )}
     >
+      {/* ── User info ── */}
       {profile && (
-        <div className="flex gap-2">
-          <Avatar className="border shadow-xs size-9">
+        <div className="flex items-center gap-3 px-2 mb-8">
+          <Avatar className="size-10 rounded-full border-2 border-amber-400 shrink-0">
             <AvatarImage
               src={profile.avatar}
               alt="avatar"
-              className="rounded-md"
+              className="rounded-full object-cover"
             />
-            <AvatarFallback className="text-sm font-medium rounded-lg">
+            <AvatarFallback className="rounded-full bg-amber-400 text-white text-sm font-semibold">
               {getInitials(profile.name)}
             </AvatarFallback>
           </Avatar>
-
-          <div>
-            <p className="text-sm font-semibold">{profile.name}</p>
-            <p className="text-xs text-muted-foreground">{profile.email}</p>
+          <div className="flex flex-col space-y-2">
+            <p className="text-sm font-semibold text-gray-800 truncate">
+              {profile.name}
+            </p>
+            <p className="text-[0.625rem] text-gray-500">
+              {profile.email}
+            </p>
           </div>
         </div>
       )}
 
-      <ul>
+
+      {/* ── Nav links ── */}
+      <ul className="flex flex-col gap-0.5 flex-1">
         {sideNavLinks.map((item) => {
+          const active = pathname.startsWith(item.url);
           return (
-            <li key={item.title} className="w-full">
+            <li key={item.title}>
               <Link
                 href={item.url}
                 prefetch={false}
                 className={cn(
-                  "flex gap-2.5 items-center justify-between px-2 py-2 hover:text-primary",
-                  pathname.startsWith(item.url)
-                    ? "text-primary"
-                    : "text-foreground"
+                  "flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm transition-colors",
+                  active
+                    ? "text-amber-500 font-semibold"
+                    : "text-gray-400 hover:text-gray-600 hover:bg-amber-50"
                 )}
               >
-                <div className="flex gap-2.5 items-center">
-                  <item.icon className="size-5" />
-                  <span className="text-sm font-medium">{item.title}</span>
-                </div>
-
-                <ChevronRightIcon className="size-4 block md:hidden" />
+                <item.icon
+                  className={cn(
+                    "size-4 shrink-0",
+                    active ? "text-amber-400" : "text-gray-400"
+                  )}
+                  strokeWidth={1.7}
+                />
+                {item.title}
               </Link>
             </li>
           );
         })}
-
-        <li
-          className="flex gap-2.5 items-center p-2 hover:text-primary cursor-pointer"
-          onClick={handleLogout}
-        >
-          <LogOutIcon className="size-5" />
-          <span className="text-sm font-medium">Logout</span>
-        </li>
       </ul>
+
+      {/* ── Logout ── */}
+      <button
+        onClick={() => setShowLogoutModal(true)}
+        className="flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm text-gray-400 hover:text-gray-600 hover:bg-amber-50 transition-colors mt-2 w-full"
+      >
+        <LogOutIcon className="size-4 shrink-0" strokeWidth={1.7} />
+        Logout
+      </button>
+
+      {/* ── Logout Modal ── */}
+      <Logout
+        open={showLogoutModal}
+        onConfirm={handleLogoutConfirm}
+        onBack={handleLogoutCancel}
+      />
     </aside>
   );
 }

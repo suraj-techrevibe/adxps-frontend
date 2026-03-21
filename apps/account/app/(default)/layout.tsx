@@ -1,3 +1,4 @@
+import { SiteFooter } from "@/components/profile/footer";
 import { Header } from "@/components/shared/header";
 import { MainBreadcrumb } from "@/components/shared/main-breadcrumb";
 import { SideNav } from "@/components/shared/side-nav";
@@ -17,6 +18,7 @@ export default function DefaultLayout({
           {children}
         </div>
       </main>
+      <SiteFooter />
     </>
   );
 }

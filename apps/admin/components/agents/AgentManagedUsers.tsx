@@ -7,12 +7,11 @@ interface AgentManagedUsersProps {
 
 export function AgentManagedUsers({ agentId }: AgentManagedUsersProps) {
   const [page, setPage] = useState(1);
-  const [limit, setLimit] = useState(10);
   
   const { data, isLoading, error } = useGetManagedUsersByAgentQuery({
     agentId,
     page,
-    limit
+    limit: 10
   });
  
   const users = data?.results || [];

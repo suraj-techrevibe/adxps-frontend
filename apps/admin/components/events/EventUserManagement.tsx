@@ -1,19 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { toast } from "@workspace/ui/components/sonner";
-
-import { Button } from "@workspace/ui/components/button";
-import { Input } from "@workspace/ui/components/input";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
-} from "@workspace/ui/components/select";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow,
-} from "@workspace/ui/components/table";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger,
-} from "@workspace/ui/components/dialog";
-import { useGetEventManagementUsersQuery, useAssignUserToEventMutation, useRemoveUserFromEventMutation } from "@/store/api/event-api";
-import { useGetUsersQuery } from "@/store/api/user-api";
 import { User } from "@workspace/types/user";
+import { Input } from "@workspace/ui/components/input";
+import { useGetUsersQuery } from "@/store/api/user-api";
+import { toast } from "@workspace/ui/components/sonner";
+import { Button } from "@workspace/ui/components/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@workspace/ui/components/select";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@workspace/ui/components/table";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@workspace/ui/components/dialog";
+import { useGetEventManagementUsersQuery, useAssignUserToEventMutation, useRemoveUserFromEventMutation } from "@/store/api/event-api";
 
 interface EventUserManagementProps {
   eventId: string;
@@ -64,7 +60,7 @@ export function EventUserManagement({ eventId }: EventUserManagementProps) {
       setSelectedUserId("");
       setSelectedRole("");
       refetchManagementUsers();
-    } catch (error) {
+    } catch {
       toast.error("Failed to assign user");
     }
   };
@@ -77,7 +73,7 @@ export function EventUserManagement({ eventId }: EventUserManagementProps) {
       });
       toast.success("User removed successfully");
       refetchManagementUsers();
-    } catch (error) {
+    } catch {
       toast.error("Failed to remove user");
     }
   };

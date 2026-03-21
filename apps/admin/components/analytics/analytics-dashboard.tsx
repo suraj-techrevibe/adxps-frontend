@@ -65,6 +65,7 @@ const AnalyticsDashboard: React.FC = () => {
   };
 
   const isLoading = isProfileLoading || dashboardLoading || eventLoading || travelLoading || consultLoading || taxationLoading;
+  const error = dashboardError || eventError || travelError || consultError || taxationError;
 
   const data = getCurrentData() as any;
 
@@ -275,7 +276,12 @@ const AnalyticsDashboard: React.FC = () => {
           </Button>
         </div>
       </div>
-
+      {error && (
+        <div className="bg-destructive text-destructive-foreground p-4 rounded-md">
+          <p className="font-medium">Error occurred while fetching analytics data.</p>
+          <p className="text-sm">{error as string}</p>
+        </div>
+      )}
       <Tabs value={activeTab} onValueChange={setActiveTab}>
         <TabsList className="grid w-full grid-cols-5">
           <TabsTrigger value="dashboard">Dashboard</TabsTrigger>

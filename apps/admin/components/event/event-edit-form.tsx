@@ -169,7 +169,6 @@ export function EventEditForm() {
         tickets,
         minimumAge,
         isTransferable,
-        policy,
         isExternalEvent,
         redirectLink,
         ...others

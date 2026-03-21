@@ -5,14 +5,13 @@ import { useGetManagedUsersByAgentQuery } from "@/store/api/user-api";
 export function AgentDashboard() {
   const { data, isLoading: profileLoading } = useGetProfileQuery();
   const [page, setPage] = useState(1);
-  const [limit, setLimit] = useState(10);
 
   const profile = data as any || null;
   
   const { data: managedUsers, isLoading: usersLoading, error: usersError } = useGetManagedUsersByAgentQuery({
     agentId: profile?.id || "",
     page,
-    limit
+    limit: 10
   }, {
     skip: !profile || !profile.role.startsWith("AGENT_")
   });

@@ -17,11 +17,6 @@ interface AgentFormProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   onSuccess?: () => void;
-}
-
-type CreateAgentResponse = {
-  message: string;
-  data: any;
 };
 
 export function AgentForm({ open, onOpenChange, onSuccess }: AgentFormProps) {

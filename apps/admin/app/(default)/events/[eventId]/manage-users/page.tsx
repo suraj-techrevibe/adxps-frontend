@@ -10,12 +10,14 @@ export const metadata: Metadata = {
 };
 
 interface Props {
-  params: {
+  params: Promise<{
     eventId: string;
-  };
+  }>;
 }
 
-export default function EventManageUsersPageWrapper({ params }: Props) {
+export default async function EventManageUsersPageWrapper({ params }: Props) {
+  const { eventId } = await params;
+
   return (
     <AccessControlLayout allowedRoles={[
       UserRoleEnum.SUPER_ADMIN,
@@ -24,7 +26,7 @@ export default function EventManageUsersPageWrapper({ params }: Props) {
       UserRoleEnum.CONSULT_ADMIN,
       UserRoleEnum.TAXATION_ADMIN
     ]}>
-      <EventManageUsersPage eventId={params.eventId} />
+      <EventManageUsersPage eventId={eventId} />
     </AccessControlLayout>
   );
 }

@@ -9,7 +9,7 @@ export function CategorySection() {
   return (
     <section
       id="categories"
-      className="px-6 py-12 border-b border-border flex flex-col gap-6 md:gap-12 items-center"
+      className="py-12 max-w-[80rem] mx-auto border-b border-border flex flex-col gap-6 md:gap-12 items-center"
     >
       <div className="text-center w-full max-w-2xl space-y-4">
         <div className="space-y-1">

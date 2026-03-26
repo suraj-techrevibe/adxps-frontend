@@ -1,77 +1,36 @@
-type FooterLinkItem = {
-  title: string;
-  href: string;
-};
+import { Facebook, Instagram, Github, MessageCircle } from "lucide-react";
 
-type FooterLink = {
-  title: string;
-  target: string;
-  items: FooterLinkItem[];
-};
-
-const footerLinks: FooterLink[] = [
+export const footerLinks = [
   {
-    title: "Link",
+    title: "Useful Links",
     target: "_self",
     items: [
-      {
-        href: "/#home",
-        title: "Home",
-      },
-      {
-        href: "/#featured-events",
-        title: "Featured",
-      },
-      {
-        href: "/#categories",
-        title: "Categories",
-      },
-      {
-        href: "/#faqs",
-        title: "Faqs",
-      },
+      { title: "Home", href: "/" },
+      { title: "Featured", href: "/featured" },
+      { title: "Categories", href: "/categories" },
+      { title: "FAQs", href: "/#faqs" },
     ],
   },
   {
     title: "Company",
     target: "_self",
     items: [
-      // {
-      //   href: "/cookie-policy",
-      //   title: "Cookie Policy",
-      // },
-      {
-        href: "/privacy-policy",
-        title: "Privacy Policy",
-      },
-      {
-        href: "/terms-of-service",
-        title: "Terms of Service",
-      },
-    ],
-  },
-  {
-    title: "Social",
-    target: "_blank",
-    items: [
-      {
-        href: "https://www.facebook.com/profile.php?id=61574715519195",
-        title: "Facebook",
-      },
-      {
-        href: "https://www.instagram.com/adxps_services",
-        title: "Instagram",
-      },
-      {
-        href: "https://www.tiktok.com/@adxps_services",
-        title: "Tiktok",
-      },
-      {
-        href: "https://wa.me/61451618045",
-        title: "Whatsapp",
-      },
+      { title: "Privacy Policy", href: "/privacy-policy" },
+      { title: "Terms of Service", href: "/terms-of-service" },
     ],
   },
 ];
 
-export { footerLinks };
+export const footerContact = {
+  address: "Level 1, 154 Marsden street, Parramatta 2150 NSW",
+  email: "consult@adxps.com.au",
+  phone1: { label: "(02) 9059 8258", href: "+61290598258" },
+  phone2: { label: "+61 451 618 045", href: "+61451618045" },
+};
+
+export const footerSocials = [
+  { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61574715519195", icon: Facebook },
+  { label: "Message", href: "https://m.me", icon: MessageCircle },
+  { label: "GitHub", href: "https://github.com", icon: Github },
+  { label: "Instagram", href: "https://www.instagram.com/adxps_services", icon: Instagram },
+];

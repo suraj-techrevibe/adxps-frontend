@@ -2,8 +2,8 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { AlignRightIcon } from "lucide-react";
 import React, { useEffect, useState } from "react";
+import { AlignRightIcon, ChevronDownIcon } from "lucide-react";
 
 import {
   Sheet,
@@ -14,9 +14,16 @@ import {
   SheetTrigger,
 } from "@workspace/ui/components/sheet";
 import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "@workspace/ui/components/collapsible";
+import {
   NavigationMenu,
+  NavigationMenuContent,
   NavigationMenuItem,
   NavigationMenuList,
+  NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@workspace/ui/components/navigation-menu";
 import { UserMenu } from "@/components/shared/user-menu";
@@ -61,17 +68,44 @@ export function Header() {
       <Link prefetch={false} href="/" className="flex-1">
         <Image
           unoptimized={true}
-          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNn0OGrydWE5botg386TuMpDnq4RSdw0xzfXZN"
+          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNhcQ68Cp3B2OFvNa4VC7UEWMchizoJmIApluR"
           alt="logo"
           width={100}
           height={100}
-          className="w-auto h-12"
+          className="w-auto h-10"
         />
       </Link>
 
-      <NavigationMenu className="hidden lg:flex">
+      <NavigationMenu viewport={false} className="hidden lg:flex">
         <NavigationMenuList>
           {navLinks.map((item) => {
+            if (item.subItems) {
+              return (
+                <NavigationMenuItem key={item.title}>
+                  <Link prefetch={false} href={item.href}>
+                    <NavigationMenuTrigger>{item.title}</NavigationMenuTrigger>
+                  </Link>
+                  <NavigationMenuContent>
+                    <ul className="grid w-[240px] gap-2">
+                      {item.subItems.map((subItem) => (
+                        <li key={subItem.title}>
+                          <Link
+                            prefetch={false}
+                            href={subItem.href}
+                            className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
+                          >
+                            <div className="text-sm font-medium leading-none">
+                              {subItem.title}
+                            </div>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </NavigationMenuContent>
+                </NavigationMenuItem>
+              );
+            }
+
             return (
               <NavigationMenuItem key={item.title}>
                 <Link
@@ -87,7 +121,7 @@ export function Header() {
         </NavigationMenuList>
       </NavigationMenu>
 
-      <div className="flex justify-end items-center gap-2 flex-1">
+      <div className="flex items-center gap-2 flex-1 justify-end">
         <DomainNavigationPopover domainNavItems={domainNavItems} />
 
         <UserMenu />
@@ -98,9 +132,9 @@ export function Header() {
           </SheetTrigger>
           <SheetContent>
             <SheetHeader className="sr-only">
-              <SheetTitle>AD Event</SheetTitle>
+              <SheetTitle>AD Events</SheetTitle>
               <SheetDescription>
-                We Crunch Numbers, So You Don’t Have To
+                Your Premier Event Planning Destination
               </SheetDescription>
             </SheetHeader>
 
@@ -109,6 +143,45 @@ export function Header() {
                 <NavigationMenu className="max-h-max">
                   <NavigationMenuList className="flex-col gap-4">
                     {navLinks.map((item) => {
+                      if (item.subItems) {
+                        return (
+                          <Collapsible
+                            key={item.title}
+                            className="flex flex-col gap-4"
+                          >
+                            <CollapsibleTrigger asChild>
+                              <div className="flex gap-2 items-center justify-center w-full px-5 py-2">
+                                <p className="font-medium">{item.title}</p>
+                                <ChevronDownIcon className="h-4 w-4" />
+                              </div>
+                            </CollapsibleTrigger>
+                            <CollapsibleContent>
+                              <ul className="flex flex-col gap-4 items-center">
+                                {item.subItems.map((subItem) => (
+                                  <li key={subItem.title}>
+                                    <Link
+                                      prefetch={false}
+                                      href={subItem.href}
+                                      target={
+                                        subItem.href.includes("https://")
+                                          ? "_blank"
+                                          : "_self"
+                                      }
+                                      className={cn(
+                                        navigationMenuTriggerStyle(),
+                                        "text-base h-10 px-5"
+                                      )}
+                                    >
+                                      {subItem.title}
+                                    </Link>
+                                  </li>
+                                ))}
+                              </ul>
+                            </CollapsibleContent>
+                          </Collapsible>
+                        );
+                      }
+
                       return (
                         <NavigationMenuItem key={item.title}>
                           <Link

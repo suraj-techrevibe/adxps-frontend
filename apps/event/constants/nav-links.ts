@@ -1,25 +1,31 @@
-type NavLinkItem = {
-  href: string;
+export type SubItem = {
   title: string;
+  href: string;
 };
 
-const navLinks: NavLinkItem[] = [
-  {
-    href: "/#home",
-    title: "Home",
-  },
-  {
-    href: "/#featured-events",
-    title: "Featured",
-  },
-  {
-    href: "/#categories",
-    title: "Categories",
-  },
-  {
-    href: "/#faqs",
-    title: "Faqs",
-  },
-];
+export type NavItem = {
+  title: string;
+  href: string;
+  subItems?: SubItem[];
+};
 
-export { navLinks };
+export const navLinks: NavItem[] = [
+  { title: "HOME", href: "/#home" },
+
+  {
+    title: "PLAN EVENTS",
+    href: "/#plan-events"
+  },
+
+  {
+    title: "EVENTS", href: "/#events",
+    subItems: [
+      { title: "WEDDING", href: "/#wedding" },
+      { title: "BIRTHDAY", href: "/#birthday" },
+      { title: "CORPORATE – SMALL SCALE", href: "/#small" },
+      { title: "CORPORATE – LARGE SCALE", href: "/#large" },
+    ],
+  },
+  { title: "CONTACT US", href: "/#contact-us" },
+  { title: "FAQ", href: "/#faqs" },
+];

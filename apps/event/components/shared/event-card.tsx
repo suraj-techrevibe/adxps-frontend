@@ -1,7 +1,8 @@
 import React from "react";
 import Link from "next/link";
 import { formatInTimeZone } from "date-fns-tz";
-import { CalendarIcon, MapPinIcon } from "lucide-react";
+import { differenceInCalendarDays } from "date-fns";
+import { CalendarIcon, Clock, ArrowRight } from "lucide-react";
 
 import {
   Card,
@@ -14,22 +15,80 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@workspace/ui/components/avatar";
-import { Badge } from "@workspace/ui/components/badge";
 
 import { EventInfo } from "@workspace/types/event";
 import { getInitials } from "@workspace/utils/get-initials";
-import { getTzAbbreviation } from "@workspace/utils/get-tz-abbrevation";
-import { getCurrencySymbol } from "@workspace/utils/get-currency-symbol";
 
-type EventCardProps = {
-  eventInfo: EventInfo;
-};
+// ── Status type ────────────────────────────────────────────────────────────
+export type EventStatus = "upcoming" | "ongoing" | "ended";
 
-export function EventCard({ eventInfo }: EventCardProps) {
+export function deriveEventStatus(eventInfo: EventInfo): EventStatus {
+  const now = new Date();
+
+  const start = eventInfo.schedule.occurrences[0]?.start
+    ? new Date(eventInfo.schedule.occurrences[0].start)
+    : null;
+
+  const lastOccurrence =
+    eventInfo.schedule.occurrences[eventInfo.schedule.occurrences.length - 1];
+  const end = lastOccurrence?.end ? new Date(lastOccurrence.end) : null;
+
+  if (!start) return "ended";
+  if (now < start) return "upcoming";
+  if (end && now > end) return "ended";
+  return "ongoing";
+}
+
+// ── Shared prop type ───────────────────────────────────────────────────────
+type CardProps = { eventInfo: EventInfo };
+
+// ── Sub-components ─────────────────────────────────────────────────────────
+
+function DaysNotifier({ start }: { start: Date }) {
+  const days = differenceInCalendarDays(start, new Date());
+  const label =
+    days === 0 ? "Today!" : days === 1 ? "Tomorrow!" : `In ${days} days`;
+  const color =
+    days <= 1 ? "bg-red-500" : days <= 7 ? "bg-[#f5a623]" : "bg-[#1e2a6e]";
+
+  return (
+    <span
+      className={`flex items-center gap-1 rounded-full px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white shadow ${color}`}
+    >
+      <Clock className="size-2.5 shrink-0" />
+      {label}
+    </span>
+  );
+}
+
+function LivePulse() {
+  return (
+    <span className="flex items-center gap-1.5 rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white shadow">
+      <span className="relative flex size-1.5">
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />
+        <span className="relative inline-flex size-1.5 rounded-full bg-white" />
+      </span>
+      Live
+    </span>
+  );
+}
+
+// ── UpcomingEventCard ──────────────────────────────────────────────────────
+export function UpcomingEventCard({ eventInfo }: CardProps) {
+  const tz = eventInfo.schedule.timezone;
+  const firstOccurrence = eventInfo.schedule.occurrences[0];
+  const firstStart = firstOccurrence?.start ? new Date(firstOccurrence.start) : null;
+  const firstEnd = firstOccurrence?.end ? new Date(firstOccurrence.end) : null;
+  const minPrice =
+    eventInfo.tickets.length > 0
+      ? Math.min(...eventInfo.tickets.map((t) => t.price))
+      : 0;
+
   return (
     <Link prefetch={false} href={`/events/${eventInfo.slug}`}>
-      <Card className="pt-0 gap-4 w-full h-full">
-        <Avatar className="w-full h-auto rounded-none rounded-t-xl aspect-video relative">
+      <Card className="pt-0 gap-0 w-full h-full flex flex-col transition-all duration-300 hover:shadow-md overflow-hidden bg-transparent border-[#f5a623]/40 hover:border-[#f5a623] text-white">
+        {/* Cover image */}
+        <Avatar className="w-full h-auto rounded-none aspect-video relative">
           <AvatarImage
             src={eventInfo.cover}
             alt="cover"
@@ -38,69 +97,152 @@ export function EventCard({ eventInfo }: EventCardProps) {
           <AvatarFallback className="rounded-none text-3xl font-bold bg-accent">
             {getInitials(eventInfo.title)}
           </AvatarFallback>
-
-          {eventInfo.hightlightText && eventInfo.hightlightText.length > 0 && (
-            <div className="absolute top-4 left-4 flex gap-2 items-center flex-wrap">
-              <Badge className="rounded-full bg-purple-500 dark:bg-purple-600">
-                {eventInfo.hightlightText}
-              </Badge>
+          {firstStart && (
+            <div className="absolute top-2 right-2">
+              <DaysNotifier start={firstStart} />
             </div>
           )}
-
-          <div className="absolute bottom-4 right-4 flex gap-2 items-center flex-wrap">
-            {eventInfo.categories.map((category) => {
-              return (
-                <Badge key={category} className="rounded-full">
-                  {category}
-                </Badge>
-              );
-            })}
-          </div>
         </Avatar>
 
-        <CardHeader>
-          <CardTitle className="line-clamp-2">{eventInfo.title}</CardTitle>
+        {/* Body */}
+        <CardHeader className="px-3 pt-3 pb-1 gap-2">
+          <CardTitle className="text-sm font-semibold line-clamp-2 leading-snug text-white">
+            {eventInfo.title}
+          </CardTitle>
 
-          <div className="flex items-center gap-1">
-            <CalendarIcon className="size-3.5 text-muted-foreground" />
-            <p className="text-sm text-muted-foreground">
-              {formatInTimeZone(
-                eventInfo.schedule.occurrences[0]?.start ?? new Date(),
-                eventInfo.schedule.timezone,
-                "EEE, dd MMM yyyy, hh:mm aa"
+          {firstStart && (
+            <>
+              <div className="flex items-center justify-between text-xs text-white/80">
+                <span className="font-semibold">
+                  {eventInfo.isFree ? "Free" : `${eventInfo.currency ?? ""}-${minPrice}$`}
+                </span>
+                <div className="flex items-center gap-1">
+                  <CalendarIcon className="size-3 shrink-0" />
+                  <span>{formatInTimeZone(firstStart, tz, "dd MMM yyyy")}</span>
+                </div>
+              </div>
+
+              {firstEnd && (
+                <div className="flex items-center justify-between text-xs text-white/60">
+                  <span>Day-{formatInTimeZone(firstStart, tz, "EEEE")}</span>
+                  <div className="flex items-center gap-1">
+                    <Clock className="size-3 shrink-0" />
+                    <span>
+                      {formatInTimeZone(firstStart, tz, "hh:mm aa")}
+                      {"-"}
+                      {formatInTimeZone(firstEnd, tz, "hh:mm aa")}
+                    </span>
+                  </div>
+                </div>
               )}
-              &nbsp;({getTzAbbreviation(eventInfo.schedule.timezone)})
-            </p>
-          </div>
-
-          <div className="flex items-center gap-1">
-            <MapPinIcon className="size-3.5 text-muted-foreground" />
-            <p className="text-sm text-muted-foreground">
-              {eventInfo.venue.name}
-            </p>
-          </div>
+            </>
+          )}
         </CardHeader>
 
-        <CardFooter className="flex gap-2 justify-between items-center">
-          <h3 className="text-2xl font-extrabold">
-            {eventInfo.isFree ? (
-              "Free"
-            ) : (
-              <>
-                {eventInfo.currency
-                  ? getCurrencySymbol(eventInfo.currency)
-                  : ""}
-                {eventInfo.tickets.length > 0
-                  ? Math.min(...eventInfo.tickets.map((ticket) => ticket.price))
-                  : 0}
-                <span className="text-sm text-muted-foreground font-normal ml-1">
-                  onwards
-                </span>
-              </>
-            )}
-          </h3>
+        {/* Footer */}
+        <CardFooter className="px-3 pb-3 pt-2 mt-auto flex justify-center">
+          <span className="flex items-center gap-1 text-xs font-medium text-[#f5a623]">
+            Explore More <ArrowRight className="size-3" />
+          </span>
         </CardFooter>
       </Card>
     </Link>
   );
+}
+
+// ── OngoingEventCard ───────────────────────────────────────────────────────
+export function OngoingEventCard({ eventInfo }: CardProps) {
+  return (
+    <Link prefetch={false} href={`/events/${eventInfo.slug}`}>
+      <Card className="pt-0 gap-0 w-full h-full flex flex-col transition-all duration-300 hover:shadow-md overflow-hidden bg-transparent border-[#f5a623]/40 hover:border-[#f5a623] text-white">
+        {/* Cover image */}
+        <Avatar className="w-full h-auto rounded-none aspect-video relative">
+          <AvatarImage
+            src={eventInfo.cover}
+            alt="cover"
+            className="object-cover object-center"
+          />
+          <AvatarFallback className="rounded-none text-3xl font-bold bg-accent">
+            {getInitials(eventInfo.title)}
+          </AvatarFallback>
+          <div className="absolute top-2 right-2">
+            <LivePulse />
+          </div>
+        </Avatar>
+
+        {/* Body */}
+        <CardHeader className="px-3 pt-3 pb-1 gap-2">
+          <CardTitle className="text-sm font-semibold line-clamp-2 leading-snug text-white">
+            {eventInfo.title}
+          </CardTitle>
+        </CardHeader>
+
+        {/* Footer */}
+        <CardFooter className="px-3 pb-3 pt-2 mt-auto flex justify-center">
+          <span className="flex items-center gap-1 text-xs font-medium text-[#f5a623]">
+            Explore More <ArrowRight className="size-3" />
+          </span>
+        </CardFooter>
+      </Card>
+    </Link>
+  );
+}
+
+// ── EndedEventCard ─────────────────────────────────────────────────────────
+export function EndedEventCard({ eventInfo }: CardProps) {
+  const tz = eventInfo.schedule.timezone;
+  const firstStart = eventInfo.schedule.occurrences[0]?.start
+    ? new Date(eventInfo.schedule.occurrences[0].start)
+    : null;
+
+  return (
+    <Link prefetch={false} href={`/events/${eventInfo.slug}`}>
+      <Card className="pt-0 gap-0 w-full h-full flex flex-col transition-all duration-300 hover:shadow-lg overflow-hidden bg-[#fdf8f0] border border-[#f5a623]/30 hover:border-[#f5a623] rounded-2xl group">
+
+        {/* Cover image — rounded top corners only via overflow-hidden on Card */}
+        <Avatar className="w-full h-auto rounded-none aspect-[4/3] relative">
+          <AvatarImage
+            src={eventInfo.cover}
+            alt="cover"
+            className="object-cover object-center grayscale brightness-75 group-hover:brightness-90 transition-all duration-300"
+          />
+          <AvatarFallback className="rounded-none text-3xl text-black font-bold bg-accent">
+            {getInitials(eventInfo.title)}
+          </AvatarFallback>
+        </Avatar>
+
+        {/* Title */}
+        <CardHeader className="px-3 pt-3 pb-0 gap-0">
+          <CardTitle className="text-sm font-semibold line-clamp-2 leading-snug text-foreground">
+            {eventInfo.title}
+          </CardTitle>
+        </CardHeader>
+
+        {/* Footer: date left, Watch Recap right */}
+        <CardFooter className="px-3 pb-3 pt-2 mt-auto flex items-center justify-between gap-2">
+          {firstStart && (
+            <div className="flex items-center gap-1 text-xs text-muted-foreground">
+              <CalendarIcon className="size-3 shrink-0" />
+              <span>{formatInTimeZone(firstStart, tz, "dd/MM/yyyy")}</span>
+            </div>
+          )}
+          <span className="flex items-center gap-1 text-xs font-medium text-[#f5a623] ml-auto whitespace-nowrap">
+            Watch Recap <ArrowRight className="size-3" />
+          </span>
+        </CardFooter>
+
+      </Card>
+    </Link>
+  );
+}
+
+// ── EventCard — smart dispatcher ───────────────────────────────────────────
+type EventCardProps = { eventInfo: EventInfo; status?: EventStatus };
+
+export function EventCard({ eventInfo, status: statusProp }: EventCardProps) {
+  const status = statusProp ?? deriveEventStatus(eventInfo);
+
+  if (status === "upcoming") return <UpcomingEventCard eventInfo={eventInfo} />;
+  if (status === "ongoing") return <OngoingEventCard eventInfo={eventInfo} />;
+  return <EndedEventCard eventInfo={eventInfo} />;
 }

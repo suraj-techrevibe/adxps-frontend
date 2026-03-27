@@ -1,8 +1,9 @@
 import React from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { formatInTimeZone } from "date-fns-tz";
 import { differenceInCalendarDays } from "date-fns";
-import { CalendarIcon, Clock, ArrowRight } from "lucide-react";
+import { CalendarIcon, Clock, ArrowRight, StarIcon, TicketIcon } from "lucide-react";
 
 import {
   Card,
@@ -18,6 +19,7 @@ import {
 
 import { EventInfo } from "@workspace/types/event";
 import { getInitials } from "@workspace/utils/get-initials";
+import { getCurrencySymbol } from "@workspace/utils/get-currency-symbol";
 
 // ── Status type ────────────────────────────────────────────────────────────
 export type EventStatus = "upcoming" | "ongoing" | "ended";
@@ -88,11 +90,11 @@ export function UpcomingEventCard({ eventInfo }: CardProps) {
     <Link prefetch={false} href={`/events/${eventInfo.slug}`}>
       <Card className="pt-0 gap-0 w-full h-full flex flex-col transition-all duration-300 hover:shadow-md overflow-hidden bg-transparent border-[#f5a623]/40 hover:border-[#f5a623] text-white">
         {/* Cover image */}
-        <Avatar className="w-full h-auto rounded-none aspect-video relative">
+        <Avatar className="w-full h-auto rounded-none aspect-auto relative">
           <AvatarImage
             src={eventInfo.cover}
             alt="cover"
-            className="object-cover object-center"
+            className="object-cover object-center p-3"
           />
           <AvatarFallback className="rounded-none text-3xl font-bold bg-accent">
             {getInitials(eventInfo.title)}
@@ -160,7 +162,7 @@ export function OngoingEventCard({ eventInfo }: CardProps) {
           <AvatarImage
             src={eventInfo.cover}
             alt="cover"
-            className="object-cover object-center"
+            className="object-cover object-center p-3"
           />
           <AvatarFallback className="rounded-none text-3xl font-bold bg-accent">
             {getInitials(eventInfo.title)}
@@ -200,13 +202,13 @@ export function EndedEventCard({ eventInfo }: CardProps) {
       <Card className="pt-0 gap-0 w-full h-full flex flex-col transition-all duration-300 hover:shadow-lg overflow-hidden bg-[#fdf8f0] border border-[#f5a623]/30 hover:border-[#f5a623] rounded-2xl group">
 
         {/* Cover image — rounded top corners only via overflow-hidden on Card */}
-        <Avatar className="w-full h-auto rounded-none aspect-[4/3] relative">
+        <Avatar className="w-full h-auto rounded-none relative">
           <AvatarImage
             src={eventInfo.cover}
             alt="cover"
-            className="object-cover object-center grayscale brightness-75 group-hover:brightness-90 transition-all duration-300"
+            className="object-cover object-center p-3 grayscale brightness-75 group-hover:brightness-90 transition-all duration-300"
           />
-          <AvatarFallback className="rounded-none text-3xl text-black font-bold bg-accent">
+          <AvatarFallback className="rounded-m text-3xl text-black font-bold bg-accent">
             {getInitials(eventInfo.title)}
           </AvatarFallback>
         </Avatar>
@@ -236,12 +238,109 @@ export function EndedEventCard({ eventInfo }: CardProps) {
   );
 }
 
+// ── RelatedEventCard ───────────────────────────────────────────────────────
+export function RelatedEventCard({ eventInfo }: CardProps) {
+  const tz = eventInfo.schedule.timezone;
+  const first = eventInfo.schedule.occurrences[0];
+  const last = eventInfo.schedule.occurrences[eventInfo.schedule.occurrences.length - 1];
+  const startDate = first?.start ? new Date(first.start) : null;
+  const endDate = last?.end ? new Date(last.end) : null;
+  const minPrice =
+    eventInfo.tickets.length > 0
+      ? Math.min(...eventInfo.tickets.map((t) => t.price))
+      : 0;
+  const isSameDay =
+    startDate && endDate
+      ? formatInTimeZone(startDate, tz, "dd") === formatInTimeZone(endDate, tz, "dd")
+      : true;
+
+  return (
+    <Link prefetch={false} href={`/events/${eventInfo.slug}`}>
+      <div className="rounded-xl overflow-hidden border border-border bg-card hover:shadow-md transition-shadow duration-200 h-full flex flex-col">
+        {/* Image */}
+        <div className="relative w-full aspect-[16/9] bg-zinc-200 dark:bg-zinc-800 shrink-0">
+          <Image
+            unoptimized
+            src={eventInfo.cover}
+            alt={eventInfo.title}
+            fill
+            className="object-cover"
+          />
+          <button
+            onClick={(e) => e.preventDefault()}
+            className="absolute top-2 right-2 size-7 rounded-full bg-white/80 dark:bg-black/50 flex items-center justify-center hover:bg-white transition-colors"
+          >
+            <StarIcon className="size-3.5 text-zinc-600 dark:text-zinc-300" />
+          </button>
+          {eventInfo.categories.length > 0 && (
+            <span className="absolute bottom-0 left-0 bg-yellow-400 text-yellow-900 text-[11px] font-bold px-3 py-1">
+              {eventInfo.categories[0]}
+            </span>
+          )}
+        </div>
+
+        {/* Body */}
+        <div className="flex gap-3 p-3 flex-1">
+          {/* Date column */}
+          {startDate ? (
+            <div className="flex flex-col items-center justify-start min-w-[44px] pt-0.5">
+              <span className="text-[11px] font-bold uppercase text-primary leading-none">
+                {formatInTimeZone(startDate, tz, "MMM")}
+              </span>
+              <span className="text-xl font-extrabold leading-tight text-foreground">
+                {formatInTimeZone(startDate, tz, "d")}
+                {!isSameDay && endDate && (
+                  <>
+                    <span className="text-sm font-bold">-</span>
+                    {formatInTimeZone(endDate, tz, "d")}
+                  </>
+                )}
+              </span>
+            </div>
+          ) : (
+            <div className="min-w-[44px]" />
+          )}
+
+          {/* Info column */}
+          <div className="flex flex-col gap-1 min-w-0 flex-1">
+            <p className="font-bold text-sm leading-snug line-clamp-2 text-foreground">
+              {eventInfo.title}
+            </p>
+            <p className="text-xs text-muted-foreground truncate">
+              {eventInfo.organizer.name}
+            </p>
+            {startDate && endDate && (
+              <p className="text-xs text-muted-foreground">
+                {formatInTimeZone(startDate, tz, "h:mm a")}
+                {" – "}
+                {formatInTimeZone(endDate, tz, "h:mm a")}
+              </p>
+            )}
+            <div className="flex items-center gap-1 mt-auto pt-1">
+              <TicketIcon className="size-3 text-primary shrink-0" />
+              {eventInfo.isFree ? (
+                <span className="text-xs font-semibold text-primary">FREE</span>
+              ) : (
+                <span className="text-xs font-semibold text-foreground">
+                  {eventInfo.currency ? getCurrencySymbol(eventInfo.currency) : ""}
+                  {minPrice.toLocaleString()}
+                </span>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
 // ── EventCard — smart dispatcher ───────────────────────────────────────────
-type EventCardProps = { eventInfo: EventInfo; status?: EventStatus };
+type EventCardProps = { eventInfo: EventInfo; status?: EventStatus; variant?: "related" };
 
-export function EventCard({ eventInfo, status: statusProp }: EventCardProps) {
+export function EventCard({ eventInfo, status: statusProp, variant }: EventCardProps) {
+  if (variant === "related") return <RelatedEventCard eventInfo={eventInfo} />;
+
   const status = statusProp ?? deriveEventStatus(eventInfo);
-
   if (status === "upcoming") return <UpcomingEventCard eventInfo={eventInfo} />;
   if (status === "ongoing") return <OngoingEventCard eventInfo={eventInfo} />;
   return <EndedEventCard eventInfo={eventInfo} />;

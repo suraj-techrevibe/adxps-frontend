@@ -91,6 +91,7 @@ export type EventInfo = {
   isFeatured: boolean;
   status: EventStatusEnum;
   managementUsers: EventManagementUser[];
+  relatedEvents?: EventInfo[];
   createdAt: string;
   updatedAt: string;
 };

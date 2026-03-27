@@ -1,4 +1,4 @@
-import { Facebook, Instagram, Github, MessageCircle } from "lucide-react";
+import { Facebook, Instagram, Github, MessageCircle, Youtube, Music } from "lucide-react";
 
 export const footerLinks = [
   {
@@ -23,14 +23,13 @@ export const footerLinks = [
 
 export const footerContact = {
   address: "Level 1, 154 Marsden street, Parramatta 2150 NSW",
-  email: "consult@adxps.com.au",
+  email: "event@adxps.com.au",
   phone1: { label: "(02) 9059 8258", href: "+61290598258" },
-  phone2: { label: "+61 451 618 045", href: "+61451618045" },
 };
 
 export const footerSocials = [
   { label: "Facebook", href: "https://www.facebook.com/profile.php?id=61574715519195", icon: Facebook },
-  { label: "Message", href: "https://m.me", icon: MessageCircle },
-  { label: "GitHub", href: "https://github.com", icon: Github },
   { label: "Instagram", href: "https://www.instagram.com/adxps_services", icon: Instagram },
+  { label: "Youtube", href: "https://www.youtube.com/channel/UCXXXXXXX", icon: Youtube },
+  { label: "TikTok", href: "https://www.tiktok.com/@adxps_services", icon: Music },
 ];

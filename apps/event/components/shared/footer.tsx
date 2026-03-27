@@ -13,7 +13,7 @@ export function Footer() {
     <footer className="w-full">
       {/* ── Main content area ── */}
       <div className="bg-white px-6 pt-12 pb-0">
-        <div className="max-w-[80rem] mx-auto flex flex-col items-center gap-4">
+        <div className="max-w-[80rem] mx-auto flex flex-col items-center gap-4"> 
 
           {/* Logo */}
           <Link prefetch={false} href="/">
@@ -82,12 +82,6 @@ export function Footer() {
                     <Link prefetch={false} href={`tel:${footerContact.phone1.href}`}>
                       <p className="text-sm text-muted-foreground hover:text-foreground transition-colors">
                         {footerContact.phone1.label}
-                      </p>
-                    </Link>
-                    <p className="text-sm text-muted-foreground">/</p>
-                    <Link prefetch={false} href={`tel:${footerContact.phone2.href}`}>
-                      <p className="text-sm text-muted-foreground hover:text-foreground transition-colors">
-                        {footerContact.phone2.label}
                       </p>
                     </Link>
                   </div>

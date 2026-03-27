@@ -2,6 +2,7 @@
 
 import {
   AlertCircleIcon,
+  AlertTriangleIcon,
   Loader2Icon,
   MinusIcon,
   PlusIcon,
@@ -28,7 +29,7 @@ import {
 import { Badge } from "@workspace/ui/components/badge";
 import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
-import { Alert, AlertDescription } from "@workspace/ui/components/alert";
+import { Alert, AlertDescription, AlertTitle } from "@workspace/ui/components/alert";
 import { FreeEventReserveFormDialog } from "@/components/event-detail/free-event-reserve-form-dialog";
 
 import { cn } from "@workspace/ui/lib/utils";
@@ -40,6 +41,53 @@ import { roundOffFractionalNumber } from "@workspace/utils/round-off-fractional-
 type EventTicketActionCardProps = {
   eventInfo: EventInfo;
 };
+
+type TicketUrgency =
+  | { type: "critical"; remaining: number }
+  | { type: "warning"; remaining: number }
+  | null;
+
+function getTicketUrgency(ticket: EventInfo["tickets"][number]): TicketUrgency {
+  const remaining = ticket.total - ticket.sold;
+  if (remaining <= 10) return { type: "critical", remaining };
+  if (remaining / ticket.total <= 0.2) return { type: "warning", remaining };
+  return null;
+}
+
+function TicketUrgencyAlerts({ tickets }: { tickets: EventInfo["tickets"] }) {
+  const urgent = tickets
+    .map((t) => ({ ticket: t, urgency: getTicketUrgency(t) }))
+    .filter((x) => x.urgency !== null);
+
+  if (urgent.length === 0) return null;
+
+  return (
+    <div className="flex flex-col gap-2">
+      {urgent.map(({ ticket, urgency }) =>
+        urgency!.type === "critical" ? (
+          <Alert key={ticket.variant} variant="destructive">
+            <AlertTriangleIcon className="size-4" />
+            <AlertTitle>Only {urgency!.remaining} left for {ticket.variant}!</AlertTitle>
+            <AlertDescription>Book now before they&apos;re gone.</AlertDescription>
+          </Alert>
+        ) : (
+          <Alert
+            key={ticket.variant}
+            className="border-amber-400 bg-amber-50 text-amber-900 dark:bg-amber-950 dark:text-amber-200"
+          >
+            <TicketIcon className="size-4 text-amber-500" />
+            <AlertTitle className="text-amber-800 dark:text-amber-300">
+              {ticket.variant} tickets are selling fast!
+            </AlertTitle>
+            <AlertDescription className="text-amber-700 dark:text-amber-400">
+              Only {urgency!.remaining} remaining — hurry!
+            </AlertDescription>
+          </Alert>
+        )
+      )}
+    </div>
+  );
+}
 
 export function EventTicketActionCard({
   eventInfo,
@@ -152,6 +200,7 @@ export function EventTicketActionCard({
 
         <CardContent>
           <div className="space-y-4">
+            <TicketUrgencyAlerts tickets={eventInfo.tickets} />
             {eventInfo.tickets.map((ticket, index) => {
               const remainingTickets = ticket.total - ticket.sold;
 
@@ -357,6 +406,7 @@ export function EventTicketActionCard({
           </DrawerHeader>
 
           <div className="space-y-4 px-4">
+            <TicketUrgencyAlerts tickets={eventInfo.tickets} />
             {eventInfo.tickets.map((ticket, index) => {
               const remainingTickets = ticket.total - ticket.sold;
 

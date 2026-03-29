@@ -25,6 +25,19 @@ type UserLoyaltyPoints = {
   total: number;
 };
 
+type UserAddress = {
+  id: string;
+  label: 'home' | 'work' | 'other';
+  name: string;
+  phone: string;
+  line1: string;
+  line2: string;
+  city: string;
+  state: string;
+  zip: string;
+  isDefault: boolean;
+};
+
 type User = {
   id: string;
   name: string;
@@ -34,6 +47,7 @@ type User = {
   avatar: string;
   isEmailVerified: boolean;
   isPhoneVerified: boolean;
+  addresses: UserAddress[];
   loyaltyPoints: UserLoyaltyPoints;
   createdAt: Date;
   updatedAt: Date;
@@ -156,4 +170,47 @@ export interface AgentStats {
   activeUsers: number;
   pendingUsers: number;
   moduleDistribution: Record<string, number>;
+}
+
+// Avatar Management Request Types
+export interface UploadAvatarRequest {
+  avatar: File;
+}
+
+export interface DeleteAvatarRequest {
+  userId: string;
+}
+
+// Address Management Request Types
+export interface AddAddressRequest {
+  label: 'home' | 'work' | 'other';
+  name: string;
+  phone: string;
+  line1: string;
+  line2?: string;
+  city: string;
+  state: string;
+  zip: string;
+  isDefault?: boolean;
+}
+
+export interface UpdateAddressRequest {
+  addressId: string;
+  label?: 'home' | 'work' | 'other';
+  name?: string;
+  phone?: string;
+  line1?: string;
+  line2?: string;
+  city?: string;
+  state?: string;
+  zip?: string;
+  isDefault?: boolean;
+}
+
+export interface DeleteAddressRequest {
+  addressId: string;
+}
+
+export interface SetDefaultAddressRequest {
+  addressId: string;
 }

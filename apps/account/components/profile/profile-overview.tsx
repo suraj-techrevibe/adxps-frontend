@@ -1,10 +1,14 @@
 "use client";
 
+import Image from "next/image";
 import { format } from "date-fns";
 import React, { useState } from "react";
-import { useAppSelector } from "@/hooks/use-app-selector";
+import { toast } from "@workspace/ui/components/sonner";
 import { Pencil, Eye, EyeOff, Trash2 } from "lucide-react";
+import { Spinner } from "@workspace/ui/components/spinner";
 import { DeleteAccount } from "@/components/modals/DeleteAccount";
+import { PhoneInput } from "@workspace/ui/components/phone-input";
+import { useGetProfileQuery, useUpdateProfileMutation, useUploadAvatarMutation, useDeleteAvatarMutation, useChangePasswordMutation } from "@/store/api/user-api";
 
 function EditableField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   const [editing, setEditing] = useState(false);
@@ -35,10 +39,38 @@ function EditableField({ label, value, onChange }: { label: string; value: strin
   );
 }
 
+function EditablePhoneField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
+  const [editing, setEditing] = useState(false);
+
+  return (
+    <div className="flex items-center justify-between px-4 py-3 rounded-2xl border border-gray-100 shadow-sm">
+      <div className="flex-1 min-w-0 pr-3">
+        <p className="text-[11px] font-semibold text-gray-800 mb-0.5">{label}</p>
+        {editing ? (
+          <PhoneInput
+            value={value}
+            onChange={onChange}
+            placeholder="Enter phone number"
+            defaultCountry="AU"
+            className="w-full text-sm text-gray-500 bg-transparent outline-none"
+          />
+        ) : (
+          <p className="text-sm text-gray-400 truncate">{value || "-"}</p>
+        )}
+      </div>
+      <button
+        onClick={() => setEditing((p) => !p)}
+        className="flex items-center gap-1 text-amber-400 text-xs font-semibold shrink-0 hover:opacity-75 transition-opacity"
+      >
+        <Pencil size={13} strokeWidth={2} />
+        {editing ? "Done" : "Edit"}
+      </button>
+    </div>
+  );
+}
 
 function PasswordInput({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
   const [show, setShow] = useState(false);
-
 
   return (
     <div>
@@ -73,11 +105,20 @@ function strengthMeta(pw: string) {
 }
 
 export function ProfileOverview() {
-  const profile = useAppSelector((state) => state.profile.info);
+  const { data: profile, isLoading: isProfileLoading } = useGetProfileQuery();
   const [name, setName] = useState(profile?.name ?? "Alicii Virgo");
   const [phone, setPhone] = useState(profile?.phone ?? "9000000000000000");
   const [email, setEmail] = useState(profile?.email ?? "Account@gmail.com");
   const [photo, setPhoto] = useState<string | null>(profile?.avatar ?? null);
+  const [isUploading, setIsUploading] = useState(false);
+
+  React.useEffect(() => {
+    if (profile?.avatar) {
+      setPhoto(profile.avatar);
+    } else if (profile && !profile.avatar) {
+      setPhoto(null);
+    }
+  }, [profile?.avatar]);
 
   const [currentPw, setCurrentPw] = useState("");
   const [newPw, setNewPw] = useState("");
@@ -85,6 +126,86 @@ export function ProfileOverview() {
   const [showDeleteModal, setShowDeleteModal] = useState(false);
 
   const strength = strengthMeta(newPw);
+
+  const [updateProfile, { isLoading: isUpdatingProfile }] = useUpdateProfileMutation();
+  const [uploadAvatar, { isLoading: isUploadingAvatar }] = useUploadAvatarMutation();
+  const [deleteAvatar, { isLoading: isDeletingAvatar }] = useDeleteAvatarMutation();
+  const [changePassword, { isLoading: isChangingPassword }] = useChangePasswordMutation();
+
+  const handleUploadAvatar = async (file: File) => {
+    setIsUploading(true);
+    try {
+      const formData = new FormData();
+      formData.append('avatar', file);
+      const result = await uploadAvatar(formData).unwrap();
+      if (result.avatar) {
+        setPhoto(result.avatar);
+        toast.success("Avatar uploaded successfully");
+      }
+    } catch (error: any) {
+      console.error("Failed to upload avatar:", error);
+      toast.error(error?.data?.message || "Failed to upload avatar");
+      setPhoto(URL.createObjectURL(file));
+    } finally {
+      setIsUploading(false);
+    }
+  };
+
+  const handleDeleteAvatar = async () => {
+    if (photo && photo.startsWith('blob:')) {
+      setPhoto(null);
+      toast.info("Avatar removed");
+      return;
+    }
+
+    try {
+      await deleteAvatar().unwrap();
+      setPhoto(null);
+      toast.success("Avatar deleted successfully");
+    } catch (error: any) {
+      console.error("Failed to delete avatar:", error);
+      toast.error(error?.data?.message || "Failed to delete avatar");
+    }
+  };
+
+  const handleSubmitProfile = async () => {
+    try {
+      await updateProfile({
+        name,
+        email,
+        phone
+      }).unwrap();
+      toast.success("Profile updated successfully");
+    } catch (error: any) {
+      console.error("Failed to update profile:", error);
+      toast.error(error?.data?.message || "Failed to update profile");
+    }
+  };
+
+  const handleSubmitPassword = async () => {
+    if (!currentPw || !newPw) {
+      toast.error("Please fill in both current and new password");
+      return;
+    }
+
+    if (newPw.length < 8) {
+      toast.error("New password must be at least 8 characters long");
+      return;
+    }
+
+    try {
+      await changePassword({
+        currentPassword: currentPw,
+        newPassword: newPw
+      }).unwrap();
+      toast.success("Password changed successfully");
+      setCurrentPw("");
+      setNewPw("");
+    } catch (error: any) {
+      console.error("Failed to change password:", error);
+      toast.error(error?.data?.message || "Failed to change password");
+    }
+  };
 
   return (
     <section className="w-full flex flex-col gap-10">
@@ -95,7 +216,7 @@ export function ProfileOverview() {
         <div className="relative inline-block group">
           {photo && (
             <button
-              onClick={() => setPhoto(null)}
+              onClick={() => handleDeleteAvatar()}
               className="absolute -top-1 -right-1 w-6 h-6 bg-red-500 hover:bg-red-600 rounded-full flex items-center justify-center shadow-lg transition-all duration-200 transform hover:scale-110 z-10"
             >
               <Trash2 size={12} strokeWidth={2} className="text-white" />
@@ -106,7 +227,7 @@ export function ProfileOverview() {
             className="inline-flex flex-col items-center justify-center w-[90px] h-[90px] rounded-2xl border-2 border-dashed border-gray-300 cursor-pointer mb-6 overflow-hidden hover:border-amber-300 transition-colors"
           >
             {photo ? (
-              <img src={photo} alt="Profile" className="w-full h-full object-cover" />
+              <Image src={photo} alt="Profile" width={90} height={90} className="w-full h-full object-cover" />
             ) : (
               <div className="flex flex-col items-center gap-1.5 px-2">
                 <svg width="26" height="26" fill="none" viewBox="0 0 24 24">
@@ -121,22 +242,32 @@ export function ProfileOverview() {
               </div>
             )}
           </label>
+
+          {/* Upload/Delete spinner overlay */}
+          {(isUploading || isUploadingAvatar || isDeletingAvatar) && (
+            <div className="absolute inset-0 w-[90px] h-[90px] rounded-2xl bg-black bg-opacity-50 flex items-center justify-center z-20">
+              <Spinner className="size-5 text-white" />
+            </div>
+          )}
         </div>
         <input
           id="photo-upload"
           type="file"
           accept="image/*"
           className="hidden"
-          onChange={(e) => {
+          onChange={async (e) => {
             const file = e.target.files?.[0];
-            if (file) setPhoto(URL.createObjectURL(file));
+            if (file) {
+              // Upload the avatar to the backend using handler function
+              await handleUploadAvatar(file);
+            }
           }}
         />
 
         {/* Editable fields */}
         <div className="flex flex-col gap-3 mb-6">
           <EditableField label="Full Name" value={name} onChange={setName} />
-          <EditableField label="Mobile Number" value={phone} onChange={setPhone} />
+          <EditablePhoneField label="Mobile Number" value={phone} onChange={setPhone} />
           <EditableField label="Email Address" value={email} onChange={setEmail} />
           {profile?.createdAt && (
             <div className="flex items-center px-4 py-3 rounded-2xl border border-gray-100 shadow-sm">
@@ -147,8 +278,12 @@ export function ProfileOverview() {
             </div>
           )}
         </div>
-        <button className="bg-amber-400 hover:bg-amber-500 active:bg-amber-600 text-white text-sm font-semibold px-7 py-2.5 rounded-xl transition-colors">
-          Save Changes
+        <button
+          onClick={() => handleSubmitProfile()}
+          disabled={isUpdatingProfile}
+          className="bg-amber-400 hover:bg-amber-500 active:bg-amber-600 text-white text-sm font-semibold px-7 py-2.5 rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+        >
+          {isUpdatingProfile ? <Spinner className="size-4" /> : "Save Changes"}
         </button>
       </div>
       <div>
@@ -197,6 +332,17 @@ export function ProfileOverview() {
           </div>
         </div>
 
+        {/* Password change button */}
+        <div className="flex justify-end mb-6">
+          <button
+            onClick={() => handleSubmitPassword()}
+            disabled={isChangingPassword}
+            className="bg-amber-400 hover:bg-amber-500 active:bg-amber-600 text-white text-sm font-semibold px-7 py-2.5 rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {isChangingPassword ? <Spinner className="size-4" /> : "Change Password"}
+          </button>
+        </div>
+
         {/* Delete / Save row */}
         <div className="flex items-center justify-between pt-2">
           <button
@@ -206,8 +352,12 @@ export function ProfileOverview() {
             <Trash2 size={16} strokeWidth={1.7} />
             Delete Account
           </button>
-          <button className="bg-amber-400 hover:bg-amber-500 active:bg-amber-600 text-white text-sm font-semibold px-7 py-2.5 rounded-xl transition-colors">
-            Save Profile
+          <button
+            onClick={() => handleSubmitProfile()}
+            disabled={isUpdatingProfile}
+            className="bg-amber-400 hover:bg-amber-500 active:bg-amber-600 text-white text-sm font-semibold px-7 py-2.5 rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {isUpdatingProfile ? <Spinner className="size-4" /> : "Save Profile"}
           </button>
         </div>
 

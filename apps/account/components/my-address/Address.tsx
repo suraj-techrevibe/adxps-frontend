@@ -2,6 +2,9 @@
 
 import React, { useState } from "react";
 import { MapPin, Plus, Pencil, Trash2, Home, Briefcase, X, Check } from "lucide-react";
+import { useAppSelector } from "@/hooks/use-app-selector";
+import { useAddAddressMutation, useUpdateAddressMutation, useDeleteAddressMutation, useSetDefaultAddressMutation } from "@/store/api/user-api";
+import { PhoneInput } from "@workspace/ui/components/phone-input";
 
 type AddressType = "home" | "work" | "other";
 
@@ -78,6 +81,28 @@ function Field({ label, value, onChange, placeholder, required }: {
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
                 placeholder={placeholder}
+                className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 placeholder-gray-300 outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100 transition"
+            />
+        </div>
+    );
+}
+
+function PhoneField({ label, value, onChange, required }: {
+    label: string;
+    value: string;
+    onChange: (v: string) => void;
+    required?: boolean;
+}) {
+    return (
+        <div>
+            <label className="block text-[11px] font-semibold text-gray-700 mb-1.5 uppercase tracking-wide">
+                {label} {required && <span className="text-amber-400">*</span>}
+            </label>
+            <PhoneInput
+                value={value}
+                onChange={onChange}
+                placeholder="Enter phone number"
+                defaultCountry="AU"
                 className="w-full border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 placeholder-gray-300 outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100 transition"
             />
         </div>
@@ -186,7 +211,7 @@ function AddressForm({ initial, onSave, onCancel }: {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <Field label="Full Name" value={form.name} onChange={set("name")} placeholder="Alicii Virgo" required />
-                <Field label="Phone" value={form.phone} onChange={set("phone")} placeholder="9000000000" required />
+                <PhoneField label="Phone" value={form.phone} onChange={set("phone")} required />
                 <Field label="Address Line 1" value={form.line1} onChange={set("line1")} placeholder="123 Anywhere St" required />
                 <Field label="Address Line 2" value={form.line2} onChange={set("line2")} placeholder="Apt, Suite (optional)" />
                 <Field label="City" value={form.city} onChange={set("city")} placeholder="New York" required />
@@ -216,42 +241,35 @@ function AddressForm({ initial, onSave, onCancel }: {
 }
 
 function Address() {
-    const [addresses, setAddresses] = useState<Address[]>(INITIAL_ADDRESSES);
+    const profile = useAppSelector((state) => state.profile.info);
     const [showForm, setShowForm] = useState(false);
     const [editId, setEditId] = useState<string | null>(null);
 
-    const editingAddress = addresses.find((a) => a.id === editId);
+    const [addAddress] = useAddAddressMutation();
+    const [updateAddress] = useUpdateAddressMutation();
+    const [deleteAddress] = useDeleteAddressMutation();
+    const [setDefaultAddress] = useSetDefaultAddressMutation();
+
+    const editingAddress = profile?.addresses?.find((a) => a.id === editId);
 
     function handleSaveNew(data: Omit<Address, "id" | "isDefault">) {
-        setAddresses((prev) => [
-            ...prev,
-            { ...data, id: Date.now().toString(), isDefault: prev.length === 0 },
-        ]);
+        addAddress(data);
         setShowForm(false);
     }
 
     function handleSaveEdit(data: Omit<Address, "id" | "isDefault">) {
-        setAddresses((prev) =>
-            prev.map((a) => (a.id === editId ? { ...a, ...data } : a))
-        );
-        setEditId(null);
+        if (editId) {
+            updateAddress({ addressId: editId, data });
+            setEditId(null);
+        }
     }
 
     function handleDelete(id: string) {
-        setAddresses((prev) => {
-            const next = prev.filter((a) => a.id !== id);
-            // if deleted was default, assign default to first
-            if (prev.find((a) => a.id === id)?.isDefault && next.length > 0) {
-                next[0]!.isDefault = true;
-            }
-            return next;
-        });
+        deleteAddress(id);
     }
 
     function handleSetDefault(id: string) {
-        setAddresses((prev) =>
-            prev.map((a) => ({ ...a, isDefault: a.id === id }))
-        );
+        setDefaultAddress(id);
     }
 
     return (
@@ -285,7 +303,7 @@ function Address() {
             )}
 
             {/* Address list */}
-            {addresses.length === 0 && !showForm ? (
+            {(!profile?.addresses || profile.addresses.length === 0) && !showForm ? (
                 <div className="flex flex-col items-center justify-center py-16 gap-3 rounded-2xl border border-gray-100 shadow-sm">
                     <MapPin size={36} className="text-gray-200" strokeWidth={1.4} />
                     <p className="text-sm font-semibold text-gray-400">No addresses saved yet</p>
@@ -298,7 +316,7 @@ function Address() {
                 </div>
             ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {addresses.map((addr) =>
+                    {profile?.addresses?.map((addr) =>
                         editId === addr.id && editingAddress ? (
                             <div key={addr.id} className="sm:col-span-2">
                                 <AddressForm

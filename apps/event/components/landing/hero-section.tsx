@@ -14,7 +14,9 @@ const HERO_SLIDES = [
     heading: "Moments That Truly Matter",
     subheading:
       "From peaceful gatherings to powerful performances, discover events that inspire, uplift, and stay with you forever.",
-    backgroundImage: "/images/hero-bg.jpg",
+
+    backgroundImage:
+      "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=1600&q=80",
   },
   {
     heading: "Embrace the Experience.",
@@ -27,8 +29,8 @@ const HERO_SLIDES = [
     heading: "Bringing People Together.",
     subheading:
       "We specialize in creating memorable events that celebrate life's most extraordinary moments.",
-    backgroundImage:
-      "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=1600&q=80",
+    backgroundImage: "/images/hero-bg.jpg",
+
   },
 ] as const;
 
@@ -138,9 +140,8 @@ export function HeroSection() {
             {HERO_SLIDES.map((slide, i) => (
               <h1
                 key={i}
-                className={`[grid-area:1/1] scroll-m-20 text-4xl md:text-6xl font-serif font-normal text-white leading-tight transition-opacity duration-700 text-center ${
-                  i === activeIndex ? "opacity-100" : "opacity-0 pointer-events-none"
-                }`}
+                className={`[grid-area:1/1] scroll-m-20 text-4xl md:text-6xl font-serif font-normal text-white leading-tight transition-opacity duration-700 text-center ${i === activeIndex ? "opacity-100" : "opacity-0 pointer-events-none"
+                  }`}
               >
                 {slide.heading}
               </h1>
@@ -151,9 +152,8 @@ export function HeroSection() {
             {HERO_SLIDES.map((slide, i) => (
               <p
                 key={i}
-                className={`[grid-area:1/1] text-base md:text-2xl text-white/80 max-w-3xl leading-relaxed mx-auto text-center transition-opacity duration-700 ${
-                  i === activeIndex ? "opacity-100" : "opacity-0 pointer-events-none"
-                }`}
+                className={`[grid-area:1/1] text-base md:text-2xl text-white/80 max-w-3xl leading-relaxed mx-auto text-center transition-opacity duration-700 ${i === activeIndex ? "opacity-100" : "opacity-0 pointer-events-none"
+                  }`}
               >
                 {slide.subheading}
               </p>

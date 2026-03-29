@@ -136,7 +136,14 @@ export function HeroSection() {
         {/* Heading + subheading — CSS opacity crossfade, no remount */}
         <div className="relative flex flex-col items-center gap-4 max-w-5xl w-full">
           {/* Headings stacked in one grid cell */}
-          <div className="grid w-full">
+          <RevealWrapper
+            delay={0.1}
+            duration={0.8}
+            animateOnView={false}
+            initialState={{ opacity: 0, y: -20 }}
+            finalState={{ opacity: 1, y: 0 }}
+            className="grid w-full"
+          >
             {HERO_SLIDES.map((slide, i) => (
               <h1
                 key={i}
@@ -146,9 +153,16 @@ export function HeroSection() {
                 {slide.heading}
               </h1>
             ))}
-          </div>
+          </RevealWrapper>
           {/* Subheadings stacked in one grid cell */}
-          <div className="grid w-full">
+          <RevealWrapper
+            delay={0.25}
+            duration={0.8}
+            animateOnView={false}
+            initialState={{ opacity: 0, y: 16 }}
+            finalState={{ opacity: 1, y: 0 }}
+            className="grid w-full"
+          >
             {HERO_SLIDES.map((slide, i) => (
               <p
                 key={i}
@@ -158,7 +172,7 @@ export function HeroSection() {
                 {slide.subheading}
               </p>
             ))}
-          </div>
+          </RevealWrapper>
         </div>
 
         {/* Search bar */}

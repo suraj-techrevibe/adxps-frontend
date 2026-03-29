@@ -247,7 +247,7 @@ export const DUMMY_EVENT: EventInfo = {
       },
       {
         type: "paragraph",
-        content: [{ type: "text", text: "3 Reasons to attend this event:" }],
+        content: [{ type: "text", text: "Reasons to attend this event:" }],
       },
       {
         type: "bulletList",

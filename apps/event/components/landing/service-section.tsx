@@ -29,26 +29,30 @@ export function ServicesSection() {
                 <div className="max-w-3xl flex flex-col gap-6">
 
 
+                    {/* Label */}
                     <RevealWrapper>
-                        <p className="text-sm font-medium text-white/70 uppercase tracking-widest">
+                        <p className="text-xs font-medium text-white/70 uppercase tracking-widest">
                             {serviceDetailSection.label}
                         </p>
                     </RevealWrapper>
 
+                    {/* Main heading */}
                     <RevealWrapper>
-                        <h2 className="scroll-m-20 text-4xl md:text-5xl font-serif font-normal text-white leading-tight">
+                        <h2 className="scroll-m-20 text-3xl md:text-4xl font-serif font-normal text-white leading-tight">
                             {serviceDetailSection.heading}
                         </h2>
                     </RevealWrapper>
 
+                    {/* Description */}
                     <RevealWrapper>
-                        <p className="text-sm text-white/80 leading-relaxed">
+                        <p className="text-base text-white/80 leading-relaxed">
                             {serviceDetailSection.description}
                         </p>
                     </RevealWrapper>
-                    {/* Heading */}
+
+                    {/* What We Offer heading */}
                     <RevealWrapper>
-                        <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-serif text-white leading-[1.2]">
+                        <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif text-white leading-[1.2]">
                             {serviceDetailSection.whatWeOffer.heading}
                         </h2>
                     </RevealWrapper>
@@ -59,7 +63,7 @@ export function ServicesSection() {
                             {serviceDetailSection.whatWeOffer.items.map((feature, index) => (
                                 <li
                                     key={index}
-                                    className="flex items-start gap-2 text-sm sm:text-base text-white/80"
+                                    className="flex items-start gap-2 text-sm text-white/80"
                                 >
                                     <span className="mt-1 text-white/50">•</span>
                                     <span>{feature}</span>
@@ -71,10 +75,10 @@ export function ServicesSection() {
                     {/* Community Support Section */}
                     <RevealWrapper>
                         <div className="mt-8 flex flex-col gap-4">
-                            <h3 className="text-xl sm:text-2xl font-serif text-white">
+                            <h3 className="text-lg sm:text-xl font-serif text-white">
                                 {serviceDetailSection.communitySupport.heading}
                             </h3>
-                            <p className="text-sm sm:text-base text-white/70 leading-relaxed">
+                            <p className="text-sm text-white/70 leading-relaxed">
                                 {serviceDetailSection.communitySupport.description}
                             </p>
 
@@ -82,7 +86,7 @@ export function ServicesSection() {
                                 {serviceDetailSection.communitySupport.items.map((item, index) => (
                                     <li
                                         key={index}
-                                        className="flex items-start gap-2 text-sm sm:text-base text-white/80"
+                                        className="flex items-start gap-2 text-sm text-white/80"
                                     >
                                         <span className="mt-1 text-white/50">•</span>
                                         <span>
@@ -99,16 +103,16 @@ export function ServicesSection() {
                     {/* CTA Section */}
                     <RevealWrapper>
                         <div className="mt-10 flex flex-col gap-4">
-                            <h3 className="text-xl sm:text-2xl font-serif text-white">
+                            <h3 className="text-lg sm:text-xl font-serif text-white">
                                 {serviceDetailSection.cta.heading}
                             </h3>
-                            <p className="text-sm sm:text-base text-white/70">
+                            <p className="text-sm text-white/70">
                                 {serviceDetailSection.cta.description}
                             </p>
 
                             <Button
                                 asChild
-                                className="mt-2 w-fit bg-[#f5a623] hover:bg-[#e09610] text-white uppercase tracking-[0.15em] text-xs sm:text-sm font-semibold px-8 py-3 rounded-none"
+                                className="mt-2 w-fit bg-[#f5a623] hover:bg-[#e09610] text-white uppercase tracking-[0.15em] text-xs font-semibold px-8 py-3 rounded-none"
                             >
                                 <Link prefetch={false} href={serviceDetailSection.cta.href}>
                                     {serviceDetailSection.cta.label}

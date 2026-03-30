@@ -189,11 +189,11 @@ export function EventEditForm() {
           ...venue,
           coordinates:
             isValidCoordinate(venue?.coordinates?.lat) &&
-            isValidCoordinate(venue?.coordinates?.lng)
+              isValidCoordinate(venue?.coordinates?.lng)
               ? {
-                  lat: parseFloat(venue!.coordinates!.lat!),
-                  lng: parseFloat(venue!.coordinates!.lng!),
-                }
+                lat: parseFloat(venue!.coordinates!.lat!),
+                lng: parseFloat(venue!.coordinates!.lng!),
+              }
               : null,
         },
         schedule: {
@@ -271,13 +271,13 @@ export function EventEditForm() {
           ...eventInfo.venue,
           coordinates: eventInfo.venue.coordinates
             ? {
-                lat: eventInfo.venue.coordinates.lat.toString(),
-                lng: eventInfo.venue.coordinates.lng.toString(),
-              }
+              lat: eventInfo.venue.coordinates.lat.toString(),
+              lng: eventInfo.venue.coordinates.lng.toString(),
+            }
             : {
-                lat: "",
-                lng: "",
-              },
+              lat: "",
+              lng: "",
+            },
         },
         schedule: {
           timezone: eventInfo.schedule.timezone,
@@ -468,7 +468,7 @@ function EventBasicInfoFormCard() {
                     className={cn(
                       "w-full justify-between hover:bg-transparent hover:text-foreground",
                       !field.value.length &&
-                        "text-muted-foreground hover:text-muted-foreground"
+                      "text-muted-foreground hover:text-muted-foreground"
                     )}
                   >
                     {field.value.length > 0 ? (
@@ -595,7 +595,7 @@ function EventBasicInfoFormCard() {
                       className={cn(
                         "w-full justify-between hover:bg-transparent hover:text-foreground",
                         !field.value &&
-                          "text-muted-foreground hover:text-muted-foreground"
+                        "text-muted-foreground hover:text-muted-foreground"
                       )}
                     >
                       {field.value ? (
@@ -1063,7 +1063,7 @@ function EventScheduleFormCard() {
                       className={cn(
                         "w-full justify-between hover:bg-transparent hover:text-foreground",
                         !field.value &&
-                          "text-muted-foreground hover:text-muted-foreground"
+                        "text-muted-foreground hover:text-muted-foreground"
                       )}
                     >
                       {field.value ? (
@@ -1165,7 +1165,7 @@ function EventScheduleFormCard() {
                                   className={cn(
                                     "w-full pl-3 text-left font-normal hover:bg-background text-foreground hover:text-foreground",
                                     !field.value &&
-                                      "text-muted-foreground hover:text-muted-foreground"
+                                    "text-muted-foreground hover:text-muted-foreground"
                                   )}
                                 >
                                   {field.value ? (

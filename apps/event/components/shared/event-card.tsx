@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
@@ -50,8 +52,7 @@ function DaysNotifier({ start }: { start: Date }) {
   const days = differenceInCalendarDays(start, new Date());
   const label =
     days === 0 ? "Today!" : days === 1 ? "Tomorrow!" : `In ${days} days`;
-  const color =
-    days <= 1 ? "bg-red-500" : days <= 7 ? "bg-[#f5a623]" : "bg-[#1e2a6e]";
+  const color = days < 7 ? "bg-red-500" : "bg-[#1e2a6e]";
 
   return (
     <span
@@ -63,14 +64,14 @@ function DaysNotifier({ start }: { start: Date }) {
   );
 }
 
-function LivePulse() {
+function TodayBadge() {
   return (
     <span className="flex items-center gap-1.5 rounded-full bg-emerald-500 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wide text-white shadow">
       <span className="relative flex size-1.5">
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-75" />
         <span className="relative inline-flex size-1.5 rounded-full bg-white" />
       </span>
-      Live
+      Today
     </span>
   );
 }
@@ -168,7 +169,7 @@ export function OngoingEventCard({ eventInfo }: CardProps) {
             {getInitials(eventInfo.title)}
           </AvatarFallback>
           <div className="absolute top-2 right-2">
-            <LivePulse />
+            <TodayBadge />
           </div>
         </Avatar>
 
@@ -340,8 +341,11 @@ type EventCardProps = { eventInfo: EventInfo; status?: EventStatus; variant?: "r
 export function EventCard({ eventInfo, status: statusProp, variant }: EventCardProps) {
   if (variant === "related") return <RelatedEventCard eventInfo={eventInfo} />;
 
-  const status = statusProp ?? deriveEventStatus(eventInfo);
-  if (status === "upcoming") return <UpcomingEventCard eventInfo={eventInfo} />;
-  if (status === "ongoing") return <OngoingEventCard eventInfo={eventInfo} />;
+  // When no explicit status is given (e.g. search/filter page), use the
+  // theme-aware RelatedEventCard so text matches the light-background layout.
+  if (!statusProp) return <RelatedEventCard eventInfo={eventInfo} />;
+
+  if (statusProp === "upcoming") return <UpcomingEventCard eventInfo={eventInfo} />;
+  if (statusProp === "ongoing") return <OngoingEventCard eventInfo={eventInfo} />;
   return <EndedEventCard eventInfo={eventInfo} />;
 }

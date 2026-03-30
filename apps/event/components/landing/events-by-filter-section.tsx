@@ -1,20 +1,23 @@
 "use client";
 
 import React, { useState, useCallback, useRef } from "react";
+import { useRouter } from "next/navigation";
+import { format } from "date-fns";
 import {
     Search,
     ChevronLeft,
     ChevronRight,
     ChevronDown,
+    ArrowRight,
 } from "lucide-react";
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 
 import {
     eventFilterTabs,
     eventFilterDropdowns,
-    eventCards,
 } from "@/constants/events-section";
 import { EventCard } from "@/components/shared/event-card";
+import { useGetPublicEventsQuery } from "@/store/api/eventApi";
 
 // ── Debounce utility ────────────────────────────────────────────────────────
 function useDebounce<T extends (...args: Parameters<T>) => void>(
@@ -50,6 +53,7 @@ function useThrottle<T extends (...args: Parameters<T>) => void>(
 }
 
 export function EventsByFilterSection() {
+    const router = useRouter();
     const [query, setQuery] = useState("");
     const [activeTab, setActiveTab] = useState("All");
     const [dropdownValues, setDropdownValues] = useState<Record<string, string>>(
@@ -57,6 +61,10 @@ export function EventsByFilterSection() {
     );
     const [cardIndex, setCardIndex] = useState(0);
     const trackRef = useRef<HTMLDivElement>(null);
+
+    const { data, isLoading } = useGetPublicEventsQuery("status=upcoming&limit=10&page=1");
+    const events = data?.results ?? [];
+
 
     const scrollTrack = (index: number) => {
         const track = trackRef.current;
@@ -73,7 +81,7 @@ export function EventsByFilterSection() {
     };
 
     const nextCard = () => {
-        const next = Math.min(eventCards.length - 1, cardIndex + 1);
+        const next = Math.min(events.length - 1, cardIndex + 1);
         setCardIndex(next);
         scrollTrack(next);
     };
@@ -96,11 +104,30 @@ export function EventsByFilterSection() {
     };
 
     const handleSearchClick = () => {
-        console.log("[Search Button Clicked]", {
-            query,
-            activeTab,
-            filters: dropdownValues,
-        });
+        const params = new URLSearchParams();
+
+        if (query.trim()) {
+            params.set("keywords", query.trim());
+        }
+
+        // Map Location/Venue dropdown
+        const location = dropdownValues["Location/ Venue"];
+        if (location && location !== "All") {
+            params.set("location", location);
+        }
+
+        // Map Date dropdown
+        const dateFilter = dropdownValues["Date"];
+        if (dateFilter === "Today") {
+            params.set("date", format(new Date(), "yyyy-MM-dd"));
+        }
+
+        // Map active tab
+        if (activeTab === "Free") {
+            params.set("keywords", [params.get("keywords"), "free"].filter(Boolean).join(" "));
+        }
+
+        router.push(`/search${params.toString() ? `?${params.toString()}` : ""}`);
     };
 
     return (
@@ -216,23 +243,27 @@ export function EventsByFilterSection() {
                 <RevealWrapper>
                     <div className="flex flex-col gap-3">
                         {/* Prev / Next controls */}
-                        <div className="flex justify-end gap-2">
-                            <button
-                                onClick={prevCard}
-                                disabled={cardIndex === 0}
-                                aria-label="Previous"
-                                className="flex items-center justify-center w-8 h-8 rounded-md border border-border hover:border-[#f5a623] hover:text-[#f5a623] text-muted-foreground transition-all disabled:opacity-30 disabled:cursor-not-allowed"
-                            >
-                                <ChevronLeft className="size-4" />
-                            </button>
-                            <button
-                                onClick={nextCard}
-                                disabled={cardIndex === eventCards.length - 1}
-                                aria-label="Next"
-                                className="flex items-center justify-center w-8 h-8 rounded-md border border-border hover:border-[#f5a623] hover:text-[#f5a623] text-muted-foreground transition-all disabled:opacity-30 disabled:cursor-not-allowed"
-                            >
-                                <ChevronRight className="size-4" />
-                            </button>
+                        <div className="flex items-center justify-end">
+
+
+                            <div className="flex items-center gap-2">
+                                <button
+                                    onClick={prevCard}
+                                    disabled={cardIndex === 0 || events.length === 0}
+                                    aria-label="Previous"
+                                    className="flex items-center justify-center w-8 h-8 rounded-md border border-border hover:border-[#f5a623] hover:text-[#f5a623] text-muted-foreground transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                                >
+                                    <ChevronLeft className="size-4" />
+                                </button>
+                                <button
+                                    onClick={nextCard}
+                                    disabled={cardIndex >= events.length - 1 || events.length === 0}
+                                    aria-label="Next"
+                                    className="flex items-center justify-center w-8 h-8 rounded-md border border-border hover:border-[#f5a623] hover:text-[#f5a623] text-muted-foreground transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                                >
+                                    <ChevronRight className="size-4" />
+                                </button>
+                            </div>
                         </div>
 
                         {/* Scrollable strip */}
@@ -240,9 +271,9 @@ export function EventsByFilterSection() {
                             ref={trackRef}
                             className="flex gap-4 overflow-x-auto scroll-smooth [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
                         >
-                            {eventCards.map((card) => (
-                                <div key={card.id} className="shrink-0 w-[220px]">
-                                    <EventCard eventInfo={card} status="upcoming" />
+                            {events.map((event) => (
+                                <div key={event.id} className="shrink-0 w-[220px]">
+                                    <EventCard eventInfo={event} status="upcoming" />
                                 </div>
                             ))}
                         </div>

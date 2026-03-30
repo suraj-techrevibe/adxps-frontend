@@ -7,7 +7,37 @@ import { EventInfo } from "@workspace/types/event";
 
 type Props = { schedule: EventInfo["schedule"] };
 
-export function EventDetailSchedule({ schedule }: Props) {
+type EventInfoProps = { eventInfo: Partial<EventInfo> };
+
+
+/** Converts an ISO date string to the Google Calendar format: YYYYMMDDTHHmmssZ */
+function toGCalDate(iso: string): string {
+  return iso.replace(/[-:]/g, "").replace(/\.\d{3}/, "").replace(/Z$/, "Z");
+}
+
+export function EventDetailSchedule({ schedule, eventInfo }: Props & EventInfoProps) {
+
+  const handleAddToCalendar = (start: string, end: string) => {
+    const title = eventInfo?.title ?? "Event";
+    const details = eventInfo?.description ?? "";
+    const location = eventInfo?.venue?.city ?? "";
+
+    const params = new URLSearchParams({
+      action: "TEMPLATE",
+      text: title,
+      details,
+      location,
+      dates: `${toGCalDate(start)}/${toGCalDate(end)}`,
+      ctz: schedule.timezone,
+    });
+
+    window.open(
+      `https://calendar.google.com/calendar/render?${params.toString()}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
+
   return (
     <div className="space-y-3">
       <h4 className="text-xl font-bold">Date and Time</h4>
@@ -41,7 +71,10 @@ export function EventDetailSchedule({ schedule }: Props) {
                   {" – "}
                   {formatInTimeZone(occurrence.end, schedule.timezone, "h:mm a")}
                 </p>
-                <button className="text-sm text-primary font-medium hover:underline">
+                <button
+                  className="text-sm text-primary font-medium hover:underline"
+                  onClick={() => handleAddToCalendar(occurrence.start, occurrence.end)}
+                >
                   + Add to Calendar
                 </button>
               </div>

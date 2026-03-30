@@ -74,6 +74,7 @@ export type EventInfo = {
   description: string;
   categories: EventCategoryEnum[];
   cover: string;
+  images: string[];
   venue: EventVenue;
   schedule: EventSchedule;
   isFree: boolean;
@@ -101,6 +102,7 @@ export type EventCreatePayload = {
   description: string;
   categories: string[];
   cover: string;
+  images: string[];
   venue: EventVenue;
   schedule: EventSchedule;
   isFree: boolean;

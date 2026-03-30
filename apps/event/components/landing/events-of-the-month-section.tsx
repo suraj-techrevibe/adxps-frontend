@@ -2,20 +2,47 @@
 
 import React, { useState, useCallback } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { CalendarDays, MapPin, ChevronLeft, ChevronRight } from "lucide-react";
+
+import { formatInTimeZone } from "date-fns-tz";
 
 import { Button } from "@workspace/ui/components/button";
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
+import { ArrowRight } from "lucide-react";
 
-import { eventsOfTheMonth } from "@/constants/events-section";
-import Link from "next/link";
+import { useGetPublicEventsQuery } from "@/store/api/eventApi";
 
 export function EventsOfTheMonthSection() {
   const [current, setCurrent] = useState(0);
   const [activeThumb, setActiveThumb] = useState(0);
 
-  const event = eventsOfTheMonth[current];
-  const total = eventsOfTheMonth.length;
+  const { data, isLoading } = useGetPublicEventsQuery("month=");
+  const events = data?.results ?? [];
+
+  const event = events[current] ?? null;
+  const total = events.length;
+
+  // Derived display fields
+  const tz = event?.schedule.timezone ?? "UTC";
+  const firstOccurrence = event?.schedule.occurrences[0];
+  const firstStart = firstOccurrence?.start ? new Date(firstOccurrence.start) : null;
+  const firstEnd = firstOccurrence?.end ? new Date(firstOccurrence.end) : null;
+  const minPrice = event && event.tickets.length > 0
+    ? Math.min(...event.tickets.map((t) => t.price))
+    : 0;
+  const displayPrice = event?.isFree ? "Free" : `${event?.currency ?? ""} ${minPrice}`;
+  const displayDate = firstStart ? formatInTimeZone(firstStart, tz, "dd MMM yyyy") : "";
+  const displayTime = firstStart && firstEnd
+    ? `${formatInTimeZone(firstStart, tz, "hh:mm aa")} – ${formatInTimeZone(firstEnd, tz, "hh:mm aa")}`
+    : firstStart ? formatInTimeZone(firstStart, tz, "hh:mm aa") : "";
+  const displayLocation = event
+    ? `${event.venue.name}, ${event.venue.city}`
+    : "";
+  // Strip HTML tags for plain-text description preview
+  const plainDescription = event?.description
+    ? event.description.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim()
+    : "";
 
   const prev = useCallback(() => {
     setCurrent((c) => (c - 1 + total) % total);
@@ -44,30 +71,34 @@ export function EventsOfTheMonthSection() {
         <div className="rounded-sm p-6 md:p-0 grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* ── Left: event info ── */}
           <div className="flex flex-col gap-4">
-            <h3 className="text-white font-semibold text-lg leading-snug">
-              {event?.title}
+            <h3 className="text-white font-semibold text-lg leading-snug cursor-pointer " >
+
+              <a href={`/events/${event?.slug}`} className="hover:underline">
+
+                {event?.title}
+              </a>
             </h3>
-            <p className="text-white/60 text-sm">{event?.presenter}</p>
-            <p className="text-white/80 text-sm leading-relaxed">
-              {event?.description}
+            <p className="text-white/60 text-sm">{event?.organizer.name}</p>
+            <p className="text-white/80 text-sm leading-relaxed line-clamp-4">
+              {plainDescription}
             </p>
 
-            <p className="text-[#f5a623] font-bold text-xl">{event?.price}</p>
+            <p className="text-[#f5a623] font-bold text-xl">{displayPrice}</p>
 
             {/* Date + Time/Location */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-white/80">
               <div className="flex items-center gap-2">
                 <CalendarDays className="size-4 text-white/50 shrink-0" />
-                <span>{event?.date}</span>
+                <span>{displayDate}</span>
               </div>
               <div className="flex flex-col gap-1">
                 <p>
                   <span className="font-semibold text-white">Time: </span>
-                  {event?.time}
+                  {displayTime}
                 </p>
                 <p>
                   <span className="font-semibold text-white">Location: </span>
-                  {event?.location}
+                  {displayLocation}
                 </p>
               </div>
             </div>
@@ -100,14 +131,16 @@ export function EventsOfTheMonthSection() {
               <div className="flex gap-2">
                 <button
                   onClick={prev}
-                  className="border border-white/30 text-white rounded-sm p-1.5 hover:bg-white/10 transition-colors"
+                  disabled={total <= 1}
+                  className="border border-white/30 text-white rounded-sm p-1.5 hover:bg-white/10 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                   aria-label="Previous event"
                 >
                   <ChevronLeft className="size-4" />
                 </button>
                 <button
                   onClick={next}
-                  className="border border-white/30 text-white rounded-sm p-1.5 hover:bg-white/10 transition-colors"
+                  disabled={total <= 1}
+                  className="border border-white/30 text-white rounded-sm p-1.5 hover:bg-white/10 transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                   aria-label="Next event"
                 >
                   <ChevronRight className="size-4" />
@@ -123,7 +156,7 @@ export function EventsOfTheMonthSection() {
               </div>
               {/* Dot indicators */}
               <div className="flex gap-1.5">
-                {eventsOfTheMonth.map((_, i) => (
+                {events.map((_, i) => (
                   <button
                     key={i}
                     onClick={() => { setCurrent(i); setActiveThumb(0); }}
@@ -139,36 +172,40 @@ export function EventsOfTheMonthSection() {
 
             {/* Main gallery image */}
             <div className="w-full aspect-video rounded-sm overflow-hidden">
-              <Image
-                src={event?.gallery[activeThumb] as string}
-                alt={`${event?.title} gallery`}
-                width={600}
-                height={340}
-                className="w-full h-full object-cover"
-              />
+              {event?.images?.[activeThumb] ?? event?.cover ? (
+                <Image
+                  src={event.images?.[activeThumb] ?? event.cover}
+                  alt={event.title}
+                  width={600}
+                  height={340}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full bg-white/10" />
+              )}
             </div>
 
-            {/* Thumbnails */}
-            <div className="grid grid-cols-4 gap-2">
-              {event?.gallery.map((img, i) => (
-                <button
-                  key={i}
-                  onClick={() => setActiveThumb(i)}
-                  className={`overflow-hidden rounded-sm border-2 transition-all ${i === activeThumb
-                    ? "border-[#f5a623]"
-                    : "border-transparent"
-                    }`}
-                >
-                  <Image
-                    src={img}
-                    alt={`Thumbnail ${i + 1}`}
-                    width={120}
-                    height={80}
-                    className="w-full h-16 object-cover"
-                  />
-                </button>
-              ))}
-            </div>
+            {/* Thumbnails — images of the current event */}
+            {event?.images && event.images.length > 1 && (
+              <div className="grid grid-cols-4 gap-2">
+                {event.images.slice(0, 4).map((img, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActiveThumb(i)}
+                    className={`overflow-hidden rounded-sm border-2 transition-all ${i === activeThumb ? "border-[#f5a623]" : "border-transparent"
+                      }`}
+                  >
+                    <Image
+                      src={img}
+                      alt={`${event.title} image ${i + 1}`}
+                      width={120}
+                      height={80}
+                      className="w-full h-16 object-cover"
+                    />
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </div>

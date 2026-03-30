@@ -5,9 +5,9 @@ import { EventInfo } from "@workspace/types/event";
 type Props = { venue: EventInfo["venue"] };
 
 export function EventDetailLocation({ venue }: Props) {
-  const embedUrl = venue.coordinates
-    ? `https://maps.google.com/maps?q=${venue.coordinates.lat},${venue.coordinates.lng}&z=15&output=embed`
-    : null;
+  const fullAddress = `${venue.streetAddress}, ${venue.city}, ${venue.state}, ${venue.country} ${venue.postalCode}`;
+
+  const embedUrl = `https://maps.google.com/maps?q=${encodeURIComponent(fullAddress)}&z=15&output=embed`;
 
   return (
     <div className="space-y-3">

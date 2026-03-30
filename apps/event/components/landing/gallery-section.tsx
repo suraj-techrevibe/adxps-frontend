@@ -64,7 +64,7 @@ export function GallerySection() {
     return (
         <section
             id="our-gallery"
-            className="w-full min-h-screen px-6 py-16 md:py-24"
+            className="w-full px-6 py-16 md:py-24"
         >
             <div className="max-w-[80rem] mx-auto flex flex-col items-center gap-10">
 

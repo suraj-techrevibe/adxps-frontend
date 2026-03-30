@@ -39,6 +39,15 @@ const eventFormSchema = z
         error: "Cover image must be an url",
         path: ["files"],
       }),
+    images: z
+      .object({
+        files: z.array(z.instanceof(File)),
+        assets: z.array(z.string().trim().url()),
+      })
+      .refine((values) => values.assets.length <= 3, {
+        error: "Maximum 3 gallery images allowed",
+        path: ["files"],
+      }),
     venue: z.object({
       name: z
         .string()

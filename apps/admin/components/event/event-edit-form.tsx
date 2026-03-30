@@ -89,7 +89,7 @@ import { cn } from "@workspace/ui/lib/utils";
 import { timezones } from "@/constants/shared/timezones";
 import { currencies } from "@/constants/shared/currencies";
 import { EventCreatePayload } from "@workspace/types/event";
-import { useUploadAssetMutation } from "@/store/api/asset-api";
+import { useUploadAssetMutation, useUploadMultipleAssetsMutation } from "@/store/api/asset-api";
 import { getIsoStringByTz } from "@/helpers/get-iso-string-by-tz";
 import { eventFormSchema, EventFormValues } from "@/schemas/event";
 import { eventCategories } from "@/constants/event/event-categories";
@@ -116,6 +116,10 @@ export function EventEditForm() {
       cover: {
         files: [],
         asset: undefined,
+      },
+      images: {
+        files: [],
+        assets: [],
       },
       venue: {
         name: "",
@@ -162,6 +166,7 @@ export function EventEditForm() {
     try {
       const {
         cover,
+        images,
         venue,
         schedule,
         currency,
@@ -174,9 +179,12 @@ export function EventEditForm() {
         ...others
       } = formValues;
 
+      console.log("[EventEditForm] submit payload values:", formValues);
+
       const payload: EventCreatePayload = {
         ...others,
         cover: cover.asset ?? "",
+        images: cover.asset ? [cover.asset, ...images.assets] : images.assets,
         venue: {
           ...venue,
           coordinates:
@@ -254,6 +262,10 @@ export function EventEditForm() {
         cover: {
           files: [],
           asset: eventInfo.cover,
+        },
+        images: {
+          files: [],
+          assets: (eventInfo.images ?? []).slice(1),
         },
         venue: {
           ...eventInfo.venue,
@@ -346,7 +358,9 @@ export function EventEditForm() {
   return (
     <Form {...form}>
       <form
-        onSubmit={form.handleSubmit(handleFormSubmit)}
+        onSubmit={form.handleSubmit(handleFormSubmit, (errors) => {
+          console.log("[EventEditForm] validation errors:", errors);
+        })}
         className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start"
       >
         <EventBasicInfoFormCard />
@@ -374,15 +388,21 @@ export function EventEditForm() {
 function EventBasicInfoFormCard() {
   const [uploadAsset, { isLoading: isCoverUploading }] =
     useUploadAssetMutation();
+  const [uploadMultipleAssets, { isLoading: isGalleryUploading }] =
+    useUploadMultipleAssetsMutation();
 
   const form = useFormContext<EventFormValues>();
 
-  const onFileReject = React.useCallback(
+  const onCoverReject = React.useCallback(
     (_file: File, message: string) => {
-      form.setError("cover.files", {
-        type: "validate",
-        message,
-      });
+      form.setError("cover.files", { type: "validate", message });
+    },
+    [form]
+  );
+
+  const onGalleryReject = React.useCallback(
+    (_file: File, message: string) => {
+      form.setError("images.files", { type: "validate", message });
     },
     [form]
   );
@@ -392,14 +412,28 @@ function EventBasicInfoFormCard() {
       if (files[0]) {
         const formData = new FormData();
         formData.append("file", files[0]);
-
         const asset = await uploadAsset(formData).unwrap();
         form.setValue("cover.asset", asset.url);
         form.setValue("cover.files", []);
       }
     } catch {
-      toast.error("Failed to upload cover.");
+      toast.error("Failed to upload cover image.");
       form.setValue("cover.files", []);
+    }
+  }
+
+  async function handleUploadGallery(files: File[]) {
+    try {
+      const formData = new FormData();
+      files.forEach((f) => formData.append("files", f));
+      const assets = await uploadMultipleAssets(formData).unwrap();
+      const newUrls = assets.map((a) => a.url);
+      const existing = form.getValues("images.assets");
+      form.setValue("images.assets", [...existing, ...newUrls].slice(0, 3));
+      form.setValue("images.files", []);
+    } catch {
+      toast.error("Failed to upload gallery images.");
+      form.setValue("images.files", []);
     }
   }
 
@@ -658,23 +692,24 @@ function EventBasicInfoFormCard() {
         )}
       />
 
+      {/* ── Cover Image ── */}
       <FormField
         control={form.control}
         name="cover.files"
         render={({ field }) => (
           <FormItem className="col-span-1 sm:col-span-2">
-            <FormLabel>Cover</FormLabel>
+            <FormLabel>Cover Image <span className="text-muted-foreground font-normal">(thumbnail — 1 image)</span></FormLabel>
             <FormControl>
               <FileUpload
                 maxFiles={1}
                 multiple={false}
-                maxSize={0.2 * 1024 * 1024}
+                maxSize={2 * 1024 * 1024}
                 accept="image/png, image/jpg, image/jpeg"
                 className="w-full"
                 value={field.value}
                 onValueChange={field.onChange}
                 onUpload={handleUploadCover}
-                onFileReject={onFileReject}
+                onFileReject={onCoverReject}
                 disabled={isCoverUploading || !!form.watch("cover.asset")}
               >
                 <FileUploadDropzone>
@@ -682,20 +717,13 @@ function EventBasicInfoFormCard() {
                     <div className="flex items-center justify-center rounded-full border p-2.5">
                       <UploadIcon className="size-6 text-muted-foreground" />
                     </div>
-                    <p className="font-medium text-sm">
-                      Drag & drop files here
-                    </p>
-                    <p className="text-muted-foreground text-xs">
-                      Or click to browse (max 1 files, up to 200KB each)
-                    </p>
+                    <p className="font-medium text-sm">Drag & drop cover image here</p>
+                    <p className="text-muted-foreground text-xs">Or click to browse (1 image, up to 2MB)</p>
                   </div>
                   <FileUploadTrigger asChild>
-                    <Button variant="outline" size="sm" className="mt-2 w-fit">
-                      Browse files
-                    </Button>
+                    <Button variant="outline" size="sm" className="mt-2 w-fit">Browse file</Button>
                   </FileUploadTrigger>
                 </FileUploadDropzone>
-
                 <FileUploadList>
                   {field.value.map((file, index) => (
                     <FileUploadItem key={index} value={file}>
@@ -707,11 +735,7 @@ function EventBasicInfoFormCard() {
                           variant="ghost"
                           size="icon"
                           className="size-7"
-                          onClick={() =>
-                            field.onChange(
-                              field.value.filter((_item, i) => i !== index)
-                            )
-                          }
+                          onClick={() => field.onChange(field.value.filter((_item, i) => i !== index))}
                           disabled={isCoverUploading}
                         >
                           {isCoverUploading ? <Spinner /> : <XIcon />}
@@ -724,8 +748,8 @@ function EventBasicInfoFormCard() {
             </FormControl>
 
             {form.watch("cover.asset") && (
-              <div className="flex flex-col gap-2">
-                <div className="relative flex items-center justify-between gap-2.5 rounded-md border p-3">
+              <div className="relative flex items-center justify-between gap-2.5 rounded-md border p-3 mt-1">
+                <div className="flex items-center gap-3">
                   <Image
                     src={form.watch("cover.asset") ?? ""}
                     alt="cover"
@@ -734,22 +758,126 @@ function EventBasicInfoFormCard() {
                     unoptimized={true}
                     className="size-10 rounded border object-cover"
                   />
-
-                  <Button
-                    type="button"
-                    variant="ghost"
-                    size="icon"
-                    className="size-7"
-                    onClick={() => form.setValue("cover.asset", undefined)}
-                  >
-                    <XIcon />
-                  </Button>
+                  <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">
+                    Thumbnail
+                  </span>
                 </div>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  className="size-7"
+                  onClick={() => form.setValue("cover.asset", undefined)}
+                >
+                  <XIcon />
+                </Button>
               </div>
             )}
             <FormMessage />
           </FormItem>
         )}
+      />
+
+      {/* ── Gallery Images ── */}
+      <FormField
+        control={form.control}
+        name="images.files"
+        render={({ field }) => {
+          const galleryAssets = form.watch("images.assets");
+          const remaining = 3 - galleryAssets.length;
+          return (
+            <FormItem className="col-span-1 sm:col-span-2">
+              <FormLabel>Gallery Images <span className="text-muted-foreground font-normal">(optional — up to 3)</span></FormLabel>
+              <FormControl>
+                <FileUpload
+                  maxFiles={remaining > 0 ? remaining : 1}
+                  multiple={true}
+                  maxSize={2 * 1024 * 1024}
+                  accept="image/png, image/jpg, image/jpeg"
+                  className="w-full"
+                  value={field.value}
+                  onValueChange={field.onChange}
+                  onUpload={handleUploadGallery}
+                  onFileReject={onGalleryReject}
+                  disabled={isGalleryUploading || galleryAssets.length >= 3}
+                >
+                  <FileUploadDropzone>
+                    <div className="flex flex-col items-center gap-1 text-center">
+                      <div className="flex items-center justify-center rounded-full border p-2.5">
+                        <UploadIcon className="size-6 text-muted-foreground" />
+                      </div>
+                      <p className="font-medium text-sm">Drag & drop gallery images here</p>
+                      <p className="text-muted-foreground text-xs">Or click to browse (up to 3 images, 2MB each)</p>
+                    </div>
+                    <FileUploadTrigger asChild>
+                      <Button variant="outline" size="sm" className="mt-2 w-fit">Browse files</Button>
+                    </FileUploadTrigger>
+                  </FileUploadDropzone>
+                  <FileUploadList>
+                    {field.value.map((file, index) => (
+                      <FileUploadItem key={index} value={file}>
+                        <FileUploadItemPreview />
+                        <FileUploadItemMetadata />
+                        <FileUploadItemDelete asChild>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="icon"
+                            className="size-7"
+                            onClick={() => field.onChange(field.value.filter((_item, i) => i !== index))}
+                            disabled={isGalleryUploading}
+                          >
+                            {isGalleryUploading ? <Spinner /> : <XIcon />}
+                          </Button>
+                        </FileUploadItemDelete>
+                      </FileUploadItem>
+                    ))}
+                  </FileUploadList>
+                </FileUpload>
+              </FormControl>
+
+              {galleryAssets.length > 0 && (
+                <div className="flex flex-col gap-2 mt-1">
+                  {galleryAssets.map((url, index) => (
+                    <div
+                      key={url}
+                      className="relative flex items-center justify-between gap-2.5 rounded-md border p-3"
+                    >
+                      <div className="flex items-center gap-3">
+                        <Image
+                          src={url}
+                          alt={`gallery-image-${index + 1}`}
+                          width={100}
+                          height={100}
+                          unoptimized={true}
+                          className="size-10 rounded border object-cover"
+                        />
+                        <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-muted text-muted-foreground">
+                          #{index + 1}
+                        </span>
+                      </div>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        className="size-7"
+                        onClick={() =>
+                          form.setValue(
+                            "images.assets",
+                            galleryAssets.filter((_, i) => i !== index),
+                          )
+                        }
+                      >
+                        <XIcon />
+                      </Button>
+                    </div>
+                  ))}
+                </div>
+              )}
+              <FormMessage />
+            </FormItem>
+          );
+        }}
       />
     </div>
   );

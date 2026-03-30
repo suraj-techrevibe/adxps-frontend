@@ -3,8 +3,7 @@ label: "Our Services",
   heading: "Let us Plan Your Event",
   description:
     "We understand that every detail matters. Our team is dedicated to delivering seamless, well-organised events—from concept to execution—ensuring your vision comes to life with impact and precision.",
-  backgroundImage: "/images/services-bg.jpg",
-
+  backgroundImage: "/images/service-bg.jpg",
   whatWeOffer: {
     heading: "What We Offer",
     items: [

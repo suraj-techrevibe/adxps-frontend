@@ -30,6 +30,13 @@ const nextConfig = {
       },
       {
         protocol: "https",
+        hostname: "res.cloudinary.com",
+        port: "",
+        pathname: "/dqtomwc9u/**",
+        search: "",
+      },
+      {
+        protocol: "https",
         hostname: "yql40txm4p.ufs.sh",
         port: "",
         pathname: "/f/**",
@@ -38,5 +45,4 @@ const nextConfig = {
     ],
   },
 };
-
 export default nextConfig;

@@ -41,13 +41,8 @@ export function EventDetailViewNew({ eventInfo }: EventDetailViewNewProps) {
 
   const relatedEvents = eventInfo.relatedEvents ?? [];
 
-  const parsedDescription =
-    typeof eventInfo.description === "string"
-      ? JSON.parse(eventInfo.description)
-      : eventInfo.description;
-
   return (
-    <section className="w-full max-w-[80rem] mx-auto py-12 px-6">
+    <section className="w-full max-w-[80rem] mx-auto py-12 px-4 sm:px-6 overflow-hidden">
       {isSaleClosed && (
         <Alert
           variant="destructive"
@@ -58,7 +53,7 @@ export function EventDetailViewNew({ eventInfo }: EventDetailViewNewProps) {
         </Alert>
       )}
 
-      <div className="space-y-6">
+      <div className="space-y-6 w-full min-w-0">
         <div className="bg-zinc-200 dark:bg-zinc-800 rounded-2xl max-h-[432px] flex justify-center overflow-hidden">
           <Image
             unoptimized
@@ -70,33 +65,38 @@ export function EventDetailViewNew({ eventInfo }: EventDetailViewNewProps) {
           />
         </div>
 
-        <div className="space-y-2">
-          <div className="flex items-center gap-2 flex-wrap">
+        <div className="flex flex-col gap-2 w-full min-w-0 overflow-hidden">
+          <div className="flex items-center gap-1.5 flex-wrap">
             {eventInfo.hightlightText && eventInfo.hightlightText.length > 0 && (
-              <Badge className="bg-purple-500 dark:bg-purple-600">
+              <Badge className="bg-purple-500 dark:bg-purple-600 shrink-0">
                 {eventInfo.hightlightText}
               </Badge>
             )}
             {eventInfo.categories.map((category) => (
-              <Badge key={category}>{category}</Badge>
+              <Badge key={category} className="shrink-0">{category}</Badge>
             ))}
           </div>
-          <h1 className="text-3xl font-extrabold">{eventInfo.title}</h1>
+
+          <h1 className="text-xl sm:text-2xl md:text-3xl font-extrabold leading-tight wrap-break-words w-full">
+            {eventInfo.title}
+          </h1>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
           <div className="lg:col-span-2 space-y-8">
-            <EventDetailSchedule schedule={eventInfo.schedule} />
+
+            <div className="space-y-3">
+              <RichTextRenderer content={eventInfo.description} />
+            </div>
+
+            <EventDetailSchedule schedule={eventInfo.schedule} eventInfo={eventInfo} />
             <EventDetailLocation venue={eventInfo.venue} />
             <EventDetailPeople
               guests={eventInfo.guests}
               organizer={eventInfo.organizer}
             />
 
-            <div className="space-y-3">
-              <h4 className="text-xl font-bold">Event Description</h4>
-              <RichTextRenderer content={parsedDescription} />
-            </div>
+
 
             {eventInfo.tags.length > 0 && (
               <div className="space-y-3">
@@ -144,6 +144,6 @@ export function EventDetailViewNew({ eventInfo }: EventDetailViewNewProps) {
           </div>
         )}
       </div>
-    </section>
+    </section >
   );
 }

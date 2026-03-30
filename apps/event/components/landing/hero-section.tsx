@@ -10,18 +10,18 @@ import { Button } from "@workspace/ui/components/button";
 
 // ─── Slide data ───────────────────────────────────────────────────────────────
 const HERO_SLIDES = [
-  {
-    heading: "Moments That Truly Matter",
-    subheading:
-      "From peaceful gatherings to powerful performances, discover events that inspire, uplift, and stay with you forever.",
 
-    backgroundImage:
-      "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=1600&q=80",
-  },
   {
     heading: "Embrace the Experience.",
     subheading:
       "Step into moments of music, devotion, and togetherness that create a deeper connection beyond the ordinary.",
+
+    backgroundImage: "/images/hero-bg.jpg",
+  },
+  {
+    heading: "Moments That Truly Matter",
+    subheading:
+      "From peaceful gatherings to powerful performances, discover events that inspire, uplift, and stay with you forever.",
     backgroundImage:
       "https://images.unsplash.com/photo-1506157786151-b8491531f063?w=1600&q=80",
   },
@@ -29,8 +29,8 @@ const HERO_SLIDES = [
     heading: "Bringing People Together.",
     subheading:
       "We specialize in creating memorable events that celebrate life's most extraordinary moments.",
-    backgroundImage: "/images/hero-bg.jpg",
-
+    backgroundImage:
+      "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=1600&q=80",
   },
 ] as const;
 
@@ -184,7 +184,7 @@ export function HeroSection() {
                     ring-1 ring-white/10"
           >
             {/* What */}
-            <div ref={whatRef} className={`relative flex-1 border-b sm:border-b-0 sm:border-r border-white/15 ${whatOpen ? "z-[60]" : "z-10"}`}>
+            <div ref={whatRef} className={`relative flex-1 border-b sm:border-b-0 sm:border-r border-white/15 ${whatOpen ? "z-60" : "z-10"}`}>
               <button
                 type="button"
                 onClick={() => { setWhatOpen((o) => !o); setWhereOpen(false); }}
@@ -219,7 +219,7 @@ export function HeroSection() {
             </div>
 
             {/* Where */}
-            <div ref={whereRef} className={`relative flex-1 border-b sm:border-b-0 sm:border-r border-white/15 ${whereOpen ? "z-[60]" : "z-10"}`}>
+            <div ref={whereRef} className={`relative flex-1 border-b sm:border-b-0 sm:border-r border-white/15 ${whereOpen ? "z-60" : "z-10"}`}>
               <button
                 type="button"
                 onClick={() => { setWhereOpen((o) => !o); setWhatOpen(false); }}

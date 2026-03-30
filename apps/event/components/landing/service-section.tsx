@@ -24,7 +24,7 @@ export function ServicesSection() {
                 <div className="absolute inset-0 bg-[#1e2a6e]/80" />
             </div>
 
-            {/* Content */}
+            {/* Content */}``
             <div className="relative z-10 w-full max-w-[80rem] mx-auto px-6 md:p-0 py-16 lg:py-24">
                 <div className="max-w-3xl flex flex-col gap-6">
 

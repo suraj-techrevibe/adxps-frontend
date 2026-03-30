@@ -68,7 +68,7 @@ export function Header() {
       <Link prefetch={false} href="/" className="flex-1">
         <Image
           unoptimized={true}
-          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNhcQ68Cp3B2OFvNa4VC7UEWMchizoJmIApluR"
+          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNn0OGrydWE5botg386TuMpDnq4RSdw0xzfXZN"
           alt="logo"
           width={100}
           height={100}
@@ -138,7 +138,7 @@ export function Header() {
               </SheetDescription>
             </SheetHeader>
 
-            <ScrollArea className="h-[100dvh] w-full py-12">
+            <ScrollArea className="h-dvh w-full py-12">
               <div className="flex flex-col justify-center items-center gap-4 h-full">
                 <NavigationMenu className="max-h-max">
                   <NavigationMenuList className="flex-col gap-4">

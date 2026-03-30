@@ -6,8 +6,7 @@ import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 import { EventCard } from "@/components/shared/event-card";
-
-import { eventCards } from "@/constants/events-section";
+import { useGetPublicEventsQuery } from "@/store/api/eventApi";
 
 const VISIBLE = 10; // cards visible at a time
 
@@ -15,7 +14,10 @@ const PastEvents = () => {
     const [activeIndex, setActiveIndex] = useState(0);
     const trackRef = useRef<HTMLDivElement>(null);
 
-    const totalDots = Math.ceil(eventCards.length / VISIBLE);
+    const { data, isLoading } = useGetPublicEventsQuery("status=past&limit=10&page=1");
+    const events = data?.results ?? [];
+
+    const totalDots = Math.ceil(events.length / VISIBLE);
 
     const prev = () => {
         const next = Math.max(0, activeIndex - 1);
@@ -24,7 +26,7 @@ const PastEvents = () => {
     };
 
     const next = () => {
-        const next = Math.min(eventCards.length - 1, activeIndex + 1);
+        const next = Math.min(Math.max(0, events.length - 1), activeIndex + 1);
         setActiveIndex(next);
         scrollTrack(next);
     };
@@ -58,7 +60,7 @@ const PastEvents = () => {
                                 </h3>
                                 <Link
                                     prefetch={false}
-                                    href="/events?status=ended"
+                                    href="/search?status=past"
                                     className="flex items-center gap-1 text-sm font-medium text-[#f5a623] hover:underline"
                                 >
                                     View All
@@ -71,7 +73,7 @@ const PastEvents = () => {
                                 <div className="flex gap-2">
                                     <button
                                         onClick={prev}
-                                        disabled={activeIndex === 0}
+                                        disabled={activeIndex === 0 || events.length === 0}
                                         aria-label="Previous"
                                         className="flex items-center justify-center w-8 h-8 rounded-md border border-border hover:border-[#f5a623] hover:text-[#f5a623] text-muted-foreground transition-all disabled:opacity-30 disabled:cursor-not-allowed"
                                     >
@@ -79,7 +81,7 @@ const PastEvents = () => {
                                     </button>
                                     <button
                                         onClick={next}
-                                        disabled={activeIndex === eventCards.length - 1}
+                                        disabled={activeIndex >= events.length - 1 || events.length === 0}
                                         aria-label="Next"
                                         className="flex items-center justify-center w-8 h-8 rounded-md border border-border hover:border-[#f5a623] hover:text-[#f5a623] text-muted-foreground transition-all disabled:opacity-30 disabled:cursor-not-allowed"
                                     >
@@ -113,9 +115,9 @@ const PastEvents = () => {
                             ref={trackRef}
                             className="flex gap-4 overflow-x-auto scroll-smooth [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
                         >
-                            {eventCards.map((card) => (
-                                <div key={card.id} className="shrink-0 w-[200px]">
-                                    <EventCard eventInfo={card} status="ended" />
+                            {events.map((event) => (
+                                <div key={event.id} className="shrink-0 w-[200px]">
+                                    <EventCard eventInfo={event} status="ended" />
                                 </div>
                             ))}
                         </div>

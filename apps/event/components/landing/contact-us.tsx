@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
 
@@ -5,8 +7,12 @@ import { Button } from "@workspace/ui/components/button";
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 
 import { ctaBanner } from "@/constants/cta-banner";
+import { useRouter } from "next/navigation";
 
 export function CtaBannerSection() {
+
+    const navigate = useRouter();
+
     return (
         <section
             id="contact-us"
@@ -34,10 +40,10 @@ export function CtaBannerSection() {
 
                 <RevealWrapper>
                     <Button
-                        asChild
-                        className="bg-[#f5a623] hover:bg-[#e09610] text-black uppercase tracking-widest text-xs font-semibold px-8 py-3 rounded-none"
+                        onClick={() => navigate.push("/contact")}
+                        className="bg-[#f5a623] hover:bg-[#e09610] text-black uppercase tracking-widest cursor-pointer text-xs font-semibold px-8 py-3 rounded-none"
                     >
-                        <a href={ctaBanner.ctaHref}>{ctaBanner.ctaLabel}</a>
+                        <a >{ctaBanner.ctaLabel}</a>
                     </Button>
                 </RevealWrapper>
             </div>

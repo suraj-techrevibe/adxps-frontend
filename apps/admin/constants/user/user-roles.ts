@@ -1,16 +1,13 @@
 import { UserRoleEnum } from "@workspace/types/user";
 
-export const userRoles = [
-  {
-    label: "User",
-    value: UserRoleEnum.USER,
-  },
-  {
-    label: "Admin",
-    value: UserRoleEnum.ADMIN,
-  },
-  {
-    label: "Super Amin",
-    value: UserRoleEnum.SUPER_ADMIN,
-  },
-];
+function getRoleLabel(role: UserRoleEnum): string {
+  return role
+    .toLowerCase()
+    .replace(/_/g, ' ')
+    .replace(/\b\w/g, char => char.toUpperCase());
+}
+
+export const userRoles = Object.values(UserRoleEnum).map(role => ({
+  label: getRoleLabel(role),
+  value: role,
+}));

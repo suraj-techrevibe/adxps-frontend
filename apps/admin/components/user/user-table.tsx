@@ -15,6 +15,7 @@ import {
   useReactTable,
 } from "@tanstack/react-table";
 
+import { useDebounce } from "@workspace/ui/hooks/use-debounce";
 import { DataTable } from "@/components/shared/data-table";
 import { userTableColumns } from "@/components/user/user-table-columns";
 import { UserTableToolbar } from "@/components/user/user-table-toolbar";
@@ -29,10 +30,14 @@ export function UserTable() {
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
   );
+  
   const [pagination, setPagination] = React.useState<PaginationState>({
     pageIndex: 0,
     pageSize: 10,
   });
+
+  const [searchQuery, setSearchQuery] = React.useState<string>("");
+  const debouncedSearchQuery = useDebounce(searchQuery, 300);
 
   const filterParams = columnFilters
     .filter((filter) => filter.value != null && filter.value !== "")
@@ -51,6 +56,7 @@ export function UserTable() {
   const queryString = [
     `limit=${pagination.pageSize}`,
     `page=${pagination.pageIndex + 1}`,
+    debouncedSearchQuery ? `search=${encodeURIComponent(debouncedSearchQuery)}` : "",
     filterParams ? `${filterParams}` : "",
     sortingParams ? `sortBy=${sortingParams}` : "",
   ]
@@ -86,7 +92,11 @@ export function UserTable() {
 
   return (
     <div className="space-y-4">
-      <UserTableToolbar table={table} />
+      <UserTableToolbar 
+        table={table} 
+        searchQuery={searchQuery} 
+        onSearchChange={setSearchQuery} 
+      />
       <DataTable table={table} isLoading={isLoading} />
       <DataTablePagination table={table} />
     </div>

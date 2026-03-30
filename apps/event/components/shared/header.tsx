@@ -68,7 +68,7 @@ export function Header() {
       <Link prefetch={false} href="/" className="flex-1">
         <Image
           unoptimized={true}
-          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNn0OGrydWE5botg386TuMpDnq4RSdw0xzfXZN"
+          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNhcQ68Cp3B2OFvNa4VC7UEWMchizoJmIApluR"
           alt="logo"
           width={100}
           height={100}

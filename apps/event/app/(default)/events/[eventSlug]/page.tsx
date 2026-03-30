@@ -35,6 +35,7 @@ export default async function EventDetailPage({
   const { eventSlug } = await params;
   const eventInfo = await getPublicEventBySlug(eventSlug);
 
+
   if (!eventInfo) {
     return (
       <div className="flex flex-col gap-3 items-center justify-center py-12 min-h-[70dvh]">

@@ -17,6 +17,7 @@ export function ServicesSection() {
                 <Image
                     src={serviceDetailSection.backgroundImage}
                     alt="Services background"
+                    unoptimized
                     fill
                     className="object-cover object-center"
                     priority

@@ -1,9 +1,9 @@
 export const serviceDetailSection = {
-label: "Our Services",
+  label: "Our Services",
   heading: "Let us Plan Your Event",
   description:
     "We understand that every detail matters. Our team is dedicated to delivering seamless, well-organised events—from concept to execution—ensuring your vision comes to life with impact and precision.",
-  backgroundImage: "/images/service-bg.jpg",
+  backgroundImage: "https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?q=80&w=1200&auto=format&fit=crop",
   whatWeOffer: {
     heading: "What We Offer",
     items: [

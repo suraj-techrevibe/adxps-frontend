@@ -68,11 +68,11 @@ export function Header() {
       <Link prefetch={false} href="/" className="flex-1">
         <Image
           unoptimized={true}
-          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNhcQ68Cp3B2OFvNa4VC7UEWMchizoJmIApluR"
+          src="/images/event_logo.png"
           alt="logo"
           width={100}
           height={100}
-          className="w-auto h-10"
+          className="w-auto h-15"
         />
       </Link>
 

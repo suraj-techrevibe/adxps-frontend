@@ -2,7 +2,7 @@
 
 Adxps Frontend is a scalable frontend monorepo powered by Turborepo, Next.js, and Tailwind CSS. It hosts multiple domain specific applications and shared packages, enabling fast development, consistent UI, and code reuse across teams.
 
-## Tech Stacks
+## Tech Stack
 
 - Monorepo: Turborepo
 - Framework: Next.js

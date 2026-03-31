@@ -75,7 +75,15 @@ export function Sidebar({
                         <SidebarMenuItem key={subitem.title}>
                           <SidebarMenuButton
                             asChild
-                            isActive={pathname.startsWith(subitem.url)}
+                            isActive={
+                              pathname === subitem.url ||
+                              (pathname.startsWith(subitem.url + "/") &&
+                                !item.sublinks.some(
+                                  (s) =>
+                                    s.url !== subitem.url &&
+                                    pathname.startsWith(s.url)
+                                ))
+                            }
                             className="data-[active=true]:bg-sidebar-primary data-[active=true]:text-sidebar-primary-foreground"
                           >
                             <Link href={subitem.url} prefetch={false}>

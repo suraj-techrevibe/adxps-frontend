@@ -88,7 +88,7 @@ export function UpcomingEventCard({ eventInfo }: CardProps) {
       : 0;
 
   return (
-    <Link prefetch={false} href={`/events/${eventInfo.slug}`}>
+    <Link href={`/events/${eventInfo.slug}`}>
       <Card className="pt-0 gap-0 w-full h-full flex flex-col transition-all duration-300 hover:shadow-md overflow-hidden bg-transparent border-[#f5a623]/40 hover:border-[#f5a623] text-white">
         {/* Cover image */}
         <Avatar className="w-full h-auto rounded-none aspect-auto relative">
@@ -156,7 +156,7 @@ export function UpcomingEventCard({ eventInfo }: CardProps) {
 // ── OngoingEventCard ───────────────────────────────────────────────────────
 export function OngoingEventCard({ eventInfo }: CardProps) {
   return (
-    <Link prefetch={false} href={`/events/${eventInfo.slug}`}>
+    <Link href={`/events/${eventInfo.slug}`}>
       <Card className="pt-0 gap-0 w-full h-full flex flex-col transition-all duration-300 hover:shadow-md overflow-hidden bg-transparent border-[#f5a623]/40 hover:border-[#f5a623] text-white">
         {/* Cover image */}
         <Avatar className="w-full h-auto rounded-none aspect-video relative">
@@ -199,7 +199,7 @@ export function EndedEventCard({ eventInfo }: CardProps) {
     : null;
 
   return (
-    <Link prefetch={false} href={`/events/${eventInfo.slug}`}>
+    <Link href={`/events/${eventInfo.slug}`}>
       <Card className="pt-0 gap-0 w-full h-full flex flex-col transition-all duration-300 hover:shadow-lg overflow-hidden bg-[#fdf8f0] border border-[#f5a623]/30 hover:border-[#f5a623] rounded-2xl group">
 
         {/* Cover image — rounded top corners only via overflow-hidden on Card */}
@@ -256,7 +256,7 @@ export function RelatedEventCard({ eventInfo }: CardProps) {
       : true;
 
   return (
-    <Link prefetch={false} href={`/events/${eventInfo.slug}`}>
+    <Link href={`/events/${eventInfo.slug}`}>
       <div className="rounded-xl overflow-hidden border border-border bg-card hover:shadow-md transition-shadow duration-200 h-full flex flex-col">
         {/* Image */}
         <div className="relative w-full aspect-[16/9] bg-zinc-200 dark:bg-zinc-800 shrink-0">

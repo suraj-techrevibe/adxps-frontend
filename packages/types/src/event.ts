@@ -90,6 +90,7 @@ export type EventInfo = {
   redirectLink: string | null;
   hightlightText: string | null;
   isFeatured: boolean;
+  isEOM: boolean;
   status: EventStatusEnum;
   managementUsers: EventManagementUser[];
   relatedEvents?: EventInfo[];
@@ -135,6 +136,13 @@ export type EventFeaturePayload = {
   id: string;
   body: {
     isFeatured: boolean;
+  };
+};
+
+export type EventEOMPayload = {
+  id: string;
+  body: {
+    isEOM: boolean;
   };
 };
 
@@ -249,3 +257,33 @@ export enum EventBookingPaymentMethodEnum {
   CASH = "CASH",
   FREE = "FREE",
 }
+
+export type EventGalleryImage = {
+  id: string;
+  url: string;
+  rank: number;
+  isActive: boolean;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type EventGalleryImageAddPayload = {
+  url: string;
+  rank?: number;
+  isActive?: boolean;
+};
+
+export type EventGalleryImageUpdatePayload = {
+  id: string;
+  body: {
+    url?: string;
+    isActive?: boolean;
+  };
+};
+
+export type EventGalleryImageReorderPayload = {
+  id: string;
+  body: {
+    rank: number;
+  };
+};

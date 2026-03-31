@@ -8,6 +8,7 @@ import {
   FileBoxIcon,
   FileEditIcon,
   HistoryIcon,
+  LayoutDashboardIcon,
   LayoutGridIcon,
   LucideIcon,
   MessageSquareQuoteIcon,
@@ -170,7 +171,17 @@ const navLinks: NavLink[] = [
     title: "Event",
     sublinks: [
       {
-        title: "Event",
+        title: "Overview",
+        url: "/events/overview",
+        icon: LayoutDashboardIcon,
+        roles: [
+          UserRoleEnum.ADMIN,
+          UserRoleEnum.SUPER_ADMIN,
+          UserRoleEnum.EVENT_ADMIN,
+        ],
+      },
+      {
+        title: "Event Listing",
         url: "/events",
         icon: CalendarCogIcon,
         roles: [

@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 
 import { GALLERY_POSITIONS, GalleryPosition, gallerySection } from "@/constants/gallery-section";
+import { useGetPublicGalleryImagesQuery } from "@/store/api/eventApi";
 
 const GAP = 20;
 const DRAG_THRESHOLD = 50;
@@ -20,8 +21,15 @@ export function getSlot(relPos: number): GalleryPosition | undefined {
 
 
 export function GallerySection() {
-    const images = gallerySection.images;
-    const [activeIndex, setActiveIndex] = useState(Math.floor(images.length / 2));
+    const { data } = useGetPublicGalleryImagesQuery();
+    const images = data ?? [];
+    const [activeIndex, setActiveIndex] = useState(0);
+
+    useEffect(() => {
+        if (images.length > 0) {
+            setActiveIndex(Math.floor(images.length / 2));
+        }
+    }, [images.length]);
 
     function getTranslateX(active: number): number | undefined {
         let offset = 0;
@@ -64,7 +72,7 @@ export function GallerySection() {
     return (
         <section
             id="our-gallery"
-            className="w-full px-6 py-16 md:py-24"
+            className="w-full px-6 py-6 "
         >
             <div className="max-w-[80rem] mx-auto flex flex-col items-center gap-10">
 
@@ -82,6 +90,7 @@ export function GallerySection() {
                     </RevealWrapper>
                 </div>
 
+                {images.length > 0 && (<>
                 {/* ── Slider — drag the strip or click a side image to bring it center ── */}
                 <div className="w-full">
                     {/* Viewport — clips, no scrollbar */}
@@ -121,8 +130,8 @@ export function GallerySection() {
                                         }}
                                     >
                                         <Image
-                                            src={image.src}
-                                            alt={image.alt}
+                                            src={image.url}
+                                            alt="Gallery image"
                                             width={400}
                                             height={500}
                                             className="w-full h-full object-cover pointer-events-none"
@@ -148,6 +157,7 @@ export function GallerySection() {
                         />
                     ))}
                 </div>
+                </>)}
 
             </div>
         </section>

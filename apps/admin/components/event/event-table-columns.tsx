@@ -1,7 +1,7 @@
 "use client";
 
 import { format } from "date-fns";
-import { PinIcon } from "lucide-react";
+import { PinIcon, StarIcon } from "lucide-react";
 import { createColumnHelper } from "@tanstack/react-table";
 
 import { Badge } from "@workspace/ui/components/badge";
@@ -163,6 +163,27 @@ export const eventTableColumns = [
         <span>
           {info.getValue<boolean>() ? <PinIcon className="size-4" /> : "-"}
         </span>
+      );
+    },
+    enableSorting: false,
+    enableHiding: true,
+  }),
+
+  columnHelper.accessor("isEOM", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={eventColumnHeaderMaps}
+      />
+    ),
+    cell: (info) => {
+      return info.getValue<boolean>() ? (
+        <Badge className="bg-amber-500 text-white hover:bg-amber-600 gap-1">
+          <StarIcon className="size-3" />
+          MOE
+        </Badge>
+      ) : (
+        <span>-</span>
       );
     },
     enableSorting: false,

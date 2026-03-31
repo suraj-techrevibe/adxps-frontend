@@ -2,6 +2,7 @@
 
 import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { LayoutGrid, MapPin, Search, ChevronDown } from "lucide-react";
 import { useForm } from "react-hook-form";
 
@@ -40,31 +41,33 @@ const SLIDE_INTERVAL_MS = 5000;
 const eventTypes = {
   label: "Event Type",
   options: [
-    { label: "Music", value: "music" },
-    { label: "Performing & Visual Arts", value: "performing-visual-arts" },
-    { label: "Community/ Cultural", value: "community-cultural" },
-    { label: "Business/ Corporate Events", value: "business-corporate-events" },
+    { label: "Music", value: "Music" },
+    { label: "Performing & Visual Arts", value: "Art" },
+    { label: "Community/ Cultural", value: "Community" },
+    { label: "Business/ Corporate Events", value: "Business" },
   ],
 };
 
 export type LocationOption = {
   label: string;
   value: string;
+  location: string;
   group: string;
 };
 
 export const locationOptions: LocationOption[] = [
-  { label: "Sydney, New South Wales", value: "sydney-nsw", group: "New South Wales (NSW)" },
-  { label: "Melbourne, Victoria", value: "melbourne-vic", group: "Victoria (VIC)" },
-  { label: "Brisbane, Queensland", value: "brisbane-qld", group: "Queensland (QLD)" },
-  { label: "Perth, Western Australia", value: "perth-wa", group: "Western Australia (WA)" },
-  { label: "Adelaide, South Australia", value: "adelaide-sa", group: "South Australia (SA)" },
-  { label: "Hobart, Tasmania", value: "hobart-tas", group: "Tasmania (TAS)" },
-  { label: "Canberra, ACT", value: "canberra-act", group: "Australian Capital Territory (ACT)" },
-  { label: "Darwin, Northern Territory", value: "darwin-nt", group: "Northern Territory (NT)" },
+  { label: "Sydney, New South Wales", value: "sydney-nsw", location: "Sydney", group: "New South Wales (NSW)" },
+  { label: "Melbourne, Victoria", value: "melbourne-vic", location: "Melbourne", group: "Victoria (VIC)" },
+  { label: "Brisbane, Queensland", value: "brisbane-qld", location: "Brisbane", group: "Queensland (QLD)" },
+  { label: "Perth, Western Australia", value: "perth-wa", location: "Perth", group: "Western Australia (WA)" },
+  { label: "Adelaide, South Australia", value: "adelaide-sa", location: "Adelaide", group: "South Australia (SA)" },
+  { label: "Hobart, Tasmania", value: "hobart-tas", location: "Hobart", group: "Tasmania (TAS)" },
+  { label: "Canberra, ACT", value: "canberra-act", location: "Canberra", group: "Australian Capital Territory (ACT)" },
+  { label: "Darwin, Northern Territory", value: "darwin-nt", location: "Darwin", group: "Northern Territory (NT)" },
 ];
 
 export function HeroSection() {
+  const router = useRouter();
   const [activeIndex, setActiveIndex] = useState(0);
   const [whatOpen, setWhatOpen] = useState(false);
   const [whereOpen, setWhereOpen] = useState(false);
@@ -100,10 +103,13 @@ export function HeroSection() {
 
   function onSubmit(data: { eventType: string; location: string; date: string }) {
     const params = new URLSearchParams();
-    if (data.eventType) params.set("type", data.eventType);
-    if (data.location) params.set("location", data.location);
-    if (data.date) params.set("date", data.date);
-    window.location.href = `/events?${params.toString()}`;
+    if (data.eventType) params.set("category", data.eventType);
+    if (data.location) {
+      const locationCity = locationOptions.find((o) => o.value === data.location)?.location;
+      if (locationCity) params.set("location", locationCity);
+    }
+    if (data.date) params.set("dateFrom", data.date);
+    router.push(`/search?${params.toString()}`);
   }
 
   return (

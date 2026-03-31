@@ -9,13 +9,16 @@ import { formatInTimeZone } from "date-fns-tz";
 
 import { Button } from "@workspace/ui/components/button";
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
-import { ArrowRight } from "lucide-react";
 
 import { useGetPublicEventsQuery } from "@/store/api/eventApi";
+import { useRouter } from "next/navigation";
+
+import { Skeleton } from "@workspace/ui/components/skeleton";
 
 export function EventsOfTheMonthSection() {
   const [current, setCurrent] = useState(0);
   const [activeThumb, setActiveThumb] = useState(0);
+  const router = useRouter();
 
   const { data, isLoading } = useGetPublicEventsQuery("month=");
   const events = data?.results ?? [];
@@ -63,11 +66,52 @@ export function EventsOfTheMonthSection() {
         {/* Section title */}
         <RevealWrapper>
           <h2 className="text-center text-2xl md:text-3xl font-semibold text-white mb-8 tracking-wide">
-            Events &nbsp; Of The Month
+            Events&nbsp;Of The Month
           </h2>
         </RevealWrapper>
 
         {/* Card */}
+        {isLoading ? (
+          <div className="rounded-sm p-6 md:p-0 grid grid-cols-1 md:grid-cols-2 gap-8">
+            {/* Left skeleton */}
+            <div className="flex flex-col gap-4">
+              <Skeleton className="h-6 w-3/4 rounded-sm" />
+              <Skeleton className="h-4 w-1/3 rounded-sm" />
+              <div className="flex flex-col gap-2">
+                <Skeleton className="h-3 w-full rounded-sm" />
+                <Skeleton className="h-3 w-full rounded-sm" />
+                <Skeleton className="h-3 w-2/3 rounded-sm" />
+              </div>
+              <Skeleton className="h-7 w-24 rounded-sm" />
+              <div className="grid grid-cols-2 gap-3">
+                <Skeleton className="h-4 w-full rounded-sm" />
+                <Skeleton className="h-4 w-full rounded-sm" />
+                <Skeleton className="h-4 w-full rounded-sm" />
+                <Skeleton className="h-4 w-full rounded-sm" />
+              </div>
+              <div className="flex gap-3 mt-2">
+                <Skeleton className="h-9 w-32 rounded-sm" />
+                <Skeleton className="h-9 w-32 rounded-sm" />
+              </div>
+            </div>
+            {/* Right skeleton */}
+            <div className="flex flex-col gap-3">
+              <div className="flex items-center justify-between">
+                <Skeleton className="h-4 w-12 rounded-sm" />
+                <div className="flex gap-2">
+                  <Skeleton className="h-7 w-7 rounded-sm" />
+                  <Skeleton className="h-7 w-7 rounded-sm" />
+                </div>
+              </div>
+              <Skeleton className="w-full aspect-video rounded-sm" />
+              <div className="grid grid-cols-4 gap-2">
+                {Array.from({ length: 4 }).map((_, i) => (
+                  <Skeleton key={i} className="h-16 w-full rounded-sm" />
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : (
         <div className="rounded-sm p-6 md:p-0 grid grid-cols-1 md:grid-cols-2 gap-8">
           {/* ── Left: event info ── */}
           <div className="flex flex-col gap-4">
@@ -117,9 +161,10 @@ export function EventsOfTheMonthSection() {
 
               <Button
                 variant="outline"
+                onClick={() => router.push(`/events/${event?.slug}`)}
                 className="border-[#f5a623] text-[#f5a623] hover:bg-[#f5a623]/10 rounded-none text-xs uppercase tracking-widest px-6 bg-transparent"
               >
-                Event Review
+                Buy Tickets
               </Button>
             </div>
           </div>
@@ -208,6 +253,7 @@ export function EventsOfTheMonthSection() {
             )}
           </div>
         </div>
+        )}
       </div>
     </section>
   );

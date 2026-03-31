@@ -21,7 +21,7 @@ type EventSearchPageProps = {
     keywords?: string | string[];
     location?: string | string[];
     category?: string | string[];
-    date?: string | string[];
+    dateFrom?: string | string[];
     page?: string | string[];
     limit?: string | string[];
   }>;
@@ -31,12 +31,12 @@ function extractParams(params: Awaited<EventSearchPageProps["searchParams"]>) {
   const keywords = parseSearchParam(params.keywords, "string");
   const location = parseSearchParam(params.location, "string");
   const category = parseSearchParam(params.category, "string");
-  const date = parseSearchParam(params.date, "string");
+  const dateFrom = parseSearchParam(params.dateFrom, "string");
 
   const page = parseInt(parseSearchParam(params.page, "string", "1"), 10);
   const limit = parseInt(parseSearchParam(params.limit, "string", "6"), 10);
 
-  return { keywords, location, category, date, page, limit };
+  return { keywords, location, category, dateFrom, page, limit };
 }
 
 export default async function EventSearchPage({
@@ -58,8 +58,8 @@ export default async function EventSearchPage({
       ...(extractedSearchParams.category.length && {
         category: extractedSearchParams.category,
       }),
-      ...(extractedSearchParams.date.length && {
-        date: extractedSearchParams.date,
+      ...(extractedSearchParams.dateFrom.length && {
+        dateFrom: extractedSearchParams.dateFrom,
       }),
     })
   );

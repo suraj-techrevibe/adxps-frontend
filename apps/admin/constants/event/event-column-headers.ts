@@ -15,6 +15,7 @@ const eventColumnHeaders = {
   isTransferable: "Transferable",
   tags: "Tags",
   isFeatured: "Pinned",
+  isEOM: "MOE",
   status: "Status",
   createdAt: "Created At",
   updatedAt: "Last Updated",

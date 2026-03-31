@@ -1,5 +1,6 @@
 import {
   EventBooking,
+  EventGalleryImage,
   EventInfo,
   EventTicketsCheckoutPayload,
   EventTicketsCheckoutResponse,
@@ -54,6 +55,11 @@ const eventApi = apiSlice.injectEndpoints({
         body: payload.body,
       }),
     }),
+
+    getPublicGalleryImages: builder.query<EventGalleryImage[], void>({
+      query: () => `/events/public/gallery`,
+      providesTags: [{ type: "PublicGalleryImages", id: "LIST" }],
+    }),
   }),
 });
 
@@ -64,4 +70,5 @@ export const {
   useLazyGetEventByIdQuery,
   useCheckoutEventTicketsMutation,
   useReserveFreeEventMutation,
+  useGetPublicGalleryImagesQuery,
 } = eventApi;

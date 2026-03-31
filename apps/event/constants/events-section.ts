@@ -1,22 +1,8 @@
 // ── Events By Filter
-export const eventFilterTabs = [
-    "All",
-    "State",
-    "Date",
-    "Free",
-];
+export const AU_STATES = ["NSW", "VIC", "QLD", "WA", "SA", "TAS", "ACT", "NT"] as const;
 
-export const eventFilterDropdowns = [
-    {
-        label: "Date",
-        options: ["All", "Today", "This Week", "This Month", "This Year"],
-    },
-    {
-        label: "Performer / Artist",
-        options: ["All", "Solo Artist", "Band", "DJ", "Comedian", "Speaker"],
-    },
-    {
-        label: "Location/ Venue",
-        options: ["All", "Sydney", "Melbourne", "Brisbane", "Perth", "Adelaide"],
-    },
-];
+export const DATE_FILTER_OPTIONS = [
+    "Today",
+    "This Month",
+    "This Year",
+] as const;

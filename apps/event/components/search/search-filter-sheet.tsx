@@ -45,7 +45,7 @@ type SearchFilterSheetProps = {
     keywords: string;
     location: string;
     category: string;
-    date: string;
+    dateFrom: string;
   };
 };
 
@@ -57,8 +57,8 @@ export function SearchFilterSheet({
     keywords: extractedSearchParams.keywords,
     location: extractedSearchParams.location,
     category: extractedSearchParams.category,
-    date: extractedSearchParams.date.length
-      ? new Date(extractedSearchParams.date)
+    date: extractedSearchParams.dateFrom?.length
+      ? new Date(extractedSearchParams.dateFrom)
       : null,
   });
 
@@ -78,7 +78,7 @@ export function SearchFilterSheet({
     }
 
     if (filters.date) {
-      params.set("date", format(filters.date, "yyyy-MM-dd"));
+      params.set("dateFrom", format(filters.date, "yyyy-MM-dd"));
     }
 
     router.push(`/search?${params.toString()}`);

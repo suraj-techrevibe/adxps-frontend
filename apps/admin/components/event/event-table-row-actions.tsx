@@ -16,6 +16,7 @@ import { Button } from "@workspace/ui/components/button";
 import {
   useChangeEventStatusMutation,
   useFeatureEventMutation,
+  useSetEventEOMMutation,
 } from "@/store/api/event-api";
 import { EventInfo, EventStatusEnum } from "@workspace/types/event";
 import { useAppSelector } from "@/hooks/use-app-selector";
@@ -28,6 +29,7 @@ interface EventTableRowActionsProps {
 export function EventTableRowActions({ row }: EventTableRowActionsProps) {
   const [changeEventStatus] = useChangeEventStatusMutation();
   const [featureEvent] = useFeatureEventMutation();
+  const [setEventEOM] = useSetEventEOMMutation();
   const profile = useAppSelector((state) => state.profile.info);
 
   async function handleChangeEventStatus(status: EventStatusEnum) {
@@ -64,6 +66,23 @@ export function EventTableRowActions({ row }: EventTableRowActionsProps) {
         row.original.isFeatured
           ? "Failed to unpin event"
           : "Failed to pin event"
+      );
+    }
+  }
+
+  async function handleToggleEOM() {
+    try {
+      await setEventEOM({
+        id: row.original.id,
+        body: {
+          isEOM: !row.original.isEOM,
+        },
+      }).unwrap();
+    } catch {
+      toast.error(
+        row.original.isEOM
+          ? "Failed to remove Event of the Month"
+          : "Failed to set Event of the Month"
       );
     }
   }
@@ -106,6 +125,9 @@ export function EventTableRowActions({ row }: EventTableRowActionsProps) {
           <>
             <DropdownMenuItem onClick={handleFeatureEvent}>
               {row.original.isFeatured ? "Unpin" : "Pin"}
+            </DropdownMenuItem>
+            <DropdownMenuItem onClick={handleToggleEOM}>
+              {row.original.isEOM ? "Remove MOE" : "Set as MOE"}
             </DropdownMenuItem>
             <DropdownMenuItem
               onClick={() => handleChangeEventStatus(EventStatusEnum.ARCHIVED)}

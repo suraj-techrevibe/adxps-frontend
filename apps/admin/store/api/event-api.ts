@@ -4,7 +4,12 @@ import {
   EventBookingCreatePayload,
   EventChangeStatusPayload,
   EventCreatePayload,
+  EventEOMPayload,
   EventFeaturePayload,
+  EventGalleryImage,
+  EventGalleryImageAddPayload,
+  EventGalleryImageReorderPayload,
+  EventGalleryImageUpdatePayload,
   EventInfo,
   EventManagementUser,
   EventTicketChangeStatusPayload,
@@ -74,6 +79,18 @@ const eventApi = apiSlice.injectEndpoints({
     }),
 
     featureEvent: builder.mutation<EventInfo, EventFeaturePayload>({
+      query: (payload) => ({
+        url: `/events/${payload.id}/feature`,
+        method: "PATCH",
+        body: payload.body,
+      }),
+      invalidatesTags: (response) => [
+        { type: "Events", id: response?.id },
+        { type: "Events", id: "PARTIAL-LIST" },
+      ],
+    }),
+
+    setEventEOM: builder.mutation<EventInfo, EventEOMPayload>({
       query: (payload) => ({
         url: `/events/${payload.id}/feature`,
         method: "PATCH",
@@ -211,6 +228,61 @@ const eventApi = apiSlice.injectEndpoints({
       }),
       invalidatesTags: [{ type: "EventManagementUsers", id: "PARTIAL-LIST" }],
     }),
+
+    // Event Gallery Images
+    getEventGalleryImages: builder.query<PaginatedResponse<EventGalleryImage>, string | void>({
+      query: (params) => ({
+        url: params ? `/events/gallery?${params}` : `/events/gallery`,
+      }),
+      providesTags: (response) =>
+        response
+          ? [
+              ...response.results.map(({ id }) => ({
+                type: "EventGalleryImages" as const,
+                id,
+              })),
+              { type: "EventGalleryImages", id: "PARTIAL-LIST" },
+            ]
+          : [{ type: "EventGalleryImages", id: "PARTIAL-LIST" }],
+    }),
+
+    addEventGalleryImage: builder.mutation<EventGalleryImage, EventGalleryImageAddPayload>({
+      query: (body) => ({
+        url: `/events/gallery`,
+        method: "POST",
+        body,
+      }),
+      invalidatesTags: [{ type: "EventGalleryImages", id: "PARTIAL-LIST" }],
+    }),
+
+    updateEventGalleryImage: builder.mutation<EventGalleryImage, EventGalleryImageUpdatePayload>({
+      query: ({ id, body }) => ({
+        url: `/events/gallery/${id}`,
+        method: "PATCH",
+        body,
+      }),
+      invalidatesTags: (_, __, arg) => [
+        { type: "EventGalleryImages", id: arg.id },
+        { type: "EventGalleryImages", id: "PARTIAL-LIST" },
+      ],
+    }),
+
+    reorderEventGalleryImage: builder.mutation<EventGalleryImage, EventGalleryImageReorderPayload>({
+      query: ({ id, body }) => ({
+        url: `/events/gallery/${id}/reorder`,
+        method: "PATCH",
+        body,
+      }),
+      invalidatesTags: [{ type: "EventGalleryImages", id: "PARTIAL-LIST" }],
+    }),
+
+    deleteEventGalleryImage: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/events/gallery/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: [{ type: "EventGalleryImages", id: "PARTIAL-LIST" }],
+    }),
   }),
 });
 
@@ -223,6 +295,7 @@ export const {
   useUpdateEventMutation,
   useChangeEventStatusMutation,
   useFeatureEventMutation,
+  useSetEventEOMMutation,
   useGetEventBookingsQuery,
   useLazyGetEventBookingsQuery,
   useGetEventBookingByIdQuery,
@@ -234,4 +307,10 @@ export const {
   useGetEventManagementUsersQuery,
   useAssignUserToEventMutation,
   useRemoveUserFromEventMutation,
+  useGetEventGalleryImagesQuery,
+  useLazyGetEventGalleryImagesQuery,
+  useAddEventGalleryImageMutation,
+  useUpdateEventGalleryImageMutation,
+  useReorderEventGalleryImageMutation,
+  useDeleteEventGalleryImageMutation,
 } = eventApi;

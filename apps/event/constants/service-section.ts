@@ -48,6 +48,6 @@ export const serviceDetailSection = {
     description:
       "Submit your event with us and let's create something memorable together.",
     label: "Register Your Event",
-    href: "#contact",
+    href: "/become-organizer",
   },
 } as const;

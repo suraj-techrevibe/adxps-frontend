@@ -44,7 +44,7 @@ export function deriveEventStatus(eventInfo: EventInfo): EventStatus {
 }
 
 // ── Shared prop type ───────────────────────────────────────────────────────
-type CardProps = { eventInfo: EventInfo };
+type CardProps = { eventInfo: EventInfo; textColor?: string };
 
 // ── Sub-components ─────────────────────────────────────────────────────────
 
@@ -77,7 +77,7 @@ function TodayBadge() {
 }
 
 // ── UpcomingEventCard ──────────────────────────────────────────────────────
-export function UpcomingEventCard({ eventInfo }: CardProps) {
+export function UpcomingEventCard({ eventInfo, textColor }: CardProps) {
   const tz = eventInfo.schedule.timezone;
   const firstOccurrence = eventInfo.schedule.occurrences[0];
   const firstStart = firstOccurrence?.start ? new Date(firstOccurrence.start) : null;
@@ -89,7 +89,7 @@ export function UpcomingEventCard({ eventInfo }: CardProps) {
 
   return (
     <Link href={`/events/${eventInfo.slug}`}>
-      <Card className="pt-0 gap-0 w-full h-full flex flex-col transition-all duration-300 hover:shadow-md overflow-hidden bg-transparent border-[#f5a623]/40 hover:border-[#f5a623] text-white">
+      <Card className={`pt-0 gap-0 w-full h-full flex flex-col transition-all duration-300 hover:shadow-md overflow-hidden bg-transparent border-[#f5a623]/40 hover:border-[#f5a623] ${textColor ?? "text-white"}`}>
         {/* Cover image */}
         <Avatar className="w-full h-auto rounded-none aspect-auto relative">
           <AvatarImage
@@ -109,13 +109,13 @@ export function UpcomingEventCard({ eventInfo }: CardProps) {
 
         {/* Body */}
         <CardHeader className="px-3 pt-3 pb-1 gap-2">
-          <CardTitle className="text-sm font-semibold line-clamp-2 leading-snug text-white">
+          <CardTitle className={`text-sm font-semibold line-clamp-2 leading-snug ${textColor ?? " text-white"}`}>
             {eventInfo.title}
           </CardTitle>
 
           {firstStart && (
             <>
-              <div className="flex items-center justify-between text-xs text-white/80">
+              <div className={`flex items-center justify-between text-xs ${textColor ?? " text-white"}/80`}>
                 <span className="font-semibold">
                   {eventInfo.isFree ? "Free" : `${eventInfo.currency ?? ""}-${minPrice}$`}
                 </span>
@@ -126,7 +126,7 @@ export function UpcomingEventCard({ eventInfo }: CardProps) {
               </div>
 
               {firstEnd && (
-                <div className="flex items-center justify-between text-xs text-white/60">
+                <div className={`flex items-center justify-between text-xs ${textColor ?? " text-white"}/60`}>
                   <span>Day-{formatInTimeZone(firstStart, tz, "EEEE")}</span>
                   <div className="flex items-center gap-1">
                     <Clock className="size-3 shrink-0" />
@@ -154,10 +154,10 @@ export function UpcomingEventCard({ eventInfo }: CardProps) {
 }
 
 // ── OngoingEventCard ───────────────────────────────────────────────────────
-export function OngoingEventCard({ eventInfo }: CardProps) {
+export function OngoingEventCard({ eventInfo, textColor }: CardProps) {
   return (
     <Link href={`/events/${eventInfo.slug}`}>
-      <Card className="pt-0 gap-0 w-full h-full flex flex-col transition-all duration-300 hover:shadow-md overflow-hidden bg-transparent border-[#f5a623]/40 hover:border-[#f5a623] text-white">
+      <Card className={`pt-0 gap-0 w-full h-full flex flex-col transition-all duration-300 hover:shadow-md overflow-hidden bg-transparent border-[#f5a623]/40 hover:border-[#f5a623] ${textColor ?? "text-white"}`}>
         {/* Cover image */}
         <Avatar className="w-full h-auto rounded-none aspect-video relative">
           <AvatarImage
@@ -175,7 +175,7 @@ export function OngoingEventCard({ eventInfo }: CardProps) {
 
         {/* Body */}
         <CardHeader className="px-3 pt-3 pb-1 gap-2">
-          <CardTitle className="text-sm font-semibold line-clamp-2 leading-snug text-white">
+          <CardTitle className={`text-sm font-semibold line-clamp-2 leading-snug ${textColor ?? " text-white"}`}>
             {eventInfo.title}
           </CardTitle>
         </CardHeader>
@@ -192,7 +192,7 @@ export function OngoingEventCard({ eventInfo }: CardProps) {
 }
 
 // ── EndedEventCard ─────────────────────────────────────────────────────────
-export function EndedEventCard({ eventInfo }: CardProps) {
+export function EndedEventCard({ eventInfo, textColor }: CardProps) {
   const tz = eventInfo.schedule.timezone;
   const firstStart = eventInfo.schedule.occurrences[0]?.start
     ? new Date(eventInfo.schedule.occurrences[0].start)
@@ -216,7 +216,7 @@ export function EndedEventCard({ eventInfo }: CardProps) {
 
         {/* Title */}
         <CardHeader className="px-3 pt-3 pb-0 gap-0">
-          <CardTitle className="text-sm font-semibold line-clamp-2 leading-snug text-foreground">
+          <CardTitle className={`text-sm font-semibold line-clamp-2 leading-snug ${textColor ?? "text-foreground"}`}>
             {eventInfo.title}
           </CardTitle>
         </CardHeader>
@@ -240,7 +240,7 @@ export function EndedEventCard({ eventInfo }: CardProps) {
 }
 
 // ── RelatedEventCard ───────────────────────────────────────────────────────
-export function RelatedEventCard({ eventInfo }: CardProps) {
+export function RelatedEventCard({ eventInfo, textColor }: CardProps) {
   const tz = eventInfo.schedule.timezone;
   const first = eventInfo.schedule.occurrences[0];
   const last = eventInfo.schedule.occurrences[eventInfo.schedule.occurrences.length - 1];
@@ -304,7 +304,7 @@ export function RelatedEventCard({ eventInfo }: CardProps) {
 
           {/* Info column */}
           <div className="flex flex-col gap-1 min-w-0 flex-1">
-            <p className="font-bold text-sm leading-snug line-clamp-2 text-foreground">
+            <p className={`font-bold text-sm leading-snug line-clamp-2 ${textColor ?? "text-foreground"}`}>
               {eventInfo.title}
             </p>
             <p className="text-xs text-muted-foreground truncate">
@@ -336,16 +336,14 @@ export function RelatedEventCard({ eventInfo }: CardProps) {
 }
 
 // ── EventCard — smart dispatcher ───────────────────────────────────────────
-type EventCardProps = { eventInfo: EventInfo; status?: EventStatus; variant?: "related" };
+type EventCardProps = { eventInfo: EventInfo; status?: EventStatus; variant?: "related"; textColor?: string };
 
-export function EventCard({ eventInfo, status: statusProp, variant }: EventCardProps) {
-  if (variant === "related") return <RelatedEventCard eventInfo={eventInfo} />;
+export function EventCard({ eventInfo, status: statusProp, variant, textColor }: EventCardProps) {
+  if (variant === "related") return <RelatedEventCard eventInfo={eventInfo} textColor={textColor} />;
 
-  // When no explicit status is given (e.g. search/filter page), use the
-  // theme-aware RelatedEventCard so text matches the light-background layout.
-  if (!statusProp) return <RelatedEventCard eventInfo={eventInfo} />;
+  if (!statusProp) return <RelatedEventCard eventInfo={eventInfo} textColor={textColor} />;
 
-  if (statusProp === "upcoming") return <UpcomingEventCard eventInfo={eventInfo} />;
-  if (statusProp === "ongoing") return <OngoingEventCard eventInfo={eventInfo} />;
-  return <EndedEventCard eventInfo={eventInfo} />;
+  if (statusProp === "upcoming") return <UpcomingEventCard eventInfo={eventInfo} textColor={textColor} />;
+  if (statusProp === "ongoing") return <OngoingEventCard eventInfo={eventInfo} textColor={textColor} />;
+  return <EndedEventCard eventInfo={eventInfo} textColor={textColor} />;
 }

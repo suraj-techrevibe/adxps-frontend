@@ -37,7 +37,7 @@ const EMPTY_FILTERS: FilterState = {
 
 // ─── Build query string from applied filters
 function buildQueryString(f: FilterState, hasFilters: boolean): string {
-    const parts: string[] = hasFilters ? ["limit=10&page=1"] : ["limit=10&page=1", "status=upcoming"];
+    const parts: string[] = ["limit=10&page=1", "status=upcoming"];
 
     if (f.keywords.trim()) {
         parts.push(`keywords=${encodeURIComponent(f.keywords.trim())}`);
@@ -106,7 +106,15 @@ export function EventsByFilterSection() {
 
     const { data, isLoading } = useGetPublicEventsQuery(queryString);
 
-    const events = useMemo(() => data?.results ?? [], [data]);
+    const events = useMemo(() => {
+        const allEvents = data?.results ?? [];
+        // Sort featured events first - create a copy to avoid mutating readonly array
+        return [...allEvents].sort((a, b) => {
+            const aFeatured = a.isFeatured ? 1 : 0;
+            const bFeatured = b.isFeatured ? 1 : 0;
+            return bFeatured - aFeatured;
+        });
+    }, [data]);
 
     // ── Applied filter tags
     const tags: { key: string; label: string }[] = [];
@@ -304,30 +312,31 @@ export function EventsByFilterSection() {
                         )}
                     </div>
 
-                    {/* Active filter tags */}
-                    {tags.length > 0 && (
-                        <div className="flex flex-wrap items-center gap-2 mt-3">
-                            <span className="text-xs text-white/50">Active:</span>
-                            {tags.map((tag) => (
-                                <span
-                                    key={tag.key}
-                                    className="inline-flex items-center gap-1 bg-[#f5a623]/20 border border-[#f5a623]/40 text-[#f5a623] text-xs rounded-sm px-2 py-0.5"
-                                >
-                                    {tag.label}
-                                    <button onClick={() => removeTag(tag.key)} aria-label={`Remove ${tag.label}`} className="hover:text-white">
-                                        <X className="size-3" />
-                                    </button>
-                                </span>
-                            ))}
-                        </div>
-                    )}
+                    <div className="min-h-[32px] flex flex-wrap items-center gap-2 mt-3">
+                        {tags.length > 0 && (
+                            <>
+                                <span className="text-xs text-white/50">Active:</span>
+                                {tags.map((tag) => (
+                                    <span
+                                        key={tag.key}
+                                        className="inline-flex items-center gap-1 bg-[#f5a623]/20 border border-[#f5a623]/40 text-[#f5a623] text-xs rounded-sm px-2 py-0.5"
+                                    >
+                                        {tag.label}
+                                        <button onClick={() => removeTag(tag.key)} aria-label={`Remove ${tag.label}`} className="hover:text-white">
+                                            <X className="size-3" />
+                                        </button>
+                                    </span>
+                                ))}
+                            </>
+                        )}
+                    </div>
                 </RevealWrapper>
 
 
 
                 {/* Event cards slider */}
                 <RevealWrapper>
-                    <div className="flex flex-col gap-3">
+                    <div className="flex flex-col gap-3 min-h-[340px]">
                         {/* Controls row */}
                         <div className="flex items-center justify-between">
                             <p className="text-sm text-white/50">
@@ -365,7 +374,7 @@ export function EventsByFilterSection() {
                                 ))}
                             </div>
                         ) : events.length === 0 ? (
-                            <div className="py-12 text-center text-white/40 text-sm">
+                            <div className="min-h-[410px] flex items-center justify-center text-white/40 text-sm">
                                 No events match your filters. Try adjusting or clearing them.
                             </div>
                         ) : (

@@ -3,6 +3,21 @@ import { Metadata } from "next";
 import { CalendarXIcon, CloudAlertIcon } from "lucide-react";
 
 import { EventCard } from "@/components/shared/event-card";
+import { EventInfo } from "@workspace/types/event";
+
+function getEventStatus(eventInfo: EventInfo): "upcoming" | "ongoing" | "ended" {
+  const now = new Date();
+  const start = eventInfo.schedule.occurrences[0]?.start
+    ? new Date(eventInfo.schedule.occurrences[0].start)
+    : null;
+  const lastOccurrence =
+    eventInfo.schedule.occurrences[eventInfo.schedule.occurrences.length - 1];
+  const end = lastOccurrence?.end ? new Date(lastOccurrence.end) : null;
+  if (!start) return "ended";
+  if (now < start) return "upcoming";
+  if (end && now > end) return "ended";
+  return "ongoing";
+}
 import { SearchFilter } from "@/components/search/search-filter";
 import { SearchPagination } from "@/components/search/search-pagination";
 import { SearchFilterSheet } from "@/components/search/search-filter-sheet";
@@ -116,7 +131,15 @@ export default async function EventSearchPage({
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {events.results.map((option) => {
-                return <EventCard key={option.id} eventInfo={option} />;
+                const status = getEventStatus(option);
+                return (
+                  <EventCard
+                    key={option.id}
+                    eventInfo={option}
+                    status={status === "ended" ? "ended" : "upcoming"}
+                    textColor="text-black"
+                  />
+                );
               })}
             </div>
           )}

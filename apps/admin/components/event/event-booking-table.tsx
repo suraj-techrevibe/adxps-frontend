@@ -14,14 +14,20 @@ import {
   getSortedRowModel,
   useReactTable,
 } from "@tanstack/react-table";
+import { toast } from "@workspace/ui/components/sonner";
 
 import { DataTable } from "@/components/shared/data-table";
 import { DataTablePagination } from "@/components/shared/data-table-pagination";
 import { EventBookingTableToolbar } from "@/components/event/event-booking-toolbar";
 import { eventBookingTableColumns } from "@/components/event/event-booking-table-columns";
 
-import { useGetEventBookingsQuery } from "@/store/api/event-api";
+import {
+  useGetEventBookingsQuery,
+  useGetEventsQuery,
+  useLazyGetEventBookingsQuery,
+} from "@/store/api/event-api";
 import { EventBookingTableSearchInput } from "./event-booking-table-search-input";
+import { exportToCSV } from "@/utils/export-to-csv";
 
 export function EventBookingTable() {
   const [columnVisibility, setColumnVisibility] =
@@ -77,6 +83,82 @@ export function EventBookingTable() {
   const { data: eventBookings, isLoading } =
     useGetEventBookingsQuery(queryString);
 
+  const { data: allEvents } = useGetEventsQuery("limit=100&page=1");
+
+  const [fetchBookingsForExport] = useLazyGetEventBookingsQuery();
+
+  const handleExport = React.useCallback(
+    async (eventId?: string | number) => {
+      try {
+        // Build query for export (all results, no pagination limit)
+        const exportQueryParts = [
+          "limit=10000", // Large limit to get all results
+          "page=1",
+        ];
+
+        const filterParams = columnFilters
+          .filter((filter) => filter.value != null && filter.value !== "")
+          .filter((filter) => filter.id !== "eventId") // Will handle eventId separately
+          .flatMap((filter) => {
+            if (Array.isArray(filter.value)) {
+              return filter.value.map(
+                (v) => `${filter.id}=${encodeURIComponent(v)}`,
+              );
+            }
+            return `${filter.id}=${encodeURIComponent(String(filter.value))}`;
+          });
+
+        if (eventId) {
+          filterParams.push(`eventId=${encodeURIComponent(String(eventId))}`);
+        }
+
+        if (filterParams.length > 0) {
+          exportQueryParts.push(...filterParams);
+        }
+
+        if (globalFilter.length) {
+          exportQueryParts.push(`keywords=${encodeURIComponent(globalFilter)}`);
+        }
+
+        const exportQueryString = exportQueryParts.join("&");
+
+        // Fetch all bookings for export using Redux query
+        const result = await fetchBookingsForExport(exportQueryString);
+
+        if (result.error) {
+          throw new Error("Failed to fetch bookings for export");
+        }
+
+        const bookings = result.data?.results || [];
+
+        if (bookings.length === 0) {
+          toast.error("No bookings to export");
+          return;
+        }
+
+        // Get event title if specific event was selected
+        let eventTitle = undefined;
+        if (eventId) {
+          const selectedEvent = allEvents?.results.find(
+            (e: any) => e.id === eventId
+          );
+          eventTitle = selectedEvent?.title;
+        }
+
+        const filename = eventTitle
+          ? `bookings-${eventTitle.replace(/\s+/g, "-")}-${new Date().toISOString().split("T")[0]}.csv`
+          : `bookings-${new Date().toISOString().split("T")[0]}.csv`;
+
+        exportToCSV(bookings, filename);
+        toast.success("Bookings exported successfully");
+      } catch (error) {
+        console.error("Export failed:", error);
+        toast.error("Failed to export bookings. Please try again.");
+      }
+    },
+    [columnFilters, globalFilter, allEvents, fetchBookingsForExport]
+  );
+
   const table = useReactTable({
     data: eventBookings?.results ?? [],
     columns: eventBookingTableColumns,
@@ -104,7 +186,7 @@ export function EventBookingTable() {
 
   return (
     <div className="space-y-4">
-      <EventBookingTableToolbar table={table}>
+      <EventBookingTableToolbar table={table} onExport={handleExport}>
         <EventBookingTableSearchInput
           text={globalFilter}
           handleChangeText={handleChangeGlobalFilter}

@@ -47,6 +47,7 @@ type NavSublink = {
 
 type NavLink = {
   title: string;
+  module?: string;
   sublinks: NavSublink[];
 };
 
@@ -84,6 +85,7 @@ const navLinks: NavLink[] = [
   },
   {
     title: "Taxation",
+    module: "TAXATION",
     sublinks: [
       {
         title: "File Tax",
@@ -109,6 +111,7 @@ const navLinks: NavLink[] = [
   },
   {
     title: "Travel",
+    module: "TRAVEL",
     sublinks: [
       {
         title: "Hot Deal",
@@ -144,6 +147,7 @@ const navLinks: NavLink[] = [
   },
   {
     title: "Consult",
+    module: "CONSULT",
     sublinks: [
       {
         title: "Appointment Booking",
@@ -169,6 +173,7 @@ const navLinks: NavLink[] = [
   },
   {
     title: "Event",
+    module: "EVENTS",
     sublinks: [
       {
         title: "Overview",
@@ -254,6 +259,12 @@ const navLinks: NavLink[] = [
         title: "Users",
         url: "/users",
         icon: UsersIcon,
+        roles: [UserRoleEnum.SUPER_ADMIN],
+      },
+      {
+        title: "Roles",
+        url: "/roles",
+        icon: Users2Icon,
         roles: [UserRoleEnum.SUPER_ADMIN],
       },
     ],

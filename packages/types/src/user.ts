@@ -56,6 +56,7 @@ type User = {
   assignedAgent?: Agent;
   managedBy?: string;
   managedByUser?: User;
+  authorizedModules?: string[];
 };
 
 type Agent = {

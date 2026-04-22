@@ -20,6 +20,7 @@ export function AccessControlLayout({
 }: AccessControlLayout) {
   const profile = useAppSelector((state) => state.profile.info);
   const isLoading = useAppSelector((state) => state.profile.isLoading);
+  const modules = ["EVENTS", "TRAVEL", "CONSULT", "INQUIRY", "ASSETS", "TAXATION", "REMIT", "TESTIMONIAL", "CAREER", "LOYALTY", "VOUCHERS", "ANALYTICS", "AGENTS", "ROLES", "USERS"];
 
   if (isLoading) {
     return (
@@ -48,7 +49,12 @@ export function AccessControlLayout({
     );
   }
 
-  if (allowedRoles.length > 0 && !allowedRoles.includes(profile.role)) {
+  if (
+    modules.length > 0 &&
+    !profile.authorizedModules?.some((module) =>
+      modules.includes(module as UserRoleEnum)
+    )
+  ) {
     return (
       <section className="w-full min-h-dvh flex flex-col justify-center items-center gap-6 px-6">
         <div className="text-center">
@@ -58,9 +64,9 @@ export function AccessControlLayout({
           </h2>
         </div>
 
-        <Link href="/">
+        <Link href="/dashboard">
           <Button variant="outline" className="cursor-pointer">
-            Back to home
+            Back to Dashboard
           </Button>
         </Link>
       </section>

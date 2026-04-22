@@ -91,7 +91,8 @@ export const apiSlice = createApi({
     "Agent",
     "User",
     "Hierarchy",
-    "EventGalleryImages"
+    "EventGalleryImages",
+    "Roles"
   ],
   endpoints: () => ({}),
 });

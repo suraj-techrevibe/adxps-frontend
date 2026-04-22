@@ -54,13 +54,34 @@ export function Sidebar({
 
       <SidebarContent>
         {navLinks.map((item) => {
-          // Check if user has access to any sublinks in this group
-          const hasAccessToAnySublink = item.sublinks.some(
-            (subitem) => profile?.role && subitem.roles.includes(profile.role)
-          );
+          const isSuperOrAdmin =
+            profile?.role === "SUPER_ADMIN" || profile?.role === "ADMIN";
 
-          // Only render the group if user has access to at least one sublink
-          if (!hasAccessToAnySublink) {
+          // Check if module is authorized
+          const isModuleAuthorized =
+            !item.module ||
+            isSuperOrAdmin ||
+            (profile?.authorizedModules &&
+              Array.isArray(profile.authorizedModules) &&
+              profile.authorizedModules.includes(item.module));
+
+          // Check if user has access to any sublinks in this group
+          const hasAccessToAnySublink = item.sublinks.some((subitem) => {
+            // Role-based check (ADMIN, SUPER_ADMIN with explicit roles)
+            if (profile?.role && subitem.roles.includes(profile.role))
+              return true;
+
+            // Module-based check: if this nav group's module is authorized
+            if (
+              item.module &&
+              profile?.authorizedModules?.includes(item.module)
+            )
+              return true;
+
+            return false;
+          });
+
+          if (!isModuleAuthorized || !hasAccessToAnySublink) {
             return null;
           }
 
@@ -70,7 +91,13 @@ export function Sidebar({
               <SidebarGroupContent>
                 <SidebarMenu>
                   {item.sublinks.map((subitem) => {
-                    if (profile?.role && subitem.roles.includes(profile.role)) {
+                    const hasRoleAccess =
+                      profile?.role && subitem.roles.includes(profile.role);
+                    const hasModuleAccess =
+                      item.module &&
+                      profile?.authorizedModules?.includes(item.module);
+
+                    if (hasRoleAccess || hasModuleAccess) {
                       return (
                         <SidebarMenuItem key={subitem.title}>
                           <SidebarMenuButton

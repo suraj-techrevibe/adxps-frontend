@@ -17,9 +17,10 @@ import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
 
 import { User } from "@workspace/types/user";
-import { userRoles } from "@/constants/user/user-roles";
+import { userRoles as defaultRoles } from "@/constants/user/user-roles";
 import { useAppSelector } from "@/hooks/use-app-selector";
 import { useUpdateUserRoleByIdMutation } from "@/store/api/user-api";
+import { useGetRolesQuery } from "@/store/api/role-api";
 
 interface UserTableRowActionsProps {
   row: Row<User>;
@@ -29,6 +30,9 @@ export function UserTableRowActions({ row }: UserTableRowActionsProps) {
   const profile = useAppSelector((state) => state.profile.info);
 
   const [updateUserRole] = useUpdateUserRoleByIdMutation();
+  const { data: rolesData } = useGetRolesQuery("limit=100");
+  
+  const roles = rolesData?.results?.map((r: any) => ({ label: r.name, value: r.name })) || defaultRoles;
 
   async function handleChangeUserRole(role: string) {
     try {
@@ -63,7 +67,7 @@ export function UserTableRowActions({ row }: UserTableRowActionsProps) {
 
         <DropdownMenuLabel>Change Role</DropdownMenuLabel>
         <DropdownMenuGroup>
-          {userRoles.map((role) => {
+          {roles.map((role: any) => {
             return (
               <DropdownMenuCheckboxItem
                 key={role.value}

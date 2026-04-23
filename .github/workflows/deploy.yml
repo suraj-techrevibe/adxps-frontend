@@ -1,0 +1,90 @@
+name: Deploy Frontend to VPS
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Install sshpass
+        run: sudo apt-get update && sudo apt-get install -y sshpass
+
+      - name: Deploy via SSH
+        env:
+          SSH_PASSWORD: ${{ secrets.SSH_PASSWORD }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          FRONTEND_ENV: ${{ secrets.FRONTEND_ENV }}
+        run: |
+          sshpass -p "$SSH_PASSWORD" \
+          ssh -o StrictHostKeyChecking=no \
+          -p $SSH_PORT \
+          $SSH_USER@$SSH_HOST << 'DEPLOY_EOF'
+
+            set -e
+
+            echo "🚀 Starting frontend deployment..."
+
+            REPO_DIR="/home/sooraj/adxps-frontend"
+
+            # ── Pull latest code ──────────────────────────────────
+            cd $REPO_DIR
+            echo "📥 Pulling latest code..."
+            git pull origin main
+
+            # ── Write production environment ──────────────────────
+            echo "📝 Writing production .env..."
+            cat > .env.local << 'ENVEOF'
+          NEXT_PUBLIC_DOMAIN_API=https://api.adxps.com.au/v1
+          NEXT_PUBLIC_DOMAIN_CORE=https://www.adxps.com.au
+          NEXT_PUBLIC_DOMAIN_AUTH=https://auth.adxps.com.au
+          NEXT_PUBLIC_DOMAIN_ACCOUNT=https://account.adxps.com.au
+          NEXT_PUBLIC_DOMAIN_ADMIN=https://admin.adxps.com.au
+          NEXT_PUBLIC_DOMAIN_TAX=https://tax.adxps.com.au
+          NEXT_PUBLIC_DOMAIN_TRAVEL=https://travel.adxps.com.au
+          NEXT_PUBLIC_DOMAIN_CONSULT=https://consult.adxps.com.au
+          NEXT_PUBLIC_DOMAIN_EVENT=https://event.adxps.com.au
+          NEXT_PUBLIC_DOMAIN_REMIT=https://adremit.com.au
+          NEXT_PUBLIC_DOMAIN_IT=https://techrevibe.com
+          ENVEOF
+
+            # Copy env to all apps (Next.js reads from app root)
+            for app in core auth account admin taxation travel consult event; do
+              cp .env.local apps/$app/.env.local
+            done
+
+            # ── Install dependencies ──────────────────────────────
+            echo "📦 Installing dependencies..."
+            pnpm install --frozen-lockfile
+
+            # ── Build all apps ────────────────────────────────────
+            echo "🏗️  Building all apps with Turbo..."
+            pnpm turbo build
+
+            # ── Restart PM2 processes ─────────────────────────────
+            echo "🔄 Restarting PM2 processes..."
+
+            if pm2 describe adxps-core > /dev/null 2>&1; then
+              echo "  ↻ Restarting existing PM2 processes..."
+              pm2 reload ecosystem.config.json
+            else
+              echo "  ▶ Starting PM2 processes for first time..."
+              pm2 start ecosystem.config.json
+            fi
+
+            pm2 save
+
+            echo ""
+            echo "✅ Frontend deployment completed!"
+            echo "📊 PM2 Status:"
+            pm2 list | grep adxps
+
+          DEPLOY_EOF

@@ -7,6 +7,7 @@ import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 
 import { GALLERY_POSITIONS, GalleryPosition, gallerySection } from "@/constants/gallery-section";
 import { useGetPublicGalleryImagesQuery } from "@/store/api/eventApi";
+import { Skeleton } from "@workspace/ui/components/skeleton";
 
 const GAP = 20;
 const DRAG_THRESHOLD = 50;
@@ -19,9 +20,8 @@ export function getSlot(relPos: number): GalleryPosition | undefined {
     return GALLERY_POSITIONS[slotIndex];
 }
 
-
 export function GallerySection() {
-    const { data } = useGetPublicGalleryImagesQuery();
+    const { data, isLoading } = useGetPublicGalleryImagesQuery();
     const images = data ?? [];
     const [activeIndex, setActiveIndex] = useState(0);
 
@@ -75,89 +75,102 @@ export function GallerySection() {
             className="w-full px-6 py-6 "
         >
             <div className="max-w-[80rem] mx-auto flex flex-col items-center gap-10">
+                {
+                    isLoading ? (
+                        <div className="flex gap-4 overflow-hidden">
+                            {Array.from({ length: 4 }).map((_, i) => (
+                                <Skeleton
+                                    key={i}
+                                    className="shrink-0 w-[220px] h-[320px] rounded-sm"
+                                />
+                            ))}
+                        </div>
+                    ) :
+                        images.length > 0 &&
+                        (<>
+                            {/* Header */}
+                            <div className="text-center flex flex-col gap-1">
+                                <RevealWrapper>
+                                    <p className="text-sm font-medium text-muted-foreground uppercase tracking-widest">
+                                        {gallerySection.label}
+                                    </p>
+                                </RevealWrapper>
+                                <RevealWrapper>
+                                    <h2 className="scroll-m-20 text-3xl md:text-4xl font-serif font-normal tracking-tight">
+                                        {gallerySection.heading}
+                                    </h2>
+                                </RevealWrapper>
+                            </div>
 
-                {/* Header */}
-                <div className="text-center flex flex-col gap-1">
-                    <RevealWrapper>
-                        <p className="text-sm font-medium text-muted-foreground uppercase tracking-widest">
-                            {gallerySection.label}
-                        </p>
-                    </RevealWrapper>
-                    <RevealWrapper>
-                        <h2 className="scroll-m-20 text-3xl md:text-4xl font-serif font-normal tracking-tight">
-                            {gallerySection.heading}
-                        </h2>
-                    </RevealWrapper>
-                </div>
-
-                {images.length > 0 && (<>
-                {/* ── Slider — drag the strip or click a side image to bring it center ── */}
-                <div className="w-full">
-                    {/* Viewport — clips, no scrollbar */}
-                    <div
-                        className="w-full overflow-hidden cursor-grab active:cursor-grabbing select-none"
-                        style={{ height: `${STRIP_HEIGHT}px` }}
-                        onPointerDown={onPointerDown}
-                        onPointerMove={onPointerMove}
-                        onPointerUp={onPointerUp}
-                        onPointerCancel={() => { dragStartX.current = null; }}
-                    >
-                        {/* Track — shifted so activeIndex is always horizontally centered */}
-                        <div
-                            className="flex items-start transition-transform duration-500 ease-in-out"
-                            style={{
-                                gap: `${GAP}px`,
-                                transform: `translateX(calc(50% - ${translateX}px))`,
-                            }}
-                        >
-                            {images.map((image, index) => {
-                                const relPos = index - activeIndex;
-                                const hidden = Math.abs(relPos) > 2;
-                                const slot = getSlot(relPos) || { w: 0, h: 0, offsetY: 0, opacity: 0 };
-                                const isActive = relPos === 0;
-
-                                return (
+                            {/* ── Slider — drag the strip or click a side image to bring it center ── */}
+                            <div className="w-full">
+                                {/* Viewport — clips, no scrollbar */}
+                                <div
+                                    className="w-full overflow-hidden cursor-grab active:cursor-grabbing select-none"
+                                    style={{ height: `${STRIP_HEIGHT}px` }}
+                                    onPointerDown={onPointerDown}
+                                    onPointerMove={onPointerMove}
+                                    onPointerUp={onPointerUp}
+                                    onPointerCancel={() => { dragStartX.current = null; }}
+                                >
+                                    {/* Track — shifted so activeIndex is always horizontally centered */}
                                     <div
-                                        key={index}
-                                        onClick={() => { if (!didDrag.current) setActiveIndex(index); }}
-                                        className="shrink-0 overflow-hidden rounded-sm shadow-lg transition-all duration-500 ease-in-out"
+                                        className="flex items-start transition-transform duration-500 ease-in-out"
                                         style={{
-                                            width: hidden ? 0 : `${slot.w}px`,
-                                            height: hidden ? 0 : `${slot.h}px`,
-                                            opacity: hidden ? 0 : slot.opacity,
-                                            marginTop: hidden ? 0 : `${slot.offsetY}px`,
-                                            cursor: isActive ? "grab" : "pointer",
+                                            gap: `${GAP}px`,
+                                            transform: `translateX(calc(50% - ${translateX}px))`,
                                         }}
                                     >
-                                        <Image
-                                            src={image.url}
-                                            alt="Gallery image"
-                                            width={400}
-                                            height={500}
-                                            className="w-full h-full object-cover pointer-events-none"
-                                        />
-                                    </div>
-                                );
-                            })}
-                        </div>
-                    </div>
-                </div>
+                                        {images.map((image, index) => {
+                                            const relPos = index - activeIndex;
+                                            const hidden = Math.abs(relPos) > 2;
+                                            const slot = getSlot(relPos) || { w: 0, h: 0, offsetY: 0, opacity: 0 };
+                                            const isActive = relPos === 0;
 
-                {/* Dot indicators */}
-                <div className="flex gap-2 items-center">
-                    {images.map((_, i) => (
-                        <button
-                            key={i}
-                            onClick={() => setActiveIndex(i)}
-                            aria-label={`Go to image ${i + 1}`}
-                            className={`rounded-full transition-all duration-300 ${i === activeIndex
-                                ? "w-6 h-1.5 bg-[#1e2a6e]"
-                                : "w-1.5 h-1.5 bg-[#1e2a6e]/30"
-                                }`}
-                        />
-                    ))}
-                </div>
-                </>)}
+                                            return (
+                                                <div
+                                                    key={index}
+                                                    onClick={() => { if (!didDrag.current) setActiveIndex(index); }}
+                                                    className="shrink-0 overflow-hidden rounded-sm shadow-lg transition-all duration-500 ease-in-out"
+                                                    style={{
+                                                        width: hidden ? 0 : `${slot.w}px`,
+                                                        height: hidden ? 0 : `${slot.h}px`,
+                                                        opacity: hidden ? 0 : slot.opacity,
+                                                        marginTop: hidden ? 0 : `${slot.offsetY}px`,
+                                                        cursor: isActive ? "grab" : "pointer",
+                                                    }}
+                                                >
+                                                    <Image
+                                                        src={image.url}
+                                                        alt="Gallery image"
+                                                        width={400}
+                                                        height={500}
+                                                        className="w-full h-full object-cover pointer-events-none"
+                                                    />
+                                                </div>
+                                            );
+                                        })}
+                                    </div>
+                                </div>
+                            </div>
+
+                            {/* Dot indicators */}
+                            <div className="flex gap-2 items-center">
+                                {images.map((_, i) => (
+                                    <button
+                                        key={i}
+                                        onClick={() => setActiveIndex(i)}
+                                        aria-label={`Go to image ${i + 1}`}
+                                        className={`rounded-full transition-all duration-300 ${i === activeIndex
+                                            ? "w-6 h-1.5 bg-[#1e2a6e]"
+                                            : "w-1.5 h-1.5 bg-[#1e2a6e]/30"
+                                            }`}
+                                    />
+                                ))}
+                            </div>
+
+                        </>)
+                }
 
             </div>
         </section>

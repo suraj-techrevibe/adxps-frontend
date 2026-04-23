@@ -27,7 +27,7 @@ import {
   useLazyGetEventBookingsQuery,
 } from "@/store/api/event-api";
 import { EventBookingTableSearchInput } from "./event-booking-table-search-input";
-import { exportToCSV } from "@/utils/export-to-csv";
+import { exportBookingsToCSV } from "@/utils/export-to-csv";
 
 export function EventBookingTable() {
   const [columnVisibility, setColumnVisibility] =
@@ -149,7 +149,7 @@ export function EventBookingTable() {
           ? `bookings-${eventTitle.replace(/\s+/g, "-")}-${new Date().toISOString().split("T")[0]}.csv`
           : `bookings-${new Date().toISOString().split("T")[0]}.csv`;
 
-        exportToCSV(bookings, filename);
+        exportBookingsToCSV(bookings, filename);
         toast.success("Bookings exported successfully");
       } catch (error) {
         console.error("Export failed:", error);

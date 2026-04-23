@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 
 export default function VoucherHistoryPage() {
   return (
-    <section className="space-y-4 w-full">
+    <section className="space-y-4 w-full min-h-screen">
       <h2 className="text-lg font-bold">Vouchers</h2>
       <VoucherList />
     </section>

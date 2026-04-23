@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 export default function AdCoinOverviewPage() {
   return (
-    <section className="space-y-4 w-full">
+    <section className="space-y-4 w-full min-h-screen">
       <h2 className="text-lg font-bold">AD Coins Overview</h2>
       <LoyaltyOverview />
       <LoyaltyTransactionList />

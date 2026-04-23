@@ -19,6 +19,7 @@ type SignupUserPayload = {
 type VerifyAccountPayload = {
   email: string;
   code: string;
+  referralCode?: string;
 };
 
 type SendVerificationCodePayload = {

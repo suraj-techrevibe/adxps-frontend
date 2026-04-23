@@ -3,7 +3,7 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 import { Loader2Icon } from "lucide-react";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
 
 import {
@@ -27,6 +27,8 @@ import { PhoneInput } from "@workspace/ui/components/phone-input";
 export function SignupForm() {
   const router = useRouter();
   const [signupUser, { isLoading }] = useSignupUserMutation();
+  const searchParams = useSearchParams();
+  const referralCode = searchParams.get("referralCode");
 
   const form = useForm<SignupFormValues>({
     mode: "onSubmit",
@@ -45,7 +47,7 @@ export function SignupForm() {
       await signupUser(formValues).unwrap();
       toast.success("Verification email sent. Please check your email.");
       router.push(
-        `/verify-account?email=${encodeURIComponent(formValues.email)}`
+        `/verify-account?email=${encodeURIComponent(formValues.email)}&referralCode=${encodeURIComponent(referralCode ?? "")}`
       );
     } catch (error: unknown) {
       let errorMessage = "Failed to signup";

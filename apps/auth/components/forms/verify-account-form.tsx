@@ -53,6 +53,7 @@ export function VerifyAccountForm() {
   async function handleFormSubmit(formValues: VerifyAccountFormValues) {
     try {
       const email = searchParams.get("email");
+      const referralCode = searchParams.get("referralCode");
 
       if (!email) {
         throw new Error("Email not found");
@@ -61,6 +62,7 @@ export function VerifyAccountForm() {
       await verifyAccount({
         code: formValues.code,
         email,
+        referralCode: referralCode as string | undefined,
       }).unwrap();
       toast.success("Account verified successfully");
       router.push("/login");

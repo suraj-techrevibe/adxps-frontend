@@ -2,7 +2,6 @@
 
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
-import { z } from "zod";
 import { useState } from "react";
 
 import {
@@ -22,6 +21,11 @@ import { Input } from "@workspace/ui/components/input";
 import { Textarea } from "@workspace/ui/components/textarea";
 import { Label } from "@workspace/ui/components/label";
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
+import { ContactFormData, contactSchema } from "@/schemas/contact-us";
+import { useSendMessageMutation } from "@/store/api/contact-us-api";
+import { toast } from "@workspace/ui/components/sonner";
+import { footerSocials } from "@/constants/footer-links";
+import Link from "next/link";
 
 export const contactInfo = {
     heading: "Contact Us",
@@ -40,46 +44,11 @@ export const contactInfo = {
     ],
 } as const;
 
-// ─── Zod Schema ────────────────────────────────────────────────────────────────
-
-const contactSchema = z.object({
-    firstName: z
-        .string()
-        .min(2, "First name must be at least 2 characters")
-        .max(50, "First name must be under 50 characters")
-        .regex(/^[A-Za-z\s'-]+$/, "First name contains invalid characters"),
-    lastName: z
-        .string()
-        .min(2, "Last name must be at least 2 characters")
-        .max(50, "Last name must be under 50 characters")
-        .regex(/^[A-Za-z\s'-]+$/, "Last name contains invalid characters"),
-    email: z
-        .string()
-        .min(1, "Email is required")
-        .email("Please enter a valid email address"),
-    phone: z
-        .string()
-        .min(7, "Phone number must be at least 7 digits")
-        .max(15, "Phone number must be under 15 digits")
-        .regex(/^\+?[\d\s\-().]+$/, "Please enter a valid phone number"),
-    message: z
-        .string()
-        .min(10, "Message must be at least 10 characters")
-        .max(1000, "Message must be under 1000 characters"),
-    helpType: z.string().optional(),
-});
-
-type ContactFormData = z.infer<typeof contactSchema>;
-
-// ─── Social icon map ───────────────────────────────────────────────────────────
-
 const SOCIAL_ICONS: Record<string, React.ReactNode> = {
     "Twitter / X": <Twitter size={15} />,
     Instagram: <Instagram size={15} />,
     LinkedIn: <Linkedin size={15} />,
 };
-
-// ─── Reusable field wrapper ────────────────────────────────────────────────────
 
 interface FieldProps {
     label: string;
@@ -103,10 +72,9 @@ function Field({ label, error, children }: FieldProps) {
     );
 }
 
-// ─── Contact Section ───────────────────────────────────────────────────────────
-
 export function ContactSection() {
     const [submitted, setSubmitted] = useState(false);
+    const [sendMessage] = useSendMessageMutation();
 
     const {
         register,
@@ -119,11 +87,21 @@ export function ContactSection() {
     });
 
     const onSubmit = async (data: ContactFormData) => {
-        // Replace with your actual API call
-        await new Promise((resolve) => setTimeout(resolve, 1200));
-        console.log("Form submitted:", data);
-        setSubmitted(true);
-        reset();
+
+        try {
+
+            await sendMessage(data);
+
+            toast.success("Message sent successfully!");
+
+            setSubmitted(true);
+            reset();
+
+        } catch (error) {
+
+            toast.error("Failed to send message. Please try again later.");
+        }
+
     };
 
     return (
@@ -183,17 +161,23 @@ export function ContactSection() {
                         </ul>
 
                         {/* Socials */}
-                        <div className="flex gap-3 mt-auto pt-4">
-                            {contactInfo.socials.map(({ label, href }) => (
-                                <a
-                                    key={label}
-                                    href={href}
-                                    aria-label={label}
-                                    className="w-9 h-9 rounded-full bg-white/10 hover:bg-[#f5a623] text-white flex items-center justify-center transition-all duration-200 hover:-translate-y-0.5"
+                        <div className="flex gap-3 justify-center items-center mt-auto pt-4">
+
+                            {footerSocials.map((social) => (
+                                <Link
+                                    key={social.label}
+                                    prefetch={false}
+                                    href={social.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    aria-label={social.label}
+                                    className=" bg-white rounded-full p-1 text-black hover:text-blue-900 transition-colors"
                                 >
-                                    {SOCIAL_ICONS[label]}
-                                </a>
+                                    <social.icon className="size-4" />
+                                </Link>
                             ))}
+
+
                         </div>
                     </div>
 

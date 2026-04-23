@@ -106,15 +106,7 @@ export function EventsByFilterSection() {
 
     const { data, isLoading } = useGetPublicEventsQuery(queryString);
 
-    const events = useMemo(() => {
-        const allEvents = data?.results ?? [];
-        // Sort featured events first - create a copy to avoid mutating readonly array
-        return [...allEvents].sort((a, b) => {
-            const aFeatured = a.isFeatured ? 1 : 0;
-            const bFeatured = b.isFeatured ? 1 : 0;
-            return bFeatured - aFeatured;
-        });
-    }, [data]);
+    const events = useMemo(() => data?.results ?? [], [data]);
 
     // ── Applied filter tags
     const tags: { key: string; label: string }[] = [];
@@ -332,66 +324,62 @@ export function EventsByFilterSection() {
                     </div>
                 </RevealWrapper>
 
-
-
                 {/* Event cards slider */}
-                <RevealWrapper>
-                    <div className="flex flex-col gap-3 min-h-[340px]">
-                        {/* Controls row */}
-                        <div className="flex items-center justify-between">
-                            <p className="text-sm text-white/50">
-                                {isLoading
-                                    ? "Loading…"
-                                    : events.length === 0
-                                        ? "No events found"
-                                        : `${events.length} event${events.length !== 1 ? "s" : ""} found`}
-                            </p>
-                            <div className="flex items-center gap-2">
-                                <button
-                                    onClick={prevCard}
-                                    disabled={cardIndex === 0 || events.length === 0}
-                                    aria-label="Previous"
-                                    className="flex items-center justify-center w-8 h-8 rounded-sm border border-white/20 hover:border-[#f5a623] hover:text-[#f5a623] text-white/60 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
-                                >
-                                    <ChevronLeft className="size-4" />
-                                </button>
-                                <button
-                                    onClick={nextCard}
-                                    disabled={cardIndex >= events.length - 1 || events.length === 0}
-                                    aria-label="Next"
-                                    className="flex items-center justify-center w-8 h-8 rounded-sm border border-white/20 hover:border-[#f5a623] hover:text-[#f5a623] text-white/60 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
-                                >
-                                    <ChevronRight className="size-4" />
-                                </button>
-                            </div>
-                        </div>
-
-                        {/* Skeleton */}
-                        {isLoading ? (
-                            <div className="flex gap-4 overflow-hidden">
-                                {Array.from({ length: 4 }).map((_, i) => (
-                                    <Skeleton key={i} className="shrink-0 w-[220px] h-[320px] rounded-sm" />
-                                ))}
-                            </div>
-                        ) : events.length === 0 ? (
-                            <div className="min-h-[410px] flex items-center justify-center text-white/40 text-sm">
-                                No events match your filters. Try adjusting or clearing them.
-                            </div>
-                        ) : (
-                            /* Scrollable strip */
-                            <div
-                                ref={trackRef}
-                                className="flex gap-4 overflow-x-auto scroll-smooth [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+                <div className="flex flex-col gap-3 min-h-[340px]">
+                    {/* Controls row */}
+                    <div className="flex items-center justify-between">
+                        <p className="text-sm text-white/50">
+                            {isLoading
+                                ? "Loading…"
+                                : events.length === 0
+                                    ? "No events found"
+                                    : `${events.length} event${events.length !== 1 ? "s" : ""} found`}
+                        </p>
+                        <div className="flex items-center gap-2">
+                            <button
+                                onClick={prevCard}
+                                disabled={cardIndex === 0 || events.length === 0}
+                                aria-label="Previous"
+                                className="flex items-center justify-center w-8 h-8 rounded-sm border border-white/20 hover:border-[#f5a623] hover:text-[#f5a623] text-white/60 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
                             >
-                                {events.map((event) => (
-                                    <div key={event.id} className="shrink-0 w-[220px]">
-                                        <EventCard eventInfo={event} status="upcoming" />
-                                    </div>
-                                ))}
-                            </div>
-                        )}
+                                <ChevronLeft className="size-4" />
+                            </button>
+                            <button
+                                onClick={nextCard}
+                                disabled={cardIndex >= events.length - 1 || events.length === 0}
+                                aria-label="Next"
+                                className="flex items-center justify-center w-8 h-8 rounded-sm border border-white/20 hover:border-[#f5a623] hover:text-[#f5a623] text-white/60 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                            >
+                                <ChevronRight className="size-4" />
+                            </button>
+                        </div>
                     </div>
-                </RevealWrapper>
+
+                    {/* Skeleton */}
+                    {isLoading ? (
+                        <div className="flex gap-4 overflow-hidden">
+                            {Array.from({ length: 6 }).map((_, i) => (
+                                <Skeleton key={i} className="shrink-0 w-[220px] h-[320px] rounded-sm" />
+                            ))}
+                        </div>
+                    ) : events.length === 0 ? (
+                        <div className="min-h-[410px] flex items-center justify-center text-white/40 text-sm">
+                            No events match your filters. Try adjusting or clearing them.
+                        </div>
+                    ) : (
+                        /* Scrollable strip */
+                        <div
+                            ref={trackRef}
+                            className="flex gap-4 overflow-x-auto scroll-smooth [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+                        >
+                            {events.map((event) => (
+                                <div key={event.id} className="shrink-0 w-[220px]">
+                                    <EventCard eventInfo={event} status="upcoming" />
+                                </div>
+                            ))}
+                        </div>
+                    )}
+                </div>
 
             </div>
         </section>

@@ -7,6 +7,7 @@ import { ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 import { EventCard } from "@/components/shared/event-card";
 import { useGetPublicEventsQuery } from "@/store/api/eventApi";
+import { Skeleton } from "@workspace/ui/components/skeleton";
 
 const VISIBLE = 10; // cards visible at a time
 
@@ -47,11 +48,10 @@ const PastEvents = () => {
             className="relative w-full max-w-[80rem] mx-auto"
         >
             <div className="w-full py-12">
+                <div className="flex flex-col gap-4 w-full px-6 py-8 rounded-xl">
 
-                <RevealWrapper>
-                    <div className="flex flex-col gap-4 w-full px-6 py-8 rounded-xl">
-
-                        {/* ── Header row ── */}
+                    {/* ── Header row ── */}
+                    <RevealWrapper>
                         <div className="flex items-center justify-between">
                             {/* Left: title + view all */}
                             <div className="flex items-center gap-3">
@@ -109,21 +109,31 @@ const PastEvents = () => {
                                 </div>
                             </div>
                         </div>
+                    </RevealWrapper>
 
-                        {/* ── Cards strip ── */}
-                        <div
-                            ref={trackRef}
-                            className="flex gap-4 overflow-x-auto scroll-smooth [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
-                        >
-                            {events.map((event) => (
-                                <div key={event.id} className="shrink-0 w-[200px]">
-                                    <EventCard eventInfo={event} status="ended" />
+                    {/* ── Cards strip ── */}
+                    <div
+                        ref={trackRef}
+                        className="flex gap-4 overflow-x-auto scroll-smooth [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+                    >
+                        {
+                            isLoading ? (
+                                <div className="flex gap-4 overflow-hidden">
+                                    {Array.from({ length: 6 }).map((_, i) => (
+                                        <Skeleton key={i} className="shrink-0 w-[220px] h-[320px] rounded-sm" />
+                                    ))}
                                 </div>
-                            ))}
-                        </div>
-
+                            ) : (
+                                events.map((event) => (
+                                    <div key={event.id} className="shrink-0 w-[200px]">
+                                        <EventCard eventInfo={event} status="ended" />
+                                    </div>
+                                )
+                                ))
+                        }
                     </div>
-                </RevealWrapper>
+
+                </div>
 
             </div>
 

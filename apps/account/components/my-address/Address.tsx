@@ -273,7 +273,7 @@ function Address() {
     }
 
     return (
-        <section className="w-full flex flex-col gap-6">
+        <section className="w-full flex flex-col gap-6 min-h-screen">
             {/* Header */}
             <div className="flex items-center justify-between">
                 <div>

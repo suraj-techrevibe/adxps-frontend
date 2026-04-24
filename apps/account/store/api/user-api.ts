@@ -69,6 +69,20 @@ const userApi = apiSlice.injectEndpoints({
         body: data,
       }),
     }),
+    getManagedUsers: builder.query<any, { page?: number; limit?: number; search?: string }>({
+      query: (params) => {
+        const urlParams = new URLSearchParams();
+        if (params.page) urlParams.set("page", params.page.toString());
+        if (params.limit) urlParams.set("limit", params.limit.toString());
+        if (params.search) urlParams.set("search", params.search);
+
+        return {
+          url: "/users/me/managed-users",
+          params: Object.fromEntries(urlParams),
+        };
+      },
+      providesTags: ["Profile"],
+    }),
   }),
 });
 
@@ -82,5 +96,6 @@ export const {
   useUpdateAddressMutation,
   useDeleteAddressMutation,
   useSetDefaultAddressMutation,
-  useChangePasswordMutation
+  useChangePasswordMutation,
+  useGetManagedUsersQuery,
 } = userApi;

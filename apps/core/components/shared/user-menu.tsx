@@ -5,6 +5,7 @@ import {
   LayoutGridIcon,
   LogOutIcon,
   UserCircleIcon,
+  UsersIcon,
 } from "lucide-react";
 import React from "react";
 import Link from "next/link";
@@ -98,6 +99,14 @@ export function UserMenu() {
         <DropdownMenuSeparator />
 
         <DropdownMenuGroup>
+          <Link
+            href={`${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/profile`}
+            prefetch={false}
+          >
+            <DropdownMenuItem className="cursor-pointer">
+              <UserCircleIcon /> Profile
+            </DropdownMenuItem>
+          </Link>
           {[UserRoleEnum.SUPER_ADMIN, UserRoleEnum.ADMIN].includes(
             profile.role,
           ) ? (
@@ -111,14 +120,16 @@ export function UserMenu() {
             </Link>
           ) : (
             <>
-              <Link
-                href={`${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/profile`}
-                prefetch={false}
-              >
-                <DropdownMenuItem className="cursor-pointer">
-                  <UserCircleIcon /> Profile
-                </DropdownMenuItem>
-              </Link>
+              {[UserRoleEnum.EVENT_AGENT, UserRoleEnum.TRAVEL_AGENT, UserRoleEnum.CONSULT_AGENT, UserRoleEnum.TAXATION_AGENT].includes(profile.role) && (
+                <Link
+                  href={`${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/managed-users`}
+                  prefetch={false}
+                >
+                  <DropdownMenuItem className="cursor-pointer">
+                    <UsersIcon /> Managed Users
+                  </DropdownMenuItem>
+                </Link>
+              )}
               <Link
                 href={`${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/ad-coins`}
                 prefetch={false}

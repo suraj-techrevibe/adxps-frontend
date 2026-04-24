@@ -29,7 +29,7 @@ jobs:
 
             echo "🚀 Starting frontend deployment..."
 
-            REPO_DIR="/home/sooraj/adxps-frontend"
+            REPO_DIR="/root/adxps-frontend"
 
             # ── Pull latest code ──────────────────────────────────
             cd $REPO_DIR

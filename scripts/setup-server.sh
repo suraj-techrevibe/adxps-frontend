@@ -8,8 +8,8 @@
 
 set -e
 
-REPO_DIR="/home/sooraj/adxps-frontend"
-GITHUB_REPO="https://github.com/your-org/adxps-frontend.git"  # ← UPDATE THIS
+REPO_DIR="/root/adxps-frontend"
+GITHUB_REPO="https://github.com/adxps/adxps-frontend"  # ← UPDATE THIS
 
 echo "═══════════════════════════════════════════════════════"
 echo "  🚀 ADXPS Frontend — Server Setup"

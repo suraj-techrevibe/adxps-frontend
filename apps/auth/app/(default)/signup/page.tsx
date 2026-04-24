@@ -1,13 +1,14 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Metadata } from "next";
+import { Suspense } from "react";
 
 import { SignupForm } from "@/components/forms/signup-form";
 
 export const metadata: Metadata = {
   title: "Signup - ADXPS",
   description:
-    "Create your AD Express Services account today for easy access to our agency’s services, updates, and exclusive offers.",
+    "Create your AD Express Services account today for easy access to our agency's services, updates, and exclusive offers.",
 };
 
 export default function SignupPage() {
@@ -43,7 +44,9 @@ export default function SignupPage() {
         </div>
       </div>
 
-      <SignupForm />
+      <Suspense fallback={null}>
+        <SignupForm />
+      </Suspense>
 
       <div className="text-muted-foreground *:[a]:hover:text-primary text-center text-xs text-balance *:[a]:underline *:[a]:underline-offset-4">
         By clicking continue, you agree to our&nbsp;
@@ -65,3 +68,4 @@ export default function SignupPage() {
     </div>
   );
 }
+

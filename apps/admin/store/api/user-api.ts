@@ -3,6 +3,7 @@ import { PaginatedResponse } from "@workspace/types/response";
 import { User, UserUpdatePayload } from "@workspace/types/user";
 
 const userApi = apiSlice.injectEndpoints({
+  overrideExisting: true,
   endpoints: (builder) => ({
     getProfile: builder.query<User, void>({
       query: () => ({
@@ -18,7 +19,7 @@ const userApi = apiSlice.injectEndpoints({
       providesTags: (response) =>
         response
           ? [
-              ...response.results.map(({ id }) => ({
+              ...(response?.results || []).map(({ id }) => ({
                 type: "Users" as const,
                 id,
               })),
@@ -38,7 +39,7 @@ const userApi = apiSlice.injectEndpoints({
       providesTags: (response) =>
         response
           ? [
-              ...(response as any)?.results?.map((user:any) => ({
+              ...((response as any)?.results || []).map((user: any) => ({
                 type: "Users" as const,
                 id: user.id,
               })),
@@ -54,7 +55,7 @@ const userApi = apiSlice.injectEndpoints({
       providesTags: (response) =>
         response
           ? [
-              ...response.results.map(({ id }) => ({
+              ...(response?.results || []).map(({ id }) => ({
                 type: "Users" as const,
                 id,
               })),
@@ -80,6 +81,8 @@ const userApi = apiSlice.injectEndpoints({
       invalidatesTags: (response) => [
         { type: "Users", id: response?.id },
         { type: "Users", id: "PARTIAL-LIST" },
+        "Agent",
+        "Hierarchy",
       ],
     }),
   }),

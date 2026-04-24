@@ -6,7 +6,7 @@ import { apiSlice } from "@/store/slices/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
 import { TaxExpertBooking, TaxFiling } from "@workspace/types/taxation";
 
-const taxationApi = apiSlice.injectEndpoints({
+const taxationApi = apiSlice.injectEndpoints({ overrideExisting: true,
   endpoints: (builder) => ({
     getTaxFilings: builder.query<PaginatedResponse<TaxFiling>, string | void>({
       query: (payload) => ({

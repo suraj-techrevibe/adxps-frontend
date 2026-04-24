@@ -1,7 +1,7 @@
 import { apiSlice } from "@/store/slices/api-slice";
 import { EmptyResponse } from "@workspace/types/response";
 
-const authApi = apiSlice.injectEndpoints({
+const authApi = apiSlice.injectEndpoints({ overrideExisting: true,
   endpoints: (builder) => ({
     logoutUser: builder.mutation<EmptyResponse, void>({
       query: () => ({

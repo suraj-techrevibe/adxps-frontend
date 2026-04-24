@@ -2,7 +2,7 @@ import { apiSlice } from "@/store/slices/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
 import { ModifiedLoyaltyTransaction } from "@workspace/types/loyalty";
 
-const loyaltyApi = apiSlice.injectEndpoints({
+const loyaltyApi = apiSlice.injectEndpoints({ overrideExisting: true,
   endpoints: (builder) => ({
     getLoyaltyTransactions: builder.query<
       PaginatedResponse<ModifiedLoyaltyTransaction>,

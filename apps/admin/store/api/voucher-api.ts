@@ -6,7 +6,7 @@ import {
   VoucherChangeStatusPayload,
 } from "@workspace/types/voucher";
 
-const voucherApi = apiSlice.injectEndpoints({
+const voucherApi = apiSlice.injectEndpoints({ overrideExisting: true,
   endpoints: (builder) => ({
     getVouchers: builder.query<
       PaginatedResponse<ModifiedVoucher>,

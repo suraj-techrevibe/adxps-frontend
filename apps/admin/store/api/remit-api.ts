@@ -6,7 +6,7 @@ import {
 import { apiSlice } from "@/store/slices/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
 
-const remitApi = apiSlice.injectEndpoints({
+const remitApi = apiSlice.injectEndpoints({ overrideExisting: true,
   endpoints: (builder) => ({
     getRemitCurrencies: builder.query<
       PaginatedResponse<RemitCurrency>,

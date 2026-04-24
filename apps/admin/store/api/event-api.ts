@@ -19,7 +19,7 @@ import {
 import { apiSlice } from "@/store/slices/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
 
-const eventApi = apiSlice.injectEndpoints({
+const eventApi = apiSlice.injectEndpoints({ overrideExisting: true,
   endpoints: (builder) => ({
     getEvents: builder.query<PaginatedResponse<EventInfo>, string | void>({
       query: (payload) => ({

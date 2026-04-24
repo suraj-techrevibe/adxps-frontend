@@ -1,7 +1,7 @@
 import { apiSlice } from "@/store/slices/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
 
-const roleApi = apiSlice.injectEndpoints({
+const roleApi = apiSlice.injectEndpoints({ overrideExisting: true,
   endpoints: (builder) => ({
     getRoles: builder.query<PaginatedResponse<any>, string | void>({
       query: (params) => ({

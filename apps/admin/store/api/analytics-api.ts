@@ -67,7 +67,7 @@ export interface TaxationAnalyticsData {
   taxFilingPaymentStatus: Array<{ _id: string; count: number }>;
 }
 
-const analyticsApi = apiSlice.injectEndpoints({
+const analyticsApi = apiSlice.injectEndpoints({ overrideExisting: true,
   endpoints: (builder) => ({
     getDashboardAnalytics: builder.query<AnalyticsData, string | void>({
       query: (period) => ({

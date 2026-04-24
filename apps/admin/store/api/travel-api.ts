@@ -13,7 +13,7 @@ import {
 import { apiSlice } from "@/store/slices/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
 
-const travelApi = apiSlice.injectEndpoints({
+const travelApi = apiSlice.injectEndpoints({ overrideExisting: true,
   endpoints: (builder) => ({
     getTravelFlightBookings: builder.query<
       PaginatedResponse<TravelFlightBooking>,

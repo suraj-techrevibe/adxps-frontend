@@ -7,7 +7,7 @@ import {
 import { apiSlice } from "@/store/slices/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
 
-const careerApi = apiSlice.injectEndpoints({
+const careerApi = apiSlice.injectEndpoints({ overrideExisting: true,
   endpoints: (builder) => ({
     getCareers: builder.query<PaginatedResponse<Career>, string | void>({
       query: (payload) => ({

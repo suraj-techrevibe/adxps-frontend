@@ -9,7 +9,7 @@ import {
 import { apiSlice } from "@/store/slices/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
 
-const consultApi = apiSlice.injectEndpoints({
+const consultApi = apiSlice.injectEndpoints({ overrideExisting: true,
   endpoints: (builder) => ({
     getConsultAppointmentBookings: builder.query<
       PaginatedResponse<ConsultAppointmentBooking>,

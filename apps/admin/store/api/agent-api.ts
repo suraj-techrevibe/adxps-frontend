@@ -72,7 +72,7 @@ export const agentApi = apiSlice.injectEndpoints({
         method: "POST",
         body: agentData,
       }),
-      invalidatesTags: ["Agent"],
+      invalidatesTags: ["Agent", "Hierarchy", "Users"],
     }),
 
     updateAgent: builder.mutation({
@@ -81,7 +81,7 @@ export const agentApi = apiSlice.injectEndpoints({
         method: "PUT",
         body: data,
       }),
-      invalidatesTags: ["Agent"],
+      invalidatesTags: ["Agent", "Hierarchy", "Users"],
     }),
 
     updateAgentStatus: builder.mutation({
@@ -90,7 +90,7 @@ export const agentApi = apiSlice.injectEndpoints({
         method: "PATCH",
         body: { status },
       }),
-      invalidatesTags: ["Agent"],
+      invalidatesTags: ["Agent", "Hierarchy", "Users"],
     }),
 
     deleteAgent: builder.mutation({
@@ -98,45 +98,25 @@ export const agentApi = apiSlice.injectEndpoints({
         url: `/agents/${agentId}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["Agent"],
+      invalidatesTags: ["Agent", "Hierarchy", "Users"],
     }),
 
-    // User Management - Optimized with field selection
-    getManagedUsersByAgent: builder.query({
-      query: (params) => {
-        const { fields, search, ...queryParams } = params;
-        const urlParams = new URLSearchParams(queryParams as any);
-        
-        if (fields?.basic) urlParams.set('fields', 'basic');
-        else if (fields?.full) urlParams.set('fields', 'full');
-        else if (fields?.custom) urlParams.set('fields', fields.custom.join(','));
-        
-        if (search) urlParams.set('search', search);
-        
-        return {
-          url: "/agents/users",
-          params: Object.fromEntries(urlParams),
-        };
-      },
-      providesTags: ["User"],
-    }),
-
+    // User Management
     assignUserToAgent: builder.mutation({
       query: (params) => ({
         url: "/agents/assign-user",
         method: "POST",
         body: params,
       }),
-      invalidatesTags: ["User", "Agent"],
+      invalidatesTags: ["Users", "Agent", "Hierarchy"],
     }),
 
     removeUserFromAgent: builder.mutation({
       query: ({ userId, agentId }) => ({
-        url: "/agents/remove-user",
-        method: "POST",
-        body: { userId, agentId },
+        url: `/agents/${agentId}/remove-user/${userId}`,
+        method: "DELETE",
       }),
-      invalidatesTags: ["User", "Agent"],
+      invalidatesTags: ["Users", "Agent", "Hierarchy"],
     }),
 
     // Analytics
@@ -213,7 +193,6 @@ export const {
   useDeleteAgentMutation,
 
   // User Management
-  useGetManagedUsersByAgentQuery,
   useAssignUserToAgentMutation,
   useRemoveUserFromAgentMutation,
 

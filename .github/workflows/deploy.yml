@@ -34,7 +34,8 @@ jobs:
             # ── Pull latest code ──────────────────────────────────
             cd $REPO_DIR
             echo "📥 Pulling latest code..."
-            git pull origin main
+            git fetch origin
+            git reset --hard origin/main
 
             # ── Write production environment ──────────────────────
             echo "📝 Writing production .env..."

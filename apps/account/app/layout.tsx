@@ -58,7 +58,7 @@ export default function RootLayout({
             disableTransitionOnChange
           >
             <ProfileProvider>
-              <AccessControlLayout allowedRoles={[UserRoleEnum.USER]}>
+              <AccessControlLayout>
                 {children}
               </AccessControlLayout>
             </ProfileProvider>

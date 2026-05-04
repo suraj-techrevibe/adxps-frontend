@@ -5,6 +5,7 @@ import {
   LayoutGridIcon,
   LogOutIcon,
   UserCircleIcon,
+  UsersIcon,
 } from "lucide-react";
 import React from "react";
 import Link from "next/link";
@@ -126,6 +127,14 @@ export function UserMenu() {
               >
                 <DropdownMenuItem className="cursor-pointer">
                   <CoinsIcon /> AD Coins
+                </DropdownMenuItem>
+              </Link>
+              <Link
+                href={`${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/managed-users`}
+                prefetch={false}
+              >
+                <DropdownMenuItem className="cursor-pointer">
+                  <UsersIcon /> Managed Users
                 </DropdownMenuItem>
               </Link>
             </>

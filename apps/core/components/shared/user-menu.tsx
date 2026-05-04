@@ -107,6 +107,16 @@ export function UserMenu() {
               <UserCircleIcon /> Profile
             </DropdownMenuItem>
           </Link>
+
+          <Link
+            href={`${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/managed-users`}
+            prefetch={false}
+          >
+            <DropdownMenuItem className="cursor-pointer">
+              <UsersIcon /> Managed Users
+            </DropdownMenuItem>
+          </Link>
+
           {[UserRoleEnum.SUPER_ADMIN, UserRoleEnum.ADMIN].includes(
             profile.role,
           ) ? (
@@ -120,16 +130,6 @@ export function UserMenu() {
             </Link>
           ) : (
             <>
-              {[UserRoleEnum.EVENT_AGENT, UserRoleEnum.TRAVEL_AGENT, UserRoleEnum.CONSULT_AGENT, UserRoleEnum.TAXATION_AGENT].includes(profile.role) && (
-                <Link
-                  href={`${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/managed-users`}
-                  prefetch={false}
-                >
-                  <DropdownMenuItem className="cursor-pointer">
-                    <UsersIcon /> Managed Users
-                  </DropdownMenuItem>
-                </Link>
-              )}
               <Link
                 href={`${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/ad-coins`}
                 prefetch={false}

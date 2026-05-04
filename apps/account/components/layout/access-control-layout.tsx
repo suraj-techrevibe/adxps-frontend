@@ -3,10 +3,8 @@
 import React from "react";
 import Link from "next/link";
 import { Loader2Icon } from "lucide-react";
-
-import { Button } from "@workspace/ui/components/button";
-
 import { UserRoleEnum } from "@workspace/types/user";
+import { Button } from "@workspace/ui/components/button";
 import { useAppSelector } from "@/hooks/use-app-selector";
 
 type AccessControlLayout = {
@@ -43,30 +41,6 @@ export function AccessControlLayout({
         <Link href={`${process.env.NEXT_PUBLIC_DOMAIN_AUTH}/login`}>
           <Button variant="outline" className="cursor-pointer">
             Login
-          </Button>
-        </Link>
-      </section>
-    );
-  }
-
-  if (
-    modules.length > 0 &&
-    !profile.authorizedModules?.some((module) =>
-      modules.includes(module as UserRoleEnum)
-    )
-  ) {
-    return (
-      <section className="w-full min-h-dvh flex flex-col justify-center items-center gap-6 px-6">
-        <div className="text-center">
-          <h1 className="text-8xl font-bold text-foreground">403</h1>
-          <h2 className="text-lg font-normal text-muted-foreground">
-            You are not authorized to access this content.
-          </h2>
-        </div>
-
-        <Link href="/dashboard">
-          <Button variant="outline" className="cursor-pointer">
-            Back to Dashboard
           </Button>
         </Link>
       </section>

@@ -309,7 +309,7 @@ export function ProfileOverview() {
           </div>
 
           {/* 2FA toggle */}
-          <div className="flex items-center justify-between border border-gray-100 shadow-sm rounded-2xl px-4 py-3.5">
+          {/* <div className="flex items-center justify-between border border-gray-100 shadow-sm rounded-2xl px-4 py-3.5">
             <div>
               <p className="text-sm font-semibold text-gray-900">Two-factor Authentication</p>
               <p className="text-xs text-gray-400 mt-0.5">
@@ -329,7 +329,7 @@ export function ProfileOverview() {
                 }}
               />
             </button>
-          </div>
+          </div> */}
         </div>
 
         {/* Password change button */}

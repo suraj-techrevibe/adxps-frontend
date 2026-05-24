@@ -129,6 +129,18 @@ const eventApi = apiSlice.injectEndpoints({ overrideExisting: true,
       ],
     }),
 
+    inviteGuestToEvent: builder.mutation<
+      EventBooking,
+      { eventId: string; body: { email: string; name?: string; phone?: string } }
+    >({
+      query: ({ eventId, body }) => ({
+        url: `/events/${eventId}/invite-guest`,
+        method: "POST",
+        body,
+      }),
+      invalidatesTags: [{ type: "EventBookings", id: "PARTIAL-LIST" }],
+    }),
+
     createEventBooking: builder.mutation<
       EventBooking,
       EventBookingCreatePayload
@@ -301,6 +313,7 @@ export const {
   useGetEventBookingByIdQuery,
   useLazyGetEventBookingByIdQuery,
   useCreateEventBookingMutation,
+  useInviteGuestToEventMutation,
   useChangeEventBookingPaymentByIdMutation,
   useChangeEventTicketStatusByIdMutation,
   useVerifyEventTicketByIdMutation,

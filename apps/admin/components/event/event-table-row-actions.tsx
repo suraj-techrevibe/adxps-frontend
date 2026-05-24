@@ -1,7 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { EllipsisIcon, UsersIcon } from "lucide-react";
+import React from "react";
+import { EllipsisIcon, UsersIcon, MailPlusIcon } from "lucide-react";
 import { Row } from "@tanstack/react-table";
 
 import {
@@ -21,12 +22,14 @@ import {
 import { EventInfo, EventStatusEnum } from "@workspace/types/event";
 import { useAppSelector } from "@/hooks/use-app-selector";
 import { UserRoleEnum } from "@workspace/types/user";
+import { EventGuestInviteDialog } from "@/components/event/event-guest-invite-dialog";
 
 interface EventTableRowActionsProps {
   row: Row<EventInfo>;
 }
 
 export function EventTableRowActions({ row }: EventTableRowActionsProps) {
+  const [isInviteDialogOpen, setIsInviteDialogOpen] = React.useState(false);
   const [changeEventStatus] = useChangeEventStatusMutation();
   const [featureEvent] = useFeatureEventMutation();
   const [setEventEOM] = useSetEventEOMMutation();
@@ -88,6 +91,7 @@ export function EventTableRowActions({ row }: EventTableRowActionsProps) {
   }
 
   return (
+    <>
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button
@@ -121,6 +125,11 @@ export function EventTableRowActions({ row }: EventTableRowActionsProps) {
           </Link>
         )}
 
+        <DropdownMenuItem onClick={() => setIsInviteDialogOpen(true)}>
+          <MailPlusIcon className="mr-2 h-4 w-4" />
+          Invite Guest
+        </DropdownMenuItem>
+
         {row.original.status === EventStatusEnum.PUBLISHED ? (
           <>
             <DropdownMenuItem onClick={handleFeatureEvent}>
@@ -144,5 +153,12 @@ export function EventTableRowActions({ row }: EventTableRowActionsProps) {
         )}
       </DropdownMenuContent>
     </DropdownMenu>
+
+    <EventGuestInviteDialog
+      eventInfo={row.original}
+      isDialogOpen={isInviteDialogOpen}
+      handleChangeDialog={setIsInviteDialogOpen}
+    />
+    </>
   );
 }

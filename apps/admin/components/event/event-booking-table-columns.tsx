@@ -197,6 +197,12 @@ export const eventBookingTableColumns = [
   }),
 
   columnHelper.display({
+    id: "ticketVariant",
+    enableSorting: false,
+    enableHiding: true,
+  }),
+
+  columnHelper.display({
     id: "actions",
     cell: (info) => {
       return <EventBookingTableRowActions row={info.row} />;

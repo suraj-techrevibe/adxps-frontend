@@ -5,6 +5,7 @@ import { Table } from "@tanstack/react-table";
 
 import { DataTableViewOptions } from "@/components/shared/data-table-view-options";
 import { EventBookingTableEventFilter } from "@/components/event/event-booking-table-event-filter";
+import { EventBookingTableTicketTypeFilter } from "@/components/event/event-booking-table-ticket-type-filter";
 import { EventBookingExportButton } from "@/components/event/event-booking-export-button";
 
 import { eventBookingColumnHeaderMaps } from "@/constants/event/event-booking-column-headers";
@@ -29,6 +30,7 @@ export function EventBookingTableToolbar<TData>({
       <div className="flex flex-1 items-center gap-2">
         {children}
         <EventBookingTableEventFilter column={table.getColumn("eventId")} />
+        <EventBookingTableTicketTypeFilter column={table.getColumn("ticketVariant")} />
         <EventBookingExportButton
           onExport={onExport || (() => {})}
           selectedEventId={selectedEventId}

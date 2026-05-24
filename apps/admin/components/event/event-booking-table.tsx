@@ -35,6 +35,7 @@ export function EventBookingTable() {
       eventId: false,
       payment_method: false,
       payment_status: false,
+      ticketVariant: true,
     });
   const [sorting, setSorting] = React.useState<SortingState>([]);
   const [pagination, setPagination] = React.useState<PaginationState>({

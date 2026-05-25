@@ -1550,10 +1550,10 @@ function EventGuestsFormCard() {
                         name={`guests.${index}.name`}
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Guest name</FormLabel>
+                            <FormLabel>Name</FormLabel>
                             <FormControl>
                               <Input
-                                placeholder="Enter guest name"
+                                placeholder="Enter name"
                                 {...field}
                               />
                             </FormControl>
@@ -1567,10 +1567,10 @@ function EventGuestsFormCard() {
                         name={`guests.${index}.title`}
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Guest title</FormLabel>
+                            <FormLabel>Title</FormLabel>
                             <FormControl>
                               <Input
-                                placeholder="Enter guest title"
+                                placeholder="Enter title"
                                 {...field}
                               />
                             </FormControl>
@@ -1584,12 +1584,12 @@ function EventGuestsFormCard() {
                         name={`guests.${index}.phone`}
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Guest phone</FormLabel>
+                            <FormLabel>Phone</FormLabel>
                             <FormControl>
                               <PhoneInput
                                 value={field.value || undefined}
                                 onChange={(v) => field.onChange(v || "")}
-                                placeholder="Enter guest phone"
+                                placeholder="Enter phone"
                                 defaultCountry="AU"
                                 className="w-full"
                               />

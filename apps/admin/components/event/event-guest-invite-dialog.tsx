@@ -92,12 +92,12 @@ export function EventGuestInviteDialog({
           <div className="space-y-4 py-4">
             <div className="space-y-2">
               <Label htmlFor="guest-email">
-                Guest Email <span className="text-destructive">*</span>
+                Email <span className="text-destructive">*</span>
               </Label>
               <Input
                 id="guest-email"
                 type="email"
-                placeholder="guest@example.com"
+                placeholder="user@example.com"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
@@ -105,7 +105,7 @@ export function EventGuestInviteDialog({
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="guest-name">Guest Name</Label>
+              <Label htmlFor="guest-name">Name</Label>
               <Input
                 id="guest-name"
                 placeholder="John Doe"
@@ -115,7 +115,7 @@ export function EventGuestInviteDialog({
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="guest-phone">Guest Phone</Label>
+              <Label htmlFor="guest-phone">Phone</Label>
               <PhoneInput
                 value={phone || undefined}
                 onChange={(v) => setPhone(v || "")}

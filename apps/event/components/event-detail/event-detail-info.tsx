@@ -1,41 +1,31 @@
-import { RichTextRenderer } from "@/rich-text-editor/rich-text-renderer";
+import { UserCheck, RefreshCw } from "lucide-react";
 import { EventInfo } from "@workspace/types/event";
 
 type Props = {
   minimumAge: EventInfo["minimumAge"];
   isTransferable: EventInfo["isTransferable"];
-  policy: EventInfo["policy"];
 };
 
-export function EventDetailInfo({ minimumAge, isTransferable, policy }: Props) {
+export function EventDetailInfo({ minimumAge, isTransferable }: Props) {
   return (
     <div className="space-y-3">
       <h4 className="text-xl font-bold">Additional Information</h4>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="border rounded-xl space-y-3 p-6">
-          <div>
-            <p className="text-sm font-medium">Age limit</p>
-            <p className="text-sm text-muted-foreground">
-              {minimumAge ? `${minimumAge}+ only` : "Open to all age groups"}
-            </p>
-          </div>
-
-          <div>
-            <p className="text-sm font-medium">Ticket Transfer</p>
-            <p className="text-sm text-muted-foreground">
-              {isTransferable ? "Allowed" : "Not Allowed"}
-            </p>
-          </div>
+      <div className="flex flex-wrap gap-2">
+        <div className="inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1.5 text-sm">
+          <UserCheck className="size-3.5 text-muted-foreground" />
+          <span className="font-medium">Age:</span>
+          <span className="text-muted-foreground">
+            {minimumAge ? `${minimumAge}+ only` : "All ages"}
+          </span>
         </div>
 
-        <div className="border rounded-xl p-6">
-          <p className="font-medium text-sm">Policy</p>
-          {!policy ? (
-            <p className="text-muted-foreground text-sm">-</p>
-          ) : (
-            <RichTextRenderer content={policy} />
-          )}
+        <div className="inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1.5 text-sm">
+          <RefreshCw className="size-3.5 text-muted-foreground" />
+          <span className="font-medium">Transfer:</span>
+          <span className="text-muted-foreground">
+            {isTransferable ? "Allowed" : "Not Allowed"}
+          </span>
         </div>
       </div>
     </div>

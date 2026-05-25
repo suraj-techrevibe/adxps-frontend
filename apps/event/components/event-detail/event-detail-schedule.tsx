@@ -1,4 +1,4 @@
-import { CalendarIcon } from "lucide-react";
+import { CalendarIcon, Clock } from "lucide-react";
 import { formatInTimeZone } from "date-fns-tz";
 
 import { Separator } from "@workspace/ui/components/separator";
@@ -71,6 +71,12 @@ export function EventDetailSchedule({ schedule, eventInfo }: Props & EventInfoPr
                   {" – "}
                   {formatInTimeZone(occurrence.end, schedule.timezone, "h:mm a")}
                 </p>
+                {occurrence.entry && (
+                  <p className="text-xs text-muted-foreground/70 flex items-center gap-1">
+                    <Clock className="size-3" />
+                    Doors Open: {formatInTimeZone(occurrence.entry, schedule.timezone, "h:mm a")}
+                  </p>
+                )}
                 <button
                   className="text-sm text-primary font-medium hover:underline"
                   onClick={() => handleAddToCalendar(occurrence.start, occurrence.end)}

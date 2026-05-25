@@ -82,6 +82,7 @@ export function UpcomingEventCard({ eventInfo, textColor }: CardProps) {
   const firstOccurrence = eventInfo.schedule.occurrences[0];
   const firstStart = firstOccurrence?.start ? new Date(firstOccurrence.start) : null;
   const firstEnd = firstOccurrence?.end ? new Date(firstOccurrence.end) : null;
+  const firstEntry = firstOccurrence?.entry ? new Date(firstOccurrence.entry) : null;
   const minPrice =
     eventInfo.tickets.length > 0
       ? Math.min(...eventInfo.tickets.map((t) => t.price))
@@ -136,6 +137,13 @@ export function UpcomingEventCard({ eventInfo, textColor }: CardProps) {
                       {formatInTimeZone(firstEnd, tz, "hh:mm aa")}
                     </span>
                   </div>
+                </div>
+              )}
+
+              {firstEntry && (
+                <div className={`flex items-center text-xs ${textColor ?? " text-white"}/50`}>
+                  <Clock className="size-3 shrink-0 mr-1" />
+                  <span>Doors Open: {formatInTimeZone(firstEntry, tz, "hh:mm aa")}</span>
                 </div>
               )}
             </>

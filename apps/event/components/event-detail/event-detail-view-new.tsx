@@ -100,8 +100,14 @@ export function EventDetailViewNew({ eventInfo }: EventDetailViewNewProps) {
             <EventDetailInfo
               minimumAge={eventInfo.minimumAge}
               isTransferable={eventInfo.isTransferable}
-              policy={eventInfo.policy}
             />
+
+            {eventInfo.policy && (
+              <div className="space-y-3">
+                <h4 className="text-xl font-bold">Policy</h4>
+                <RichTextRenderer content={eventInfo.policy} />
+              </div>
+            )}
 
             {eventInfo.tags.length > 0 && (
               <div className="space-y-3">

@@ -263,14 +263,14 @@ const eventFormSchema = z
           .min(2, {
             error: "Guest name must be at least 2 characters long",
           }),
-        title: z
+        role: z
           .string()
           .trim()
           .nonempty({
-            error: "Please enter guest title.",
+            error: "Please enter guest role.",
           })
           .min(2, {
-            error: "Guest title must be at least 2 characters long",
+            error: "Guest role must be at least 2 characters long",
           }),
         phone: z.string().trim().optional(),
       })

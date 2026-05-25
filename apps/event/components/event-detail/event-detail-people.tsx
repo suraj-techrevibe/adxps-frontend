@@ -58,7 +58,7 @@ export function EventDetailPeople({ guests, organizer }: Props) {
                 </Avatar>
                 <div>
                   <p className="text-base font-semibold">{guest.name}</p>
-                  <p className="text-xs text-muted-foreground">{guest.title}</p>
+                  <p className="text-xs text-muted-foreground">{guest.role}</p>
                 </div>
               </div>
             ))}

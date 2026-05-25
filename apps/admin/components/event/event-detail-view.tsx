@@ -427,7 +427,7 @@ export function EventDetailView() {
                               {guest.name}
                             </p>
                             <p className="text-xs text-muted-foreground">
-                              {guest.title}
+                              {guest.role}
                             </p>
                           </div>
                         </div>

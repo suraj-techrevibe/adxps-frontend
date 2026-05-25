@@ -47,7 +47,7 @@ export type EventTicket = {
 
 export type EventGuest = {
   name: string;
-  title: string;
+  role: string;
   phone?: string;
 };
 

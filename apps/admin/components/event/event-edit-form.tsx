@@ -1501,7 +1501,7 @@ function EventGuestsFormCard() {
               onClick={() =>
                 appendGuest({
                   name: "",
-                  title: "",
+                  role: "",
                   phone: "",
                 })
               }
@@ -1564,13 +1564,13 @@ function EventGuestsFormCard() {
 
                       <FormField
                         control={form.control}
-                        name={`guests.${index}.title`}
+                        name={`guests.${index}.role`}
                         render={({ field }) => (
                           <FormItem>
-                            <FormLabel>Title</FormLabel>
+                            <FormLabel>Role/Category</FormLabel>
                             <FormControl>
                               <Input
-                                placeholder="Enter title"
+                                placeholder="Enter role or category (e.g. speaker, performer, host)"
                                 {...field}
                               />
                             </FormControl>

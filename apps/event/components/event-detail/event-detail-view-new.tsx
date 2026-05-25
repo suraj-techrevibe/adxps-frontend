@@ -19,6 +19,7 @@ import { EventTicketActionCard } from "@/components/event-detail/event-ticket-ac
 import { EventDetailSchedule } from "@/components/event-detail/event-detail-schedule";
 import { EventDetailLocation } from "@/components/event-detail/event-detail-location";
 import { EventDetailPeople } from "@/components/event-detail/event-detail-people";
+import { EventDetailInfo } from "@/components/event-detail/event-detail-info";
 import { EventCard } from "@/components/shared/event-card";
 
 import { EventInfo } from "@workspace/types/event";
@@ -96,7 +97,11 @@ export function EventDetailViewNew({ eventInfo }: EventDetailViewNewProps) {
               organizer={eventInfo.organizer}
             />
 
-
+            <EventDetailInfo
+              minimumAge={eventInfo.minimumAge}
+              isTransferable={eventInfo.isTransferable}
+              policy={eventInfo.policy}
+            />
 
             {eventInfo.tags.length > 0 && (
               <div className="space-y-3">

@@ -115,13 +115,52 @@ export function EventsOfTheMonthSection() {
           <div className="rounded-sm p-6 md:p-0 grid grid-cols-1 md:grid-cols-2 gap-8">
             {/* ── Left: event info ── */}
             <div className="flex flex-col gap-4">
-              <h3 className="text-white font-semibold text-lg leading-snug cursor-pointer " >
+              <h3 className="text-white font-semibold text-lg leading-snug cursor-pointer ">
 
                 <a href={`/events/${event?.slug}`} className="hover:underline">
 
                   {event?.title}
                 </a>
               </h3>
+
+              {/* Mobile gallery — below title, no label */}
+              <div className="flex flex-col gap-3 md:hidden">
+                <div className="w-full aspect-video rounded-sm overflow-hidden">
+                  {event?.images?.[activeThumb] ?? event?.cover ? (
+                    <Image
+                      src={event.images?.[activeThumb] ?? event.cover}
+                      alt={event?.title ?? ""}
+                      width={600}
+                      height={340}
+                      className="w-full h-full object-cover"
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-white/10" />
+                  )}
+                </div>
+
+                {event?.images && event.images.length > 1 && (
+                  <div className="grid grid-cols-4 gap-2">
+                    {event.images.slice(0, 4).map((img, i) => (
+                      <button
+                        key={i}
+                        onClick={() => setActiveThumb(i)}
+                        className={`overflow-hidden rounded-sm border-2 transition-all ${i === activeThumb ? "border-[#f5a623]" : "border-transparent"
+                          }`}
+                      >
+                        <Image
+                          src={img}
+                          alt={`${event?.title ?? ""} image ${i + 1}`}
+                          width={120}
+                          height={80}
+                          className="w-full h-16 object-cover"
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+
               <p className="text-white/60 text-sm">{event?.organizer.name}</p>
               <p className="text-white/80 text-sm leading-relaxed line-clamp-4">
                 {plainDescription}
@@ -170,7 +209,7 @@ export function EventsOfTheMonthSection() {
             </div>
 
             {/* ── Right: gallery ── */}
-            <div className="flex flex-col gap-3">
+            <div className="hidden md:flex flex-col gap-3">
               <div className="flex items-center justify-between">
                 <span className="text-white font-semibold text-sm">Gallery</span>
                 <div className="flex gap-2">

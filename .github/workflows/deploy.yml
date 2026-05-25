@@ -31,6 +31,19 @@ jobs:
 
             REPO_DIR="/root/adxps-frontend"
 
+            # ── Ensure swap exists ────────────────────────────────
+            if [ ! -f /swapfile ]; then
+              echo "💾 Creating 4GB swapfile..."
+              fallocate -l 4G /swapfile
+              chmod 600 /swapfile
+              mkswap /swapfile
+              swapon /swapfile
+              echo '/swapfile none swap sw 0 0' >> /etc/fstab
+              echo "✅ Swap created"
+            else
+              echo "✅ Swap already exists"
+            fi
+
             # ── Pull latest code ──────────────────────────────────
             cd $REPO_DIR
             echo "📥 Pulling latest code..."
@@ -62,16 +75,29 @@ jobs:
             echo "📦 Installing dependencies..."
             pnpm install --frozen-lockfile
 
-            # ── Build all apps ────────────────────────────────────
-            echo "🏗️  Building all apps with Turbo..."
-            pnpm turbo build
+            # ── Clean previous build artifacts ────────────────────
+            echo "🧹 Cleaning previous builds..."
+            for app in core auth account admin taxation travel consult event; do
+              rm -rf apps/$app/.next
+            done
+
+            # ── Kill any leftover build workers ───────────────────
+            pkill -f "jest-worker/processChild" || true
+
+            # ── Build all apps sequentially ───────────────────────
+            echo "🏗️  Building all apps with Turbo (sequential)..."
+            pnpm turbo build --force --concurrency=1
+
+            # ── Kill leftover build workers after build ────────────
+            echo "🧹 Cleaning up build workers..."
+            pkill -f "jest-worker/processChild" || true
 
             # ── Restart PM2 processes ─────────────────────────────
             echo "🔄 Restarting PM2 processes..."
 
             if pm2 describe adxps-core > /dev/null 2>&1; then
               echo "  ↻ Restarting existing PM2 processes..."
-              pm2 reload ecosystem.config.json
+              pm2 restart ecosystem.config.json
             else
               echo "  ▶ Starting PM2 processes for first time..."
               pm2 start ecosystem.config.json

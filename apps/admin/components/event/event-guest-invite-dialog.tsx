@@ -18,6 +18,8 @@ import { Button } from "@workspace/ui/components/button";
 import { PhoneInput } from "@workspace/ui/components/phone-input";
 
 import { EventInfo } from "@workspace/types/event";
+import { ApiErrorResponse } from "@workspace/types/response";
+import { isObject } from "@workspace/utils/is-object";
 import { useInviteGuestToEventMutation } from "@/store/api/event-api";
 
 type EventGuestInviteDialogProps = {
@@ -65,6 +67,11 @@ export function EventGuestInviteDialog({
 
       if (error instanceof Error) {
         errorMessage = error.message;
+      } else if (isObject(error) && "data" in error) {
+        const apiError = (error as { data?: ApiErrorResponse["data"] }).data;
+        if (apiError?.message) {
+          errorMessage = apiError.message;
+        }
       }
 
       toast.error(errorMessage);

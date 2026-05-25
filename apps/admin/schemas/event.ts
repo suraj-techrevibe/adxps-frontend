@@ -272,6 +272,7 @@ const eventFormSchema = z
           .min(2, {
             error: "Guest title must be at least 2 characters long",
           }),
+        phone: z.string().trim().optional(),
       })
     ),
     organizer: z.object({

@@ -76,6 +76,7 @@ import {
 } from "@workspace/ui/components/file-upload";
 import { RichTextEditor } from "@/rich-text-editor";
 import { Input } from "@workspace/ui/components/input";
+import { PhoneInput } from "@workspace/ui/components/phone-input";
 import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
 import { Spinner } from "@workspace/ui/components/spinner";
@@ -1501,6 +1502,7 @@ function EventGuestsFormCard() {
                 appendGuest({
                   name: "",
                   title: "",
+                  phone: "",
                 })
               }
             >
@@ -1541,8 +1543,8 @@ function EventGuestsFormCard() {
                         <TrashIcon />
                       </Button>
                     </div>
+                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
 
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <FormField
                         control={form.control}
                         name={`guests.${index}.name`}
@@ -1570,6 +1572,26 @@ function EventGuestsFormCard() {
                               <Input
                                 placeholder="Enter guest title"
                                 {...field}
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+
+                      <FormField
+                        control={form.control}
+                        name={`guests.${index}.phone`}
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Guest phone</FormLabel>
+                            <FormControl>
+                              <PhoneInput
+                                value={field.value || undefined}
+                                onChange={(v) => field.onChange(v || "")}
+                                placeholder="Enter guest phone"
+                                defaultCountry="AU"
+                                className="w-full"
                               />
                             </FormControl>
                             <FormMessage />

@@ -247,6 +247,7 @@ const eventFormSchema = z
             error: "Please select an option.",
           }),
           total: z.string().trim().optional(),
+          sold: z.string().trim().optional(),
         })
       )
       .min(1, {
@@ -428,6 +429,15 @@ const eventFormSchema = z
             ctx.addIssue({
               code: "custom",
               error: "Ticket total must not be less than 0.",
+              path: ["tickets", index, "total"],
+            });
+          } else if (
+            ticket.sold &&
+            Number(ticket.total) < Number(ticket.sold)
+          ) {
+            ctx.addIssue({
+              code: "custom",
+              error: `Total cannot be less than ${ticket.sold} (already sold).`,
               path: ["tickets", index, "total"],
             });
           }

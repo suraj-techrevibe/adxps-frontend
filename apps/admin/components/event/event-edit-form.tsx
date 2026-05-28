@@ -249,8 +249,12 @@ export function EventEditForm() {
         body: payload,
       }).unwrap();
       toast.success("Update event successfully");
-    } catch {
-      toast.error("Failed to update event");
+    } catch (error: unknown) {
+      const message =
+        typeof error === "object" && error !== null && "data" in error
+          ? (error as { data: { message: string } }).data?.message
+          : "Failed to update event";
+      toast.error(message);
     }
   }
 
@@ -315,6 +319,7 @@ export function EventEditForm() {
           bookingFee: ticket.bookingFee.toString(),
           isLimited: ticket.isLimited ? "yes" : "no",
           total: ticket.total.toString(),
+          sold: ticket.sold.toString(),
         })),
         guests: eventInfo.guests,
         organizer: eventInfo.organizer,
@@ -1435,23 +1440,42 @@ function EventTicketsFormCard() {
                       />
 
                       {form.watch(`tickets.${index}.isLimited`) === "yes" && (
-                        <FormField
-                          control={form.control}
-                          name={`tickets.${index}.total`}
-                          render={({ field }) => (
-                            <FormItem>
-                              <FormLabel>Total tickets</FormLabel>
-                              <FormControl>
-                                <Input
-                                  type="number"
-                                  placeholder="Enter total number of tickets"
-                                  {...field}
-                                />
-                              </FormControl>
-                              <FormMessage />
-                            </FormItem>
-                          )}
-                        />
+                        <>
+                          <FormField
+                            control={form.control}
+                            name={`tickets.${index}.sold`}
+                            render={({ field }) => (
+                              <FormItem>
+                                <FormLabel>Sold tickets</FormLabel>
+                                <FormControl>
+                                  <Input
+                                    type="number"
+                                    disabled
+                                    {...field}
+                                  />
+                                </FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )}
+                          />
+                          <FormField
+                            control={form.control}
+                            name={`tickets.${index}.total`}
+                            render={({ field }) => (
+                              <FormItem>
+                                <FormLabel>Total tickets</FormLabel>
+                                <FormControl>
+                                  <Input
+                                    type="number"
+                                    placeholder="Enter total number of tickets"
+                                    {...field}
+                                  />
+                                </FormControl>
+                                <FormMessage />
+                              </FormItem>
+                            )}
+                          />
+                        </>
                       )}
                     </div>
                   </div>

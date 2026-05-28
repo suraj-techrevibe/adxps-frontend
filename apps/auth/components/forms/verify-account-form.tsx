@@ -62,7 +62,7 @@ export function VerifyAccountForm() {
       await verifyAccount({
         code: formValues.code,
         email,
-        referralCode: referralCode as string | undefined,
+        ...(referralCode && { referralCode: referralCode as string | undefined }),
       }).unwrap();
       toast.success("Account verified successfully");
       router.push("/login");

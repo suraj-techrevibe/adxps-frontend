@@ -3,10 +3,15 @@
 import {
   AlertCircleIcon,
   AlertTriangleIcon,
+  ArmchairIcon,
+  CrownIcon,
+  HeartIcon,
   Loader2Icon,
   MinusIcon,
   PlusIcon,
+  StarIcon,
   TicketIcon,
+  UsersIcon,
 } from "lucide-react";
 import React from "react";
 import Link from "next/link";
@@ -49,6 +54,7 @@ type TicketUrgency =
 
 function getTicketUrgency(ticket: EventInfo["tickets"][number]): TicketUrgency {
   const remaining = ticket.total - ticket.sold;
+  if (remaining <= 0) return null;
   if (remaining <= 10) return { type: "critical", remaining };
   if (remaining / ticket.total <= 0.2) return { type: "warning", remaining };
   return null;
@@ -101,6 +107,7 @@ export function EventTicketActionCard({
       {} as Record<string, number>
     )
   );
+  const [selectedVariant, setSelectedVariant] = React.useState<string>("");
   const [isFreeEventDialogOpen, setIsFreeEventDialogOpen] =
     React.useState<boolean>(false);
   const [isDrawerOpen, setIsDrawerOpen] = React.useState<boolean>(false);
@@ -121,6 +128,30 @@ export function EventTicketActionCard({
       0
     );
   }, [bookedTickets]);
+
+  const allSold = eventInfo.tickets.every(
+    (ticket) => ticket.total - ticket.sold <= 0
+  );
+
+  const variantStyles = [
+    { border: "border-l-purple-500", icon: "text-purple-500", Icon: StarIcon },
+    { border: "border-l-blue-500", icon: "text-blue-500", Icon: ArmchairIcon },
+    { border: "border-l-emerald-500", icon: "text-emerald-500", Icon: UsersIcon },
+    { border: "border-l-amber-500", icon: "text-amber-500", Icon: CrownIcon },
+    { border: "border-l-rose-500", icon: "text-rose-500", Icon: HeartIcon },
+  ];
+
+  function getBadgeVariant(remaining: number) {
+    if (remaining <= 5) return "destructive" as const;
+    if (remaining <= 10) return "secondary" as const;
+    return "default" as const;
+  }
+
+  function getBadgeClass(remaining: number) {
+    if (remaining <= 5) return "bg-red-100 text-red-800 hover:bg-red-100 dark:bg-red-900 dark:text-red-200";
+    if (remaining <= 10) return "bg-amber-100 text-amber-800 hover:bg-amber-100 dark:bg-amber-900 dark:text-amber-200";
+    return "bg-green-100 text-green-800 hover:bg-green-100 dark:bg-green-900 dark:text-green-200";
+  }
 
   const [checkoutEventTickets, { isLoading: isBuying }] =
     useCheckoutEventTicketsMutation();
@@ -203,27 +234,39 @@ export function EventTicketActionCard({
             <TicketUrgencyAlerts tickets={eventInfo.tickets} />
             {eventInfo.tickets.map((ticket, index) => {
               const remainingTickets = ticket.total - ticket.sold;
+              const vs = variantStyles[index % variantStyles.length]!;
+              const { Icon } = vs;
 
               return (
-                <div key={index} className="border p-4 rounded-lg space-y-2">
+                <div key={index} className={`border-l-4 ${vs.border} border p-4 rounded-lg space-y-2`}>
                   <div className="flex justify-between gap-2 items-start">
-                    <div className="flex flex-col">
-                      <h5 className="font-medium">{ticket.variant}</h5>
-                      <h4 className="text-xl font-bold">
-                        {eventInfo.isFree
-                          ? "Free"
-                          : `${
-                              eventInfo.currency
-                                ? getCurrencySymbol(eventInfo.currency)
-                                : ""
-                            }${ticket.price}`}
-                      </h4>
+                    <div className="flex items-center gap-2">
+                      <Icon className={`size-5 shrink-0 ${vs.icon}`} />
+                      <div className="flex flex-col">
+                        <h5 className="font-medium">{ticket.variant}</h5>
+                        <h4 className="text-xl font-bold">
+                          {eventInfo.isFree
+                            ? "Free"
+                            : `${
+                                eventInfo.currency
+                                  ? getCurrencySymbol(eventInfo.currency)
+                                  : ""
+                              }${ticket.price}`}
+                        </h4>
+                      </div>
                     </div>
 
-                    {(!eventInfo.isExternalEvent || ticket.isLimited) && (
-                      <Badge variant="outline" className="rounded-full">
-                        <TicketIcon />
+                    {(!eventInfo.isExternalEvent || ticket.isLimited) &&
+                      remainingTickets > 0 && remainingTickets <= 20 && (
+                      <Badge className={`rounded-full ${getBadgeClass(remainingTickets)}`}>
+                        <TicketIcon className="size-3" />
                         {remainingTickets}&nbsp;left
+                      </Badge>
+                    )}
+                    {(!eventInfo.isExternalEvent || ticket.isLimited) &&
+                      remainingTickets === 0 && (
+                      <Badge variant="destructive" className="rounded-full">
+                        Sold out
                       </Badge>
                     )}
                   </div>
@@ -266,13 +309,26 @@ export function EventTicketActionCard({
                       </div>
                     </div>
                   )}
+
+                  {!eventInfo.isExternalEvent && eventInfo.isFree &&
+                    remainingTickets > 0 && (
+                      <Button
+                        className="w-full"
+                        onClick={() => {
+                          setSelectedVariant(ticket.variant);
+                          setIsFreeEventDialogOpen(true);
+                        }}
+                      >
+                        Reserve {ticket.variant}
+                      </Button>
+                    )}
                 </div>
               );
             })}
           </div>
         </CardContent>
 
-        <CardFooter className="flex-col gap-3">
+          <CardFooter className="flex-col gap-3">
           {eventInfo.isExternalEvent ? (
             <Link
               prefetch={false}
@@ -285,12 +341,11 @@ export function EventTicketActionCard({
           ) : (
             <>
               {eventInfo.isFree ? (
-                <Button
-                  className="w-full"
-                  onClick={() => setIsFreeEventDialogOpen(true)}
-                >
-                  Reserve Seat
-                </Button>
+                allSold ? (
+                  <p className="text-sm text-muted-foreground text-center py-2">
+                    No tickets available - all sold
+                  </p>
+                ) : null
               ) : (
                 <>
                   {totalTickets > 0 && (
@@ -344,6 +399,7 @@ export function EventTicketActionCard({
         eventInfo={eventInfo}
         isDialogOpen={isFreeEventDialogOpen}
         handleChangeDialog={(value) => setIsFreeEventDialogOpen(value)}
+        defaultVariant={selectedVariant}
       />
 
       <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-background border-t px-6 w-full h-20 z-0">
@@ -388,6 +444,10 @@ export function EventTicketActionCard({
             >
               <Button>Get Tickets</Button>
             </Link>
+          ) : allSold ? (
+            <Badge variant="destructive" className="rounded-full px-3 py-1.5">
+              Sold out
+            </Badge>
           ) : (
             <Button onClick={() => setIsDrawerOpen(true)}>
               Select Tickets
@@ -409,27 +469,39 @@ export function EventTicketActionCard({
             <TicketUrgencyAlerts tickets={eventInfo.tickets} />
             {eventInfo.tickets.map((ticket, index) => {
               const remainingTickets = ticket.total - ticket.sold;
+              const vs = variantStyles[index % variantStyles.length]!;
+              const { Icon } = vs;
 
               return (
-                <div key={index} className="border p-4 rounded-lg space-y-2">
+                <div key={index} className={`border-l-4 ${vs.border} border p-4 rounded-lg space-y-2`}>
                   <div className="flex justify-between gap-2 items-start">
-                    <div className="flex flex-col">
-                      <h5 className="font-medium">{ticket.variant}</h5>
-                      <h4 className="text-xl font-bold">
-                        {eventInfo.isFree
-                          ? "Free"
-                          : `${
-                              eventInfo.currency
-                                ? getCurrencySymbol(eventInfo.currency)
-                                : ""
-                            }${ticket.price}`}
-                      </h4>
+                    <div className="flex items-center gap-2">
+                      <Icon className={`size-5 shrink-0 ${vs.icon}`} />
+                      <div className="flex flex-col">
+                        <h5 className="font-medium">{ticket.variant}</h5>
+                        <h4 className="text-xl font-bold">
+                          {eventInfo.isFree
+                            ? "Free"
+                            : `${
+                                eventInfo.currency
+                                  ? getCurrencySymbol(eventInfo.currency)
+                                  : ""
+                              }${ticket.price}`}
+                        </h4>
+                      </div>
                     </div>
 
-                    {(!eventInfo.isExternalEvent || ticket.isLimited) && (
-                      <Badge variant="outline" className="rounded-full">
-                        <TicketIcon />
+                    {(!eventInfo.isExternalEvent || ticket.isLimited) &&
+                      remainingTickets > 0 && remainingTickets <= 20 && (
+                      <Badge className={`rounded-full ${getBadgeClass(remainingTickets)}`}>
+                        <TicketIcon className="size-3" />
                         {remainingTickets}&nbsp;left
+                      </Badge>
+                    )}
+                    {(!eventInfo.isExternalEvent || ticket.isLimited) &&
+                      remainingTickets === 0 && (
+                      <Badge variant="destructive" className="rounded-full">
+                        Sold out
                       </Badge>
                     )}
                   </div>
@@ -472,66 +544,75 @@ export function EventTicketActionCard({
                       </div>
                     </div>
                   )}
+
+                  {!eventInfo.isExternalEvent && eventInfo.isFree &&
+                    remainingTickets > 0 && (
+                      <Button
+                        className="w-full"
+                        onClick={() => {
+                          setSelectedVariant(ticket.variant);
+                          setIsFreeEventDialogOpen(true);
+                        }}
+                      >
+                        Reserve {ticket.variant}
+                      </Button>
+                    )}
                 </div>
               );
             })}
 
-            {totalTickets > 0 && (
-              <div className="flex justify-between gap-2 items-center w-full">
-                <div>
-                  <p className="text-sm text-muted-foreground">Total</p>
-                  <p className="text-sm text-muted-foreground">
-                    ({totalTickets} tickets)
-                  </p>
-                </div>
+            {!eventInfo.isFree && (
+              <>
+                {totalTickets > 0 && (
+                  <div className="flex justify-between gap-2 items-center w-full">
+                    <div>
+                      <p className="text-sm text-muted-foreground">Total</p>
+                      <p className="text-sm text-muted-foreground">
+                        ({totalTickets} tickets)
+                      </p>
+                    </div>
 
-                <h5 className="text-2xl font-extrabold">
-                  {eventInfo.currency
-                    ? getCurrencySymbol(eventInfo.currency)
-                    : ""}
-                  {roundOffFractionalNumber(totalAmount, 2)}
-                </h5>
-              </div>
+                    <h5 className="text-2xl font-extrabold">
+                      {eventInfo.currency
+                        ? getCurrencySymbol(eventInfo.currency)
+                        : ""}
+                      {roundOffFractionalNumber(totalAmount, 2)}
+                    </h5>
+                  </div>
+                )}
+
+                {totalTickets >= 10 && (
+                  <Alert>
+                    <AlertCircleIcon />
+                    <AlertDescription>
+                      Ticket limit exceeded. Maximum 10 per transaction.
+                    </AlertDescription>
+                  </Alert>
+                )}
+              </>
             )}
 
-            {totalTickets >= 10 && (
-              <Alert>
-                <AlertCircleIcon />
-                <AlertDescription>
-                  Ticket limit exceeded. Maximum 10 per transaction.
-                </AlertDescription>
-              </Alert>
+            {eventInfo.isFree && allSold && (
+              <p className="text-sm text-muted-foreground text-center py-2">
+                No tickets available - all sold
+              </p>
             )}
           </div>
 
           <DrawerFooter>
-            {!eventInfo.isExternalEvent && (
-              <>
-                {eventInfo.isFree ? (
-                  <Button
-                    className="w-full"
-                    onClick={() => {
-                      setIsDrawerOpen(false);
-                      setIsFreeEventDialogOpen(true);
-                    }}
-                  >
-                    Reserve Seat
-                  </Button>
+            {!eventInfo.isExternalEvent && !eventInfo.isFree && (
+              <Button
+                onClick={handleBuyTickets}
+                disabled={
+                  totalTickets === 0 || totalTickets > 10 || isBuying
+                }
+              >
+                {isBuying ? (
+                  <Loader2Icon className="size-4 animate-spin" />
                 ) : (
-                  <Button
-                    onClick={handleBuyTickets}
-                    disabled={
-                      totalTickets === 0 || totalTickets > 10 || isBuying
-                    }
-                  >
-                    {isBuying ? (
-                      <Loader2Icon className="size-4 animate-spin" />
-                    ) : (
-                      "Buy Tickets"
-                    )}
-                  </Button>
+                  "Buy Tickets"
                 )}
-              </>
+              </Button>
             )}
 
             <Button variant="outline" onClick={() => setIsDrawerOpen(false)}>

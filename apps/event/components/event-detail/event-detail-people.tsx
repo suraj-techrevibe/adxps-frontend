@@ -3,7 +3,6 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@workspace/ui/components/avatar";
-import { Button } from "@workspace/ui/components/button";
 import { EventInfo } from "@workspace/types/event";
 import { getInitials } from "@workspace/utils/get-initials";
 
@@ -16,7 +15,7 @@ export function EventDetailPeople({ guests, organizer }: Props) {
   return (
     <>
       <div className="space-y-3">
-        <h4 className="text-lg font-bold">Organized By</h4>
+        <h4 className="text-lg font-bold">Our Community and Partners</h4>
 
         <div className="flex gap-3 items-center">
           <Avatar className="border shadow-xs size-12">
@@ -27,24 +26,12 @@ export function EventDetailPeople({ guests, organizer }: Props) {
           </Avatar>
           <div>
             <p className="text-base font-semibold">{organizer.name}</p>
-            <p className="text-xs text-muted-foreground">{organizer.email}</p>
+            <p className="text-xs text-muted-foreground">Organizer</p>
           </div>
         </div>
 
-        <div className="flex gap-2">
-          <Button variant="outline" size="sm" className="bg-white/70 text-black/70">
-            Contact
-          </Button>
-          <Button variant="outline" size="sm" className="bg-black/70 text-white">
-            + Follow
-          </Button>
-        </div>
-      </div>
-
-      {/* {guests.length > 0 && (
-        <div className="space-y-3">
-          <h4 className="text-lg font-bold">Guests</h4>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+        {guests.length > 0 && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-4">
             {guests.map((guest, idx) => (
               <div
                 key={idx}
@@ -63,8 +50,8 @@ export function EventDetailPeople({ guests, organizer }: Props) {
               </div>
             ))}
           </div>
-        </div>
-      )} */}
+        )}
+      </div>
     </>
   );
 }

@@ -46,12 +46,14 @@ type FreeEventReserveFormDialogProps = {
   eventInfo: EventInfo;
   isDialogOpen: boolean;
   handleChangeDialog: (value: boolean) => void;
+  defaultVariant?: string;
 };
 
 export function FreeEventReserveFormDialog({
   eventInfo,
   isDialogOpen,
   handleChangeDialog,
+  defaultVariant,
 }: FreeEventReserveFormDialogProps) {
   const profile = useAppSelector((state) => state.profile.info);
 
@@ -128,7 +130,10 @@ export function FreeEventReserveFormDialog({
       form.setValue("customer.email", profile.email);
       form.setValue("customer.phone", profile.phone);
     }
-  }, [profile, form]);
+    if (defaultVariant) {
+      form.setValue("ticketVariant", defaultVariant);
+    }
+  }, [profile, form, defaultVariant]);
 
   return (
     <Dialog open={isDialogOpen} onOpenChange={handleChangeDialog}>

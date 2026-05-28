@@ -9,8 +9,6 @@ type Props = {
 export function EventDetailInfo({ minimumAge, isTransferable }: Props) {
   return (
     <div className="space-y-3">
-      <h4 className="text-xl font-bold">Additional Information</h4>
-
       <div className="flex flex-wrap gap-2">
         <div className="inline-flex items-center gap-1.5 rounded-full border bg-card px-3 py-1.5 text-sm">
           <UserCheck className="size-3.5 text-muted-foreground" />

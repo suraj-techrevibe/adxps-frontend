@@ -62,7 +62,7 @@ export function EventsOfTheMonthSection() {
       id="events-of-the-month"
       className="relative w-full max-w-[80rem] mx-auto"
     >
-      <div className="w-full  py-12">
+      <div className="w-full  py-3">
         {/* Section title */}
         <RevealWrapper>
           <h2 className="text-center text-2xl md:text-3xl font-semibold text-white mb-8 tracking-wide">

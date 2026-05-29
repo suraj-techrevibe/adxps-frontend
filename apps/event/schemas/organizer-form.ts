@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { isValidPhoneNumber } from "@workspace/ui/components/phone-input";
 
 const organizerSchema = z.object({
     firstName: z
@@ -14,9 +15,10 @@ const organizerSchema = z.object({
     email: z.string().min(1, "Email is required").email("Please enter a valid email address"),
     phone: z
         .string()
-        .min(7, "Phone number must be at least 7 digits")
-        .max(15)
-        .regex(/^\+?[\d\s\-().]+$/, "Please enter a valid phone number"),
+        .nonempty("Phone number is required")
+        .refine((value) => isValidPhoneNumber(value), {
+            message: "Please enter a valid phone number.",
+        }),
     organizationName: z
         .string()
         .min(2, "Organisation name must be at least 2 characters")

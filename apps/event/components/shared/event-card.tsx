@@ -90,9 +90,9 @@ export function UpcomingEventCard({ eventInfo, textColor }: CardProps) {
 
   return (
     <Link href={`/events/${eventInfo.slug}`}>
-      <Card className={`pt-0 gap-0 w-full h-full flex flex-col transition-all duration-300 hover:shadow-md overflow-hidden bg-transparent border-[#f5a623]/40 hover:border-[#f5a623] ${textColor ?? "text-white"}`}>
+      <Card className={`pt-0 pb-2 gap-0 w-full h-full flex flex-col transition-all duration-300 hover:shadow-md overflow-hidden bg-transparent border-[#f5a623]/40 hover:border-[#f5a623] ${textColor ?? "text-white"}`}>
         {/* Cover image */}
-        <Avatar className="w-full h-auto rounded-none aspect-auto relative">
+        <Avatar className="w-full h-[130px] rounded-none relative">
           <AvatarImage
             src={eventInfo.cover}
             alt="cover"
@@ -151,7 +151,7 @@ export function UpcomingEventCard({ eventInfo, textColor }: CardProps) {
         </CardHeader>
 
         {/* Footer */}
-        <CardFooter className="px-3 pb-3 pt-2 mt-auto flex justify-center">
+        <CardFooter className="px-3 pb-1 pt-1 mt-auto flex justify-center">
           <span className="flex items-center gap-1 text-xs font-medium text-[#f5a623]">
             Explore More <ArrowRight className="size-3" />
           </span>

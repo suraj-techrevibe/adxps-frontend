@@ -51,6 +51,8 @@ export function LoginForm() {
         UserRoleEnum.TAXATION_AGENT
       ].includes(user.role)) {
         window.location.href = `${process.env.NEXT_PUBLIC_DOMAIN_ADMIN!}/dashboard`;
+      } else if (user.role === UserRoleEnum.ORGANISER) {
+        window.location.href = `${process.env.NEXT_PUBLIC_DOMAIN_EVENT!}/organiser/dashboard`;
       } else {
         window.location.href = process.env.NEXT_PUBLIC_DOMAIN_CORE!;
       }

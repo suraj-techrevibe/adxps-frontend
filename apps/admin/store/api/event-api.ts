@@ -295,6 +295,51 @@ const eventApi = apiSlice.injectEndpoints({ overrideExisting: true,
       }),
       invalidatesTags: [{ type: "EventGalleryImages", id: "PARTIAL-LIST" }],
     }),
+
+    approveEvent: builder.mutation<EventInfo, string>({
+      query: (eventId) => ({
+        url: `/events/${eventId}/approve`,
+        method: "PATCH",
+      }),
+      invalidatesTags: (response) => [
+        { type: "Events", id: response?.id },
+        { type: "Events", id: "PARTIAL-LIST" },
+      ],
+    }),
+
+    rejectEvent: builder.mutation<EventInfo, string>({
+      query: (eventId) => ({
+        url: `/events/${eventId}/reject`,
+        method: "PATCH",
+      }),
+      invalidatesTags: (response) => [
+        { type: "Events", id: response?.id },
+        { type: "Events", id: "PARTIAL-LIST" },
+      ],
+    }),
+
+    getOrganizerRequests: builder.query<any, string | void>({
+      query: (params) => ({
+        url: params ? `/organizer-requests?${params}` : `/organizer-requests`,
+      }),
+      providesTags: [{ type: "OrganizerRequests" as any, id: "LIST" }],
+    }),
+
+    approveOrganizerRequest: builder.mutation<any, string>({
+      query: (requestId) => ({
+        url: `/organizer-requests/${requestId}/approve`,
+        method: "PATCH",
+      }),
+      invalidatesTags: [{ type: "OrganizerRequests" as any, id: "LIST" }],
+    }),
+
+    rejectOrganizerRequest: builder.mutation<any, string>({
+      query: (requestId) => ({
+        url: `/organizer-requests/${requestId}/reject`,
+        method: "PATCH",
+      }),
+      invalidatesTags: [{ type: "OrganizerRequests" as any, id: "LIST" }],
+    }),
   }),
 });
 
@@ -326,4 +371,9 @@ export const {
   useUpdateEventGalleryImageMutation,
   useReorderEventGalleryImageMutation,
   useDeleteEventGalleryImageMutation,
+  useApproveEventMutation,
+  useRejectEventMutation,
+  useGetOrganizerRequestsQuery,
+  useApproveOrganizerRequestMutation,
+  useRejectOrganizerRequestMutation,
 } = eventApi;

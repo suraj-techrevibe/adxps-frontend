@@ -10,7 +10,14 @@ const assetApi = apiSlice.injectEndpoints({
         body,
       }),
     }),
+    uploadMultipleAssets: builder.mutation<Asset[], FormData>({
+      query: (body) => ({
+        url: "/assets/upload-multiple",
+        method: "POST",
+        body,
+      }),
+    }),
   }),
 });
 
-export const { useUploadAssetMutation } = assetApi;
+export const { useUploadAssetMutation, useUploadMultipleAssetsMutation } = assetApi;

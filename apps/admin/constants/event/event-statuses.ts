@@ -7,6 +7,11 @@ export const eventStatuses = [
     className: "bg-primary text-white",
   },
   {
+    label: "Pending Review",
+    value: EventStatusEnum.PENDING_REVIEW,
+    className: "bg-blue-500 dark:bg-blue-600 text-white",
+  },
+  {
     label: "Published",
     value: EventStatusEnum.PUBLISHED,
     className: "bg-teal-500 dark:bg-teal-600 text-white",

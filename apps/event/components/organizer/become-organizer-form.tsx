@@ -1,7 +1,7 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useForm } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import { useState } from "react";
 import { CheckCircle, Loader, Users, Calendar, Globe } from "lucide-react";
 
@@ -10,7 +10,10 @@ import { Input } from "@workspace/ui/components/input";
 import { Textarea } from "@workspace/ui/components/textarea";
 import { Label } from "@workspace/ui/components/label";
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
+import { toast } from "@workspace/ui/components/sonner";
+import { PhoneInput } from "@workspace/ui/components/phone-input";
 import organizerSchema, { OrganizerFormData } from "@/schemas/organizer-form";
+import { useSubmitOrganizerRequestMutation } from "@/store/api/eventApi";
 
 function Field({
     label,
@@ -38,23 +41,27 @@ function Field({
 
 export function BecomeOrganizerForm() {
     const [submitted, setSubmitted] = useState(false);
+    const [submitRequest] = useSubmitOrganizerRequestMutation();
 
     const {
         register,
         handleSubmit,
+        control,
         formState: { errors, isSubmitting },
         reset,
     } = useForm<OrganizerFormData>({
         resolver: zodResolver(organizerSchema),
-        defaultValues: { phone: "+61" },
+        defaultValues: { phone: "" },
     });
 
     const onSubmit = async (data: OrganizerFormData) => {
-        // TODO: replace with actual API call
-        await new Promise((resolve) => setTimeout(resolve, 1200));
-        console.log("Organizer signup submitted:", data);
-        setSubmitted(true);
-        reset();
+        try {
+            await submitRequest(data).unwrap();
+            setSubmitted(true);
+            reset();
+        } catch {
+            toast.error("Failed to submit application. Please try again.");
+        }
     };
 
     return (
@@ -171,11 +178,18 @@ export function BecomeOrganizerForm() {
                                         />
                                     </Field>
                                     <Field label="Phone Number" error={errors.phone?.message}>
-                                        <Input
-                                            type="tel"
-                                            placeholder="+61 400 000 000"
-                                            {...register("phone")}
-                                            className={errors.phone ? "border-destructive focus-visible:ring-destructive" : ""}
+                                        <Controller
+                                            control={control}
+                                            name="phone"
+                                            render={({ field }) => (
+                                                <PhoneInput
+                                                    value={field.value}
+                                                    onChange={field.onChange}
+                                                    placeholder="Enter phone number"
+                                                    defaultCountry="AU"
+                                                    className="w-full"
+                                                />
+                                            )}
                                         />
                                     </Field>
                                 </div>

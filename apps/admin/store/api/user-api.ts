@@ -85,6 +85,14 @@ const userApi = apiSlice.injectEndpoints({
         "Hierarchy",
       ],
     }),
+
+    deleteUser: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/users/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: [{ type: "Users", id: "PARTIAL-LIST" }],
+    }),
   }),
 });
 
@@ -98,6 +106,7 @@ export const {
   useGetUserByIdQuery,
   useLazyGetUserByIdQuery,
   useUpdateUserRoleByIdMutation,
+  useDeleteUserMutation,
   useGetManagedUsersByAgentQuery,
   useLazyGetManagedUsersByAgentQuery,
 } = userApi;

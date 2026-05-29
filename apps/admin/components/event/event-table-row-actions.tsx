@@ -18,6 +18,8 @@ import {
   useChangeEventStatusMutation,
   useFeatureEventMutation,
   useSetEventEOMMutation,
+  useApproveEventMutation,
+  useRejectEventMutation,
 } from "@/store/api/event-api";
 import { EventInfo, EventStatusEnum } from "@workspace/types/event";
 import { useAppSelector } from "@/hooks/use-app-selector";
@@ -33,6 +35,8 @@ export function EventTableRowActions({ row }: EventTableRowActionsProps) {
   const [changeEventStatus] = useChangeEventStatusMutation();
   const [featureEvent] = useFeatureEventMutation();
   const [setEventEOM] = useSetEventEOMMutation();
+  const [approveEvent] = useApproveEventMutation();
+  const [rejectEvent] = useRejectEventMutation();
   const profile = useAppSelector((state) => state.profile.info);
 
   async function handleChangeEventStatus(status: EventStatusEnum) {
@@ -142,6 +146,33 @@ export function EventTableRowActions({ row }: EventTableRowActionsProps) {
               onClick={() => handleChangeEventStatus(EventStatusEnum.ARCHIVED)}
             >
               Archive
+            </DropdownMenuItem>
+          </>
+        ) : row.original.status === EventStatusEnum.PENDING_REVIEW ? (
+          <>
+            <DropdownMenuItem
+              onClick={async () => {
+                try {
+                  await approveEvent(row.original.id).unwrap();
+                  toast.success("Event approved and published");
+                } catch {
+                  toast.error("Failed to approve event");
+                }
+              }}
+            >
+              Approve
+            </DropdownMenuItem>
+            <DropdownMenuItem
+              onClick={async () => {
+                try {
+                  await rejectEvent(row.original.id).unwrap();
+                  toast.success("Event rejected, returned to draft");
+                } catch {
+                  toast.error("Failed to reject event");
+                }
+              }}
+            >
+              Reject
             </DropdownMenuItem>
           </>
         ) : (

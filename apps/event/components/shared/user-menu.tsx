@@ -1,6 +1,7 @@
 "use client";
 
 import {
+  CalendarCogIcon,
   CoinsIcon,
   LayoutGridIcon,
   LogOutIcon,
@@ -113,6 +114,13 @@ export function UserMenu() {
             </Link>
           ) : (
             <>
+              {profile.role === UserRoleEnum.ORGANISER && (
+                <Link href="/organiser/dashboard" prefetch={false}>
+                  <DropdownMenuItem className="cursor-pointer">
+                    <CalendarCogIcon /> Organiser Dashboard
+                  </DropdownMenuItem>
+                </Link>
+              )}
               <Link
                 href={`${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/profile`}
                 prefetch={false}

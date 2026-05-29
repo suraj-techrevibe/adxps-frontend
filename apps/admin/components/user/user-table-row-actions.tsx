@@ -1,8 +1,9 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { Row } from "@tanstack/react-table";
-import { EllipsisIcon } from "lucide-react";
+import { EllipsisIcon, Trash2Icon } from "lucide-react";
 
 import {
   DropdownMenu,
@@ -11,15 +12,26 @@ import {
   DropdownMenuGroup,
   DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@workspace/ui/components/dropdown-menu";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@workspace/ui/components/alert-dialog";
 import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
 
 import { User } from "@workspace/types/user";
 import { userRoles as defaultRoles } from "@/constants/user/user-roles";
 import { useAppSelector } from "@/hooks/use-app-selector";
-import { useUpdateUserRoleByIdMutation } from "@/store/api/user-api";
+import { useUpdateUserRoleByIdMutation, useDeleteUserMutation } from "@/store/api/user-api";
 import { useGetRolesQuery } from "@/store/api/role-api";
 
 interface UserTableRowActionsProps {
@@ -28,11 +40,22 @@ interface UserTableRowActionsProps {
 
 export function UserTableRowActions({ row }: UserTableRowActionsProps) {
   const profile = useAppSelector((state) => state.profile.info);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
 
   const [updateUserRole] = useUpdateUserRoleByIdMutation();
+  const [deleteUser, { isLoading: deleting }] = useDeleteUserMutation();
   const { data: rolesData } = useGetRolesQuery("limit=100");
   
   const roles = rolesData?.results?.map((r: any) => ({ label: r.name, value: r.name })) || defaultRoles;
+
+  async function handleDeleteUser() {
+    try {
+      await deleteUser(row.original.id).unwrap();
+      toast.success("User deleted");
+    } catch {
+      toast.error("Failed to delete user");
+    }
+  }
 
   async function handleChangeUserRole(role: string) {
     try {
@@ -49,40 +72,74 @@ export function UserTableRowActions({ row }: UserTableRowActionsProps) {
     }
   }
 
-  return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button
-          variant="ghost"
-          className="flex h-8 w-8 p-0 data-[state=open]:bg-muted"
-        >
-          <EllipsisIcon className="h-4 w-4" />
-          <span className="sr-only">Open menu</span>
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end" className="w-40">
-        <Link href={`/users/${row.original.id}`} prefetch={false}>
-          <DropdownMenuItem>View</DropdownMenuItem>
-        </Link>
+  const isSelf = profile?.id === row.original.id;
 
-        <DropdownMenuLabel>Change Role</DropdownMenuLabel>
-        <DropdownMenuGroup>
-          {roles.map((role: any) => {
-            return (
-              <DropdownMenuCheckboxItem
-                key={role.value}
-                checked={row.original.role === role.value}
-                onCheckedChange={(value) =>
-                  value && handleChangeUserRole(role.value)
-                }
-                disabled={profile?.id === row.original.id}
-              >
-                {role.label}
-              </DropdownMenuCheckboxItem>
-            );
-          })}
-        </DropdownMenuGroup>
-      </DropdownMenuContent>
-    </DropdownMenu>
+  return (
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button
+            variant="ghost"
+            className="flex h-8 w-8 p-0 data-[state=open]:bg-muted"
+          >
+            <EllipsisIcon className="h-4 w-4" />
+            <span className="sr-only">Open menu</span>
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-40">
+          <Link href={`/users/${row.original.id}`} prefetch={false}>
+            <DropdownMenuItem>View</DropdownMenuItem>
+          </Link>
+
+          <DropdownMenuLabel>Change Role</DropdownMenuLabel>
+          <DropdownMenuGroup>
+            {roles.map((role: any) => {
+              return (
+                <DropdownMenuCheckboxItem
+                  key={role.value}
+                  checked={row.original.role === role.value}
+                  onCheckedChange={(value) =>
+                    value && handleChangeUserRole(role.value)
+                  }
+                  disabled={isSelf}
+                >
+                  {role.label}
+                </DropdownMenuCheckboxItem>
+              );
+            })}
+          </DropdownMenuGroup>
+
+          <DropdownMenuSeparator />
+          <DropdownMenuItem
+            className="text-destructive focus:text-destructive"
+            disabled={isSelf || deleting}
+            onSelect={(e) => { e.preventDefault(); setDeleteDialogOpen(true); }}
+          >
+            <Trash2Icon className="mr-2 h-4 w-4" />
+            Delete User
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete User</AlertDialogTitle>
+            <AlertDialogDescription>
+              Delete <strong>{row.original.name}</strong>? This will soft-delete their account and they will no longer be able to log in.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={handleDeleteUser}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            >
+              Delete
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   );
 }

@@ -4,6 +4,7 @@ import {
   BookUserIcon,
   BriefcaseBusinessIcon,
   CalendarCogIcon,
+  ClipboardListIcon,
   CoinsIcon,
   FileBoxIcon,
   FileEditIcon,
@@ -199,6 +200,16 @@ const navLinks: NavLink[] = [
         title: "Event Booking",
         url: "/event-bookings",
         icon: TicketsIcon,
+        roles: [
+          UserRoleEnum.ADMIN,
+          UserRoleEnum.SUPER_ADMIN,
+          UserRoleEnum.EVENT_ADMIN,
+        ],
+      },
+      {
+        title: "Organiser Requests",
+        url: "/event-organizer-requests",
+        icon: ClipboardListIcon,
         roles: [
           UserRoleEnum.ADMIN,
           UserRoleEnum.SUPER_ADMIN,

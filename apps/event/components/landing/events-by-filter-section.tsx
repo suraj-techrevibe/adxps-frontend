@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useRef, useMemo, useEffect } from "react";
+import React, { useState, useRef, useMemo, useEffect, useCallback } from "react";
 import {
     Search,
     ChevronLeft,
@@ -36,7 +36,7 @@ const EMPTY_FILTERS: FilterState = {
 };
 
 // ─── Build query string from applied filters
-function buildQueryString(f: FilterState, hasFilters: boolean): string {
+function buildQueryString(f: FilterState): string {
     const parts: string[] = ["limit=10&page=1", "status=upcoming"];
 
     if (f.keywords.trim()) {
@@ -68,12 +68,105 @@ function buildQueryString(f: FilterState, hasFilters: boolean): string {
     return parts.join("&");
 }
 
+// ─── Reusable state events column (receives pre-fetched events as props)
+function StateEventsColumn({
+    title,
+    events,
+    isLoading,
+}: {
+    title: string;
+    events: import("@workspace/types/event").EventInfo[];
+    isLoading: boolean;
+}) {
+    const trackRef = useRef<HTMLDivElement>(null);
+    const [canPrev, setCanPrev] = useState(false);
+    const [canNext, setCanNext] = useState(false);
+
+    const SCROLL_AMOUNT = 424;
+
+    const updateArrows = useCallback(() => {
+        const track = trackRef.current;
+        if (!track) return;
+        setCanPrev(track.scrollLeft > 0);
+        setCanNext(track.scrollLeft + track.clientWidth < track.scrollWidth - 1);
+    }, []);
+
+    useEffect(() => {
+        const track = trackRef.current;
+        if (!track) return;
+        updateArrows();
+        track.addEventListener("scroll", updateArrows, { passive: true });
+        return () => track.removeEventListener("scroll", updateArrows);
+    }, [events, updateArrows]);
+
+    const scrollBy = useCallback((dir: "prev" | "next") => {
+        const track = trackRef.current;
+        if (!track) return;
+        track.scrollBy({ left: dir === "next" ? SCROLL_AMOUNT : -SCROLL_AMOUNT, behavior: "smooth" });
+    }, []);
+
+    return (
+        <div className="flex flex-col gap-3">
+            {/* Column header */}
+            <div className="flex items-center justify-between">
+                <h3 className="text-white font-semibold text-base">{title}</h3>
+                <div className="flex items-center gap-3">
+                    <p className="text-xs text-white/40">
+                        {isLoading ? "" : `${events.length} event${events.length !== 1 ? "s" : ""}`}
+                    </p>
+                    {!isLoading && events.length > 0 && (
+                        <div className="flex items-center gap-1">
+                            <button
+                                onClick={() => scrollBy("prev")}
+                                disabled={!canPrev}
+                                aria-label="Previous"
+                                className="flex items-center justify-center w-6 h-6 rounded-sm border border-white/20 hover:border-[#f5a623] hover:text-[#f5a623] text-white/60 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                            >
+                                <ChevronLeft className="size-3.5" />
+                            </button>
+                            <button
+                                onClick={() => scrollBy("next")}
+                                disabled={!canNext}
+                                aria-label="Next"
+                                className="flex items-center justify-center w-6 h-6 rounded-sm border border-white/20 hover:border-[#f5a623] hover:text-[#f5a623] text-white/60 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                            >
+                                <ChevronRight className="size-3.5" />
+                            </button>
+                        </div>
+                    )}
+                </div>
+            </div>
+
+            {/* Cards */}
+            <div className="min-h-[240px]">
+                {isLoading ? (
+                    <div className="flex gap-3 overflow-hidden">
+                        {Array.from({ length: 3 }).map((_, i) => (
+                            <Skeleton key={i} className="shrink-0 w-[200px] h-[240px] rounded-sm" />
+                        ))}
+                    </div>
+                ) : (
+                    <div
+                        ref={trackRef}
+                        className="flex gap-3 overflow-x-auto [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+                    >
+                        {events.map((event) => (
+                            <div key={event.id} className="shrink-0 w-[200px]">
+                                <EventCard eventInfo={event} status="upcoming" />
+                            </div>
+                        ))}
+                    </div>
+                )}
+            </div>
+        </div>
+    );
+}
+
 // ─── Component
 export function EventsByFilterSection() {
-    // Draft filter state (what user is currently configuring)
     const [draft, setDraft] = useState<FilterState>(EMPTY_FILTERS);
-    // Applied filter state (what we actually query)
     const [applied, setApplied] = useState<FilterState>(EMPTY_FILTERS);
+    const [searchActive, setSearchActive] = useState(false);
 
     const [statesOpen, setStatesOpen] = useState(false);
     const [dateOpen, setDateOpen] = useState(false);
@@ -100,13 +193,35 @@ export function EventsByFilterSection() {
     const hasFilters = !!(applied.keywords || applied.states.length > 0 || applied.date);
 
     const queryString = useMemo(
-        () => buildQueryString(applied, hasFilters),
-        [applied, hasFilters]
+        () => buildQueryString(applied),
+        [applied]
     );
 
-    const { data, isLoading } = useGetPublicEventsQuery(queryString);
+    const { data, isLoading } = useGetPublicEventsQuery(queryString, {
+        skip: !searchActive,
+    });
 
     const events = useMemo(() => data?.results ?? [], [data]);
+
+    // ── Single fetch for all upcoming events (used in default state-grouped view)
+    const { data: upcomingData, isLoading: upcomingLoading } = useGetPublicEventsQuery(
+        "status=upcoming&limit=100&page=1",
+        { skip: searchActive }
+    );
+
+    const nswEvents = useMemo(
+        () => (upcomingData?.results ?? []).filter(
+            (e) => e.venue.state?.toUpperCase() === "NSW"
+        ),
+        [upcomingData]
+    );
+
+    const vicEvents = useMemo(
+        () => (upcomingData?.results ?? []).filter(
+            (e) => e.venue.state?.toUpperCase() === "VIC"
+        ),
+        [upcomingData]
+    );
 
     // ── Applied filter tags
     const tags: { key: string; label: string }[] = [];
@@ -115,7 +230,7 @@ export function EventsByFilterSection() {
     if (applied.date) tags.push({ key: "date", label: applied.date });
 
     const removeTag = (key: string) => {
-        setApplied((prev) => {
+        const updater = (prev: FilterState): FilterState => {
             if (key === "keywords") return { ...prev, keywords: "" };
             if (key === "date") return { ...prev, date: "" };
             if (key.startsWith("state:")) {
@@ -123,26 +238,21 @@ export function EventsByFilterSection() {
                 return { ...prev, states: prev.states.filter((x) => x !== s) };
             }
             return prev;
-        });
-        setDraft((prev) => {
-            if (key === "keywords") return { ...prev, keywords: "" };
-            if (key === "date") return { ...prev, date: "" };
-            if (key.startsWith("state:")) {
-                const s = key.slice(6);
-                return { ...prev, states: prev.states.filter((x) => x !== s) };
-            }
-            return prev;
-        });
+        };
+        setApplied(updater);
+        setDraft(updater);
     };
 
     const handleApply = () => {
         setApplied(draft);
+        setSearchActive(true);
         setCardIndex(0);
     };
 
     const handleClearAll = () => {
         setDraft(EMPTY_FILTERS);
         setApplied(EMPTY_FILTERS);
+        setSearchActive(false);
         setCardIndex(0);
     };
 
@@ -155,32 +265,31 @@ export function EventsByFilterSection() {
         }));
     };
 
-    // ── Scroll
-    const scrollTrack = (index: number) => {
+    const scrollTrack = useCallback((index: number) => {
         const track = trackRef.current;
         if (!track) return;
         const card = track.children[index] as HTMLElement;
         if (card) track.scrollTo({ left: card.offsetLeft - track.offsetLeft, behavior: "smooth" });
-    };
+    }, []);
 
-    const prevCard = () => {
+    const prevCard = useCallback(() => {
         const next = Math.max(0, cardIndex - 1);
         setCardIndex(next);
         scrollTrack(next);
-    };
+    }, [cardIndex, scrollTrack]);
 
-    const nextCard = () => {
+    const nextCard = useCallback(() => {
         const next = Math.min(events.length - 1, cardIndex + 1);
         setCardIndex(next);
         scrollTrack(next);
-    };
+    }, [cardIndex, events.length, scrollTrack]);
 
     return (
         <section
             id="events-by-filter"
             className="relative w-full max-w-[80rem] mx-auto"
         >
-            <div className="w-full py-12 px-6 md:px-0 flex flex-col gap-8">
+            <div className="w-full p-3 flex flex-col gap-3">
 
                 {/* Section header */}
                 <RevealWrapper className="text-center flex flex-col gap-1">
@@ -293,7 +402,7 @@ export function EventsByFilterSection() {
                         </button>
 
                         {/* Reset */}
-                        {tags.length > 0 && (
+                        {(tags.length > 0 || searchActive) && (
                             <button
                                 onClick={handleClearAll}
                                 className="flex items-center gap-1.5 border border-white/20 text-white/60 hover:text-white hover:border-white/40 text-sm px-4 py-2 rounded-sm transition-colors"
@@ -324,62 +433,97 @@ export function EventsByFilterSection() {
                     </div>
                 </RevealWrapper>
 
-                {/* Event cards slider */}
-                <div className="flex flex-col gap-3 min-h-[340px]">
-                    {/* Controls row */}
-                    <div className="flex items-center justify-between">
-                        <p className="text-sm text-white/50">
-                            {isLoading
-                                ? "Loading…"
-                                : events.length === 0
-                                    ? "No events found"
-                                    : `${events.length} event${events.length !== 1 ? "s" : ""} found`}
-                        </p>
-                        <div className="flex items-center gap-2">
-                            <button
-                                onClick={prevCard}
-                                disabled={cardIndex === 0 || events.length === 0}
-                                aria-label="Previous"
-                                className="flex items-center justify-center w-8 h-8 rounded-sm border border-white/20 hover:border-[#f5a623] hover:text-[#f5a623] text-white/60 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
-                            >
-                                <ChevronLeft className="size-4" />
-                            </button>
-                            <button
-                                onClick={nextCard}
-                                disabled={cardIndex >= events.length - 1 || events.length === 0}
-                                aria-label="Next"
-                                className="flex items-center justify-center w-8 h-8 rounded-sm border border-white/20 hover:border-[#f5a623] hover:text-[#f5a623] text-white/60 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
-                            >
-                                <ChevronRight className="size-4" />
-                            </button>
+                {/* Search results (only shown after Search is clicked) */}
+                {searchActive && (
+                    <div className="flex flex-col gap-3 min-h-[340px]">
+                        <div className="flex items-center justify-between">
+                            <p className="text-sm text-white/50">
+                                {isLoading
+                                    ? "Loading…"
+                                    : events.length === 0
+                                        ? "No events found"
+                                        : `${events.length} event${events.length !== 1 ? "s" : ""} found`}
+                            </p>
+                            <div className="flex items-center gap-2">
+                                <button
+                                    onClick={prevCard}
+                                    disabled={cardIndex === 0 || events.length === 0}
+                                    aria-label="Previous"
+                                    className="flex items-center justify-center w-8 h-8 rounded-sm border border-white/20 hover:border-[#f5a623] hover:text-[#f5a623] text-white/60 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                                >
+                                    <ChevronLeft className="size-4" />
+                                </button>
+                                <button
+                                    onClick={nextCard}
+                                    disabled={cardIndex >= events.length - 1 || events.length === 0}
+                                    aria-label="Next"
+                                    className="flex items-center justify-center w-8 h-8 rounded-sm border border-white/20 hover:border-[#f5a623] hover:text-[#f5a623] text-white/60 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                                >
+                                    <ChevronRight className="size-4" />
+                                </button>
+                            </div>
                         </div>
-                    </div>
 
-                    {/* Skeleton */}
-                    {isLoading ? (
-                        <div className="flex gap-4 overflow-hidden">
-                            {Array.from({ length: 6 }).map((_, i) => (
-                                <Skeleton key={i} className="shrink-0 w-[220px] h-[320px] rounded-sm" />
-                            ))}
-                        </div>
-                    ) : events.length === 0 ? (
-                        <div className="min-h-[410px] flex items-center justify-center text-white/40 text-sm">
-                            No events match your filters. Try adjusting or clearing them.
-                        </div>
-                    ) : (
-                        /* Scrollable strip */
-                        <div
-                            ref={trackRef}
-                            className="flex gap-4 overflow-x-auto scroll-smooth [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
-                        >
-                            {events.map((event) => (
-                                <div key={event.id} className="shrink-0 w-[220px]">
-                                    <EventCard eventInfo={event} status="upcoming" />
-                                </div>
-                            ))}
-                        </div>
-                    )}
-                </div>
+                        {isLoading ? (
+                            <div className="flex gap-4 overflow-hidden">
+                                {Array.from({ length: 6 }).map((_, i) => (
+                                    <Skeleton key={i} className="shrink-0 w-[220px] h-[320px] rounded-sm" />
+                                ))}
+                            </div>
+                        ) : events.length === 0 ? (
+                            <div className="min-h-[300px] flex items-center justify-center text-white/40 text-sm">
+                                No events match your filters. Try adjusting or clearing them.
+                            </div>
+                        ) : (
+                            <div
+                                ref={trackRef}
+                                className="flex gap-4 overflow-x-auto scroll-smooth [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+                            >
+                                {events.map((event) => (
+                                    <div key={event.id} className="shrink-0 w-[220px]">
+                                        <EventCard eventInfo={event} status="upcoming" />
+                                    </div>
+                                ))}
+                            </div>
+                        )}
+                    </div>
+                )}
+
+                {/* Default state rows (shown when no search is active) */}
+                {!searchActive && (
+                    <div className="flex flex-col gap-5">
+                        {(upcomingLoading || nswEvents.length > 0) && (
+                            <RevealWrapper>
+                                <StateEventsColumn
+                                    title="NSW"
+                                    events={nswEvents}
+                                    isLoading={upcomingLoading}
+                                />
+                            </RevealWrapper>
+                        )}
+                        {(upcomingLoading || vicEvents.length > 0) && (
+                            <RevealWrapper>
+                                <StateEventsColumn
+                                    title="VIC"
+                                    events={vicEvents}
+                                    isLoading={upcomingLoading}
+                                />
+                            </RevealWrapper>
+                        )}
+                        {!upcomingLoading && (nswEvents.length > 0 || vicEvents.length > 0) && (
+                            <RevealWrapper className="flex flex-col items-center gap-2 mt-8">
+                                <p className="text-xs text-white/40">Looking for more?</p>
+                                <a
+                                    href="/events"
+                                    className="inline-flex items-center gap-2 bg-[#f5a623] hover:bg-[#e09610] text-white text-sm font-semibold px-6 py-2.5 rounded-sm transition-colors"
+                                >
+                                    Explore Events
+                                    <ChevronRight className="size-4" />
+                                </a>
+                            </RevealWrapper>
+                        )}
+                    </div>
+                )}
 
             </div>
         </section>

@@ -26,7 +26,7 @@ export function ServicesSection() {
             </div>
 
             {/* Content */}``
-            <div className="relative z-10 w-full max-w-[80rem] mx-auto px-6 md:p-0 py-16 lg:py-24">
+            <div className="relative z-10 w-full max-w-[80rem] mx-auto p-6">
                 <div className="max-w-3xl flex flex-col gap-6">
 
 
@@ -75,7 +75,7 @@ export function ServicesSection() {
 
                     {/* Community Support Section */}
                     <RevealWrapper>
-                        <div className="mt-8 flex flex-col gap-4">
+                        <div className=" flex flex-col gap-4">
                             <h3 className="text-lg sm:text-xl font-serif text-white">
                                 {serviceDetailSection.communitySupport.heading}
                             </h3>
@@ -103,7 +103,7 @@ export function ServicesSection() {
 
                     {/* CTA Section */}
                     <RevealWrapper>
-                        <div className="mt-10 flex flex-col gap-4">
+                        <div className="flex flex-col gap-4">
                             <h3 className="text-lg sm:text-xl font-serif text-white">
                                 {serviceDetailSection.cta.heading}
                             </h3>

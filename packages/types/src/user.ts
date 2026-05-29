@@ -10,6 +10,7 @@ export enum UserRoleEnum {
   TRAVEL_AGENT = "TRAVEL_AGENT",
   CONSULT_AGENT = "CONSULT_AGENT",
   TAXATION_AGENT = "TAXATION_AGENT",
+  ORGANISER = "ORGANISER",
 }
 
 enum AgentStatusEnum {

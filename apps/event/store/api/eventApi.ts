@@ -1,11 +1,13 @@
 import {
   EventBooking,
+  EventCreatePayload,
   EventGalleryImage,
   EventInfo,
   EventTicketsCheckoutPayload,
   EventTicketsCheckoutResponse,
   ReserveFreeEventPayload,
 } from "@workspace/types/event";
+import { OrganizerFormData } from "@/schemas/organizer-form";
 import { apiSlice } from "@/store/slices/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
 
@@ -60,6 +62,47 @@ const eventApi = apiSlice.injectEndpoints({
       query: () => `/events/public/gallery`,
       providesTags: [{ type: "PublicGalleryImages", id: "LIST" }],
     }),
+
+    submitOrganizerRequest: builder.mutation<void, OrganizerFormData>({
+      query: (body) => ({
+        url: "/organizer-requests",
+        method: "POST",
+        body,
+      }),
+    }),
+
+    // ── Organiser (authenticated)
+    getMyEvents: builder.query<PaginatedResponse<EventInfo>, string | void>({
+      query: (qs) => ({ url: qs ? `/events?${qs}` : `/events` }),
+      providesTags: (response) =>
+        response
+          ? [
+              ...response.results.map(({ id }) => ({ type: "MyEvents" as const, id })),
+              { type: "MyEvents", id: "PARTIAL-LIST" },
+            ]
+          : [{ type: "MyEvents", id: "PARTIAL-LIST" }],
+    }),
+
+    createEvent: builder.mutation<EventInfo, EventCreatePayload>({
+      query: (body) => ({ url: "/events", method: "POST", body }),
+      invalidatesTags: [{ type: "MyEvents", id: "PARTIAL-LIST" }],
+    }),
+
+    submitEventForReview: builder.mutation<EventInfo, string>({
+      query: (eventId) => ({ url: `/events/${eventId}/submit-review`, method: "PATCH" }),
+      invalidatesTags: [{ type: "MyEvents", id: "PARTIAL-LIST" }],
+    }),
+
+    getMyBookings: builder.query<PaginatedResponse<EventBooking>, string | void>({
+      query: (qs) => ({ url: qs ? `/events/bookings?${qs}` : `/events/bookings` }),
+      providesTags: (response) =>
+        response
+          ? [
+              ...response.results.map(({ id }) => ({ type: "MyBookings" as const, id })),
+              { type: "MyBookings", id: "PARTIAL-LIST" },
+            ]
+          : [{ type: "MyBookings", id: "PARTIAL-LIST" }],
+    }),
   }),
 });
 
@@ -71,4 +114,9 @@ export const {
   useCheckoutEventTicketsMutation,
   useReserveFreeEventMutation,
   useGetPublicGalleryImagesQuery,
+  useSubmitOrganizerRequestMutation,
+  useGetMyEventsQuery,
+  useCreateEventMutation,
+  useSubmitEventForReviewMutation,
+  useGetMyBookingsQuery,
 } = eventApi;

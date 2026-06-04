@@ -3,6 +3,8 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { cn } from "@workspace/ui/lib/utils";
+import { RepeatIcon } from "lucide-react";
 
 import {
   Form,
@@ -32,7 +34,13 @@ import { useGetRemitCurrenciesQuery } from "@/store/api/remit-api";
 import { countryCurrencyMap } from "@/constants/country-currency-map";
 import { roundOffFractionalNumber } from "@workspace/utils/round-off-fractional-number";
 
-export function RemitCurrencyConvertor() {
+export function RemitCurrencyConvertor({
+  accent,
+  borderClassName,
+}: {
+  accent?: string;
+  borderClassName?: string;
+} = {}) {
   const [selectedCurrency, setSelectedCurrency] =
     React.useState<RemitCurrency | null>(null);
 
@@ -165,8 +173,24 @@ export function RemitCurrencyConvertor() {
   return (
     <Form {...form}>
       <form onSubmit={form.handleSubmit(handleFormSubmit)}>
-        <Card className="py-4">
-          <CardContent className="px-4">
+        <div className={cn("rounded-2xl border bg-white/70 p-4 text-slate-900", borderClassName)}>
+          <div className="mb-4 flex items-center gap-2">
+            <div
+              className="grid size-10 place-items-center rounded-xl text-white"
+              style={{ backgroundColor: accent }}
+            >
+              <RepeatIcon className="size-5" />
+            </div>
+            <div>
+              <p className="font-display text-lg font-bold text-[#19145d]">
+                Currency Convertor
+              </p>
+              <p className="text-xs text-muted-foreground">
+                Check current rates and send money.
+              </p>
+            </div>
+          </div>
+          <div className="space-y-4">
             <div className="flex">
               <FormField
                 control={form.control}
@@ -236,10 +260,12 @@ export function RemitCurrencyConvertor() {
               <InfoRow
                 label="(Service charge)"
                 value={`${sourceCurrencyCode} ${serviceCharge}`}
+                accent={accent}
               />
               <InfoRow
                 label="(Amount we'll convert)"
                 value={`${destinationCurrencyCode} ${netAmount}`}
+                accent={accent}
               />
               <InfoRow
                 label="(Conversion rate)"
@@ -248,6 +274,7 @@ export function RemitCurrencyConvertor() {
                   destinationCurrencyCode &&
                   roundOffFractionalNumber(rate, 5)
                 }
+                accent={accent}
               />
             </div>
 
@@ -308,23 +335,21 @@ export function RemitCurrencyConvertor() {
                 )}
               />
             </div>
-          </CardContent>
+          </div>
 
-          <CardFooter className="px-4">
-            <Button variant="default" className="w-full">
-              Send Money
-            </Button>
-          </CardFooter>
-        </Card>
+          <Button className="w-full mt-4" style={{ backgroundColor: accent }}>
+            Send Money
+          </Button>
+        </div>
       </form>
     </Form>
   );
 }
 
-function InfoRow({ label, value }: { label: string; value: string | number }) {
+function InfoRow({ label, value, accent }: { label: string; value: string | number; accent?: string }) {
   return (
     <div className="flex items-center relative pl-8 text-sm gap-1">
-      <div className="absolute top-1.25 left-2.75 bg-primary size-2.5 rounded-full" />
+      <div className="absolute top-1.25 left-2.75 size-2.5 rounded-full" style={{ backgroundColor: accent || "hsl(var(--primary))" }} />
       <p className="font-semibold min-w-20">{value}</p>
       <p className="text-muted-foreground truncate">{label}</p>
     </div>

@@ -31,8 +31,7 @@ const services: Service[] = [
     subtitle: "Enjoy smooth travel bookings with personalized support.",
     description:
       "We take the stress out of travel by offering end-to-end booking solutions. Whether you're planning a holiday, a business trip, or a family visit abroad, we handle everything from flight reservations and hotel accommodations to visa assistance and travel insurance.",
-    imageUrl:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNoxl7Oviw06ayiHzsGNLgkSAWeVB7FMhR9xXn",
+    imageUrl: "/services/travel.png",
     link: process.env.NEXT_PUBLIC_DOMAIN_TRAVEL!,
     icon: Icons.travelAndBooking,
     buttons: {
@@ -55,8 +54,7 @@ const services: Service[] = [
     subtitle: "Get professional advice and solutions to help you grow.",
     description:
       "We provide expert consultation for students and professionals who aspire to study or work overseas. From helping you choose the right course and university to assisting with application processes, visa documentation, and interview preparation—we guide you every step of the way.",
-    imageUrl:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNar82CNjcbDRNwdhsYeLSMWQ3ml0Auy465j8o",
+    imageUrl: "/services/education.png",
     link: process.env.NEXT_PUBLIC_DOMAIN_CONSULT!,
     icon: Icons.educationAndVisa,
     buttons: {
@@ -79,8 +77,7 @@ const services: Service[] = [
     subtitle: "Navigate finance matters with expert guidance.",
     description:
       "Navigating tax systems can be complicated, but we make it easy. Our tax professionals assist individuals and businesses in filing accurate and timely tax returns, maximizing eligible deductions, and ensuring full compliance with local regulations.",
-    imageUrl:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNpYRz8hSPrBJ5L9bXw2ZNPGMSktHWFURKhz7n",
+    imageUrl: "/services/tax.png",
     link: process.env.NEXT_PUBLIC_DOMAIN_TAX!,
     icon: Icons.taxAndFinance,
     buttons: {
@@ -103,8 +100,7 @@ const services: Service[] = [
     subtitle: "Transfer funds globally with reliability and speed.",
     description:
       "We provide secure, fast, and affordable international money transfer services. Whether you're sending money to family, paying tuition fees abroad, or managing overseas business transactions, our remittance solutions ensure your funds arrive safely and promptly.",
-    imageUrl:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNDUtGN8bKS34zhdZkA1wNaIfbFTYpsRVrmiXo",
+    imageUrl: "/services/remit.png",
     link: process.env.NEXT_PUBLIC_DOMAIN_REMIT!,
     icon: Icons.remitAndTransfer,
     buttons: {
@@ -123,8 +119,7 @@ const services: Service[] = [
     subtitle: "Plan and attend events with a smooth, reliable platform.",
     description:
       "From small private gatherings to large-scale corporate functions, we offer professional event planning and booking services. Our team handles venue selection, logistics, vendor coordination, and on-site management to ensure your event runs smoothly.",
-    imageUrl:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNie3PhO53nVFOhsvYN42DwPzCAZWITc0m5rSK",
+    imageUrl: "/services/events.png",
     link: process.env.NEXT_PUBLIC_DOMAIN_EVENT!,
     icon: Icons.eventBooking,
     buttons: {
@@ -143,8 +138,7 @@ const services: Service[] = [
     subtitle: "Empower your business with seamless digital services.",
     description:
       "In today’s digital world, we help individuals and businesses stay ahead through innovative IT solutions. Our services include website design and development, custom software applications, e-commerce platforms, system maintenance, and tech consultancy.",
-    imageUrl:
-      "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNiStyEQ53nVFOhsvYN42DwPzCAZWITc0m5rSK",
+    imageUrl: "/services/it.png",
     link: process.env.NEXT_PUBLIC_DOMAIN_IT!,
     icon: Icons.itSolution,
     buttons: {

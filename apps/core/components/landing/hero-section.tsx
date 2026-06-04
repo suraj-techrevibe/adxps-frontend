@@ -185,15 +185,15 @@ export function HeroSection() {
             className="absolute left-1/2 top-1/2 h-[10rem] w-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-[50%] border border-[#fb9700]/80 sm:h-[15rem] sm:w-[36rem]"
           />
 
-          <div className="absolute left-1/2 top-[18%] hidden -translate-x-1/2 rotate-[12deg] text-sm font-semibold text-[#19145d]/75 sm:block">
+          {/* <div className="absolute left-1/2 top-[18%] hidden -translate-x-1/2 rotate-[12deg] text-sm font-semibold text-[#19145d]/75 sm:block">
             Simplify Your Process
-          </div>
-          <div className="absolute left-[22%] top-1/2 hidden -translate-y-1/2 rotate-[-58deg] text-sm font-semibold text-[#19145d]/75 sm:block">
+          </div> */}
+          {/* <div className="absolute left-[22%] top-1/2 hidden -translate-y-1/2 rotate-[-58deg] text-sm font-semibold text-[#19145d]/75 sm:block">
             Simplify Your Process
-          </div>
-          <div className="absolute left-1/2 top-[62%] hidden -translate-x-1/2 rotate-[-18deg] text-sm font-semibold text-[#19145d]/75 sm:block sm:text-base">
+          </div> */}
+          {/* <div className="absolute left-1/2 top-[62%] hidden -translate-x-1/2 rotate-[-18deg] text-sm font-semibold text-[#19145d]/75 sm:block sm:text-base">
             Thoughtful Support
-          </div>
+          </div> */}
 
           <motion.div
             animate={{ y: [0, -8, 0], scale: [1, 1.04, 1] }}
@@ -225,25 +225,13 @@ export function HeroSection() {
               >
                 <Link
                   href="/#service-section"
-                  className="grid size-16 place-items-center text-[#19145d] transition hover:-translate-y-1 sm:flex sm:size-auto sm:w-[13rem] sm:items-center sm:gap-2 sm:rounded-xl sm:border sm:border-white/80 sm:bg-white/72 sm:p-2.5 sm:shadow-[0_16px_42px_rgba(25,20,93,0.14)] sm:backdrop-blur-md sm:hover:border-[#fb9700]/70 sm:hover:bg-white"
+                  className="grid size-12 place-items-center text-[#19145d] transition hover:-translate-y-1 sm:size-14"
                 >
-                  <span
-                    className="grid size-16 shrink-0 place-items-center sm:size-10"
-                  >
-                    <img
-                      src={service.imageUrl}
-                      alt=""
-                      className="size-12 object-contain drop-shadow-[0_12px_18px_rgba(25,20,93,0.18)] sm:size-8"
-                    />
-                  </span>
-                  <span className="hidden min-w-0 sm:block">
-                    <span className="block truncate text-[10px] font-bold leading-tight sm:text-xs">
-                      {service.title}
-                    </span>
-                    <span className="mt-0.5 block truncate text-[10px] text-[#19145d]/60">
-                      {service.subtitle}
-                    </span>
-                  </span>
+                  <img
+                    src={service.imageUrl}
+                    alt={service.title}
+                    className="size-10 object-contain drop-shadow-[0_12px_18px_rgba(25,20,93,0.18)] sm:size-12"
+                  />
                 </Link>
               </motion.div>
             );

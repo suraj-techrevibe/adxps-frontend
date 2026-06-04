@@ -29,14 +29,24 @@ interface DataTableFacetedFilterProps<TData, TValue> {
     icon?: React.ComponentType<{ className?: string }>;
     className?: string;
   }[];
+  selectedValues?: string[];
+  onSelectionChange?: (values: string[]) => void;
 }
 
 export function DataTableFacetedFilter<TData, TValue>({
   column,
   title,
   options,
+  selectedValues: controlledSelectedValues,
+  onSelectionChange,
 }: DataTableFacetedFilterProps<TData, TValue>) {
-  const selectedValues = new Set(column?.getFilterValue() as string[]);
+  const isControlled =
+    controlledSelectedValues !== undefined && onSelectionChange !== undefined;
+  const selectedValues = new Set(
+    isControlled
+      ? controlledSelectedValues
+      : (column?.getFilterValue() as string[])
+  );
 
   return (
     <Popover>
@@ -71,9 +81,13 @@ export function DataTableFacetedFilter<TData, TValue>({
                         selectedValues.add(option.value);
                       }
                       const filterValues = Array.from(selectedValues);
-                      column?.setFilterValue(
-                        filterValues.length ? filterValues : undefined
-                      );
+                      if (isControlled) {
+                        onSelectionChange(filterValues);
+                      } else {
+                        column?.setFilterValue(
+                          filterValues.length ? filterValues : undefined
+                        );
+                      }
                     }}
                   >
                     <div
@@ -98,7 +112,13 @@ export function DataTableFacetedFilter<TData, TValue>({
               <CommandSeparator />
               <CommandGroup>
                 <CommandItem
-                  onSelect={() => column?.setFilterValue(undefined)}
+                  onSelect={() => {
+                    if (isControlled) {
+                      onSelectionChange([]);
+                    } else {
+                      column?.setFilterValue(undefined);
+                    }
+                  }}
                   className="justify-center text-center"
                 >
                   Clear filters

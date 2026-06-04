@@ -33,6 +33,13 @@ export function TaxExpertBookingTable() {
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
   );
+  const [searchText, setSearchText] = React.useState("");
+  const [workflowStatusFilter, setWorkflowStatusFilter] = React.useState<
+    string[]
+  >([]);
+  const [paymentStatusFilter, setPaymentStatusFilter] = React.useState<
+    string[]
+  >([]);
 
   const queryString = React.useMemo(() => {
     const filterParams = columnFilters
@@ -47,6 +54,18 @@ export function TaxExpertBookingTable() {
       })
       .join("&");
 
+    const searchParam = searchText
+      ? `search=${encodeURIComponent(searchText)}`
+      : "";
+
+    const workflowStatusParams = workflowStatusFilter
+      .map((v) => `workflow_status=${encodeURIComponent(v)}`)
+      .join("&");
+
+    const paymentStatusParams = paymentStatusFilter
+      .map((v) => `payment_status=${encodeURIComponent(v)}`)
+      .join("&");
+
     const sortingParams = sorting
       .map((sort) => `${sort.id}:${sort.desc ? "desc" : "asc"}`)
       .join(",");
@@ -55,13 +74,23 @@ export function TaxExpertBookingTable() {
       `limit=${pagination.pageSize}`,
       `page=${pagination.pageIndex + 1}`,
       filterParams ? `${filterParams}` : "",
+      searchParam,
+      workflowStatusParams,
+      paymentStatusParams,
       sortingParams ? `sortBy=${sortingParams}` : "",
     ]
       .filter(Boolean)
       .join("&");
 
     return resolvedQueryString;
-  }, [columnFilters, sorting, pagination]);
+  }, [
+    columnFilters,
+    searchText,
+    workflowStatusFilter,
+    paymentStatusFilter,
+    sorting,
+    pagination,
+  ]);
 
   const { data: taxExpertBookings, isLoading } =
     useGetTaxExpertBookingsQuery(queryString);
@@ -93,7 +122,15 @@ export function TaxExpertBookingTable() {
 
   return (
     <div className="space-y-4">
-      <TaxExpertBookingTableToolbar table={table} />
+      <TaxExpertBookingTableToolbar
+        table={table}
+        searchText={searchText}
+        onSearchChange={setSearchText}
+        workflowStatusFilter={workflowStatusFilter}
+        onWorkflowStatusFilterChange={setWorkflowStatusFilter}
+        paymentStatusFilter={paymentStatusFilter}
+        onPaymentStatusFilterChange={setPaymentStatusFilter}
+      />
       <DataTable table={table} isLoading={isLoading} />
       <DataTablePagination table={table} />
     </div>

@@ -1,34 +1,36 @@
 "use client";
 
 import React from "react";
-import { Column } from "@tanstack/react-table";
+import { Search } from "lucide-react";
 
 import { Input } from "@workspace/ui/components/input";
 import { useDebounce } from "@workspace/ui/hooks/use-debounce";
 
-interface TaxExpertBookingTableSearchInputProps<TData, TValue> {
-  column?: Column<TData, TValue>;
+interface TaxExpertBookingTableSearchInputProps {
+  value: string;
+  onChange: (value: string) => void;
 }
 
-export function TaxExpertBookingTableSearchInput<TData, TValue>({
-  column,
-}: TaxExpertBookingTableSearchInputProps<TData, TValue>) {
-  const [searchText, setSearchText] = React.useState(
-    (column?.getFilterValue() as string) ?? ""
-  );
-
-  const debouncedSearchText = useDebounce(searchText);
+export function TaxExpertBookingTableSearchInput({
+  value,
+  onChange,
+}: TaxExpertBookingTableSearchInputProps) {
+  const [localValue, setLocalValue] = React.useState(value);
+  const debouncedValue = useDebounce(localValue);
 
   React.useEffect(() => {
-    column?.setFilterValue(debouncedSearchText);
-  }, [debouncedSearchText, column]);
+    onChange(debouncedValue);
+  }, [debouncedValue, onChange]);
 
   return (
-    <Input
-      placeholder="Search by ref"
-      className="w-full sm:w-auto sm:min-w-64"
-      value={searchText}
-      onChange={(event) => setSearchText(event.target.value)}
-    />
+    <div className="relative flex-1 max-w-sm">
+      <Search className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+      <Input
+        placeholder="Search by ref, email, name or phone..."
+        className="w-full pl-8 sm:w-auto sm:min-w-64"
+        value={localValue}
+        onChange={(event) => setLocalValue(event.target.value)}
+      />
+    </div>
   );
 }

@@ -325,6 +325,13 @@ const eventApi = apiSlice.injectEndpoints({ overrideExisting: true,
       providesTags: [{ type: "OrganizerRequests" as any, id: "LIST" }],
     }),
 
+    getOrganizerRequestById: builder.query<any, string>({
+      query: (requestId) => `/organizer-requests/${requestId}`,
+      providesTags: (_, __, requestId) => [
+        { type: "OrganizerRequests" as any, id: requestId },
+      ],
+    }),
+
     approveOrganizerRequest: builder.mutation<any, string>({
       query: (requestId) => ({
         url: `/organizer-requests/${requestId}/approve`,
@@ -333,10 +340,11 @@ const eventApi = apiSlice.injectEndpoints({ overrideExisting: true,
       invalidatesTags: [{ type: "OrganizerRequests" as any, id: "LIST" }],
     }),
 
-    rejectOrganizerRequest: builder.mutation<any, string>({
-      query: (requestId) => ({
+    rejectOrganizerRequest: builder.mutation<any, { requestId: string; rejectionReason: string }>({
+      query: ({ requestId, rejectionReason }) => ({
         url: `/organizer-requests/${requestId}/reject`,
         method: "PATCH",
+        body: { rejectionReason },
       }),
       invalidatesTags: [{ type: "OrganizerRequests" as any, id: "LIST" }],
     }),
@@ -374,6 +382,8 @@ export const {
   useApproveEventMutation,
   useRejectEventMutation,
   useGetOrganizerRequestsQuery,
+  useLazyGetOrganizerRequestsQuery,
+  useGetOrganizerRequestByIdQuery,
   useApproveOrganizerRequestMutation,
   useRejectOrganizerRequestMutation,
 } = eventApi;

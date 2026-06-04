@@ -8,21 +8,31 @@ import {
   getPaginationRowModel,
   useReactTable,
 } from "@tanstack/react-table";
-import { CheckCircleIcon, XCircleIcon } from "lucide-react";
+import { MoreHorizontalIcon, EyeIcon, CheckCircleIcon, XCircleIcon, SearchIcon } from "lucide-react";
 import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
 import { Badge } from "@workspace/ui/components/badge";
+import { Input } from "@workspace/ui/components/input";
 import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@workspace/ui/components/alert-dialog";
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@workspace/ui/components/dropdown-menu";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@workspace/ui/components/dialog";
+import { Textarea } from "@workspace/ui/components/textarea";
+import { Label } from "@workspace/ui/components/label";
+import { useDebounce } from "@workspace/ui/hooks/use-debounce";
+import { useRouter } from "next/navigation";
 
 import { DataTable } from "@/components/shared/data-table";
 import { DataTablePagination } from "@/components/shared/data-table-pagination";
@@ -52,8 +62,12 @@ const statusVariant: Record<string, "default" | "outline" | "destructive" | "sec
 };
 
 function ActionCell({ row }: { row: { original: OrganizerRequest } }) {
+  const router = useRouter();
   const [approve, { isLoading: approving }] = useApproveOrganizerRequestMutation();
   const [reject, { isLoading: rejecting }] = useRejectOrganizerRequestMutation();
+
+  const [rejectDialogOpen, setRejectDialogOpen] = React.useState(false);
+  const [rejectionReason, setRejectionReason] = React.useState("");
 
   async function handleApprove() {
     try {
@@ -65,86 +79,85 @@ function ActionCell({ row }: { row: { original: OrganizerRequest } }) {
   }
 
   async function handleReject() {
+    if (!rejectionReason.trim()) {
+      toast.error("Please provide a reason for rejection");
+      return;
+    }
     try {
-      await reject(row.original.id).unwrap();
+      await reject({ requestId: row.original.id, rejectionReason }).unwrap();
       toast.success("Request rejected");
+      setRejectDialogOpen(false);
+      setRejectionReason("");
     } catch {
       toast.error("Failed to reject request");
     }
   }
 
-  if (row.original.status !== "PENDING") {
-    return (
-      <Badge variant={statusVariant[row.original.status]}>
-        {row.original.status}
-      </Badge>
-    );
-  }
-
   return (
-    <div className="flex items-center gap-2">
-      <AlertDialog>
-        <AlertDialogTrigger asChild>
-          <Button
-            size="sm"
-            className="bg-green-600 hover:bg-green-700 text-white h-7 px-3 text-xs"
-            disabled={approving || rejecting}
-          >
-            <CheckCircleIcon className="size-3 mr-1" />
-            Approve
-          </Button>
-        </AlertDialogTrigger>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Approve Organiser Request</AlertDialogTitle>
-            <AlertDialogDescription>
-              Approve <strong>{row.original.firstName} {row.original.lastName}</strong>&apos;s application?
-              Their account will be upgraded to Event Agent.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={handleApprove}
-              className="bg-green-600 hover:bg-green-700"
-            >
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+          <MoreHorizontalIcon className="size-4" />
+        </Button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="end">
+        <DropdownMenuItem onClick={() => router.push(`/event-organizer-requests/${row.original.id}`)}>
+          <EyeIcon className="size-4 mr-2" />
+          View
+        </DropdownMenuItem>
+        {row.original.status === "PENDING" && (
+          <>
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onClick={handleApprove} disabled={approving || rejecting}>
+              <CheckCircleIcon className="size-4 mr-2 text-green-600" />
               Approve
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-
-      <AlertDialog>
-        <AlertDialogTrigger asChild>
-          <Button
-            size="sm"
-            variant="destructive"
-            className="h-7 px-3 text-xs"
-            disabled={approving || rejecting}
-          >
-            <XCircleIcon className="size-3 mr-1" />
-            Reject
-          </Button>
-        </AlertDialogTrigger>
-        <AlertDialogContent>
-          <AlertDialogHeader>
-            <AlertDialogTitle>Reject Request</AlertDialogTitle>
-            <AlertDialogDescription>
-              Reject <strong>{row.original.firstName} {row.original.lastName}</strong>&apos;s organiser application? This cannot be undone.
-            </AlertDialogDescription>
-          </AlertDialogHeader>
-          <AlertDialogFooter>
-            <AlertDialogCancel>Cancel</AlertDialogCancel>
-            <AlertDialogAction
-              onClick={handleReject}
-              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
-            >
-              Reject
-            </AlertDialogAction>
-          </AlertDialogFooter>
-        </AlertDialogContent>
-      </AlertDialog>
-    </div>
+            </DropdownMenuItem>
+            <Dialog open={rejectDialogOpen} onOpenChange={setRejectDialogOpen}>
+              <DialogTrigger asChild>
+                <DropdownMenuItem
+                  onSelect={(e) => e.preventDefault()}
+                  disabled={approving || rejecting}
+                  className="text-destructive focus:text-destructive"
+                >
+                  <XCircleIcon className="size-4 mr-2" />
+                  Reject
+                </DropdownMenuItem>
+              </DialogTrigger>
+              <DialogContent>
+                <DialogHeader>
+                  <DialogTitle>Reject Organiser Request</DialogTitle>
+                  <DialogDescription>
+                    Reject <strong>{row.original.firstName} {row.original.lastName}</strong>&apos;s organiser application. This cannot be undone.
+                  </DialogDescription>
+                </DialogHeader>
+                <div className="space-y-3 py-2">
+                  <Label htmlFor="rejectionReason">Reason for rejection</Label>
+                  <Textarea
+                    id="rejectionReason"
+                    placeholder="Provide a reason for rejection..."
+                    rows={4}
+                    value={rejectionReason}
+                    onChange={(e) => setRejectionReason(e.target.value)}
+                  />
+                </div>
+                <DialogFooter>
+                  <Button variant="outline" onClick={() => { setRejectDialogOpen(false); setRejectionReason(""); }}>
+                    Cancel
+                  </Button>
+                  <Button
+                    variant="destructive"
+                    onClick={handleReject}
+                    disabled={rejecting || !rejectionReason.trim()}
+                  >
+                    {rejecting ? "Rejecting..." : "Reject"}
+                  </Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+          </>
+        )}
+      </DropdownMenuContent>
+    </DropdownMenu>
   );
 }
 
@@ -198,20 +211,30 @@ const columns: ColumnDef<OrganizerRequest>[] = [
   },
 ];
 
+const STATUS_OPTIONS = [
+  { value: "", label: "All" },
+  { value: "PENDING", label: "Pending" },
+  { value: "APPROVED", label: "Approved" },
+  { value: "REJECTED", label: "Rejected" },
+] as const;
+
 export function OrganizerRequestTable() {
-  const [statusFilter, setStatusFilter] = React.useState<string>("PENDING");
+  const [statusFilter, setStatusFilter] = React.useState("");
+  const [searchText, setSearchText] = React.useState("");
   const [pagination, setPagination] = React.useState<PaginationState>({
     pageIndex: 0,
     pageSize: 10,
   });
 
-  const queryString = [
-    `limit=${pagination.pageSize}`,
-    `page=${pagination.pageIndex + 1}`,
-    statusFilter ? `status=${statusFilter}` : "",
-  ]
-    .filter(Boolean)
-    .join("&");
+  const debouncedSearch = useDebounce(searchText);
+
+  const params = new URLSearchParams();
+  params.set("limit", String(pagination.pageSize));
+  params.set("page", String(pagination.pageIndex + 1));
+  if (statusFilter) params.set("status", statusFilter);
+  if (debouncedSearch) params.set("search", debouncedSearch);
+
+  const queryString = params.toString();
 
   const { data, isLoading } = useGetOrganizerRequestsQuery(queryString);
 
@@ -228,18 +251,33 @@ export function OrganizerRequestTable() {
 
   return (
     <div className="space-y-4">
-      {/* Status filter */}
-      <div className="flex gap-2">
-        {["PENDING", "APPROVED", "REJECTED", ""].map((s) => (
-          <Button
-            key={s || "all"}
-            size="sm"
-            variant={statusFilter === s ? "default" : "outline"}
-            onClick={() => { setStatusFilter(s); setPagination((p) => ({ ...p, pageIndex: 0 })); }}
-          >
-            {s || "All"}
-          </Button>
-        ))}
+      {/* Toolbar: Search + Status filters */}
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+        <div className="relative w-full sm:w-72">
+          <SearchIcon className="absolute left-2.5 top-2.5 h-4 w-4 text-muted-foreground" />
+          <Input
+            placeholder="Search name, email, organisation..."
+            className="pl-8"
+            value={searchText}
+            onChange={(e) => {
+              setSearchText(e.target.value);
+              setPagination((p) => ({ ...p, pageIndex: 0 }));
+            }}
+          />
+        </div>
+
+        <div className="flex gap-2 flex-wrap">
+          {STATUS_OPTIONS.map(({ value, label }) => (
+            <Button
+              key={value || "all"}
+              size="sm"
+              variant={statusFilter === value ? "default" : "outline"}
+              onClick={() => { setStatusFilter(value); setPagination((p) => ({ ...p, pageIndex: 0 })); }}
+            >
+              {label}
+            </Button>
+          ))}
+        </div>
       </div>
 
       <DataTable table={table} isLoading={isLoading} />

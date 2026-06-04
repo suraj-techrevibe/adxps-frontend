@@ -46,8 +46,8 @@ export default function ServiceRadar() {
         {services.map((item, index) => {
           const angleDeg = SERVICE_ANGLES_DEG[index] ?? 0;
           const angleRad = (angleDeg * Math.PI) / 180;
-          const leftPct = 50 + Math.cos(angleRad) * RADIUS_PCT;
-          const topPct = 50 + Math.sin(angleRad) * RADIUS_PCT;
+          const leftPct = Math.round((50 + Math.cos(angleRad) * RADIUS_PCT) * 1000) / 1000;
+          const topPct = Math.round((50 + Math.sin(angleRad) * RADIUS_PCT) * 1000) / 1000;
 
           return (
             <ServiceItem
@@ -146,10 +146,10 @@ type ServiceItemProps = {
 
 function ServiceItem({ service, blinkDelay, onOpen, className, style }: ServiceItemProps) {
   const [popoverOpen, setPopoverOpen] = useState(false);
-  const closeTimer = useRef<ReturnType<typeof setTimeout>>();
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const handleEnter = () => {
-    clearTimeout(closeTimer.current);
+    if (closeTimer.current) clearTimeout(closeTimer.current);
     setPopoverOpen(true);
   };
 

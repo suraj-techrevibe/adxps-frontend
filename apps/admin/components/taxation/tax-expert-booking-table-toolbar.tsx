@@ -37,7 +37,7 @@ export function TaxExpertBookingTableToolbar<TData>({
           onChange={onSearchChange}
         />
 
-        <DataTableFacetedFilter
+        {/* <DataTableFacetedFilter
           title="Status"
           options={bookingWorkflowStatuses}
           selectedValues={workflowStatusFilter}
@@ -49,7 +49,7 @@ export function TaxExpertBookingTableToolbar<TData>({
           options={bookingPaymentStatuses}
           selectedValues={paymentStatusFilter}
           onSelectionChange={onPaymentStatusFilterChange}
-        />
+        /> */}
       </div>
 
       <div className="flex items-center gap-2">

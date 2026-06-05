@@ -226,27 +226,6 @@ export function ServiceSection() {
             );
           })}
         </div>
-
-        <RevealWrapper>
-          <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
-            <Link href="/#service-section" prefetch={false}>
-              <Button className="h-14 min-w-62 gap-3 rounded-xl bg-[#fb9700] px-8 text-lg shadow-[0_12px_20px_rgba(251,151,0,0.25)] hover:bg-[#e88600]">
-                Explore All Services
-                <ArrowRightIcon className="size-5 -rotate-45" />
-              </Button>
-            </Link>
-
-            <Link href="/contact" prefetch={false}>
-              <Button
-                variant="outline"
-                className="h-14 min-w-48 gap-3 rounded-xl border-[#f9a11b]/55 bg-white/60 px-8 text-lg text-[#19145d]"
-              >
-                <MessageCircleIcon className="size-5" />
-                Talk to Us
-              </Button>
-            </Link>
-          </div>
-        </RevealWrapper>
       </div>
     </section>
   );

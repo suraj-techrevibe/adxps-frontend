@@ -87,14 +87,11 @@ export function ServiceSection() {
       <GraduationCapIcon className="pointer-events-none absolute right-[16%] top-[22%] hidden size-14 text-[#9bcfb6] lg:block" />
       <MonitorIcon className="pointer-events-none absolute right-[10%] top-[40%] hidden size-12 text-[#d8ded8] lg:block" />
       <Code2Icon className="pointer-events-none absolute left-[7%] bottom-[17%] hidden size-8 text-[#28aeb6]/40 lg:block" />
-      <SparklesIcon className="pointer-events-none absolute left-[4%] top-[46%] hidden size-7 text-[#fb9700]/55 lg:block" />
-      <StarIcon className="pointer-events-none absolute right-[8%] bottom-[40%] hidden size-6 text-[#fb9700]/45 lg:block" />
 
       <div className="mx-auto max-w-[80rem] space-y-10">
         <div className="mx-auto flex max-w-4xl flex-col items-center gap-4 text-center">
           <RevealWrapper>
             <Badge className="gap-2 rounded-full border-[#f9a11b]/20 bg-[#fff7eb] px-5 py-2 text-sm font-semibold text-[#fb9700] shadow-none">
-              <SparklesIcon className="size-4" />
               Trusted All-in-One Agency
             </Badge>
           </RevealWrapper>
@@ -131,13 +128,6 @@ export function ServiceSection() {
                         card.glow
                       )}
                     >
-                      <div
-                        className="absolute -top-4 left-1/2 grid size-11 -translate-x-1/2 place-items-center rounded-full text-base font-extrabold text-white shadow-lg"
-                        style={{ backgroundColor: card.accent }}
-                      >
-                        {(index + 1).toString().padStart(2, "0")}
-                      </div>
-
                       <div className="relative flex flex-col items-center gap-5">
                         <div className="relative flex h-32 w-full items-center justify-center">
                           <img
@@ -169,14 +159,19 @@ export function ServiceSection() {
                 </RevealWrapper>
 
                 <DialogContent
-                  className="max-h-[90dvh] overflow-y-auto border-transparent text-white sm:max-w-3xl [&>button]:text-white [&>button]:hover:text-white"
-                  style={{ backgroundColor: card.accent }}
+                  className={cn(
+                    "max-h-[90dvh] overflow-y-auto border-transparent text-[#19145d] sm:max-w-3xl",
+                    card.glow
+                  )}
                 >
                   <DialogHeader>
-                    <DialogTitle className="font-display text-3xl text-white">
+                    <DialogTitle
+                      className="font-display text-3xl"
+                      style={{ color: card.accent }}
+                    >
                       {service.title}
                     </DialogTitle>
-                    <DialogDescription className="text-base leading-7 text-white/82">
+                    <DialogDescription className="text-base leading-7 text-[#19145d]/75">
                       {service.subtitle}
                     </DialogDescription>
                   </DialogHeader>
@@ -192,7 +187,7 @@ export function ServiceSection() {
                     </div>
 
                     <div className="space-y-5">
-                      <p className="text-base leading-7 text-white/86">
+                      <p className="text-base leading-7 text-[#19145d]/80">
                         {service.description}
                       </p>
                       <div className="flex flex-wrap gap-2">
@@ -201,8 +196,8 @@ export function ServiceSection() {
                           prefetch={false}
                         >
                           <Button
-                            className="bg-white hover:bg-white/90"
-                            style={{ color: card.accent }}
+                            className="text-white hover:opacity-90"
+                            style={{ backgroundColor: card.accent }}
                           >
                             {service.buttons.primary.name}
                           </Button>
@@ -215,7 +210,7 @@ export function ServiceSection() {
                           >
                             <Button
                               variant="outline"
-                              className="border-white/55 bg-transparent text-white hover:bg-white/12 hover:text-white"
+                              className="border-[#19145d]/25 text-[#19145d] hover:bg-[#19145d]/8 hover:text-[#19145d]"
                             >
                               {service.buttons.secondary.name}
                             </Button>
@@ -805,7 +800,7 @@ function ITSolutionsWidget({
           </ul>
         </div>
 
-        <Link href={process.env.NEXT_PUBLIC_DOMAIN_IT!} prefetch={false}>
+        <Link href={`${process.env.NEXT_PUBLIC_DOMAIN_IT}/contact`} prefetch={false}>
           <Button className="w-full gap-2" style={{ backgroundColor: accent }}>
             Request IT Consultation
             <ArrowRightIcon className="size-4" />

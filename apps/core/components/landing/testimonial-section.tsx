@@ -16,7 +16,6 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from "@workspace/ui/components/carousel";
-import { Badge } from "@workspace/ui/components/badge";
 import { Skeleton } from "@workspace/ui/components/skeleton";
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 
@@ -36,33 +35,39 @@ export function TestimonialSection() {
 
   return (
     <section
-      id="service-section"
-      className="px-6 py-12 max-w-[80rem] mx-auto space-y-12"
+      id="testimonial-section"
+      className="relative overflow-hidden bg-transparent px-6 py-16 sm:py-20 lg:py-24"
     >
-      <div className="max-w-2xl mx-auto flex flex-col gap-2 items-center text-center">
-        <RevealWrapper>
-          <Badge variant="outline">What people say?</Badge>
-        </RevealWrapper>
+      <div className="mx-auto max-w-[80rem] space-y-12">
+        <div className="mx-auto flex max-w-4xl flex-col items-center gap-4 text-center">
+          <RevealWrapper>
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#f9a11b]/20 bg-[#fff7eb] px-5 py-2 text-sm font-semibold text-[#fb9700]">
+              What people say?
+            </span>
+          </RevealWrapper>
 
-        <RevealWrapper>
-          <h3 className="font-display text-3xl font-bold">Our Testimonials</h3>
-        </RevealWrapper>
+          <RevealWrapper>
+            <h3 className="font-display text-4xl font-extrabold leading-[0.96] tracking-normal text-[#19145d] sm:text-5xl lg:text-6xl">
+              Our Testimonials
+            </h3>
+          </RevealWrapper>
 
-        <RevealWrapper>
-          <p className="text-base text-muted-foreground">
-            Discover how we&apos;ve helped clients in travel, career, finance,
-            and digital services thrive and reach goals.
-          </p>
-        </RevealWrapper>
+          <RevealWrapper>
+            <p className="max-w-2xl text-base leading-7 text-muted-foreground sm:text-xl">
+              Discover how we&apos;ve helped clients in travel, career, finance,
+              and digital services thrive and reach goals.
+            </p>
+          </RevealWrapper>
+        </div>
+
+        {isLoading ? (
+          <LoadingState />
+        ) : !isSuccess ? (
+          <ErrorState />
+        ) : (
+          <SuccessState testimonials={testimonialResult.results} />
+        )}
       </div>
-
-      {isLoading ? (
-        <LoadingState />
-      ) : !isSuccess ? (
-        <ErrorState />
-      ) : (
-        <SuccessState testimonials={testimonialResult.results} />
-      )}
     </section>
   );
 }
@@ -76,7 +81,7 @@ function LoadingState() {
             <Skeleton
               key={index}
               className={cn(
-                "w-full h-60 rounded-xl",
+                "w-full h-60 rounded-[2rem]",
                 index === 2 && "hidden lg:block",
                 index === 1 && "hidden sm:block"
               )}
@@ -91,11 +96,13 @@ function LoadingState() {
 function ErrorState() {
   return (
     <RevealWrapper className="flex flex-col gap-2 items-center justify-center py-8">
-      <CloudAlertIcon className="size-10" />
+      <CloudAlertIcon className="size-10 text-[#19145d]/60" />
 
       <div className="text-center">
-        <h3 className="font-bold text-xl">Unable to display testimonials</h3>
-        <p className="text-sm text-muted-foreground max-w-md">
+        <h3 className="font-display text-xl font-bold text-[#19145d]">
+          Unable to display testimonials
+        </h3>
+        <p className="max-w-md text-sm text-muted-foreground">
           There are currently no testimonials available. Please check back
           later!
         </p>
@@ -106,45 +113,54 @@ function ErrorState() {
 
 function TestimonialCard({ testimonial }: { testimonial: Testimonial }) {
   return (
-    <div className="w-full h-full p-2 bg-accent rounded-2xl border shadow-sm">
-      <div className="px-6 py-6 w-full h-full bg-background text-card-foreground border rounded-xl flex flex-col gap-4 justify-between">
+    <div className="h-full rounded-[2rem] border border-[#f9a11b]/20 bg-white/70 p-[3px] shadow-[0_18px_40px_rgba(25,20,93,0.06)]">
+      <div className="flex h-full flex-col justify-between gap-4 rounded-[calc(2rem-3px)] bg-[#faf8ef] px-6 py-6">
         <div className="space-y-4">
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-0.5">
               {Array.from({ length: 5 }).map((_, index) => (
                 <StarIcon
                   key={index}
-                  fill={index < testimonial.rating ? "#2a2662" : "none"}
-                  className="size-4"
+                  fill={index < testimonial.rating ? "#fb9700" : "none"}
+                  className={cn(
+                    "size-4",
+                    index < testimonial.rating
+                      ? "text-[#fb9700]"
+                      : "text-[#19145d]/20"
+                  )}
                 />
               ))}
             </div>
 
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm text-[#19145d]/50">
               {intlFormatDistance(new Date(testimonial.createdAt), new Date(), {
                 numeric: "always",
               })}
             </p>
           </div>
 
-          <p className="text-sm">&quot;{testimonial.quote}&quot;</p>
+          <p className="text-sm leading-6 text-[#19145d]/80">
+            &quot;{testimonial.quote}&quot;
+          </p>
         </div>
 
-        <div className="flex items-center gap-2">
-          <Avatar className="size-10 border shadow-xs">
+        <div className="flex items-center gap-3">
+          <Avatar className="size-10 border-2 border-[#fb9700]/20 shadow-xs">
             <AvatarImage
               src={testimonial.user.avatar}
               alt={testimonial.user.name}
               className="pointer-events-none object-cover"
             />
-            <AvatarFallback className="font-semibold text-sm">
+            <AvatarFallback className="bg-[#fff7eb] text-sm font-semibold text-[#19145d]">
               {getInitials(testimonial.user.name)}
             </AvatarFallback>
           </Avatar>
 
           <div>
-            <p className="text-sm font-semibold">{testimonial.user.name}</p>
-            <p className="text-sm text-muted-foreground">
+            <p className="text-sm font-semibold text-[#19145d]">
+              {testimonial.user.name}
+            </p>
+            <p className="text-sm text-[#19145d]/60">
               {testimonial.user.tagline}
             </p>
           </div>
@@ -158,11 +174,13 @@ function SuccessState({ testimonials }: { testimonials: Testimonial[] }) {
   if (testimonials.length === 0) {
     return (
       <RevealWrapper className="flex flex-col gap-2 items-center justify-center py-8">
-        <MessageSquareXIcon className="size-10" />
+        <MessageSquareXIcon className="size-10 text-[#19145d]/60" />
 
         <div className="text-center">
-          <h3 className="font-bold text-xl">No testimonials found</h3>
-          <p className="text-sm text-muted-foreground max-w-md">
+          <h3 className="font-display text-xl font-bold text-[#19145d]">
+            No testimonials found
+          </h3>
+          <p className="max-w-md text-sm text-muted-foreground">
             Looks like there are no testimonials available right now. Check back
             soon!
           </p>
@@ -187,9 +205,9 @@ function SuccessState({ testimonials }: { testimonials: Testimonial[] }) {
           })}
         </CarouselContent>
 
-        <div className="w-full flex gap-4 items-center justify-center mt-6">
-          <CarouselPrevious className="relative top-0 left-0 translate-0 rounded-md" />
-          <CarouselNext className="relative top-0 right-0 translate-0 rounded-md" />
+        <div className="flex w-full items-center justify-center gap-4 mt-6">
+          <CarouselPrevious className="relative top-0 left-0 translate-0 rounded-lg border-[#f9a11b]/20 bg-[#fff7eb] text-[#19145d] hover:bg-[#fb9700] hover:text-white" />
+          <CarouselNext className="relative top-0 right-0 translate-0 rounded-lg border-[#f9a11b]/20 bg-[#fff7eb] text-[#19145d] hover:bg-[#fb9700] hover:text-white" />
         </div>
       </Carousel>
     </RevealWrapper>

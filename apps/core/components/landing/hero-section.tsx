@@ -11,6 +11,11 @@ import {
 } from "lucide-react";
 
 import { Button } from "@workspace/ui/components/button";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@workspace/ui/components/popover";
 import { services } from "@/constants/services";
 
 const servicePositions = [
@@ -71,7 +76,7 @@ export function HeroSection() {
           animate="show"
           className="relative mx-auto flex w-full max-w-4xl flex-col items-start gap-5 text-left"
         >
-          <motion.div
+          {/* <motion.div
             variants={itemVariants}
             className="inline-flex items-center gap-2 rounded-full border border-[#fb9700]/25 bg-[#fff7e6]/90 px-3 py-1.5 shadow-sm"
           >
@@ -79,10 +84,10 @@ export function HeroSection() {
             <span className="text-[10px] font-semibold uppercase tracking-wide text-[#c87800]">
               One Community. Many Solutions.
             </span>
-          </motion.div>
+          </motion.div> */}
 
           <motion.div variants={itemVariants} className="space-y-5">
-            <h1 className="font-display text-[2rem] font-extrabold leading-[0.98] text-[#19145d] min-[390px]:text-4xl sm:text-5xl xl:text-6xl 2xl:text-7xl 3xl:text-8xl">
+            <h1 className="font-display text-[1.4rem] font-extrabold leading-[1.1] text-[#19145d] min-[390px]:text-[1.6rem] sm:text-[1.9rem] lg:text-[2.1rem] xl:text-[2.5rem] 2xl:text-[3rem]">
               <span className="block whitespace-nowrap">
                 Where Your Journey
               </span>
@@ -92,7 +97,7 @@ export function HeroSection() {
               </span>
             </h1>
 
-            <p className="max-w-xl text-sm leading-6 text-[#19145d]/82 sm:text-base">
+            <p className="max-w-lg text-xs leading-5 text-[#19145d]/82 sm:text-sm sm:leading-6">
               Enjoy a fast and reliable service experience from the moment you
               start. Our focus is on simplifying your process with thoughtful
               support.
@@ -223,16 +228,42 @@ export function HeroSection() {
                 }}
                 className={`absolute z-20 ${servicePositions[index]}`}
               >
-                <Link
-                  href="/#service-section"
-                  className="grid size-12 place-items-center text-[#19145d] transition hover:-translate-y-1 sm:size-14"
-                >
-                  <img
-                    src={service.imageUrl}
-                    alt={service.title}
-                    className="size-10 object-contain drop-shadow-[0_12px_18px_rgba(25,20,93,0.18)] sm:size-12"
-                  />
-                </Link>
+                <Popover>
+                  <PopoverTrigger asChild>
+                    <button
+                      type="button"
+                      className="grid size-12 place-items-center text-[#19145d] transition hover:-translate-y-1 sm:size-14 lg:size-16 xl:size-20"
+                    >
+                      <img
+                        src={service.imageUrl}
+                        alt={service.title}
+                        className="size-10 object-contain drop-shadow-[0_12px_18px_rgba(25,20,93,0.18)] sm:size-12 lg:size-14 xl:size-16"
+                      />
+                    </button>
+                  </PopoverTrigger>
+                  <PopoverContent
+                    side="right"
+                    align="center"
+                    sideOffset={8}
+                    className="z-50 w-56 rounded-xl border border-[#19145d]/10 bg-white/95 p-4 shadow-xl backdrop-blur-sm"
+                  >
+                    <p className="font-display text-sm font-extrabold text-[#19145d]">
+                      {service.title}
+                    </p>
+                    <p className="mt-1 text-xs leading-5 text-[#19145d]/70">
+                      {service.subtitle}
+                    </p>
+                    <Link
+                      href={service.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#19145d] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#241d7a]"
+                    >
+                      Go to {service.title.split(" ")[0]!}
+                      <ArrowRightIcon className="size-3" />
+                    </Link>
+                  </PopoverContent>
+                </Popover>
               </motion.div>
             );
           })}

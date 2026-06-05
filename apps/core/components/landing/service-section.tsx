@@ -585,6 +585,7 @@ function EventOfMonthWidget({
   const [eventInfo, setEventInfo] = React.useState<{
     title: string;
     slug: string;
+    cover?: string;
     organizer?: { name?: string };
     venue?: { name?: string; city?: string };
     isFree?: boolean;
@@ -663,7 +664,16 @@ function EventOfMonthWidget({
           <div className="h-4 w-1/2 animate-pulse rounded bg-muted" />
         </div>
       ) : eventInfo ? (
-        <div className="grid gap-4">
+          <div className="grid gap-4">
+          {eventInfo.cover && (
+            <div className="relative h-44 w-full overflow-hidden rounded-xl">
+              <img
+                src={eventInfo.cover}
+                alt={eventInfo.title}
+                className="h-full w-full object-cover"
+              />
+            </div>
+          )}
           <div className="rounded-xl bg-muted/60 p-4">
             <p className="font-display text-xl font-bold text-[#19145d]">
               {eventInfo.title}

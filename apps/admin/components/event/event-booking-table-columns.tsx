@@ -1,19 +1,49 @@
 "use client";
 
+import React from "react";
 import { format } from "date-fns";
 import { UserCogIcon } from "lucide-react";
-import { createColumnHelper } from "@tanstack/react-table";
+import { createColumnHelper, Row } from "@tanstack/react-table";
 
 import { Badge } from "@workspace/ui/components/badge";
 import { DataTableColumnHeader } from "@/components/shared/data-table-column-header";
 import { EventBookingTableRowActions } from "@/components/event/event-booking-table-row-actions";
 
-import { EventBooking } from "@workspace/types/event";
-import { formatString } from "@workspace/utils/format-string";
+import { EventBooking, EventBookingPaymentStatusEnum } from "@workspace/types/event";
 import { eventBookingColumnHeaderMaps } from "@/constants/event/event-booking-column-headers";
 import { eventBookingPaymentStatuses } from "@/constants/event/event-booking-payment-statuses";
+import { eventBookingPaymentStatusTransitions } from "@/constants/event/event-booking-payment-status-transitions";
+import { useChangeEventBookingPaymentByIdMutation } from "@/store/api/event-api";
+import { toast } from "@workspace/ui/components/sonner";
+import { Spinner } from "@workspace/ui/components/spinner";
+import { cn } from "@workspace/ui/lib/utils";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@workspace/ui/components/dropdown-menu";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@workspace/ui/components/tooltip";
 
 const columnHelper = createColumnHelper<EventBooking>();
+
+const TICKET_VARIANT_COLORS = [
+  "bg-blue-500",
+  "bg-purple-500",
+  "bg-orange-500",
+  "bg-pink-500",
+  "bg-teal-500",
+  "bg-indigo-500",
+  "bg-red-500",
+  "bg-yellow-500",
+  "bg-green-500",
+  "bg-cyan-500",
+];
 
 export const eventBookingTableColumns = [
   columnHelper.accessor("id", {
@@ -120,7 +150,7 @@ export const eventBookingTableColumns = [
       />
     ),
     cell: (info) => {
-      return <span className="truncate">{info.getValue().length}</span>;
+      return <TicketVariantBubblesCell tickets={info.getValue()} />;
     },
     enableSorting: false,
     enableHiding: true,
@@ -140,24 +170,6 @@ export const eventBookingTableColumns = [
     enableHiding: false,
   }),
 
-  columnHelper.accessor("payment.method", {
-    header: (info) => (
-      <DataTableColumnHeader
-        column={info.column}
-        columnHeaderMaps={eventBookingColumnHeaderMaps}
-      />
-    ),
-    cell: (info) => {
-      return (
-        <span className="truncate">
-          {formatString(info.getValue(), "titleCase")}
-        </span>
-      );
-    },
-    enableSorting: false,
-    enableHiding: true,
-  }),
-
   columnHelper.accessor("payment.status", {
     header: (info) => (
       <DataTableColumnHeader
@@ -166,17 +178,7 @@ export const eventBookingTableColumns = [
       />
     ),
     cell: (info) => {
-      const option = eventBookingPaymentStatuses.find(
-        (opt) => opt.value === info.getValue<string>(),
-      );
-
-      return (
-        <span className="truncate">
-          <Badge variant="default" className={option?.className}>
-            {option?.label}
-          </Badge>
-        </span>
-      );
+      return <PaymentStatusCell row={info.row} />;
     },
     enableSorting: false,
     enableHiding: true,
@@ -211,3 +213,105 @@ export const eventBookingTableColumns = [
     enableHiding: false,
   }),
 ];
+
+function TicketVariantBubblesCell({
+  tickets,
+}: {
+  tickets: EventBooking["tickets"];
+}) {
+  const variantCounts = React.useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const ticket of tickets) {
+      counts[ticket.variant] = (counts[ticket.variant] ?? 0) + 1;
+    }
+    return Object.entries(counts);
+  }, [tickets]);
+
+  return (
+    <TooltipProvider delayDuration={100}>
+      <div className="flex items-center gap-1.5">
+        {variantCounts.map(([variant, count], idx) => (
+          <Tooltip key={variant}>
+            <TooltipTrigger asChild>
+              <div className="flex items-center gap-1 cursor-default">
+                <span
+                  className={cn(
+                    "size-3 rounded-full shrink-0",
+                    TICKET_VARIANT_COLORS[idx % TICKET_VARIANT_COLORS.length]
+                  )}
+                />
+                <span className="text-xs font-medium">{count}</span>
+              </div>
+            </TooltipTrigger>
+            <TooltipContent side="top">
+              <p>{variant} ({count})</p>
+            </TooltipContent>
+          </Tooltip>
+        ))}
+      </div>
+    </TooltipProvider>
+  );
+}
+
+function PaymentStatusCell({ row }: { row: Row<EventBooking> }) {
+  const [changePayment, { isLoading }] =
+    useChangeEventBookingPaymentByIdMutation();
+
+  const currentStatus = row.original.payment.status;
+  const statusOption = eventBookingPaymentStatuses.find(
+    (item) => item.value === currentStatus
+  );
+
+  const allowedStatuses = React.useMemo(() => {
+    const transitions =
+      eventBookingPaymentStatusTransitions[currentStatus] ?? [];
+    return eventBookingPaymentStatuses.filter(
+      (s) =>
+        transitions.includes(s.value as EventBookingPaymentStatusEnum) &&
+        s.value !== currentStatus
+    );
+  }, [currentStatus]);
+
+  async function handleStatusChange(value: string) {
+    if (value === currentStatus) return;
+    try {
+      await changePayment({
+        id: row.original.id,
+        body: { status: value },
+      }).unwrap();
+      toast.success("Payment status updated successfully");
+    } catch {
+      toast.error("Failed to update payment status");
+    }
+  }
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild disabled={isLoading || allowedStatuses.length === 0}>
+        <span className="truncate">
+          <Badge
+            variant="default"
+            className={cn(
+              statusOption?.className,
+              allowedStatuses.length > 0 && "cursor-pointer"
+            )}
+          >
+            {isLoading ? <Spinner className="size-3" /> : statusOption?.label}
+          </Badge>
+        </span>
+      </DropdownMenuTrigger>
+      {allowedStatuses.length > 0 && (
+        <DropdownMenuContent align="start" className="w-36">
+          {allowedStatuses.map((option) => (
+            <DropdownMenuItem
+              key={option.value}
+              onClick={() => handleStatusChange(option.value)}
+            >
+              {option.label}
+            </DropdownMenuItem>
+          ))}
+        </DropdownMenuContent>
+      )}
+    </DropdownMenu>
+  );
+}

@@ -34,7 +34,7 @@ export function EventBookingTable() {
     React.useState<VisibilityState>({
       eventId: false,
       payment_method: false,
-      payment_status: false,
+      payment_status: true,
       ticketVariant: true,
     });
   const [sorting, setSorting] = React.useState<SortingState>([]);

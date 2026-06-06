@@ -10,40 +10,15 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@workspace/ui/components/dropdown-menu";
-import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
 
-import { Career, CareerStatusEnum } from "@workspace/types/career";
-import { useChangeCareerStatusMutation } from "@/store/api/career-api";
+import { Career } from "@workspace/types/career";
 
 interface CareerRowActionsProps {
   row: Row<Career>;
 }
 
 export function CareerTableRowActions({ row }: CareerRowActionsProps) {
-  const [changeCareerStatus] = useChangeCareerStatusMutation();
-
-  async function handleChangeCareerStatus(status: CareerStatusEnum) {
-    try {
-      await changeCareerStatus({
-        id: row.original.id,
-        body: {
-          status,
-        },
-      }).unwrap();
-    } catch {
-      let errorMessage = "Failed to change status";
-
-      if (status === CareerStatusEnum.PUBLISHED) {
-        errorMessage = "Failed to publish career";
-      } else if (status === CareerStatusEnum.ARCHIVED) {
-        errorMessage = "Failed to archive career";
-      }
-
-      toast.error(errorMessage);
-    }
-  }
-
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -59,20 +34,6 @@ export function CareerTableRowActions({ row }: CareerRowActionsProps) {
         <Link href={`/careers/${row.original.id}/edit`} prefetch={false}>
           <DropdownMenuItem>Edit</DropdownMenuItem>
         </Link>
-
-        {row.original.status === CareerStatusEnum.PUBLISHED ? (
-          <DropdownMenuItem
-            onClick={() => handleChangeCareerStatus(CareerStatusEnum.ARCHIVED)}
-          >
-            Archive
-          </DropdownMenuItem>
-        ) : (
-          <DropdownMenuItem
-            onClick={() => handleChangeCareerStatus(CareerStatusEnum.PUBLISHED)}
-          >
-            Publish
-          </DropdownMenuItem>
-        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );

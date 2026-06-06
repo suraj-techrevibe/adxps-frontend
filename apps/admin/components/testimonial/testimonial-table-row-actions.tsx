@@ -10,14 +10,9 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@workspace/ui/components/dropdown-menu";
-import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
 
-import {
-  Testimonial,
-  TestimonialStatusEnum,
-} from "@workspace/types/testimonial";
-import { useChangeTestimonialStatusMutation } from "@/store/api/testimonial-api";
+import { Testimonial } from "@workspace/types/testimonial";
 
 interface TestimonialRowActionsProps {
   row: Row<Testimonial>;
@@ -26,29 +21,6 @@ interface TestimonialRowActionsProps {
 export function TestimonialTableRowActions({
   row,
 }: TestimonialRowActionsProps) {
-  const [changeTestimonialStatus] = useChangeTestimonialStatusMutation();
-
-  async function handleChangeTestimonialStatus(status: TestimonialStatusEnum) {
-    try {
-      await changeTestimonialStatus({
-        id: row.original.id,
-        body: {
-          status,
-        },
-      }).unwrap();
-    } catch {
-      let errorMessage = "Failed to change status";
-
-      if (status === TestimonialStatusEnum.PUBLISHED) {
-        errorMessage = "Failed to publish testimonial";
-      } else if (status === TestimonialStatusEnum.ARCHIVED) {
-        errorMessage = "Failed to archive testimonial";
-      }
-
-      toast.error(errorMessage);
-    }
-  }
-
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
@@ -64,24 +36,6 @@ export function TestimonialTableRowActions({
         <Link href={`/testimonials/${row.original.id}/edit`} prefetch={false}>
           <DropdownMenuItem>Edit</DropdownMenuItem>
         </Link>
-
-        {row.original.status === TestimonialStatusEnum.PUBLISHED ? (
-          <DropdownMenuItem
-            onClick={() =>
-              handleChangeTestimonialStatus(TestimonialStatusEnum.ARCHIVED)
-            }
-          >
-            Archive
-          </DropdownMenuItem>
-        ) : (
-          <DropdownMenuItem
-            onClick={() =>
-              handleChangeTestimonialStatus(TestimonialStatusEnum.PUBLISHED)
-            }
-          >
-            Publish
-          </DropdownMenuItem>
-        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );

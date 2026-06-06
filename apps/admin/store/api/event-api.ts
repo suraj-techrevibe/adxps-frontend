@@ -348,6 +348,7 @@ const eventApi = apiSlice.injectEndpoints({ overrideExisting: true,
       }),
       invalidatesTags: [{ type: "OrganizerRequests" as any, id: "LIST" }],
     }),
+
   }),
 });
 

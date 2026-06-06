@@ -1,16 +1,26 @@
 "use client";
 
+import React from "react";
 import { StarIcon } from "lucide-react";
-import { createColumnHelper } from "@tanstack/react-table";
+import { createColumnHelper, Row } from "@tanstack/react-table";
 
 import { Badge } from "@workspace/ui/components/badge";
 import { DataTableColumnHeader } from "@/components/shared/data-table-column-header";
 import { TestimonialTableRowActions } from "@/components/testimonial/testimonial-table-row-actions";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@workspace/ui/components/dropdown-menu";
+import { Spinner } from "@workspace/ui/components/spinner";
+import { toast } from "@workspace/ui/components/sonner";
 
 import { cn } from "@workspace/ui/lib/utils";
-import { Testimonial } from "@workspace/types/testimonial";
+import { Testimonial, TestimonialStatusEnum } from "@workspace/types/testimonial";
 import { testimonialStatuses } from "@/constants/testimonial/testimonial-statuses";
 import { testimonialColumnHeaderMaps } from "@/constants/testimonial/testimonial-column-headers";
+import { useChangeTestimonialStatusMutation } from "@/store/api/testimonial-api";
 
 const columnHelper = createColumnHelper<Testimonial>();
 
@@ -121,19 +131,7 @@ export const testimonialTableColumns = [
         columnHeaderMaps={testimonialColumnHeaderMaps}
       />
     ),
-    cell: (info) => {
-      const status = testimonialStatuses.find(
-        (item) => item.value === info.getValue<string>()
-      );
-
-      return (
-        <div className="w-auto sm:w-28">
-          <Badge variant="outline" className={cn(status?.className)}>
-            {status?.label ?? "-"}
-          </Badge>
-        </div>
-      );
-    },
+    cell: (info) => <TestimonialStatusCell row={info.row} />,
     enableSorting: false,
     enableHiding: true,
   }),
@@ -147,3 +145,58 @@ export const testimonialTableColumns = [
     enableHiding: false,
   }),
 ];
+
+const testimonialStatusTransitions: Partial<Record<TestimonialStatusEnum, TestimonialStatusEnum[]>> = {
+  [TestimonialStatusEnum.PUBLISHED]: [TestimonialStatusEnum.ARCHIVED],
+  [TestimonialStatusEnum.ARCHIVED]: [TestimonialStatusEnum.PUBLISHED],
+};
+
+function TestimonialStatusCell({ row }: { row: Row<Testimonial> }) {
+  const [changeStatus, { isLoading }] = useChangeTestimonialStatusMutation();
+
+  const currentStatus = row.original.status;
+  const statusOption = testimonialStatuses.find((s) => s.value === currentStatus);
+  const allowedTransitions = testimonialStatusTransitions[currentStatus] ?? [];
+
+  async function handleStatusChange(status: TestimonialStatusEnum) {
+    try {
+      await changeStatus({ id: row.original.id, body: { status } }).unwrap();
+      toast.success("Testimonial status updated");
+    } catch {
+      toast.error("Failed to update testimonial status");
+    }
+  }
+
+  if (allowedTransitions.length === 0) {
+    return (
+      <Badge variant="outline" className={cn(statusOption?.className)}>
+        {statusOption?.label ?? "-"}
+      </Badge>
+    );
+  }
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild disabled={isLoading}>
+        <span>
+          <Badge
+            variant="outline"
+            className={cn(statusOption?.className, "cursor-pointer")}
+          >
+            {isLoading ? <Spinner className="size-3" /> : statusOption?.label}
+          </Badge>
+        </span>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="w-36">
+        {allowedTransitions.map((status) => {
+          const option = testimonialStatuses.find((s) => s.value === status);
+          return (
+            <DropdownMenuItem key={status} onClick={() => handleStatusChange(status)}>
+              {option?.label}
+            </DropdownMenuItem>
+          );
+        })}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}

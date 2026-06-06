@@ -15,9 +15,6 @@ import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
 
 import {
-  useChangeEventStatusMutation,
-  useFeatureEventMutation,
-  useSetEventEOMMutation,
   useApproveEventMutation,
   useRejectEventMutation,
 } from "@/store/api/event-api";
@@ -32,67 +29,9 @@ interface EventTableRowActionsProps {
 
 export function EventTableRowActions({ row }: EventTableRowActionsProps) {
   const [isInviteDialogOpen, setIsInviteDialogOpen] = React.useState(false);
-  const [changeEventStatus] = useChangeEventStatusMutation();
-  const [featureEvent] = useFeatureEventMutation();
-  const [setEventEOM] = useSetEventEOMMutation();
   const [approveEvent] = useApproveEventMutation();
   const [rejectEvent] = useRejectEventMutation();
   const profile = useAppSelector((state) => state.profile.info);
-
-  async function handleChangeEventStatus(status: EventStatusEnum) {
-    try {
-      await changeEventStatus({
-        id: row.original.id,
-        body: {
-          status,
-        },
-      }).unwrap();
-    } catch {
-      let errorMessage = "Failed to change status";
-
-      if (status === EventStatusEnum.PUBLISHED) {
-        errorMessage = "Failed to publish event";
-      } else if (status === EventStatusEnum.ARCHIVED) {
-        errorMessage = "Failed to archive event";
-      }
-
-      toast.error(errorMessage);
-    }
-  }
-
-  async function handleFeatureEvent() {
-    try {
-      await featureEvent({
-        id: row.original.id,
-        body: {
-          isFeatured: !row.original.isFeatured,
-        },
-      }).unwrap();
-    } catch {
-      toast.error(
-        row.original.isFeatured
-          ? "Failed to unpin event"
-          : "Failed to pin event"
-      );
-    }
-  }
-
-  async function handleToggleEOM() {
-    try {
-      await setEventEOM({
-        id: row.original.id,
-        body: {
-          isEOM: !row.original.isEOM,
-        },
-      }).unwrap();
-    } catch {
-      toast.error(
-        row.original.isEOM
-          ? "Failed to remove Event of the Month"
-          : "Failed to set Event of the Month"
-      );
-    }
-  }
 
   return (
     <>
@@ -134,21 +73,7 @@ export function EventTableRowActions({ row }: EventTableRowActionsProps) {
           Invite Guest
         </DropdownMenuItem>
 
-        {row.original.status === EventStatusEnum.PUBLISHED ? (
-          <>
-            <DropdownMenuItem onClick={handleFeatureEvent}>
-              {row.original.isFeatured ? "Unpin" : "Pin"}
-            </DropdownMenuItem>
-            <DropdownMenuItem onClick={handleToggleEOM}>
-              {row.original.isEOM ? "Remove MOE" : "Set as MOE"}
-            </DropdownMenuItem>
-            <DropdownMenuItem
-              onClick={() => handleChangeEventStatus(EventStatusEnum.ARCHIVED)}
-            >
-              Archive
-            </DropdownMenuItem>
-          </>
-        ) : row.original.status === EventStatusEnum.PENDING_REVIEW ? (
+        {row.original.status === EventStatusEnum.PENDING_REVIEW && (
           <>
             <DropdownMenuItem
               onClick={async () => {
@@ -175,12 +100,6 @@ export function EventTableRowActions({ row }: EventTableRowActionsProps) {
               Reject
             </DropdownMenuItem>
           </>
-        ) : (
-          <DropdownMenuItem
-            onClick={() => handleChangeEventStatus(EventStatusEnum.PUBLISHED)}
-          >
-            Publish
-          </DropdownMenuItem>
         )}
       </DropdownMenuContent>
     </DropdownMenu>

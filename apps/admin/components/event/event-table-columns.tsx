@@ -213,6 +213,7 @@ export const eventTableColumns = [
 ];
 
 const eventStatusTransitions: Partial<Record<EventStatusEnum, EventStatusEnum[]>> = {
+  [EventStatusEnum.DRAFT]: [EventStatusEnum.PUBLISHED],
   [EventStatusEnum.PUBLISHED]: [EventStatusEnum.ARCHIVED],
   [EventStatusEnum.ARCHIVED]: [EventStatusEnum.PUBLISHED],
 };

@@ -77,6 +77,7 @@ const taxCalulatorFormSchema = z.object({
       message: "Amout must not be less than 0.",
     }
   ),
+  medicareExempt: z.boolean(),
 });
 
 type TaxCalulatorFormValues = z.infer<typeof taxCalulatorFormSchema>;

@@ -28,6 +28,7 @@ import {
   CollapsibleTrigger,
 } from "@workspace/ui/components/collapsible";
 import { Input } from "@workspace/ui/components/input";
+import { Checkbox } from "@workspace/ui/components/checkbox";
 import { Button } from "@workspace/ui/components/button";
 
 import {
@@ -51,6 +52,7 @@ export function TaxCalculatorForm() {
       businessIncome: "",
       reportableEmployerSuperContribution: "",
       otherIncome: "",
+      medicareExempt: false as boolean,
     },
   });
 
@@ -191,60 +193,79 @@ export function TaxCalculatorForm() {
             </CollapsibleTrigger>
           </div>
 
-          <CollapsibleContent className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start mt-6">
+          <CollapsibleContent className="flex flex-col gap-6 mt-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+              <FormField
+                control={form.control}
+                name="businessIncome"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Business income</FormLabel>
+                    <FormControl>
+                      <Input type="number" placeholder="$10,000" {...field} />
+                    </FormControl>
+                    <FormDescription>Total ABN/Freelance income</FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="totalDeduction"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Total deductions</FormLabel>
+                    <FormControl>
+                      <Input type="number" placeholder="$10,000" {...field} />
+                    </FormControl>
+                    <FormDescription>
+                      Business/Other claimable expenses
+                    </FormDescription>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="reportableEmployerSuperContribution"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Reportable employer super contributions</FormLabel>
+                    <FormControl>
+                      <Input type="number" placeholder="$10,000" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="otherIncome"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Other income (eg: Prizes, Grants, etc.)</FormLabel>
+                    <FormControl>
+                      <Input type="number" placeholder="$10,000" {...field} />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
             <FormField
               control={form.control}
-              name="businessIncome"
+              name="medicareExempt"
               render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Business income</FormLabel>
+                <FormItem className="flex flex-row items-start space-x-3 space-y-0">
                   <FormControl>
-                    <Input type="number" placeholder="$10,000" {...field} />
+                    <Checkbox
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                    />
                   </FormControl>
-                  <FormDescription>Total ABN/Freelance income</FormDescription>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="totalDeduction"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Total deductions</FormLabel>
-                  <FormControl>
-                    <Input type="number" placeholder="$10,000" {...field} />
-                  </FormControl>
-                  <FormDescription>
-                    Business/Other claimable expenses
-                  </FormDescription>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="reportableEmployerSuperContribution"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Reportable employer super contributions</FormLabel>
-                  <FormControl>
-                    <Input type="number" placeholder="$10,000" {...field} />
-                  </FormControl>
-                  <FormMessage />
-                </FormItem>
-              )}
-            />
-            <FormField
-              control={form.control}
-              name="otherIncome"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel>Other income (eg: Prizes, Grants, etc.)</FormLabel>
-                  <FormControl>
-                    <Input type="number" placeholder="$10,000" {...field} />
-                  </FormControl>
-                  <FormMessage />
+                  <FormLabel className="font-normal cursor-pointer text-sm">
+                    I am exempt from medicare levy
+                  </FormLabel>
                 </FormItem>
               )}
             />

@@ -26,7 +26,7 @@ const taxCalulatorFormSchema = z.object({
         return amount >= 0;
       },
       {
-        message: "Amout must not be less than 0.",
+        message: "Amount must not be less than 0.",
       }
     ),
   businessIncome: z.string().refine(
@@ -38,7 +38,7 @@ const taxCalulatorFormSchema = z.object({
       return true;
     },
     {
-      message: "Amout must not be less than 0.",
+      message: "Amount must not be less than 0.",
     }
   ),
   totalDeduction: z.string().refine(
@@ -50,19 +50,7 @@ const taxCalulatorFormSchema = z.object({
       return true;
     },
     {
-      message: "Amout must not be less than 0.",
-    }
-  ),
-  reportableEmployerSuperContribution: z.string().refine(
-    (value) => {
-      if (value.length > 0) {
-        const amount = Number(value);
-        return amount >= 0;
-      }
-      return true;
-    },
-    {
-      message: "Amout must not be less than 0.",
+      message: "Amount must not be less than 0.",
     }
   ),
   otherIncome: z.string().refine(
@@ -74,7 +62,19 @@ const taxCalulatorFormSchema = z.object({
       return true;
     },
     {
-      message: "Amout must not be less than 0.",
+      message: "Amount must not be less than 0.",
+    }
+  ),
+  otherOffsets: z.string().refine(
+    (value) => {
+      if (value.length > 0) {
+        const amount = Number(value);
+        return amount >= 0;
+      }
+      return true;
+    },
+    {
+      message: "Amount must not be less than 0.",
     }
   ),
   medicareExempt: z.boolean(),

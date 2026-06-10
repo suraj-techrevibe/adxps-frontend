@@ -59,7 +59,7 @@ export function HeroSection() {
       id="hero-section"
       className="relative isolate grid overflow-hidden bg-[#faf8ef] lg:min-h-[calc(100vh-4.5rem)] lg:grid-cols-2"
     >
-      <div className="relative flex min-h-[34rem] items-center overflow-hidden px-5 py-14 sm:px-10 lg:min-h-[calc(100vh-4.5rem)] lg:px-16 xl:px-24">
+      <div className="relative flex min-h-[30rem] items-center overflow-hidden px-5 py-10 sm:px-10 lg:min-h-[calc(100vh-4.5rem)] lg:px-16 xl:px-24">
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute inset-0 bg-[#faf8ef]" />
           <div className="absolute left-0 top-0 h-[28%] w-[28%] bg-[#19145d]/10 [clip-path:polygon(0_0,100%_0,0_100%)]" />
@@ -74,7 +74,7 @@ export function HeroSection() {
           variants={containerVariants}
           initial="hidden"
           animate="show"
-          className="relative mx-auto flex w-full max-w-4xl flex-col items-start gap-5 text-left"
+          className="relative mx-auto flex w-full max-w-4xl flex-col items-start gap-4 text-left"
         >
           {/* <motion.div
             variants={itemVariants}
@@ -87,7 +87,7 @@ export function HeroSection() {
           </motion.div> */}
 
           <motion.div variants={itemVariants} className="space-y-5">
-            <h1 className="font-display text-[1.4rem] font-extrabold leading-[1.1] text-[#19145d] min-[390px]:text-[1.6rem] sm:text-[1.9rem] lg:text-[2.1rem] xl:text-[2.5rem] 2xl:text-[3rem]">
+            <h1 className="font-display text-[1.25rem] font-extrabold leading-[1.1] text-[#19145d] min-[390px]:text-[1.45rem] sm:text-[1.9rem] lg:text-[2.1rem] xl:text-[2.5rem] 2xl:text-[3rem]">
               <span className="block whitespace-nowrap">
                 Where Your Journey
               </span>
@@ -97,7 +97,7 @@ export function HeroSection() {
               </span>
             </h1>
 
-            <p className="max-w-lg text-xs leading-5 text-[#19145d]/82 sm:text-sm sm:leading-6">
+            <p className="max-w-lg text-[11px] leading-5 text-[#19145d]/82 sm:text-sm sm:leading-6">
               Enjoy a fast and reliable service experience from the moment you
               start. Our focus is on simplifying your process with thoughtful
               support.
@@ -106,10 +106,10 @@ export function HeroSection() {
 
           <motion.div
             variants={itemVariants}
-            className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center"
+            className="flex flex-col gap-2 sm:flex-row sm:items-center"
           >
             <Button
-              className="h-10 rounded-lg bg-[#19145d] px-5 text-sm text-white shadow-[0_10px_22px_rgba(25,20,93,0.18)] hover:bg-[#241d7a]"
+              className="h-9 rounded-lg bg-[#19145d] px-4 text-sm text-white shadow-[0_10px_22px_rgba(25,20,93,0.18)] hover:bg-[#241d7a]"
               asChild
             >
               <Link href="/#service-section">
@@ -119,14 +119,14 @@ export function HeroSection() {
             </Button>
             <Button
               variant="outline"
-              className="h-10 rounded-lg border-[#fb9700]/70 bg-white/75 px-5 text-sm text-[#19145d] hover:bg-white"
+              className="h-9 rounded-lg border-[#fb9700]/70 bg-white/75 px-4 text-sm text-[#19145d] hover:bg-white"
               asChild
             >
               <Link href="/contact">Contact Us</Link>
             </Button>
           </motion.div>
 
-          <motion.div variants={itemVariants} className="w-full max-w-sm pt-3">
+          <motion.div variants={itemVariants} className="w-full max-w-sm pt-1">
             <Link
               href="/refer-friends"
               className="group flex items-center gap-3 rounded-xl border border-[#19145d]/15 bg-white/72 p-3 shadow-[0_18px_35px_rgba(25,20,93,0.08)] backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-[#fb9700]/55 hover:bg-white"
@@ -152,7 +152,7 @@ export function HeroSection() {
         </motion.div>
       </div>
 
-      <div className="relative min-h-[34rem] overflow-hidden bg-[#fff2d7] px-5 py-10 sm:min-h-[42rem] sm:px-8 lg:min-h-[calc(100vh-4.5rem)]">
+      <div className="relative min-h-[30rem] overflow-hidden bg-[#fff2d7] px-5 py-8 sm:min-h-[42rem] sm:px-8 lg:min-h-[calc(100vh-4.5rem)]">
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(251,151,0,0.34),rgba(255,246,229,0.55)_34%,rgba(25,20,93,0.18)),linear-gradient(180deg,rgba(255,255,255,0.72),rgba(251,151,0,0.12)_54%)]" />
           <div className="absolute -right-20 top-0 h-[55%] w-[48%] bg-[#19145d]/10 [clip-path:polygon(55%_0,100%_0,100%_100%,0_16%)]" />

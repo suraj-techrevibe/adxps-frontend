@@ -4,278 +4,384 @@ import Link from "next/link";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ChevronDownIcon, ChevronUpIcon } from "lucide-react";
+import { Calculator, CheckCircle2, ChevronRight, HelpCircle } from "lucide-react";
 
-import {
-  Card,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@workspace/ui/components/card";
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
   FormMessage,
 } from "@workspace/ui/components/form";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@workspace/ui/components/collapsible";
 import { Input } from "@workspace/ui/components/input";
 import { Checkbox } from "@workspace/ui/components/checkbox";
 import { Button } from "@workspace/ui/components/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@workspace/ui/components/card";
 
 import {
   taxCalulatorFormSchema,
   TaxCalulatorFormValues,
 } from "@/schemas/tax-calculator-form";
-import { calculateTaxRefund } from "@/helpers/calculate-tax-refund";
+import { calculateTaxRefund, TaxCalculationResult } from "@/helpers/calculate-tax-refund";
 
 export function TaxCalculatorForm() {
-  const [areAdvancedOptionsOpen, setAreAdvancedOptionsOpen] =
-    useState<boolean>(false);
-  const [isResultShown, setIsResultShown] = useState<boolean>(false);
-  const [totalTaxReturn, setTotalTaxReturn] = useState<number>(0);
+  const [calculationResult, setCalculationResult] = useState<TaxCalculationResult | null>(null);
 
   const form = useForm<TaxCalulatorFormValues>({
     resolver: zodResolver(taxCalulatorFormSchema),
     defaultValues: {
       grossAnnualIncome: "",
       totalTaxWithheld: "",
-      totalDeduction: "",
       businessIncome: "",
-      reportableEmployerSuperContribution: "",
+      totalDeduction: "",
       otherIncome: "",
-      medicareExempt: false as boolean,
+      otherOffsets: "",
+      medicareExempt: false,
     },
   });
 
   function handleFormSubmit(values: TaxCalulatorFormValues) {
     const result = calculateTaxRefund(values);
-    setTotalTaxReturn(result);
-    setIsResultShown(true);
+    setCalculationResult(result);
   }
 
-  if (isResultShown) {
-    return (
-      <div className="flex flex-col gap-6 items-center">
-        <div className="flex flex-col gap-4 items-center">
-          <h2 className="scroll-m-20 text-3xl font-bold tracking-tight text-center">
-            Your estimated tax return is:
-          </h2>
-          <div
-            className={`flex gap-1 items-center ${
-              totalTaxReturn < 0 ? "text-red-600" : "text-emerald-600"
-            }`}
-          >
-            <h3 className="text-4xl font-black scroll-m-20 tracking-tight">
-              $
-            </h3>
-            <h1 className="text-6xl font-black scroll-m-20 tracking-tight">
-              {totalTaxReturn.toFixed(2)}
-            </h1>
-          </div>
-        </div>
-
-        <Button variant="ghost" onClick={() => setIsResultShown(false)}>
-          Calculate again
-        </Button>
-
-        <Card className="w-full">
-          <CardHeader>
-            <CardTitle>
-              {totalTaxReturn >= 0
-                ? "Good news! You might be able to maximize your refund by claiming legitimate expenses and more."
-                : "Don’t worry! You can reduce this accounts payable by claiming some legitimate expenses."}
-            </CardTitle>
-            <CardDescription>
-              For personalized solutions from our expert tax agents, feel free
-              to reach out! Simply fill out the &apos;File Your Tax&apos; form
-              or the &apos;Book an Expert&apos; form directly on our website.
-            </CardDescription>
-          </CardHeader>
-          <CardFooter className="flex gap-2">
-            <Link prefetch={false} href="/file-tax">
-              <Button>File your tax</Button>
-            </Link>
-            <Link prefetch={false} href="/book-expert">
-              <Button variant="outline">Book an expert</Button>
-            </Link>
-          </CardFooter>
-        </Card>
-
-        <div className="flex md:hidden flex-col gap-2 mt-2">
-          <p className="font-semibold text-sm">Important Information</p>
-          <p className="text-sm text-muted-foreground">
-            This calculator provides an estimate of your tax return for the
-            financial year 2024–2025, covering income earned between 1 July 2024
-            and 30 June 2025. It is updated annually in line with the Australian
-            Taxation Office&apos;s Pay As You Go (PAYG) schedules.
-          </p>
-          <p className="text-sm text-muted-foreground">
-            Please note that the results are only estimates. For an accurate
-            summary of your tax return, feel free to contact us—our tax
-            accountants are here to guide you through the refund process
-            smoothly.
-          </p>
-        </div>
-      </div>
-    );
+  function formatValue(value: number): string {
+    return new Intl.NumberFormat("en-AU", {
+      style: "currency",
+      currency: "AUD",
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(value);
   }
 
   return (
-    <Form {...form}>
-      <form
-        onSubmit={form.handleSubmit(handleFormSubmit)}
-        className="flex flex-col gap-6"
-      >
-        <div className="flex flex-col gap-1">
-          <p className="font-bold text-sm">
-            2024 Income Tax &middot; Calculator
-          </p>
-          <h2 className="scroll-m-20 text-3xl font-bold tracking-tight">
-            See what your refund could look like.
-          </h2>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-          <FormField
-            control={form.control}
-            name="grossAnnualIncome"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Gross annual income before tax</FormLabel>
-                <FormControl>
-                  <Input
-                    type="number"
-                    min={0}
-                    placeholder="$10,000"
-                    {...field}
-                  />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="totalTaxWithheld"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Total tax withheld</FormLabel>
-                <FormControl>
-                  <Input type="number" placeholder="$10,000" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        </div>
-
-        <Collapsible
-          open={areAdvancedOptionsOpen}
-          onOpenChange={setAreAdvancedOptionsOpen}
+    <div className="flex flex-col gap-8 w-full max-w-2xl mx-auto">
+      <Form {...form}>
+        <form
+          onSubmit={form.handleSubmit(handleFormSubmit)}
+          className="flex flex-col gap-6 p-6 rounded-2xl border border-border bg-card shadow-sm"
         >
-          <div className="flex gap-2 items-center">
-            <p className="text-sm font-semibold">Advanced options</p>
-            <CollapsibleTrigger asChild>
-              {areAdvancedOptionsOpen ? (
-                <ChevronUpIcon className="h-4 w-4" />
-              ) : (
-                <ChevronDownIcon className="h-4 w-4" />
-              )}
-            </CollapsibleTrigger>
+          {/* Header */}
+          <div className="flex flex-col gap-1 border-b border-border pb-4">
+            <p className="font-bold text-xs uppercase tracking-wider text-muted-foreground">
+              Australian Tax Return &middot; FY 2025-2026
+            </p>
+            <h2 className="text-2xl font-bold tracking-tight text-foreground">
+              Calculate your estimated refund
+            </h2>
           </div>
 
-          <CollapsibleContent className="flex flex-col gap-6 mt-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+          {/* INCOME SECTION */}
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center justify-between border-b border-border/60 pb-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Income</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="grossAnnualIncome"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-xs font-semibold">Gross employment income</FormLabel>
+                    <FormControl>
+                      <div className="relative flex items-center">
+                        <span className="absolute left-3 text-muted-foreground text-sm font-medium">$</span>
+                        <Input
+                          type="number"
+                          placeholder="55000"
+                          className="pl-7 bg-background"
+                          {...field}
+                        />
+                      </div>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
               <FormField
                 control={form.control}
                 name="businessIncome"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Business income</FormLabel>
+                    <FormLabel className="text-xs font-semibold">Business / sole trader income</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="$10,000" {...field} />
-                    </FormControl>
-                    <FormDescription>Total ABN/Freelance income</FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="totalDeduction"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Total deductions</FormLabel>
-                    <FormControl>
-                      <Input type="number" placeholder="$10,000" {...field} />
-                    </FormControl>
-                    <FormDescription>
-                      Business/Other claimable expenses
-                    </FormDescription>
-                    <FormMessage />
-                  </FormItem>
-                )}
-              />
-              <FormField
-                control={form.control}
-                name="reportableEmployerSuperContribution"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel>Reportable employer super contributions</FormLabel>
-                    <FormControl>
-                      <Input type="number" placeholder="$10,000" {...field} />
+                      <div className="relative flex items-center">
+                        <span className="absolute left-3 text-muted-foreground text-sm font-medium">$</span>
+                        <Input
+                          type="number"
+                          placeholder="10000"
+                          className="pl-7 bg-background"
+                          {...field}
+                        />
+                      </div>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
+
               <FormField
                 control={form.control}
                 name="otherIncome"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Other income (eg: Prizes, Grants, etc.)</FormLabel>
+                    <FormLabel className="text-xs font-semibold">Other income (interest, dividends, etc.)</FormLabel>
                     <FormControl>
-                      <Input type="number" placeholder="$10,000" {...field} />
+                      <div className="relative flex items-center">
+                        <span className="absolute left-3 text-muted-foreground text-sm font-medium">$</span>
+                        <Input
+                          type="number"
+                          placeholder="2000"
+                          className="pl-7 bg-background"
+                          {...field}
+                        />
+                      </div>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="totalTaxWithheld"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-xs font-semibold">Total tax withheld (from PAYG)</FormLabel>
+                    <FormControl>
+                      <div className="relative flex items-center">
+                        <span className="absolute left-3 text-muted-foreground text-sm font-medium">$</span>
+                        <Input
+                          type="number"
+                          placeholder="12000"
+                          className="pl-7 bg-background"
+                          {...field}
+                        />
+                      </div>
                     </FormControl>
                     <FormMessage />
                   </FormItem>
                 )}
               />
             </div>
+          </div>
+
+          {/* DEDUCTIONS SECTION */}
+          <div className="flex flex-col gap-4">
+            <div className="flex items-center justify-between border-b border-border/60 pb-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Deductions & Offsets</span>
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <FormField
+                control={form.control}
+                name="totalDeduction"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-xs font-semibold">Total deductions</FormLabel>
+                    <FormControl>
+                      <div className="relative flex items-center">
+                        <span className="absolute left-3 text-muted-foreground text-sm font-medium">$</span>
+                        <Input
+                          type="number"
+                          placeholder="5000"
+                          className="pl-7 bg-background"
+                          {...field}
+                        />
+                      </div>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+
+              <FormField
+                control={form.control}
+                name="otherOffsets"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel className="text-xs font-semibold">LMITO / other offsets</FormLabel>
+                    <FormControl>
+                      <div className="relative flex items-center">
+                        <span className="absolute left-3 text-muted-foreground text-sm font-medium">$</span>
+                        <Input
+                          type="number"
+                          placeholder="0"
+                          className="pl-7 bg-background"
+                          {...field}
+                        />
+                      </div>
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+          </div>
+
+          {/* MEDICARE LEVY SECTION */}
+          <div className="flex flex-col gap-3">
+            <div className="flex items-center justify-between border-b border-border/60 pb-1">
+              <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Medicare Levy</span>
+            </div>
+            
             <FormField
               control={form.control}
               name="medicareExempt"
               render={({ field }) => (
-                <FormItem className="flex flex-row items-start space-x-3 space-y-0">
+                <FormItem className="flex flex-row items-center space-x-3 space-y-0 rounded-lg border border-border p-3 bg-muted/30">
                   <FormControl>
                     <Checkbox
                       checked={field.value}
                       onCheckedChange={field.onChange}
                     />
                   </FormControl>
-                  <FormLabel className="font-normal cursor-pointer text-sm">
-                    I am exempt from medicare levy
-                  </FormLabel>
+                  <div className="leading-none cursor-pointer select-none" onClick={() => field.onChange(!field.value)}>
+                    <FormLabel className="text-xs font-semibold text-foreground cursor-pointer">
+                      I am international students ( visa subclass 500 or 485 )
+                    </FormLabel>
+                  </div>
                 </FormItem>
               )}
             />
-          </CollapsibleContent>
-        </Collapsible>
 
-        <Button type="submit" size="default" className="w-fit">
-          Let&apos;s find out
-        </Button>
-      </form>
-    </Form>
+            <div className="p-3 rounded-lg border border-border bg-muted/10 text-[11px] text-muted-foreground flex gap-2 items-start">
+              <HelpCircle className="h-4 w-4 shrink-0 text-muted-foreground/80 mt-0.5" />
+              <span>
+                Medicare Levy: 2% of taxable income. Phase-in threshold: $26,000 (single). Full levy applies above $32,500.
+              </span>
+            </div>
+          </div>
+
+          {/* Submit Button */}
+          <Button type="submit" size="lg" className="w-full sm:w-auto font-semibold shadow-xs">
+            <Calculator className="mr-2 h-4 w-4" /> Let&apos;s find out
+          </Button>
+        </form>
+      </Form>
+
+      {/* TAX BREAKDOWN SECTION */}
+      {calculationResult && (
+        <div className="flex flex-col gap-6 animate-in fade-in slide-in-from-bottom-4 duration-300">
+          <div className="flex flex-col gap-1">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Tax Breakdown</span>
+          </div>
+
+          <div className="rounded-2xl border border-border bg-card overflow-hidden shadow-xs">
+            {/* Header */}
+            <div className="flex justify-between items-center p-4 bg-muted/20 border-b border-border">
+              <span className="text-xs font-bold uppercase tracking-wider text-foreground">Calculated Result</span>
+              <span className="text-[11px] font-semibold text-muted-foreground bg-muted/60 px-2 py-0.5 rounded-full">
+                Resident &middot; FY 2025-26
+              </span>
+            </div>
+
+            {/* Content Table */}
+            <div className="flex flex-col divide-y divide-border text-sm">
+              <div className="flex justify-between items-center p-3 px-4">
+                <span className="text-muted-foreground">Gross employment income</span>
+                <span className="font-medium">{formatValue(calculationResult.grossEmploymentIncome)}</span>
+              </div>
+              <div className="flex justify-between items-center p-3 px-4 bg-muted/5">
+                <span className="text-muted-foreground">+ Business income</span>
+                <span className="font-medium">{formatValue(calculationResult.businessIncome)}</span>
+              </div>
+              <div className="flex justify-between items-center p-3 px-4">
+                <span className="text-muted-foreground">+ Other income</span>
+                <span className="font-medium">{formatValue(calculationResult.otherIncome)}</span>
+              </div>
+              <div className="flex justify-between items-center p-3 px-4 bg-muted/5">
+                <span className="text-muted-foreground">&ndash; Deductions</span>
+                <span className="font-medium">{formatValue(calculationResult.totalDeductions)}</span>
+              </div>
+
+              {/* Taxable Income Row */}
+              <div className="flex justify-between items-center p-3 px-4 bg-muted/10 font-bold border-y border-border">
+                <span className="text-foreground">Taxable income</span>
+                <span className="text-foreground">{formatValue(calculationResult.taxableIncome)}</span>
+              </div>
+
+              <div className="flex justify-between items-center p-3 px-4">
+                <span className="text-muted-foreground">Income tax (bracket)</span>
+                <span className="font-semibold text-destructive">{formatValue(calculationResult.incomeTax)}</span>
+              </div>
+              <div className="flex justify-between items-center p-3 px-4 bg-muted/5">
+                <span className="text-muted-foreground">Low Income Tax Offset (LITO)</span>
+                <span className="font-semibold text-emerald-600">
+                  {calculationResult.lito > 0 ? `-${formatValue(calculationResult.lito)}` : "$0"}
+                </span>
+              </div>
+              <div className="flex justify-between items-center p-3 px-4">
+                <span className="text-muted-foreground">LMITO / other offsets</span>
+                <span className="font-semibold text-emerald-600">
+                  {calculationResult.otherOffsets > 0 ? `-${formatValue(calculationResult.otherOffsets)}` : "$0"}
+                </span>
+              </div>
+              <div className="flex justify-between items-center p-3 px-4 bg-muted/5">
+                <span className="text-muted-foreground">Medicare Levy</span>
+                <span className="font-semibold text-destructive">{formatValue(calculationResult.medicareLevy)}</span>
+              </div>
+
+              {/* Total Tax Liability Row */}
+              <div className="flex justify-between items-center p-3 px-4 bg-muted/10 font-bold border-y border-border">
+                <span className="text-foreground">Total tax liability</span>
+                <span className="text-foreground">{formatValue(calculationResult.totalTaxLiability)}</span>
+              </div>
+
+              <div className="flex justify-between items-center p-3 px-4">
+                <span className="text-muted-foreground">&ndash; PAYG tax withheld</span>
+                <span className="font-semibold text-emerald-600">{formatValue(calculationResult.totalTaxWithheld)}</span>
+              </div>
+
+              {/* Final Balance Footer */}
+              {calculationResult.balance >= 0 ? (
+                <div className="flex justify-between items-center p-4 px-4 bg-emerald-500/10 font-bold text-base border-t border-border">
+                  <span className="text-emerald-800 dark:text-emerald-400">Estimated refund</span>
+                  <span className="text-emerald-800 dark:text-emerald-400 flex items-center gap-1.5">
+                    <CheckCircle2 className="h-5 w-5 shrink-0" />
+                    {formatValue(calculationResult.balance)} refund
+                  </span>
+                </div>
+              ) : (
+                <div className="flex justify-between items-center p-4 px-4 bg-destructive/10 font-bold text-base border-t border-border">
+                  <span className="text-destructive">Amount owed to ATO</span>
+                  <span className="text-destructive">
+                    {formatValue(Math.abs(calculationResult.balance))} owed
+                  </span>
+                </div>
+              )}
+            </div>
+          </div>
+
+          {/* Action cards after calculation */}
+          <Card className="w-full">
+            <CardHeader className="p-4 sm:p-6 pb-2">
+              <CardTitle className="text-base sm:text-lg">
+                {calculationResult.balance >= 0
+                  ? "Good news! You might be able to maximize your refund by claiming legitimate expenses."
+                  : "Don’t worry! You can reduce this amount owed by claiming eligible deductions."}
+              </CardTitle>
+              <CardDescription className="text-xs sm:text-sm mt-1.5">
+                For personalized solutions from our expert tax agents, feel free to reach out. Simply fill out the &apos;File Your Tax&apos; form or book an expert directly.
+              </CardDescription>
+            </CardHeader>
+            <CardContent className="flex gap-3 p-4 sm:p-6 pt-2">
+              <Link prefetch={false} href="/file-tax" className="inline-flex">
+                <Button size="sm" className="font-semibold">
+                  File your tax <ChevronRight className="ml-1 h-3.5 w-3.5" />
+                </Button>
+              </Link>
+              <Link prefetch={false} href="/book-expert" className="inline-flex">
+                <Button size="sm" variant="outline" className="font-semibold">
+                  Book an expert
+                </Button>
+              </Link>
+            </CardContent>
+          </Card>
+        </div>
+      )}
+
+    </div>
   );
 }

@@ -1,0 +1,331 @@
+"use client";
+
+import React, { useState, useRef } from "react";
+import Image from "next/image";
+import { ArrowLeftIcon } from "lucide-react";
+
+type IconItem = {
+    id: string;
+    file: string;
+    label: string;
+};
+
+const ITEMS: IconItem[] = [
+    { id: "home", file: "Home.png", label: "Home" },
+    { id: "car", file: "Car.png", label: "Car" },
+    { id: "property", file: "Property Loan Investment.png", label: "Property Loan Investment" },
+    { id: "personal", file: "Personal.png", label: "Personal" },
+    { id: "smsf", file: "SMSF Loan.png", label: "SMSF Loan" },
+    { id: "commercial", file: "Commercial Loans.png", label: "Commercial Loans" },
+];
+
+const formatCurrency = (value: number) =>
+    new Intl.NumberFormat("en-US", {
+        style: "currency",
+        currency: "USD",
+        maximumFractionDigits: 0,
+    }).format(value);
+
+export default function LoanCategories() {
+    const [selectedItem, setSelectedItem] = useState<IconItem | null>(null);
+    const [visible, setVisible] = useState<"grid" | "form">("grid");
+    const [step, setStep] = useState(1);
+    const [loanAmount, setLoanAmount] = useState(1_000_000);
+    const [name, setName] = useState("");
+    const [email, setEmail] = useState("");
+    const [phone, setPhone] = useState("");
+
+    const formRef = useRef<HTMLDivElement>(null);
+
+    const resetForm = () => {
+        setVisible("grid");
+        setTimeout(() => {
+            setSelectedItem(null);
+            setStep(1);
+            setLoanAmount(1_000_000);
+            setName("");
+            setEmail("");
+            setPhone("");
+        }, 350);
+    };
+
+    const handleItemClick = (item: IconItem) => {
+        setSelectedItem(item);
+        setStep(1);
+        setVisible("form");
+    };
+
+    const canContinue = () => {
+        if (step === 2) return name.trim().length > 0;
+        if (step === 3) return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        if (step === 4) return phone.trim().length >= 6;
+        return true;
+    };
+
+    const goBack = () => {
+        if (step === 1) {
+            resetForm();
+        } else {
+            setStep((s) => s - 1);
+        }
+    };
+
+    const sliderPercent = ((loanAmount - 100_000) / (10_000_000 - 100_000)) * 100;
+
+    const isForm = selectedItem !== null;
+
+    return (
+        <section className="px-6 md:px-16 py-12 overflow-hidden">
+            <style>{`
+                .loan-panel {
+                    transition: opacity 350ms ease, transform 350ms ease;
+                }
+                .loan-panel-hidden-left {
+                    opacity: 0;
+                    transform: translateX(-40px);
+                    pointer-events: none;
+                    position: absolute;
+                    width: 100%;
+                }
+                .loan-panel-hidden-right {
+                    opacity: 0;
+                    transform: translateX(40px);
+                    pointer-events: none;
+                    position: absolute;
+                    width: 100%;
+                }
+                .loan-panel-visible {
+                    opacity: 1;
+                    transform: translateX(0);
+                }
+                input[type=range]::-webkit-slider-thumb {
+                    -webkit-appearance: none;
+                    width: 26px;
+                    height: 26px;
+                    border-radius: 50%;
+                    background: #ffffff;
+                    border: 2px solid #d1d5db;
+                    box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+                    cursor: pointer;
+                }
+                input[type=range]::-moz-range-thumb {
+                    width: 26px;
+                    height: 26px;
+                    border-radius: 50%;
+                    background: #ffffff;
+                    border: 2px solid #d1d5db;
+                    box-shadow: 0 1px 4px rgba(0,0,0,0.18);
+                    cursor: pointer;
+                }
+            `}</style>
+
+            {/* Wrapper keeps height stable during transition */}
+            <div className="relative">
+
+                {/* ── ICON GRID ── */}
+                <div
+                    className={`loan-panel ${
+                        visible === "grid"
+                            ? "loan-panel-visible"
+                            : "loan-panel-hidden-left"
+                    }`}
+                >
+                    <p className="text-xs font-semibold tracking-widest text-amber-500 uppercase text-center">Loan Categories</p>
+                    <h2 className="text-2xl md:text-3xl font-semibold text-center mt-3 mb-8">What type of loan do you need?</h2>
+                    <div className="flex flex-wrap items-center justify-between gap-6 md:gap-10">
+                        {ITEMS.map((item) => {
+                            const src = `/icons/${encodeURIComponent(item.file)}`;
+                            return (
+                                <button
+                                    key={item.id}
+                                    onClick={() => handleItemClick(item)}
+                                    className="focus:outline-none"
+                                >
+                                    <div className="flex flex-col items-center justify-center gap-2 w-[140px] h-[165px] md:w-[150px] md:h-[198px] rounded-[20px] transition-all duration-200 hover:bg-amber-50">
+                                        <div className="relative w-[70px] h-[70px] md:w-[90px] md:h-[90px]">
+                                            <Image
+                                                src={src}
+                                                alt={item.label}
+                                                fill
+                                                sizes="(max-width: 768px) 70px, 90px"
+                                                className="object-contain"
+                                            />
+                                        </div>
+                                        <span className="text-xs md:text-sm text-center max-w-[110px] text-gray-600">
+                                            {item.label}
+                                        </span>
+                                    </div>
+                                </button>
+                            );
+                        })}
+                    </div>
+                </div>
+
+                {/* ── STEP FORM ── */}
+                {isForm && (
+                    <div
+                        ref={formRef}
+                        className={`loan-panel pt-16 ${
+                            visible === "form"
+                                ? "loan-panel-visible"
+                                : "loan-panel-hidden-right"
+                        }`}
+                    >
+                        <div className="max-w-3xl mx-auto gap-y-6  min-h-[260px] flex flex-col">
+
+                            {/* Header row */}
+                            <div className="flex items-start justify-between mb-10">
+                                <h2 className="text-lg md:text-3xl font-semibold text-gray-900 leading-snug whitespace-nowrap">
+                                    {step === 1 && "What is your current loan amount?"}
+                                    {step === 2 && "What is your full name?"}
+                                    {step === 3 && "What is your email address?"}
+                                    {step === 4 && "What is your phone number?"}
+                                    {step === 5 && "Thank you!"}
+                                </h2>
+
+                                {step <= 4 && (
+                                    <button
+                                        onClick={goBack}
+                                        className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 transition-colors flex-shrink-0"
+                                        aria-label="Go back"
+                                    >
+                                        <ArrowLeftIcon className=" text-gray-600 " />
+                                    </button>
+                                )}
+                            </div>
+
+                            {/* Step content */}
+                            <div className="flex-1">
+
+                                {/* Step 1: amount + continue side by side, slider below */}
+                                {step === 1 && (
+                                    <div className="space-y-6">
+                                        <div className="flex items-center justify-between gap-4">
+                                            <p className="text-4xl font-bold" style={{ color: "#2DC9A0" }}>
+                                                {formatCurrency(loanAmount)}
+                                            </p>
+                                            <button
+                                                onClick={() => setStep(2)}
+                                                className="px-8 py-3 rounded-full text-white font-semibold text-sm flex-shrink-0"
+                                                style={{ backgroundColor: "#111827" }}
+                                            >
+                                                Continue
+                                            </button>
+                                        </div>
+                                        <input
+                                            type="range"
+                                            min={100_000}
+                                            max={10_000_000}
+                                            step={50_000}
+                                            value={loanAmount}
+                                            onChange={(e) => setLoanAmount(Number(e.target.value))}
+                                            className="w-full h-2 rounded-full appearance-none cursor-pointer"
+                                            style={{
+                                                background: `linear-gradient(to right, #111827 0%, #111827 ${sliderPercent}%, #e5e7eb ${sliderPercent}%, #e5e7eb 100%)`,
+                                            }}
+                                        />
+                                    </div>
+                                )}
+
+                                {step === 2 && (
+                                    <div className="flex items-end gap-6">
+                                        <input
+                                            type="text"
+                                            placeholder="Full Name"
+                                            value={name}
+                                            onChange={(e) => setName(e.target.value)}
+                                            onKeyDown={(e) => e.key === "Enter" && canContinue() && setStep(3)}
+                                            autoFocus
+                                            className="flex-1 border-b-2 border-gray-200 focus:border-gray-800 outline-none py-4 text-2xl text-gray-800 placeholder-gray-300 transition-colors bg-transparent"
+                                        />
+                                        <button
+                                            onClick={() => setStep(3)}
+                                            disabled={!canContinue()}
+                                            className="px-10 py-3.5 rounded-full text-white font-semibold text-sm flex-shrink-0 transition-opacity disabled:opacity-40"
+                                            style={{ backgroundColor: "#111827" }}
+                                        >
+                                            Continue
+                                        </button>
+                                    </div>
+                                )}
+
+                                {step === 3 && (
+                                    <div className="flex items-end gap-6">
+                                        <input
+                                            type="email"
+                                            placeholder="Email Address"
+                                            value={email}
+                                            onChange={(e) => setEmail(e.target.value)}
+                                            onKeyDown={(e) => e.key === "Enter" && canContinue() && setStep(4)}
+                                            autoFocus
+                                            className="flex-1 border-b-2 border-gray-200 focus:border-gray-800 outline-none py-4 text-2xl text-gray-800 placeholder-gray-300 transition-colors bg-transparent"
+                                        />
+                                        <button
+                                            onClick={() => setStep(4)}
+                                            disabled={!canContinue()}
+                                            className="px-10 py-3.5 rounded-full text-white font-semibold text-sm flex-shrink-0 transition-opacity disabled:opacity-40"
+                                            style={{ backgroundColor: "#111827" }}
+                                        >
+                                            Continue
+                                        </button>
+                                    </div>
+                                )}
+
+                                {step === 4 && (
+                                    <div className="flex items-end gap-6">
+                                        <input
+                                            type="tel"
+                                            placeholder="Phone Number"
+                                            value={phone}
+                                            onChange={(e) => setPhone(e.target.value)}
+                                            onKeyDown={(e) => e.key === "Enter" && canContinue() && setStep(5)}
+                                            autoFocus
+                                            className="flex-1 border-b-2 border-gray-200 focus:border-gray-800 outline-none py-4 text-2xl text-gray-800 placeholder-gray-300 transition-colors bg-transparent"
+                                        />
+                                        <button
+                                            onClick={() => setStep(5)}
+                                            disabled={!canContinue()}
+                                            className="px-10 py-3.5 rounded-full text-white font-semibold text-sm flex-shrink-0 transition-opacity disabled:opacity-40"
+                                            style={{ backgroundColor: "#111827" }}
+                                        >
+                                            Continue
+                                        </button>
+                                    </div>
+                                )}
+
+                                {step === 5 && (
+                                    <div className="space-y-4">
+                                        <div
+                                            className="w-16 h-16 rounded-full flex items-center justify-center"
+                                            style={{ backgroundColor: "#EEF9F6" }}
+                                        >
+                                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
+                                                <path d="M6 16L13 23L26 9" stroke="#2DC9A0" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                                            </svg>
+                                        </div>
+                                        <p className="text-gray-600 text-lg">
+                                            Our agent will contact you shortly regarding your{" "}
+                                            <span className="font-semibold text-gray-800">{selectedItem.label}</span> loan enquiry.
+                                        </p>
+                                    </div>
+                                )}
+                            </div>
+
+                            {step === 5 && (
+                                <div className="mt-14 flex justify-end">
+                                    <button
+                                        onClick={resetForm}
+                                        className="px-10 py-3.5 rounded-full text-white font-semibold text-sm"
+                                        style={{ backgroundColor: "#111827" }}
+                                    >
+                                        Done
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+                    </div>
+                )}
+            </div>
+        </section>
+    );
+}

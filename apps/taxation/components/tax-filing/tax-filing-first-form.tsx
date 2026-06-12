@@ -9,7 +9,6 @@ import {
   FormControl,
   FormField,
   FormItem,
-  FormLabel,
   FormMessage,
 } from "@workspace/ui/components/form";
 import {
@@ -34,6 +33,7 @@ import { genderOptions } from "@/constants/gender-options";
 import { TaxFilingFormValues } from "@/schemas/tax-filing-form";
 import { salutationOptions } from "@/constants/salutation-options";
 import { australianStateOptions } from "@/constants/australian-state-options";
+import { FieldBox } from "@/components/tax-filing/field-box";
 
 export function TaxFilingFirstForm() {
   const form = useFormContext<TaxFilingFormValues>();
@@ -54,23 +54,22 @@ export function TaxFilingFirstForm() {
             name="title"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Title</FormLabel>
-                <Select onValueChange={field.onChange} value={field.value}>
-                  <FormControl>
-                    <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Select title" />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    {salutationOptions.map((option) => {
-                      return (
+                <FieldBox label="Title">
+                  <Select onValueChange={field.onChange} value={field.value}>
+                    <FormControl>
+                      <SelectTrigger className="w-full border-0 shadow-none p-0 h-auto focus:ring-0 focus-visible:ring-0">
+                        <SelectValue placeholder="Select title" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {salutationOptions.map((option) => (
                         <SelectItem key={option.value} value={option.value}>
                           {option.label}
                         </SelectItem>
-                      );
-                    })}
-                  </SelectContent>
-                </Select>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </FieldBox>
                 <FormMessage />
               </FormItem>
             )}
@@ -81,10 +80,15 @@ export function TaxFilingFirstForm() {
             name="firstName"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>First name</FormLabel>
-                <FormControl>
-                  <Input placeholder="Enter first name" {...field} />
-                </FormControl>
+                <FieldBox label="First name">
+                  <FormControl>
+                    <Input
+                      placeholder="Enter first name"
+                      {...field}
+                      className="border-0 shadow-none p-0 h-auto focus-visible:ring-0 bg-transparent"
+                    />
+                  </FormControl>
+                </FieldBox>
                 <FormMessage />
               </FormItem>
             )}
@@ -95,10 +99,15 @@ export function TaxFilingFirstForm() {
             name="middleName"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Middle name</FormLabel>
-                <FormControl>
-                  <Input placeholder="Enter middle name" {...field} />
-                </FormControl>
+                <FieldBox label="Middle name">
+                  <FormControl>
+                    <Input
+                      placeholder="Enter middle name"
+                      {...field}
+                      className="border-0 shadow-none p-0 h-auto focus-visible:ring-0 bg-transparent"
+                    />
+                  </FormControl>
+                </FieldBox>
                 <FormMessage />
               </FormItem>
             )}
@@ -109,10 +118,15 @@ export function TaxFilingFirstForm() {
             name="lastName"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Last name</FormLabel>
-                <FormControl>
-                  <Input placeholder="Enter last name" {...field} />
-                </FormControl>
+                <FieldBox label="Last name">
+                  <FormControl>
+                    <Input
+                      placeholder="Enter last name"
+                      {...field}
+                      className="border-0 shadow-none p-0 h-auto focus-visible:ring-0 bg-transparent"
+                    />
+                  </FormControl>
+                </FieldBox>
                 <FormMessage />
               </FormItem>
             )}
@@ -123,40 +137,40 @@ export function TaxFilingFirstForm() {
             name="dateOfBirth"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Date of birth</FormLabel>
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <FormControl>
-                      <Button
-                        variant="outline"
-                        className={cn(
-                          "w-full pl-3 text-left font-normal hover:bg-background",
-                          !field.value &&
-                            "text-muted-foreground hover:text-muted-foreground"
-                        )}
-                      >
-                        {field.value ? (
-                          format(field.value, "dd/MM/yyyy")
-                        ) : (
-                          <span>Select a date</span>
-                        )}
-                        <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                      </Button>
-                    </FormControl>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0" align="start">
-                    <Calendar
-                      mode="single"
-                      captionLayout="dropdown"
-                      selected={field.value ?? undefined}
-                      onSelect={field.onChange}
-                      disabled={(date) =>
-                        date > new Date() || date < new Date("1900-01-01")
-                      }
-                      autoFocus
-                    />
-                  </PopoverContent>
-                </Popover>
+                <FieldBox label="Date of birth">
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <FormControl>
+                        <Button
+                          variant="ghost"
+                          className={cn(
+                            "w-full p-0 h-auto text-left font-normal justify-start hover:bg-transparent",
+                            !field.value && "text-muted-foreground"
+                          )}
+                        >
+                          {field.value ? (
+                            format(field.value, "dd/MM/yyyy")
+                          ) : (
+                            <span>Select a date</span>
+                          )}
+                          <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                        </Button>
+                      </FormControl>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                      <Calendar
+                        mode="single"
+                        captionLayout="dropdown"
+                        selected={field.value ?? undefined}
+                        onSelect={field.onChange}
+                        disabled={(date) =>
+                          date > new Date() || date < new Date("1900-01-01")
+                        }
+                        autoFocus
+                      />
+                    </PopoverContent>
+                  </Popover>
+                </FieldBox>
                 <FormMessage />
               </FormItem>
             )}
@@ -167,23 +181,22 @@ export function TaxFilingFirstForm() {
             name="gender"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Gender</FormLabel>
-                <Select onValueChange={field.onChange} value={field.value}>
-                  <FormControl>
-                    <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Select gender" />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    {genderOptions.map((option) => {
-                      return (
+                <FieldBox label="Gender">
+                  <Select onValueChange={field.onChange} value={field.value}>
+                    <FormControl>
+                      <SelectTrigger className="w-full border-0 shadow-none p-0 h-auto focus:ring-0 focus-visible:ring-0">
+                        <SelectValue placeholder="Select gender" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {genderOptions.map((option) => (
                         <SelectItem key={option.value} value={option.value}>
                           {option.label}
                         </SelectItem>
-                      );
-                    })}
-                  </SelectContent>
-                </Select>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </FieldBox>
                 <FormMessage />
               </FormItem>
             )}
@@ -205,10 +218,15 @@ export function TaxFilingFirstForm() {
             name="address.streetAddress"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Street address</FormLabel>
-                <FormControl>
-                  <Input placeholder="Enter street address" {...field} />
-                </FormControl>
+                <FieldBox label="Street address">
+                  <FormControl>
+                    <Input
+                      placeholder="Enter street address"
+                      {...field}
+                      className="border-0 shadow-none p-0 h-auto focus-visible:ring-0 bg-transparent"
+                    />
+                  </FormControl>
+                </FieldBox>
                 <FormMessage />
               </FormItem>
             )}
@@ -219,10 +237,15 @@ export function TaxFilingFirstForm() {
             name="address.city"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>City</FormLabel>
-                <FormControl>
-                  <Input placeholder="Enter city" {...field} />
-                </FormControl>
+                <FieldBox label="City">
+                  <FormControl>
+                    <Input
+                      placeholder="Enter city"
+                      {...field}
+                      className="border-0 shadow-none p-0 h-auto focus-visible:ring-0 bg-transparent"
+                    />
+                  </FormControl>
+                </FieldBox>
                 <FormMessage />
               </FormItem>
             )}
@@ -233,23 +256,22 @@ export function TaxFilingFirstForm() {
             name="address.state"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>State</FormLabel>
-                <Select onValueChange={field.onChange} value={field.value}>
-                  <FormControl>
-                    <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Select state" />
-                    </SelectTrigger>
-                  </FormControl>
-                  <SelectContent>
-                    {australianStateOptions.map((option) => {
-                      return (
+                <FieldBox label="State">
+                  <Select onValueChange={field.onChange} value={field.value}>
+                    <FormControl>
+                      <SelectTrigger className="w-full border-0 shadow-none p-0 h-auto focus:ring-0 focus-visible:ring-0">
+                        <SelectValue placeholder="Select state" />
+                      </SelectTrigger>
+                    </FormControl>
+                    <SelectContent>
+                      {australianStateOptions.map((option) => (
                         <SelectItem key={option.value} value={option.value}>
                           {option.label}
                         </SelectItem>
-                      );
-                    })}
-                  </SelectContent>
-                </Select>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </FieldBox>
                 <FormMessage />
               </FormItem>
             )}
@@ -260,14 +282,16 @@ export function TaxFilingFirstForm() {
             name="address.postalCode"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Postal code</FormLabel>
-                <FormControl>
-                  <Input
-                    type="number"
-                    placeholder="Enter postal code"
-                    {...field}
-                  />
-                </FormControl>
+                <FieldBox label="Postal code">
+                  <FormControl>
+                    <Input
+                      type="number"
+                      placeholder="Enter postal code"
+                      {...field}
+                      className="border-0 shadow-none p-0 h-auto focus-visible:ring-0 bg-transparent"
+                    />
+                  </FormControl>
+                </FieldBox>
                 <FormMessage />
               </FormItem>
             )}
@@ -290,16 +314,17 @@ export function TaxFilingFirstForm() {
             name="phone"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Phone</FormLabel>
-                <FormControl>
-                  <PhoneInput
-                    value={field.value}
-                    onChange={field.onChange}
-                    placeholder="Enter phone number"
-                    defaultCountry="AU"
-                    className="w-full"
-                  />
-                </FormControl>
+                <FieldBox label="Phone">
+                  <FormControl>
+                    <PhoneInput
+                      value={field.value}
+                      onChange={field.onChange}
+                      placeholder="Enter phone number"
+                      defaultCountry="AU"
+                      className="w-full border-0 shadow-none focus-visible:ring-0"
+                    />
+                  </FormControl>
+                </FieldBox>
                 <FormMessage />
               </FormItem>
             )}
@@ -310,10 +335,15 @@ export function TaxFilingFirstForm() {
             name="email"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Email</FormLabel>
-                <FormControl>
-                  <Input placeholder="Enter email" {...field} />
-                </FormControl>
+                <FieldBox label="Email">
+                  <FormControl>
+                    <Input
+                      placeholder="Enter email"
+                      {...field}
+                      className="border-0 shadow-none p-0 h-auto focus-visible:ring-0 bg-transparent"
+                    />
+                  </FormControl>
+                </FieldBox>
                 <FormMessage />
               </FormItem>
             )}

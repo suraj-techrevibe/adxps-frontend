@@ -19,6 +19,10 @@ const footerLinks: FooterLink[] = [
         title: "Home",
       },
       {
+        href: "/contact",
+        title: "Contact",
+      },
+      {
         href: "/#why-ad-tax",
         title: "Why AD Tax?",
       },

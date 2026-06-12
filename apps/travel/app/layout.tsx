@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Open_Sans, Outfit } from "next/font/google";
+import Script from "next/script";
 
 import "@workspace/ui/styles/globals.css";
 
@@ -45,6 +46,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
+      <head>
+        <Script
+          src="https://emrld.ltd/NDUwMzIw.js?t=450320"
+          strategy="afterInteractive"
+        />
+      </head>
       <body
         className={`${fontSans.variable} ${fontDisplay.variable} ${fontMono.variable} font-sans antialiased `}
       >

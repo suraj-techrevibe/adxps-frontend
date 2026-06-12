@@ -11,7 +11,15 @@ export const metadata: Metadata = {
 
 export default function TaxExpertBookingFormPage() {
   return (
-    <main className="w-full max-w-[80rem] mx-auto px-6 py-6 space-y-4">
+    <main
+      className="w-full mx-auto pb-6 space-y-4"
+      style={{
+        backgroundImage:
+          "linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)), url('/images/contactBg.png')",
+        backgroundSize: "auto",
+        backgroundPosition: "start",
+      }}
+    >
       <ExpertBookingForm />
     </main>
   );

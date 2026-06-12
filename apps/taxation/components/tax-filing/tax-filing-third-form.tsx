@@ -38,6 +38,7 @@ import { Checkbox } from "@workspace/ui/components/checkbox";
 
 import { useUploadAssetMutation } from "@/store/api/asset-api";
 import { TaxFilingFormValues } from "@/schemas/tax-filing-form";
+import { FieldBox } from "@/components/tax-filing/field-box";
 
 export function TaxFilingThirdForm() {
   const [uploadIdentificationDoc, { isLoading: isIdentificationDocUploading }] =
@@ -114,10 +115,11 @@ export function TaxFilingThirdForm() {
             name="bank.accountHolderName"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Account holder name</FormLabel>
-                <FormControl>
-                  <Input placeholder="Enter holder name" {...field} />
-                </FormControl>
+                <FieldBox label="Account holder name">
+                  <FormControl>
+                    <Input placeholder="Enter holder name" {...field} className="border-0 shadow-none p-0 h-auto focus-visible:ring-0 bg-transparent" />
+                  </FormControl>
+                </FieldBox>
                 <FormMessage />
               </FormItem>
             )}
@@ -128,14 +130,11 @@ export function TaxFilingThirdForm() {
             name="bank.bsbNumber"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>BSB number</FormLabel>
-                <FormControl>
-                  <Input
-                    type="number"
-                    placeholder="Enter bsb number"
-                    {...field}
-                  />
-                </FormControl>
+                <FieldBox label="BSB number">
+                  <FormControl>
+                    <Input type="number" placeholder="Enter bsb number" {...field} className="border-0 shadow-none p-0 h-auto focus-visible:ring-0 bg-transparent" />
+                  </FormControl>
+                </FieldBox>
                 <FormMessage />
               </FormItem>
             )}
@@ -146,14 +145,11 @@ export function TaxFilingThirdForm() {
             name="bank.accountNumber"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Account number</FormLabel>
-                <FormControl>
-                  <Input
-                    type="number"
-                    placeholder="Enter account number"
-                    {...field}
-                  />
-                </FormControl>
+                <FieldBox label="Account number">
+                  <FormControl>
+                    <Input type="number" placeholder="Enter account number" {...field} className="border-0 shadow-none p-0 h-auto focus-visible:ring-0 bg-transparent" />
+                  </FormControl>
+                </FieldBox>
                 <FormMessage />
               </FormItem>
             )}
@@ -164,10 +160,11 @@ export function TaxFilingThirdForm() {
             name="bank.bankName"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Bank name</FormLabel>
-                <FormControl>
-                  <Input placeholder="Enter bank name" {...field} />
-                </FormControl>
+                <FieldBox label="Bank name">
+                  <FormControl>
+                    <Input placeholder="Enter bank name" {...field} className="border-0 shadow-none p-0 h-auto focus-visible:ring-0 bg-transparent" />
+                  </FormControl>
+                </FieldBox>
                 <FormMessage />
               </FormItem>
             )}
@@ -455,18 +452,11 @@ export function TaxFilingThirdForm() {
             control={form.control}
             render={({ field }) => (
               <FormItem>
-                <FormLabel>
-                  Do you have any additional notes or comments regarding your
-                  income taxes for us?
-                </FormLabel>
-                <FormControl>
-                  <Textarea
-                    placeholder="Enter notes"
-                    className="resize-none"
-                    rows={5}
-                    {...field}
-                  />
-                </FormControl>
+                <FieldBox label="Do you have any additional notes or comments regarding your income taxes for us?">
+                  <FormControl>
+                    <Textarea placeholder="Enter notes" className="border-0 shadow-none p-0 focus-visible:ring-0 bg-transparent resize-none" rows={5} {...field} />
+                  </FormControl>
+                </FieldBox>
                 <FormMessage />
               </FormItem>
             )}

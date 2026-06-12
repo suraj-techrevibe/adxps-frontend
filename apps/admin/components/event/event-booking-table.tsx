@@ -46,6 +46,7 @@ export function EventBookingTable() {
     [],
   );
   const [globalFilter, setGlobalFilter] = React.useState<string>("");
+  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>("");
 
   const queryString = React.useMemo(() => {
     const filterParams = columnFilters
@@ -70,15 +71,22 @@ export function EventBookingTable() {
       filterParams ? `${filterParams}` : "",
       sortingParams ? `sortBy=${sortingParams}` : "",
       globalFilter.length ? `keywords=${globalFilter}` : "",
+      fiscalYearFilter ? `fiscalYear=${encodeURIComponent(fiscalYearFilter)}` : "",
     ]
       .filter(Boolean)
       .join("&");
 
     return resolvedQueryString;
-  }, [columnFilters, sorting, pagination, globalFilter]);
+  }, [columnFilters, sorting, pagination, globalFilter, fiscalYearFilter]);
 
   const handleChangeGlobalFilter = React.useCallback((value: string) => {
     setGlobalFilter(value);
+    setPagination((prev) => ({ ...prev, pageIndex: 0 }));
+  }, []);
+
+  const handleFiscalYearFilterChange = React.useCallback((value: string) => {
+    setFiscalYearFilter(value);
+    setPagination((prev) => ({ ...prev, pageIndex: 0 }));
   }, []);
 
   const { data: eventBookings, isLoading } =
@@ -121,6 +129,10 @@ export function EventBookingTable() {
           exportQueryParts.push(`keywords=${encodeURIComponent(globalFilter)}`);
         }
 
+        if (fiscalYearFilter) {
+          exportQueryParts.push(`fiscalYear=${encodeURIComponent(fiscalYearFilter)}`);
+        }
+
         const exportQueryString = exportQueryParts.join("&");
 
         // Fetch all bookings for export using Redux query
@@ -157,7 +169,7 @@ export function EventBookingTable() {
         toast.error("Failed to export bookings. Please try again.");
       }
     },
-    [columnFilters, globalFilter, allEvents, fetchBookingsForExport]
+    [columnFilters, globalFilter, fiscalYearFilter, allEvents, fetchBookingsForExport]
   );
 
   const table = useReactTable({
@@ -187,7 +199,12 @@ export function EventBookingTable() {
 
   return (
     <div className="space-y-4">
-      <EventBookingTableToolbar table={table} onExport={handleExport}>
+      <EventBookingTableToolbar
+        table={table}
+        onExport={handleExport}
+        fiscalYearFilter={fiscalYearFilter}
+        onFiscalYearFilterChange={handleFiscalYearFilterChange}
+      >
         <EventBookingTableSearchInput
           text={globalFilter}
           handleChangeText={handleChangeGlobalFilter}

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -131,45 +132,45 @@ export function TaxFilingForm() {
             VisaStatusEnum.Citizenship,
             VisaStatusEnum.PermanentResidentVisa,
           ].includes(formValues.visaStatus as VisaStatusEnum) && {
-            hasMedicare: formValues.hasMedicare === "yes",
-          }),
+          hasMedicare: formValues.hasMedicare === "yes",
+        }),
         workPosition: formValues.workPosition!,
         taxFileNumber: formValues.taxFileNumber!,
         numberOfJobsOnTax: parseInt(formValues.numberOfJobsOnTax!),
         abn:
           formValues.abn?.hasIncomeOnABN === "yes"
             ? {
-                hasIncomeOnABN: true,
-                abnNumber: formValues.abn.abnNumber,
-                incomeOnABN: Number(formValues.abn.incomeOnABN),
-                ...(!!formValues.abn.totalClaimableExpenses?.length && {
-                  totalClaimableExpenses: Number(
-                    formValues.abn.totalClaimableExpenses
-                  ),
-                }),
-              }
+              hasIncomeOnABN: true,
+              abnNumber: formValues.abn.abnNumber,
+              incomeOnABN: Number(formValues.abn.incomeOnABN),
+              ...(!!formValues.abn.totalClaimableExpenses?.length && {
+                totalClaimableExpenses: Number(
+                  formValues.abn.totalClaimableExpenses
+                ),
+              }),
+            }
             : { hasIncomeOnABN: false },
         shareMarket:
           formValues.shareMarket?.hasShareMarketTrade === "yes"
             ? {
-                hasShareMarketTrade: true,
-                incomeOnShareMarket: Number(
-                  formValues.shareMarket.incomeOnShareMarket
-                ),
-              }
+              hasShareMarketTrade: true,
+              incomeOnShareMarket: Number(
+                formValues.shareMarket.incomeOnShareMarket
+              ),
+            }
             : { hasShareMarketTrade: false },
         spouse:
           formValues.spouse?.hasSpouseForFullYear === "yes"
             ? {
-                hasSpouseForFullYear: true,
-                firstName: formValues.spouse.firstName,
-                lastName: formValues.spouse.lastName,
-                dateOfBirth: formValues.spouse.dateOfBirth?.toISOString(),
-                numberOfChildren: parseInt(formValues.spouse.numberOfChildren),
-                taxFileNumber: formValues.spouse.taxFileNumber,
-                hasResidency: formValues.spouse.hasResidency === "yes",
-                taxableIncome: Number(formValues.spouse.taxableIncome),
-              }
+              hasSpouseForFullYear: true,
+              firstName: formValues.spouse.firstName,
+              lastName: formValues.spouse.lastName,
+              dateOfBirth: formValues.spouse.dateOfBirth?.toISOString(),
+              numberOfChildren: parseInt(formValues.spouse.numberOfChildren),
+              taxFileNumber: formValues.spouse.taxFileNumber,
+              hasResidency: formValues.spouse.hasResidency === "yes",
+              taxableIncome: Number(formValues.spouse.taxableIncome),
+            }
             : { hasSpouseForFullYear: false },
         bank: formValues.bank!,
         identificationDoc: formValues.identificationDoc?.asset ?? "",
@@ -298,19 +299,34 @@ export function TaxFilingForm() {
 
   return (
     <>
-      <section>
-        <Alert className="shadow-sm">
-          <AlertTitle>Welcome!</AlertTitle>
-          <AlertDescription>
-            Let&apos;s get started with a few questions to help us file your
-            taxes smoothly!
-          </AlertDescription>
-        </Alert>
+      <section className="relative w-full overflow-hidden h-28 sm:h-36 md:h-44">
+        <Image
+          src="/images/welcome.png"
+          alt="Welcome"
+          fill
+          className="object-cover"
+          priority
+        />
+        <div className="absolute inset-0 flex flex-col justify-center px-6 sm:px-12 md:px-24 lg:px-48">
+          <p className="text-lg sm:text-xl md:text-2xl font-bold text-white">File Your Tax</p>
+          <p className="text-xs sm:text-sm text-white mt-1 ">
+            Let&apos;s get started with a few questions to help us file your taxes smoothly!
+          </p>
+        </div>
       </section>
 
       <Form {...form}>
-        <form>
-          <Card>
+        <form
+          className="py-8 px-4"
+          style={{
+            backgroundImage:
+              "linear-gradient(rgba(255,255,255,0.6), rgba(255,255,255,0.6)), url('/images/contactBg.png')",
+            backgroundSize: "cover",
+            backgroundRepeat: "no-repeat",
+            backgroundPosition: "center",
+          }}
+        >
+          <Card className="max-w-4xl mx-auto bg-[#E4E7E9]/15">
             <CardContent>
               <Tabs value={activeTab} className="w-full">
                 <TabsContent value="first">

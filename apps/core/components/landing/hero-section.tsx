@@ -128,7 +128,7 @@ export function HeroSection() {
 
           <motion.div variants={itemVariants} className="w-full max-w-sm pt-1">
             <Link
-              href="/refer-friends"
+              href={`${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/refer-friends`}
               className="group flex items-center gap-3 rounded-xl border border-[#19145d]/15 bg-white/72 p-3 shadow-[0_18px_35px_rgba(25,20,93,0.08)] backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-[#fb9700]/55 hover:bg-white"
             >
               <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-[#fb9700]/20 bg-[#fff1d6] text-[#fb9700] transition group-hover:scale-105">

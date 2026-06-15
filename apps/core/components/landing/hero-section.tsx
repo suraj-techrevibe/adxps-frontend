@@ -1,16 +1,16 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "motion/react";
 import {
   ArrowRightIcon,
   GiftIcon,
-  SparklesIcon,
 } from "lucide-react";
 
 import { Button } from "@workspace/ui/components/button";
+import { useAppSelector } from "@/hooks/use-app-selector";
 import {
   Popover,
   PopoverContent,
@@ -54,6 +54,18 @@ const itemVariants = {
 };
 
 export function HeroSection() {
+  const profile = useAppSelector((state) => state.profile.info);
+  const [showLoginPrompt, setShowLoginPrompt] = useState(false);
+
+  function handleReferClick() {
+    if (profile) {
+      window.location.href = `${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/refer-friends`;
+    } else {
+      setShowLoginPrompt(true);
+      setTimeout(() => setShowLoginPrompt(false), 3000);
+    }
+  }
+
   return (
     <section
       id="hero-section"
@@ -127,9 +139,16 @@ export function HeroSection() {
           </motion.div>
 
           <motion.div variants={itemVariants} className="w-full max-w-sm pt-1">
-            <Link
-              href={`${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/refer-friends`}
-              className="group flex items-center gap-3 rounded-xl border border-[#19145d]/15 bg-white/72 p-3 shadow-[0_18px_35px_rgba(25,20,93,0.08)] backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-[#fb9700]/55 hover:bg-white"
+            {showLoginPrompt && (
+              <div className="mb-2 flex items-center gap-2">
+                <p className="text-xs font-semibold text-red-500">Please login first to refer a friend.</p>
+                <Link href={`${process.env.NEXT_PUBLIC_DOMAIN_AUTH}/login`} className="text-xs font-semibold text-[#fb9700] underline hover:no-underline">Login</Link>
+              </div>
+            )}
+            <button
+              type="button"
+              onClick={handleReferClick}
+              className="group flex items-center gap-3 rounded-xl border border-[#19145d]/15 bg-white/72 p-3 shadow-[0_18px_35px_rgba(25,20,93,0.08)] backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-[#fb9700]/55 hover:bg-white w-full text-left cursor-pointer"
             >
               <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-[#fb9700]/20 bg-[#fff1d6] text-[#fb9700] transition group-hover:scale-105">
                 <GiftIcon className="size-4" />
@@ -147,7 +166,7 @@ export function HeroSection() {
                   Invite friends to ADXPS and both of you receive rewards.
                 </span>
               </span>
-            </Link>
+            </button>
           </motion.div>
         </motion.div>
       </div>

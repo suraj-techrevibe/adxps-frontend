@@ -313,7 +313,10 @@ export function TaxFilingForm() {
             Let&apos;s get started with a few questions to help us file your taxes smoothly!
           </p>
         </div>
+
       </section>
+
+
 
       <Form {...form}>
         <form
@@ -326,6 +329,20 @@ export function TaxFilingForm() {
             backgroundPosition: "center",
           }}
         >
+          <div className="flex flex-col justify-center px-6 sm:px-12 md:px-24 lg:px-48 mb-8 gap-4">
+            <div className="rounded-lg flex flex-col sm:flex-row sm:items-center gap-3">
+              <p className="text-md text-muted-foreground flex-1">
+                Please note that the service you are want to book has a separate
+                fee. Before filling the form, review our service charges
+              </p>
+            </div>
+            <Link prefetch={false} href="/pricing" className="self-start ">
+              <Button size="sm" className="bg-primary cursor-pointer text-white text-xs p-4 py-5
+                 rounded-tl-[25px] rounded-br-[25px] rounded-tr-none rounded-bl-none">
+                Service Charge
+              </Button>
+            </Link>
+          </div>
           <Card className="max-w-4xl mx-auto bg-[#E4E7E9]/15">
             <CardContent>
               <Tabs value={activeTab} className="w-full">

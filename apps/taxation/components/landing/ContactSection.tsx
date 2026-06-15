@@ -1,17 +1,20 @@
 "use client";
 
-import React, { useState } from "react";
-import Image from "next/image";
+import React, { Suspense, useState } from "react";
 import Link from "next/link";
 import { MapPin, Phone, Mail } from "lucide-react";
+import { useSearchParams } from "next/navigation";
 
-export default function ContactSection() {
+function ContactForm() {
+    const searchParams = useSearchParams();
+    const initialInquiry = searchParams.get("inquiry") ?? "";
+
     const [form, setForm] = useState({
         firstName: "",
         lastName: "",
         phone: "",
         email: "",
-        inquiry: "",
+        inquiry: initialInquiry,
         message: "",
     });
     const [sending, setSending] = useState(false);
@@ -128,6 +131,7 @@ export default function ContactSection() {
                                     <option value="filing">Filing</option>
                                     <option value="advice">Advice</option>
                                     <option value="abn">ABN / Tax Returns</option>
+                                    <option value="finance-broker">Finance / Broker</option>
                                     <option value="other">Other</option>
                                 </select>
                                 <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#9B8C7A]">&#8964;</span>
@@ -178,5 +182,13 @@ export default function ContactSection() {
             </div>
             </div>
         </section>
+    );
+}
+
+export default function ContactSection() {
+    return (
+        <Suspense>
+            <ContactForm />
+        </Suspense>
     );
 }

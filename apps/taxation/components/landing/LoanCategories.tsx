@@ -4,19 +4,42 @@ import React, { useState, useRef } from "react";
 import Image from "next/image";
 import { ArrowLeftIcon } from "lucide-react";
 
+type SubCategory = {
+    id: string;
+    label: string;
+    file: string;
+};
+
 type IconItem = {
     id: string;
     file: string;
     label: string;
+    subItems?: SubCategory[];
 };
 
 const ITEMS: IconItem[] = [
-    { id: "home", file: "Home.png", label: "Home" },
-    { id: "car", file: "Car.png", label: "Car" },
-    { id: "property", file: "Property Loan Investment.png", label: "Property Loan Investment" },
+    {
+        id: "home",
+        file: "Home.png",
+        label: "Home",
+        subItems: [
+            { id: "home-refinance", label: "Refinance", file: "refinance.png" },
+            { id: "home-new", label: "New Home Loan", file: "house.png" },
+        ],
+    },
+    {
+        id: "car",
+        file: "Car.png",
+        label: "Car",
+        subItems: [
+            { id: "car-personal", label: "Personal", file: "beach-chair.png" },
+            { id: "car-business", label: "Business", file: "vegetable-shop.png" },
+        ],
+    },
     { id: "personal", file: "Personal.png", label: "Personal" },
-    { id: "smsf", file: "SMSF Loan.png", label: "SMSF Loan" },
     { id: "commercial", file: "Commercial Loans.png", label: "Commercial Loans" },
+    { id: "property", file: "Property Loan Investment.png", label: "Property Loan Investment" },
+    { id: "smsf", file: "SMSF Loan.png", label: "SMSF Loan" },
 ];
 
 const formatCurrency = (value: number) =>
@@ -28,7 +51,8 @@ const formatCurrency = (value: number) =>
 
 export default function LoanCategories() {
     const [selectedItem, setSelectedItem] = useState<IconItem | null>(null);
-    const [visible, setVisible] = useState<"grid" | "form">("grid");
+    const [parentItem, setParentItem] = useState<IconItem | null>(null);
+    const [view, setView] = useState<"grid" | "subcategories" | "form">("grid");
     const [step, setStep] = useState(1);
     const [loanAmount, setLoanAmount] = useState(1_000_000);
     const [name, setName] = useState("");
@@ -38,9 +62,10 @@ export default function LoanCategories() {
     const formRef = useRef<HTMLDivElement>(null);
 
     const resetForm = () => {
-        setVisible("grid");
+        setView("grid");
         setTimeout(() => {
             setSelectedItem(null);
+            setParentItem(null);
             setStep(1);
             setLoanAmount(1_000_000);
             setName("");
@@ -50,9 +75,25 @@ export default function LoanCategories() {
     };
 
     const handleItemClick = (item: IconItem) => {
-        setSelectedItem(item);
+        if (item.subItems && item.subItems.length > 0) {
+            setParentItem(item);
+            setView("subcategories");
+        } else {
+            setSelectedItem(item);
+            setStep(1);
+            setView("form");
+        }
+    };
+
+    const handleSubcategoryClick = (sub: SubCategory) => {
+        if (!parentItem) return;
+        setSelectedItem({ ...parentItem, subItems: undefined, label: sub.label });
         setStep(1);
-        setVisible("form");
+        setLoanAmount(1_000_000);
+        setName("");
+        setEmail("");
+        setPhone("");
+        setView("form");
     };
 
     const canContinue = () => {
@@ -64,7 +105,11 @@ export default function LoanCategories() {
 
     const goBack = () => {
         if (step === 1) {
-            resetForm();
+            if (parentItem) {
+                setView("subcategories");
+            } else {
+                resetForm();
+            }
         } else {
             setStep((s) => s - 1);
         }
@@ -72,10 +117,8 @@ export default function LoanCategories() {
 
     const sliderPercent = ((loanAmount - 100_000) / (10_000_000 - 100_000)) * 100;
 
-    const isForm = selectedItem !== null;
-
     return (
-        <section className="px-6 md:px-16 py-12 overflow-hidden">
+        <section id="loan-categories" className="px-6 md:px-16 py-12 overflow-hidden">
             <style>{`
                 .loan-panel {
                     transition: opacity 350ms ease, transform 350ms ease;
@@ -125,14 +168,14 @@ export default function LoanCategories() {
                 {/* ── ICON GRID ── */}
                 <div
                     className={`loan-panel ${
-                        visible === "grid"
+                        view === "grid"
                             ? "loan-panel-visible"
                             : "loan-panel-hidden-left"
                     }`}
                 >
                     <p className="text-xs font-semibold tracking-widest text-amber-500 uppercase text-center">Loan Categories</p>
                     <h2 className="text-2xl md:text-3xl font-semibold text-center mt-3 mb-8">What type of loan do you need?</h2>
-                    <div className="flex flex-wrap items-center justify-between gap-6 md:gap-10">
+                    <div className="flex flex-wrap items-center justify-start gap-6 md:gap-10">
                         {ITEMS.map((item) => {
                             const src = `/icons/${encodeURIComponent(item.file)}`;
                             return (
@@ -161,12 +204,69 @@ export default function LoanCategories() {
                     </div>
                 </div>
 
+                {/* ── SUBCATEGORIES ── */}
+                {parentItem && (
+                    <div
+                        className={`loan-panel ${
+                            view === "subcategories"
+                                ? "loan-panel-visible"
+                                : view === "grid"
+                                ? "loan-panel-hidden-right"
+                                : "loan-panel-hidden-left"
+                        }`}
+                    >
+                        <div className="flex items-start justify-between mb-4">
+                            <div className="flex-1 text-center">
+                                <p className="text-xs font-semibold tracking-widest text-amber-500 uppercase">Loan Categories</p>
+                                <h2 className="text-2xl md:text-3xl font-semibold mt-3 mb-8">
+                                    What type of {parentItem.label.toLowerCase()} loan do you need?
+                                </h2>
+                            </div>
+                            <button
+                                onClick={() => setView("grid")}
+                                className="w-9 h-9 sm:w-10 sm:h-10 flex items-center justify-center rounded-full bg-gray-100 hover:bg-gray-200 transition-colors flex-shrink-0"
+                                aria-label="Go back"
+                            >
+                                <ArrowLeftIcon className="text-gray-600" />
+                            </button>
+                        </div>
+
+                        <div className="flex flex-wrap items-center justify-start gap-6 md:gap-10">
+                            {parentItem.subItems!.map((sub) => {
+                                const src = `/icons/${encodeURIComponent(sub.file)}`;
+                                return (
+                                    <button
+                                        key={sub.id}
+                                        onClick={() => handleSubcategoryClick(sub)}
+                                        className="focus:outline-none"
+                                    >
+                                        <div className="flex flex-col items-center justify-center gap-2 w-[140px] h-[165px] md:w-[150px] md:h-[198px] rounded-[20px] transition-all duration-200 hover:bg-amber-50">
+                                            <div className="relative w-[70px] h-[70px] md:w-[90px] md:h-[90px]">
+                                                <Image
+                                                    src={src}
+                                                    alt={sub.label}
+                                                    fill
+                                                    sizes="(max-width: 768px) 70px, 90px"
+                                                    className="object-contain"
+                                                />
+                                            </div>
+                                            <span className="text-xs md:text-sm text-center max-w-[110px] text-gray-600">
+                                                {sub.label}
+                                            </span>
+                                        </div>
+                                    </button>
+                                );
+                            })}
+                        </div>
+                    </div>
+                )}
+
                 {/* ── STEP FORM ── */}
-                {isForm && (
+                {selectedItem && (
                     <div
                         ref={formRef}
                         className={`loan-panel pt-16 ${
-                            visible === "form"
+                            view === "form"
                                 ? "loan-panel-visible"
                                 : "loan-panel-hidden-right"
                         }`}

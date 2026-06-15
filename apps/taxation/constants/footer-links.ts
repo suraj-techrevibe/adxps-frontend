@@ -63,7 +63,7 @@ const footerLinks: FooterLink[] = [
         title: "Facebook",
       },
       {
-        href: "https://www.instagram.com/adxps_services",
+        href: "https://www.instagram.com/adxps.com.au/",
         title: "Instagram",
       },
       {

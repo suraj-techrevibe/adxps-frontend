@@ -130,6 +130,20 @@ export function TaxCalculatorForm() {
             )}
           </button>
 
+          <div
+            className="flex flex-row items-center space-x-3 rounded-lg border border-border p-3 bg-muted/30 cursor-pointer"
+            onClick={() => form.setValue("medicareExempt", !medicareExemptValue, { shouldValidate: true })}
+          >
+            <Checkbox
+              checked={medicareExemptValue}
+              onCheckedChange={(checked) => form.setValue("medicareExempt", checked === true, { shouldValidate: true })}
+              onClick={(e) => e.stopPropagation()}
+            />
+            <span className="text-xs font-semibold text-foreground select-none">
+              I am an international student (visa subclass 500 or 485)
+            </span>
+          </div>
+
           {/* Submit Button */}
           <Button type="submit" size="lg" className="w-full font-semibold shadow-xs">
             Let&apos;s Find Out <ArrowRight className="ml-2 h-4 w-4" />
@@ -241,20 +255,6 @@ export function TaxCalculatorForm() {
                 />
               </div>
 
-              <div
-                className="flex flex-row items-center space-x-3 rounded-lg border border-border p-3 bg-muted/30 cursor-pointer"
-                onClick={() => form.setValue("medicareExempt", !medicareExemptValue, { shouldValidate: true })}
-              >
-                <Checkbox
-                  checked={medicareExemptValue}
-                  onCheckedChange={(checked) => form.setValue("medicareExempt", checked === true, { shouldValidate: true })}
-                  onClick={(e) => e.stopPropagation()}
-                />
-                <span className="text-xs font-semibold text-foreground select-none">
-                  I am an international student (visa subclass 500 or 485)
-                </span>
-              </div>
-
               {/* <div className="p-3 rounded-lg border border-border bg-muted/10 text-[11px] text-muted-foreground flex gap-2 items-start">
                 <HelpCircle className="h-4 w-4 shrink-0 text-muted-foreground/80 mt-0.5" />
                 <span>Medicare Levy: 2% of taxable income. Phase-in threshold: $26,000 (single). Full levy applies above $32,500.</span>
@@ -278,13 +278,13 @@ export function TaxCalculatorForm() {
           onClick={() => setShowResultsModal(false)}
         >
           <div
-            className="relative bg-white dark:bg-card rounded-2xl shadow-xl w-full max-w-lg mx-4 max-h-[90vh] overflow-y-auto"
+            className="relative bg-white dark:bg-card rounded-2xl shadow-xl w-full max-w-3xl mx-4 max-h-[90vh] overflow-y-auto"
             onClick={(e) => e.stopPropagation()}
           >
             {/* Modal header */}
-            <div className="flex items-center justify-between p-5 border-b border-border">
-              <div>
-                <p className="font-bold text-xs uppercase tracking-wider mb-0.5" style={{ color: "#F5A623" }}>
+            <div className="flex items-center justify-between px-5 py-3 border-b border-border">
+              <div className="flex items-center gap-3">
+                <p className="font-bold text-xs uppercase tracking-wider" style={{ color: "#F5A623" }}>
                   Tax Breakdown
                 </p>
                 <h3 className="text-base font-bold text-foreground">Calculated Result</h3>
@@ -302,77 +302,77 @@ export function TaxCalculatorForm() {
               </div>
             </div>
 
-            {/* Results table */}
-            <div className="flex flex-col divide-y divide-border text-sm">
-              <div className="flex justify-between items-center p-3 px-5">
-                <span className="text-muted-foreground">Gross employment income</span>
-                <span className="font-medium">{formatValue(calculationResult.grossEmploymentIncome)}</span>
-              </div>
-              <div className="flex justify-between items-center p-3 px-5 bg-muted/5">
-                <span className="text-muted-foreground">+ Business income</span>
-                <span className="font-medium">{formatValue(calculationResult.businessIncome)}</span>
-              </div>
-              <div className="flex justify-between items-center p-3 px-5">
-                <span className="text-muted-foreground">+ Other income</span>
-                <span className="font-medium">{formatValue(calculationResult.otherIncome)}</span>
-              </div>
-              <div className="flex justify-between items-center p-3 px-5 bg-muted/5">
-                <span className="text-muted-foreground">&ndash; Deductions</span>
-                <span className="font-medium">{formatValue(calculationResult.totalDeductions)}</span>
-              </div>
-
-              <div className="flex justify-between items-center p-3 px-5 bg-muted/10 font-bold border-y border-border">
-                <span className="text-foreground">Taxable income</span>
-                <span className="text-foreground">{formatValue(calculationResult.taxableIncome)}</span>
-              </div>
-
-              <div className="flex justify-between items-center p-3 px-5">
-                <span className="text-muted-foreground">Income tax (bracket)</span>
-                <span className="font-semibold text-destructive">{formatValue(calculationResult.incomeTax)}</span>
-              </div>
-              <div className="flex justify-between items-center p-3 px-5 bg-muted/5">
-                <span className="text-muted-foreground">Low Income Tax Offset (LITO)</span>
-                <span className="font-semibold text-emerald-600">
-                  {calculationResult.lito > 0 ? `-${formatValue(calculationResult.lito)}` : "$0"}
-                </span>
-              </div>
-              <div className="flex justify-between items-center p-3 px-5">
-                <span className="text-muted-foreground">LMITO / other offsets</span>
-                <span className="font-semibold text-emerald-600">
-                  {calculationResult.otherOffsets > 0 ? `-${formatValue(calculationResult.otherOffsets)}` : "$0"}
-                </span>
-              </div>
-              <div className="flex justify-between items-center p-3 px-5 bg-muted/5">
-                <span className="text-muted-foreground">Medicare Levy</span>
-                <span className="font-semibold text-destructive">{formatValue(calculationResult.medicareLevy)}</span>
+            {/* Results table - 2 columns */}
+            <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-border text-sm">
+              <div className="flex flex-col divide-y divide-border">
+                <div className="flex justify-between items-center p-3 px-5">
+                  <span className="text-muted-foreground">Gross employment income</span>
+                  <span className="font-medium">{formatValue(calculationResult.grossEmploymentIncome)}</span>
+                </div>
+                <div className="flex justify-between items-center p-3 px-5 bg-muted/5">
+                  <span className="text-muted-foreground">+ Business income</span>
+                  <span className="font-medium">{formatValue(calculationResult.businessIncome)}</span>
+                </div>
+                <div className="flex justify-between items-center p-3 px-5">
+                  <span className="text-muted-foreground">+ Other income</span>
+                  <span className="font-medium">{formatValue(calculationResult.otherIncome)}</span>
+                </div>
+                <div className="flex justify-between items-center p-3 px-5 bg-muted/5">
+                  <span className="text-muted-foreground">&ndash; Deductions</span>
+                  <span className="font-medium">{formatValue(calculationResult.totalDeductions)}</span>
+                </div>
+                <div className="flex justify-between items-center p-3 px-5 bg-muted/10 font-bold border-y border-border">
+                  <span className="text-foreground">Taxable income</span>
+                  <span className="text-foreground">{formatValue(calculationResult.taxableIncome)}</span>
+                </div>
               </div>
 
-              <div className="flex justify-between items-center p-3 px-5 bg-muted/10 font-bold border-y border-border">
-                <span className="text-foreground">Total tax liability</span>
-                <span className="text-foreground">{formatValue(calculationResult.totalTaxLiability)}</span>
-              </div>
-
-              <div className="flex justify-between items-center p-3 px-5">
-                <span className="text-muted-foreground">&ndash; PAYG tax withheld</span>
-                <span className="font-semibold text-emerald-600">{formatValue(calculationResult.totalTaxWithheld)}</span>
-              </div>
-
-              {calculationResult.balance >= 0 ? (
-                <div className="flex justify-between items-center p-4 px-5 bg-emerald-500/10 font-bold text-base border-t border-border">
-                  <span className="text-emerald-800 dark:text-emerald-400">Estimated refund</span>
-                  <span className="text-emerald-800 dark:text-emerald-400 flex items-center gap-1.5">
-                    <CheckCircle2 className="h-5 w-5 shrink-0" />
-                    {formatValue(calculationResult.balance)} refund
+              <div className="flex flex-col divide-y divide-border">
+                <div className="flex justify-between items-center p-3 px-5">
+                  <span className="text-muted-foreground">Income tax (bracket)</span>
+                  <span className="font-semibold text-destructive">{formatValue(calculationResult.incomeTax)}</span>
+                </div>
+                <div className="flex justify-between items-center p-3 px-5 bg-muted/5">
+                  <span className="text-muted-foreground">Low Income Tax Offset (LITO)</span>
+                  <span className="font-semibold text-emerald-600">
+                    {calculationResult.lito > 0 ? `-${formatValue(calculationResult.lito)}` : "$0"}
                   </span>
                 </div>
-              ) : (
-                <div className="flex justify-between items-center p-4 px-5 bg-destructive/10 font-bold text-base border-t border-border">
-                  <span className="text-destructive">Amount owed to ATO</span>
-                  <span className="text-destructive">
-                    {formatValue(Math.abs(calculationResult.balance))} owed
+                <div className="flex justify-between items-center p-3 px-5">
+                  <span className="text-muted-foreground">LMITO / other offsets</span>
+                  <span className="font-semibold text-emerald-600">
+                    {calculationResult.otherOffsets > 0 ? `-${formatValue(calculationResult.otherOffsets)}` : "$0"}
                   </span>
                 </div>
-              )}
+                <div className="flex justify-between items-center p-3 px-5 bg-muted/5">
+                  <span className="text-muted-foreground">Medicare Levy</span>
+                  <span className="font-semibold text-destructive">{formatValue(calculationResult.medicareLevy)}</span>
+                </div>
+                <div className="flex justify-between items-center p-3 px-5 bg-muted/10 font-bold border-y border-border">
+                  <span className="text-foreground">Total tax liability</span>
+                  <span className="text-foreground">{formatValue(calculationResult.totalTaxLiability)}</span>
+                </div>
+                <div className="flex justify-between items-center p-3 px-5">
+                  <span className="text-muted-foreground">&ndash; PAYG tax withheld</span>
+                  <span className="font-semibold text-emerald-600">{formatValue(calculationResult.totalTaxWithheld)}</span>
+                </div>
+                {calculationResult.balance >= 0 ? (
+                  <div className="flex justify-between items-center p-3 px-5 bg-emerald-500/10 font-bold text-base border-t border-border">
+                    <span className="text-emerald-800 dark:text-emerald-400">Estimated refund</span>
+                    <span className="text-emerald-800 dark:text-emerald-400 flex items-center gap-1.5">
+                      <CheckCircle2 className="h-5 w-5 shrink-0" />
+                      {formatValue(calculationResult.balance)} refund
+                    </span>
+                  </div>
+                ) : (
+                  <div className="flex justify-between items-center p-3 px-5 bg-destructive/10 font-bold text-base border-t border-border">
+                    <span className="text-destructive">Amount owed to ATO</span>
+                    <span className="text-destructive">
+                      {formatValue(Math.abs(calculationResult.balance))} owed
+                    </span>
+                  </div>
+                )}
+              </div>
             </div>
 
             {/* Action card */}

@@ -36,7 +36,7 @@ export default function LoginPage() {
           <Link
             prefetch={false}
             href="/signup"
-            className="hover:underline underline-offset-4"
+            className="font-semibold text-primary hover:underline underline-offset-4"
           >
             Sign up
           </Link>

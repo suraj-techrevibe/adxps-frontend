@@ -60,7 +60,6 @@ export function TaxCalculatorForm() {
 
   const advancedValues = form.watch(["businessIncome", "otherIncome", "totalDeduction", "otherOffsets", "medicareExempt"]);
   const hasAdvancedValues = advancedValues.some((v) => v !== "" && v !== false && v !== "0");
-  const medicareExemptValue = form.watch("medicareExempt");
 
   return (
     <div className="flex flex-col gap-4 w-full max-w-2xl mx-auto">
@@ -130,19 +129,25 @@ export function TaxCalculatorForm() {
             )}
           </button>
 
-          <div
-            className="flex flex-row items-center space-x-3 rounded-lg border border-border p-3 bg-muted/30 cursor-pointer"
-            onClick={() => form.setValue("medicareExempt", !medicareExemptValue, { shouldValidate: true })}
-          >
-            <Checkbox
-              checked={medicareExemptValue}
-              onCheckedChange={(checked) => form.setValue("medicareExempt", checked === true, { shouldValidate: true })}
-              onClick={(e) => e.stopPropagation()}
-            />
-            <span className="text-xs font-semibold text-foreground select-none">
-              I am an international student (visa subclass 500 or 485)
-            </span>
-          </div>
+          <FormField
+            control={form.control}
+            name="medicareExempt"
+            render={({ field }) => (
+              <FormItem>
+                <label className="flex flex-row items-center space-x-3 rounded-lg border border-border p-3 bg-muted/30 cursor-pointer">
+                  <FormControl>
+                    <Checkbox
+                      checked={field.value}
+                      onCheckedChange={field.onChange}
+                    />
+                  </FormControl>
+                  <span className="text-xs font-semibold text-foreground select-none">
+                    I am an international student (visa subclass 500 or 485)
+                  </span>
+                </label>
+              </FormItem>
+            )}
+          />
 
           {/* Submit Button */}
           <Button type="submit" size="lg" className="w-full font-semibold shadow-xs">

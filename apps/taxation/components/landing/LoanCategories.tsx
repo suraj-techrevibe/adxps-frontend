@@ -175,7 +175,7 @@ export default function LoanCategories() {
                 >
                     <p className="text-xs font-semibold tracking-widest text-amber-500 uppercase text-center">Loan Categories</p>
                     <h2 className="text-2xl md:text-3xl font-semibold text-center mt-3 mb-8">What type of loan do you need?</h2>
-                    <div className="flex flex-wrap items-center justify-start gap-6 md:gap-10">
+                    <div className="grid grid-cols-3 gap-3 md:flex md:flex-wrap md:gap-10">
                         {ITEMS.map((item) => {
                             const src = `/icons/${encodeURIComponent(item.file)}`;
                             return (
@@ -184,17 +184,17 @@ export default function LoanCategories() {
                                     onClick={() => handleItemClick(item)}
                                     className="focus:outline-none"
                                 >
-                                    <div className="flex flex-col items-center justify-center gap-2 w-[140px] h-[165px] md:w-[150px] md:h-[198px] rounded-[20px] transition-all duration-200 hover:bg-amber-50">
-                                        <div className="relative w-[70px] h-[70px] md:w-[90px] md:h-[90px]">
+                                    <div className="flex flex-col items-center justify-center gap-2 w-full h-[120px] md:w-[150px] md:h-[198px] rounded-[20px] transition-all duration-200 hover:bg-amber-50">
+                                        <div className="relative w-[52px] h-[52px] md:w-[90px] md:h-[90px]">
                                             <Image
                                                 src={src}
                                                 alt={item.label}
                                                 fill
-                                                sizes="(max-width: 768px) 70px, 90px"
+                                                sizes="(max-width: 768px) 52px, 90px"
                                                 className="object-contain"
                                             />
                                         </div>
-                                        <span className="text-xs md:text-sm text-center max-w-[110px] text-gray-600">
+                                        <span className="text-[10px] md:text-sm text-center max-w-[90px] text-gray-600 leading-tight">
                                             {item.label}
                                         </span>
                                     </div>
@@ -231,7 +231,7 @@ export default function LoanCategories() {
                             </button>
                         </div>
 
-                        <div className="flex flex-wrap items-center justify-start gap-6 md:gap-10">
+                        <div className="grid grid-cols-3 gap-3 md:flex md:flex-wrap md:gap-10">
                             {parentItem.subItems!.map((sub) => {
                                 const src = `/icons/${encodeURIComponent(sub.file)}`;
                                 return (
@@ -240,17 +240,17 @@ export default function LoanCategories() {
                                         onClick={() => handleSubcategoryClick(sub)}
                                         className="focus:outline-none"
                                     >
-                                        <div className="flex flex-col items-center justify-center gap-2 w-[140px] h-[165px] md:w-[150px] md:h-[198px] rounded-[20px] transition-all duration-200 hover:bg-amber-50">
-                                            <div className="relative w-[70px] h-[70px] md:w-[90px] md:h-[90px]">
+                                        <div className="flex flex-col items-center justify-center gap-2 w-full h-[120px] md:w-[150px] md:h-[198px] rounded-[20px] transition-all duration-200 hover:bg-amber-50">
+                                            <div className="relative w-[52px] h-[52px] md:w-[90px] md:h-[90px]">
                                                 <Image
                                                     src={src}
                                                     alt={sub.label}
                                                     fill
-                                                    sizes="(max-width: 768px) 70px, 90px"
+                                                    sizes="(max-width: 768px) 52px, 90px"
                                                     className="object-contain"
                                                 />
                                             </div>
-                                            <span className="text-xs md:text-sm text-center max-w-[110px] text-gray-600">
+                                            <span className="text-[10px] md:text-sm text-center max-w-[90px] text-gray-600 leading-tight">
                                                 {sub.label}
                                             </span>
                                         </div>

@@ -10,10 +10,10 @@ export function HeroSection() {
       id="home"
       className="relative px-4 sm:px-6 w-full max-w-[80rem] mx-auto flex items-center overflow-x-hidden"
     >
-      <div className="w-full flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-6 xl:gap-16 py-12 lg:py-16 xl:py-24">
+      <div className="w-full flex flex-col md:flex-row items-center justify-between gap-8 md:gap-8 xl:gap-16 py-12 md:py-14 lg:py-16 xl:py-24">
 
         {/* ── LEFT: Copy ── */}
-        <div className="flex flex-col items-start gap-6 lg:gap-8 xl:gap-10 flex-1 min-w-0">
+        <div className="flex flex-col items-start gap-5 md:gap-6 xl:gap-10 flex-1 min-w-0">
 
           {/* Fiscal year badge row */}
           <div className="flex items-center gap-2 flex-wrap">
@@ -32,7 +32,7 @@ export function HeroSection() {
           </div>
 
           {/* Heading */}
-          <h1 className="text-3xl sm:text-4xl lg:text-4xl xl:text-6xl font-semibold leading-[1.1] tracking-tight">
+          <h1 className="text-3xl md:text-3xl lg:text-4xl xl:text-6xl font-semibold leading-[1.1] tracking-tight">
             <span className="text-[#2E2060]">
               Maximize{" "}
               <span className="underline underline-offset-4 decoration-[#2E2060]">
@@ -71,7 +71,7 @@ export function HeroSection() {
           Outer div: full-width on mobile/tablet, auto on lg+.
           Does NOT use `relative` — positioning anchor lives on the inner wrapper.
         */}
-        <div className="w-full lg:w-auto flex justify-center lg:justify-end shrink-0 lg:pl-4 xl:pl-20">
+        <div className="w-full md:w-auto flex justify-center md:justify-end shrink-0 md:pl-2 lg:pl-4 xl:pl-20">
 
           {/*
             Inner wrapper: sized to the image so all absolute children
@@ -88,15 +88,16 @@ export function HeroSection() {
               height={490}
               className="rounded-2xl object-cover object-top shadow-xl block
                          w-[260px] h-[300px]
-                         sm:w-[320px] sm:h-[380px]
+                         md:w-[240px] md:h-[300px]
                          lg:w-[280px] lg:h-[360px]
                          xl:w-[390px] xl:h-[420px]"
             />
 
             {/* Floating refund card — Gen Z style */}
             <div
-              className="hidden lg:block absolute z-20
-                         bottom-3 left-3 w-40
+              className="block absolute z-20
+                         bottom-10 -left-16 w-36
+                         md:bottom-10 md:-left-11 md:w-36
                          lg:bottom-[12%] lg:-left-[30%] lg:w-44
                          xl:bottom-[14%] xl:-left-[32%] xl:w-52"
             >
@@ -128,70 +129,65 @@ export function HeroSection() {
               <div className="relative rounded-[18px] p-[2.5px]" style={{ isolation: "isolate" }}>
                 <div className="hero-card-border absolute inset-0 rounded-[18px]" />
 
-              <div
-                className="relative rounded-2xl overflow-hidden p-3.5 lg:p-4 xl:p-5"
-                style={{
-                  background: "linear-gradient(145deg, #0a0820 0%, #17144a 30%, #2A2662 65%, #1e1b55 100%)",
-                  boxShadow: "0 8px 40px rgba(10,8,40,0.7), 0 0 24px rgba(245,166,35,0.08)",
-                }}
-              >
-                {/* Diagonal shine sweep */}
                 <div
-                  className="absolute inset-0 pointer-events-none"
+                  className="relative rounded-2xl overflow-hidden p-3.5 lg:p-4 xl:p-5"
                   style={{
-                    background: "linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.055) 45%, rgba(255,255,255,0.02) 55%, transparent 75%)",
-                    borderRadius: "inherit",
+                    background: "linear-gradient(145deg, #0a0820 0%, #17144a 30%, #2A2662 65%, #1e1b55 100%)",
+                    boxShadow: "0 8px 40px rgba(10,8,40,0.7), 0 0 24px rgba(245,166,35,0.08)",
                   }}
-                />
-                {/* Top-edge highlight */}
-                <div
-                  className="absolute top-0 left-0 right-0 h-px pointer-events-none"
-                  style={{ background: "linear-gradient(90deg, transparent, rgba(245,166,35,0.4) 40%, rgba(255,255,255,0.25) 60%, transparent)" }}
-                />
-                {/* Amber glow blob top-right */}
-                <div
-                  className="absolute -top-4 -right-4 w-20 h-20 rounded-full pointer-events-none"
-                  style={{ background: "radial-gradient(circle, rgba(245,166,35,0.28) 0%, transparent 70%)", filter: "blur(10px)" }}
-                />
-                {/* Purple glow blob bottom-left */}
-                <div
-                  className="absolute -bottom-5 -left-5 w-16 h-16 rounded-full pointer-events-none"
-                  style={{ background: "radial-gradient(circle, rgba(94,23,235,0.25) 0%, transparent 70%)", filter: "blur(12px)" }}
-                />
-
-                {/* Big stat */}
-                <p
-                  className="leading-none font-black text-white mb-1"
-                  style={{ fontSize: "clamp(26px, 4vw, 36px)", letterSpacing: "-0.04em" }}
                 >
-                  $350<span style={{ color: "#F5A623" }}>+</span>
-                </p>
-                <p className="text-[9px] lg:text-[10px] mb-4" style={{ color: "rgba(255,255,255,0.4)" }}>
-                  avg. student refund
-                </p>
+                  {/* Diagonal shine sweep */}
+                  <div
+                    className="absolute inset-0 pointer-events-none"
+                    style={{
+                      background: "linear-gradient(115deg, transparent 25%, rgba(255,255,255,0.055) 45%, rgba(255,255,255,0.02) 55%, transparent 75%)",
+                      borderRadius: "inherit",
+                    }}
+                  />
+                  {/* Top-edge highlight */}
+                  <div
+                    className="absolute top-0 left-0 right-0 h-px pointer-events-none"
+                    style={{ background: "linear-gradient(90deg, transparent, rgba(245,166,35,0.4) 40%, rgba(255,255,255,0.25) 60%, transparent)" }}
+                  />
+                  {/* Amber glow blob top-right */}
+                  <div
+                    className="absolute -top-4 -right-4 w-20 h-20 rounded-full pointer-events-none"
+                    style={{ background: "radial-gradient(circle, rgba(245,166,35,0.28) 0%, transparent 70%)", filter: "blur(10px)" }}
+                  />
+                  {/* Purple glow blob bottom-left */}
+                  <div
+                    className="absolute -bottom-5 -left-5 w-16 h-16 rounded-full pointer-events-none"
+                    style={{ background: "radial-gradient(circle, rgba(94,23,235,0.25) 0%, transparent 70%)", filter: "blur(12px)" }}
+                  />
 
-                {/* Divider */}
-                <div className="mb-3.5" style={{ height: 1, background: "linear-gradient(90deg, rgba(255,255,255,0.1), transparent)" }} />
+                  {/* Headline */}
+                  <p className="font-black text-white leading-tight mb-0.5" style={{ fontSize: "clamp(13px, 1.8vw, 17px)", letterSpacing: "-0.02em" }}>
+                    Cut Your Tax.
+                  </p>
+                  <p className="font-black leading-tight mb-3" style={{ fontSize: "clamp(13px, 1.8vw, 17px)", letterSpacing: "-0.02em", color: "#F5A623" }}>
+                    Boost Your Cash.
+                  </p>
 
-                {/* Two clean metrics */}
-                <div className="flex items-start gap-3 mb-3.5">
-                  <div>
-                    <p className="text-white font-bold text-xs leading-none mb-0.5">2 days</p>
-                    <p className="text-[8px] lg:text-[9px]" style={{ color: "rgba(255,255,255,0.38)" }}>avg. turnaround</p>
-                  </div>
-                  <div className="self-stretch w-px" style={{ background: "rgba(255,255,255,0.08)" }} />
-                  <div>
-                    <p className="text-white font-bold text-xs leading-none mb-0.5">2,400+</p>
-                    <p className="text-[8px] lg:text-[9px]" style={{ color: "rgba(255,255,255,0.38)" }}>returns filed</p>
-                  </div>
+                  {/* Divider */}
+                  <div className="mb-3" style={{ height: 1, background: "linear-gradient(90deg, rgba(255,255,255,0.12), transparent)" }} />
+
+                  {/* Price line */}
+                  <p className="text-white font-medium mb-0.5" style={{ fontSize: "clamp(9px, 1.1vw, 11px)" }}>
+                    TFN/ABN returns from just{" "}
+                    <span className="font-black" style={{ color: "#F5A623", fontSize: "clamp(13px, 1.8vw, 15px)" }}>$50</span>
+                  </p>
+
+                  {/* Audience */}
+                  <p className="mb-3" style={{ fontSize: "clamp(7px, 0.9vw, 9px)", color: "rgba(255,255,255,0.45)" }}>
+                    For student &amp; TR visa holders
+                  </p>
+
+                  {/* T&C + brand */}
+                  <p style={{ fontSize: "clamp(7px, 0.8vw, 8px)", color: "rgba(255,255,255,0.22)" }}>
+                    T&amp;C applies &middot; powered by{" "}
+                    <span className="font-semibold" style={{ color: "#F5A623", opacity: 0.7 }}>AD TAX</span>
+                  </p>
                 </div>
-
-                {/* Brand line */}
-                <p className="text-[8px] lg:text-[9px]" style={{ color: "rgba(255,255,255,0.25)" }}>
-                  powered by{" "}
-                  <span className="font-semibold" style={{ color: "#F5A623", opacity: 0.85 }}>AD TAX</span>
-                </p>
-              </div>
               </div>
             </div>
 

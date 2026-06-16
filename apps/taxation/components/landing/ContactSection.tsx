@@ -43,65 +43,65 @@ function ContactForm() {
         {
             id: "address",
             label: "Level 6/315–321 Pitt St, Sydney NSW 2000",
-            icon: <MapPin className="w-9 h-9" />,
+            icon: <MapPin className="w-5 h-5 md:w-7 md:h-7" />,
             href: "https://www.google.com/maps/search/?api=1&query=Level+6+315-321+Pitt+St+Sydney+NSW+2000",
         },
         {
             id: "phone",
             label: "(02) 9059 8258",
-            icon: <Phone className="w-9 h-9" />,
+            icon: <Phone className="w-5 h-5 md:w-7 md:h-7" />,
             href: "tel:+61290598258",
         },
         {
             id: "email",
             label: "tax@adxps.com.au",
-            icon: <Mail className="w-9 h-9" />,
+            icon: <Mail className="w-5 h-5 md:w-7 md:h-7" />,
             href: "mailto:tax@adxps.com.au",
         },
     ];
 
     return (
         <section>
-            {/* Hero banner — extra bottom padding makes room for the floating cards */}
+            {/* Hero banner */}
             <div
-                className="relative w-full flex flex-col items-center justify-center pt-24 pb-20 px-6 text-center"
+                className="w-full flex flex-col items-center justify-center pt-16 sm:pt-24 pb-10 px-6 text-center"
                 style={{ backgroundImage: "url('/images/contactBg.png')", backgroundSize: "cover", backgroundPosition: "center" }}
             >
-                <p className="text-4xl md:text-5xl text-[#2A2662] font-semibold mb-5">Contact Us</p>
-                <p className="text-[#2A2662] max-w-2xl text-base md:text-lg leading-relaxed">
+                <p className="text-3xl sm:text-4xl md:text-5xl text-[#2A2662] font-semibold mb-3 sm:mb-5">Contact Us</p>
+                <p className="text-[#2A2662] max-w-2xl text-sm md:text-lg leading-relaxed">
                     We&apos;re here to help you every step of the way. Whether you have questions, need assistance with our
                     services, or want personalized guidance — feel free to get in touch with our team anytime.
                 </p>
-
-                {/* Contact info cards — absolutely positioned to straddle hero / content boundary */}
-                <div className="absolute bottom-0 translate-y-1/2 w-full max-w-5xl px-6 flex flex-col md:flex-row items-stretch justify-center gap-[10px]">
-                    {CONTACT_CARDS.map((card) => (
-                        <a
-                            key={card.id}
-                            href={card.href}
-                            target={card.href && card.href.startsWith("http") ? "_blank" : undefined}
-                            rel={card.href && card.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                            className="flex items-center justify-center gap-[10px] bg-[#F5ECD8] border border-[#E8D9C0] w-full md:w-[310px] h-[90px] rounded-[17px] hover:opacity-95 shadow-sm"
-                            aria-label={card.label}
-                        >
-                            <div className="flex items-center justify-center text-[#2A2662] p-3 rounded-md">
-                                {card.icon}
-                            </div>
-                            <div className="text-lg font-medium text-[#2E2060]">
-                                {card.label}
-                            </div>
-                        </a>
-                    ))}
-                </div>
             </div>
 
-            <div className="pt-20 pb-12 lg:pb-20">
+            {/* Contact info cards — in normal flow, negative margin overlaps hero bottom */}
+            <div className="relative z-10 w-full max-w-5xl mx-auto px-4 sm:px-6 -mt-5 flex flex-col md:flex-row items-stretch justify-center gap-2 md:gap-3">
+                {CONTACT_CARDS.map((card) => (
+                    <a
+                        key={card.id}
+                        href={card.href}
+                        target={card.href && card.href.startsWith("http") ? "_blank" : undefined}
+                        rel={card.href && card.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                        className="flex items-center gap-3 bg-[#F5ECD8] border border-[#E8D9C0] w-full md:flex-1 px-4 py-3.5 md:h-[80px] rounded-[17px] hover:opacity-95 shadow-sm"
+                        aria-label={card.label}
+                    >
+                        <div className="flex items-center justify-center text-[#2A2662] shrink-0">
+                            {card.icon}
+                        </div>
+                        <div className="text-sm font-medium text-[#2E2060] leading-snug">
+                            {card.label}
+                        </div>
+                    </a>
+                ))}
+            </div>
+
+            <div className="pt-8 pb-12 lg:pb-20">
             <div className="max-w-7xl mx-auto px-6">
 
                 {/* Form + right info */}
-                <div className="grid grid-cols-1 md:grid-cols-2 bg-[#F7E6CB] justify-center content-center p-6  gap-8">
-                    <form onSubmit={handleSubmit} className=" p-6 ">
-                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                <div className="grid grid-cols-1 lg:grid-cols-2 bg-[#F7E6CB] justify-center content-center p-4 sm:p-6 gap-6 lg:gap-8 rounded-xl">
+                    <form onSubmit={handleSubmit} className="p-2 sm:p-4">
+                        <div className="grid grid-cols-2 gap-4 mb-4">
                             <fieldset className="relative border border-[#C8B89A] rounded-[10px] focus-within:border-[#2A2662] transition-colors bg-whi">
                                 <legend className="text-xs text-[#9B8C7A] px-2 ml-2">First Name</legend>
                                 <input name="firstName" id="firstName" value={form.firstName} onChange={onChange} placeholder="Enter your first name" className="w-full px-4 pb-2 text-sm text-black outline-none bg-transparent" />

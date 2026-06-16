@@ -11,7 +11,7 @@ type FooterLink = {
 
 const footerLinks: FooterLink[] = [
   {
-    title: "Link",
+    title: "Quick Links",
     target: "_self",
     items: [
       {

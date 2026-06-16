@@ -12,14 +12,16 @@ import ServicesSection from "@/components/landing/ServicesSection";
 
 export default function LandingPage() {
   return (
-    <main>
-      <div style={{
-        background: "linear-gradient(180deg, rgba(255, 160, 0, 0.4) 0%, rgba(255, 255, 255, 0.4) 100%)",
-      }}>
+    <main className="w-full overflow-x-hidden">
+      <div
+        className="overflow-hidden"
+        style={{
+          background: "linear-gradient(180deg, rgba(255, 160, 0, 0.4) 0%, rgba(255, 255, 255, 0.4) 100%)",
+        }}
+      >
         <HeroSection />
       </div>
-      <div className="w-full max-w-[80rem] mx-auto">
-
+      <div className="w-full max-w-[80rem] mx-auto overflow-x-hidden">
         {/* <WhySection /> */}
         <CalculatorSection />
         {/* <MortgageBrokerSection /> */}

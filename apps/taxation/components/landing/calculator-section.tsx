@@ -16,7 +16,7 @@ const InfoCardContent = () => (
     </p>
     <p className="text-center text-sm" style={{ color: "#424141" }}>
       This calculator provides an estimate of your tax return for the financial year
-      2024–2025. Updated annually in line with the ATO&apos;s PAYG schedules.
+      2025–2026. Updated annually in line with the ATO&apos;s PAYG schedules.
     </p>
   </>
 );
@@ -138,7 +138,7 @@ export function CalculatorSection() {
             </p>
             <p className="text-center text-sm leading-relaxed" style={{ color: "#424141" }}>
               This calculator provides an estimate of your tax return for the financial year
-              2024–2025. Updated annually in line with the ATO&apos;s PAYG schedules.
+              2025–2026. Updated annually in line with the ATO&apos;s PAYG schedules.
             </p>
           </div>
         </div>

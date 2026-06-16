@@ -143,12 +143,12 @@ export default function ServicesSection() {
                 </div>
             </div>
 
-            {/* ── Mobile stacked layout (< lg) ── */}
-            <div className="lg:hidden px-6 py-12 flex flex-col gap-6">
-                <div className="text-center flex flex-col gap-2 mb-4">
+            {/* ── Mobile / Tablet layout (< lg) ── */}
+            <div className="lg:hidden px-4 sm:px-6 py-10 flex flex-col gap-6">
+                <div className="text-center flex flex-col gap-2 mb-2">
                     <p className="text-xs font-semibold tracking-widest text-[#F7941E] uppercase">About Us</p>
-                    <h2 className="text-2xl font-semibold text-[#2A2662]">Simplify Your Tax Obligations</h2>
-                    <p className="text-sm text-[#737373] leading-relaxed">
+                    <h2 className="text-2xl sm:text-3xl font-semibold text-[#2A2662]">Simplify Your Tax Obligations</h2>
+                    <p className="text-sm text-[#737373] leading-relaxed max-w-md mx-auto">
                         Accurate tax filing, expert advice, and maximum refunds — all with a team you can trust.
                     </p>
                 </div>
@@ -156,15 +156,28 @@ export default function ServicesSection() {
                 {CARDS.map((card) => (
                     <div
                         key={card.title}
-                        className="rounded-[24px] px-6 py-5 flex flex-col gap-2"
+                        className="rounded-[20px] overflow-hidden flex flex-row items-stretch"
                         style={{ background: card.bg }}
                     >
-                        <p className="font-semibold text-base text-center" style={{ color: card.titleColor }}>
-                            {card.title}
-                        </p>
-                        <p className="text-sm text-center leading-relaxed" style={{ color: card.textColor }}>
-                            {card.text}
-                        </p>
+                        {/* Image */}
+                        <div className="w-[90px] shrink-0 relative">
+                            <Image
+                                src={card.image}
+                                alt={card.title}
+                                fill
+                                className="object-cover"
+                                sizes="90px"
+                            />
+                        </div>
+                        {/* Text */}
+                        <div className="px-4 py-3 flex flex-col gap-1 justify-center">
+                            <p className="font-semibold text-sm" style={{ color: card.titleColor }}>
+                                {card.title}
+                            </p>
+                            <p className="text-xs leading-relaxed" style={{ color: card.textColor }}>
+                                {card.text}
+                            </p>
+                        </div>
                     </div>
                 ))}
             </div>

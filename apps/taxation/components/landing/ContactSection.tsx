@@ -4,6 +4,7 @@ import React, { Suspense, useState } from "react";
 import Link from "next/link";
 import { MapPin, Phone, Mail } from "lucide-react";
 import { useSearchParams } from "next/navigation";
+import { useCreateContactSubmissionMutation } from "@/store/api/taxation-api";
 
 function ContactForm() {
     const searchParams = useSearchParams();
@@ -18,6 +19,8 @@ function ContactForm() {
         message: "",
     });
     const [sending, setSending] = useState(false);
+    const [submitted, setSubmitted] = useState(false);
+    const [createContactSubmission] = useCreateContactSubmissionMutation();
 
     function onChange(e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) {
         const { name, value } = e.target;
@@ -28,12 +31,19 @@ function ContactForm() {
         e.preventDefault();
         setSending(true);
         try {
-            // Placeholder: simulate submission
-            await new Promise((r) => setTimeout(r, 800));
-            // eslint-disable-next-line no-console
-            console.log("Contact form submitted", form);
-            alert("Thanks — we will get back to you shortly.");
+            await createContactSubmission({
+                module: "TAXATION",
+                firstName: form.firstName.trim(),
+                lastName: form.lastName.trim(),
+                email: form.email.trim(),
+                phone: form.phone.trim(),
+                purpose: form.inquiry || "general",
+                notes: form.message.trim(),
+            }).unwrap();
+            setSubmitted(true);
             setForm({ firstName: "", lastName: "", phone: "", email: "", inquiry: "", message: "" });
+        } catch {
+            // silently fail
         } finally {
             setSending(false);
         }
@@ -146,9 +156,16 @@ function ContactForm() {
                         </div>
 
                         <div className="flex items-center justify-center">
-                            <button type="submit" disabled={sending} className="bg-[#F5A623] text-white px-16 py-3 rounded-md font-semibold hover:opacity-95">
-                                {sending ? "Submitting..." : "Submit"}
-                            </button>
+                            {submitted ? (
+                                <div className="text-center">
+                                    <p className="text-green-700 font-semibold">Thank you! We&apos;ll get back to you shortly.</p>
+                                    <button type="button" onClick={() => setSubmitted(false)} className="text-sm text-[#F5A623] hover:underline mt-2 font-semibold">Submit another</button>
+                                </div>
+                            ) : (
+                                <button type="submit" disabled={sending} className="bg-[#F5A623] text-white px-16 py-3 rounded-md font-semibold hover:opacity-95">
+                                    {sending ? "Submitting..." : "Submit"}
+                                </button>
+                            )}
                         </div>
                     </form>
 

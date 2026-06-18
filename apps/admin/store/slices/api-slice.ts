@@ -94,7 +94,8 @@ export const apiSlice = createApi({
     "EventGalleryImages",
     "Roles",
     "OrganizerRequests",
-    "LoanInquiries"
+    "LoanInquiries",
+    "ContactSubmissions"
   ],
   endpoints: () => ({}),
 });

@@ -289,6 +289,12 @@ const navLinks: NavLink[] = [
         icon: Users2Icon,
         roles: [UserRoleEnum.SUPER_ADMIN],
       },
+      {
+        title: "Contact Submissions",
+        url: "/contact-submissions",
+        icon: MessageSquareQuoteIcon,
+        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+      },
     ],
   },
 ];

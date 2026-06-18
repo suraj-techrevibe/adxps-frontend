@@ -4,7 +4,11 @@ import {
 } from "@workspace/types/shared";
 import { apiSlice } from "@/store/slices/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
-import { TaxExpertBooking, TaxFiling } from "@workspace/types/taxation";
+import {
+  TaxExpertBooking,
+  TaxFiling,
+  LoanInquiry,
+} from "@workspace/types/taxation";
 
 const taxationApi = apiSlice.injectEndpoints({ overrideExisting: true,
   endpoints: (builder) => ({
@@ -134,6 +138,50 @@ const taxationApi = apiSlice.injectEndpoints({ overrideExisting: true,
         { type: "TaxExpertBookings", id: "PARTIAL-LIST" },
       ],
     }),
+
+    getLoanInquiries: builder.query<
+      PaginatedResponse<LoanInquiry>,
+      string | void
+    >({
+      query: (payload) => ({
+        url: payload
+          ? `/taxation/loan-inquiries?${payload}`
+          : `/taxation/loan-inquiries`,
+      }),
+      providesTags: (response) =>
+        response
+          ? [
+              ...response.results.map(({ id }) => ({
+                type: "LoanInquiries" as const,
+                id,
+              })),
+              { type: "LoanInquiries", id: "PARTIAL-LIST" },
+            ]
+          : [{ type: "LoanInquiries", id: "PARTIAL-LIST" }],
+    }),
+
+    getLoanInquiryById: builder.query<LoanInquiry, string>({
+      query: (id) => `/taxation/loan-inquiries/${id}`,
+      providesTags: (response) => [
+        { type: "LoanInquiries", id: response?.id },
+        { type: "LoanInquiries", id: "PARTIAL-LIST" },
+      ],
+    }),
+
+    updateLoanInquiryWorkflow: builder.mutation<
+      LoanInquiry,
+      BookingWorkflowUpdatePayload
+    >({
+      query: (payload) => ({
+        url: `/taxation/loan-inquiries/${payload.id}/workflow`,
+        method: "PATCH",
+        body: payload.body,
+      }),
+      invalidatesTags: (response) => [
+        { type: "LoanInquiries", id: response?.id },
+        { type: "LoanInquiries", id: "PARTIAL-LIST" },
+      ],
+    }),
   }),
 });
 
@@ -150,4 +198,9 @@ export const {
   useLazyGetTaxExpertBookingByIdQuery,
   useUpdateTaxExpertBookingWorkflowMutation,
   useUpdateTaxExpertBookingPaymentMutation,
+  useGetLoanInquiriesQuery,
+  useLazyGetLoanInquiriesQuery,
+  useGetLoanInquiryByIdQuery,
+  useLazyGetLoanInquiryByIdQuery,
+  useUpdateLoanInquiryWorkflowMutation,
 } = taxationApi;

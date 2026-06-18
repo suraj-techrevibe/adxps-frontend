@@ -3,6 +3,8 @@ import {
   TaxExpertBookingCreatePayload,
   TaxFiling,
   TaxFilingCreatePayload,
+  LoanInquiry,
+  LoanInquiryCreatePayload,
 } from "@workspace/types/taxation";
 import { apiSlice } from "@/store/slices/api-slice";
 
@@ -26,8 +28,22 @@ const taxationApi = apiSlice.injectEndpoints({
         body,
       }),
     }),
+
+    createLoanInquiry: builder.mutation<
+      LoanInquiry,
+      LoanInquiryCreatePayload
+    >({
+      query: (body) => ({
+        url: "/taxation/loan-inquiries",
+        method: "POST",
+        body,
+      }),
+    }),
   }),
 });
 
-export const { useCreateTaxFilingMutation, useCreateTaxExpertBookingMutation } =
-  taxationApi;
+export const {
+  useCreateTaxFilingMutation,
+  useCreateTaxExpertBookingMutation,
+  useCreateLoanInquiryMutation,
+} = taxationApi;

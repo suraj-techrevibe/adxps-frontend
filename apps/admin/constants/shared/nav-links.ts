@@ -8,6 +8,7 @@ import {
   CoinsIcon,
   FileBoxIcon,
   FileEditIcon,
+  HandCoinsIcon,
   HistoryIcon,
   LayoutDashboardIcon,
   LayoutGridIcon,
@@ -102,6 +103,16 @@ const navLinks: NavLink[] = [
         title: "Expert Booking",
         url: "/tax-expert-bookings",
         icon: BookUserIcon,
+        roles: [
+          UserRoleEnum.ADMIN,
+          UserRoleEnum.SUPER_ADMIN,
+          UserRoleEnum.TAXATION_ADMIN,
+        ],
+      },
+      {
+        title: "Loan Inquiries",
+        url: "/loan-inquiries",
+        icon: HandCoinsIcon,
         roles: [
           UserRoleEnum.ADMIN,
           UserRoleEnum.SUPER_ADMIN,

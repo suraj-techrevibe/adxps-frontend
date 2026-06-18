@@ -1,12 +1,40 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
+import { useCreateLoanInquiryMutation } from "@/store/api/taxation-api";
 
 export default function HeroWithForm() {
+    const [name, setName] = useState("");
+    const [email, setEmail] = useState("");
+    const [phone, setPhone] = useState("");
+    const [submitted, setSubmitted] = useState(false);
+    const [createLoanInquiry, { isLoading }] = useCreateLoanInquiryMutation();
+
+    const dismiss = () => {
+        setSubmitted(false);
+        setName("");
+        setEmail("");
+        setPhone("");
+    };
+
+    const handleSubmit = async () => {
+        if (!name.trim() || !email.trim() || !phone.trim()) return;
+        try {
+            await createLoanInquiry({
+                source: "consultation",
+                name: name.trim(),
+                email: email.trim(),
+                phone: phone.trim(),
+            }).unwrap();
+            setSubmitted(true);
+        } catch {
+            // silently fail
+        }
+    };
+
     return (
         <section className="relative w-full overflow-hidden bg-[#F5F0E8]">
-            {/* Background image — only at lg+ where two-column layout fits it properly */}
             <div
                 className="absolute inset-0 hidden lg:block"
                 style={{
@@ -15,12 +43,10 @@ export default function HeroWithForm() {
                     backgroundPosition: "right center",
                 }}
             />
-            {/* Overlay — only when bg image is visible */}
             <div className="absolute inset-0 hidden lg:block bg-gray-900/40" />
 
             <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 py-10 sm:py-14 lg:py-20 flex flex-col lg:flex-row lg:items-center gap-8 lg:gap-10">
 
-                {/* ── LEFT: Copy ── */}
                 <div className="flex-1 w-full lg:max-w-xl">
                     <p className="text-xs font-bold tracking-widest text-[#F5A623] uppercase mb-3">
                         AD Finance
@@ -65,32 +91,55 @@ export default function HeroWithForm() {
                     </div>
                 </div>
 
-                {/* ── RIGHT: Consultation Card ── */}
                 <div className="w-full max-w-sm sm:max-w-md mx-auto lg:mx-0 lg:w-[400px] xl:w-[440px] lg:ml-auto shrink-0">
                     <div className="bg-white/90 lg:bg-white/70 backdrop-blur-sm rounded-2xl shadow-2xl p-5 sm:p-6">
                         <h3 className="text-xl font-bold text-[#2E2060] text-center mb-4">
-                            How can we help?
+                            {submitted ? "Thank you!" : "How can we help?"}
                         </h3>
-                        <div className="bg-gray-100 lg:bg-gray-200/80 rounded-xl p-4 flex flex-col gap-3">
-                            <input
-                                type="text"
-                                placeholder="Name"
-                                className="w-full bg-white rounded-lg px-4 py-3 text-sm text-gray-700 placeholder-gray-400 border border-transparent focus:outline-none focus:ring-2 focus:ring-[#2E2060]/30"
-                            />
-                            <input
-                                type="email"
-                                placeholder="Email"
-                                className="w-full bg-white rounded-lg px-4 py-3 text-sm text-gray-700 placeholder-gray-400 border border-transparent focus:outline-none focus:ring-2 focus:ring-[#2E2060]/30"
-                            />
-                            <input
-                                type="tel"
-                                placeholder="Phone Number"
-                                className="w-full bg-white rounded-lg px-4 py-3 text-sm text-gray-700 placeholder-gray-400 border border-transparent focus:outline-none focus:ring-2 focus:ring-[#2E2060]/30"
-                            />
-                            <button className="w-full bg-[#F5A623] hover:bg-[#e09610] text-white font-semibold text-sm py-3 rounded-lg shadow transition-colors mt-1">
-                                Get a Consultation
-                            </button>
-                        </div>
+                        {submitted ? (
+                            <div className="flex flex-col items-center gap-4">
+                                <p className="text-center text-sm text-gray-600">
+                                    Our agent will contact you shortly.
+                                </p>
+                                <button
+                                    onClick={dismiss}
+                                    className="text-sm text-[#F5A623] hover:underline font-semibold"
+                                >
+                                    Submit another inquiry
+                                </button>
+                            </div>
+                        ) : (
+                            <div className="bg-gray-100 lg:bg-gray-200/80 rounded-xl p-4 flex flex-col gap-3">
+                                <input
+                                    type="text"
+                                    placeholder="Name"
+                                    value={name}
+                                    onChange={(e) => setName(e.target.value)}
+                                    className="w-full bg-white rounded-lg px-4 py-3 text-sm text-gray-700 placeholder-gray-400 border border-transparent focus:outline-none focus:ring-2 focus:ring-[#2E2060]/30"
+                                />
+                                <input
+                                    type="email"
+                                    placeholder="Email"
+                                    value={email}
+                                    onChange={(e) => setEmail(e.target.value)}
+                                    className="w-full bg-white rounded-lg px-4 py-3 text-sm text-gray-700 placeholder-gray-400 border border-transparent focus:outline-none focus:ring-2 focus:ring-[#2E2060]/30"
+                                />
+                                <input
+                                    type="tel"
+                                    placeholder="Phone Number"
+                                    value={phone}
+                                    onChange={(e) => setPhone(e.target.value)}
+                                    className="w-full bg-white rounded-lg px-4 py-3 text-sm text-gray-700 placeholder-gray-400 border border-transparent focus:outline-none focus:ring-2 focus:ring-[#2E2060]/30"
+                                />
+                                <button
+                                    onClick={handleSubmit}
+                                    disabled={isLoading}
+                                    className="w-full bg-[#F5A623] hover:bg-[#e09610] text-white font-semibold text-sm py-3 rounded-lg shadow transition-colors mt-1 disabled:opacity-50"
+                                >
+                                    {isLoading ? "Submitting..." : "Get a Consultation"}
+                                </button>
+                            </div>
+                        )}
                     </div>
                 </div>
 

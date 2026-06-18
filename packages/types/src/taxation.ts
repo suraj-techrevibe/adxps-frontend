@@ -146,9 +146,34 @@ type TaxExpertBookingCreatePayload = {
   hasAgreed: boolean;
 };
 
+type LoanInquiry = {
+  id: string;
+  source: "consultation" | "loan_category";
+  loanType: string | null;
+  loanAmount: number | null;
+  name: string;
+  email: string;
+  phone: string;
+  workflow: BookingWorkflow;
+  userId: string | null;
+  createdAt: string;
+  updatedAt: string;
+};
+
+type LoanInquiryCreatePayload = {
+  source: "consultation" | "loan_category";
+  loanType?: string;
+  loanAmount?: number;
+  name: string;
+  email: string;
+  phone: string;
+};
+
 export type {
   TaxFiling,
   TaxFilingCreatePayload,
   TaxExpertBooking,
   TaxExpertBookingCreatePayload,
+  LoanInquiry,
+  LoanInquiryCreatePayload,
 };

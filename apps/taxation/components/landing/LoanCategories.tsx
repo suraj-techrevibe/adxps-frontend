@@ -1,8 +1,9 @@
 "use client";
 
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useCallback } from "react";
 import Image from "next/image";
 import { ArrowLeftIcon } from "lucide-react";
+import { useCreateLoanInquiryMutation } from "@/store/api/taxation-api";
 
 type SubCategory = {
     id: string;
@@ -60,6 +61,8 @@ export default function LoanCategories() {
     const [phone, setPhone] = useState("");
 
     const formRef = useRef<HTMLDivElement>(null);
+    const [isSubmitting, setIsSubmitting] = useState(false);
+    const [createLoanInquiry] = useCreateLoanInquiryMutation();
 
     const resetForm = () => {
         setView("grid");
@@ -73,6 +76,24 @@ export default function LoanCategories() {
             setPhone("");
         }, 350);
     };
+
+    const submitInquiry = useCallback(async () => {
+        if (!selectedItem || isSubmitting) return;
+        setIsSubmitting(true);
+        try {
+            await createLoanInquiry({
+                source: "loan_category",
+                loanType: selectedItem.label,
+                loanAmount,
+                name: name.trim(),
+                email: email.trim(),
+                phone: phone.trim(),
+            }).unwrap();
+            setStep(5);
+        } catch {
+            setIsSubmitting(false);
+        }
+    }, [selectedItem, isSubmitting, createLoanInquiry, loanAmount, name, email, phone]);
 
     const handleItemClick = (item: IconItem) => {
         if (item.subItems && item.subItems.length > 0) {
@@ -378,47 +399,61 @@ export default function LoanCategories() {
                                             placeholder="Phone Number"
                                             value={phone}
                                             onChange={(e) => setPhone(e.target.value)}
-                                            onKeyDown={(e) => e.key === "Enter" && canContinue() && setStep(5)}
+                                            onKeyDown={(e) => e.key === "Enter" && canContinue() && !isSubmitting && submitInquiry()}
                                             autoFocus
                                             className="flex-1 border-b-2 border-gray-200 focus:border-gray-800 outline-none py-4 text-2xl text-gray-800 placeholder-gray-300 transition-colors bg-transparent"
                                         />
                                         <button
-                                            onClick={() => setStep(5)}
-                                            disabled={!canContinue()}
+                                            onClick={submitInquiry}
+                                            disabled={!canContinue() || isSubmitting}
                                             className="px-10 py-3.5 rounded-full text-white font-semibold text-sm flex-shrink-0 transition-opacity disabled:opacity-40"
                                             style={{ backgroundColor: "#111827" }}
                                         >
-                                            Continue
+                                            {isSubmitting ? "Submitting..." : "Continue"}
                                         </button>
                                     </div>
                                 )}
 
                                 {step === 5 && (
-                                    <div className="space-y-4">
-                                        <div
-                                            className="w-16 h-16 rounded-full flex items-center justify-center"
-                                            style={{ backgroundColor: "#EEF9F6" }}
-                                        >
-                                            <svg width="32" height="32" viewBox="0 0 32 32" fill="none">
-                                                <path d="M6 16L13 23L26 9" stroke="#2DC9A0" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                                    <div className="flex flex-col items-center text-center space-y-5 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                                        <div className="w-20 h-20 rounded-full flex items-center justify-center animate-bounce-in"
+                                            style={{ backgroundColor: "#EEF9F6" }}>
+                                            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+                                                <circle cx="20" cy="20" r="18" stroke="#2DC9A0" strokeWidth="2" fill="#EEF9F6" />
+                                                <path d="M12 20L18 26L28 14" stroke="#2DC9A0" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
                                             </svg>
                                         </div>
-                                        <p className="text-gray-600 text-lg">
-                                            Our agent will contact you shortly regarding your{" "}
-                                            <span className="font-semibold text-gray-800">{selectedItem.label}</span> loan enquiry.
-                                        </p>
+                                        <div className="max-w-md">
+                                            <h3 className="text-2xl font-bold text-gray-900 mb-2">
+                                                Inquiry Submitted!
+                                            </h3>
+                                            <p className="text-gray-500 text-base leading-relaxed">
+                                                Our agent will contact you shortly regarding your{" "}
+                                                <span className="font-semibold text-gray-800">{selectedItem.label}</span> loan enquiry.
+                                            </p>
+                                        </div>
+                                        <div className="w-full border-t border-gray-100 pt-5 mt-2">
+                                            <div className="grid grid-cols-2 gap-4 text-left text-sm max-w-xs mx-auto">
+                                                <span className="text-gray-400">Loan Type</span>
+                                                <span className="font-medium text-gray-800 text-right">{selectedItem.label}</span>
+                                                <span className="text-gray-400">Amount</span>
+                                                <span className="font-medium text-gray-800 text-right">{formatCurrency(loanAmount)}</span>
+                                                <span className="text-gray-400">Name</span>
+                                                <span className="font-medium text-gray-800 text-right">{name}</span>
+                                            </div>
+                                        </div>
                                     </div>
                                 )}
                             </div>
 
                             {step === 5 && (
-                                <div className="mt-14 flex justify-end">
+                                <div className="mt-8 flex justify-center">
                                     <button
                                         onClick={resetForm}
-                                        className="px-10 py-3.5 rounded-full text-white font-semibold text-sm"
+                                        className="px-10 py-3.5 rounded-full text-white font-semibold text-sm hover:opacity-80 transition-opacity"
                                         style={{ backgroundColor: "#111827" }}
                                     >
-                                        Done
+                                        Start New Inquiry
                                     </button>
                                 </div>
                             )}

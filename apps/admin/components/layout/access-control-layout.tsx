@@ -53,7 +53,7 @@ export function AccessControlLayout({
   }
 
   if (
-    modules.length > 0 &&
+    modules.length > 0 && profile.role !== UserRoleEnum.SUPER_ADMIN &&
     !profile.authorizedModules?.some((module) =>
       modules.includes(module as UserRoleEnum)
     )

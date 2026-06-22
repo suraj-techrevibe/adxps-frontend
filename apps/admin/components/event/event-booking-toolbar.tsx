@@ -6,7 +6,7 @@ import { Table } from "@tanstack/react-table";
 import { DataTableViewOptions } from "@/components/shared/data-table-view-options";
 import { EventBookingTableEventFilter } from "@/components/event/event-booking-table-event-filter";
 import { EventBookingTableTicketTypeFilter } from "@/components/event/event-booking-table-ticket-type-filter";
-import { EventBookingTableFiscalYearFilter } from "@/components/event/event-booking-table-fiscal-year-filter";
+import { FiscalYearFilter } from "@/components/shared/fiscal-year-filter";
 import { EventBookingExportButton } from "@/components/event/event-booking-export-button";
 
 import { eventBookingColumnHeaderMaps } from "@/constants/event/event-booking-column-headers";
@@ -36,7 +36,7 @@ export function EventBookingTableToolbar<TData>({
         {children}
         <EventBookingTableEventFilter column={table.getColumn("eventId")} />
         <EventBookingTableTicketTypeFilter column={table.getColumn("ticketVariant")} />
-        <EventBookingTableFiscalYearFilter
+        <FiscalYearFilter
           value={fiscalYearFilter}
           onChange={onFiscalYearFilterChange}
         />

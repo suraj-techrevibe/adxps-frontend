@@ -36,29 +36,38 @@ export function VoucherTable() {
     pageIndex: 0,
     pageSize: 10,
   });
+  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>("");
 
-  const filterParams = columnFilters
-    .filter((filter) => filter.value != null && filter.value !== "")
-    .flatMap((filter) => {
-      if (Array.isArray(filter.value)) {
-        return filter.value.map((v) => `${filter.id}=${encodeURIComponent(v)}`);
-      }
-      return `${filter.id}=${encodeURIComponent(String(filter.value))}`;
-    })
-    .join("&");
+  const handleFiscalYearFilterChange = React.useCallback((value: string) => {
+    setFiscalYearFilter(value);
+    setPagination((prev) => ({ ...prev, pageIndex: 0 }));
+  }, []);
 
-  const sortingParams = sorting
-    .map((sort) => `${sort.id}:${sort.desc ? "desc" : "asc"}`)
-    .join(",");
+  const queryString = React.useMemo(() => {
+    const filterParams = columnFilters
+      .filter((filter) => filter.value != null && filter.value !== "")
+      .flatMap((filter) => {
+        if (Array.isArray(filter.value)) {
+          return filter.value.map((v) => `${filter.id}=${encodeURIComponent(v)}`);
+        }
+        return `${filter.id}=${encodeURIComponent(String(filter.value))}`;
+      })
+      .join("&");
 
-  const queryString = [
-    `limit=${pagination.pageSize}`,
-    `page=${pagination.pageIndex + 1}`,
-    filterParams ? `${filterParams}` : "",
-    sortingParams ? `sortBy=${sortingParams}` : "",
-  ]
-    .filter(Boolean)
-    .join("&");
+    const sortingParams = sorting
+      .map((sort) => `${sort.id}:${sort.desc ? "desc" : "asc"}`)
+      .join(",");
+
+    return [
+      `limit=${pagination.pageSize}`,
+      `page=${pagination.pageIndex + 1}`,
+      filterParams ? `${filterParams}` : "",
+      sortingParams ? `sortBy=${sortingParams}` : "",
+      fiscalYearFilter ? `fiscalYear=${encodeURIComponent(fiscalYearFilter)}` : "",
+    ]
+      .filter(Boolean)
+      .join("&");
+  }, [columnFilters, sorting, pagination, fiscalYearFilter]);
 
   const { data: vouchers, isLoading } = useGetVouchersQuery(queryString);
 
@@ -89,7 +98,11 @@ export function VoucherTable() {
 
   return (
     <div className="space-y-4">
-      <VoucherTableToolbar table={table} />
+      <VoucherTableToolbar
+        table={table}
+        fiscalYearFilter={fiscalYearFilter}
+        onFiscalYearFilterChange={handleFiscalYearFilterChange}
+      />
       <DataTable table={table} isLoading={isLoading} />
       <DataTablePagination table={table} />
     </div>

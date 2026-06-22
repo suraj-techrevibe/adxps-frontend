@@ -8,13 +8,18 @@ import { voucherColumnHeaderMaps } from "@/constants/voucher/voucher-column-head
 import { DataTableViewOptions } from "@/components/shared/data-table-view-options";
 import { DataTableFacetedFilter } from "@/components/shared/data-table-faceted-filter";
 import { VoucherTableSearchInput } from "@/components/voucher/voucher-table-search-input";
+import { FiscalYearFilter } from "@/components/shared/fiscal-year-filter";
 
 interface VoucherTableToolbarProps<TData> {
   table: Table<TData>;
+  fiscalYearFilter?: string;
+  onFiscalYearFilterChange?: (value: string) => void;
 }
 
 export function VoucherTableToolbar<TData>({
   table,
+  fiscalYearFilter = "",
+  onFiscalYearFilterChange,
 }: VoucherTableToolbarProps<TData>) {
   return (
     <div className="flex items-center justify-between">
@@ -28,6 +33,11 @@ export function VoucherTableToolbar<TData>({
             options={voucherStatuses}
           />
         )}
+
+        <FiscalYearFilter
+          value={fiscalYearFilter}
+          onChange={onFiscalYearFilterChange || (() => {})}
+        />
       </div>
 
       <div className="flex items-center gap-2">

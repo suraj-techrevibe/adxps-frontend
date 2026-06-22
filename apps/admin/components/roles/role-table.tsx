@@ -38,19 +38,28 @@ export function RoleTable() {
 
   const [searchQuery, setSearchQuery] = React.useState<string>("");
   const debouncedSearchQuery = useDebounce(searchQuery, 300);
+  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>("");
 
-  const sortingParams = sorting
-    .map((sort) => `${sort.id}:${sort.desc ? "desc" : "asc"}`)
-    .join(",");
+  const handleFiscalYearFilterChange = React.useCallback((value: string) => {
+    setFiscalYearFilter(value);
+    setPagination((prev) => ({ ...prev, pageIndex: 0 }));
+  }, []);
 
-  const queryString = [
-    `limit=${pagination.pageSize}`,
-    `page=${pagination.pageIndex + 1}`,
-    debouncedSearchQuery ? `name=${encodeURIComponent(debouncedSearchQuery)}` : "",
-    sortingParams ? `sortBy=${sortingParams}` : "",
-  ]
-    .filter(Boolean)
-    .join("&");
+  const queryString = React.useMemo(() => {
+    const sortingParams = sorting
+      .map((sort) => `${sort.id}:${sort.desc ? "desc" : "asc"}`)
+      .join(",");
+
+    return [
+      `limit=${pagination.pageSize}`,
+      `page=${pagination.pageIndex + 1}`,
+      debouncedSearchQuery ? `name=${encodeURIComponent(debouncedSearchQuery)}` : "",
+      sortingParams ? `sortBy=${sortingParams}` : "",
+      fiscalYearFilter ? `fiscalYear=${encodeURIComponent(fiscalYearFilter)}` : "",
+    ]
+      .filter(Boolean)
+      .join("&");
+  }, [sorting, pagination, debouncedSearchQuery, fiscalYearFilter]);
 
   const { data, isLoading } = useGetRolesQuery(queryString);
 
@@ -84,7 +93,9 @@ export function RoleTable() {
       <RoleTableToolbar 
         table={table} 
         searchQuery={searchQuery} 
-        onSearchChange={setSearchQuery} 
+        onSearchChange={setSearchQuery}
+        fiscalYearFilter={fiscalYearFilter}
+        onFiscalYearFilterChange={handleFiscalYearFilterChange}
       />
       <DataTable table={table} isLoading={isLoading} />
       <DataTablePagination table={table} />

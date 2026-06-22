@@ -4,6 +4,7 @@ import { Table } from "@tanstack/react-table";
 
 import { DataTableViewOptions } from "@/components/shared/data-table-view-options";
 import { DataTableFacetedFilter } from "@/components/shared/data-table-faceted-filter";
+import { FiscalYearFilter } from "@/components/shared/fiscal-year-filter";
 
 import { eventStatuses } from "@/constants/event/event-statuses";
 import { eventCategories } from "@/constants/event/event-categories";
@@ -11,10 +12,14 @@ import { eventColumnHeaderMaps } from "@/constants/event/event-column-headers";
 
 interface EventTableToolbarProps<TData> {
   table: Table<TData>;
+  fiscalYearFilter?: string;
+  onFiscalYearFilterChange?: (value: string) => void;
 }
 
 export function EventTableToolbar<TData>({
   table,
+  fiscalYearFilter = "",
+  onFiscalYearFilterChange,
 }: EventTableToolbarProps<TData>) {
   return (
     <div className="flex gap-2 items-center justify-between">
@@ -34,6 +39,11 @@ export function EventTableToolbar<TData>({
             options={eventStatuses}
           />
         )}
+
+        <FiscalYearFilter
+          value={fiscalYearFilter}
+          onChange={onFiscalYearFilterChange || (() => {})}
+        />
       </div>
 
       <div className="flex items-center gap-2">

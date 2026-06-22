@@ -5,6 +5,7 @@ import { Table } from "@tanstack/react-table";
 import { DataTableViewOptions } from "@/components/shared/data-table-view-options";
 import { DataTableFacetedFilter } from "@/components/shared/data-table-faceted-filter";
 import { LoanInquiryTableSearchInput } from "@/components/taxation/loan-inquiry-table-search-input";
+import { FiscalYearFilter } from "@/components/shared/fiscal-year-filter";
 
 import { loanInquiryColumnHeaderMaps } from "@/constants/taxation/loan-inquiry-column-headers";
 
@@ -26,10 +27,14 @@ const loanTypeOptions = [
 
 interface LoanInquiryTableToolbarProps<TData> {
   table: Table<TData>;
+  fiscalYearFilter?: string;
+  onFiscalYearFilterChange?: (value: string) => void;
 }
 
 export function LoanInquiryTableToolbar<TData>({
   table,
+  fiscalYearFilter = "",
+  onFiscalYearFilterChange,
 }: LoanInquiryTableToolbarProps<TData>) {
   return (
     <div className="flex gap-2 items-center justify-between">
@@ -51,6 +56,11 @@ export function LoanInquiryTableToolbar<TData>({
             options={loanTypeOptions}
           />
         )}
+
+        <FiscalYearFilter
+          value={fiscalYearFilter}
+          onChange={onFiscalYearFilterChange || (() => {})}
+        />
       </div>
 
       <div className="flex items-center gap-2">

@@ -38,30 +38,39 @@ export function UserTable() {
 
   const [searchQuery, setSearchQuery] = React.useState<string>("");
   const debouncedSearchQuery = useDebounce(searchQuery, 300);
+  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>("");
 
-  const filterParams = columnFilters
-    .filter((filter) => filter.value != null && filter.value !== "")
-    .flatMap((filter) => {
-      if (Array.isArray(filter.value)) {
-        return filter.value.map((v) => `${filter.id}=${encodeURIComponent(v)}`);
-      }
-      return `${filter.id}=${encodeURIComponent(String(filter.value))}`;
-    })
-    .join("&");
+  const handleFiscalYearFilterChange = React.useCallback((value: string) => {
+    setFiscalYearFilter(value);
+    setPagination((prev) => ({ ...prev, pageIndex: 0 }));
+  }, []);
 
-  const sortingParams = sorting
-    .map((sort) => `${sort.id}:${sort.desc ? "desc" : "asc"}`)
-    .join(",");
+  const queryString = React.useMemo(() => {
+    const filterParams = columnFilters
+      .filter((filter) => filter.value != null && filter.value !== "")
+      .flatMap((filter) => {
+        if (Array.isArray(filter.value)) {
+          return filter.value.map((v) => `${filter.id}=${encodeURIComponent(v)}`);
+        }
+        return `${filter.id}=${encodeURIComponent(String(filter.value))}`;
+      })
+      .join("&");
 
-  const queryString = [
-    `limit=${pagination.pageSize}`,
-    `page=${pagination.pageIndex + 1}`,
-    debouncedSearchQuery ? `search=${encodeURIComponent(debouncedSearchQuery)}` : "",
-    filterParams ? `${filterParams}` : "",
-    sortingParams ? `sortBy=${sortingParams}` : "",
-  ]
-    .filter(Boolean)
-    .join("&");
+    const sortingParams = sorting
+      .map((sort) => `${sort.id}:${sort.desc ? "desc" : "asc"}`)
+      .join(",");
+
+    return [
+      `limit=${pagination.pageSize}`,
+      `page=${pagination.pageIndex + 1}`,
+      debouncedSearchQuery ? `search=${encodeURIComponent(debouncedSearchQuery)}` : "",
+      filterParams ? `${filterParams}` : "",
+      sortingParams ? `sortBy=${sortingParams}` : "",
+      fiscalYearFilter ? `fiscalYear=${encodeURIComponent(fiscalYearFilter)}` : "",
+    ]
+      .filter(Boolean)
+      .join("&");
+  }, [columnFilters, sorting, pagination, debouncedSearchQuery, fiscalYearFilter]);
 
   const { data: users, isLoading } = useGetUsersQuery(queryString);
 
@@ -95,7 +104,9 @@ export function UserTable() {
       <UserTableToolbar 
         table={table} 
         searchQuery={searchQuery} 
-        onSearchChange={setSearchQuery} 
+        onSearchChange={setSearchQuery}
+        fiscalYearFilter={fiscalYearFilter}
+        onFiscalYearFilterChange={handleFiscalYearFilterChange}
       />
       <DataTable table={table} isLoading={isLoading} />
       <DataTablePagination table={table} />

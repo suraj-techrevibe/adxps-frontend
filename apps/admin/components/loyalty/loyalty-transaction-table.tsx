@@ -35,6 +35,12 @@ export function LoyaltyTransactionTable() {
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
   );
+  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>("");
+
+  const handleFiscalYearFilterChange = React.useCallback((value: string) => {
+    setFiscalYearFilter(value);
+    setPagination((prev) => ({ ...prev, pageIndex: 0 }));
+  }, []);
 
   const queryString = React.useMemo(() => {
     const filterParams = columnFilters
@@ -58,12 +64,13 @@ export function LoyaltyTransactionTable() {
       `page=${pagination.pageIndex + 1}`,
       filterParams ? `${filterParams}` : "",
       sortingParams ? `sortBy=${sortingParams}` : "",
+      fiscalYearFilter ? `fiscalYear=${encodeURIComponent(fiscalYearFilter)}` : "",
     ]
       .filter(Boolean)
       .join("&");
 
     return resolvedQueryString;
-  }, [columnFilters, sorting, pagination]);
+  }, [columnFilters, sorting, pagination, fiscalYearFilter]);
 
   const { data: loyaltyTransactions, isLoading } =
     useGetLoyaltyTransactionsQuery(queryString);
@@ -95,7 +102,11 @@ export function LoyaltyTransactionTable() {
 
   return (
     <div className="space-y-4">
-      <LoyaltyTransactionTableToolbar table={table} />
+      <LoyaltyTransactionTableToolbar
+        table={table}
+        fiscalYearFilter={fiscalYearFilter}
+        onFiscalYearFilterChange={handleFiscalYearFilterChange}
+      />
       <DataTable table={table} isLoading={isLoading} />
       <DataTablePagination table={table} />
     </div>

@@ -4,6 +4,7 @@ import { Table } from "@tanstack/react-table";
 
 import { DataTableViewOptions } from "@/components/shared/data-table-view-options";
 import { DataTableFacetedFilter } from "@/components/shared/data-table-faceted-filter";
+import { FiscalYearFilter } from "@/components/shared/fiscal-year-filter";
 import { contactSubmissionColumnHeaderMaps } from "@/constants/contact-submission-column-headers";
 import { bookingWorkflowStatuses } from "@/constants/shared/booking-workflow-statuses";
 
@@ -22,10 +23,14 @@ const workflowStatusOptions = bookingWorkflowStatuses.map((s) => ({
 
 interface ContactSubmissionTableToolbarProps<TData> {
   table: Table<TData>;
+  fiscalYearFilter?: string;
+  onFiscalYearFilterChange?: (value: string) => void;
 }
 
 export function ContactSubmissionTableToolbar<TData>({
   table,
+  fiscalYearFilter = "",
+  onFiscalYearFilterChange,
 }: ContactSubmissionTableToolbarProps<TData>) {
   return (
     <div className="flex gap-2 items-center justify-between">
@@ -44,6 +49,11 @@ export function ContactSubmissionTableToolbar<TData>({
             options={workflowStatusOptions}
           />
         )}
+
+        <FiscalYearFilter
+          value={fiscalYearFilter}
+          onChange={onFiscalYearFilterChange || (() => {})}
+        />
       </div>
 
       <div className="flex items-center gap-2">

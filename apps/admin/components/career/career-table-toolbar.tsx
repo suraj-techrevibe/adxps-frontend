@@ -4,6 +4,7 @@ import { Table } from "@tanstack/react-table";
 
 import { DataTableViewOptions } from "@/components/shared/data-table-view-options";
 import { DataTableFacetedFilter } from "@/components/shared/data-table-faceted-filter";
+import { FiscalYearFilter } from "@/components/shared/fiscal-year-filter";
 
 import { careerStatuses } from "@/constants/career/career-statuses";
 import { careerDepartments } from "@/constants/career/career-departments";
@@ -11,10 +12,14 @@ import { careerColumnHeaderrMaps } from "@/constants/career/career-column-header
 
 interface CareerTableToolbarProps<TData> {
   table: Table<TData>;
+  fiscalYearFilter?: string;
+  onFiscalYearFilterChange?: (value: string) => void;
 }
 
 export function CareerTableToolbar<TData>({
   table,
+  fiscalYearFilter = "",
+  onFiscalYearFilterChange,
 }: CareerTableToolbarProps<TData>) {
   return (
     <div className="flex gap-2 items-center justify-between">
@@ -34,6 +39,11 @@ export function CareerTableToolbar<TData>({
             options={careerStatuses}
           />
         )}
+
+        <FiscalYearFilter
+          value={fiscalYearFilter}
+          onChange={onFiscalYearFilterChange || (() => {})}
+        />
       </div>
 
       <div className="flex items-center gap-2">

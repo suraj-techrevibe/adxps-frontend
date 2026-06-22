@@ -10,6 +10,8 @@ import { taxExpertBookingColumnHeaderMaps } from "@/constants/taxation/tax-exper
 import { bookingWorkflowStatuses } from "@/constants/shared/booking-workflow-statuses";
 import { bookingPaymentStatuses } from "@/constants/shared/booking-payment-statuses";
 
+import { FiscalYearFilter } from "@/components/shared/fiscal-year-filter";
+
 interface TaxExpertBookingTableToolbarProps<TData> {
   table: Table<TData>;
   searchText: string;
@@ -18,6 +20,8 @@ interface TaxExpertBookingTableToolbarProps<TData> {
   onWorkflowStatusFilterChange: (value: string[]) => void;
   paymentStatusFilter: string[];
   onPaymentStatusFilterChange: (value: string[]) => void;
+  fiscalYearFilter?: string;
+  onFiscalYearFilterChange?: (value: string) => void;
 }
 
 export function TaxExpertBookingTableToolbar<TData>({
@@ -28,6 +32,8 @@ export function TaxExpertBookingTableToolbar<TData>({
   onWorkflowStatusFilterChange,
   paymentStatusFilter,
   onPaymentStatusFilterChange,
+  fiscalYearFilter = "",
+  onFiscalYearFilterChange,
 }: TaxExpertBookingTableToolbarProps<TData>) {
   return (
     <div className="flex gap-2 items-center justify-between">
@@ -50,6 +56,11 @@ export function TaxExpertBookingTableToolbar<TData>({
           selectedValues={paymentStatusFilter}
           onSelectionChange={onPaymentStatusFilterChange}
         /> */}
+
+        <FiscalYearFilter
+          value={fiscalYearFilter}
+          onChange={onFiscalYearFilterChange || (() => {})}
+        />
       </div>
 
       <div className="flex items-center gap-2">

@@ -40,6 +40,12 @@ export function TaxExpertBookingTable() {
   const [paymentStatusFilter, setPaymentStatusFilter] = React.useState<
     string[]
   >([]);
+  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>("");
+
+  const handleFiscalYearFilterChange = React.useCallback((value: string) => {
+    setFiscalYearFilter(value);
+    setPagination((prev) => ({ ...prev, pageIndex: 0 }));
+  }, []);
 
   const queryString = React.useMemo(() => {
     const filterParams = columnFilters
@@ -78,6 +84,7 @@ export function TaxExpertBookingTable() {
       workflowStatusParams,
       paymentStatusParams,
       sortingParams ? `sortBy=${sortingParams}` : "",
+      fiscalYearFilter ? `fiscalYear=${encodeURIComponent(fiscalYearFilter)}` : "",
     ]
       .filter(Boolean)
       .join("&");
@@ -90,6 +97,7 @@ export function TaxExpertBookingTable() {
     paymentStatusFilter,
     sorting,
     pagination,
+    fiscalYearFilter,
   ]);
 
   const { data: taxExpertBookings, isLoading } =
@@ -130,6 +138,8 @@ export function TaxExpertBookingTable() {
         onWorkflowStatusFilterChange={setWorkflowStatusFilter}
         paymentStatusFilter={paymentStatusFilter}
         onPaymentStatusFilterChange={setPaymentStatusFilter}
+        fiscalYearFilter={fiscalYearFilter}
+        onFiscalYearFilterChange={handleFiscalYearFilterChange}
       />
       <DataTable table={table} isLoading={isLoading} />
       <DataTablePagination table={table} />

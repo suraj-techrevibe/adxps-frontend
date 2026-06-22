@@ -9,17 +9,22 @@ import { userColumnHeaderMaps } from "@/constants/user/user-column-headers";
 
 import { DataTableViewOptions } from "@/components/shared/data-table-view-options";
 import { DataTableFacetedFilter } from "@/components/shared/data-table-faceted-filter";
+import { FiscalYearFilter } from "@/components/shared/fiscal-year-filter";
 
 interface UserTableToolbarProps<TData> {
   table: Table<TData>;
   searchQuery?: string;
   onSearchChange?: (query: string) => void;
+  fiscalYearFilter?: string;
+  onFiscalYearFilterChange?: (value: string) => void;
 }
 
 export function UserTableToolbar<TData>({
   table,
   searchQuery = "",
   onSearchChange,
+  fiscalYearFilter = "",
+  onFiscalYearFilterChange,
 }: UserTableToolbarProps<TData>) {
   return (
     <div className="flex items-center justify-between">
@@ -50,6 +55,11 @@ export function UserTableToolbar<TData>({
             ]}
           />
         )}
+
+        <FiscalYearFilter
+          value={fiscalYearFilter}
+          onChange={onFiscalYearFilterChange || (() => {})}
+        />
       </div>
 
       <div className="flex items-center gap-2">

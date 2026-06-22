@@ -35,6 +35,12 @@ export function EventTable() {
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
   );
+  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>("");
+
+  const handleFiscalYearFilterChange = React.useCallback((value: string) => {
+    setFiscalYearFilter(value);
+    setPagination((prev) => ({ ...prev, pageIndex: 0 }));
+  }, []);
 
   const queryString = React.useMemo(() => {
     const filterParams = columnFilters
@@ -60,12 +66,13 @@ export function EventTable() {
       `page=${pagination.pageIndex + 1}`,
       filterParams ? `${filterParams}` : "",
       sortingParams ? `sortBy=${sortingParams}` : "",
+      fiscalYearFilter ? `fiscalYear=${encodeURIComponent(fiscalYearFilter)}` : "",
     ]
       .filter(Boolean)
       .join("&");
 
     return resolvedQueryString;
-  }, [columnFilters, sorting, pagination]);
+  }, [columnFilters, sorting, pagination, fiscalYearFilter]);
 
   const { data: events, isLoading } = useGetEventsQuery(queryString);
 
@@ -96,7 +103,11 @@ export function EventTable() {
 
   return (
     <div className="space-y-4">
-      <EventTableToolbar table={table} />
+      <EventTableToolbar
+        table={table}
+        fiscalYearFilter={fiscalYearFilter}
+        onFiscalYearFilterChange={handleFiscalYearFilterChange}
+      />
       <DataTable table={table} isLoading={isLoading} />
       <DataTablePagination table={table} />
     </div>

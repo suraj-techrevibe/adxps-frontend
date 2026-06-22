@@ -33,6 +33,12 @@ export function ContactSubmissionTable() {
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
   );
+  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>("");
+
+  const handleFiscalYearFilterChange = React.useCallback((value: string) => {
+    setFiscalYearFilter(value);
+    setPagination((prev) => ({ ...prev, pageIndex: 0 }));
+  }, []);
 
   const queryString = React.useMemo(() => {
     const filterParams = columnFilters
@@ -56,12 +62,13 @@ export function ContactSubmissionTable() {
       `page=${pagination.pageIndex + 1}`,
       filterParams ? `${filterParams}` : "",
       sortingParams ? `sortBy=${sortingParams}` : "",
+      fiscalYearFilter ? `fiscalYear=${encodeURIComponent(fiscalYearFilter)}` : "",
     ]
       .filter(Boolean)
       .join("&");
 
     return resolvedQueryString;
-  }, [columnFilters, sorting, pagination]);
+  }, [columnFilters, sorting, pagination, fiscalYearFilter]);
 
   const { data, isLoading } = useGetContactSubmissionsQuery(queryString);
 
@@ -92,7 +99,11 @@ export function ContactSubmissionTable() {
 
   return (
     <div className="space-y-4">
-      <ContactSubmissionTableToolbar table={table} />
+      <ContactSubmissionTableToolbar
+        table={table}
+        fiscalYearFilter={fiscalYearFilter}
+        onFiscalYearFilterChange={handleFiscalYearFilterChange}
+      />
       <DataTable table={table} isLoading={isLoading} />
       <DataTablePagination table={table} />
     </div>

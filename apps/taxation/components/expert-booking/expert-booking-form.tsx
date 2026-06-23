@@ -172,7 +172,7 @@ export function ExpertBookingForm() {
           {/* Left: form */}
           <div className="flex flex-col gap-4">
             {/* Service charge notice */}
-            <div>
+            {/* <div>
               <div className="rounded-lg flex flex-col sm:flex-row sm:items-center gap-3">
                 <p className="text-md text-muted-foreground flex-1">
                   Please note that the service you are want to book has a separate
@@ -184,7 +184,7 @@ export function ExpertBookingForm() {
                   Service Charge
                 </Button>
               </Link>
-            </div>
+            </div> */}
             {/* Booking form card */}
             <Form {...form}>
               <form onSubmit={form.handleSubmit(handleBookTaxExpert)}>

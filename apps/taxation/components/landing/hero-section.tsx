@@ -18,7 +18,7 @@ export function HeroSection() {
           {/* Fiscal year badge row */}
           <div className="flex items-center gap-2 flex-wrap">
             <span className="bg-[#2E2060] text-white text-[10px] font-bold tracking-[0.15em] uppercase px-4 py-2 rounded-md">
-              Start of Fiscal Year
+              Tax-Time of fiscal year
             </span>
             <span className="bg-[#F5A623] text-white text-[10px] font-bold tracking-wider px-4 py-2 rounded-md flex items-center gap-1.5">
               2025 - 2026
@@ -174,7 +174,7 @@ export function HeroSection() {
                   {/* Price line */}
                   <p className="text-white font-medium mb-0.5" style={{ fontSize: "clamp(9px, 1.1vw, 11px)" }}>
                     TFN/ABN returns from just{" "}
-                    <span className="font-black" style={{ color: "#F5A623", fontSize: "clamp(13px, 1.8vw, 15px)" }}>$50</span>
+                    <span className="font-black" style={{ color: "#F5A623", fontSize: "clamp(13px, 1.8vw, 15px)" }}>$55</span>
                   </p>
 
                   {/* Audience */}
@@ -194,7 +194,7 @@ export function HeroSection() {
             {/* "We're Just A Call Away!" — anchored below the image */}
             <div className="absolute bottom-0 left-1/2 -translate-x-1/2 flex items-center gap-1.5 whitespace-nowrap">
               <svg width="10" height="13" viewBox="0 0 10 13" fill="none">
-                <path d="M5 1v8M2 6.5l3 3.5 3-3.5" stroke="#F5A623" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M5 12v-9M2 6.5l3-3.5 3 3.5" stroke="#F5A623" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
               <span className="text-xs font-semibold text-[#F5A623]">
                 We&apos;re Just A Call Away!

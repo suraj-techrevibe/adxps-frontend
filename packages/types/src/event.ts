@@ -289,3 +289,21 @@ export type EventGalleryImageReorderPayload = {
     rank: number;
   };
 };
+
+export type DonationCheckoutPayload = {
+  slug: string;
+  body: {
+    amount: number;
+    currency: string;
+    donor?: {
+      name?: string;
+      email?: string;
+      phone?: string;
+    };
+    message?: string;
+  };
+};
+
+export type DonationCheckoutResponse = {
+  url: string;
+};

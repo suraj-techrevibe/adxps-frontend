@@ -7,6 +7,10 @@ import {
   EventTicketsCheckoutResponse,
   ReserveFreeEventPayload,
 } from "@workspace/types/event";
+import {
+  DonationCheckoutPayload,
+  DonationCheckoutResponse,
+} from "@workspace/types/event";
 import { OrganizerFormData } from "@/schemas/organizer-form";
 import { apiSlice } from "@/store/slices/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
@@ -63,6 +67,17 @@ const eventApi = apiSlice.injectEndpoints({
       providesTags: [{ type: "PublicGalleryImages", id: "LIST" }],
     }),
 
+    donateToEvent: builder.mutation<
+      DonationCheckoutResponse,
+      DonationCheckoutPayload
+    >({
+      query: (payload) => ({
+        url: `/events/public/${payload.slug}/donate`,
+        method: "POST",
+        body: payload.body,
+      }),
+    }),
+
     submitOrganizerRequest: builder.mutation<void, OrganizerFormData>({
       query: (body) => ({
         url: "/organizer-requests",
@@ -113,6 +128,7 @@ export const {
   useLazyGetEventByIdQuery,
   useCheckoutEventTicketsMutation,
   useReserveFreeEventMutation,
+  useDonateToEventMutation,
   useGetPublicGalleryImagesQuery,
   useSubmitOrganizerRequestMutation,
   useGetMyEventsQuery,

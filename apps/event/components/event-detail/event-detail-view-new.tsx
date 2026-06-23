@@ -16,6 +16,7 @@ import {
 } from "@workspace/ui/components/carousel";
 import { RichTextRenderer } from "@/rich-text-editor/rich-text-renderer";
 import { EventTicketActionCard } from "@/components/event-detail/event-ticket-action-card";
+import { EventDonationCard } from "@/components/event-detail/event-donation-card";
 import { EventDetailSchedule } from "@/components/event-detail/event-detail-schedule";
 import { EventDetailLocation } from "@/components/event-detail/event-detail-location";
 import { EventDetailPeople } from "@/components/event-detail/event-detail-people";
@@ -126,7 +127,10 @@ export function EventDetailViewNew({ eventInfo }: EventDetailViewNewProps) {
             )}
           </div>
 
-          {!isSaleClosed && <EventTicketActionCard eventInfo={eventInfo} />}
+          <div className="lg:col-span-1 space-y-6">
+            {!isSaleClosed && <EventTicketActionCard eventInfo={eventInfo} />}
+            <EventDonationCard eventSlug={eventInfo.slug} currency="AUD" />
+          </div>
         </div>
 
         {relatedEvents.length > 0 && (

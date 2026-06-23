@@ -73,10 +73,10 @@ export function EventDonationCard({
     <section className="h-fit rounded-2xl border border-[#eadfd2] bg-[#fffaf3] px-4 py-4 shadow-[0_12px_32px_rgba(75,52,25,0.1)]">
       <div className="flex flex-col gap-4">
         <div className="flex items-center gap-3">
-          <span className="relative flex size-11 shrink-0 items-center justify-center rounded-full border border-white/80 bg-gradient-to-br from-[#ff8ab9] via-[#ff2f6d] to-[#ff9b35] shadow-[0_10px_18px_rgba(255,72,90,0.22)] ring-2 ring-[#ffd1dd]">
+          <span className="relative flex size-11 shrink-0 items-center justify-center rounded-full border border-white/80 bg-gradient-to-br from-[#fde68a] via-[#f59e0b] to-[#d97706] shadow-[0_10px_18px_rgba(245,158,11,0.22)] ring-2 ring-[#fef3c7]">
             <HeartIcon className="size-6 text-white" strokeWidth={3} />
-            <span className="absolute -right-0.5 top-0.5 size-1.5 rotate-45 rounded-[1px] bg-[#ffc3b2]" />
-            <span className="absolute -right-2 top-3 size-2 rotate-45 rounded-[1px] bg-[#ffc3b2]" />
+            <span className="absolute -right-0.5 top-0.5 size-1.5 rotate-45 rounded-[1px] bg-[#fcd34d]" />
+            <span className="absolute -right-2 top-3 size-2 rotate-45 rounded-[1px] bg-[#fcd34d]" />
           </span>
           <div className="min-w-0">
             <h3 className="text-xl font-bold leading-tight text-[#06265b]">
@@ -149,8 +149,8 @@ export function EventDonationCard({
         >
           <HeartIcon
             className={cn(
-              "size-5 transition-all",
-              amount > 0 && "fill-current"
+              "size-5 transition-all text-[#fbbf24]",
+              amount > 0 && "fill-[#fbbf24]"
             )}
           />
           {isLoading

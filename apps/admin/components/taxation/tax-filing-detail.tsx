@@ -598,7 +598,7 @@ function DocumentsCard({ taxFilingInfo }: { taxFilingInfo: TaxFiling }) {
             Payment Receipt
           </p>
           <PhotoProvider>
-            <PhotoView src={taxFilingInfo.paymentDoc}>
+            <PhotoView src={taxFilingInfo.paymentDoc ?? undefined}>
               <Button size="sm" variant="link">
                 View <LinkIcon />
               </Button>

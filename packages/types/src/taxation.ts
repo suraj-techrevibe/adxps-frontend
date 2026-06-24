@@ -55,7 +55,6 @@ type TaxFiling = {
     bankName: string;
   };
   identificationDoc: string;
-  paymentDoc: string;
   notes: string | null;
   hasAgreed: boolean;
   workflow: BookingWorkflow;
@@ -112,7 +111,6 @@ type TaxFilingCreatePayload = {
     bankName: string;
   };
   identificationDoc: string;
-  paymentDoc: string;
   notes?: string;
   hasAgreed: boolean;
 };

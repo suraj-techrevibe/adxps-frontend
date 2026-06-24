@@ -157,10 +157,6 @@ const taxFilingFormSchema = z
       files: z.array(z.instanceof(File)),
       asset: z.string().optional(),
     }),
-    paymentDoc: z.object({
-      files: z.array(z.instanceof(File)),
-      asset: z.string().optional(),
-    }),
     notes: z.string().optional(),
     hasAgreed: z.boolean().refine((value) => value, {
       error: "Please provide your consent to proceed.",
@@ -322,13 +318,6 @@ const taxFilingFormSchema = z
       });
     }
 
-    if (!values.paymentDoc?.asset) {
-      ctx.addIssue({
-        code: "custom",
-        message: "Please upload document.",
-        path: ["paymentDoc", "files"],
-      });
-    }
   });
 
 type TaxFilingFormValues = z.infer<typeof taxFilingFormSchema>;

@@ -12,11 +12,32 @@ import {
 } from "@workspace/types/inquiry";
 import { apiSlice } from "@/store/slices/api-slice";
 
+type CreateCheckoutPayload = {
+  successUrl: string;
+  cancelUrl: string;
+};
+
+type CreateCheckoutResult = {
+  url: string;
+  sessionId: string;
+};
+
 const taxationApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     createTaxFiling: builder.mutation<TaxFiling, TaxFilingCreatePayload>({
       query: (body) => ({
         url: "/taxation/filings",
+        method: "POST",
+        body,
+      }),
+    }),
+
+    createTaxFilingCheckout: builder.mutation<
+      CreateCheckoutResult,
+      { filingId: string } & CreateCheckoutPayload
+    >({
+      query: ({ filingId, ...body }) => ({
+        url: `/taxation/filings/${filingId}/checkout`,
         method: "POST",
         body,
       }),
@@ -59,6 +80,7 @@ const taxationApi = apiSlice.injectEndpoints({
 
 export const {
   useCreateTaxFilingMutation,
+  useCreateTaxFilingCheckoutMutation,
   useCreateTaxExpertBookingMutation,
   useCreateLoanInquiryMutation,
   useCreateContactSubmissionMutation,

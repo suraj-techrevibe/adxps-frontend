@@ -1,9 +1,8 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
 import Image from "next/image";
-import { useFormContext } from "react-hook-form";
+import { useFormContext, useWatch } from "react-hook-form";
 import { UploadIcon, XIcon } from "lucide-react";
 
 import {
@@ -38,15 +37,20 @@ import { Checkbox } from "@workspace/ui/components/checkbox";
 
 import { useUploadAssetMutation } from "@/store/api/asset-api";
 import { TaxFilingFormValues } from "@/schemas/tax-filing-form";
+import { visaStatusOptions } from "@/constants/visa-status-options";
 import { FieldBox } from "@/components/tax-filing/field-box";
 
 export function TaxFilingThirdForm() {
   const [uploadIdentificationDoc, { isLoading: isIdentificationDocUploading }] =
     useUploadAssetMutation();
-  const [uploadPaymentDoc, { isLoading: isPaymentDocUploading }] =
-    useUploadAssetMutation();
 
   const form = useFormContext<TaxFilingFormValues>();
+
+  const visaStatusValue = useWatch({ control: form.control, name: "visaStatus" });
+  const selectedOption = visaStatusOptions.find(
+    (opt) => opt.value === visaStatusValue
+  );
+  const fee = selectedOption?.fee ?? 0;
 
   const onFileReject = React.useCallback(
     (_file: File, message: string) => {
@@ -75,26 +79,6 @@ export function TaxFilingThirdForm() {
           : "An unknown error occurred while uploading."
       );
       form.setValue("identificationDoc.files", []);
-    }
-  }
-
-  async function handleUploadPaymentDoc(files: File[]) {
-    try {
-      if (files[0]) {
-        const formData = new FormData();
-        formData.append("file", files[0]);
-
-        const asset = await uploadPaymentDoc(formData).unwrap();
-        form.setValue("paymentDoc", { asset: asset.url, files: [] });
-        form.clearErrors("paymentDoc.files");
-      }
-    } catch (error) {
-      toast.error(
-        error instanceof Error
-          ? error.message
-          : "An unknown error occurred while uploading."
-      );
-      form.setValue("paymentDoc.files", []);
     }
   }
 
@@ -176,7 +160,7 @@ export function TaxFilingThirdForm() {
         <div className="flex flex-col gap-1">
           <p className="leading-none font-semibold">Proof of Identity</p>
           <p className="text-muted-foreground text-sm">
-            Please upload a valid identification document, such as a driver’s
+            Please upload a valid identification document, such as a driver&apos;s
             license or passport, to verify your identity. Ensure the document is
             clear and legible.
           </p>
@@ -297,142 +281,13 @@ export function TaxFilingThirdForm() {
       </div>
 
       <div className="flex flex-col gap-6">
-        <div className="flex flex-col gap-1">
-          <p className="leading-none font-semibold">Payment Confirmation</p>
-          <p className="text-muted-foreground text-sm">
-            Please check the pricing for your service{" "}
-            <Link
-              prefetch={false}
-              href="/pricing"
-              target="_blank"
-              className="underline"
-            >
-              here
-            </Link>
-            , make the payment based on the service you want, and upload a
-            screenshot of the bank transaction as proof of payment.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 gap-4">
-          <Alert>
-            <AlertTitle>Account Details</AlertTitle>
-            <AlertDescription>
-              Account Name: Enfinite Advisory PTY LTD
-              <br />
-              BSB: 062000
-              <br />
-              Account Number: 16265667
-              <br />
-              Reference: Your Name_Tax
-            </AlertDescription>
-          </Alert>
-
-          <FormField
-            control={form.control}
-            name="paymentDoc.files"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Bank Payment Receipt</FormLabel>
-                <FormControl>
-                  <FileUpload
-                    maxFiles={1}
-                    multiple={false}
-                    maxSize={1 * 1024 * 1024}
-                    accept="image/png, image/jpg, image/jpeg"
-                    className="w-full"
-                    value={field.value}
-                    onValueChange={field.onChange}
-                    onUpload={handleUploadPaymentDoc}
-                    onFileReject={onFileReject}
-                    disabled={
-                      isPaymentDocUploading || !!form.watch("paymentDoc.asset")
-                    }
-                  >
-                    <FileUploadDropzone>
-                      <div className="flex flex-col items-center gap-1 text-center">
-                        <div className="flex items-center justify-center rounded-full border p-2.5">
-                          <UploadIcon className="size-6 text-muted-foreground" />
-                        </div>
-                        <p className="font-medium text-sm">
-                          Drag & drop files here
-                        </p>
-                        <p className="text-muted-foreground text-xs">
-                          Or click to browse (max 1 files, up to 1MB each)
-                        </p>
-                      </div>
-                      <FileUploadTrigger asChild>
-                        <Button
-                          variant="outline"
-                          size="sm"
-                          className="mt-2 w-fit"
-                        >
-                          Browse files
-                        </Button>
-                      </FileUploadTrigger>
-                    </FileUploadDropzone>
-
-                    <FileUploadList>
-                      {field.value.map((file, index) => (
-                        <FileUploadItem key={index} value={file}>
-                          <FileUploadItemPreview />
-                          <FileUploadItemMetadata />
-                          <FileUploadItemDelete asChild>
-                            <Button
-                              variant="ghost"
-                              size="icon"
-                              className="size-7"
-                              onClick={() => {
-                                form.setValue("paymentDoc.asset", undefined);
-                                form.setValue("paymentDoc.files", []);
-                              }}
-                              disabled={isPaymentDocUploading}
-                            >
-                              {isPaymentDocUploading ? <Spinner /> : <XIcon />}
-                            </Button>
-                          </FileUploadItemDelete>
-                        </FileUploadItem>
-                      ))}
-                    </FileUploadList>
-                  </FileUpload>
-                </FormControl>
-
-                {form.watch("paymentDoc.asset") && (
-                  <div className="flex flex-col gap-2">
-                    <div className="relative flex items-center justify-between gap-2.5 rounded-md border p-3">
-                      <Image
-                        src={form.watch("paymentDoc.asset") ?? ""}
-                        alt="payment-doc"
-                        width={40}
-                        height={40}
-                        unoptimized={true}
-                        className="size-10 rounded border object-cover"
-                      />
-
-                      <Button
-                        type="button"
-                        variant="ghost"
-                        size="icon"
-                        className="size-7"
-                        onClick={() =>
-                          form.setValue("paymentDoc.asset", undefined)
-                        }
-                      >
-                        <XIcon />
-                      </Button>
-                    </div>
-                  </div>
-                )}
-
-                <FormDescription>
-                  Please note that only image files in PNG, JPG, or JPEG format
-                  are supported.
-                </FormDescription>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        </div>
+        <Alert>
+          <AlertTitle>Service Fee</AlertTitle>
+          <AlertDescription>
+            The service fee for <strong>{selectedOption?.label ?? "your visa status"}</strong> is <strong>AUD ${fee}</strong>.
+            After submitting this form, you will be redirected to Stripe to complete payment.
+          </AlertDescription>
+        </Alert>
       </div>
 
       <div className="flex flex-col gap-6">

@@ -8,15 +8,11 @@ import {
 } from "lucide-react";
 import React from "react";
 import Link from "next/link";
+import { useRouter, useSearchParams } from "next/navigation";
 import { format } from "date-fns";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 
-import {
-  Alert,
-  AlertDescription,
-  AlertTitle,
-} from "@workspace/ui/components/alert";
 import { Form } from "@workspace/ui/components/form";
 import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
@@ -35,16 +31,25 @@ import { VisaStatusEnum } from "@workspace/types/shared";
 import { useAppSelector } from "@/hooks/use-app-selector";
 import { extractName } from "@workspace/utils/extract-name";
 import { TaxFilingCreatePayload } from "@workspace/types/taxation";
-import { useCreateTaxFilingMutation } from "@/store/api/taxation-api";
+import {
+  useCreateTaxFilingMutation,
+  useCreateTaxFilingCheckoutMutation,
+} from "@/store/api/taxation-api";
 
 export function TaxFilingForm() {
   const [activeTab, setActiveTab] = React.useState<string>("first");
-  const [isFormSubmitted, setIsFormSubmitted] = React.useState<boolean>(false);
 
   const profile = useAppSelector((state) => state.profile.info);
+  const router = useRouter();
+  const searchParams = useSearchParams();
 
   const [createTaxFiling, { isLoading: isFormSubmitting }] =
     useCreateTaxFilingMutation();
+  const [createTaxFilingCheckout, { isLoading: isRedirectingToStripe }] =
+    useCreateTaxFilingCheckoutMutation();
+
+  const paymentSuccess = searchParams.get("payment") === "success";
+  const paymentCancelled = searchParams.get("payment") === "cancelled";
 
   const form = useForm<TaxFilingFormValues>({
     mode: "onSubmit",
@@ -96,10 +101,6 @@ export function TaxFilingForm() {
         bankName: "",
       },
       identificationDoc: {
-        files: [],
-        asset: undefined,
-      },
-      paymentDoc: {
         files: [],
         asset: undefined,
       },
@@ -174,16 +175,24 @@ export function TaxFilingForm() {
             : { hasSpouseForFullYear: false },
         bank: formValues.bank!,
         identificationDoc: formValues.identificationDoc?.asset ?? "",
-        paymentDoc: formValues.paymentDoc?.asset ?? "",
         ...(!!formValues.notes?.length && { notes: formValues.notes }),
         hasAgreed: formValues.hasAgreed!,
       };
 
-      await createTaxFiling(payload);
-      toast.success("Form has been submitted successfully.");
+      const filing = await createTaxFiling(payload).unwrap();
       form.reset();
       setActiveTab("first");
-      setIsFormSubmitted(true);
+
+      const successUrl = `${window.location.origin}/file-tax?payment=success`;
+      const cancelUrl = `${window.location.origin}/file-tax?payment=cancelled`;
+
+      const { url } = await createTaxFilingCheckout({
+        filingId: filing.id,
+        successUrl,
+        cancelUrl,
+      }).unwrap();
+
+      window.location.href = url;
     } catch {
       toast.error("Failed to file tax.");
     }
@@ -245,7 +254,6 @@ export function TaxFilingForm() {
         const isThirdFromValid = await form.trigger([
           "bank",
           "identificationDoc",
-          "paymentDoc",
           "notes",
           "hasAgreed",
         ]);
@@ -272,18 +280,18 @@ export function TaxFilingForm() {
     }
   }, [profile, form]);
 
-  if (isFormSubmitted) {
+  if (paymentSuccess) {
     return (
       <section className="text-center max-w-2xl mx-auto flex flex-col gap-4 items-center justify-center h-96">
         <PartyPopperIcon className="w-10 h-10" />
 
-        <h2 className="text-4xl font-black">Congratulations</h2>
+        <h2 className="text-4xl font-black">Payment Successful</h2>
 
         <div className="flex flex-col gap-1">
           <p className="text-sm text-muted-foreground">
-            Your tax return has been successfully submitted. You&apos;ve taken
-            an important step toward staying financially organized and
-            compliant.
+            Your tax return has been successfully submitted and payment received.
+            You&apos;ve taken an important step toward staying financially
+            organized and compliant.
           </p>
           <p className="text-sm text-muted-foreground">
             Please check your email for a confirmation receipt and other steps.
@@ -293,6 +301,25 @@ export function TaxFilingForm() {
         <Link prefetch={false} href="/">
           <Button>Go to home</Button>
         </Link>
+      </section>
+    );
+  }
+
+  if (paymentCancelled) {
+    return (
+      <section className="text-center max-w-2xl mx-auto flex flex-col gap-4 items-center justify-center h-96">
+        <h2 className="text-4xl font-black">Payment Cancelled</h2>
+
+        <div className="flex flex-col gap-1">
+          <p className="text-sm text-muted-foreground">
+            Your tax return has been saved, but the payment was not completed.
+            You can submit a new filing to try again.
+          </p>
+        </div>
+
+        <Button onClick={() => router.push("/file-tax")}>
+          Try Again
+        </Button>
       </section>
     );
   }
@@ -373,11 +400,11 @@ export function TaxFilingForm() {
               </Button>
               <Button
                 type="button"
-                disabled={isFormSubmitting}
+                disabled={isFormSubmitting || isRedirectingToStripe}
                 onClick={handleNextButton}
                 className="min-w-24"
               >
-                {isFormSubmitting ? (
+                {isFormSubmitting || isRedirectingToStripe ? (
                   <Spinner />
                 ) : (
                   <>

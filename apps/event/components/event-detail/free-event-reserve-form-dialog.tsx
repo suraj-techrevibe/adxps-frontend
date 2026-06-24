@@ -81,7 +81,8 @@ export function FreeEventReserveFormDialog({
         throw new Error("Event is not published.");
       }
 
-      if (!eventInfo.isFree) {
+      const ticket = eventInfo.tickets.find((t) => t.variant === formValues.ticketVariant);
+      if (!eventInfo.isFree && (!ticket || ticket.price !== 0)) {
         throw new Error("Event must be free.");
       }
 

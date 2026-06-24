@@ -165,6 +165,7 @@ export type EventTicketsCheckoutResponse = {
 export type ReserveFreeEventPayload = {
   slug: string;
   body: {
+    ticketVariant: string;
     customer: {
       name: string;
       email: string;
@@ -301,6 +302,7 @@ export type DonationCheckoutPayload = {
       phone?: string;
     };
     message?: string;
+    ticketVariant?: string;
   };
 };
 

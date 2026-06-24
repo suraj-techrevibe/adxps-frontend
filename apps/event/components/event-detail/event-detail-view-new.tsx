@@ -129,7 +129,9 @@ export function EventDetailViewNew({ eventInfo }: EventDetailViewNewProps) {
 
           <div className="lg:col-span-1 space-y-6">
             {!isSaleClosed && <EventTicketActionCard eventInfo={eventInfo} />}
-            <EventDonationCard eventSlug={eventInfo.slug} currency="AUD" />
+            {eventInfo.isFree && (
+              <EventDonationCard eventSlug={eventInfo.slug} currency={eventInfo.currency || "AUD"} />
+            )}
           </div>
         </div>
 

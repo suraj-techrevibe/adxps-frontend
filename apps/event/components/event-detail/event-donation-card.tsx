@@ -19,12 +19,11 @@ import { useDonateToEventMutation } from "@/store/api/eventApi";
 import { EventInfo } from "@workspace/types/event";
 import { FreeDonationRegisterDialog } from "@/components/event-detail/free-donation-register-dialog";
 
-const PRESET_AMOUNTS = [0, 15, 20, 25];
+const PRESET_AMOUNTS = [0, 15, 25];
 const AMOUNT_MESSAGES: Record<number, string> = {
   0: "Free",
-  15: "Supporter",
-  20: "Backer",
-  25: "Patron",
+  15: "You're amazing!",
+  25: "Making a difference!",
 };
 
 type EventDonationCardProps = {
@@ -99,15 +98,13 @@ export function EventDonationCard({
       <div className="flex items-center gap-3">
         <span className="relative flex size-11 shrink-0 items-center justify-center rounded-full border border-white/80 bg-gradient-to-br from-[#fde68a] via-[#f59e0b] to-[#d97706] shadow-[0_10px_18px_rgba(245,158,11,0.22)] ring-2 ring-[#fef3c7]">
           <HeartIcon className="size-6 text-white" strokeWidth={3} />
-          <span className="absolute -right-0.5 top-0.5 size-1.5 rotate-45 rounded-[1px] bg-[#fcd34d]" />
-          <span className="absolute -right-2 top-3 size-2 rotate-45 rounded-[1px] bg-[#fcd34d]" />
         </span>
         <div className="min-w-0">
           <h3 className="text-xl font-bold leading-tight text-[#06265b]">
-            Support this event
+            Reserve {eventInfo.tickets[0]?.variant || "Ticket"}
           </h3>
           <p className="mt-0.5 text-xs leading-snug text-[#687385]">
-            Your support helps us create more moments like this.
+            Choose your pass type or support us with a donation.
           </p>
         </div>
       </div>
@@ -171,16 +168,10 @@ export function EventDonationCard({
         disabled={amount <= 0 || isLoading || selected === 0}
         onClick={handleDonate}
       >
-        <HeartIcon
-          className={cn(
-            "size-5 transition-all text-[#fbbf24]",
-            amount > 0 && "fill-[#fbbf24]"
-          )}
-        />
         {isLoading
           ? "Redirecting..."
           : amount > 0
-            ? `Donate $${amount}`
+            ? `Reserve ${eventInfo.tickets[0]?.variant || "Ticket"} now`
             : "Choose an amount"}
       </Button>
 
@@ -199,16 +190,16 @@ export function EventDonationCard({
         {donationContent}
       </section>
 
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-background border-t px-6 w-full h-20 z-0">
+      <div className="lg:hidden fixed bottom-24 left-0 right-0 bg-background border-t border-b border-border px-6 w-full h-20 z-0">
         <div className="flex items-center justify-between w-full h-full">
           <div>
-            <h3 className="text-xl font-extrabold">Support this event</h3>
+            <h3 className="text-xl font-extrabold">Reserve {eventInfo.tickets[0]?.variant || "Ticket"}</h3>
             <p className="text-xs text-muted-foreground">
-              Choose an amount to donate
+              Choose your pass type
             </p>
           </div>
           <Button onClick={() => setIsDrawerOpen(true)}>
-            Donate Now
+            Select
           </Button>
         </div>
       </div>
@@ -216,9 +207,9 @@ export function EventDonationCard({
       <Drawer open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
         <DrawerContent>
           <DrawerHeader>
-            <DrawerTitle>Support this event</DrawerTitle>
+            <DrawerTitle>Reserve {eventInfo.tickets[0]?.variant || "Ticket"}</DrawerTitle>
             <DrawerDescription className="sr-only">
-              Choose your donation amount
+              Choose your pass type
             </DrawerDescription>
           </DrawerHeader>
 

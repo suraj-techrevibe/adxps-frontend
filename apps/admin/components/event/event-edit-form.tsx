@@ -26,6 +26,7 @@ import { useFieldArray, useForm, useFormContext } from "react-hook-form";
 import {
   Form,
   FormControl,
+  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -160,6 +161,8 @@ export function EventEditForm() {
       isExternalEvent: "",
       redirectLink: "",
       hightlightText: "",
+      allowDonation: "",
+      donationAmounts: "",
     },
   });
 
@@ -177,6 +180,8 @@ export function EventEditForm() {
         isTransferable,
         isExternalEvent,
         redirectLink,
+        allowDonation,
+        donationAmounts,
         ...others
       } = formValues;
 
@@ -242,6 +247,15 @@ export function EventEditForm() {
         isTransferable: isTransferable === "yes",
         isExternalEvent: isExternalEvent === "yes",
         redirectLink: isExternalEvent === "yes" ? redirectLink : null,
+        allowDonation: allowDonation === "yes",
+        donationAmounts: donationAmounts
+          ? donationAmounts
+              .split(",")
+              .map((s) => s.trim())
+              .filter((s) => s.length > 0)
+              .map(Number)
+              .filter((n) => !isNaN(n))
+          : [],
       };
 
       await updateEvent({
@@ -333,6 +347,8 @@ export function EventEditForm() {
             ? eventInfo.redirectLink
             : "",
         hightlightText: eventInfo.hightlightText ?? "",
+        allowDonation: eventInfo.allowDonation ? "yes" : "no",
+        donationAmounts: eventInfo.donationAmounts?.join(", ") ?? "",
       });
     }
   }, [eventInfo, form]);
@@ -375,6 +391,7 @@ export function EventEditForm() {
         <EventTicketsFormCard />
         <EventGuestsFormCard />
         <EventOrganizerFormCard />
+        <EventDonationSettingsFormCard />
         <EventAdditionalInfoFormCard />
 
         <div className="col-span-1 sm:col-span-2 flex justify-end">
@@ -1672,6 +1689,60 @@ function EventOrganizerFormCard() {
               <FormControl>
                 <Input placeholder="Enter email address" {...field} />
               </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+      </CardContent>
+    </Card>
+  );
+}
+
+function EventDonationSettingsFormCard() {
+  const form = useFormContext<EventFormValues>();
+
+  return (
+    <Card className="col-span-1 sm:col-span-2 py-4 gap-2 shadow-xs">
+      <CardHeader className="px-4">
+        <CardTitle>Donation Settings</CardTitle>
+      </CardHeader>
+      <CardContent className="px-4 grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+        <FormField
+          control={form.control}
+          name="allowDonation"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Allow Donation / Registration</FormLabel>
+              <Select
+                key={field.value}
+                value={field.value}
+                onValueChange={field.onChange}
+              >
+                <FormControl>
+                  <SelectTrigger className="w-full">
+                    <SelectValue placeholder="Select an option" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  <SelectItem value="yes">Yes</SelectItem>
+                  <SelectItem value="no">No</SelectItem>
+                </SelectContent>
+              </Select>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="donationAmounts"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Donation Amounts</FormLabel>
+              <FormControl>
+                <Input placeholder="e.g. 0, 15, 20, 25" {...field} />
+              </FormControl>
+              <FormDescription>Comma-separated list of amounts to show on the donation card.</FormDescription>
               <FormMessage />
             </FormItem>
           )}

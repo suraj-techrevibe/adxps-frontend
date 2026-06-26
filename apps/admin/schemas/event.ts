@@ -336,6 +336,10 @@ const eventFormSchema = z
     }),
     redirectLink: z.string().trim().optional(),
     hightlightText: z.string().trim().optional(),
+    allowDonation: z.string().nonempty({
+      error: "Please select an option.",
+    }),
+    donationAmounts: z.string().trim().optional(),
   })
   .superRefine((values, ctx) => {
     if (values.isFree === "no") {

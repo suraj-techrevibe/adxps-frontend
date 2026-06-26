@@ -96,6 +96,8 @@ export type EventInfo = {
   status: EventStatusEnum;
   managementUsers: EventManagementUser[];
   relatedEvents?: EventInfo[];
+  allowDonation: boolean;
+  donationAmounts: number[];
   createdAt: string;
   updatedAt: string;
 };
@@ -120,6 +122,8 @@ export type EventCreatePayload = {
   isExternalEvent: boolean;
   redirectLink?: string | null;
   hightlightText?: string | null;
+  allowDonation?: boolean;
+  donationAmounts?: number[];
 };
 
 export type EventUpdatePayload = {

@@ -19,11 +19,11 @@ import { useDonateToEventMutation } from "@/store/api/eventApi";
 import { EventInfo } from "@workspace/types/event";
 import { FreeDonationRegisterDialog } from "@/components/event-detail/free-donation-register-dialog";
 
-const PRESET_AMOUNTS = [0, 15, 25];
 const AMOUNT_MESSAGES: Record<number, string> = {
   0: "Free",
-  15: "You're amazing!",
-  25: "Making a difference!",
+  15: "Supporter",
+  20: "Backer",
+  25: "Patron",
 };
 
 type EventDonationCardProps = {
@@ -39,8 +39,13 @@ export function EventDonationCard({
   const [isDrawerOpen, setIsDrawerOpen] = React.useState(false);
   const [donateToEvent, { isLoading }] = useDonateToEventMutation();
 
+  if (!eventInfo.allowDonation) return null;
+
   const eventSlug = eventInfo.slug;
   const currency = eventInfo.currency || "AUD";
+  const presetAmounts = eventInfo.donationAmounts?.length
+    ? eventInfo.donationAmounts
+    : [0, 15, 20, 25];
 
   React.useEffect(() => {
     if (selected === 0) {
@@ -110,7 +115,7 @@ export function EventDonationCard({
       </div>
 
       <div className="grid grid-cols-3 gap-2">
-        {PRESET_AMOUNTS.map((value) => (
+        {presetAmounts.map((value) => (
           <button
             key={value}
             type="button"
@@ -137,7 +142,7 @@ export function EventDonationCard({
                 selected === value && "text-[#a61139]"
               )}
             >
-              {AMOUNT_MESSAGES[value]}
+              {AMOUNT_MESSAGES[value] ?? ""}
             </span>
           </button>
         ))}

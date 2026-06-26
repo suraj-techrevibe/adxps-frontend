@@ -240,7 +240,7 @@ export function EventTicketActionCard({
           ticketVariant: ticket.variant,
         },
       }).unwrap();
-      window.location.href = res.url;
+      if (res.url) window.location.href = res.url;
     } catch (error: unknown) {
       let errorMessage = "Failed to process payment";
 

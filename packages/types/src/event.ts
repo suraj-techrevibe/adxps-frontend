@@ -307,5 +307,6 @@ export type DonationCheckoutPayload = {
 };
 
 export type DonationCheckoutResponse = {
-  url: string;
+  url?: string;
+  success?: boolean;
 };

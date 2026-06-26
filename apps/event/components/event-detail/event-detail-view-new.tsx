@@ -1,10 +1,9 @@
 "use client";
 
-import { AlertCircleIcon } from "lucide-react";
 import React from "react";
 import Image from "next/image";
 import { isBefore } from "date-fns";
-
+import { AlertCircleIcon } from "lucide-react";
 import { Badge } from "@workspace/ui/components/badge";
 import { Alert, AlertTitle } from "@workspace/ui/components/alert";
 import {
@@ -129,8 +128,8 @@ export function EventDetailViewNew({ eventInfo }: EventDetailViewNewProps) {
 
           <div className="lg:col-span-1 space-y-6">
             {!isSaleClosed && <EventTicketActionCard eventInfo={eventInfo} />}
-            {eventInfo.isFree && !isSaleClosed && (
-              <EventDonationCard eventSlug={eventInfo.slug} currency={eventInfo.currency || "AUD"} />
+            {!isSaleClosed && (
+              <EventDonationCard eventInfo={eventInfo} />
             )}
           </div>
         </div>

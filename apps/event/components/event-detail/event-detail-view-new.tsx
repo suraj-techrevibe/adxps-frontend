@@ -2,6 +2,15 @@
 
 import React from "react";
 import Image from "next/image";
+import {
+  Drawer,
+  DrawerContent,
+  DrawerDescription,
+  DrawerFooter,
+  DrawerHeader,
+  DrawerTitle,
+} from "@workspace/ui/components/drawer";
+import { Button } from "@workspace/ui/components/button";
 import { isBefore } from "date-fns";
 import { AlertCircleIcon } from "lucide-react";
 import { Badge } from "@workspace/ui/components/badge";
@@ -39,6 +48,8 @@ export function EventDetailViewNew({ eventInfo }: EventDetailViewNewProps) {
     ),
     new Date()
   );
+
+  const [isMobileBookingOpen, setIsMobileBookingOpen] = React.useState(false);
 
   const relatedEvents = eventInfo.relatedEvents ?? [];
 
@@ -126,13 +137,49 @@ export function EventDetailViewNew({ eventInfo }: EventDetailViewNewProps) {
             )}
           </div>
 
-          <div className="lg:col-span-1 space-y-6">
+          <div className="hidden lg:block lg:col-span-1 space-y-6">
             {!isSaleClosed && <EventTicketActionCard eventInfo={eventInfo} />}
             {!isSaleClosed && (
               <EventDonationCard eventInfo={eventInfo} />
             )}
           </div>
         </div>
+
+        {!isSaleClosed && (
+          <>
+            <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-background border-t px-6 w-full h-20 z-50">
+              <div className="flex items-center justify-between w-full h-full">
+                <div>
+                  <h3 className="text-xl font-extrabold">{eventInfo.title}</h3>
+                  <p className="text-xs text-muted-foreground">Reserve your spot</p>
+                </div>
+                <Button onClick={() => setIsMobileBookingOpen(true)}>
+                  Reserve
+                </Button>
+              </div>
+            </div>
+
+            <Drawer open={isMobileBookingOpen} onOpenChange={setIsMobileBookingOpen}>
+              <DrawerContent>
+                <DrawerHeader>
+                  <DrawerTitle>{eventInfo.title}</DrawerTitle>
+                  <DrawerDescription className="sr-only">
+                    Book your tickets
+                  </DrawerDescription>
+                </DrawerHeader>
+                <div className="px-4 pb-4 space-y-6">
+                  <EventTicketActionCard eventInfo={eventInfo} hideMobileUI />
+                  <EventDonationCard eventInfo={eventInfo} hideMobileUI />
+                </div>
+                <DrawerFooter>
+                  <Button variant="outline" onClick={() => setIsMobileBookingOpen(false)}>
+                    Close
+                  </Button>
+                </DrawerFooter>
+              </DrawerContent>
+            </Drawer>
+          </>
+        )}
 
         {relatedEvents.length > 0 && (
           <div className="space-y-4 pt-6 border-t">

@@ -28,10 +28,12 @@ const AMOUNT_MESSAGES: Record<number, string> = {
 
 type EventDonationCardProps = {
   eventInfo: EventInfo;
+  hideMobileUI?: boolean;
 };
 
 export function EventDonationCard({
   eventInfo,
+  hideMobileUI = false,
 }: EventDonationCardProps) {
   const [selected, setSelected] = React.useState<number | null>(null);
   const [custom, setCustom] = React.useState<string>("");
@@ -191,11 +193,12 @@ export function EventDonationCard({
 
   return (
     <>
-      <section className="h-fit rounded-2xl border border-[#eadfd2] bg-[#fffaf3] px-4 py-4 shadow-[0_12px_32px_rgba(75,52,25,0.1)] hidden lg:block">
+      <section className={`h-fit rounded-2xl border border-[#eadfd2] bg-[#fffaf3] px-4 py-4 shadow-[0_12px_32px_rgba(75,52,25,0.1)] ${hideMobileUI ? 'block' : 'hidden lg:block'}`}>
         {donationContent}
       </section>
 
-      <div className="lg:hidden fixed bottom-24 left-0 right-0 bg-background border-t border-b border-border px-6 w-full h-20 z-0">
+      {!hideMobileUI && (
+        <div className="lg:hidden fixed bottom-24 left-0 right-0 bg-background border-t border-b border-border px-6 w-full h-20 z-0">
         <div className="flex items-center justify-between w-full h-full">
           <div>
             <h3 className="text-xl font-extrabold">Reserve {eventInfo.tickets[0]?.variant || "Ticket"}</h3>
@@ -208,7 +211,9 @@ export function EventDonationCard({
           </Button>
         </div>
       </div>
+      )}
 
+      {!hideMobileUI && (
       <Drawer open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
         <DrawerContent>
           <DrawerHeader>
@@ -229,6 +234,7 @@ export function EventDonationCard({
           </DrawerFooter>
         </DrawerContent>
       </Drawer>
+      )}
 
       <FreeDonationRegisterDialog
         eventInfo={eventInfo}

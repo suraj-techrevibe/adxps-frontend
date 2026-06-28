@@ -45,6 +45,7 @@ import { roundOffFractionalNumber } from "@workspace/utils/round-off-fractional-
 
 type EventTicketActionCardProps = {
   eventInfo: EventInfo;
+  hideMobileUI?: boolean;
 };
 
 type TicketUrgency =
@@ -101,6 +102,7 @@ function hasMixedPricing(tickets: EventInfo["tickets"]): boolean {
 
 export function EventTicketActionCard({
   eventInfo,
+  hideMobileUI = false,
 }: EventTicketActionCardProps) {
   const [bookedTickets, setBookedTickets] = React.useState(
     eventInfo.tickets.reduce(
@@ -256,7 +258,7 @@ export function EventTicketActionCard({
 
   return (
     <>
-      <Card className="gap-4 h-fit hidden lg:flex">
+      <Card className={`gap-4 h-fit ${hideMobileUI ? 'flex flex-col' : 'hidden lg:flex'}`}>
         <CardHeader className={cn(eventInfo.isFree && !isMixed && "hidden")}>
           <CardTitle className="text-lg">Tickets</CardTitle>
         </CardHeader>
@@ -503,7 +505,8 @@ export function EventTicketActionCard({
         defaultVariant={selectedVariant}
       />
 
-      <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-background border-t px-6 w-full h-20 z-0">
+      {!hideMobileUI && (
+        <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-background border-t px-6 w-full h-20 z-0">
         <div className="flex items-center justify-between w-full h-full">
           <div>
             {eventInfo.isFree || isMixed ? (
@@ -562,7 +565,9 @@ export function EventTicketActionCard({
           )}
         </div>
       </div>
+      )}
 
+      {!hideMobileUI && (
       <Drawer open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
         <DrawerContent>
           <DrawerHeader>
@@ -806,6 +811,7 @@ export function EventTicketActionCard({
           </DrawerFooter>
         </DrawerContent>
       </Drawer>
+      )}
     </>
   );
 }

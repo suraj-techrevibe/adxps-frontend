@@ -341,6 +341,7 @@ const eventFormSchema = z
     customPriceAmount1: z.string().trim().optional(),
     customPriceAmount2: z.string().trim().optional(),
     customPriceAmount3: z.string().trim().optional(),
+    customPriceNote: z.string().trim().optional(),
   })
   .superRefine((values, ctx) => {
     if (values.isFree === "no") {

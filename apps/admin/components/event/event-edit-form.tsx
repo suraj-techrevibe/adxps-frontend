@@ -165,6 +165,7 @@ export function EventEditForm() {
       customPriceAmount1: "",
       customPriceAmount2: "",
       customPriceAmount3: "",
+      customPriceNote: "",
     },
   });
 
@@ -183,7 +184,7 @@ export function EventEditForm() {
         isExternalEvent,
         redirectLink,
         allowCustomPrice,
-        customPriceAmount1, customPriceAmount2, customPriceAmount3,
+        customPriceAmount1, customPriceAmount2, customPriceAmount3, customPriceNote,
         ...others
       } = formValues;
 
@@ -253,6 +254,7 @@ export function EventEditForm() {
         customPriceAmounts: [customPriceAmount1, customPriceAmount2, customPriceAmount3]
           .map((s) => (s ? Number(s.trim()) : NaN))
           .filter((n) => !isNaN(n)),
+        customPriceNote: customPriceNote || "",
       };
 
       await updateEvent({
@@ -348,6 +350,7 @@ export function EventEditForm() {
         customPriceAmount1: eventInfo.customPriceAmounts?.[0]?.toString() ?? "",
         customPriceAmount2: eventInfo.customPriceAmounts?.[1]?.toString() ?? "",
         customPriceAmount3: eventInfo.customPriceAmounts?.[2]?.toString() ?? "",
+        customPriceNote: eventInfo.customPriceNote ?? "",
       });
     }
   }, [eventInfo, form]);
@@ -1734,6 +1737,7 @@ function EventCustomPriceSettingsFormCard() {
         />
 
         {watchAllowCustomPrice === "yes" && (
+        <>
         <div className="col-span-1 sm:col-span-2 flex gap-3">
           <FormField
             control={form.control}
@@ -1775,6 +1779,22 @@ function EventCustomPriceSettingsFormCard() {
             )}
           />
         </div>
+        <div className="col-span-1 sm:col-span-2">
+          <FormField
+            control={form.control}
+            name="customPriceNote"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Note (displays below reserve button)</FormLabel>
+                <FormControl>
+                  <Input placeholder="Thank you for your support!" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+        </>
         )}
       </CardContent>
     </Card>

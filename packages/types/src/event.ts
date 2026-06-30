@@ -98,6 +98,7 @@ export type EventInfo = {
   relatedEvents?: EventInfo[];
   allowCustomPrice: boolean;
   customPriceAmounts: number[];
+  customPriceNote?: string;
   createdAt: string;
   updatedAt: string;
 };
@@ -124,6 +125,7 @@ export type EventCreatePayload = {
   hightlightText?: string | null;
   allowCustomPrice?: boolean;
   customPriceAmounts?: number[];
+  customPriceNote?: string;
 };
 
 export type EventUpdatePayload = {

@@ -104,7 +104,7 @@ export function EventCustomPriceCard({
             Reserve {eventInfo.tickets[0]?.variant || "Ticket"}
           </h3>
           <p className="mt-0.5 text-xs leading-snug text-[#687385]">
-            Choose your pass type or set your own price.
+            Your support helps us create more moments like this.
           </p>
         </div>
       </div>
@@ -174,6 +174,12 @@ export function EventCustomPriceCard({
             ? `Reserve ${eventInfo.tickets[0]?.variant || "Ticket"} now`
             : "Choose an amount"}
       </Button>
+
+      {eventInfo.customPriceNote && (
+        <p className="text-center text-xs font-medium text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2 leading-relaxed">
+          {eventInfo.customPriceNote}
+        </p>
+      )}
 
       <p className="flex items-center justify-center gap-1.5 text-center text-xs text-[#77726e]">
         <LockKeyholeIcon className="size-3.5" />

@@ -163,6 +163,7 @@ export function EventCreateForm({
       customPriceAmount1: "",
       customPriceAmount2: "",
       customPriceAmount3: "",
+      customPriceNote: "",
     },
   });
 
@@ -172,7 +173,7 @@ export function EventCreateForm({
       const {
         cover, images, venue, schedule, currency, isFree,
         tickets, minimumAge, isTransferable, policy, isExternalEvent, redirectLink, allowCustomPrice,
-        customPriceAmount1, customPriceAmount2, customPriceAmount3,
+        customPriceAmount1, customPriceAmount2, customPriceAmount3, customPriceNote,
         ...others
       } = formValues;
 
@@ -213,6 +214,7 @@ export function EventCreateForm({
         customPriceAmounts: [customPriceAmount1, customPriceAmount2, customPriceAmount3]
           .map((s) => (s ? Number(s.trim()) : NaN))
           .filter((n) => !isNaN(n)),
+        customPriceNote: customPriceNote || "",
       };
 
       await onCreateEvent(payload);
@@ -1248,6 +1250,7 @@ function EventCustomPriceSettingsFormCard() {
         />
 
         {watchAllowCustomPrice === "yes" && (
+        <>
         <div className="col-span-1 sm:col-span-2 flex gap-3">
           <FormField
             control={form.control}
@@ -1289,6 +1292,22 @@ function EventCustomPriceSettingsFormCard() {
             )}
           />
         </div>
+        <div className="col-span-1 sm:col-span-2">
+          <FormField
+            control={form.control}
+            name="customPriceNote"
+            render={({ field }) => (
+              <FormItem>
+                <FormLabel>Note (displays below reserve button)</FormLabel>
+                <FormControl>
+                  <Input placeholder="Thank you for your support!" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+        </>
         )}
       </CardContent>
     </Card>

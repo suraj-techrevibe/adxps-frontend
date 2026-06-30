@@ -1544,7 +1544,7 @@ function GuestAvatarField({ index }: { index: number }) {
   async function handleDelete() {
     setIsDeleting(true);
     try {
-      await deleteAsset({ url: existingAvatar }).unwrap();
+      await deleteAsset({ url: existingAvatar! }).unwrap();
       form.setValue(`guests.${index}.avatar`, "");
     } catch {
       toast.error("Failed to delete avatar.");
@@ -1861,7 +1861,7 @@ function EventOrganizerFormCard() {
                       onClick={async () => {
                         setIsOrgAvatarDeleting(true);
                         try {
-                          await deleteAsset({ url: existingAvatar }).unwrap();
+                          await deleteAsset({ url: existingAvatar! }).unwrap();
                           form.setValue("organizer.avatar", "");
                         } catch {
                           toast.error("Failed to delete avatar.");

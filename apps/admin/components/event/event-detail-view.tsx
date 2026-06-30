@@ -456,7 +456,6 @@ export function EventDetailView() {
                   </div>
                   </div>
                 </div>
-              </div>
             </div>
           </div>
 

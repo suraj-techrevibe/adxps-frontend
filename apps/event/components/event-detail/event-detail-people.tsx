@@ -3,6 +3,7 @@ import {
   AvatarFallback,
   AvatarImage,
 } from "@workspace/ui/components/avatar";
+import { Badge } from "@workspace/ui/components/badge";
 import { EventInfo } from "@workspace/types/event";
 import { getInitials } from "@workspace/utils/get-initials";
 
@@ -13,45 +14,53 @@ type Props = {
 
 export function EventDetailPeople({ guests, organizer }: Props) {
   return (
-    <>
-      <div className="space-y-3">
-        <h4 className="text-lg font-bold">Our Community and Partners</h4>
-
-        <div className="flex gap-3 items-center">
-          <Avatar className="border shadow-xs size-12">
+    <div className="space-y-6">
+      {/* Organizer */}
+      <div className="space-y-4">
+        <h4 className="text-lg sm:text-xl font-bold">Organized By</h4>
+        <div className="flex items-center gap-4 rounded-xl border bg-card p-4 sm:p-5">
+          <Avatar className="size-14 sm:size-16 border-2 border-primary/20 shadow-sm">
             <AvatarImage src={organizer.avatar || ""} alt={organizer.name} />
-            <AvatarFallback className="text-sm font-bold">
+            <AvatarFallback className="text-base sm:text-lg font-bold">
               {getInitials(organizer.name)}
             </AvatarFallback>
           </Avatar>
-          <div>
-            <p className="text-base font-semibold">{organizer.name}</p>
-            <p className="text-xs text-muted-foreground">Organizer</p>
+          <div className="space-y-0.5">
+            <p className="text-base sm:text-lg font-semibold">{organizer.name}</p>
+            <p className="text-sm text-muted-foreground">Organizer</p>
           </div>
         </div>
+      </div>
 
-        {guests.length > 0 && (
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-4">
+      {/* Guests */}
+      {guests.length > 0 && (
+        <div className="space-y-4">
+          <h4 className="text-lg sm:text-xl font-bold">
+            Our Community &amp; Partners
+          </h4>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             {guests.map((guest, idx) => (
               <div
                 key={idx}
-                className="flex gap-2.5 items-center border p-4 rounded-xl shadow-xs"
+                className="flex items-center gap-3 rounded-xl border bg-card p-3 sm:p-4 hover:shadow-sm transition-shadow"
               >
-                <Avatar className="border shadow-xs size-10">
+                <Avatar className="size-10 sm:size-12 border shadow-xs shrink-0">
                   <AvatarImage src={guest.avatar || ""} alt={guest.name} />
                   <AvatarFallback className="text-sm font-bold">
                     {getInitials(guest.name)}
                   </AvatarFallback>
                 </Avatar>
-                <div>
-                  <p className="text-base font-semibold">{guest.name}</p>
-                  <p className="text-xs text-muted-foreground">{guest.role}</p>
+                <div className="min-w-0">
+                  <p className="text-sm sm:text-base font-semibold truncate">{guest.name}</p>
+                  <Badge variant="secondary" className="text-[11px] px-2 py-0 h-5 font-normal mt-0.5">
+                    {guest.role}
+                  </Badge>
                 </div>
               </div>
             ))}
           </div>
-        )}
-      </div>
-    </>
+        </div>
+      )}
+    </div>
   );
 }

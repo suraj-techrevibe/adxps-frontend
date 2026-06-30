@@ -398,37 +398,35 @@ export function EventDetailView() {
                 )}
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-4">
                 <h4 className="text-lg font-bold">Guests</h4>
 
                 {eventInfo.guests.length === 0 ? (
-                  <div>
-                    <p className="text-sm text-muted-foreground">
-                      This event does not have any guests listed at the moment.
-                    </p>
-                  </div>
+                  <p className="text-sm text-muted-foreground">
+                    This event does not have any guests listed at the moment.
+                  </p>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     {eventInfo.guests.map((guest, idx) => {
                       return (
                         <div
                           key={idx}
-                          className="flex gap-2.5 items-center border p-4 rounded-xl shadow-xs"
+                          className="flex items-center gap-3 rounded-xl border bg-card p-3 sm:p-4 hover:shadow-sm transition-shadow"
                         >
-                          <Avatar className="border shadow-xs size-10">
+                          <Avatar className="size-10 sm:size-12 border shadow-xs shrink-0">
                             <AvatarImage src={guest.avatar || ""} alt={guest.name} />
                             <AvatarFallback className="text-sm font-bold">
                               {getInitials(guest.name)}
                             </AvatarFallback>
                           </Avatar>
 
-                          <div>
-                            <p className="text-base font-semibold">
+                          <div className="min-w-0">
+                            <p className="text-sm sm:text-base font-semibold truncate">
                               {guest.name}
                             </p>
-                            <p className="text-xs text-muted-foreground">
+                            <Badge variant="secondary" className="text-[11px] px-2 py-0 h-5 font-normal mt-0.5">
                               {guest.role}
-                            </p>
+                            </Badge>
                           </div>
                         </div>
                       );
@@ -437,26 +435,25 @@ export function EventDetailView() {
                 )}
               </div>
 
-              <div className="space-y-3">
+              <div className="space-y-4">
                 <h4 className="text-lg font-bold">Organized By</h4>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <div className="flex gap-2.5 items-center border p-4 rounded-xl shadow-xs">
-                    <Avatar className="border shadow-xs size-10">
-                      <AvatarImage src={eventInfo.organizer.avatar || ""} alt={eventInfo.organizer.name} />
-                      <AvatarFallback className="text-sm font-bold">
-                        {getInitials(eventInfo.organizer.name)}
-                      </AvatarFallback>
-                    </Avatar>
+                <div className="flex items-center gap-4 rounded-xl border bg-card p-4 sm:p-5">
+                  <Avatar className="size-14 sm:size-16 border-2 border-primary/20 shadow-sm">
+                    <AvatarImage src={eventInfo.organizer.avatar || ""} alt={eventInfo.organizer.name} />
+                    <AvatarFallback className="text-base sm:text-lg font-bold">
+                      {getInitials(eventInfo.organizer.name)}
+                    </AvatarFallback>
+                  </Avatar>
 
-                    <div>
-                      <p className="text-base font-semibold">
-                        {eventInfo.organizer.name}
-                      </p>
-                      <p className="text-xs text-muted-foreground">
-                        {eventInfo.organizer.email}
-                      </p>
-                    </div>
+                  <div className="space-y-0.5">
+                    <p className="text-base sm:text-lg font-semibold">
+                      {eventInfo.organizer.name}
+                    </p>
+                    <p className="text-sm text-muted-foreground">
+                      {eventInfo.organizer.email}
+                    </p>
+                  </div>
                   </div>
                 </div>
               </div>

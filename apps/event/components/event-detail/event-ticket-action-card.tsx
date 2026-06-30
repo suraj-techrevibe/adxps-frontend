@@ -136,7 +136,7 @@ export function EventTicketActionCard({
   }, [bookedTickets]);
 
   const allSold = eventInfo.tickets.every(
-    (ticket) => ticket.total - ticket.sold <= 0
+    (ticket) => ticket.isLimited && ticket.total - ticket.sold <= 0
   );
 
   const variantStyles = [
@@ -289,20 +289,20 @@ export function EventTicketActionCard({
                             </h4>
                           </div>
                         </div>
-                        {!eventInfo.isExternalEvent && remainingTickets <= 20 && remainingTickets > 0 && (
+                          {!eventInfo.isExternalEvent && remainingTickets <= 20 && remainingTickets > 0 && (
                           <Badge className={`rounded-full ${getBadgeClass(remainingTickets)}`}>
                             <TicketIcon className="size-3" />
                             {remainingTickets}&nbsp;left
                           </Badge>
                         )}
-                        {remainingTickets === 0 && (
+                        {ticket.isLimited && remainingTickets === 0 && (
                           <Badge variant="destructive" className="rounded-full">
                             Sold out
                           </Badge>
                         )}
                       </div>
 
-                      {remainingTickets > 0 && (
+                      {(!ticket.isLimited || remainingTickets > 0) && (
                         isFree ? (
                           <Button
                             className="w-full"
@@ -364,8 +364,7 @@ export function EventTicketActionCard({
                             {remainingTickets}&nbsp;left
                           </Badge>
                         )}
-                        {(!eventInfo.isExternalEvent || ticket.isLimited) &&
-                          remainingTickets === 0 && (
+                        {ticket.isLimited && remainingTickets === 0 && (
                           <Badge variant="destructive" className="rounded-full">
                             Sold out
                           </Badge>
@@ -412,7 +411,7 @@ export function EventTicketActionCard({
                       )}
 
                       {!eventInfo.isExternalEvent && eventInfo.isFree &&
-                        remainingTickets > 0 && (
+                        (!ticket.isLimited || remainingTickets > 0) && (
                           <Button
                             className="w-full"
                             onClick={() => {
@@ -608,14 +607,14 @@ export function EventTicketActionCard({
                             {remainingTickets}&nbsp;left
                           </Badge>
                         )}
-                        {remainingTickets === 0 && (
+                        {ticket.isLimited && remainingTickets === 0 && (
                           <Badge variant="destructive" className="rounded-full">
                             Sold out
                           </Badge>
                         )}
                       </div>
 
-                      {remainingTickets > 0 && (
+                      {(!ticket.isLimited || remainingTickets > 0) && (
                         isFree ? (
                           <Button
                             className="w-full"
@@ -678,8 +677,7 @@ export function EventTicketActionCard({
                             {remainingTickets}&nbsp;left
                           </Badge>
                         )}
-                        {(!eventInfo.isExternalEvent || ticket.isLimited) &&
-                          remainingTickets === 0 && (
+                        {ticket.isLimited && remainingTickets === 0 && (
                           <Badge variant="destructive" className="rounded-full">
                             Sold out
                           </Badge>
@@ -726,7 +724,7 @@ export function EventTicketActionCard({
                       )}
 
                       {!eventInfo.isExternalEvent && eventInfo.isFree &&
-                        remainingTickets > 0 && (
+                        (!ticket.isLimited || remainingTickets > 0) && (
                           <Button
                             className="w-full"
                             onClick={() => {

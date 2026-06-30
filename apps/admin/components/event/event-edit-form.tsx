@@ -91,7 +91,7 @@ import { cn } from "@workspace/ui/lib/utils";
 import { timezones } from "@/constants/shared/timezones";
 import { currencies } from "@/constants/shared/currencies";
 import { EventCreatePayload } from "@workspace/types/event";
-import { useUploadAssetMutation, useUploadMultipleAssetsMutation } from "@/store/api/asset-api";
+import { useUploadAssetMutation, useUploadMultipleAssetsMutation, useDeleteAssetMutation } from "@/store/api/asset-api";
 import { getIsoStringByTz } from "@/helpers/get-iso-string-by-tz";
 import { eventFormSchema, EventFormValues } from "@/schemas/event";
 import { eventCategories } from "@/constants/event/event-categories";
@@ -1514,6 +1514,107 @@ function EventTicketsFormCard() {
   );
 }
 
+function GuestAvatarField({ index }: { index: number }) {
+  const form = useFormContext<EventFormValues>();
+  const [uploadAsset] = useUploadAssetMutation();
+  const [deleteAsset] = useDeleteAssetMutation();
+  const [files, setFiles] = React.useState<File[]>([]);
+  const [isUploading, setIsUploading] = React.useState(false);
+  const [isDeleting, setIsDeleting] = React.useState(false);
+  const existingAvatar = form.watch(`guests.${index}.avatar`);
+
+  async function handleUpload(avatarFiles: File[]) {
+    try {
+      setIsUploading(true);
+      if (avatarFiles[0]) {
+        const formData = new FormData();
+        formData.append("file", avatarFiles[0]);
+        const asset = await uploadAsset(formData).unwrap();
+        form.setValue(`guests.${index}.avatar`, asset.url);
+        setFiles([]);
+      }
+    } catch {
+      toast.error("Failed to upload avatar.");
+      setFiles([]);
+    } finally {
+      setIsUploading(false);
+    }
+  }
+
+  async function handleDelete() {
+    setIsDeleting(true);
+    try {
+      await deleteAsset({ url: existingAvatar }).unwrap();
+      form.setValue(`guests.${index}.avatar`, "");
+    } catch {
+      toast.error("Failed to delete avatar.");
+    } finally {
+      setIsDeleting(false);
+    }
+  }
+
+  if (existingAvatar) {
+    return (
+      <div className="flex items-center gap-2">
+        <Image
+          src={existingAvatar}
+          alt="avatar"
+          width={40}
+          height={40}
+          unoptimized
+          className="size-10 rounded-full border object-cover shrink-0"
+        />
+        <Button type="button" variant="ghost" size="icon" onClick={handleDelete} disabled={isDeleting}>
+          {isDeleting ? <Loader2Icon className="size-4 animate-spin" /> : <TrashIcon className="size-4" />}
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <FileUpload
+      maxFiles={1}
+      multiple={false}
+      maxSize={2 * 1024 * 1024}
+      accept="image/png, image/jpg, image/jpeg"
+      value={files}
+      onValueChange={setFiles}
+      onUpload={handleUpload}
+      disabled={isUploading}
+      className="min-w-0"
+    >
+      <FileUploadDropzone className={cn(isUploading && "opacity-50 pointer-events-none")}>
+        <div className="flex flex-col items-center gap-1 text-center">
+          {isUploading ? (
+            <Loader2Icon className="size-5 animate-spin text-muted-foreground" />
+          ) : (
+            <>
+              <UploadIcon className="size-5 text-muted-foreground" />
+              <p className="text-xs text-muted-foreground">Upload avatar</p>
+            </>
+          )}
+        </div>
+        <FileUploadTrigger asChild>
+          <Button variant="outline" size="sm" className="mt-1 w-fit">Browse</Button>
+        </FileUploadTrigger>
+      </FileUploadDropzone>
+      <FileUploadList>
+        {files.map((file, fi) => (
+          <FileUploadItem key={fi} value={file} className="min-w-0 overflow-hidden">
+            <FileUploadItemPreview />
+            <FileUploadItemMetadata />
+            <FileUploadItemDelete asChild>
+              <Button type="button" variant="ghost" size="icon" className="size-7 shrink-0" onClick={() => setFiles([])} disabled={isUploading}>
+                <XIcon />
+              </Button>
+            </FileUploadItemDelete>
+          </FileUploadItem>
+        ))}
+      </FileUploadList>
+    </FileUpload>
+  );
+}
+
 function EventGuestsFormCard() {
   const form = useFormContext<EventFormValues>();
 
@@ -1546,6 +1647,7 @@ function EventGuestsFormCard() {
                   name: "",
                   role: "",
                   phone: "",
+                  avatar: "",
                 })
               }
             >
@@ -1586,7 +1688,7 @@ function EventGuestsFormCard() {
                         <TrashIcon />
                       </Button>
                     </div>
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
 
                       <FormField
                         control={form.control}
@@ -1641,6 +1743,20 @@ function EventGuestsFormCard() {
                           </FormItem>
                         )}
                       />
+
+                      <FormField
+                        control={form.control}
+                        name={`guests.${index}.avatar`}
+                        render={() => (
+                          <FormItem>
+                            <FormLabel>Avatar</FormLabel>
+                            <FormControl>
+                              <GuestAvatarField index={index} />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
                     </div>
                   </div>
                 );
@@ -1661,13 +1777,37 @@ function EventGuestsFormCard() {
 
 function EventOrganizerFormCard() {
   const form = useFormContext<EventFormValues>();
+  const [uploadAsset] = useUploadAssetMutation();
+  const [deleteAsset] = useDeleteAssetMutation();
+  const [orgAvatarFiles, setOrgAvatarFiles] = React.useState<File[]>([]);
+  const [isOrgAvatarUploading, setIsOrgAvatarUploading] = React.useState(false);
+  const [isOrgAvatarDeleting, setIsOrgAvatarDeleting] = React.useState(false);
+  const existingAvatar = form.watch("organizer.avatar");
+
+  async function handleUploadOrganizerAvatar(files: File[]) {
+    try {
+      setIsOrgAvatarUploading(true);
+      if (files[0]) {
+        const formData = new FormData();
+        formData.append("file", files[0]);
+        const asset = await uploadAsset(formData).unwrap();
+        form.setValue("organizer.avatar", asset.url);
+        setOrgAvatarFiles([]);
+      }
+    } catch {
+      toast.error("Failed to upload avatar.");
+      setOrgAvatarFiles([]);
+    } finally {
+      setIsOrgAvatarUploading(false);
+    }
+  }
 
   return (
     <Card className="col-span-1 sm:col-span-2 py-4 gap-2 shadow-xs">
       <CardHeader className="px-4">
         <CardTitle>Organizer Information</CardTitle>
       </CardHeader>
-      <CardContent className="px-4 grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
+      <CardContent className="px-4 grid grid-cols-1 md:grid-cols-3 gap-4 items-start">
         <FormField
           control={form.control}
           name="organizer.name"
@@ -1690,6 +1830,98 @@ function EventOrganizerFormCard() {
               <FormLabel>Email</FormLabel>
               <FormControl>
                 <Input placeholder="Enter email address" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <FormField
+          control={form.control}
+          name="organizer.avatar"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Avatar</FormLabel>
+              <FormControl>
+                {existingAvatar ? (
+                  <div className="flex items-center gap-3">
+                    <Image
+                      src={existingAvatar}
+                      alt="avatar"
+                      width={40}
+                      height={40}
+                      unoptimized
+                      className="size-10 rounded-full border object-cover shrink-0"
+                    />
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="icon"
+                      disabled={isOrgAvatarDeleting}
+                      onClick={async () => {
+                        setIsOrgAvatarDeleting(true);
+                        try {
+                          await deleteAsset({ url: existingAvatar }).unwrap();
+                          form.setValue("organizer.avatar", "");
+                        } catch {
+                          toast.error("Failed to delete avatar.");
+                        } finally {
+                          setIsOrgAvatarDeleting(false);
+                        }
+                      }}
+                    >
+                      {isOrgAvatarDeleting ? <Loader2Icon className="size-4 animate-spin" /> : <TrashIcon className="size-4" />}
+                    </Button>
+                  </div>
+                ) : (
+                  <FileUpload
+                    maxFiles={1}
+                    multiple={false}
+                    maxSize={2 * 1024 * 1024}
+                    accept="image/png, image/jpg, image/jpeg"
+                    value={orgAvatarFiles}
+                    onValueChange={setOrgAvatarFiles}
+                    onUpload={handleUploadOrganizerAvatar}
+                    disabled={isOrgAvatarUploading}
+                    className="min-w-0"
+                  >
+                    <FileUploadDropzone className={cn(isOrgAvatarUploading && "opacity-50 pointer-events-none")}>
+                      <div className="flex flex-col items-center gap-1 text-center">
+                        {isOrgAvatarUploading ? (
+                          <Loader2Icon className="size-5 animate-spin text-muted-foreground" />
+                        ) : (
+                          <>
+                            <UploadIcon className="size-5 text-muted-foreground" />
+                            <p className="text-xs text-muted-foreground">Upload avatar</p>
+                          </>
+                        )}
+                      </div>
+                      <FileUploadTrigger asChild>
+                        <Button variant="outline" size="sm" className="mt-1 w-fit">Browse</Button>
+                      </FileUploadTrigger>
+                    </FileUploadDropzone>
+                    <FileUploadList>
+                      {orgAvatarFiles.map((file, fi) => (
+                        <FileUploadItem key={fi} value={file} className="min-w-0 overflow-hidden">
+                          <FileUploadItemPreview />
+                          <FileUploadItemMetadata />
+                          <FileUploadItemDelete asChild>
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="icon"
+                              className="size-7 shrink-0"
+                              onClick={() => setOrgAvatarFiles([])}
+                              disabled={isOrgAvatarUploading}
+                            >
+                              <XIcon />
+                            </Button>
+                          </FileUploadItemDelete>
+                        </FileUploadItem>
+                      ))}
+                    </FileUploadList>
+                  </FileUpload>
+                )}
               </FormControl>
               <FormMessage />
             </FormItem>

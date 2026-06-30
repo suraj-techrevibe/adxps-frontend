@@ -17,7 +17,14 @@ const assetApi = apiSlice.injectEndpoints({ overrideExisting: true,
         body,
       }),
     }),
+    deleteAsset: builder.mutation<{ message: string }, { url: string }>({
+      query: (body) => ({
+        url: "/assets/delete",
+        method: "POST",
+        body,
+      }),
+    }),
   }),
 });
 
-export const { useUploadAssetMutation, useUploadMultipleAssetsMutation } = assetApi;
+export const { useUploadAssetMutation, useUploadMultipleAssetsMutation, useDeleteAssetMutation } = assetApi;

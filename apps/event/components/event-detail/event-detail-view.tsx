@@ -266,7 +266,7 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
                         className="flex gap-2.5 items-center border p-4 rounded-xl shadow-xs"
                       >
                         <Avatar className="border shadow-xs size-10">
-                          <AvatarImage src="" alt="cover" />
+                          <AvatarImage src={guest.avatar || ""} alt={guest.name} />
                           <AvatarFallback className="text-sm font-bold">
                             {getInitials(guest.name)}
                           </AvatarFallback>
@@ -293,7 +293,7 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div className="flex gap-2.5 items-center border p-4 rounded-xl shadow-xs">
                   <Avatar className="border shadow-xs size-10">
-                    <AvatarImage src="" alt="cover" />
+                    <AvatarImage src={eventInfo.organizer.avatar || ""} alt={eventInfo.organizer.name} />
                     <AvatarFallback className="text-sm font-bold">
                       {getInitials(eventInfo.organizer.name)}
                     </AvatarFallback>

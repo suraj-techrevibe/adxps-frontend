@@ -273,9 +273,10 @@ const eventFormSchema = z
           .min(2, {
             error: "Guest role must be at least 2 characters long",
           }),
-        phone: z.string().trim().optional(),
-      })
-    ),
+    phone: z.string().trim().optional(),
+    avatar: z.string().trim().optional(),
+  })
+),
     organizer: z.object({
       name: z
         .string()
@@ -298,10 +299,11 @@ const eventFormSchema = z
               /^(?!\.)(?!.*\.\.)([a-z0-9_'+\-\.]*)[a-z0-9_+-]@([a-z0-9][a-z0-9\-]*\.)+[a-z]{2,}$/i
             ),
           {
-            error: "Please enter a valid email.",
-          }
-        ),
-    }),
+          error: "Please enter a valid email.",
+        }
+      ),
+    avatar: z.string().trim().optional(),
+  }),
     policy: z.string().trim().optional(),
     minimumAge: z
       .string()

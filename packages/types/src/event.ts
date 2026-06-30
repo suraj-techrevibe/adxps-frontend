@@ -49,11 +49,13 @@ export type EventGuest = {
   name: string;
   role: string;
   phone?: string;
+  avatar?: string;
 };
 
 export type EventOrganizer = {
   name: string;
   email: string;
+  avatar?: string;
 };
 
 export enum EventStatusEnum {

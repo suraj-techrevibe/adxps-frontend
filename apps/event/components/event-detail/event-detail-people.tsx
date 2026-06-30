@@ -19,7 +19,7 @@ export function EventDetailPeople({ guests, organizer }: Props) {
 
         <div className="flex gap-3 items-center">
           <Avatar className="border shadow-xs size-12">
-            <AvatarImage src="" alt={organizer.name} />
+            <AvatarImage src={organizer.avatar || ""} alt={organizer.name} />
             <AvatarFallback className="text-sm font-bold">
               {getInitials(organizer.name)}
             </AvatarFallback>
@@ -38,7 +38,7 @@ export function EventDetailPeople({ guests, organizer }: Props) {
                 className="flex gap-2.5 items-center border p-4 rounded-xl shadow-xs"
               >
                 <Avatar className="border shadow-xs size-10">
-                  <AvatarImage src="" alt={guest.name} />
+                  <AvatarImage src={guest.avatar || ""} alt={guest.name} />
                   <AvatarFallback className="text-sm font-bold">
                     {getInitials(guest.name)}
                   </AvatarFallback>

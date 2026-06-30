@@ -9,77 +9,71 @@ export interface TaxCalculationResult {
   taxableIncome: number;
   incomeTax: number;
   lito: number;
-  otherOffsets: number;
   medicareLevy: number;
   totalTaxLiability: number;
   totalTaxWithheld: number;
-  balance: number; // positive = refund, negative = owed
+  net: number;
+  balance: number;
+  effectiveRate: number;
 }
 
-function calculateResidentTax(taxableIncome: number): number {
-  if (taxableIncome <= 18200) {
-    return 0;
-  } else if (taxableIncome <= 45000) {
-    return (taxableIncome - 18200) * 0.19;
-  } else if (taxableIncome <= 120000) {
-    return 5092 + (taxableIncome - 45000) * 0.325;
-  } else if (taxableIncome <= 180000) {
-    return 29467 + (taxableIncome - 120000) * 0.37;
-  } else {
-    return 51667 + (taxableIncome - 180000) * 0.45;
+function calcBracketTax(income: number, isResident: boolean): number {
+  if (isResident) {
+    if (income <= 18200) return 0;
+    if (income <= 45000) return (income - 18200) * 0.19;
+    if (income <= 135000) return 5092 + (income - 45000) * 0.325;
+    if (income <= 190000) return 34342 + (income - 135000) * 0.37;
+    return 54792 + (income - 190000) * 0.45;
   }
+  if (income <= 135000) return income * 0.325;
+  if (income <= 190000) return 43875 + (income - 135000) * 0.37;
+  return 64225 + (income - 190000) * 0.45;
 }
 
-function calculateLito(taxableIncome: number): number {
-  if (taxableIncome <= 37500) {
-    return 700;
-  } else if (taxableIncome <= 45000) {
-    return Math.max(0, 700 - (taxableIncome - 37500) * 0.05);
-  } else if (taxableIncome <= 66667) {
-    return Math.max(0, 325 - (taxableIncome - 45000) * 0.015);
-  } else {
-    return 0;
-  }
+function calcLITO(income: number, isResident: boolean): number {
+  if (!isResident) return 0;
+  if (income <= 37500) return 700;
+  if (income <= 45000) return Math.max(0, 700 - (income - 37500) * 0.05);
+  if (income <= 66667) return Math.max(0, 325 - (income - 45000) * 0.015);
+  return 0;
 }
 
-function calculateMedicareLevy(taxableIncome: number, exempt: boolean): number {
-  if (exempt) {
-    return 0;
-  }
-  if (taxableIncome <= 26000) {
-    return 0;
-  } else if (taxableIncome <= 32500) {
-    return (taxableIncome - 26000) * 0.1;
-  } else {
-    return taxableIncome * 0.02;
-  }
+function calcMedicareLevy(
+  income: number,
+  medicareStatus: string,
+  isResident: boolean
+): number {
+  if (!isResident || medicareStatus === "full_exempt") return 0;
+  if (income <= 26000) return 0;
+  if (income <= 32500) return (income - 26000) * 0.1;
+  return income * 0.02;
 }
 
-function calculateTaxRefund(values: TaxCalulatorFormValues): TaxCalculationResult {
+export function calculateTaxRefund(
+  values: TaxCalulatorFormValues
+): TaxCalculationResult {
   const grossEmploymentIncome = convertStringToNumber(values.grossAnnualIncome);
   const businessIncome = convertStringToNumber(values.businessIncome);
   const otherIncome = convertStringToNumber(values.otherIncome);
   const totalTaxWithheld = convertStringToNumber(values.totalTaxWithheld);
   const totalDeductions = convertStringToNumber(values.totalDeduction);
-  const otherOffsetsInput = convertStringToNumber(values.otherOffsets);
-  const medicareExempt = values.medicareExempt ?? false;
+  const isResident = values.residency === "resident";
 
   const totalIncome = grossEmploymentIncome + businessIncome + otherIncome;
   const taxableIncome = Math.max(0, totalIncome - totalDeductions);
 
-  const incomeTax = calculateResidentTax(taxableIncome);
-  const lito = calculateLito(taxableIncome);
+  const incomeTax = calcBracketTax(taxableIncome, isResident);
+  const lito = calcLITO(taxableIncome, isResident);
 
   const appliedLito = Math.min(incomeTax, lito);
-  const remainingTaxAfterLito = incomeTax - appliedLito;
+  const taxAfterLito = incomeTax - appliedLito;
 
-  const appliedOtherOffsets = Math.min(remainingTaxAfterLito, otherOffsetsInput);
-  const remainingTax = remainingTaxAfterLito - appliedOtherOffsets;
+  const medicareLevy = calcMedicareLevy(taxableIncome, values.medicareStatus, isResident);
 
-  const medicareLevy = calculateMedicareLevy(taxableIncome, medicareExempt);
-
-  const totalTaxLiability = remainingTax + medicareLevy;
+  const totalTaxLiability = taxAfterLito + medicareLevy;
   const balance = totalTaxWithheld - totalTaxLiability;
+  const net = taxableIncome - totalTaxLiability;
+  const effectiveRate = taxableIncome > 0 ? (totalTaxLiability / taxableIncome) * 100 : 0;
 
   return {
     grossEmploymentIncome,
@@ -89,12 +83,11 @@ function calculateTaxRefund(values: TaxCalulatorFormValues): TaxCalculationResul
     taxableIncome,
     incomeTax,
     lito: appliedLito,
-    otherOffsets: appliedOtherOffsets,
     medicareLevy,
     totalTaxLiability,
     totalTaxWithheld,
+    net,
     balance,
+    effectiveRate,
   };
 }
-
-export { calculateResidentTax, calculateLito, calculateMedicareLevy, calculateTaxRefund };

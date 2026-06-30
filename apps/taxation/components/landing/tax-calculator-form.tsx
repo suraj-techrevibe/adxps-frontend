@@ -4,7 +4,7 @@ import Link from "next/link";
 import React, { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { ArrowRight, CheckCircle2, ChevronRight, HelpCircle, Settings2, X } from "lucide-react";
+import { ArrowRight, CheckCircle2, ChevronRight, Settings2, X } from "lucide-react";
 
 import {
   Form,
@@ -15,7 +15,6 @@ import {
   FormMessage,
 } from "@workspace/ui/components/form";
 import { Input } from "@workspace/ui/components/input";
-import { Checkbox } from "@workspace/ui/components/checkbox";
 import { Button } from "@workspace/ui/components/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@workspace/ui/components/card";
 
@@ -35,11 +34,12 @@ export function TaxCalculatorForm() {
     defaultValues: {
       grossAnnualIncome: "",
       totalTaxWithheld: "",
+      residency: "resident",
+      medicareStatus: "full_exempt",
       businessIncome: "",
       totalDeduction: "",
       otherIncome: "",
       otherOffsets: "",
-      medicareExempt: false,
     },
   });
 
@@ -58,8 +58,8 @@ export function TaxCalculatorForm() {
     }).format(value);
   }
 
-  const advancedValues = form.watch(["businessIncome", "otherIncome", "totalDeduction", "otherOffsets", "medicareExempt"]);
-  const hasAdvancedValues = advancedValues.some((v) => v !== "" && v !== false && v !== "0");
+  const advancedValues = form.watch(["businessIncome", "otherIncome", "totalDeduction", "otherOffsets"]);
+  const hasAdvancedValues = advancedValues.some((v) => v !== "" && v !== "0");
 
   return (
     <div className="flex flex-col gap-4 w-full max-w-2xl mx-auto">
@@ -129,23 +129,32 @@ export function TaxCalculatorForm() {
             )}
           </button>
 
+          {/* MEDICARE LEVY */}
           <FormField
             control={form.control}
-            name="medicareExempt"
+            name="medicareStatus"
             render={({ field }) => (
-              <FormItem>
-                <label className="flex flex-row items-center space-x-3 rounded-lg border border-border p-3 bg-muted/30 cursor-pointer">
-                  <FormControl>
-                    <Checkbox
-                      checked={field.value}
-                      onCheckedChange={field.onChange}
-                    />
-                  </FormControl>
-                  <span className="text-xs font-semibold text-foreground select-none">
-                    I am an international student (visa subclass 500 or 485)
-                  </span>
-                </label>
-              </FormItem>
+              <div className="flex flex-col gap-1.5">
+                <FormLabel className="text-[11px] font-bold uppercase tracking-widest text-muted-foreground">
+                  Medicare Levy
+                </FormLabel>
+                <div className="flex gap-1.5">
+                  {[["standard", "Standard 2%"], ["full_exempt", "Full Exempt"]].map(([v, lbl]) => (
+                    <button
+                      key={v}
+                      type="button"
+                      onClick={() => field.onChange(v)}
+                      className={`px-3 py-1.5 text-xs font-semibold rounded-full border transition-colors cursor-pointer ${
+                        field.value === v
+                          ? "border-primary bg-primary/10 text-primary"
+                          : "border-border bg-muted text-muted-foreground"
+                      }`}
+                    >
+                      {lbl}
+                    </button>
+                  ))}
+                </div>
+              </div>
             )}
           />
 
@@ -344,10 +353,8 @@ export function TaxCalculatorForm() {
                   </span>
                 </div>
                 <div className="flex justify-between items-center p-3 px-5">
-                  <span className="text-muted-foreground">LMITO / other offsets</span>
-                  <span className="font-semibold text-emerald-600">
-                    {calculationResult.otherOffsets > 0 ? `-${formatValue(calculationResult.otherOffsets)}` : "$0"}
-                  </span>
+                  <span className="text-muted-foreground">Other offsets</span>
+                  <span className="font-semibold text-emerald-600">$0</span>
                 </div>
                 <div className="flex justify-between items-center p-3 px-5 bg-muted/5">
                   <span className="text-muted-foreground">Medicare Levy</span>
@@ -377,6 +384,36 @@ export function TaxCalculatorForm() {
                     </span>
                   </div>
                 )}
+              </div>
+            </div>
+
+            {/* Stats bar */}
+            <div className="flex justify-around bg-primary/90 px-3 py-4 flex-wrap gap-2">
+              <div className="flex flex-col items-center gap-0.5">
+                <span className="text-base font-extrabold text-primary-foreground">
+                  {calculationResult.effectiveRate.toFixed(2)}%
+                </span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-primary-foreground/60">
+                  Effective rate
+                </span>
+              </div>
+              <div className="w-px bg-primary-foreground/15 self-stretch" />
+              <div className="flex flex-col items-center gap-0.5">
+                <span className="text-base font-extrabold text-primary-foreground">
+                  {formatValue(calculationResult.totalTaxLiability)}
+                </span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-primary-foreground/60">
+                  Total tax
+                </span>
+              </div>
+              <div className="w-px bg-primary-foreground/15 self-stretch" />
+              <div className="flex flex-col items-center gap-0.5">
+                <span className="text-base font-extrabold text-primary-foreground">
+                  {formatValue(calculationResult.net)}
+                </span>
+                <span className="text-[10px] font-semibold uppercase tracking-wider text-primary-foreground/60">
+                  After-tax income
+                </span>
               </div>
             </div>
 

@@ -65,10 +65,6 @@
     "./voucher": {
       "types": "./src/voucher.ts",
       "default": "./dist/voucher.js"
-    },
-    "./donation": {
-      "types": "./src/donation.ts",
-      "default": "./dist/donation.js"
     }
   },
   "devDependencies": {

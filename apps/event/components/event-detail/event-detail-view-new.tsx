@@ -24,7 +24,7 @@ import {
 } from "@workspace/ui/components/carousel";
 import { RichTextRenderer } from "@/rich-text-editor/rich-text-renderer";
 import { EventTicketActionCard } from "@/components/event-detail/event-ticket-action-card";
-import { EventDonationCard } from "@/components/event-detail/event-donation-card";
+import { EventCustomPriceCard } from "@/components/event-detail/event-custom-price-card";
 import { EventDetailSchedule } from "@/components/event-detail/event-detail-schedule";
 import { EventDetailLocation } from "@/components/event-detail/event-detail-location";
 import { EventDetailPeople } from "@/components/event-detail/event-detail-people";
@@ -138,9 +138,11 @@ export function EventDetailViewNew({ eventInfo }: EventDetailViewNewProps) {
           </div>
 
           <div className="hidden lg:block lg:col-span-1 space-y-6">
-            {!isSaleClosed && <EventTicketActionCard eventInfo={eventInfo} />}
+            {!isSaleClosed && !(eventInfo.allowCustomPrice && eventInfo.customPriceAmounts?.includes(0)) && (
+              <EventTicketActionCard eventInfo={eventInfo} />
+            )}
             {!isSaleClosed && (
-              <EventDonationCard eventInfo={eventInfo} />
+              <EventCustomPriceCard eventInfo={eventInfo} />
             )}
           </div>
         </div>
@@ -168,8 +170,10 @@ export function EventDetailViewNew({ eventInfo }: EventDetailViewNewProps) {
                   </DrawerDescription>
                 </DrawerHeader>
                 <div className="px-4 pb-4 space-y-6">
-                  <EventTicketActionCard eventInfo={eventInfo} hideMobileUI />
-                  <EventDonationCard eventInfo={eventInfo} hideMobileUI />
+                  {!(eventInfo.allowCustomPrice && eventInfo.customPriceAmounts?.includes(0)) && (
+                    <EventTicketActionCard eventInfo={eventInfo} hideMobileUI />
+                  )}
+                  <EventCustomPriceCard eventInfo={eventInfo} hideMobileUI />
                 </div>
                 <DrawerFooter>
                   <Button variant="outline" onClick={() => setIsMobileBookingOpen(false)}>

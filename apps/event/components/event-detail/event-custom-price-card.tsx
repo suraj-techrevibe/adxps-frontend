@@ -15,39 +15,32 @@ import {
 } from "@workspace/ui/components/drawer";
 
 import { cn } from "@workspace/ui/lib/utils";
-import { useDonateToEventMutation } from "@/store/api/eventApi";
+import { useCustomPriceCheckoutMutation } from "@/store/api/eventApi";
 import { EventInfo } from "@workspace/types/event";
-import { FreeDonationRegisterDialog } from "@/components/event-detail/free-donation-register-dialog";
+import { FreeRegisterDialog } from "@/components/event-detail/free-register-dialog";
 
-const AMOUNT_MESSAGES: Record<number, string> = {
-  0: "Free",
-  15: "Supporter",
-  20: "Backer",
-  25: "Patron",
-};
+const POSITION_LABELS = ["ThankYou!", "You're amazing!", "Make a difference"];
 
-type EventDonationCardProps = {
+type EventCustomPriceCardProps = {
   eventInfo: EventInfo;
   hideMobileUI?: boolean;
 };
 
-export function EventDonationCard({
+export function EventCustomPriceCard({
   eventInfo,
   hideMobileUI = false,
-}: EventDonationCardProps) {
+}: EventCustomPriceCardProps) {
   const [selected, setSelected] = React.useState<number | null>(null);
   const [custom, setCustom] = React.useState<string>("");
   const [showFreeDialog, setShowFreeDialog] = React.useState(false);
   const [isDrawerOpen, setIsDrawerOpen] = React.useState(false);
-  const [donateToEvent, { isLoading }] = useDonateToEventMutation();
+  const [customPriceCheckout, { isLoading }] = useCustomPriceCheckoutMutation();
 
-  if (!eventInfo.allowDonation) return null;
+  if (!eventInfo.allowCustomPrice) return null;
 
   const eventSlug = eventInfo.slug;
   const currency = eventInfo.currency || "AUD";
-  const presetAmounts = eventInfo.donationAmounts?.length
-    ? eventInfo.donationAmounts
-    : [0, 15, 20, 25];
+  const presetAmounts = eventInfo.customPriceAmounts;
 
   React.useEffect(() => {
     if (selected === 0) {
@@ -68,7 +61,7 @@ export function EventDonationCard({
     setSelected(null);
   }
 
-  function donationAmount(): number {
+  function selectedAmount(): number {
     if (selected !== null) return selected;
     if (custom) {
       const n = parseFloat(custom);
@@ -77,18 +70,18 @@ export function EventDonationCard({
     return 0;
   }
 
-  const amount = donationAmount();
+  const amount = selectedAmount();
 
-  async function handleDonate() {
+  async function handleCheckout() {
     if (amount <= 0 || !eventSlug) return;
 
     try {
-      const res = await donateToEvent({
+      const res = await customPriceCheckout({
         slug: eventSlug,
         body: {
           amount,
           currency,
-          ticketVariant: eventInfo.tickets[0]?.variant,
+          ticketVariant: eventInfo.tickets[0]?.variant as string,
         },
       }).unwrap();
 
@@ -96,11 +89,11 @@ export function EventDonationCard({
         window.location.href = res.url;
       }
     } catch {
-      toast.error("Failed to process donation. Please try again.");
+      toast.error("Failed to process checkout. Please try again.");
     }
   }
 
-  const donationContent = (
+  const checkoutContent = (
     <div className="flex flex-col gap-4">
       <div className="flex items-center gap-3">
         <span className="relative flex size-11 shrink-0 items-center justify-center rounded-full border border-white/80 bg-gradient-to-br from-[#fde68a] via-[#f59e0b] to-[#d97706] shadow-[0_10px_18px_rgba(245,158,11,0.22)] ring-2 ring-[#fef3c7]">
@@ -111,13 +104,13 @@ export function EventDonationCard({
             Reserve {eventInfo.tickets[0]?.variant || "Ticket"}
           </h3>
           <p className="mt-0.5 text-xs leading-snug text-[#687385]">
-            Choose your pass type or support us with a donation.
+            Choose your pass type or set your own price.
           </p>
         </div>
       </div>
 
       <div className="grid grid-cols-3 gap-2">
-        {presetAmounts.map((value) => (
+        {presetAmounts.map((value, index) => (
           <button
             key={value}
             type="button"
@@ -144,7 +137,7 @@ export function EventDonationCard({
                 selected === value && "text-[#a61139]"
               )}
             >
-              {AMOUNT_MESSAGES[value] ?? ""}
+              {POSITION_LABELS[index] ?? ""}
             </span>
           </button>
         ))}
@@ -173,7 +166,7 @@ export function EventDonationCard({
         className="h-12 w-full rounded-lg bg-gradient-to-r from-[#ffc33d] via-[#ff9329] to-[#ff5a1f] text-base font-bold text-white shadow-[0_10px_18px_rgba(255,118,28,0.2)] hover:from-[#ffc33d] hover:via-[#ff8d24] hover:to-[#ff4d19]"
         size="default"
         disabled={amount <= 0 || isLoading || selected === 0}
-        onClick={handleDonate}
+        onClick={handleCheckout}
       >
         {isLoading
           ? "Redirecting..."
@@ -184,7 +177,7 @@ export function EventDonationCard({
 
       <p className="flex items-center justify-center gap-1.5 text-center text-xs text-[#77726e]">
         <LockKeyholeIcon className="size-3.5" />
-        <span>Secure donation</span>
+        <span>Secure checkout</span>
         <span aria-hidden="true">•</span>
         <span>Your information is safe with us.</span>
       </p>
@@ -194,7 +187,7 @@ export function EventDonationCard({
   return (
     <>
       <section className={`h-fit rounded-2xl border border-[#eadfd2] bg-[#fffaf3] px-4 py-4 shadow-[0_12px_32px_rgba(75,52,25,0.1)] ${hideMobileUI ? 'block' : 'hidden lg:block'}`}>
-        {donationContent}
+        {checkoutContent}
       </section>
 
       {!hideMobileUI && (
@@ -224,7 +217,7 @@ export function EventDonationCard({
           </DrawerHeader>
 
           <div className="px-4 pb-4">
-            {donationContent}
+            {checkoutContent}
           </div>
 
           <DrawerFooter>
@@ -236,7 +229,7 @@ export function EventDonationCard({
       </Drawer>
       )}
 
-      <FreeDonationRegisterDialog
+      <FreeRegisterDialog
         eventInfo={eventInfo}
         isDialogOpen={showFreeDialog}
         handleChangeDialog={(open) => {

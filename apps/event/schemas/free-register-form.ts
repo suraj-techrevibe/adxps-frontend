@@ -2,7 +2,7 @@ import { z } from "zod";
 
 import { isValidPhoneNumber } from "@workspace/ui/components/phone-input";
 
-export const freeDonationRegisterFormSchema = z.object({
+export const freeRegisterFormSchema = z.object({
   ticketVariant: z.string().nonempty({
     error: "Please select an option.",
   }),
@@ -36,6 +36,6 @@ export const freeDonationRegisterFormSchema = z.object({
   }),
 });
 
-export type FreeDonationRegisterFormValues = z.infer<
-  typeof freeDonationRegisterFormSchema
+export type FreeRegisterFormValues = z.infer<
+  typeof freeRegisterFormSchema
 >;

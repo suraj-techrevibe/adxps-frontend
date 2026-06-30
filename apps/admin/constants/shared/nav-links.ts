@@ -9,7 +9,6 @@ import {
   FileBoxIcon,
   FileEditIcon,
   HandCoinsIcon,
-  HeartHandshakeIcon,
   HistoryIcon,
   LayoutDashboardIcon,
   LayoutGridIcon,
@@ -222,16 +221,6 @@ const navLinks: NavLink[] = [
         title: "Organiser Requests",
         url: "/event-organizer-requests",
         icon: ClipboardListIcon,
-        roles: [
-          UserRoleEnum.ADMIN,
-          UserRoleEnum.SUPER_ADMIN,
-          UserRoleEnum.EVENT_ADMIN,
-        ],
-      },
-      {
-        title: "Donations",
-        url: "/donations",
-        icon: HeartHandshakeIcon,
         roles: [
           UserRoleEnum.ADMIN,
           UserRoleEnum.SUPER_ADMIN,

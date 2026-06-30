@@ -109,7 +109,7 @@ export function EventEditForm() {
   const [updateEvent, { isLoading: isFormUpdating }] = useUpdateEventMutation();
 
   const form = useForm<EventFormValues>({
-    mode: "onSubmit",
+    mode: "onBlur",
     resolver: zodResolver(eventFormSchema),
     defaultValues: {
       title: "",
@@ -161,8 +161,10 @@ export function EventEditForm() {
       isExternalEvent: "",
       redirectLink: "",
       hightlightText: "",
-      allowDonation: "",
-      donationAmounts: "",
+      allowCustomPrice: "",
+      customPriceAmount1: "",
+      customPriceAmount2: "",
+      customPriceAmount3: "",
     },
   });
 
@@ -180,8 +182,8 @@ export function EventEditForm() {
         isTransferable,
         isExternalEvent,
         redirectLink,
-        allowDonation,
-        donationAmounts,
+        allowCustomPrice,
+        customPriceAmount1, customPriceAmount2, customPriceAmount3,
         ...others
       } = formValues;
 
@@ -247,15 +249,10 @@ export function EventEditForm() {
         isTransferable: isTransferable === "yes",
         isExternalEvent: isExternalEvent === "yes",
         redirectLink: isExternalEvent === "yes" ? redirectLink : null,
-        allowDonation: allowDonation === "yes",
-        donationAmounts: donationAmounts
-          ? donationAmounts
-              .split(",")
-              .map((s) => s.trim())
-              .filter((s) => s.length > 0)
-              .map(Number)
-              .filter((n) => !isNaN(n))
-          : [],
+        allowCustomPrice: allowCustomPrice === "yes",
+        customPriceAmounts: [customPriceAmount1, customPriceAmount2, customPriceAmount3]
+          .map((s) => (s ? Number(s.trim()) : NaN))
+          .filter((n) => !isNaN(n)),
       };
 
       await updateEvent({
@@ -347,8 +344,10 @@ export function EventEditForm() {
             ? eventInfo.redirectLink
             : "",
         hightlightText: eventInfo.hightlightText ?? "",
-        allowDonation: eventInfo.allowDonation ? "yes" : "no",
-        donationAmounts: eventInfo.donationAmounts?.join(", ") ?? "",
+        allowCustomPrice: eventInfo.allowCustomPrice ? "yes" : "no",
+        customPriceAmount1: eventInfo.customPriceAmounts?.[0]?.toString() ?? "",
+        customPriceAmount2: eventInfo.customPriceAmounts?.[1]?.toString() ?? "",
+        customPriceAmount3: eventInfo.customPriceAmounts?.[2]?.toString() ?? "",
       });
     }
   }, [eventInfo, form]);
@@ -391,7 +390,7 @@ export function EventEditForm() {
         <EventTicketsFormCard />
         <EventGuestsFormCard />
         <EventOrganizerFormCard />
-        <EventDonationSettingsFormCard />
+        <EventCustomPriceSettingsFormCard />
         <EventAdditionalInfoFormCard />
 
         <div className="col-span-1 sm:col-span-2 flex justify-end">
@@ -1698,21 +1697,22 @@ function EventOrganizerFormCard() {
   );
 }
 
-function EventDonationSettingsFormCard() {
+function EventCustomPriceSettingsFormCard() {
   const form = useFormContext<EventFormValues>();
+  const watchAllowCustomPrice = form.watch("allowCustomPrice");
 
   return (
     <Card className="col-span-1 sm:col-span-2 py-4 gap-2 shadow-xs">
       <CardHeader className="px-4">
-        <CardTitle>Donation Settings</CardTitle>
+        <CardTitle>Custom Price Settings</CardTitle>
       </CardHeader>
       <CardContent className="px-4 grid grid-cols-1 sm:grid-cols-2 gap-4 items-start">
         <FormField
           control={form.control}
-          name="allowDonation"
+          name="allowCustomPrice"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Allow Donation / Registration</FormLabel>
+              <FormLabel>Allow Custom Price / Registration</FormLabel>
               <Select
                 key={field.value}
                 value={field.value}
@@ -1733,20 +1733,49 @@ function EventDonationSettingsFormCard() {
           )}
         />
 
-        <FormField
-          control={form.control}
-          name="donationAmounts"
-          render={({ field }) => (
-            <FormItem>
-              <FormLabel>Donation Amounts</FormLabel>
-              <FormControl>
-                <Input placeholder="e.g. 0, 15, 20, 25" {...field} />
-              </FormControl>
-              <FormDescription>Comma-separated list of amounts to show on the donation card.</FormDescription>
-              <FormMessage />
-            </FormItem>
-          )}
-        />
+        {watchAllowCustomPrice === "yes" && (
+        <div className="col-span-1 sm:col-span-2 flex gap-3">
+          <FormField
+            control={form.control}
+            name="customPriceAmount1"
+            render={({ field }) => (
+              <FormItem className="w-28">
+                <FormLabel>Amount 1</FormLabel>
+                <FormControl>
+                  <Input type="number" min={0} placeholder="15" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="customPriceAmount2"
+            render={({ field }) => (
+              <FormItem className="w-28">
+                <FormLabel>Amount 2</FormLabel>
+                <FormControl>
+                  <Input type="number" min={0} placeholder="20" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+          <FormField
+            control={form.control}
+            name="customPriceAmount3"
+            render={({ field }) => (
+              <FormItem className="w-28">
+                <FormLabel>Amount 3</FormLabel>
+                <FormControl>
+                  <Input type="number" min={0} placeholder="25" {...field} />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+        )}
       </CardContent>
     </Card>
   );

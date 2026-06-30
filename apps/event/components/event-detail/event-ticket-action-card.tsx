@@ -39,7 +39,7 @@ import { FreeEventReserveFormDialog } from "@/components/event-detail/free-event
 
 import { cn } from "@workspace/ui/lib/utils";
 import { EventInfo } from "@workspace/types/event";
-import { useCheckoutEventTicketsMutation, useDonateToEventMutation } from "@/store/api/eventApi";
+import { useCheckoutEventTicketsMutation, useCustomPriceCheckoutMutation } from "@/store/api/eventApi";
 import { getCurrencySymbol } from "@workspace/utils/get-currency-symbol";
 import { roundOffFractionalNumber } from "@workspace/utils/round-off-fractional-number";
 
@@ -164,7 +164,7 @@ export function EventTicketActionCard({
   const [checkoutEventTickets, { isLoading: isBuying }] =
     useCheckoutEventTicketsMutation();
 
-  const [donateToEvent, { isLoading: isDonating }] = useDonateToEventMutation();
+  const [customPriceCheckout, { isLoading: isDonating }] = useCustomPriceCheckoutMutation();
 
   function handleUpdateQuantity(
     action: "add" | "remove",
@@ -234,7 +234,7 @@ export function EventTicketActionCard({
 
   async function handlePaidTicket(ticket: EventInfo["tickets"][number]) {
     try {
-      const res = await donateToEvent({
+      const res = await customPriceCheckout({
         slug: eventInfo.slug,
         body: {
           amount: ticket.price,

@@ -7,12 +7,12 @@ import { Button } from "@workspace/ui/components/button";
 import { Card, CardContent, CardFooter } from "@workspace/ui/components/card";
 
 export const metadata: Metadata = {
-  title: "Donation Successful | AD Events",
+  title: "Booking Successful | AD Events",
   description:
-    "Thank you for your generous donation! Your support helps bring more community events to life.",
+    "Thank you for your purchase! Your booking has been confirmed.",
 };
 
-export default function DonateSuccessPage() {
+export default function CustomCheckoutSuccessPage() {
   return (
     <main className="w-full min-h-dvh flex justify-center items-center px-6 py-6">
       <Card className="max-w-md">
@@ -24,9 +24,8 @@ export default function DonateSuccessPage() {
           <div className="space-y-2">
             <h2 className="font-bold text-2xl">Thank You!</h2>
             <p className="text-sm text-muted-foreground">
-              Your donation has been received. We&apos;re so grateful for your
-              generosity — it makes a real difference in bringing our community
-              together.
+              Your booking has been confirmed. We&apos;re so excited to see you
+              at the event!
             </p>
           </div>
         </CardContent>

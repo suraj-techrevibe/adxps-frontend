@@ -34,27 +34,27 @@ import {
 } from "@workspace/ui/components/select";
 
 import {
-  freeDonationRegisterFormSchema,
-  FreeDonationRegisterFormValues,
-} from "@/schemas/free-donation-register-form";
-import { useDonateToEventMutation } from "@/store/api/eventApi";
+  freeRegisterFormSchema,
+  FreeRegisterFormValues,
+} from "@/schemas/free-register-form";
+import { useReserveFreeEventMutation } from "@/store/api/eventApi";
 import { EventInfo } from "@workspace/types/event";
 
-type FreeDonationRegisterDialogProps = {
+type FreeRegisterDialogProps = {
   eventInfo: EventInfo;
   isDialogOpen: boolean;
   handleChangeDialog: (value: boolean) => void;
 };
 
-export function FreeDonationRegisterDialog({
+export function FreeRegisterDialog({
   eventInfo,
   isDialogOpen,
   handleChangeDialog,
-}: FreeDonationRegisterDialogProps) {
-  const [donateToEvent, { isLoading: isFormSubmitting }] =
-    useDonateToEventMutation();
+}: FreeRegisterDialogProps) {
+  const [reserveFreeEvent, { isLoading: isFormSubmitting }] =
+    useReserveFreeEventMutation();
 
-  const form = useForm<FreeDonationRegisterFormValues>({
+  const form = useForm<FreeRegisterFormValues>({
     mode: "onSubmit",
     defaultValues: {
       ticketVariant: "",
@@ -64,37 +64,25 @@ export function FreeDonationRegisterDialog({
         phone: "",
       },
     },
-    resolver: zodResolver(freeDonationRegisterFormSchema),
+    resolver: zodResolver(freeRegisterFormSchema),
   });
 
-  async function handleSubmit(formValues: FreeDonationRegisterFormValues) {
+  async function handleSubmit(formValues: FreeRegisterFormValues) {
     try {
-      const res = await donateToEvent({
+      await reserveFreeEvent({
         slug: eventInfo.slug,
         body: {
-          amount: 0,
-          currency: eventInfo.currency || "AUD",
-          donor: formValues.donor,
           ticketVariant: formValues.ticketVariant,
+          customer: formValues.donor,
         },
       }).unwrap();
 
       form.reset();
       handleChangeDialog(false);
-
-      if (res.success) {
-        toast.success("Registration successful! Check your email for the ticket.");
-      } else {
-        toast.success("Registration submitted successfully.");
-      }
+      toast.success("Registration successful! Check your email for the ticket.");
     } catch (error: unknown) {
-      let errorMessage = "Failed to register. Please try again.";
-
-      if (error instanceof Error) {
-        errorMessage = error.message;
-      }
-
-      toast.error(errorMessage);
+      const apiError = error as { data?: { message?: string }; message?: string };
+      toast.error(apiError?.data?.message || apiError?.message || "Failed to register. Please try again.");
     }
   }
 

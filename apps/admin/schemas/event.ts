@@ -336,10 +336,12 @@ const eventFormSchema = z
     }),
     redirectLink: z.string().trim().optional(),
     hightlightText: z.string().trim().optional(),
-    allowDonation: z.string().nonempty({
+    allowCustomPrice: z.string().nonempty({
       error: "Please select an option.",
     }),
-    donationAmounts: z.string().trim().optional(),
+    customPriceAmount1: z.string().trim().optional(),
+    customPriceAmount2: z.string().trim().optional(),
+    customPriceAmount3: z.string().trim().optional(),
   })
   .superRefine((values, ctx) => {
     if (values.isFree === "no") {
@@ -447,6 +449,29 @@ const eventFormSchema = z
           }
         }
       });
+    }
+
+    if (values.allowCustomPrice === "yes") {
+      const fields = [
+        { value: values.customPriceAmount1, path: "customPriceAmount1" },
+        { value: values.customPriceAmount2, path: "customPriceAmount2" },
+        { value: values.customPriceAmount3, path: "customPriceAmount3" },
+      ];
+      for (const { value, path } of fields) {
+        if (!value || value.trim().length === 0) {
+          ctx.addIssue({
+            code: "custom",
+            error: "Please enter a custom price amount.",
+            path: [path],
+          });
+        } else if (isNaN(Number(value)) || Number(value) < 0) {
+          ctx.addIssue({
+            code: "custom",
+            error: "Amount must be a valid non-negative number.",
+            path: [path],
+          });
+        }
+      }
     }
 
     if (values.isExternalEvent === "yes") {

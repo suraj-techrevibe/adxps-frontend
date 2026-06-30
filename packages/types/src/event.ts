@@ -96,8 +96,8 @@ export type EventInfo = {
   status: EventStatusEnum;
   managementUsers: EventManagementUser[];
   relatedEvents?: EventInfo[];
-  allowDonation: boolean;
-  donationAmounts: number[];
+  allowCustomPrice: boolean;
+  customPriceAmounts: number[];
   createdAt: string;
   updatedAt: string;
 };
@@ -122,8 +122,8 @@ export type EventCreatePayload = {
   isExternalEvent: boolean;
   redirectLink?: string | null;
   hightlightText?: string | null;
-  allowDonation?: boolean;
-  donationAmounts?: number[];
+  allowCustomPrice?: boolean;
+  customPriceAmounts?: number[];
 };
 
 export type EventUpdatePayload = {
@@ -295,7 +295,7 @@ export type EventGalleryImageReorderPayload = {
   };
 };
 
-export type DonationCheckoutPayload = {
+export type CustomPriceCheckoutPayload = {
   slug: string;
   body: {
     amount: number;
@@ -305,12 +305,10 @@ export type DonationCheckoutPayload = {
       email?: string;
       phone?: string;
     };
-    message?: string;
-    ticketVariant?: string;
+    ticketVariant: string;
   };
 };
 
-export type DonationCheckoutResponse = {
+export type CustomPriceCheckoutResponse = {
   url?: string;
-  success?: boolean;
 };

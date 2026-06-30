@@ -9,9 +9,10 @@ import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
-  DropdownMenuGroup,
   DropdownMenuItem,
-  DropdownMenuLabel,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuSubContent,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@workspace/ui/components/dropdown-menu";
@@ -91,23 +92,26 @@ export function UserTableRowActions({ row }: UserTableRowActionsProps) {
             <DropdownMenuItem>View</DropdownMenuItem>
           </Link>
 
-          <DropdownMenuLabel>Change Role</DropdownMenuLabel>
-          <DropdownMenuGroup>
-            {roles.map((role: any) => {
-              return (
-                <DropdownMenuCheckboxItem
-                  key={role.value}
-                  checked={row.original.role === role.value}
-                  onCheckedChange={(value) =>
-                    value && handleChangeUserRole(role.value)
-                  }
-                  disabled={isSelf}
-                >
-                  {role.label}
-                </DropdownMenuCheckboxItem>
-              );
-            })}
-          </DropdownMenuGroup>
+          <DropdownMenuSub>
+            <DropdownMenuSubTrigger disabled={isSelf}>
+              Change Role
+            </DropdownMenuSubTrigger>
+            <DropdownMenuSubContent>
+              {roles.map((role: any) => {
+                return (
+                  <DropdownMenuCheckboxItem
+                    key={role.value}
+                    checked={row.original.role === role.value}
+                    onCheckedChange={(value) =>
+                      value && handleChangeUserRole(role.value)
+                    }
+                  >
+                    {role.label}
+                  </DropdownMenuCheckboxItem>
+                );
+              })}
+            </DropdownMenuSubContent>
+          </DropdownMenuSub>
 
           <DropdownMenuSeparator />
           <DropdownMenuItem

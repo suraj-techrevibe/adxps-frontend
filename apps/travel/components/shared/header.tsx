@@ -54,7 +54,7 @@ export function Header() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 bg-background w-full max-w-[80rem] mx-auto h-18 px-6 flex justify-between items-center border-b border-border transition-transform duration-300",
+        "sticky top-0 z-50 bg-[#FEF5E6] w-full max-w-[80rem] mx-auto h-18 px-6 md:px-12 flex justify-between items-center border-b border-[#F97316]/20 transition-transform duration-300",
         showNavbar ? "translate-y-0" : "-translate-y-full"
       )}
     >

@@ -32,6 +32,7 @@ type AirportSearchInputProps = {
   icon?: React.ForwardRefExoticComponent<
     Omit<LucideProps, "ref"> & React.RefAttributes<SVGSVGElement>
   >;
+  className?: string;
 };
 
 export const AirportSearchInput = ({
@@ -41,6 +42,7 @@ export const AirportSearchInput = ({
   onValueChange,
   disabled,
   icon,
+  className,
 }: AirportSearchInputProps) => {
   const { error } = useFormField();
   const inputRef = useRef<HTMLInputElement>(null);
@@ -106,7 +108,7 @@ export const AirportSearchInput = ({
     <CommandPrimitive onKeyDown={handleKeyDown}>
       <div
         data-slot="command-input-wrapper"
-        className="flex h-9 items-center gap-2 border border-input shadow-xs rounded-md px-3 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive"
+        className={cn("flex h-9 items-center gap-2 border border-input shadow-xs rounded-md px-3 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive", className)}
         aria-invalid={!!error}
       >
         {icon &&

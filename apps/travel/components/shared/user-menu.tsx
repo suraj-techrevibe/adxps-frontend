@@ -58,14 +58,16 @@ export function UserMenu() {
           prefetch={false}
           href={`${process.env.NEXT_PUBLIC_DOMAIN_AUTH}/login`}
         >
-          <Button className="cursor-pointer">Login</Button>
+          <Button variant="outline" className="cursor-pointer border-[#2A2662]/30 text-[#2A2662] hover:bg-[#2A2662] hover:text-white">
+            Login
+          </Button>
         </Link>
 
         <Link
           prefetch={false}
           href={`${process.env.NEXT_PUBLIC_DOMAIN_AUTH}/signup`}
         >
-          <Button variant="outline" className="cursor-pointer">
+          <Button className="cursor-pointer bg-[#F97316] hover:bg-[#ea6c0a] text-white">
             Sign up
           </Button>
         </Link>

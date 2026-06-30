@@ -9,7 +9,6 @@ import {
   FormControl,
   FormField,
   FormItem,
-  FormLabel,
   FormMessage,
 } from "@workspace/ui/components/form";
 import {
@@ -25,6 +24,7 @@ import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
 import { Textarea } from "@workspace/ui/components/textarea";
 import { PhoneInput } from "@workspace/ui/components/phone-input";
+import { FieldBox } from "@workspace/ui/components/field-box";
 
 import { useSubmitTravelInquiryMutation } from "@/store/api/inquiry-api";
 import { contactFormSchema, ContactFormValues } from "@/schemas/contact-form";
@@ -84,10 +84,15 @@ export function ContactForm({ searchOptions }: ContactFormProps) {
           name="firstName"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>First name</FormLabel>
-              <FormControl>
-                <Input placeholder="Enter first name" {...field} />
-              </FormControl>
+              <FieldBox label="First name">
+                <FormControl>
+                  <Input
+                    placeholder="Enter first name"
+                    {...field}
+                    className="border-0 shadow-none p-0 h-auto focus-visible:ring-0 bg-transparent"
+                  />
+                </FormControl>
+              </FieldBox>
               <FormMessage />
             </FormItem>
           )}
@@ -98,10 +103,15 @@ export function ContactForm({ searchOptions }: ContactFormProps) {
           name="lastName"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Last name</FormLabel>
-              <FormControl>
-                <Input placeholder="Enter last name" {...field} />
-              </FormControl>
+              <FieldBox label="Last name">
+                <FormControl>
+                  <Input
+                    placeholder="Enter last name"
+                    {...field}
+                    className="border-0 shadow-none p-0 h-auto focus-visible:ring-0 bg-transparent"
+                  />
+                </FormControl>
+              </FieldBox>
               <FormMessage />
             </FormItem>
           )}
@@ -112,16 +122,17 @@ export function ContactForm({ searchOptions }: ContactFormProps) {
           name="phone"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Phone</FormLabel>
-              <FormControl>
-                <PhoneInput
-                  value={field.value}
-                  onChange={field.onChange}
-                  placeholder="Enter phone number"
-                  defaultCountry="AU"
-                  className="w-full"
-                />
-              </FormControl>
+              <FieldBox label="Phone">
+                <FormControl>
+                  <PhoneInput
+                    value={field.value}
+                    onChange={field.onChange}
+                    placeholder="Enter phone number"
+                    defaultCountry="AU"
+                    className="w-full border-0 shadow-none focus-visible:ring-0"
+                  />
+                </FormControl>
+              </FieldBox>
               <FormMessage />
             </FormItem>
           )}
@@ -132,10 +143,15 @@ export function ContactForm({ searchOptions }: ContactFormProps) {
           name="email"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Email</FormLabel>
-              <FormControl>
-                <Input placeholder="Enter email" {...field} />
-              </FormControl>
+              <FieldBox label="Email">
+                <FormControl>
+                  <Input
+                    placeholder="Enter email"
+                    {...field}
+                    className="border-0 shadow-none p-0 h-auto focus-visible:ring-0 bg-transparent"
+                  />
+                </FormControl>
+              </FieldBox>
               <FormMessage />
             </FormItem>
           )}
@@ -146,27 +162,28 @@ export function ContactForm({ searchOptions }: ContactFormProps) {
           name="purpose"
           render={({ field }) => (
             <FormItem className="col-span-1 sm:col-span-2">
-              <FormLabel>Reason for inquiry</FormLabel>
-              <Select
-                key={field.value}
-                value={field.value}
-                onValueChange={field.onChange}
-              >
-                <FormControl>
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select an option" />
-                  </SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                  {purposeOptions.map((option) => {
-                    return (
-                      <SelectItem key={option} value={option}>
-                        {option}
-                      </SelectItem>
-                    );
-                  })}
-                </SelectContent>
-              </Select>
+              <FieldBox label="Reason for inquiry">
+                <Select
+                  key={field.value}
+                  value={field.value}
+                  onValueChange={field.onChange}
+                >
+                  <FormControl>
+                    <SelectTrigger className="w-full border-0 shadow-none p-0 h-auto focus:ring-0 focus-visible:ring-0">
+                      <SelectValue placeholder="Select an option" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    {purposeOptions.map((option) => {
+                      return (
+                        <SelectItem key={option} value={option}>
+                          {option}
+                        </SelectItem>
+                      );
+                    })}
+                  </SelectContent>
+                </Select>
+              </FieldBox>
               <FormMessage />
             </FormItem>
           )}
@@ -177,15 +194,16 @@ export function ContactForm({ searchOptions }: ContactFormProps) {
           control={form.control}
           render={({ field }) => (
             <FormItem className="col-span-1 sm:col-span-2">
-              <FormLabel>How can we help?</FormLabel>
-              <FormControl>
-                <Textarea
-                  placeholder="Leave comments"
-                  className="resize-none"
-                  rows={5}
-                  {...field}
-                />
-              </FormControl>
+              <FieldBox label="How can we help?">
+                <FormControl>
+                  <Textarea
+                    placeholder="Leave comments"
+                    className="resize-none border-0 shadow-none p-0 focus-visible:ring-0 bg-transparent"
+                    rows={5}
+                    {...field}
+                  />
+                </FormControl>
+              </FieldBox>
               <FormMessage />
             </FormItem>
           )}

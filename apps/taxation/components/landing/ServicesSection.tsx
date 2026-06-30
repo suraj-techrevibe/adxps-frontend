@@ -119,8 +119,8 @@ export default function ServicesSection() {
                     <svg className="absolute inset-0 w-full h-full pointer-events-none" viewBox="0 0 1280 704" fill="none" preserveAspectRatio="xMidYMid meet">
                         <defs>
                             <linearGradient id="arrowGrad" x1="91.5%" y1="78%" x2="8.5%" y2="22%">
-                                <stop offset="19.72%" stopColor="#5E17EB" />
-                                <stop offset="70.13%" stopColor="#F59E0B" />
+                                <stop offset="19.72%" stopColor="#C8B89A" />
+                                <stop offset="70.13%" stopColor="#F97316" />
                             </linearGradient>
                             <marker id="arrowHead" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
                                 <path d="M0,0 L0,6 L8,3 z" fill="url(#arrowGrad)" />

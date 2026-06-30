@@ -20,6 +20,7 @@ import {
 } from "@workspace/ui/components/select";
 import { Textarea } from "@workspace/ui/components/textarea";
 import { Checkbox } from "@workspace/ui/components/checkbox";
+import { FieldBox } from "@workspace/ui/components/field-box";
 
 import { PackageBookingFormValues } from "@/schemas/package-booking-form";
 
@@ -27,24 +28,25 @@ export function PackageBookingThirdForm() {
   const form = useFormContext<PackageBookingFormValues>();
 
   return (
-    <div className="grid grid-cols-1 gap-4 px-0.5">
+    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 px-0.5">
       <FormField
         control={form.control}
         name="includeAirportPickup"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>Do you require airport pickup?</FormLabel>
-            <Select onValueChange={field.onChange} value={field.value}>
-              <FormControl>
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Select an option" />
-                </SelectTrigger>
-              </FormControl>
-              <SelectContent>
-                <SelectItem value="yes">Yes</SelectItem>
-                <SelectItem value="no">No</SelectItem>
-              </SelectContent>
-            </Select>
+            <FieldBox label="Do you require airport pickup?">
+              <Select onValueChange={field.onChange} value={field.value}>
+                <FormControl>
+                  <SelectTrigger className="w-full border-0 shadow-none p-0 h-auto focus:ring-0 focus-visible:ring-0">
+                    <SelectValue placeholder="Select an option" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  <SelectItem value="yes">Yes</SelectItem>
+                  <SelectItem value="no">No</SelectItem>
+                </SelectContent>
+              </Select>
+            </FieldBox>
             <FormMessage />
           </FormItem>
         )}
@@ -55,18 +57,19 @@ export function PackageBookingThirdForm() {
         name="includeHotelBooking"
         render={({ field }) => (
           <FormItem>
-            <FormLabel>Do you require hotel booking?</FormLabel>
-            <Select onValueChange={field.onChange} value={field.value}>
-              <FormControl>
-                <SelectTrigger className="w-full">
-                  <SelectValue placeholder="Select an option" />
-                </SelectTrigger>
-              </FormControl>
-              <SelectContent>
-                <SelectItem value="yes">Yes</SelectItem>
-                <SelectItem value="no">No</SelectItem>
-              </SelectContent>
-            </Select>
+            <FieldBox label="Do you require hotel booking?">
+              <Select onValueChange={field.onChange} value={field.value}>
+                <FormControl>
+                  <SelectTrigger className="w-full border-0 shadow-none p-0 h-auto focus:ring-0 focus-visible:ring-0">
+                    <SelectValue placeholder="Select an option" />
+                  </SelectTrigger>
+                </FormControl>
+                <SelectContent>
+                  <SelectItem value="yes">Yes</SelectItem>
+                  <SelectItem value="no">No</SelectItem>
+                </SelectContent>
+              </Select>
+            </FieldBox>
             <FormMessage />
           </FormItem>
         )}
@@ -76,16 +79,17 @@ export function PackageBookingThirdForm() {
         name="notes"
         control={form.control}
         render={({ field }) => (
-          <FormItem>
-            <FormLabel>Notes</FormLabel>
-            <FormControl>
-              <Textarea
-                placeholder="Enter notes"
-                className="resize-none"
-                rows={5}
-                {...field}
-              />
-            </FormControl>
+          <FormItem className="md:col-span-2">
+            <FieldBox label="Notes">
+              <FormControl>
+                <Textarea
+                  placeholder="Enter notes"
+                  className="resize-none border-0 shadow-none p-0 focus-visible:ring-0 bg-transparent"
+                  rows={5}
+                  {...field}
+                />
+              </FormControl>
+            </FieldBox>
             <FormMessage />
           </FormItem>
         )}
@@ -95,7 +99,7 @@ export function PackageBookingThirdForm() {
         name="hasAgreed"
         control={form.control}
         render={({ field }) => (
-          <FormItem className="flex items-start gap-4 my-2">
+          <FormItem className="flex items-start gap-4 my-2 md:col-span-2">
             <FormControl>
               <Checkbox
                 checked={field.value}

@@ -25,15 +25,51 @@ export default async function BookPackagePage({
   const searchOptions = await searchParams;
 
   return (
-    <main className="w-full max-w-[80rem] mx-auto px-6 py-12 grid grid-cols-1 lg:grid-cols-2 gap-12">
-      <Image
-        src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNbgjMKqO8lOBJy5IwL3PA9mHuE1NGcTfC6dpV"
-        alt="cover"
-        width={500}
-        height={500}
-        className="w-full h-auto rounded-3xl hidden lg:inline border border-border shadow aspect-[3/4] object-cover"
-      />
-      <PackageBookingForm searchOptions={searchOptions} />
+    <main
+      className="relative w-full min-h-screen flex overflow-hidden"
+    >
+      <div
+        className="relative hidden lg:block flex-shrink-0"
+        style={{ width: "50%", minHeight: "100vh" }}
+      >
+        <div
+          className="absolute inset-0"
+        >
+          <Image
+            src="/images/gloabe2.png"
+            alt="Globe"
+            fill
+            className="object-cover"
+            style={{ mixBlendMode: "multiply" }}
+            priority
+          />
+        </div>
+
+        <div
+          className="absolute z-10"
+          style={{
+            top: "49%",
+            right: "-60px",
+            transform: "translateY(-50%) rotate(-5deg)",
+            width: "340px",
+          }}
+        >
+          <Image
+            src="/images/airplane-3d.png"
+            alt="Airplane"
+            width={340}
+            height={210}
+            className="object-contain drop-shadow-2xl"
+            priority
+          />
+        </div>
+
+      </div>
+      <div
+        className="flex-1 flex flex-col justify-center px-8 lg:px-16 py-12"
+      >
+        <PackageBookingForm searchOptions={searchOptions} />
+      </div>
     </main>
   );
 }

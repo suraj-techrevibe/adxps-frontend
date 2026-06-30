@@ -238,9 +238,9 @@ export function PackageBookingForm({ searchOptions }: PackageBookingFormProps) {
   return (
     <>
       <Form {...form}>
-        <form className="flex flex-col gap-6">
-          <div>
-            <h2 className="text-2xl font-bold">Book Package</h2>
+        <form className="flex flex-col gap-9">
+          <div className="flex flex-col gap-3">
+            <h2 className="text-3xl font-bold">Book Package</h2>
             <p className="text-sm text-muted-foreground">
               Please provide your details to proceed with booking your trip.
             </p>

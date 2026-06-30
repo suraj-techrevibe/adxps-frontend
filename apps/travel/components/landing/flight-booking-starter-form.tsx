@@ -9,6 +9,7 @@ import {
   MinusIcon,
   PlaneIcon,
   PlusIcon,
+  UserIcon,
 } from "lucide-react";
 import React from "react";
 import Link from "next/link";
@@ -336,12 +337,13 @@ export function FlightBookingStarterForm() {
           />
         </div>
 
-        <div className="flex flex-col md:flex-row gap-3 items-start">
+        {/* Row: Where from + Where to */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <FormField
             control={form.control}
             name="departureLocation"
             render={({ field }) => (
-              <FormItem className="flex-1 w-full">
+              <FormItem className="w-full">
                 <FormControl>
                   <AirportSearchInput
                     emptyMessage="Can't find your airport? Just type your city name — our agents will assist."
@@ -360,93 +362,102 @@ export function FlightBookingStarterForm() {
             control={form.control}
             name="destinationLocation"
             render={({ field }) => (
-              <FormItem className="flex-1 w-full">
-                <Popover>
+              <FormItem className="w-full">
+                <FormControl>
+                  <AirportSearchInput
+                    emptyMessage="Can't find your airport? Just type your city name — our agents will assist."
+                    placeholder="Where to?"
+                    value={field.value}
+                    onValueChange={field.onChange}
+                    icon={MapPinIcon}
+                  />
+                </FormControl>
+                <FormMessage />
+              </FormItem>
+            )}
+          />
+        </div>
+
+        {/* Row: Select date */}
+        <FormField
+          control={form.control}
+          name="date"
+          render={({ field }) => (
+            <FormItem className="w-full sm:w-1/2">
+              <Popover>
+                <PopoverTrigger asChild>
                   <FormControl>
-                    <AirportSearchInput
-                      emptyMessage="Can't find your airport? Just type your city name — our agents will assist."
-                      placeholder="Where to?"
-                      value={field.value}
-                      onValueChange={field.onChange}
-                      icon={MapPinIcon}
-                    />
-                  </FormControl>
-                </Popover>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+                    <Button
+                      variant="outline"
+                      className={cn(
+                        "w-full pl-3 text-left font-normal justify-start",
+                        !field.value.from && "text-muted-foreground"
+                      )}
+                    >
+                      <CalendarIcon className="h-4 w-4 opacity-50" />
 
-          <FormField
-            control={form.control}
-            name="date"
-            render={({ field }) => (
-              <FormItem className="flex-1 w-full">
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <FormControl>
-                      <Button
-                        variant="outline"
-                        className={cn(
-                          "pl-3 text-left font-normal justify-start",
-                          !field.value.from && "text-muted-foreground"
-                        )}
-                      >
-                        <CalendarIcon className="h-4 w-4 opacity-50" />
-
-                        {field.value?.from ? (
-                          field.value?.to ? (
-                            <>
-                              {format(field.value.from, "LLL dd, y")} -{" "}
-                              {format(field.value.to, "LLL dd, y")}
-                            </>
-                          ) : (
-                            format(field.value.from, "LLL dd, y")
-                          )
+                      {field.value?.from ? (
+                        field.value?.to ? (
+                          <>
+                            {format(field.value.from, "LLL dd, y")} -{" "}
+                            {format(field.value.to, "LLL dd, y")}
+                          </>
                         ) : (
-                          <span>Select date</span>
-                        )}
-                      </Button>
-                    </FormControl>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0" align="start">
-                    {form.watch("travelType") === TravelTypeEnum.ONE_WAY ? (
-                      <Calendar
-                        mode="single"
-                        selected={field.value?.from ?? undefined}
-                        onSelect={(value) => {
-                          field.onChange({
-                            from: value,
-                            to: undefined,
-                          });
-                        }}
-                        disabled={(date) => date < new Date()}
-                        autoFocus
-                      />
-                    ) : (
-                      <Calendar
-                        mode="range"
-                        selected={{
-                          from: field.value.from ?? undefined,
-                          to: field.value.to ?? undefined,
-                        }}
-                        onSelect={(value) => {
-                          field.onChange(value);
-                        }}
-                        disabled={(date) => date < new Date()}
-                        autoFocus
-                      />
-                    )}
-                  </PopoverContent>
-                </Popover>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
+                          format(field.value.from, "LLL dd, y")
+                        )
+                      ) : (
+                        <span>Select date</span>
+                      )}
+                    </Button>
+                  </FormControl>
+                </PopoverTrigger>
+                <PopoverContent className="w-auto p-0" align="start">
+                  {form.watch("travelType") === TravelTypeEnum.ONE_WAY ? (
+                    <Calendar
+                      mode="single"
+                      selected={field.value?.from ?? undefined}
+                      onSelect={(value) => {
+                        field.onChange({
+                          from: value,
+                          to: undefined,
+                        });
+                      }}
+                      disabled={(date) => date < new Date()}
+                      autoFocus
+                    />
+                  ) : (
+                    <Calendar
+                      mode="range"
+                      selected={{
+                        from: field.value.from ?? undefined,
+                        to: field.value.to ?? undefined,
+                      }}
+                      onSelect={(value) => {
+                        field.onChange(value);
+                      }}
+                      disabled={(date) => date < new Date()}
+                      autoFocus
+                    />
+                  )}
+                </PopoverContent>
+              </Popover>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
 
-          <Button type="submit" className="w-full md:w-auto">
-            Book flight
+        {/* Row: Book flight + Need some help? */}
+        <div className="flex items-center justify-between gap-3">
+          <Button
+            type="submit"
+            className="bg-[#F97316] hover:bg-[#ea6c0a] text-white rounded-full px-6"
+          >
+            Book Flight
           </Button>
+          <span className="text-sm text-[#2A2662]/50 flex items-center gap-1.5">
+            <UserIcon className="w-4 h-4" />
+            Need some help?
+          </span>
         </div>
       </form>
     </Form>

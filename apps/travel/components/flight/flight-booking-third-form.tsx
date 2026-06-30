@@ -13,6 +13,7 @@ import {
 } from "@workspace/ui/components/form";
 import { Textarea } from "@workspace/ui/components/textarea";
 import { Checkbox } from "@workspace/ui/components/checkbox";
+import { FieldBox } from "@workspace/ui/components/field-box";
 
 import { FlightBookingFormValues } from "@/schemas/flight-booking-form";
 
@@ -26,15 +27,16 @@ export function FlightBookingThirdForm() {
         control={form.control}
         render={({ field }) => (
           <FormItem>
-            <FormLabel>Notes</FormLabel>
-            <FormControl>
-              <Textarea
-                placeholder="Enter notes"
-                className="resize-none"
-                rows={5}
-                {...field}
-              />
-            </FormControl>
+            <FieldBox label="Notes">
+              <FormControl>
+                <Textarea
+                  placeholder="Enter notes"
+                  className="resize-none border-0 shadow-none p-0 focus-visible:ring-0 bg-transparent"
+                  rows={5}
+                  {...field}
+                />
+              </FormControl>
+            </FieldBox>
             <FormMessage />
           </FormItem>
         )}

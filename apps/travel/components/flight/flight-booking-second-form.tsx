@@ -9,7 +9,6 @@ import {
   FormControl,
   FormField,
   FormItem,
-  FormLabel,
   FormMessage,
 } from "@workspace/ui/components/form";
 import {
@@ -27,6 +26,7 @@ import {
 import { Button } from "@workspace/ui/components/button";
 import { Calendar } from "@workspace/ui/components/calendar";
 import { ScrollArea } from "@workspace/ui/components/scroll-area";
+import { FieldBox } from "@workspace/ui/components/field-box";
 import { AirportSearchInput } from "@/components/shared/airport-search-input";
 
 import { cn } from "@workspace/ui/lib/utils";
@@ -73,46 +73,47 @@ export function FlightBookingSecondForm({
           name="travelType"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>Travel type</FormLabel>
-              <Select
-                onValueChange={(value) => {
-                  const formValues = form.getValues();
+              <FieldBox label="Travel type">
+                <Select
+                  onValueChange={(value) => {
+                    const formValues = form.getValues();
 
-                  if (value === TravelTypeEnum.MULTI_CITY) {
-                    if (formValues.segments.length === 1) {
-                      form.setValue("segments", [
-                        ...formValues.segments,
-                        flightSegmentInitialValue,
-                      ]);
+                    if (value === TravelTypeEnum.MULTI_CITY) {
+                      if (formValues.segments.length === 1) {
+                        form.setValue("segments", [
+                          ...formValues.segments,
+                          flightSegmentInitialValue,
+                        ]);
+                      }
+                    } else {
+                      if (formValues.segments.length > 1) {
+                        form.setValue(
+                          "segments",
+                          formValues.segments.slice(0, 1)
+                        );
+                      }
                     }
-                  } else {
-                    if (formValues.segments.length > 1) {
-                      form.setValue(
-                        "segments",
-                        formValues.segments.slice(0, 1)
+
+                    field.onChange(value);
+                  }}
+                  value={field.value}
+                >
+                  <FormControl>
+                    <SelectTrigger className="w-full border-0 shadow-none p-0 h-auto focus:ring-0 focus-visible:ring-0">
+                      <SelectValue placeholder="Select an option" />
+                    </SelectTrigger>
+                  </FormControl>
+                  <SelectContent>
+                    {travelTypeWithMulticityOptions.map((option) => {
+                      return (
+                        <SelectItem key={option.value} value={option.value}>
+                          {option.label}
+                        </SelectItem>
                       );
-                    }
-                  }
-
-                  field.onChange(value);
-                }}
-                value={field.value}
-              >
-                <FormControl>
-                  <SelectTrigger className="w-full">
-                    <SelectValue placeholder="Select an option" />
-                  </SelectTrigger>
-                </FormControl>
-                <SelectContent>
-                  {travelTypeWithMulticityOptions.map((option) => {
-                    return (
-                      <SelectItem key={option.value} value={option.value}>
-                        {option.label}
-                      </SelectItem>
-                    );
-                  })}
-                </SelectContent>
-              </Select>
+                    })}
+                  </SelectContent>
+                </Select>
+              </FieldBox>
               <FormMessage />
             </FormItem>
           )}
@@ -130,23 +131,24 @@ export function FlightBookingSecondForm({
               name={`segments.${index}.ticketCategory`}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Ticket category</FormLabel>
-                  <Select onValueChange={field.onChange} value={field.value}>
-                    <FormControl>
-                      <SelectTrigger className="w-full">
-                        <SelectValue placeholder="Select an option" />
-                      </SelectTrigger>
-                    </FormControl>
-                    <SelectContent>
-                      {ticketCategoryOptions.map((option) => {
-                        return (
-                          <SelectItem key={option.value} value={option.value}>
-                            {option.label}
-                          </SelectItem>
-                        );
-                      })}
-                    </SelectContent>
-                  </Select>
+                  <FieldBox label="Ticket category">
+                    <Select onValueChange={field.onChange} value={field.value}>
+                      <FormControl>
+                        <SelectTrigger className="w-full border-0 shadow-none p-0 h-auto focus:ring-0 focus-visible:ring-0">
+                          <SelectValue placeholder="Select an option" />
+                        </SelectTrigger>
+                      </FormControl>
+                      <SelectContent>
+                        {ticketCategoryOptions.map((option) => {
+                          return (
+                            <SelectItem key={option.value} value={option.value}>
+                              {option.label}
+                            </SelectItem>
+                          );
+                        })}
+                      </SelectContent>
+                    </Select>
+                  </FieldBox>
                   <FormMessage />
                 </FormItem>
               )}
@@ -157,15 +159,17 @@ export function FlightBookingSecondForm({
               name={`segments.${index}.departureLocation`}
               render={({ field }) => (
                 <FormItem className="w-full">
-                  <FormLabel>Departure location</FormLabel>
-                  <FormControl>
-                    <AirportSearchInput
-                      emptyMessage="Can't find your airport? Just type your city name — our agents will assist."
-                      placeholder="Enter departure location"
-                      value={field.value}
-                      onValueChange={field.onChange}
-                    />
-                  </FormControl>
+                  <FieldBox label="Departure location">
+                    <FormControl>
+                      <AirportSearchInput
+                        emptyMessage="Can't find your airport? Just type your city name — our agents will assist."
+                        placeholder="Enter departure location"
+                        value={field.value}
+                        onValueChange={field.onChange}
+                        className="border-0 shadow-none"
+                      />
+                    </FormControl>
+                  </FieldBox>
                   <FormMessage />
                 </FormItem>
               )}
@@ -176,15 +180,17 @@ export function FlightBookingSecondForm({
               name={`segments.${index}.destinationLocation`}
               render={({ field }) => (
                 <FormItem className="w-full">
-                  <FormLabel>Destination location</FormLabel>
-                  <FormControl>
-                    <AirportSearchInput
-                      emptyMessage="Can't find your airport? Just type your city name — our agents will assist."
-                      placeholder="Enter destination location"
-                      value={field.value}
-                      onValueChange={field.onChange}
-                    />
-                  </FormControl>
+                  <FieldBox label="Destination location">
+                    <FormControl>
+                      <AirportSearchInput
+                        emptyMessage="Can't find your airport? Just type your city name — our agents will assist."
+                        placeholder="Enter destination location"
+                        value={field.value}
+                        onValueChange={field.onChange}
+                        className="border-0 shadow-none"
+                      />
+                    </FormControl>
+                  </FieldBox>
                   <FormMessage />
                 </FormItem>
               )}
@@ -195,37 +201,37 @@ export function FlightBookingSecondForm({
               name={`segments.${index}.departureDate`}
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Departure date</FormLabel>
-                  <Popover>
-                    <PopoverTrigger asChild>
-                      <FormControl>
-                        <Button
-                          variant="outline"
-                          className={cn(
-                            "w-full pl-3 text-left font-normal hover:bg-background text-foreground hover:text-foreground",
-                            !field.value &&
-                              "text-muted-foreground hover:text-muted-foreground"
-                          )}
-                        >
-                          {field.value ? (
-                            format(field.value, "PPP")
-                          ) : (
-                            <span>Select a date</span>
-                          )}
-                          <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                        </Button>
-                      </FormControl>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-auto p-0" align="start">
-                      <Calendar
-                        mode="single"
-                        selected={field.value ?? undefined}
-                        onSelect={field.onChange}
-                        disabled={(date) => date < new Date()}
-                        autoFocus
-                      />
-                    </PopoverContent>
-                  </Popover>
+                  <FieldBox label="Departure date">
+                    <Popover>
+                      <PopoverTrigger asChild>
+                        <FormControl>
+                          <Button
+                            variant="ghost"
+                            className={cn(
+                              "w-full p-0 h-auto text-left font-normal justify-start hover:bg-transparent bg-transparent",
+                              !field.value && "text-muted-foreground"
+                            )}
+                          >
+                            {field.value ? (
+                              format(field.value, "PPP")
+                            ) : (
+                              <span>Select a date</span>
+                            )}
+                            <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                          </Button>
+                        </FormControl>
+                      </PopoverTrigger>
+                      <PopoverContent className="w-auto p-0" align="start">
+                        <Calendar
+                          mode="single"
+                          selected={field.value ?? undefined}
+                          onSelect={field.onChange}
+                          disabled={(date) => date < new Date()}
+                          autoFocus
+                        />
+                      </PopoverContent>
+                    </Popover>
+                  </FieldBox>
                   <FormMessage />
                 </FormItem>
               )}
@@ -236,28 +242,29 @@ export function FlightBookingSecondForm({
               name={`segments.${index}.passengers`}
               render={({ fieldState }) => (
                 <FormItem className="w-full">
-                  <FormLabel>Passengers</FormLabel>
-                  <FormControl>
-                    <Button
-                      type="button"
-                      variant="outline"
-                      className="w-full pl-3 text-left font-normal hover:bg-background text-foreground hover:text-foreground justify-start"
-                      onClick={() => handleOpenPassengerDialog(index)}
-                    >
-                      {form.watch(`segments.${index}.passengers.adults`).length}{" "}
-                      Adults,{" "}
-                      {
-                        form.watch(`segments.${index}.passengers.children`)
-                          .length
-                      }{" "}
-                      Children,{" "}
-                      {
-                        form.watch(`segments.${index}.passengers.infants`)
-                          .length
-                      }{" "}
-                      Infants
-                    </Button>
-                  </FormControl>
+                  <FieldBox label="Passengers">
+                    <FormControl>
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        className="w-full p-0 h-auto text-left font-normal justify-start hover:bg-transparent bg-transparent text-foreground"
+                        onClick={() => handleOpenPassengerDialog(index)}
+                      >
+                        {form.watch(`segments.${index}.passengers.adults`).length}{" "}
+                        Adults,{" "}
+                        {
+                          form.watch(`segments.${index}.passengers.children`)
+                            .length
+                        }{" "}
+                        Children,{" "}
+                        {
+                          form.watch(`segments.${index}.passengers.infants`)
+                            .length
+                        }{" "}
+                        Infants
+                      </Button>
+                    </FormControl>
+                  </FieldBox>
                   {fieldState.error && (
                     <p className="text-destructive text-sm">
                       Please enter full name for all added passengers.
@@ -297,37 +304,37 @@ export function FlightBookingSecondForm({
             name="returnDate"
             render={({ field }) => (
               <FormItem>
-                <FormLabel>Return date</FormLabel>
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <FormControl>
-                      <Button
-                        variant="outline"
-                        className={cn(
-                          "w-full pl-3 text-left font-normal hover:bg-background text-foreground hover:text-foreground",
-                          !field.value &&
-                            "text-muted-foreground hover:text-muted-foreground"
-                        )}
-                      >
-                        {field.value ? (
-                          format(field.value, "PPP")
-                        ) : (
-                          <span>Select a date</span>
-                        )}
-                        <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                      </Button>
-                    </FormControl>
-                  </PopoverTrigger>
-                  <PopoverContent className="w-auto p-0" align="start">
-                    <Calendar
-                      mode="single"
-                      selected={field.value ?? undefined}
-                      onSelect={field.onChange}
-                      disabled={(date) => date < new Date()}
-                      autoFocus
-                    />
-                  </PopoverContent>
-                </Popover>
+                <FieldBox label="Return date">
+                  <Popover>
+                    <PopoverTrigger asChild>
+                      <FormControl>
+                        <Button
+                          variant="ghost"
+                          className={cn(
+                            "w-full p-0 h-auto text-left font-normal justify-start hover:bg-transparent bg-transparent",
+                            !field.value && "text-muted-foreground"
+                          )}
+                        >
+                          {field.value ? (
+                            format(field.value, "PPP")
+                          ) : (
+                            <span>Select a date</span>
+                          )}
+                          <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                        </Button>
+                      </FormControl>
+                    </PopoverTrigger>
+                    <PopoverContent className="w-auto p-0" align="start">
+                      <Calendar
+                        mode="single"
+                        selected={field.value ?? undefined}
+                        onSelect={field.onChange}
+                        disabled={(date) => date < new Date()}
+                        autoFocus
+                      />
+                    </PopoverContent>
+                  </Popover>
+                </FieldBox>
                 <FormMessage />
               </FormItem>
             )}

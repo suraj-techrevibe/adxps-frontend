@@ -5,7 +5,6 @@ import Link from "next/link";
 import {
   ArrowRightIcon,
   CalendarDaysIcon,
-  CalculatorIcon,
   CheckCircle2Icon,
   Code2Icon,
   Globe2Icon,
@@ -36,6 +35,7 @@ import { Input } from "@workspace/ui/components/input";
 import { Label } from "@workspace/ui/components/label";
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 import { RemitCurrencyConvertor } from "@/components/landing/remit-currency-convertor";
+import { TaxCalculatorWidget } from "@/components/landing/tax-calculator-widget";
 import { cn } from "@workspace/ui/lib/utils";
 
 const serviceCards = [
@@ -489,94 +489,7 @@ function EducationVisaWidget({
   );
 }
 
-function TaxCalculatorWidget({
-  accent,
-  borderClassName,
-}: Pick<ServiceModalWidgetProps, "accent" | "borderClassName">) {
-  const [income, setIncome] = React.useState("");
-  const [withheld, setWithheld] = React.useState("");
-  const [deductions, setDeductions] = React.useState("");
 
-  const taxableIncome = Math.max(Number(income || 0) - Number(deductions || 0), 0);
-  const estimatedTax = getEstimatedAustralianTax(taxableIncome);
-  const refund = Number(withheld || 0) - estimatedTax;
-
-  return (
-    <div className={cn("rounded-2xl border bg-white/70 p-4 text-slate-900", borderClassName)}>
-      <div className="mb-4 flex items-center gap-2">
-        <div
-          className="grid size-10 place-items-center rounded-xl text-white"
-          style={{ backgroundColor: accent }}
-        >
-          <CalculatorIcon className="size-5" />
-        </div>
-        <div>
-          <p className="font-display text-lg font-bold text-[#19145d]">
-            Tax Calculator
-          </p>
-          <p className="text-xs text-muted-foreground">
-            Estimate your Australian tax refund quickly.
-          </p>
-        </div>
-      </div>
-
-      <div className="grid gap-3">
-        <Field label="Gross annual income">
-          <Input
-            type="number"
-            min={0}
-            value={income}
-            onChange={(event) => setIncome(event.target.value)}
-            placeholder="65000"
-          />
-        </Field>
-        <Field label="Tax withheld">
-          <Input
-            type="number"
-            min={0}
-            value={withheld}
-            onChange={(event) => setWithheld(event.target.value)}
-            placeholder="12000"
-          />
-        </Field>
-        <Field label="Deductions">
-          <Input
-            type="number"
-            min={0}
-            value={deductions}
-            onChange={(event) => setDeductions(event.target.value)}
-            placeholder="1500"
-          />
-        </Field>
-
-        <div className="rounded-xl bg-muted/60 p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            Estimated result
-          </p>
-          <p
-            className={cn(
-              "font-display text-3xl font-black",
-              refund >= 0 ? "text-emerald-600" : "text-red-600"
-            )}
-          >
-            {refund >= 0 ? "$" : "-$"}
-            {Math.abs(refund).toFixed(2)}
-          </p>
-          <p className="text-xs text-muted-foreground">
-            This is an estimate only. AD Tax can prepare the full return.
-          </p>
-        </div>
-
-        <Link href={`${process.env.NEXT_PUBLIC_DOMAIN_TAX}/book-expert`} prefetch={false}>
-          <Button className="w-full gap-2" style={{ backgroundColor: accent }}>
-            Talk to a Tax Expert
-            <ArrowRightIcon className="size-4" />
-          </Button>
-        </Link>
-      </div>
-    </div>
-  );
-}
 
 function EventOfMonthWidget({
   accent,
@@ -830,22 +743,4 @@ function InfoRow({
   );
 }
 
-function getEstimatedAustralianTax(taxableIncome: number) {
-  let baseTax = 0;
 
-  if (taxableIncome <= 18_200) {
-    baseTax = 0;
-  } else if (taxableIncome <= 45_000) {
-    baseTax = (taxableIncome - 18_200) * 0.16;
-  } else if (taxableIncome <= 135_000) {
-    baseTax = 4_288 + (taxableIncome - 45_000) * 0.3;
-  } else if (taxableIncome <= 190_000) {
-    baseTax = 31_288 + (taxableIncome - 135_000) * 0.37;
-  } else {
-    baseTax = 51_638 + (taxableIncome - 190_000) * 0.45;
-  }
-
-  const medicareLevy = taxableIncome > 26_000 ? taxableIncome * 0.02 : 0;
-
-  return baseTax + medicareLevy;
-}

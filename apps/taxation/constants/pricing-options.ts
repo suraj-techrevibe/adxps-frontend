@@ -4,7 +4,7 @@ const pricingOptions = {
       title: "Individual Tax Return (ITR)",
       description:
         "Applicable regardless of the number of PAYG summaries for students, non-permanent residents, or non-citizens",
-      price: 50,
+      price: 55,
     },
     {
       title: "ITR",
@@ -35,7 +35,7 @@ const pricingOptions = {
     {
       title: "ITR with ABN",
       description: "For non-permanent residents",
-      price: 100,
+      price: 105,
     },
     {
       title: "ITR with ABN",
@@ -63,47 +63,52 @@ const pricingOptions = {
     {
       title: "Shares with ITR",
       description: "If there is up to 5 simple sale transactions",
-      price: 100,
+      price: 150,
     },
     {
       title: "Shares with ITR",
       description: "If there is 5 to 10 sale transactions",
-      price: 150,
+      price: 175,
     },
     {
       title: "Shares with ITR",
       description: "If there is 10 to 20 sale transactions",
-      price: 200,
+      price: 225,
     },
     {
       title: "Shares with ITR",
       description: "If there is 20 to 30 sale transactions",
-      price: 250,
+      price: 275,
     },
     {
       title: "Shares with ITR",
       description: "If there is more than 30 sale transactions",
-      price: 300,
+      price: 325,
     },
     {
-      title: "Shares with ITR",
+      title: "ITR with shares",
       description: "If client provides the tax report",
-      price: 90,
+      price: 110,
     },
     {
       title: "Crypto calculation only",
-      description: "If there is up to 10 sale transactions",
-      price: 100,
+      description: "Up to 50 transactions",
+      price: 125,
     },
     {
       title: "Crypto calculation only",
-      description: "If there is 10 to 20 sale transactions",
-      price: 150,
+      description: "Up to 500 transactions",
+      price: 175,
     },
     {
       title: "Crypto calculation only",
-      description: "If there is above 20 sale transactions",
-      price: 200,
+      description: "Up to 5,000 transactions",
+      price: 225,
+    },
+    {
+      title: "Crypto calculation only",
+      description: "5,000+ transactions",
+      price: 275,
     },
   ],
   uber: [
@@ -123,7 +128,7 @@ const pricingOptions = {
     {
       title: "ITR with Rental",
       description: "Worksheet for rental",
-      price: 210,
+      price: 220,
     },
     {
       title: "Partnership Tax Return",
@@ -134,7 +139,7 @@ const pricingOptions = {
       title: "Working Holiday ITR",
       description:
         "Simple. The fee is subject to change if we have to do the tax return based on clients payslips if they were half on working holiday and half on student visa.",
-      price: 100,
+      price: 110,
     },
   ],
 };

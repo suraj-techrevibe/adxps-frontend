@@ -275,7 +275,7 @@ function Address() {
     return (
         <section className="w-full flex flex-col gap-6 min-h-screen">
             {/* Header */}
-            <div className="flex items-center justify-between">
+            <div className="flex items-start justify-between gap-3 max-sm:flex-col max-sm:items-stretch">
                 <div>
                     <h1 className="text-xl font-bold text-gray-900">My Address</h1>
                     <p className="text-xs text-gray-400 mt-0.5">
@@ -285,7 +285,7 @@ function Address() {
                 {!showForm && !editId && (
                     <button
                         onClick={() => setShowForm(true)}
-                        className="flex items-center gap-1.5 bg-amber-400 hover:bg-amber-500 active:bg-amber-600 text-white text-sm font-semibold px-5 py-2.5 rounded-xl transition-colors"
+                        className="flex items-center justify-center gap-1.5 bg-amber-400 hover:bg-amber-500 active:bg-amber-600 text-white text-sm font-semibold px-4 py-2 rounded-xl transition-colors max-sm:w-full"
                     >
                         <Plus size={15} strokeWidth={2.5} />
                         Add Address

@@ -58,6 +58,17 @@ type User = {
   managedBy?: string;
   managedByUser?: User;
   authorizedModules?: string[];
+  // Additional profile fields
+  language?: string;
+  occupation?: string;
+  servicesInterested?: string[];
+  emergencyContact?: {
+    name: string;
+    phone: string;
+    relation: string;
+  };
+  communicationPreference?: string[];
+  additionalInfo?: string;
 };
 
 type Agent = {

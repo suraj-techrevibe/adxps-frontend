@@ -1,4 +1,4 @@
-import { CoinsIcon, ReceiptIcon, UserCircleIcon, MapPinIcon, BellIcon, UsersIcon, HelpCircleIcon } from "lucide-react";
+import { CoinsIcon, ReceiptIcon, UserCircleIcon, BellIcon, UsersIcon, HelpCircleIcon } from "lucide-react";
 
 const sideNavLinks = [
   {
@@ -10,11 +10,6 @@ const sideNavLinks = [
     title: "AD Coins",
     url: "/ad-coins",
     icon: CoinsIcon,
-  },
-  {
-    title: "My Address",
-    url: "/my-address",
-    icon: MapPinIcon,
   },
   {
     title: "Notification Setting",

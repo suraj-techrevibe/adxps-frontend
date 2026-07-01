@@ -4,146 +4,171 @@ import Image from "next/image";
 import { format } from "date-fns";
 import React, { useState } from "react";
 import { toast } from "@workspace/ui/components/sonner";
-import { Pencil, Eye, EyeOff, Trash2 } from "lucide-react";
+import { Pencil, Trash2, Check, ChevronsUpDown, MapPin, Shield, Settings, User } from "lucide-react";
 import { Spinner } from "@workspace/ui/components/spinner";
 import { DeleteAccount } from "@/components/modals/DeleteAccount";
 import { PhoneInput } from "@workspace/ui/components/phone-input";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@workspace/ui/components/select";
+import { Checkbox } from "@workspace/ui/components/checkbox";
+import { Badge } from "@workspace/ui/components/badge";
+import { Popover, PopoverContent, PopoverTrigger } from "@workspace/ui/components/popover";
+import { Command, CommandGroup, CommandItem, CommandList } from "@workspace/ui/components/command";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@workspace/ui/components/tabs";
+import { cn } from "@workspace/ui/lib/utils";
 import { useGetProfileQuery, useUpdateProfileMutation, useUploadAvatarMutation, useDeleteAvatarMutation, useChangePasswordMutation } from "@/store/api/user-api";
+import Address from "@/components/my-address/Address";
 
-function EditableField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
-  const [editing, setEditing] = useState(false);
+const SERVICE_OPTIONS = [
+  "Travel & Bookings",
+  "Education & Visa",
+  "Taxation & Finance",
+  "Remittance",
+  "Events",
+  "IT Solutions",
+];
 
+const LANGUAGE_OPTIONS = ["English", "Nepali", "Hindi", "Other"];
+
+const COMM_PREF_OPTIONS = ["Email", "SMS", "Whatsapp", "Other"];
+
+function Field({ label, value, onChange, placeholder, type = "text", children }: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  placeholder?: string;
+  type?: string;
+  children?: React.ReactNode;
+}) {
   return (
-    <div className="flex items-center justify-between px-4 py-3 rounded-2xl border border-gray-100 shadow-sm">
-      <div className="flex-1 min-w-0 pr-3">
-        <p className="text-[11px] font-semibold text-gray-800 mb-0.5">{label}</p>
-        {editing ? (
-          <input
-            autoFocus
-            value={value}
-            onChange={(e) => onChange(e.target.value)}
-            className="w-full text-sm text-gray-500 bg-transparent outline-none"
-          />
-        ) : (
-          <p className="text-sm text-gray-400 truncate">{value || "-"}</p>
-        )}
-      </div>
-      <button
-        onClick={() => setEditing((p) => !p)}
-        className="flex items-center gap-1 text-amber-400 text-xs font-semibold shrink-0 hover:opacity-75 transition-opacity"
-      >
-        <Pencil size={13} strokeWidth={2} />
-        {editing ? "Done" : "Edit"}
-      </button>
-    </div>
-  );
-}
-
-function EditablePhoneField({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
-  const [editing, setEditing] = useState(false);
-
-  return (
-    <div className="flex items-center justify-between px-4 py-3 rounded-2xl border border-gray-100 shadow-sm">
-      <div className="flex-1 min-w-0 pr-3">
-        <p className="text-[11px] font-semibold text-gray-800 mb-0.5">{label}</p>
-        {editing ? (
-          <PhoneInput
-            value={value}
-            onChange={onChange}
-            placeholder="Enter phone number"
-            defaultCountry="AU"
-            className="w-full text-sm text-gray-500 bg-transparent outline-none"
-          />
-        ) : (
-          <p className="text-sm text-gray-400 truncate">{value || "-"}</p>
-        )}
-      </div>
-      <button
-        onClick={() => setEditing((p) => !p)}
-        className="flex items-center gap-1 text-amber-400 text-xs font-semibold shrink-0 hover:opacity-75 transition-opacity"
-      >
-        <Pencil size={13} strokeWidth={2} />
-        {editing ? "Done" : "Edit"}
-      </button>
-    </div>
-  );
-}
-
-function PasswordInput({ label, value, onChange }: { label: string; value: string; onChange: (v: string) => void }) {
-  const [show, setShow] = useState(false);
-
-  return (
-    <div>
-      <label className="block text-sm font-medium text-gray-700 mb-2">{label}</label>
-      <div className="relative">
+    <div className="space-y-1.5">
+      <label className="block text-xs font-semibold text-gray-700">{label}</label>
+      {children ?? (
         <input
-          type={show ? "text" : "password"}
+          type={type}
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          className="w-full border border-gray-200 rounded-xl px-4 py-3 pr-11 text-sm text-gray-700 outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100 transition"
+          placeholder={placeholder}
+          className="w-full h-10 border border-gray-200 rounded-lg px-3 text-sm text-gray-900 placeholder-gray-400 outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100/50 transition"
         />
-        <button
-          type="button"
-          onClick={() => setShow((p) => !p)}
-          className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-500 transition-colors"
-        >
-          {show
-            ? <EyeOff size={16} strokeWidth={1.6} />
-            : <Eye size={16} strokeWidth={1.6} />}
-        </button>
-      </div>
+      )}
     </div>
   );
 }
 
-function strengthMeta(pw: string) {
-  if (!pw) return { label: "Strong", pct: 65, color: "#22c55e" };
-  if (pw.length < 5) return { label: "Weak", pct: 25, color: "#ef4444" };
-  if (pw.length < 8) return { label: "Fair", pct: 50, color: "#f59e0b" };
-  if (pw.length < 12) return { label: "Good", pct: 75, color: "#3b82f6" };
-  return { label: "Strong", pct: 100, color: "#22c55e" };
+function MultiSelect({ options, value, onChange, placeholder }: {
+  options: string[];
+  value: string[];
+  onChange: (v: string[]) => void;
+  placeholder: string;
+}) {
+  const [open, setOpen] = useState(false);
+
+  const toggle = (option: string) => {
+    onChange(value.includes(option) ? value.filter((v) => v !== option) : [...value, option]);
+  };
+
+  return (
+    <Popover open={open} onOpenChange={setOpen}>
+      <PopoverTrigger asChild>
+        <button className="w-full h-10 flex items-center justify-between border border-gray-200 rounded-lg px-3 text-sm text-gray-900 outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100/50 transition">
+          {value.length > 0 ? (
+            <div className="flex flex-wrap gap-1">
+              {value.map((v) => (
+                <Badge key={v} variant="secondary" className="text-xs font-normal">
+                  {v}
+                </Badge>
+              ))}
+            </div>
+          ) : (
+            <span className="text-gray-400 text-xs">{placeholder}</span>
+          )}
+          <ChevronsUpDown size={14} className="text-gray-400 shrink-0" />
+        </button>
+      </PopoverTrigger>
+      <PopoverContent className="w-72 p-0" align="start">
+        <Command>
+          <CommandList>
+            <CommandGroup>
+              {options.map((option) => (
+                <CommandItem key={option} onSelect={() => toggle(option)} className="cursor-pointer">
+                  <div
+                    className={cn(
+                      "w-4 h-4 border rounded mr-2 flex items-center justify-center shrink-0",
+                      value.includes(option) ? "bg-amber-400 border-amber-400" : "border-gray-300"
+                    )}
+                  >
+                    {value.includes(option) && <Check size={12} className="text-white" />}
+                  </div>
+                  {option}
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          </CommandList>
+        </Command>
+      </PopoverContent>
+    </Popover>
+  );
 }
 
 export function ProfileOverview() {
-  const { data: profile, isLoading: isProfileLoading } = useGetProfileQuery();
-  const [name, setName] = useState(profile?.name ?? "Alicii Virgo");
-  const [phone, setPhone] = useState(profile?.phone ?? "9000000000000000");
-  const [email, setEmail] = useState(profile?.email ?? "Account@gmail.com");
+  const { data: profile } = useGetProfileQuery();
+  const [name, setName] = useState(profile?.name ?? "");
+  const [phone, setPhone] = useState(profile?.phone ?? "");
+  const [email, setEmail] = useState(profile?.email ?? "");
   const [photo, setPhoto] = useState<string | null>(profile?.avatar ?? null);
   const [isUploading, setIsUploading] = useState(false);
 
-  React.useEffect(() => {
-    if (profile?.avatar) {
-      setPhoto(profile.avatar);
-    } else if (profile && !profile.avatar) {
-      setPhoto(null);
-    }
-  }, [profile?.avatar]);
-
   const [currentPw, setCurrentPw] = useState("");
   const [newPw, setNewPw] = useState("");
-  const [twoFactor, setTwoFactor] = useState(true);
   const [showDeleteModal, setShowDeleteModal] = useState(false);
 
-  const strength = strengthMeta(newPw);
+  const [language, setLanguage] = useState(profile?.language ?? "English");
+  const [occupation, setOccupation] = useState(profile?.occupation ?? "");
+  const [servicesInterested, setServicesInterested] = useState(profile?.servicesInterested ?? []);
+  const [emergencyName, setEmergencyName] = useState(profile?.emergencyContact?.name ?? "");
+  const [emergencyPhone, setEmergencyPhone] = useState(profile?.emergencyContact?.phone ?? "");
+  const [emergencyRelation, setEmergencyRelation] = useState(profile?.emergencyContact?.relation ?? "");
+  const [commPref, setCommPref] = useState(profile?.communicationPreference ?? ["Email"]);
+  const [additionalInfo, setAdditionalInfo] = useState(profile?.additionalInfo ?? "");
 
   const [updateProfile, { isLoading: isUpdatingProfile }] = useUpdateProfileMutation();
   const [uploadAvatar, { isLoading: isUploadingAvatar }] = useUploadAvatarMutation();
   const [deleteAvatar, { isLoading: isDeletingAvatar }] = useDeleteAvatarMutation();
   const [changePassword, { isLoading: isChangingPassword }] = useChangePasswordMutation();
 
+  React.useEffect(() => {
+    if (profile?.avatar) setPhoto(profile.avatar);
+    else if (profile && !profile.avatar) setPhoto(null);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [profile?.avatar]);
+
+  React.useEffect(() => {
+    if (profile) {
+      setName(profile.name ?? "");
+      setPhone(profile.phone ?? "");
+      setEmail(profile.email ?? "");
+      setLanguage(profile.language ?? "English");
+      setOccupation(profile.occupation ?? "");
+      setServicesInterested(profile.servicesInterested ?? []);
+      setEmergencyName(profile.emergencyContact?.name ?? "");
+      setEmergencyPhone(profile.emergencyContact?.phone ?? "");
+      setEmergencyRelation(profile.emergencyContact?.relation ?? "");
+      setCommPref(profile.communicationPreference ?? ["Email"]);
+      setAdditionalInfo(profile.additionalInfo ?? "");
+    }
+  }, [profile]);
+
   const handleUploadAvatar = async (file: File) => {
     setIsUploading(true);
     try {
       const formData = new FormData();
-      formData.append('avatar', file);
+      formData.append("avatar", file);
       const result = await uploadAvatar(formData).unwrap();
       if (result.avatar) {
         setPhoto(result.avatar);
         toast.success("Avatar uploaded successfully");
       }
     } catch (error: any) {
-      console.error("Failed to upload avatar:", error);
       toast.error(error?.data?.message || "Failed to upload avatar");
       setPhoto(URL.createObjectURL(file));
     } finally {
@@ -152,228 +177,375 @@ export function ProfileOverview() {
   };
 
   const handleDeleteAvatar = async () => {
-    if (photo && photo.startsWith('blob:')) {
+    if (photo && photo.startsWith("blob:")) {
       setPhoto(null);
-      toast.info("Avatar removed");
       return;
     }
-
     try {
       await deleteAvatar().unwrap();
       setPhoto(null);
-      toast.success("Avatar deleted successfully");
+      toast.success("Avatar removed");
     } catch (error: any) {
-      console.error("Failed to delete avatar:", error);
       toast.error(error?.data?.message || "Failed to delete avatar");
     }
   };
 
-  const handleSubmitProfile = async () => {
+  const handleSaveAccount = async () => {
     try {
-      await updateProfile({
-        name,
-        email,
-        phone
-      }).unwrap();
-      toast.success("Profile updated successfully");
+      await updateProfile({ name, email, phone, language, occupation }).unwrap();
+      toast.success("Account details saved");
     } catch (error: any) {
-      console.error("Failed to update profile:", error);
-      toast.error(error?.data?.message || "Failed to update profile");
+      toast.error(error?.data?.message || "Failed to save");
     }
   };
 
-  const handleSubmitPassword = async () => {
-    if (!currentPw || !newPw) {
-      toast.error("Please fill in both current and new password");
-      return;
-    }
-
-    if (newPw.length < 8) {
-      toast.error("New password must be at least 8 characters long");
-      return;
-    }
-
+  const handleSavePreferences = async () => {
     try {
-      await changePassword({
-        currentPassword: currentPw,
-        newPassword: newPw
+      await updateProfile({
+        servicesInterested,
+        emergencyContact: { name: emergencyName, phone: emergencyPhone, relation: emergencyRelation },
+        communicationPreference: commPref,
+        additionalInfo,
       }).unwrap();
-      toast.success("Password changed successfully");
+      toast.success("Preferences saved");
+    } catch (error: any) {
+      toast.error(error?.data?.message || "Failed to save");
+    }
+  };
+
+  const handleChangePassword = async () => {
+    if (!currentPw || !newPw) {
+      toast.error("Fill in both password fields");
+      return;
+    }
+    if (newPw.length < 8) {
+      toast.error("New password must be at least 8 characters");
+      return;
+    }
+    try {
+      await changePassword({ currentPassword: currentPw, newPassword: newPw }).unwrap();
+      toast.success("Password changed");
       setCurrentPw("");
       setNewPw("");
     } catch (error: any) {
-      console.error("Failed to change password:", error);
       toast.error(error?.data?.message || "Failed to change password");
     }
   };
 
+  const toggleCommPref = (option: string) => {
+    setCommPref((prev) =>
+      prev.includes(option) ? prev.filter((v) => v !== option) : [...prev, option]
+    );
+  };
+
   return (
-    <section className="w-full flex flex-col gap-10">
-      <div>
-        <h2 className="text-lg font-bold">Account Details</h2>
-        {/* Profile picture */}
-        <p className="text-xs text-gray-500 mb-3">Your Profile Picture</p>
-        <div className="relative inline-block group">
-          {photo && (
-            <button
-              onClick={() => handleDeleteAvatar()}
-              className="absolute -top-1 -right-1 w-6 h-6 bg-red-500 hover:bg-red-600 rounded-full flex items-center justify-center shadow-lg transition-all duration-200 transform hover:scale-110 z-10"
-            >
-              <Trash2 size={12} strokeWidth={2} className="text-white" />
-            </button>
-          )}
-          <label
-            htmlFor="photo-upload"
-            className="inline-flex flex-col items-center justify-center w-[90px] h-[90px] rounded-2xl border-2 border-dashed border-gray-300 cursor-pointer mb-6 overflow-hidden hover:border-amber-300 transition-colors"
-          >
+    <section className="w-full max-w-4xl mx-auto space-y-8 min-h-screen">
+      {/* Profile Header */}
+      <div className="flex items-center gap-5 max-sm:flex-col max-sm:text-center">
+        <div className="relative group shrink-0">
+          <div className="w-20 h-20 rounded-full border-2 border-gray-100 overflow-hidden bg-gray-50">
             {photo ? (
-              <Image src={photo} alt="Profile" width={90} height={90} className="w-full h-full object-cover" />
+              <Image src={photo} alt="" width={80} height={80} className="w-full h-full object-cover" />
             ) : (
-              <div className="flex flex-col items-center gap-1.5 px-2">
-                <svg width="26" height="26" fill="none" viewBox="0 0 24 24">
-                  <circle cx="12" cy="8" r="4" stroke="#9ca3af" strokeWidth="1.4" />
-                  <path d="M4 20c0-3.314 3.582-6 8-6s8 2.686 8 6" stroke="#9ca3af" strokeWidth="1.4" strokeLinecap="round" />
-                  <circle cx="17.5" cy="6.5" r="3" fill="#fef3c7" stroke="#9ca3af" strokeWidth="1.3" />
-                  <path d="M17.5 5.5v2M16.5 6.5h2" stroke="#9ca3af" strokeWidth="1.2" strokeLinecap="round" />
-                </svg>
-                <span className="text-[10px] text-gray-400 text-center leading-tight">
-                  Upload your<br />photo
-                </span>
+              <div className="w-full h-full flex items-center justify-center text-gray-300">
+                <User size={32} strokeWidth={1.5} />
               </div>
             )}
+          </div>
+          <label
+            htmlFor="photo-upload-header"
+            className="absolute inset-0 flex items-center justify-center rounded-full bg-black/40 opacity-0 group-hover:opacity-100 cursor-pointer transition-opacity"
+          >
+            <Pencil size={16} className="text-white" />
           </label>
-
-          {/* Upload/Delete spinner overlay */}
           {(isUploading || isUploadingAvatar || isDeletingAvatar) && (
-            <div className="absolute inset-0 w-[90px] h-[90px] rounded-2xl bg-black bg-opacity-50 flex items-center justify-center z-20">
+            <div className="absolute inset-0 flex items-center justify-center rounded-full bg-black/50">
               <Spinner className="size-5 text-white" />
             </div>
           )}
         </div>
+        <div className="min-w-0">
+          <h1 className="text-xl font-bold text-gray-900 truncate">{profile?.name || "User"}</h1>
+          <p className="text-sm text-gray-500 truncate">{profile?.email}</p>
+          {profile?.createdAt && (
+            <p className="text-xs text-gray-400 mt-0.5">Joined {format(profile.createdAt, "MMM yyyy")}</p>
+          )}
+        </div>
         <input
-          id="photo-upload"
+          id="photo-upload-header"
           type="file"
           accept="image/*"
           className="hidden"
           onChange={async (e) => {
             const file = e.target.files?.[0];
             if (file) {
-              // Upload the avatar to the backend using handler function
+              if (photo) await handleDeleteAvatar();
               await handleUploadAvatar(file);
             }
           }}
         />
-
-        {/* Editable fields */}
-        <div className="flex flex-col gap-3 mb-6">
-          <EditableField label="Full Name" value={name} onChange={setName} />
-          <EditablePhoneField label="Mobile Number" value={phone} onChange={setPhone} />
-          <EditableField label="Email Address" value={email} onChange={setEmail} />
-          {profile?.createdAt && (
-            <div className="flex items-center px-4 py-3 rounded-2xl border border-gray-100 shadow-sm">
-              <div>
-                <p className="text-[11px] font-semibold text-gray-800 mb-0.5">Joined At</p>
-                <p className="text-sm text-gray-400">{format(profile.createdAt, "PP")}</p>
-              </div>
-            </div>
-          )}
-        </div>
-        <button
-          onClick={() => handleSubmitProfile()}
-          disabled={isUpdatingProfile}
-          className="bg-amber-400 hover:bg-amber-500 active:bg-amber-600 text-white text-sm font-semibold px-7 py-2.5 rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-        >
-          {isUpdatingProfile ? <Spinner className="size-4" /> : "Save Changes"}
-        </button>
       </div>
-      <div>
-        <h2 className="text-lg font-bold text-gray-900 mb-5">Security Settings</h2>
-        <div className="flex flex-col gap-5 mb-6">
-          <PasswordInput label="Current Password" value={currentPw} onChange={setCurrentPw} />
-          <PasswordInput label="New Password" value={newPw} onChange={setNewPw} />
 
-          {/* Strength bar */}
-          <div>
-            <div className="flex justify-between items-center mb-2">
-              <span className="text-sm font-medium text-gray-700">Password Strength</span>
-              <span className="text-sm font-semibold" style={{ color: strength.color }}>
-                {strength.label}
-              </span>
+      {/* Tabs */}
+      <Tabs defaultValue="account">
+        <TabsList className="w-full bg-transparent gap-1 p-0 flex-wrap h-auto items-start max-sm:mb-3">
+          <TabsTrigger value="account" className="flex-1 min-w-[120px] h-10 text-sm gap-2 data-[state=active]:bg-amber-50 data-[state=active]:text-amber-700 data-[state=active]:shadow-none rounded-lg border border-transparent data-[state=active]:border-amber-200">
+            <User size={16} />
+            Account
+          </TabsTrigger>
+          <TabsTrigger value="address" className="flex-1 min-w-[120px] h-10 text-sm gap-2 data-[state=active]:bg-amber-50 data-[state=active]:text-amber-700 data-[state=active]:shadow-none rounded-lg border border-transparent data-[state=active]:border-amber-200">
+            <MapPin size={16} />
+            Address
+          </TabsTrigger>
+          <TabsTrigger value="preferences" className="flex-1 min-w-[120px] h-10 text-sm gap-2 data-[state=active]:bg-amber-50 data-[state=active]:text-amber-700 data-[state=active]:shadow-none rounded-lg border border-transparent data-[state=active]:border-amber-200">
+            <Settings size={16} />
+            Preferences
+          </TabsTrigger>
+          <TabsTrigger value="security" className="flex-1 min-w-[120px] h-10 text-sm gap-2 data-[state=active]:bg-amber-50 data-[state=active]:text-amber-700 data-[state=active]:shadow-none rounded-lg border border-transparent data-[state=active]:border-amber-200">
+            <Shield size={16} />
+            Security
+          </TabsTrigger>
+        </TabsList>
+
+        {/* ===== ACCOUNT TAB ===== */}
+        <TabsContent value="account" className="pt-6 max-sm:px-2">
+          <div className="space-y-6 max-sm:space-y-4">
+            <div>
+              <h2 className="text-base font-semibold text-gray-900">Personal Information</h2>
+              <p className="text-sm text-gray-500 mt-0.5">Update your personal details</p>
             </div>
-            <div className="h-1.5 rounded-full bg-gray-200 overflow-hidden">
-              <div
-                className="h-full rounded-full transition-all duration-300"
-                style={{ width: `${strength.pct}%`, background: strength.color }}
-              />
+
+            <div className="h-px bg-gray-100" />
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <Field label="Full Name" value={name} onChange={setName} placeholder="Your name" />
+              <Field label="Email Address" value={email} onChange={setEmail} placeholder="email@example.com" type="email" />
+              <Field label="Phone Number" value={phone} onChange={setPhone} placeholder="+61 400 000 000">
+                <PhoneInput
+                  value={phone}
+                  onChange={setPhone}
+                  placeholder="Enter phone number"
+                  defaultCountry="AU"
+                />
+              </Field>
+              <Field label="Language Preference" value={language} onChange={setLanguage}>
+                <Select value={language} onValueChange={setLanguage}>
+                  <SelectTrigger className="w-full h-10 border border-gray-200 rounded-lg px-3 text-sm text-gray-900">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {LANGUAGE_OPTIONS.map((lang) => (
+                      <SelectItem key={lang} value={lang}>{lang}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </Field>
+              <Field label="Occupation" value={occupation} onChange={setOccupation} placeholder="e.g. Software Engineer" />
+            </div>
+
+            <div className="flex justify-end pt-2">
+              <button
+                onClick={handleSaveAccount}
+                disabled={isUpdatingProfile}
+                className="h-9 px-5 bg-amber-400 hover:bg-amber-500 text-white text-sm font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+              >
+                {isUpdatingProfile ? <Spinner className="size-4" /> : null}
+                Save Changes
+              </button>
             </div>
           </div>
+        </TabsContent>
 
-          {/* 2FA toggle */}
-          {/* <div className="flex items-center justify-between border border-gray-100 shadow-sm rounded-2xl px-4 py-3.5">
+        {/* ===== ADDRESS TAB ===== */}
+        <TabsContent value="address" className="pt-6 max-sm:px-2">
+          <div className="[&_section]:min-h-0 [&_section]:!p-0 [&_.min-h-screen]:!min-h-0">
+            <Address />
+          </div>
+        </TabsContent>
+
+        {/* ===== PREFERENCES TAB ===== */}
+        <TabsContent value="preferences" className="pt-6 max-sm:px-2">
+          <div className="space-y-6 max-sm:space-y-4">
             <div>
-              <p className="text-sm font-semibold text-gray-900">Two-factor Authentication</p>
-              <p className="text-xs text-gray-400 mt-0.5">
-                Add an extra layer of security to your account
+              <h2 className="text-base font-semibold text-gray-900">Preferences</h2>
+              <p className="text-sm text-gray-500 mt-0.5">Customize your experience</p>
+            </div>
+
+            <div className="h-px bg-gray-100" />
+
+            {/* Services */}
+            <div>
+              <h3 className="text-sm font-semibold text-gray-900 mb-1">Services Interested</h3>
+              <p className="text-xs text-gray-500 mb-3">Select the services you&apos;re interested in</p>
+              <MultiSelect
+                options={SERVICE_OPTIONS}
+                value={servicesInterested}
+                onChange={setServicesInterested}
+                placeholder="Select..."
+              />
+            </div>
+
+            <div className="h-px bg-gray-100" />
+
+            {/* Emergency Contact */}
+            <div>
+              <h3 className="text-sm font-semibold text-gray-900 mb-1">Emergency Contact</h3>
+              <p className="text-xs text-gray-500 mb-3">Optional — someone we can reach out to if needed</p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <Field label="Full Name" value={emergencyName} onChange={setEmergencyName} placeholder="Full name" />
+                <Field label="Phone Number" value={emergencyPhone} onChange={setEmergencyPhone} placeholder="Phone number" />
+                <Field label="Relation" value={emergencyRelation} onChange={setEmergencyRelation} placeholder="e.g. Spouse, Parent" />
+              </div>
+            </div>
+
+            <div className="h-px bg-gray-100" />
+
+            {/* Communication Preference */}
+            <div>
+              <h3 className="text-sm font-semibold text-gray-900 mb-1">Communication Preference</h3>
+              <p className="text-xs text-gray-500 mb-3">How would you like to hear from us?</p>
+              <div className="flex flex-wrap gap-6">
+                {COMM_PREF_OPTIONS.map((option) => (
+                  <label key={option} className="flex items-center gap-2.5 cursor-pointer">
+                    <Checkbox
+                      checked={commPref.includes(option)}
+                      onCheckedChange={() => toggleCommPref(option)}
+                      className="data-[state=checked]:bg-amber-400 data-[state=checked]:border-amber-400 rounded"
+                    />
+                    <span className="text-sm text-gray-700">{option}</span>
+                  </label>
+                ))}
+              </div>
+            </div>
+
+            <div className="h-px bg-gray-100" />
+
+            {/* Additional Info */}
+            <div>
+              <h3 className="text-sm font-semibold text-gray-900 mb-1">Additional Information</h3>
+              <p className="text-xs text-gray-500 mb-3">Optional — anything else you&apos;d like us to know</p>
+              <textarea
+                value={additionalInfo}
+                onChange={(e) => setAdditionalInfo(e.target.value)}
+                placeholder="Tell us anything else..."
+                rows={4}
+                className="w-full border border-gray-200 rounded-lg px-4 py-3 text-sm text-gray-900 placeholder-gray-400 outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100/50 transition resize-none"
+              />
+              <p className="text-xs text-gray-400 mt-2">
+                This helps us understand and serve you better. You can update this anytime.
               </p>
             </div>
-            <button
-              onClick={() => setTwoFactor((p) => !p)}
-              className="relative shrink-0 w-11 h-6 rounded-full transition-colors duration-200 focus:outline-none"
-              style={{ background: twoFactor ? "#f59e0b" : "#d1d5db" }}
-            >
-              <span
-                className="absolute top-0.5 left-0.5 w-5 h-5 rounded-full shadow transition-transform duration-200"
-                style={{
-                  transform: twoFactor ? "translateX(20px)" : "translateX(0)",
-                  background: "#ffffff"
-                }}
-              />
-            </button>
-          </div> */}
-        </div>
 
-        {/* Password change button */}
-        <div className="flex justify-end mb-6">
-          <button
-            onClick={() => handleSubmitPassword()}
-            disabled={isChangingPassword}
-            className="bg-amber-400 hover:bg-amber-500 active:bg-amber-600 text-white text-sm font-semibold px-7 py-2.5 rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {isChangingPassword ? <Spinner className="size-4" /> : "Change Password"}
-          </button>
-        </div>
+            <div className="flex justify-end pt-2">
+              <button
+                onClick={handleSavePreferences}
+                disabled={isUpdatingProfile}
+                className="h-9 px-5 bg-amber-400 hover:bg-amber-500 text-white text-sm font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+              >
+                {isUpdatingProfile ? <Spinner className="size-4" /> : null}
+                Save Preferences
+              </button>
+            </div>
+          </div>
+        </TabsContent>
 
-        {/* Delete / Save row */}
-        <div className="flex items-center justify-between pt-2">
-          <button
-            onClick={() => setShowDeleteModal(true)}
-            className="flex items-center gap-2 bg-red-500 hover:bg-red-600 active:bg-red-700 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition-colors"
-          >
-            <Trash2 size={16} strokeWidth={1.7} />
-            Delete Account
-          </button>
-          <button
-            onClick={() => handleSubmitProfile()}
-            disabled={isUpdatingProfile}
-            className="bg-amber-400 hover:bg-amber-500 active:bg-amber-600 text-white text-sm font-semibold px-7 py-2.5 rounded-xl transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-          >
-            {isUpdatingProfile ? <Spinner className="size-4" /> : "Save Profile"}
-          </button>
-        </div>
+        {/* ===== SECURITY TAB ===== */}
+        <TabsContent value="security" className="pt-6 max-sm:px-2">
+          <div className="space-y-6">
+            {/* Password */}
+            <div className="space-y-5">
+              <div>
+                <h2 className="text-base font-semibold text-gray-900">Password</h2>
+                <p className="text-sm text-gray-500 mt-0.5">Change your account password</p>
+              </div>
+              <div className="h-px bg-gray-100" />
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <Field label="Current Password" value={currentPw} onChange={setCurrentPw} placeholder="Enter current password" type="password">
+                  <div className="relative">
+                    <input
+                      type="password"
+                      value={currentPw}
+                      onChange={(e) => setCurrentPw(e.target.value)}
+                      placeholder="Current password"
+                      className="w-full h-10 border border-gray-200 rounded-lg px-3 pr-10 text-sm text-gray-900 placeholder-gray-400 outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100/50 transition"
+                    />
+                  </div>
+                </Field>
+                <Field label="New Password" value={newPw} onChange={setNewPw} placeholder="Enter new password" type="password">
+                  <div className="relative">
+                    <input
+                      type="password"
+                      value={newPw}
+                      onChange={(e) => setNewPw(e.target.value)}
+                      placeholder="New password (min 8 chars)"
+                      className="w-full h-10 border border-gray-200 rounded-lg px-3 pr-10 text-sm text-gray-900 placeholder-gray-400 outline-none focus:border-amber-400 focus:ring-2 focus:ring-amber-100/50 transition"
+                    />
+                  </div>
+                </Field>
+              </div>
+              {/* Strength bar */}
+              {newPw && (
+                <div>
+                  <div className="flex justify-between items-center mb-1.5">
+                    <span className="text-xs text-gray-500">Password strength</span>
+                    <span className="text-xs font-semibold" style={{ color: newPw.length < 5 ? "#ef4444" : newPw.length < 8 ? "#f59e0b" : newPw.length < 12 ? "#3b82f6" : "#22c55e" }}>
+                      {newPw.length < 5 ? "Weak" : newPw.length < 8 ? "Fair" : newPw.length < 12 ? "Good" : "Strong"}
+                    </span>
+                  </div>
+                  <div className="h-1.5 rounded-full bg-gray-100 overflow-hidden">
+                    <div
+                      className="h-full rounded-full transition-all duration-300"
+                      style={{
+                        width: `${newPw.length < 5 ? 25 : newPw.length < 8 ? 50 : newPw.length < 12 ? 75 : 100}%`,
+                        background: newPw.length < 5 ? "#ef4444" : newPw.length < 8 ? "#f59e0b" : newPw.length < 12 ? "#3b82f6" : "#22c55e"
+                      }}
+                    />
+                  </div>
+                </div>
+              )}
+              <div className="flex justify-end">
+                <button
+                  onClick={handleChangePassword}
+                  disabled={isChangingPassword}
+                  className="h-9 px-5 bg-amber-400 hover:bg-amber-500 text-white text-sm font-semibold rounded-lg transition-colors disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2"
+                >
+                  {isChangingPassword ? <Spinner className="size-4" /> : null}
+                  Change Password
+                </button>
+              </div>
+            </div>
 
-        {/* Delete Account Modal */}
-        <DeleteAccount
-          open={showDeleteModal}
-          onConfirm={() => {
-            // TODO: Implement delete account functionality
-            console.log("Delete account confirmed");
-            setShowDeleteModal(false);
-          }}
-          onBack={() => setShowDeleteModal(false)}
-        />
-      </div>
+            {/* Danger Zone */}
+            <div className="space-y-4">
+              <div className="flex items-center gap-3">
+                <div className="w-8 h-8 rounded-full bg-red-50 flex items-center justify-center">
+                  <Trash2 size={15} className="text-red-500" />
+                </div>
+                <div>
+                  <h2 className="text-base font-semibold text-gray-900">Delete Account</h2>
+                  <p className="text-sm text-gray-500">Permanently delete your account and all associated data</p>
+                </div>
+              </div>
+              <div className="h-px bg-red-100" />
+              <button
+                onClick={() => setShowDeleteModal(true)}
+                className="h-9 px-5 bg-red-500 hover:bg-red-600 text-white text-sm font-semibold rounded-lg transition-colors"
+              >
+                Delete Account
+              </button>
+            </div>
+          </div>
+        </TabsContent>
+      </Tabs>
+
+      <DeleteAccount
+        open={showDeleteModal}
+        onConfirm={() => {
+          console.log("Delete account confirmed");
+          setShowDeleteModal(false);
+        }}
+        onBack={() => setShowDeleteModal(false)}
+      />
     </section>
   );
 }
-
-

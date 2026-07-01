@@ -22,7 +22,7 @@
 import Image from "next/image";
 import React from "react";
 
-// Single image cell──
+// Single image cell
 
 function ImgCell({ src, opacity = 1 }: { src: string | undefined; opacity?: number }) {
     if (!src) return <div style={{ aspectRatio: "4/3", width: "100%", opacity }} />;

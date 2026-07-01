@@ -66,7 +66,7 @@ export function VisaAssitanceSection() {
         }}
       />
 
-      {/* ── Desktop scattered layout (lg+) ── */}
+      {/* Desktop scattered layout (lg+) */}
       {/* max-w wrapper first so paddingTop % is computed against 1280px, not the full-screen section width */}
       <div className="hidden lg:block w-full max-w-[80rem] mx-auto">
         <div className="relative w-full" style={{ paddingTop: "55%" }}>
@@ -173,7 +173,7 @@ export function VisaAssitanceSection() {
         </div>
       </div>
 
-      {/* ── Mobile / Tablet layout (< lg) ── */}
+      {/* Mobile / Tablet layout (< lg) */}
       <div className="lg:hidden px-4 sm:px-6 py-10 flex flex-col gap-6">
         <div className="text-center flex flex-col gap-2 mb-2">
           <p className="text-xs font-semibold tracking-widest text-[#F7941E] uppercase">Visa Assistance</p>

@@ -60,7 +60,7 @@ function CameraIcon(): React.ReactElement {
   );
 }
 
-// FAQ Ite──
+// FAQ Item
 
 interface FaqItemProps {
   faq: Faq;
@@ -155,7 +155,7 @@ function FaqItem({ faq, index, isOpen, onToggle }: FaqItemProps): React.ReactEle
   );
 }
 
-// Main Sectio─
+// Main Section
 
 export function FaqSection(): React.ReactElement {
   const [openId, setOpenId] = useState<string | null>(null);
@@ -174,13 +174,13 @@ export function FaqSection(): React.ReactElement {
         height: "auto",
       }}
     >
-      {/* ── Decorative corner icons ── */}
+      {/* Decorative corner icons */}
       <div className="absolute top-3 md:top-6 left-3 md:left-8 pointer-events-none opacity-40 md:opacity-60"><PlaneIcon /></div>
       <div className="absolute top-2 md:top-4 right-3 md:right-10 pointer-events-none opacity-40 md:opacity-60"><LuggageIcon /></div>
       <div className="absolute bottom-3 md:bottom-6 left-3 md:left-8 pointer-events-none opacity-40 md:opacity-60"><GlobeIcon /></div>
       <div className="absolute bottom-3 md:bottom-8 right-3 md:right-10 pointer-events-none opacity-40 md:opacity-60"><CameraIcon /></div>
 
-      {/* ── Two-column layout ── */}
+      {/* Two-column layout */}
       <div className="relative z-10 flex flex-col md:flex-row justify-between gap-8 md:gap-16 items-center max-w-[80rem] mx-auto">
 
         {/* LEFT — heading block */}

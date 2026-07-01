@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 
-// ─── Types ────────────────────────────────────────────────────────────────────
+// Types
 
 type RingColor = "gold" | "purple" | "dark-purple";
 type LabelPos = "bottom-left" | "bottom-right" | "right";
@@ -19,32 +19,32 @@ interface NeedNode {
     labelPos: LabelPos;
 }
 
-// ─── Data ─────────────────────────────────────────────────────────────────────
+// Data
 
 const NODES: NeedNode[] = [
     {
-        id: 1, label: "NEED 01",
-        description: "Lorem ipsum dolor sit amet consectetur.",
+        id: 1, label: "FLIGHT",
+        description: "Domestic & international flight bookings at the best prices.",
         cx: 155, cy: 290, r: 52, ring: "dark-purple", labelPos: "bottom-right",
     },
     {
-        id: 2, label: "NEED 02",
-        description: "Lorem ipsum dolor sit amet consectetur.",
+        id: 2, label: "STAY",
+        description: "Comfortable hotels, homestays, and resorts across Nepal.",
         cx: 380, cy: 130, r: 68, ring: "gold", labelPos: "bottom-right",
     },
     {
-        id: 3, label: "NEED 03",
-        description: "Lorem ipsum dolor sit amet consectetur.",
+        id: 3, label: "TOURS",
+        description: "Curated tour packages from Everest to the Terai.",
         cx: 640, cy: 110, r: 56, ring: "purple", labelPos: "right",
     },
     {
-        id: 4, label: "NEED 04",
-        description: "Lorem ipsum dolor sit amet consectetur.",
+        id: 4, label: "VISA",
+        description: "Hassle-free visa assistance and travel documentation support.",
         cx: 900, cy: 290, r: 60, ring: "gold", labelPos: "bottom-left",
     },
     {
-        id: 5, label: "NEED 05",
-        description: "Lorem ipsum dolor sit amet consectetur.",
+        id: 5, label: "GEAR",
+        description: "Trekking gear rental and adventure equipment for your journey.",
         cx: 1130, cy: 270, r: 54, ring: "dark-purple", labelPos: "right",
     },
 ];
@@ -64,7 +64,7 @@ const RING_COLORS_CSS: Record<RingColor, string> = {
 // Random divider colors (picked by index to stay consistent)
 const DIVIDER_COLORS = ["#C8860A", "#5B2FBE", "#3A2070", "#F5A623", "#4EA8DE", "#E07B00"];
 
-// ─── SVG sub-components ───────────────────────────────────────────────────────
+// SVG sub-components
 
 function HeadphoneIcon({
     cx, cy, size,
@@ -138,7 +138,7 @@ function NodeLabel({ node }: { node: NeedNode }): React.ReactElement {
     );
 }
 
-// ─── Desktop SVG infographic ──────────────────────────────────────────────────
+// Desktop SVG infographic
 
 const PATH_D = `
   M 155,290
@@ -198,7 +198,7 @@ function DesktopInfographic(): React.ReactElement {
     );
 }
 
-// ─── Mobile vertical list ─────────────────────────────────────────────────────
+// Mobile vertical list
 
 function MobileInfographic(): React.ReactElement {
     return (
@@ -291,7 +291,7 @@ function MobileInfographic(): React.ReactElement {
     );
 }
 
-// ─── Main Section ─────────────────────────────────────────────────────────────
+// Main Section
 
 export default function TravelNeedsSection(): React.ReactElement {
     return (
@@ -311,7 +311,7 @@ export default function TravelNeedsSection(): React.ReactElement {
                 className="mb-8 sm:mb-10 max-w-xl"
                 style={{ color: "#6B6B8A", fontSize: "clamp(0.85rem, 1.5vw, 0.95rem)", lineHeight: 1.6 }}
             >
-                From booking your flight to finding a place to stay — MATS handles every part of your Nepal journey.
+                From booking your flight to finding a place to stay — AD Travel handles every part of your Nepal journey.
             </p>
 
             {/* Responsive switch: SVG on md+, vertical list on mobile */}

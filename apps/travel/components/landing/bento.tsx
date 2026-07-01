@@ -1,21 +1,11 @@
 "use client";
 
-/**
- * SportsBlogGrid.tsx — Bento-style travel blog grid
- *
- * LEFT COLUMN (50%):
- *   [──── Card 1: Wide flat card (India fort) ────]
- *   [Card 4: Med]  [Card 5: Med]
- *
- * RIGHT COLUMN (50%):
- *   [Card 2: Med]  [Card 3: Med]
- *   [──── Card 6: Wide flat card (Rafting) ────]
- */
+// Bento-style travel blog grid
 
 import React from "react";
 import Image from "next/image";
 
-// ─── Types ────────────────────────────────────────────────────────────────────
+// Types
 
 interface Article {
     id: number;
@@ -24,18 +14,18 @@ interface Article {
     slot: "india" | "venice" | "london" | "mediterranean" | "london2" | "rafting";
 }
 
-// ─── Data ─────────────────────────────────────────────────────────────────────
+// Data
 
 const ARTICLES: Article[] = [
-    { id: 1, date: "8 June 2026", title: "Sportscast Plan Your Sports Trips.", slot: "india" },
-    { id: 2, date: "8 June 2026", title: "Sportscast Plan Your Sports Trips.", slot: "venice" },
-    { id: 3, date: "8 June 2026", title: "Sportscast Plan Your Sports Trips.", slot: "london" },
-    { id: 4, date: "8 June 2026", title: "Sportscast Plan Your Sports Trips.", slot: "mediterranean" },
-    { id: 5, date: "8 June 2026", title: "Sportscast Plan Your Sports Trips.", slot: "london2" },
-    { id: 6, date: "8 June 2026", title: "Sportscast Plan Your Sports Trips.", slot: "rafting" },
+    { id: 1, date: "8 June 2026", title: "Explore the Forts of Rajasthan: A Journey Through India's Royal Past", slot: "india" },
+    { id: 2, date: "22 April 2026", title: "Essential Tips for First-Time Travellers from Australia to Nepal", slot: "venice" },
+    { id: 3, date: "15 March 2026", title: "Bali Beyond the Beaches: Temples, Rice Terraces & Local Culture", slot: "london" },
+    { id: 4, date: "2 July 2026", title: "A Complete Travel Guide to India, Nepal & Bali for Australians", slot: "mediterranean" },
+    { id: 5, date: "19 May 2026", title: "The Best Time to Visit Nepal, India & Bali", slot: "london2" },
+    { id: 6, date: "10 August 2026", title: "White Water Rafting in Nepal: Thrills on the Trishuli River", slot: "rafting" },
 ];
 
-// ─── Card component ───────────────────────────────────────────────────────────
+// Card component
 
 function ArticleCard({
     article,
@@ -102,7 +92,7 @@ function ArticleCard({
     );
 }
 
-// ─── Main Section ─────────────────────────────────────────────────────────────
+// Main Section
 
 export default function SportsBlogGrid() {
     return (
@@ -112,16 +102,16 @@ export default function SportsBlogGrid() {
                 className="font-extrabold mb-3"
                 style={{ color: "#2A2662", fontSize: "clamp(1.4rem, 3vw, 2rem)", lineHeight: 1.2 }}
             >
-                Lorem ipsum dolor sit amet consectetur. Et.
+                Adventure Awaits in Every Corner of Nepal
             </h2>
             <p className="mb-8 md:mb-10 text-sm" style={{ color: "#6b6b80", lineHeight: 1.6 }}>
-                Lorem ipsum dolor sit amet consectetur. Diam pulvinar iaculis ut tempus. Consectetur at erat.
+                Explore trekking trails, cultural landmarks, and hidden gems curated by our travel experts for your next journey.
             </p>
 
             {/* Bento grid — two equal columns side by side */}
             <div className="flex flex-col md:flex-row gap-3 md:gap-4">
 
-                {/* ── LEFT COLUMN ── */}
+                {/* LEFT COLUMN */}
                 <div className="flex-1 flex flex-col gap-3 md:gap-4">
                     <ArticleCard
                         article={ARTICLES[0]!}
@@ -135,7 +125,7 @@ export default function SportsBlogGrid() {
                     </div>
                 </div>
 
-                {/* ── RIGHT COLUMN ── */}
+                {/* RIGHT COLUMN */}
                 <div className="flex-1 flex flex-col gap-3 md:gap-4">
                     <div className="flex gap-3 md:gap-4" style={{ minHeight: "clamp(320px, 52vw, 440px)" }}>
                         <ArticleCard article={ARTICLES[1]!} className="flex-1" />

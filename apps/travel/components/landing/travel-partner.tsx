@@ -174,7 +174,7 @@ export default function TravelPartnersSection(): React.ReactElement {
         <section
             className="relative w-full overflow-hidden"
         >
-            {/* ── World map watermark BG ── */}
+            {/* World map watermark BG */}
             <div className="absolute inset-0 pointer-events-none opacity-10 md:opacity-20">
                 <Image
                     src="/images/globe.png"
@@ -184,7 +184,7 @@ export default function TravelPartnersSection(): React.ReactElement {
                 />
             </div>
 
-            {/* ── Content ── */}
+            {/* Content */}
             <div className="relative z-10 flex flex-col md:flex-row items-center justify-around max-w-[1280px] mx-auto px-6 md:px-10 py-10 md:py-16 gap-6 md:gap-0">
 
                 {/* LEFT: heading + subtitle */}

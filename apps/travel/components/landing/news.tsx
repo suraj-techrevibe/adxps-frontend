@@ -22,33 +22,33 @@ interface SideArticle {
 
 const FEATURED: FeaturedArticle = {
     imageAlt: "Times Square at night",
-    title: "Lorem Ipsum Dolor Sit Amet Consectetur. Pretium Velit.",
+    title: "Top 10 Must-Visit Destinations in Nepal for 2026",
     excerpt:
-        "Lorem ipsum dolor sit amet consectetur. Vulputate aliquet ipsum lectus aliquam.",
+        "From the bustling streets of Kathmandu to the serene heights of the Annapurna range, discover the best places to explore this year.",
 };
 
 const SIDE_ARTICLES: SideArticle[] = [
     {
         id: 1,
         imageAlt: "Snow-covered mountain aerial view",
-        title: "Enjoy the sensation on top of a cool mountain with beautiful",
-        date: "10 February, 2024",
+        title: "Trekking the Annapurna Circuit: A Complete Guide for Australian Adventurers",
+        date: "10 March, 2026",
     },
     {
         id: 2,
         imageAlt: "Desert sunset landscape",
-        title: "The desert is the most interesting place on the face",
-        date: "21 February, 2024",
+        title: "5 Hidden Gems in Bali Most Tourists Never See",
+        date: "21 April, 2026",
     },
     {
         id: 3,
         imageAlt: "Forest path through tall green trees",
-        title: "Feel Adventurous In The Wild In The Forest",
-        date: "24 February, 2024",
+        title: "Golden Triangle Tour: Delhi, Agra & Jaipur in 10 Days",
+        date: "24 May, 2026",
     },
 ];
 
-// ─── Read More Button ─────────────────────────────────────────────────────────
+// Read More Button
 
 function ReadMore({ href = "#" }: { href?: string }) {
     return (
@@ -62,7 +62,7 @@ function ReadMore({ href = "#" }: { href?: string }) {
     );
 }
 
-// ─── Section ──────────────────────────────────────────────────────────────────
+// Section
 
 export default function LatestNewsSection() {
     /**
@@ -87,7 +87,7 @@ export default function LatestNewsSection() {
 
     return (
         <section className="w-full max-w-[1280px] mx-auto px-4 md:px-6 py-8 md:py-12">
-            {/* ── Heading ── */}
+            {/* Heading */}
             <h2
                 className="font-bold leading-tight mb-8 md:mb-10"
                 style={{
@@ -100,7 +100,7 @@ export default function LatestNewsSection() {
                 Look For The Latest News About Your Tourist Destination
             </h2>
 
-            {/* ── Two-column layout ── */}
+            {/* Two-column layout */}
             <div className="flex flex-col lg:flex-row gap-8 md:gap-8 items-start">
                 {/* LEFT: Featured hero + overlapping card */}
                 <div

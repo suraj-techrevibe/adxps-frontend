@@ -94,7 +94,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
 
       <div className="w-full max-w-[80rem] mx-auto px-6 md:px-16 py-14 flex flex-col lg:flex-row gap-10 lg:gap-16 items-start">
 
-        {/* ── LEFT: heading + contact card ── */}
+        {/* LEFT: heading + contact card */}
         <div className="flex flex-col gap-6 flex-shrink-0" style={{ width: "clamp(280px, 38%, 480px)" }}>
           <h2
             className="font-bold"
@@ -143,7 +143,7 @@ export default async function ContactPage({ searchParams }: ContactPageProps) {
           </div>
         </div>
 
-        {/* ── RIGHT: form subtitle + ContactForm ── */}
+        {/* RIGHT: form subtitle + ContactForm */}
         <div className="flex-1 flex flex-col gap-6 pt-1">
           <p style={{ color: "#E8900A", fontSize: "0.95rem", lineHeight: 1.7 }}>
             Fill out the contact form with your enquiry, and our team will get back to you shortly with

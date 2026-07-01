@@ -18,40 +18,40 @@ const TESTIMONIALS: Testimonial[] = [
         id: 1,
         rating: 5,
         review:
-            "Lorem ipsum dolor sit amet consectetur. Sed at ut sed diam sodales placerat tempus. Vestibulum massa eget turpis sit risus lorem id. Est adipiscing nunc nunc la…",
-        reviewer: "Floyd Miles",
+            "AD Travel made our Nepal trip absolutely unforgettable. From the moment we landed in Kathmandu, everything was perfectly arranged. The guide was knowledgeable and the views of the Himalayas were breathtaking.",
+        reviewer: "Anita Sharma",
     },
     {
         id: 2,
         rating: 5,
         review:
-            "Lorem ipsum dolor sit amet consectetur. Sed at ut sed diam sodales placerat tempus. Vestibulum massa eget turpis sit risus lorem id. Est adipiscing nunc nunc la…",
-        reviewer: "Floyd Miles",
+            "Exceptional service for our family pilgrimage. The team handled all permits, accommodations, and transportation seamlessly. Will definitely book through AD Travel again.",
+        reviewer: "Rajesh Hamal",
     },
     {
         id: 3,
         rating: 5,
         review:
-            "Lorem ipsum dolor sit amet consectetur. Sed at ut sed diam sodales placerat tempus. Vestibulum massa eget turpis sit risus lorem id. Est adipiscing nunc nunc la…",
-        reviewer: "Floyd Miles",
+            "The Everest Base Camp trek was a dream come true. AD Travel provided excellent gear, experienced guides, and ensured our safety throughout the journey. Highly recommended!",
+        reviewer: "Emily Watson",
     },
     {
         id: 4,
         rating: 5,
         review:
-            "Lorem ipsum dolor sit amet consectetur. Sed at ut sed diam sodales placerat tempus. Vestibulum massa eget turpis sit risus lorem id. Est adipiscing nunc nunc la…",
+            "Booked a last-minute flight and hotel through AD Travel. The process was smooth, the prices were competitive, and the customer support was available 24/7. Truly impressed.",
         reviewer: "Sarah Chen",
     },
     {
         id: 5,
         rating: 5,
         review:
-            "Lorem ipsum dolor sit amet consectetur. Sed at ut sed diam sodales placerat tempus. Vestibulum massa eget turpis sit risus lorem id. Est adipiscing nunc nunc la…",
+            "Nepal's cultural heritage tour with AD Travel was eye-opening. From Bhaktapur to Lumbini, every detail was curated with care. The local food experiences were a highlight!",
         reviewer: "Marcus Webb",
     },
 ];
 
-// Star Rating──
+// Star Rating
 
 function StarRating({ count }: { count: number }): React.ReactElement {
     return (
@@ -73,7 +73,7 @@ function StarRating({ count }: { count: number }): React.ReactElement {
     );
 }
 
-// Decorative SVG Icons──
+// Decorative SVG Icons
 
 function PlaneIcon(): React.ReactElement {
     return (
@@ -199,7 +199,7 @@ export default function TestimonialsSection(): React.ReactElement {
                 minHeight: "400px",
             }}
         >
-            {/* ── Decorative icons ── */}
+            {/* Decorative icons */}
             <div className="absolute top-4 md:top-6 left-4 md:left-8 pointer-events-none opacity-60 md:opacity-100">
                 <PlaneIcon />
             </div>
@@ -213,7 +213,7 @@ export default function TestimonialsSection(): React.ReactElement {
                 <CameraIcon />
             </div>
 
-            {/* ── Header row ── */}
+            {/* Header row */}
             <div className="flex items-start justify-between mb-6 md:mb-8 max-w-[80rem] mx-auto">
                 {/* Left: title + subtitle */}
                 <div className="pl-0 md:pl-6">
@@ -271,7 +271,7 @@ export default function TestimonialsSection(): React.ReactElement {
                 </div>
             </div>
 
-            {/* ── Body: rating block + cards ── */}
+            {/* Body: rating block + cards */}
             <div className="max-w-[80rem] mx-auto flex justify-end">
                 <div className="flex flex-col md:flex-row gap-6 md:gap-8 items-center md:items-stretch">
 

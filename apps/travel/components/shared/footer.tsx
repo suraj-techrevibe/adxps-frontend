@@ -7,7 +7,7 @@ import { MapPinIcon, PhoneIcon, MailIcon } from "lucide-react";
 
 import { footerLinks } from "@/constants/footer-links";
 
-// Types─
+// Types
 
 interface ContactItemProps {
   icon: React.ReactNode;
@@ -63,11 +63,11 @@ export function Footer(): React.ReactElement {
       className="w-full"
       style={{ background: "#FDE8CC" }}
     >
-      {/* ── Main body ── */}
+      {/* Main body */}
       <div className="w-full max-w-[80rem] mx-auto pt-14 pb-12 px-4 md:px-6 lg:px-10">
         <div className="flex flex-col lg:flex-row gap-12 lg:gap-16">
 
-          {/* ── LEFT: brand + contact ── */}
+          {/* LEFT: brand + contact */}
           <div className="flex flex-col gap-5 flex-shrink-0" style={{ maxWidth: "380px" }}>
             {/* Logo */}
             <Link prefetch={false} href="/">
@@ -118,7 +118,7 @@ export function Footer(): React.ReactElement {
             </div>
           </div>
 
-          {/* ── RIGHT: newsletter + link columns ── */}
+          {/* RIGHT: newsletter + link columns */}
           <div className="flex-1 flex flex-col gap-10">
 
             {/* Newsletter */}
@@ -199,7 +199,7 @@ export function Footer(): React.ReactElement {
         </div>
       </div>
 
-      {/* ── Copyright bar ── */}
+      {/* Copyright bar */}
       <div
         className="w-full px-10 py-4"
         style={{ borderTop: "1px solid rgba(180,140,100,0.3)" }}

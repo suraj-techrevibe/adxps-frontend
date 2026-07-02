@@ -313,7 +313,7 @@ export function EventDetailViewNew({ eventInfo }: Props) {
       {/* ─── MOBILE BOTTOM BAR + DRAWER ─── */}
       {!isSaleClosed && (
         <>
-          <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-background border-t px-6 w-full h-20 z-50">
+          <div className="lg:hidden fixed bottom-0 left-0 right-0 bg-accent border-t px-6 w-full h-20 z-50">
             <div className="flex items-center justify-between w-full h-full">
               <div>
                 <p className="text-sm font-bold truncate max-w-[200px]">{eventInfo.title}</p>

@@ -19,14 +19,14 @@ export interface TaxCalculationResult {
 function calcBracketTax(income: number, isResident: boolean): number {
   if (isResident) {
     if (income <= 18200) return 0;
-    if (income <= 45000) return (income - 18200) * 0.19;
-    if (income <= 135000) return 5092 + (income - 45000) * 0.325;
-    if (income <= 190000) return 34342 + (income - 135000) * 0.37;
-    return 54792 + (income - 190000) * 0.45;
+    if (income <= 45000) return (income - 18200) * 0.16;
+    if (income <= 135000) return 4288 + (income - 45000) * 0.30;
+    if (income <= 190000) return 31288 + (income - 135000) * 0.37;
+    return 51638 + (income - 190000) * 0.45;
   }
-  if (income <= 135000) return income * 0.325;
-  if (income <= 190000) return 43875 + (income - 135000) * 0.37;
-  return 64225 + (income - 190000) * 0.45;
+  if (income <= 135000) return income * 0.30;
+  if (income <= 190000) return 40500 + (income - 135000) * 0.37;
+  return 60850 + (income - 190000) * 0.45;
 }
 
 function calcLITO(income: number, isResident: boolean): number {
@@ -43,8 +43,8 @@ function calcMedicareLevy(
   isResident: boolean
 ): number {
   if (!isResident || medicareStatus === "full_exempt") return 0;
-  if (income <= 26000) return 0;
-  if (income <= 32500) return (income - 26000) * 0.1;
+  if (income <= 27222) return 0;
+  if (income <= 34027) return (income - 27222) * 0.1;
   return income * 0.02;
 }
 

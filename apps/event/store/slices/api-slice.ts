@@ -14,10 +14,10 @@ const mutex = new Mutex();
 
 const baseQuery = fetchBaseQuery({
   baseUrl: process.env.NEXT_PUBLIC_DOMAIN_API,
-  // prepareHeaders: (headers) => {
-  //   headers.set("Content-Type", "application/json");
-  //   return headers;
-  // },
+  prepareHeaders: (headers) => {
+    headers.set("X-App-Name", "event");
+    return headers;
+  },
   credentials: "include",
 });
 

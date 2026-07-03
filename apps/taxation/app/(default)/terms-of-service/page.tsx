@@ -32,10 +32,15 @@ export default function TermsOfServicePage() {
         <h3 className="text-xl font-bold">1. Use of the Website</h3>
         <Separator />
         <p className="text-muted-foreground">
-          The content provided on this website is for general informational
-          purposes only. We strive to ensure accuracy but do not guarantee the
-          completeness or reliability of any information. You must not use this
-          website for any unlawful or harmful activities.
+          AD TAX, operating under AD Express Services, provides reliable and
+          client-focused tax services to individuals and businesses. AD TAX
+          works in partnership with Expert Business and Tax Advisory (EBTA), a
+          registered Australian Tax Agent (Tax Agent Registration No. 25220559)
+          and CPA Public Practice, to deliver professional taxation and advisory
+          services. We are committed to protecting your personal information in
+          accordance with the Australian Privacy Principles (APPs) under the
+          Privacy Act 1988 (Cth). This Privacy Policy explains how AD TAX
+          collects, holds, uses, and discloses your personal information.
         </p>
       </div>
       <div className="space-y-2">
@@ -71,9 +76,16 @@ export default function TermsOfServicePage() {
         <h3 className="text-xl font-bold">5. Third-Party Links</h3>
         <Separator />
         <p className="text-muted-foreground">
-          Our website may contain links to external sites for your convenience.
-          We do not control or endorse the content of those third-party websites
-          and are not responsible for their privacy practices or content.
+          Our website may contain links to external websites for your
+          convenience, including the website of our partner, Expert Business and
+          Tax Advisory (EBTA) (ebta.com.au), a registered Australian Tax Agent
+          (Tax Agent Registration No. 25220559). While we work in partnership
+          with EBTA to provide taxation and advisory services, each website
+          maintains its own terms, privacy practices, and policies. We do not
+          control or endorse the content of any third-party websites and are not
+          responsible for their privacy practices, security, or content. We
+          encourage you to review the privacy policy and terms of use of any
+          external website you visit.
         </p>
       </div>
       <div className="space-y-2">

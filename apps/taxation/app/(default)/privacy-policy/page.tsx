@@ -31,14 +31,15 @@ export default function PrivacyPolicyPage() {
         <h3 className="text-xl font-bold">1. Introduction</h3>
         <Separator />
         <p className="text-muted-foreground">
-          AD TAX, operating under AD Express Services and in partnership with
-          Expert Business and Tax Advisory (EBTA), a registered Australian Tax
-          Agent and CPA Public Practice, provides reliable and client-focused
-          tax services to individuals and businesses. We are committed to
-          protecting your personal information in accordance with the Australian
-          Privacy Principles (APPs) under the Privacy Act 1988 (Cth). This
-          Privacy Policy outlines how AD TAX collects, holds, uses, and
-          discloses your personal information.
+          AD TAX, operating under AD Express Services, provides reliable and
+          client-focused tax services to individuals and businesses. AD TAX
+          works in partnership with Expert Business and Tax Advisory (EBTA), a
+          registered Australian Tax Agent (Tax Agent Registration No. 25220559)
+          and CPA Public Practice, to deliver professional taxation and advisory
+          services. We are committed to protecting your personal information in
+          accordance with the Australian Privacy Principles (APPs) under the
+          Privacy Act 1988 (Cth). This Privacy Policy explains how AD TAX
+          collects, holds, uses, and discloses your personal information.
         </p>
       </div>
 

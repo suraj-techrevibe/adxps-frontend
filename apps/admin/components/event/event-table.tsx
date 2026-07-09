@@ -20,6 +20,7 @@ import { eventTableColumns } from "@/components/event/event-table-columns";
 import { EventTableToolbar } from "@/components/event/event-table-toolbar";
 import { DataTablePagination } from "@/components/shared/data-table-pagination";
 
+import { getDefaultFiscalYear } from "@/components/shared/fiscal-year-filter";
 import { useGetEventsQuery } from "@/store/api/event-api";
 
 export function EventTable() {
@@ -35,7 +36,7 @@ export function EventTable() {
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
   );
-  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>("");
+  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>(getDefaultFiscalYear());
 
   const handleFiscalYearFilterChange = React.useCallback((value: string) => {
     setFiscalYearFilter(value);

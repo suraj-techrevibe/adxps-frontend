@@ -20,6 +20,7 @@ import { DataTablePagination } from "@/components/shared/data-table-pagination";
 import { TestimonialTableToolbar } from "@/components/testimonial/testimonial-table-toolbar";
 import { testimonialTableColumns } from "@/components/testimonial/testimonial-table-columns";
 
+import { getDefaultFiscalYear } from "@/components/shared/fiscal-year-filter";
 import { useGetTestimonialsQuery } from "@/store/api/testimonial-api";
 
 export function TestimonialTable() {
@@ -33,7 +34,7 @@ export function TestimonialTable() {
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
   );
-  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>("");
+  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>(getDefaultFiscalYear());
 
   const handleFiscalYearFilterChange = React.useCallback((value: string) => {
     setFiscalYearFilter(value);

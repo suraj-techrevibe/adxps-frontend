@@ -20,6 +20,7 @@ import { CareerTableToolbar } from "@/components/career/career-table-toolbar";
 import { careerTableColumns } from "@/components/career/career-table-columns";
 import { DataTablePagination } from "@/components/shared/data-table-pagination";
 
+import { getDefaultFiscalYear } from "@/components/shared/fiscal-year-filter";
 import { useGetCareersQuery } from "@/store/api/career-api";
 
 export function CareerTable() {
@@ -33,7 +34,7 @@ export function CareerTable() {
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
   );
-  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>("");
+  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>(getDefaultFiscalYear());
 
   const handleFiscalYearFilterChange = React.useCallback((value: string) => {
     setFiscalYearFilter(value);

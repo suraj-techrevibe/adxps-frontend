@@ -20,6 +20,7 @@ import { DataTablePagination } from "@/components/shared/data-table-pagination";
 import { travelFlightBookingTableColumns } from "@/components/travel/travel-flight-booking-table-columns";
 import { TravelFlightBookingTableToolbar } from "@/components/travel/travel-flight-booking-table-toolbar";
 
+import { getDefaultFiscalYear } from "@/components/shared/fiscal-year-filter";
 import { useGetTravelFlightBookingsQuery } from "@/store/api/travel-api";
 
 export function TravelFlightBookingTable() {
@@ -33,7 +34,7 @@ export function TravelFlightBookingTable() {
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
   );
-  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>("");
+  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>(getDefaultFiscalYear());
 
   const handleFiscalYearFilterChange = React.useCallback((value: string) => {
     setFiscalYearFilter(value);

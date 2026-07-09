@@ -20,6 +20,7 @@ import { DataTablePagination } from "@/components/shared/data-table-pagination";
 import { taxFilingTableColumns } from "@/components/taxation/tax-filing-table-columns";
 import { TaxFilingTableToolbar } from "@/components/taxation/tax-filing-table-toolbar";
 
+import { getDefaultFiscalYear } from "@/components/shared/fiscal-year-filter";
 import { useGetTaxFilingsQuery } from "@/store/api/taxation-api";
 
 export function TaxFilingTable() {
@@ -33,7 +34,7 @@ export function TaxFilingTable() {
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
   );
-  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>("");
+  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>(getDefaultFiscalYear());
 
   const handleFiscalYearFilterChange = React.useCallback((value: string) => {
     setFiscalYearFilter(value);

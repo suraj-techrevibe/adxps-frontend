@@ -20,6 +20,7 @@ import { DataTablePagination } from "@/components/shared/data-table-pagination";
 import { LoyaltyTransactionTableToolbar } from "@/components/loyalty/loyalty-transaction-table-toolbar";
 import { loyaltyTransactionTableColumns } from "@/components/loyalty/loyalty-transaction-table-columns";
 
+import { getDefaultFiscalYear } from "@/components/shared/fiscal-year-filter";
 import { useGetLoyaltyTransactionsQuery } from "@/store/api/loyalty-api";
 
 export function LoyaltyTransactionTable() {
@@ -35,7 +36,7 @@ export function LoyaltyTransactionTable() {
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
   );
-  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>("");
+  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>(getDefaultFiscalYear());
 
   const handleFiscalYearFilterChange = React.useCallback((value: string) => {
     setFiscalYearFilter(value);

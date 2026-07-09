@@ -20,6 +20,7 @@ import { voucherTableColumns } from "@/components/voucher/voucher-table-columns"
 import { VoucherTableToolbar } from "@/components/voucher/voucher-table-toolbar";
 import { DataTablePagination } from "@/components/shared/data-table-pagination";
 
+import { getDefaultFiscalYear } from "@/components/shared/fiscal-year-filter";
 import { useGetVouchersQuery } from "@/store/api/voucher-api";
 
 export function VoucherTable() {
@@ -36,7 +37,7 @@ export function VoucherTable() {
     pageIndex: 0,
     pageSize: 10,
   });
-  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>("");
+  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>(getDefaultFiscalYear());
 
   const handleFiscalYearFilterChange = React.useCallback((value: string) => {
     setFiscalYearFilter(value);

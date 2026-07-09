@@ -21,6 +21,7 @@ import { DataTablePagination } from "@/components/shared/data-table-pagination";
 import { roleTableColumns } from "./role-table-columns";
 import { RoleTableToolbar } from "./role-table-toolbar";
 
+import { getDefaultFiscalYear } from "@/components/shared/fiscal-year-filter";
 import { useGetRolesQuery } from "@/store/api/role-api";
 
 export function RoleTable() {
@@ -38,7 +39,7 @@ export function RoleTable() {
 
   const [searchQuery, setSearchQuery] = React.useState<string>("");
   const debouncedSearchQuery = useDebounce(searchQuery, 300);
-  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>("");
+  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>(getDefaultFiscalYear());
 
   const handleFiscalYearFilterChange = React.useCallback((value: string) => {
     setFiscalYearFilter(value);

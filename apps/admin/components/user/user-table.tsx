@@ -21,6 +21,7 @@ import { userTableColumns } from "@/components/user/user-table-columns";
 import { UserTableToolbar } from "@/components/user/user-table-toolbar";
 import { DataTablePagination } from "@/components/shared/data-table-pagination";
 
+import { getDefaultFiscalYear } from "@/components/shared/fiscal-year-filter";
 import { useGetUsersQuery } from "@/store/api/user-api";
 
 export function UserTable() {
@@ -38,7 +39,7 @@ export function UserTable() {
 
   const [searchQuery, setSearchQuery] = React.useState<string>("");
   const debouncedSearchQuery = useDebounce(searchQuery, 300);
-  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>("");
+  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>(getDefaultFiscalYear());
 
   const handleFiscalYearFilterChange = React.useCallback((value: string) => {
     setFiscalYearFilter(value);

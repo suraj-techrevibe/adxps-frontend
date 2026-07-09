@@ -28,12 +28,20 @@ function generateFiscalYears(): string[] {
   const today = new Date();
   const month = today.getMonth() + 1;
   const year = today.getFullYear();
-  const currentFYStart = month < 7 || (month === 7 && today.getDate() < 16) ? year - 1 : year;
+  const currentFYStart = month < 7 ? year - 1 : year;
 
-  return Array.from({ length: 6 }, (_, i) => {
+  return Array.from({ length: 7 }, (_, i) => {
     const s = currentFYStart - i;
     return `${s}/${s + 1}`;
   });
+}
+
+export function getDefaultFiscalYear(): string {
+  const today = new Date();
+  const month = today.getMonth() + 1;
+  const year = today.getFullYear();
+  const currentFYStart = month < 7 ? year - 1 : year;
+  return `${currentFYStart}/${currentFYStart + 1}`;
 }
 
 const fiscalYears = generateFiscalYears();

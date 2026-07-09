@@ -20,6 +20,7 @@ import { DataTablePagination } from "@/components/shared/data-table-pagination";
 import { contactSubmissionTableColumns } from "@/components/contact-submission/contact-submission-table-columns";
 import { ContactSubmissionTableToolbar } from "@/components/contact-submission/contact-submission-table-toolbar";
 
+import { getDefaultFiscalYear } from "@/components/shared/fiscal-year-filter";
 import { useGetContactSubmissionsQuery } from "@/store/api/contact-submission-api";
 
 export function ContactSubmissionTable() {
@@ -33,7 +34,7 @@ export function ContactSubmissionTable() {
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
   );
-  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>("");
+  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>(getDefaultFiscalYear());
 
   const handleFiscalYearFilterChange = React.useCallback((value: string) => {
     setFiscalYearFilter(value);

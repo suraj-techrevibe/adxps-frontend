@@ -20,6 +20,7 @@ import { DataTablePagination } from "@/components/shared/data-table-pagination";
 import { taxExpertBookingTableColumns } from "@/components/taxation/tax-expert-booking-table-columns";
 import { TaxExpertBookingTableToolbar } from "@/components/taxation/tax-expert-booking-table-toolbar";
 
+import { getDefaultFiscalYear } from "@/components/shared/fiscal-year-filter";
 import { useGetTaxExpertBookingsQuery } from "@/store/api/taxation-api";
 
 export function TaxExpertBookingTable() {
@@ -40,7 +41,7 @@ export function TaxExpertBookingTable() {
   const [paymentStatusFilter, setPaymentStatusFilter] = React.useState<
     string[]
   >([]);
-  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>("");
+  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>(getDefaultFiscalYear());
 
   const handleFiscalYearFilterChange = React.useCallback((value: string) => {
     setFiscalYearFilter(value);

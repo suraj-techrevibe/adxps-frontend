@@ -26,6 +26,7 @@ import {
   useGetEventsQuery,
   useLazyGetEventBookingsQuery,
 } from "@/store/api/event-api";
+import { getDefaultFiscalYear } from "./event-booking-table-fiscal-year-filter";
 import { EventBookingTableSearchInput } from "./event-booking-table-search-input";
 import { exportBookingsToCSV } from "@/utils/export-to-csv";
 
@@ -46,7 +47,7 @@ export function EventBookingTable() {
     [],
   );
   const [globalFilter, setGlobalFilter] = React.useState<string>("");
-  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>("");
+  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>(getDefaultFiscalYear());
 
   const queryString = React.useMemo(() => {
     const filterParams = columnFilters

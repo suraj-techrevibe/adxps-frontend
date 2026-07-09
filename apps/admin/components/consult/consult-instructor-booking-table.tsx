@@ -20,6 +20,7 @@ import { DataTablePagination } from "@/components/shared/data-table-pagination";
 import { consultInstructorBookingTableColumns } from "@/components/consult/consult-instructor-booking-table-columns";
 import { ConsultInstructorBookingTableToolbar } from "@/components/consult/consult-instructor-booking-table-toolbar";
 
+import { getDefaultFiscalYear } from "@/components/shared/fiscal-year-filter";
 import { useGetConsultInstructorBookingsQuery } from "@/store/api/consult-api";
 
 export function ConsultInstructorBookingTable() {
@@ -33,7 +34,7 @@ export function ConsultInstructorBookingTable() {
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
   );
-  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>("");
+  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>(getDefaultFiscalYear());
 
   const handleFiscalYearFilterChange = React.useCallback((value: string) => {
     setFiscalYearFilter(value);

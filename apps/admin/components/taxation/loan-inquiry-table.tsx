@@ -20,6 +20,7 @@ import { DataTablePagination } from "@/components/shared/data-table-pagination";
 import { loanInquiryTableColumns } from "@/components/taxation/loan-inquiry-table-columns";
 import { LoanInquiryTableToolbar } from "@/components/taxation/loan-inquiry-table-toolbar";
 
+import { getDefaultFiscalYear } from "@/components/shared/fiscal-year-filter";
 import { useGetLoanInquiriesQuery } from "@/store/api/taxation-api";
 
 export function LoanInquiryTable() {
@@ -33,7 +34,7 @@ export function LoanInquiryTable() {
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
   );
-  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>("");
+  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>(getDefaultFiscalYear());
 
   const handleFiscalYearFilterChange = React.useCallback((value: string) => {
     setFiscalYearFilter(value);

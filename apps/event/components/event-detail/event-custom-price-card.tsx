@@ -75,6 +75,12 @@ export function EventCustomPriceCard({
   async function handleCheckout() {
     if (amount <= 0 || !eventSlug) return;
 
+    const selectedTicket = eventInfo.tickets[0];
+    if (selectedTicket?.isLimited && selectedTicket.sold >= selectedTicket.total) {
+      toast.error("This ticket is sold out.");
+      return;
+    }
+
     try {
       const res = await customPriceCheckout({
         slug: eventSlug,

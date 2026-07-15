@@ -167,15 +167,20 @@ export function FreeEventReserveFormDialog({
                       </FormControl>
                       <SelectContent>
                         {eventInfo.tickets.map((ticket) => {
+                          const isSoldOut =
+                            ticket.isLimited && ticket.sold >= ticket.total;
                           return (
                             <SelectItem
                               key={ticket.variant}
                               value={ticket.variant}
-                              disabled={
-                                ticket.isLimited && ticket.sold >= ticket.total
-                              }
+                              disabled={isSoldOut}
                             >
                               {ticket.variant}
+                              {isSoldOut && (
+                                <span className="ml-2 text-destructive text-xs font-semibold">
+                                  Sold out
+                                </span>
+                              )}
                             </SelectItem>
                           );
                         })}

@@ -116,17 +116,24 @@ export function FreeRegisterDialog({
                         </SelectTrigger>
                       </FormControl>
                       <SelectContent>
-                        {eventInfo.tickets.map((ticket) => (
-                          <SelectItem
-                            key={ticket.variant}
-                            value={ticket.variant}
-                            disabled={
-                              ticket.isLimited && ticket.sold >= ticket.total
-                            }
-                          >
-                            {ticket.variant}
-                          </SelectItem>
-                        ))}
+                        {eventInfo.tickets.map((ticket) => {
+                          const isSoldOut =
+                            ticket.isLimited && ticket.sold >= ticket.total;
+                          return (
+                            <SelectItem
+                              key={ticket.variant}
+                              value={ticket.variant}
+                              disabled={isSoldOut}
+                            >
+                              {ticket.variant}
+                              {isSoldOut && (
+                                <span className="ml-2 text-destructive text-xs font-semibold">
+                                  Sold out
+                                </span>
+                              )}
+                            </SelectItem>
+                          );
+                        })}
                       </SelectContent>
                     </Select>
                     <FormMessage />

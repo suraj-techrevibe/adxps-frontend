@@ -248,6 +248,42 @@ export function EventDetailViewNew({ eventInfo }: Props) {
               </div>
             )}
           </div>
+
+          {/* Organizer + Partners on mobile */}
+          <div className="lg:hidden rounded-xl border bg-card divide-y">
+            <div className="p-5 space-y-3">
+              <h4 className="font-bold text-sm">Organized by</h4>
+              <div className="flex items-center gap-3">
+                <Avatar className="size-11 border-2 border-primary/15 shadow-xs shrink-0">
+                  <AvatarImage src={eventInfo.organizer.avatar || ""} alt={eventInfo.organizer.name} />
+                  <AvatarFallback className="text-sm font-bold">{getInitials(eventInfo.organizer.name)}</AvatarFallback>
+                </Avatar>
+                <div className="min-w-0">
+                  <p className="text-sm font-semibold truncate">{eventInfo.organizer.name}</p>
+                  <p className="text-xs text-muted-foreground truncate">{eventInfo.organizer.email}</p>
+                </div>
+              </div>
+            </div>
+            {eventInfo.guests.length > 0 && (
+              <div className="p-5 space-y-3">
+                <h4 className="font-bold text-sm">Our Community &amp; Partners</h4>
+                <div className="space-y-2.5">
+                  {eventInfo.guests.map((guest, i) => (
+                    <div key={i} className="flex items-center gap-2.5">
+                      <Avatar className="size-8 border shadow-xs shrink-0">
+                        <AvatarImage src={guest.avatar || ""} alt={guest.name} />
+                        <AvatarFallback className="text-[10px] font-bold">{getInitials(guest.name)}</AvatarFallback>
+                      </Avatar>
+                      <div className="min-w-0">
+                        <p className="text-xs font-medium truncate">{guest.name}</p>
+                        <p className="text-[11px] text-muted-foreground truncate">{guest.role}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
         </div>
 
         {/* ─── RIGHT: Sidebar (sticky) ─── */}

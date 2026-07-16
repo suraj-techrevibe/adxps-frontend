@@ -119,6 +119,21 @@
         "NODE_ENV": "production",
         "PORT": 4007
       }
+    },
+    {
+      "name": "adxps-kirtan",
+      "cwd": "./apps/kirtan-saanjh",
+      "script": "npx",
+      "args": "next start -p 4008",
+      "interpreter": "none",
+      "instances": 1,
+      "autorestart": true,
+      "watch": false,
+      "time": true,
+      "env": {
+        "NODE_ENV": "production",
+        "PORT": 4008
+      }
     }
   ]
 }

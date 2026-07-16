@@ -84,7 +84,8 @@ echo "    -d admin.adxps.com.au \\"
 echo "    -d tax.adxps.com.au \\"
 echo "    -d travel.adxps.com.au \\"
 echo "    -d consult.adxps.com.au \\"
-echo "    -d event.adxps.com.au"
+echo "    -d event.adxps.com.au \\"
+echo "    -d kirtan.adxps.com.au"
 echo ""
 
 # ── 6. PM2 startup (auto-start on reboot) ────────────────────────────────────

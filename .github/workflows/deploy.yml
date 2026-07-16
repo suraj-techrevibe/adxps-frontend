@@ -62,12 +62,13 @@ jobs:
           NEXT_PUBLIC_DOMAIN_TRAVEL=https://travel.adxps.com.au
           NEXT_PUBLIC_DOMAIN_CONSULT=https://consult.adxps.com.au
           NEXT_PUBLIC_DOMAIN_EVENT=https://event.adxps.com.au
+          NEXT_PUBLIC_DOMAIN_KIRTAN=https://kirtan.adxps.com.au
           NEXT_PUBLIC_DOMAIN_REMIT=https://adremit.com.au
           NEXT_PUBLIC_DOMAIN_IT=https://techrevibe.com
           ENVEOF
 
             # Copy env to all apps (Next.js reads from app root)
-            for app in core auth account admin taxation travel consult event; do
+            for app in core auth account admin taxation travel consult event kirtan-saanjh; do
               cp .env.local apps/$app/.env.local
             done
 
@@ -77,7 +78,7 @@ jobs:
 
             # ── Clean previous build artifacts ────────────────────
             echo "🧹 Cleaning previous builds..."
-            for app in core auth account admin taxation travel consult event; do
+            for app in core auth account admin taxation travel consult event kirtan-saanjh; do
               rm -rf apps/$app/.next
             done
 

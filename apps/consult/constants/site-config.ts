@@ -5,7 +5,7 @@ const baseSiteConfig = {
   shortName: "AD Consult",
   description:
     "We offer comprehensive and professional consultation services to students and professionals who aspire to pursue higher education or career opportunities abroad.",
-  url: process.env.NEXT_PUBLIC_DOMAIN_CONSULT!,
+  url: process.env.NEXT_PUBLIC_DOMAIN_CONSULT ?? "http://localhost:3006",
   creator: "@techmandu",
   keywords: [
     "ad consult",
@@ -41,7 +41,7 @@ const siteConfig: SiteConfig = {
     siteName: baseSiteConfig.shortName,
     images: [
       {
-        url: `${process.env.NEXT_PUBLIC_APP_URL!}/images/opengraph-image.png`,
+        url: `${process.env.NEXT_PUBLIC_DOMAIN_CONSULT ?? "http://localhost:3006"}/images/opengraph-image.png`,
         width: 1200,
         height: 630,
         alt: baseSiteConfig.name,
@@ -53,7 +53,7 @@ const siteConfig: SiteConfig = {
     site: baseSiteConfig.url,
     title: baseSiteConfig.name,
     description: baseSiteConfig.description,
-    images: [`${process.env.NEXT_PUBLIC_APP_URL!}/images/opengraph-image.png`],
+    images: [`${process.env.NEXT_PUBLIC_DOMAIN_CONSULT ?? "http://localhost:3006"}/images/opengraph-image.png`],
     creator: baseSiteConfig.creator,
   },
 };

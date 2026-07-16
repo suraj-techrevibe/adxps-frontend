@@ -5,7 +5,7 @@ const baseSiteConfig = {
   shortName: "ADXPS Admin",
   description:
     "Admin dashboard for AD Express Services. Manage users, monitor activity, and control all aspects of the ADXPS platform efficiently.",
-  url: process.env.NEXT_PUBLIC_DOMAIN_ADMIN!,
+  url: process.env.NEXT_PUBLIC_DOMAIN_ADMIN ?? "http://localhost:3003",
   creator: "@techmandu",
   keywords: [
     "ad express admin",

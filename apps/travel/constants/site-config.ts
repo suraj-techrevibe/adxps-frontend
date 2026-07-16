@@ -5,7 +5,7 @@ const baseSiteConfig = {
   shortName: "AD Travel",
   description:
     "We are a travel agency dedicated to providing seamless booking services and personalized travel experiences tailored to your needs and destinations.",
-  url: process.env.NEXT_PUBLIC_DOMAIN_TRAVEL!,
+  url: process.env.NEXT_PUBLIC_DOMAIN_TRAVEL ?? "http://localhost:3005",
   creator: "@techmandu",
   keywords: [
     "ad travel",

@@ -5,7 +5,7 @@ const baseSiteConfig = {
   shortName: "ADXPS Account",
   description:
     "Manage your AD Express Services account with ease. Access your dashboard, track services, and stay connected with your all-in-one agency.",
-  url: process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT!,
+  url: process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT ?? "http://localhost:3002",
   creator: "@techmandu",
   keywords: [
     "ad express accounts",

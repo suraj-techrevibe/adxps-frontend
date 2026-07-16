@@ -5,7 +5,7 @@ const baseSiteConfig = {
   shortName: "AD Events",
   description:
     "We are a trusted agency providing secure and efficient ticket booking for concerts, sports, and events.",
-  url: process.env.NEXT_PUBLIC_DOMAIN_EVENT!,
+  url: process.env.NEXT_PUBLIC_DOMAIN_EVENT ?? "http://localhost:3007",
   creator: "@techmandu",
   keywords: ["ad events", "event ticket booking"],
   icons: {

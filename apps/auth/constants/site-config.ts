@@ -5,7 +5,7 @@ const baseSiteConfig = {
   shortName: "ADXPS Auth",
   description:
     "Securely access and manage your AD Express Services account. Log in, register, and stay connected with our all-in-one service platform.",
-  url: process.env.NEXT_PUBLIC_DOMAIN_AUTH!,
+  url: process.env.NEXT_PUBLIC_DOMAIN_AUTH ?? "http://localhost:3001",
   creator: "@techmandu",
   keywords: ["ad express services", "adxps authentication", "adxps login"],
   icons: {

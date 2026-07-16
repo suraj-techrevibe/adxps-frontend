@@ -5,7 +5,7 @@ const baseSiteConfig = {
   shortName: "ADXPS",
   description:
     "We provide smart, reliable solutions tailored to your life and business. Discover convenience, trust, and excellence with our all-in-one agency.",
-  url: process.env.NEXT_PUBLIC_DOMAIN_CORE!,
+  url: process.env.NEXT_PUBLIC_DOMAIN_CORE ?? "http://localhost:3000",
   creator: "@techmandu",
   keywords: [
     "ad express services",

@@ -1,8 +1,9 @@
 import React from "react";
+import { cn } from "@workspace/ui/lib/utils";
 
-export function FieldBox({ label, children }: { label: string; children: React.ReactNode }) {
+export function FieldBox({ label, children, className }: { label: string; children: React.ReactNode; className?: string }) {
   return (
-    <fieldset className="relative border border-input rounded-[10px] focus-within:border-ring focus-within:ring-1 focus-within:ring-ring transition-colors px-3 pt-1 pb-2">
+    <fieldset className={cn("relative border border-gray-200 rounded-[10px] focus-within:border-yellow-400 transition-colors px-3 pt-1 pb-2", className)}>
       <legend className="text-xs text-muted-foreground px-1">{label}</legend>
       {children}
     </fieldset>

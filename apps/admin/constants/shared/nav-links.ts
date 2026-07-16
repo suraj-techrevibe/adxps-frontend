@@ -21,6 +21,8 @@ import {
   UsersIcon,
   Users2Icon,
   BarChart3Icon,
+  UserPlusIcon,
+  HandshakeIcon,
 } from "lucide-react";
 
 import { UserRoleEnum } from "@workspace/types/user";
@@ -264,6 +266,29 @@ const navLinks: NavLink[] = [
         title: "Voucher",
         url: "/vouchers",
         icon: ReceiptIcon,
+        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+      },
+    ],
+  },
+  {
+    title: "Kirtan Saanjh",
+    sublinks: [
+      {
+        title: "Volunteers",
+        url: "/kirtan-saanjh/volunteers",
+        icon: UserPlusIcon,
+        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+      },
+      {
+        title: "Partners",
+        url: "/kirtan-saanjh/partners",
+        icon: HandshakeIcon,
+        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+      },
+      {
+        title: "Donations",
+        url: "/kirtan-saanjh/donations",
+        icon: HandCoinsIcon,
         roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
       },
     ],

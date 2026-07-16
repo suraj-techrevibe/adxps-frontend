@@ -65,6 +65,10 @@
     "./voucher": {
       "types": "./src/voucher.ts",
       "default": "./dist/voucher.js"
+    },
+    "./kirtan-saanjh": {
+      "types": "./src/kirtan-saanjh.ts",
+      "default": "./dist/kirtan-saanjh.js"
     }
   },
   "devDependencies": {

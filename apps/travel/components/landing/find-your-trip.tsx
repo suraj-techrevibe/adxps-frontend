@@ -58,6 +58,8 @@ function Gallery({ images }: GalleryProps) {
                 gridTemplateColumns: "repeat(4, 1fr)",
                 gap: "10px",
                 width: "100%",
+                flexShrink: 0,
+                paddingBottom: "40px",
             }}
         >
             {/* Row 1 — faded */}
@@ -89,6 +91,23 @@ function Gallery({ images }: GalleryProps) {
             <ImgCell src={r5b} opacity={0.35} />
             <EmptyCell />
             <ImgCell src={r5d} opacity={0.35} />
+        </div>
+    );
+}
+
+function MarqueeGallery({ images, direction }: { images: string[]; direction: "up" | "down" }) {
+    return (
+        <div className="overflow-hidden" style={{ height: "250px" }}>
+            <div
+                style={{
+                    display: "flex",
+                    flexDirection: "column",
+                    animation: `scroll-${direction} 25s linear infinite`,
+                }}
+            >
+                <Gallery images={images} />
+                <Gallery images={images} />
+            </div>
         </div>
     );
 }
@@ -128,7 +147,7 @@ export default function AdventureCallToAction() {
         >
             {/* Left Gallery — hidden on mobile/tablet */}
             <div className="hidden lg:block w-[280px] xl:w-[380px] flex-shrink-0">
-                <Gallery images={LEFT_IMAGES} />
+                <MarqueeGallery images={LEFT_IMAGES} direction="up" />
             </div>
 
             {/* Center CTA */}
@@ -158,8 +177,19 @@ export default function AdventureCallToAction() {
 
             {/* Right Gallery — mirror, hidden on mobile/tablet */}
             <div className="hidden lg:block w-[280px] xl:w-[380px] flex-shrink-0">
-                <Gallery images={RIGHT_IMAGES} />
+                <MarqueeGallery images={RIGHT_IMAGES} direction="down" />
             </div>
+
+            <style>{`
+                @keyframes scroll-up {
+                    0% { transform: translateY(0); }
+                    100% { transform: translateY(-50%); }
+                }
+                @keyframes scroll-down {
+                    0% { transform: translateY(-50%); }
+                    100% { transform: translateY(0); }
+                }
+            `}</style>
         </section>
     );
 }

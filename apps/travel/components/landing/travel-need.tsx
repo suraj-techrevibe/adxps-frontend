@@ -6,7 +6,7 @@ import Image from "next/image";
 // Types
 
 type RingColor = "gold" | "purple" | "dark-purple";
-type LabelPos = "bottom-left" | "bottom-right" | "right";
+type LabelPos = "bottom-left" | "bottom-right" | "right" | "top-right";
 
 interface NeedNode {
     id: number;
@@ -17,6 +17,7 @@ interface NeedNode {
     r: number;
     ring: RingColor;
     labelPos: LabelPos;
+    labelWidth?: number;
 }
 
 // Data
@@ -25,35 +26,29 @@ const NODES: NeedNode[] = [
     {
         id: 1, label: "FLIGHT",
         description: "Domestic & international flight bookings at the best prices.",
-        cx: 155, cy: 290, r: 52, ring: "dark-purple", labelPos: "bottom-right",
+        cx: 155, cy: 290, r: 52, ring: "dark-purple", labelPos: "bottom-right", labelWidth: 160,
     },
     {
         id: 2, label: "STAY",
         description: "Comfortable hotels, homestays, and resorts across Nepal.",
-        cx: 380, cy: 130, r: 68, ring: "gold", labelPos: "bottom-right",
+        cx: 380, cy: 130, r: 68, ring: "gold", labelPos: "bottom-right", labelWidth: 160,
     },
     {
         id: 3, label: "TOURS",
         description: "Curated tour packages from Everest to the Terai.",
-        cx: 640, cy: 110, r: 56, ring: "purple", labelPos: "right",
+        cx: 640, cy: 110, r: 56, ring: "purple", labelPos: "right", labelWidth: 160,
     },
     {
         id: 4, label: "VISA",
         description: "Hassle-free visa assistance and travel documentation support.",
-        cx: 900, cy: 290, r: 60, ring: "gold", labelPos: "bottom-left",
+        cx: 900, cy: 290, r: 60, ring: "gold", labelPos: "bottom-left", labelWidth: 160,
     },
     {
         id: 5, label: "GEAR",
         description: "Trekking gear rental and adventure equipment for your journey.",
-        cx: 1130, cy: 270, r: 54, ring: "dark-purple", labelPos: "right",
+        cx: 1130, cy: 270, r: 54, ring: "dark-purple", labelPos: "bottom-right", labelWidth: 160,
     },
 ];
-
-const RING_GRADIENTS: Record<RingColor, { id: string; stops: [string, string] }> = {
-    "gold": { id: "goldGrad", stops: ["#C8860A", "#F5A623"] },
-    "purple": { id: "purpleGrad", stops: ["#5B2FBE", "#9B6FFF"] },
-    "dark-purple": { id: "darkPurpleGrad", stops: ["#3A2070", "#7A60B8"] },
-};
 
 const RING_COLORS_CSS: Record<RingColor, string> = {
     "gold": "linear-gradient(135deg, #C8860A, #F5A623)",
@@ -64,62 +59,15 @@ const RING_COLORS_CSS: Record<RingColor, string> = {
 // Random divider colors (picked by index to stay consistent)
 const DIVIDER_COLORS = ["#C8860A", "#5B2FBE", "#3A2070", "#F5A623", "#4EA8DE", "#E07B00"];
 
-// SVG sub-components
-
-function HeadphoneIcon({
-    cx, cy, size,
-}: { cx: number; cy: number; size: number }): React.ReactElement {
-    const s = size * 0.38;
-    return (
-        <g transform={`translate(${cx - s * 0.5}, ${cy - s * 0.55})`}>
-            <path
-                d={`M ${s * 0.15} ${s * 0.5} A ${s * 0.35} ${s * 0.38} 0 0 1 ${s * 0.85} ${s * 0.5}`}
-                stroke="#4EA8DE" strokeWidth={s * 0.1} fill="none" strokeLinecap="round"
-            />
-            <rect x={s * 0.02} y={s * 0.48} width={s * 0.22} height={s * 0.32} rx={s * 0.07} fill="#4EA8DE" opacity="0.9" />
-            <rect x={s * 0.76} y={s * 0.48} width={s * 0.22} height={s * 0.32} rx={s * 0.07} fill="#4EA8DE" opacity="0.9" />
-            <path
-                d={`M ${s * 0.13} ${s * 0.72} Q ${s * 0.18} ${s * 0.95} ${s * 0.38} ${s * 0.98}`}
-                stroke="#4EA8DE" strokeWidth={s * 0.08} fill="none" strokeLinecap="round"
-            />
-            <circle cx={s * 0.38} cy={s * 0.98} r={s * 0.07} fill="#4EA8DE" />
-        </g>
-    );
-}
-
-function NodeRing({
-    cx, cy, r, ring,
-}: Pick<NeedNode, "cx" | "cy" | "r" | "ring">): React.ReactElement {
-    const { id } = RING_GRADIENTS[ring];
-    const innerR = r * 0.72;
-    const circ = 2 * Math.PI * r;
-    const gap = circ * 0.12;
-    return (
-        <g>
-            <circle cx={cx} cy={cy} r={innerR} fill="white" />
-            <circle cx={cx} cy={cy} r={r} fill="none"
-                stroke="rgba(0,0,0,0.06)" strokeWidth={r * 0.28 + 2} />
-            <circle
-                cx={cx} cy={cy} r={r} fill="none"
-                stroke={`url(#${id})`}
-                strokeWidth={r * 0.28}
-                strokeLinecap="round"
-                strokeDasharray={`${circ - gap} ${gap}`}
-                strokeDashoffset={gap * 0.5}
-                transform={`rotate(-110 ${cx} ${cy})`}
-            />
-        </g>
-    );
-}
-
 function NodeLabel({ node }: { node: NeedNode }): React.ReactElement {
-    const { cx, cy, r, label, description, labelPos } = node;
+    const { cx, cy, r, label, description, labelPos, labelWidth } = node;
     const [prefix, num] = label.split(" ");
-    const W = 160;
-    const H = 90;
+    const W = labelWidth ?? 280;
+    const H = 120;
     let x = cx, y = cy;
-    if (labelPos === "bottom-right") { x = cx - r * 0.2; y = cy + r + 18; }
+    if (labelPos === "bottom-right") { x = cx + 30; y = cy + r + 18; }
     else if (labelPos === "bottom-left") { x = cx - W - r - 14; y = cy + r * 0.1; }
+    else if (labelPos === "top-right") { x = cx + r + 20; y = cy - r - H - 20; }
     else { x = cx + r + 20; y = cy - r * 0.6; }
 
     const dividerColor = DIVIDER_COLORS[node.id % DIVIDER_COLORS.length];
@@ -151,49 +99,58 @@ const PATH_D = `
 
 function DesktopInfographic(): React.ReactElement {
     return (
-        <div className="w-full overflow-x-auto">
-            <svg
-                viewBox="0 0 1300 420"
-                xmlns="http://www.w3.org/2000/svg"
-                style={{ width: "100%", minWidth: "800px", height: "auto", overflow: "visible" }}
-            >
-                <defs>
-                    {Object.values(RING_GRADIENTS).map(({ id, stops }) => (
-                        <linearGradient key={id} id={id} x1="0%" y1="0%" x2="100%" y2="100%">
-                            <stop offset="0%" stopColor={stops[0]} />
-                            <stop offset="100%" stopColor={stops[1]} />
-                        </linearGradient>
-                    ))}
-                </defs>
+        <div className="w-full overflow-visible -ml-6 lg:-ml-12">
+            <div className="relative" style={{ width: "100%", minWidth: "800px" }}>
+                <svg
+                    viewBox="0 0 1300 420"
+                    xmlns="http://www.w3.org/2000/svg"
+                    style={{ width: "100%", height: "auto", overflow: "visible" }}
+                >
+                    {/* Dotted sine-wave path */}
+                    <path d={PATH_D} fill="none" stroke="#1a1a4e"
+                        strokeWidth="2" strokeDasharray="5 7" opacity="0.35" />
 
-                {/* Dotted sine-wave path */}
-                <path d={PATH_D} fill="none" stroke="#1a1a4e"
-                    strokeWidth="2" strokeDasharray="5 7" opacity="0.35" />
-
-                {/* Airplane at end */}
-                <g transform="translate(1250, 140)">
-                    <image
-                        href="/images/plane.png"
-                        width="60"
-                        height="60"
-                        transform="rotate(-30 30 30)"
-                        opacity="0.5"
-                    />
-                </g>
-
-                {/* Rings + Icons */}
-                {NODES.map((node) => (
-                    <g key={node.id}>
-                        <NodeRing cx={node.cx} cy={node.cy} r={node.r} ring={node.ring} />
-                        <HeadphoneIcon cx={node.cx} cy={node.cy} size={node.r * 2} />
+                    {/* Airplane at end */}
+                    <g transform="translate(1250, 140)">
+                        <image
+                            href="/images/plane.png"
+                            width="60"
+                            height="60"
+                            transform="rotate(-30 30 30)"
+                            opacity="0.5"
+                        />
                     </g>
-                ))}
 
-                {/* Labels */}
-                {NODES.map((node) => (
-                    <NodeLabel key={`label-${node.id}`} node={node} />
-                ))}
-            </svg>
+                    {/* Labels */}
+                    {NODES.map((node) => (
+                        <NodeLabel key={`label-${node.id}`} node={node} />
+                    ))}
+                </svg>
+
+                {/* Icon overlay */}
+                <div className="absolute inset-0 pointer-events-none">
+                    {NODES.map((node) => (
+                        <div
+                            key={node.id}
+                            className="absolute w-[76px] h-[76px] lg:w-[100px] lg:h-[100px] xl:w-48 xl:h-48"
+                            style={{
+                                left: `${(node.cx / 1300) * 100}%`,
+                                top: `${(node.cy / 420) * 100}%`,
+                                transform: "translate(-50%, -50%)",
+                            }}
+                        >
+                            <Image
+                                src={`/icons/${node.id}.png`}
+                                alt={node.label}
+                                width={196}
+                                height={196}
+                                className="object-contain w-full h-full"
+                                style={{ pointerEvents: "auto" }}
+                            />
+                        </div>
+                    ))}
+                </div>
+            </div>
         </div>
     );
 }
@@ -217,24 +174,17 @@ function MobileInfographic(): React.ReactElement {
                             <div
                                 className="flex items-center justify-center rounded-full flex-shrink-0"
                                 style={{
-                                    width: "56px",
-                                    height: "56px",
+                                    width: "78px",
+                                    height: "78px",
                                     background: ringStyle,
-                                    padding: "4px",
+                                    padding: "5px",
                                     boxShadow: "0 4px 16px rgba(0,0,0,0.15)",
                                 }}
                             >
                                 <div
                                     className="w-full h-full rounded-full bg-white flex items-center justify-center"
                                 >
-                                    {/* Headphone SVG inline at small size */}
-                                    <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
-                                        <path d="M7 17 A9 9 0 0 1 25 17" stroke="#4EA8DE" strokeWidth="2.5" fill="none" strokeLinecap="round" />
-                                        <rect x="4" y="16" width="6" height="9" rx="2" fill="#4EA8DE" opacity="0.9" />
-                                        <rect x="22" y="16" width="6" height="9" rx="2" fill="#4EA8DE" opacity="0.9" />
-                                        <path d="M5 24 Q6 29 11 30" stroke="#4EA8DE" strokeWidth="2" fill="none" strokeLinecap="round" />
-                                        <circle cx="11" cy="30" r="2" fill="#4EA8DE" />
-                                    </svg>
+                                    <Image src={`/icons/${node.id}.png`} alt={node.label} width={48} height={48} className="object-contain" />
                                 </div>
                             </div>
 

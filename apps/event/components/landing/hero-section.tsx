@@ -13,6 +13,13 @@ import { Button } from "@workspace/ui/components/button";
 const HERO_SLIDES = [
 
   {
+    heading: "Embrace the Experience.",
+    subheading:
+      "Step into moments of music, devotion, and togetherness that create a deeper connection beyond the ordinary.",
+
+    backgroundImage: "https://images.unsplash.com/photo-1582806664687-a4ba81073056?q=80&w=2070",
+  },
+  {
     heading: "Moments That Truly Matter",
     subheading:
       "From peaceful gatherings to powerful performances, discover events that inspire, uplift, and stay with you forever.",

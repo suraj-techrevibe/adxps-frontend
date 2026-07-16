@@ -94,6 +94,10 @@ export function FlightBookingSecondForm({
                       }
                     }
 
+                    if (value !== TravelTypeEnum.RETURN) {
+                      form.setValue("returnDate", null);
+                    }
+
                     field.onChange(value);
                   }}
                   value={field.value}

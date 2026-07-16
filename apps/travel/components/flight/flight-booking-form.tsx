@@ -122,9 +122,10 @@ export function FlightBookingForm({
         email: formValues.email,
         travelType: formValues.travelType,
         segments,
-        ...(!!formValues.returnDate && {
-          returnDate: format(formValues.returnDate, "yyyy-MM-dd"),
-        }),
+        ...(formValues.travelType === TravelTypeEnum.RETURN &&
+          !!formValues.returnDate && {
+            returnDate: format(formValues.returnDate, "yyyy-MM-dd"),
+          }),
         ...(!!searchOptions.dealId && {
           dealId: searchOptions.dealId,
         }),

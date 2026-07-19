@@ -46,7 +46,7 @@ function ConnectorLines(): React.ReactElement {
 // Navy CTA Button
 
 function NavyButton({ children, className, href }: { children: React.ReactNode; className?: string; href?: string }): React.ReactElement {
-    const cls = `w-[206px] h-10 block mx-auto rounded-xl bg-[#1a1a4e] text-white text-xs font-semibold uppercase tracking-widest px-6 py-3.5 hover:opacity-85 transition-opacity border-none gap-3 text-center leading-[22px] ${className ?? ""}`;
+    const cls = `w-[206px] h-12 block mx-auto rounded-xl bg-[#1a1a4e] text-white text-xs font-semibold uppercase tracking-widest px-6 py-3.5 hover:bg-[#2a2a6e] transition-colors border-none text-center leading-[22px] ${className ?? ""}`;
 
     if (href) {
         return <a href={href} className={cls} target={href.startsWith("#") ? undefined : "_blank"} rel={href.startsWith("#") ? undefined : "noopener noreferrer"}>{children}</a>;
@@ -76,7 +76,7 @@ function SocialPillGroup(): React.ReactElement {
                     href={url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="rounded-full border border-amber-600/40 text-amber-800 bg-transparent text-[0.65rem] font-semibold uppercase tracking-wider px-4 py-1.5 hover:bg-amber-50 transition-colors inline-block"
+                    className="rounded-full border border-[#F7941E]/40 text-[#1a1a4e] bg-transparent text-[0.65rem] font-semibold uppercase tracking-wider px-4 py-1.5 hover:bg-[#FFF8F0] transition-colors inline-block"
                 >
                     {name}
                 </a>
@@ -90,13 +90,13 @@ function SocialPillGroup(): React.ReactElement {
 function InvolvementCard({ card }: { card: InvolvementCard }): React.ReactElement {
     return (
         <div
-            className="flex flex-col gap-[25px] rounded-lg w-full md:flex-1 md:max-w-[356px] h-auto border-[0.5px] border-amber-400/50 px-4 py-4"
+            className="flex flex-col gap-6 rounded-lg w-full md:flex-1 lg:max-w-[356px] h-auto border-[0.5px] border-[#F7941E]/50 px-4 py-4"
             style={{ marginTop: card.topOffset }}
         >
-            <span className="text-[#2A2662] font-light leading-none text-2xl" style={{ fontFamily: "Poppins, sans-serif" }}>
+            <span className="text-[#1a1a4e] font-light leading-none text-2xl" style={{ fontFamily: "Poppins, sans-serif" }}>
                 {card.serial}
             </span>
-            <h3 className="text-[24px] font-light leading-[20px] text-[#1a1a4e]" style={{ fontFamily: "Poppins, sans-serif" }}>
+            <h3 className="text-2xl font-light leading-[20px] text-[#1a1a4e]" style={{ fontFamily: "Poppins, sans-serif" }}>
                 {card.heading}
             </h3>
             <p className="text-lg font-normal leading-[27px] text-[#F7941E] grow" style={{ fontFamily: "Poppins, sans-serif" }}>
@@ -132,7 +132,7 @@ const CARDS: InvolvementCard[] = [
         heading: "Become a Volunteer",
         body: "Lead a kirtan, welcome guests at the door, help with setup, or capture the evening on camera — there's a role for every kind of hand.",
         topOffset: "6px",
-        cta: <NavyButton className="w-full md:w-[270px]" href="#volunteer-form">Register to Volunteer</NavyButton>,
+        cta: <NavyButton className="w-full md:w-[270px]" href="#volunteer">Register to Volunteer</NavyButton>,
     },
 ];
 
@@ -140,7 +140,7 @@ const CARDS: InvolvementCard[] = [
 export default function KirtanGetInvolvedSection(): React.ReactElement {
     return (
         <div>
-            <section className="relative w-full overflow-hidden min-h-[400px] md:min-h-[620px] bg-[#F5EDD8]">
+            <section id="community" className="relative w-full overflow-hidden min-h-[500px] md:min-h-[800px] bg-[#F5EDD8]">
 
                 {/* BG image */}
                 <Image
@@ -155,12 +155,12 @@ export default function KirtanGetInvolvedSection(): React.ReactElement {
                 <div className="absolute inset-0 bg-[#F5EDD8]/45 pointer-events-none" />
 
                 {/* Content */}
-                <div className="relative z-10 flex flex-col items-center w-full px-6 md:px-16 pt-12 pb-16">
+                <div className="relative z-10 flex flex-col items-center w-full px-6 md:px-16 pt-20 pb-24">
 
                     {/* Lotus + label */}
                     <div className="flex flex-col items-center gap-1 mb-4">
                         <LotusIcon />
-                        <span className="text-[0.7rem] font-bold tracking-[0.25em] uppercase text-amber-400">
+                        <span className="text-[0.7rem] font-bold tracking-[0.25em] uppercase text-[#F7941E]">
                             Get Involved
                         </span>
                     </div>
@@ -171,7 +171,7 @@ export default function KirtanGetInvolvedSection(): React.ReactElement {
                     </h2>
 
                     {/* Subtitle */}
-                    <p className="text-center text-[#1a1a4e]/80 text-base md:text-lg leading-relaxed max-w-xl mb-2">
+                    <p className="text-center text-[#1a1a4e]/80 text-base md:text-lg leading-relaxed max-w-xl mb-8">
                         This movement runs on people who show up — online,
                         in the community group, and on the day itself.
                     </p>
@@ -180,7 +180,7 @@ export default function KirtanGetInvolvedSection(): React.ReactElement {
                     <ConnectorLines />
 
                     {/* Cards row */}
-                    <div className="flex flex-col md:flex-row gap-5 w-full max-w-5xl items-start">
+                    <div className="flex flex-col md:flex-row gap-8 w-full max-w-5xl items-start">
                         {CARDS.map((card) => (
                             <InvolvementCard key={card.id} card={card} />
                         ))}

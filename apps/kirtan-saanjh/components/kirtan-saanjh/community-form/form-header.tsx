@@ -19,7 +19,7 @@ export default function FormHeader(): React.ReactElement {
                 <div className="flex items-center justify-center gap-2 mb-3">
                     <LotusLarge />
                     <h2
-                        className="font-bold text-amber-400"
+                        className="font-bold text-[#F7941E]"
                         style={{ fontSize: "clamp(1.4rem, 3vw, 2rem)" }}
                     >
                         Become a Program Partner

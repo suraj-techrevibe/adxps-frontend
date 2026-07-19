@@ -14,8 +14,8 @@ const sponsors = [
 
 export default function KirtanFooter(): React.ReactElement {
     return (
-        <footer className="w-full relative overflow-hidden" style={{ minHeight: "450px"  }}>
-            <Image src="/kirtan-saanjh/footer.png" alt="" width={2880} height={1188} className="w-full h-auto object-cover hidden md:block" priority />
+        <footer className="w-full relative overflow-hidden bg-[#0D1F3C]">
+            <Image src="/kirtan-saanjh/footer.png" alt="" width={2880} height={1088} className="w-full h-auto hidden md:block" priority />
             <style>{`
                 @keyframes marquee {
                     0% { transform: translateX(0); }
@@ -24,11 +24,17 @@ export default function KirtanFooter(): React.ReactElement {
                 .marquee-track {
                     animation: marquee 25s linear infinite;
                 }
+                @media (min-width: 768px) {
+                    .footer-content {
+                        margin-top: calc(-1088 / 2880 * 100%);
+                        min-height: calc(100vw * 1088 / 2880);
+                    }
+                }
             `}</style>
-            <div className="absolute inset-0 z-20 flex flex-col items-center px-6 md:px-16 pt-24 md:pt-60">
+            <div className="footer-content relative z-20 flex flex-col items-center px-6 md:px-16 pt-24 md:pt-45 justify-between">
                 <div className="flex flex-col items-center gap-6">
-                    <span className="text-[#F7941E] text-center capitalize"
-                        style={{ fontFamily: "Poppins, sans-serif", fontWeight: 400, fontSize: "20px", lineHeight: 1 }}>
+                    <span className="text-[#F7941E] text-center capitalize text-xl"
+                        style={{ fontFamily: "Poppins, sans-serif", fontWeight: 400, lineHeight: 1 }}>
                         With thanks to our partners
                     </span>
                     <div className="w-full overflow-hidden">
@@ -45,7 +51,7 @@ export default function KirtanFooter(): React.ReactElement {
                     </div>
                 </div>
 
-                <div className="mt-8 md:mt-auto w-full flex flex-col gap-8">
+                <div className="mt-8 md:mt-29 w-full flex flex-col gap-8">
                     <div className="flex flex-col md:flex-row justify-between items-start gap-4 md:gap-0">
                         <div>
                             <div className="relative" style={{ width: "clamp(160px, 25vw, 280px)", height: "clamp(50px, 8vw, 80px)" }}>
@@ -57,12 +63,15 @@ export default function KirtanFooter(): React.ReactElement {
                                 One heart. An AD Events initiative.
                             </p>
                         </div>
-                        <div className="text-left md:text-right">
-                            <p className="text-white text-base flex items-center gap-2"><Phone size={16} /> (02) 9059 8258</p>
-                            <p className="text-white/80 text-base mt-1 flex items-center gap-2"><Globe size={16} /> kirtan.adxps.com.au</p>
-                        </div>
                     </div>
-                    <p className="text-white/40 text-xs text-center w-full mx-auto px-4 py-2">
+                </div>
+                <div className="text-left md:text-right w-full flex flex-col justify-between items-start pt-6 sm:pt-0 md:items-end">
+                    <p className="text-white text-base flex items-center gap-2"><Phone size={16} /> (02) 9059 8258</p>
+                    <p className="text-white/80 text-base mt-1 flex items-center gap-2"><Globe size={16} /> kirtan.adxps.com.au</p>
+                </div>
+
+                <div className="text-left md:text-right w-full flex flex-col justify-between items-start md:items-end">
+                    <p className="text-white/40 text-xs text-center w-full mx-auto px-4 py-2 mt-8">
                         &copy; 2026 AD Events, a division of AD Express Services Pty Ltd. Bring your family. Bring your friends. Bring your heart.
                     </p>
                 </div>

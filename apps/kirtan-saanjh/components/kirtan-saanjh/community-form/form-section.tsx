@@ -28,8 +28,8 @@ import { FieldBox } from "@workspace/ui/components/field-box";
 import { formSchema, type FormValues, PARTNER_TYPES } from "./constants";
 import { useCreatePartnerMutation } from "@/store/api/kirtanSaanjhApi";
 
-const fieldBoxCls = "focus-within:border-amber-400 [&_legend]:text-white/60";
-const fieldInputCls = "border-0 bg-transparent shadow-none p-0 focus-visible:ring-0";
+const fieldBoxCls = "focus-within:border-[#F7941E] [&_legend]:text-white/60";
+const fieldInputCls = "border-0 bg-transparent shadow-none p-0 focus-visible:ring-0 text-white";
 
 export default function PartnerForm(): React.ReactElement {
     const [createPartner, { isLoading }] = useCreatePartnerMutation();
@@ -50,15 +50,22 @@ export default function PartnerForm(): React.ReactElement {
                 description: "We'll review your application and get back to you soon.",
             });
             form.reset();
-        } catch {
-            toast.error("Something went wrong", {
-                description: "Please try again or contact us directly.",
-            });
+        } catch (err: unknown) {
+            const status = (err as { status?: number })?.status;
+            if (status === 409) {
+                toast.error("Already submitted", {
+                    description: "This email has already been used for a partner application.",
+                });
+            } else {
+                toast.error("Something went wrong", {
+                    description: "Please try again or contact us directly.",
+                });
+            }
         }
     };
 
     return (
-        <div className="w-full max-w-2xl rounded-2xl p-5 md:p-8"
+        <div className="w-full max-w-3xl rounded-2xl p-5 md:p-8"
             style={{
                 background: "rgba(255,255,255,0.04)",
                 border: "1px solid rgba(255,255,255,0.1)",
@@ -213,7 +220,7 @@ export default function PartnerForm(): React.ReactElement {
                             <circle cx="15" cy="9.5" r="1" fill="#E8A020" />
                         </svg>
                         <div>
-                            <p className="text-amber-400 text-xs font-semibold leading-snug mb-0.5">
+                            <p className="text-[#F7941E] text-xs font-semibold leading-snug mb-0.5">
                                 A Share Of Every Event Is Dedicated To Supporting The Children Of HORAC Nepal.
                             </p>
                             <p className="text-white/60 text-xs">

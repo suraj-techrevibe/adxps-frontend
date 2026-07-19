@@ -9,6 +9,7 @@ import { Toaster } from "@workspace/ui/components/sonner";
 import { ThemeProvider } from "@workspace/ui/components/theme-provider";
 import { StoreProvider } from "@/components/provider/store-provider";
 import KirtanFooter from "@/components/kirtan-saanjh/footer";
+import KirtanHeader from "@/components/kirtan-saanjh/header";
 
 const fontSans = Open_Sans({
   subsets: ["latin"],
@@ -56,6 +57,7 @@ export default function RootLayout({
             disableTransitionOnChange
           >
             <div className="bg-[#0D1F3C] min-h-screen">
+              <KirtanHeader />
               {children}
               <KirtanFooter />
             </div>

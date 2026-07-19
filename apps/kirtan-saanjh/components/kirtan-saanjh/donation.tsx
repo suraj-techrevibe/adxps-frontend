@@ -32,7 +32,7 @@ function ContributeButton({ amount }: { amount: number }): React.ReactElement {
         <button
             onClick={handleClick}
             disabled={isLoading}
-            className="rounded-xl bg-[#1a1a4e] text-white font-semibold uppercase tracking-[0.18em] text-sm py-4 px-16 hover:opacity-90 transition-opacity cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2"
+            className="rounded-xl bg-[#1a1a4e] text-white font-semibold uppercase tracking-[0.18em] text-sm h-12 px-8 hover:bg-[#2a2a6e] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2"
         >
             {isLoading ? (
                 <Loader2Icon className="size-4 animate-spin" />
@@ -60,7 +60,7 @@ export default function KirtanDonationSection(): React.ReactElement {
 
     return (
         <div>
-            <section className="relative w-full overflow-hidden" style={{ minHeight: "560px" }}>
+            <section id="contribute" className="relative w-full overflow-hidden" style={{ minHeight: "560px" }}>
 
                 {/* BG image */}
                 <Image src="/kirtan-saanjh/donation.jpg" alt="Donation background" fill className="object-cover object-center" priority />
@@ -68,19 +68,12 @@ export default function KirtanDonationSection(): React.ReactElement {
                 {/* Dark overlay */}
                 <div className="absolute inset-0 bg-black/55 pointer-events-none" />
 
-                {/* Wavy top border */}
-                <svg className="absolute top-0 left-0 w-full pointer-events-none z-10" viewBox="0 0 1440 60" preserveAspectRatio="none" style={{ height: "60px" }}>
-                    <path d="M0 40 Q360 0 720 30 Q1080 60 1440 20 L1440 0 L0 0 Z" fill="#F3E2CE" opacity="0.9" />
-                </svg>
-
-                {/* Wavy bottom border */}
-                <svg className="absolute bottom-0 left-0 w-full pointer-events-none z-10" viewBox="0 0 1440 60" preserveAspectRatio="none" style={{ height: "60px" }}>
-                    <path d="M0 20 Q360 60 720 30 Q1080 0 1440 40 L1440 60 L0 60 Z" fill="#0D1F3C" opacity="0.9" />
-                </svg>
+                {/* Fade bridge — smooth transition from beige volunteer section */}
+                <div className="absolute top-0 left-0 right-0 h-24 z-10 pointer-events-none bg-gradient-to-b from-[#F5EDD8] to-transparent" />
 
                 {/* Content */}
-                <div className="relative z-20 flex flex-col items-center text-center px-6 py-20">
-                    <p className="text-xs font-bold tracking-[0.25em] uppercase text-amber-400 mb-4">
+                <div className="relative z-20 flex flex-col items-center text-center px-6 py-20 md:px-16">
+                    <p className="text-xs font-bold tracking-[0.25em] uppercase text-[#F7941E] mb-4">
                         Support the Movement
                     </p>
                     <h2 className="text-3xl md:text-5xl font-semibold text-white mb-5 leading-tight">
@@ -88,7 +81,7 @@ export default function KirtanDonationSection(): React.ReactElement {
                     </h2>
                     <p className="text-base md:text-xl text-white/85 leading-relaxed max-w-3xl mb-10">
                         Every contribution helps run the next Kirtan Saanjh — and{" "}
-                        <span className="text-amber-400 font-bold">10%</span> moves straight on to HORAC Nepal.
+                        <span className="text-[#F7941E] font-bold">10%</span> moves straight on to HORAC Nepal.
                     </p>
 
                     {/* Preset amounts — pill style */}
@@ -98,7 +91,7 @@ export default function KirtanDonationSection(): React.ReactElement {
                                 key={amt}
                                 onClick={() => { setSelected(amt); setCustom(String(amt)); }}
                                 className={`w-20 h-11 rounded-full font-semibold text-base transition-all ${selected === amt
-                                    ? "bg-amber-400 text-[#1a1a4e] shadow-[0_0_0_1px_rgba(251,191,36,0.6)]"
+                                    ? "bg-[#F7941E] text-[#1a1a4e] shadow-[0_0_0_1px_rgba(251,191,36,0.6)]"
                                     : "text-white/80 hover:text-white hover:bg-white/10"
                                     }`}
                             >
@@ -112,7 +105,7 @@ export default function KirtanDonationSection(): React.ReactElement {
                         <div className="flex items-end gap-4">
                             <div className="flex flex-col items-center">
                                 <div className="flex items-end gap-2">
-                                    <span className="text-amber-400 text-2xl font-semibold pb-1">$</span>
+                                    <span className="text-[#F7941E] text-2xl font-semibold pb-1">$</span>
                                     <input
                                         type="number"
                                         value={custom}
@@ -126,7 +119,7 @@ export default function KirtanDonationSection(): React.ReactElement {
                                 </div>
                                 <div className="h-px bg-white/25 mt-1 w-full" />
                             </div>
-                            <span className="text-amber-400/80 text-xs uppercase tracking-[0.15em] pb-1">
+                            <span className="text-[#F7941E]/80 text-xs uppercase tracking-[0.15em] pb-1">
                                 custom amount
                             </span>
                         </div>
@@ -136,15 +129,15 @@ export default function KirtanDonationSection(): React.ReactElement {
                     <div className="w-full max-w-md mb-8">
                         <div className="relative h-2.5 rounded-full bg-white/15 overflow-hidden">
                             <div
-                                className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-amber-500 to-amber-300 transition-all duration-300"
+                                className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-[#F7941E] to-[#fbbf24] transition-all duration-300"
                                 style={{ width: `${fillPercent}%` }}
                             />
                         </div>
                         <div className="flex items-center justify-between mt-2 text-xs font-semibold tracking-wide">
-                            <span className="text-amber-400">
+                            <span className="text-[#F7941E]">
                                 ${horacAmount.toFixed(2)} <span className="text-white/60 font-medium">→ HORAC Nepal</span>
                             </span>
-                            <span className="text-amber-400">10%</span>
+                            <span className="text-[#F7941E]">10%</span>
                         </div>
                     </div>
 
@@ -154,8 +147,8 @@ export default function KirtanDonationSection(): React.ReactElement {
                             <Image src="/kirtan-saanjh/horalogo.png" alt="HORAC Nepal" fill className="object-contain" />
                         </div>
                         <p className="text-white/70 text-base leading-relaxed">
-                            <span className="text-amber-400 font-bold">10%</span> of your contribution is directed to{" "}
-                            <span className="text-amber-400/90 font-semibold">HORAC Nepal&apos;s</span> children&apos;s home in Kathmandu.
+                            <span className="text-[#F7941E] font-bold">10%</span> of your contribution is directed to{" "}
+                            <span className="text-[#F7941E]/90 font-semibold">HORAC Nepal&apos;s</span> children&apos;s home in Kathmandu.
                             The rest supports venue, music, and running future gatherings.
                         </p>
                     </div>

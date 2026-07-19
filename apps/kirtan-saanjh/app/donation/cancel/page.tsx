@@ -30,7 +30,7 @@ export default function DonationCancelPage() {
               Back to Home
             </Button>
           </Link>
-          <Link prefetch={false} href="/#donate" className="w-full">
+          <Link prefetch={false} href="/#contribute" className="w-full">
             <Button variant="outline" className="w-full border-white/20 text-white hover:bg-white/10">
               Try Again
             </Button>

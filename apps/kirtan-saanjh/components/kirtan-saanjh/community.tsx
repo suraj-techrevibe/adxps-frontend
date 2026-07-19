@@ -23,21 +23,21 @@ const UPDATES: CommunityUpdate[] = [
         title: "Kirtan Saanjh is set for 24 July",
         body: "Doors open 6:30 PM at The Garden Function Centre, Merrylands. Volunteers are being placed across setup, hospitality, and music.",
         tag: "JULY 2026",
-        image: "/images/kirtan-mountain-1.jpg",
+        image: "/kirtan-saanjh/mountains.jpg",
     },
     {
         id: 2,
         title: "Volunteer briefing evening",
         body: "A short online catch-up for everyone who's registered to volunteer, to walk through the evening's flow and roles.",
         tag: "COMING UP",
-        image: "/images/kirtan-mountain-2.jpg",
+        image: "/kirtan-saanjh/mountains.jpg",
     },
     {
         id: 3,
         title: "Community group is growing",
         body: "New faces are joining the WhatsApp community each week. Come say hello and meet who you'll be sitting in circle with.",
         tag: "ONGOING",
-        image: "/images/kirtan-mountain-3.jpg",
+        image: "/kirtan-saanjh/mountains.jpg",
     },
 ];
 
@@ -45,7 +45,10 @@ const UPDATES: CommunityUpdate[] = [
 
 function UpdateCard({ update }: { update: CommunityUpdate }): React.ReactElement {
     return (
-        <div className="relative flex-1 min-w-0 rounded-2xl overflow-hidden" style={{ minHeight: "clamp(220px, 50vw, 300px)" }}>
+        <div className="relative overflow-hidden rounded-[42.5px] bg-black/20 pt-11 w-[85vw] md:w-[353.6px] h-[374px]"
+            style={{
+                boxShadow: "0 2.55px 17px 0 rgba(0,0,0,0.4)",
+            }}>
             {/* BG image */}
             <Image
                 src={update.image}
@@ -122,7 +125,7 @@ export default function KirtanCommunitySection(): React.ReactElement {
         <section className="w-full px-6 md:px-16 pt-12" style={{ backgroundColor: "#0D1F3C" }}>
 
             {/* Top ornaments + header */}
-            <div className="relative flex items-start justify-center w-full mb-8">
+            <div className="relative flex items-start w-full mb-8">
                 {/* Left corner ornament */}
                 <div className="hidden sm:block absolute left-0 top-1/2 -translate-y-1/2">
                     <ScrollOrnament />
@@ -133,7 +136,7 @@ export default function KirtanCommunitySection(): React.ReactElement {
                 </div>
 
                 {/* Header text */}
-                <div className="px-4 text-center">
+                <div className="px-4 sm:ml-14 sm:text-left text-center">
                     <p className="text-[0.65rem] font-bold tracking-[0.22em] uppercase text-white/50 mb-2">
                         From the Community
                     </p>
@@ -147,13 +150,12 @@ export default function KirtanCommunitySection(): React.ReactElement {
             </div>
 
             {/* Cards row */}
-            <div className="flex flex-row gap-5 mb-8 overflow-x-auto snap-x snap-mandatory md:overflow-visible md:snap-none scroll-smooth" style={{ minHeight: "300px" }}>
+            <div className="flex flex-row md:justify-between gap-4 md:gap-5 mb-8 overflow-x-auto snap-x snap-mandatory scroll-smooth sm:ml-14 sm:pr-14" style={{ minHeight: "300px" }}>
                 {UPDATES.map((u, i) => (
                     <div
                         key={u.id}
                         ref={(el) => { cardRefs.current[i] = el; }}
-                        className="snap-start flex-shrink-0 w-[80vw] md:flex-1 md:w-auto md:flex-shrink"
-                        style={{ minHeight: "clamp(220px, 50vw, 300px)" }}
+                        className="snap-start flex-shrink-0"
                     >
                         <UpdateCard update={u} />
                     </div>

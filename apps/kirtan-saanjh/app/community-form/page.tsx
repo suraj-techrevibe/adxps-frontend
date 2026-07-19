@@ -11,7 +11,7 @@ export default function KirtanProgramPartnerSection(): React.ReactElement {
         <>
             <KirtanPartnerHero />
             <section
-                className="w-full px-4 md:px-10 py-12 flex flex-col items-center"
+                className="w-full px-6 md:px-12 py-12 flex flex-col items-center"
                 style={{ background: "linear-gradient(180deg, #0B1628 0%, #0D1F3C 100%)" }}
             >
                 <FormHeader />

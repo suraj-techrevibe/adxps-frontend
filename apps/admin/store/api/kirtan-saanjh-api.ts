@@ -145,6 +145,14 @@ const kirtanSaanjhApi = apiSlice.injectEndpoints({
         { type: "KirtanSaanjhDonations", id: "PARTIAL-LIST" },
       ],
     }),
+
+    deleteKirtanSaanjhDonation: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/kirtan-saanjh/donations/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: [{ type: "KirtanSaanjhDonations", id: "PARTIAL-LIST" }],
+    }),
   }),
 });
 
@@ -165,4 +173,5 @@ export const {
   useLazyGetKirtanSaanjhDonationsQuery,
   useGetKirtanSaanjhDonationByIdQuery,
   useLazyGetKirtanSaanjhDonationByIdQuery,
+  useDeleteKirtanSaanjhDonationMutation,
 } = kirtanSaanjhApi;

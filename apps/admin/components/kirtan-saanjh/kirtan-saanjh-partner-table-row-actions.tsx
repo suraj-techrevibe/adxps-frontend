@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
 import { EllipsisIcon, Trash2Icon } from "lucide-react";
 import { Row } from "@tanstack/react-table";
@@ -11,6 +12,16 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@workspace/ui/components/dropdown-menu";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@workspace/ui/components/alert-dialog";
 import { Button } from "@workspace/ui/components/button";
 import { toast } from "@workspace/ui/components/sonner";
 
@@ -24,7 +35,8 @@ interface KirtanSaanjhPartnerRowActionsProps {
 export function KirtanSaanjhPartnerTableRowActions({
   row,
 }: KirtanSaanjhPartnerRowActionsProps) {
-  const [deletePartner] = useDeleteKirtanSaanjhPartnerMutation();
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [deletePartner, { isLoading: deleting }] = useDeleteKirtanSaanjhPartnerMutation();
 
   async function handleDelete() {
     try {
@@ -36,6 +48,7 @@ export function KirtanSaanjhPartnerTableRowActions({
   }
 
   return (
+    <>
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button
@@ -54,11 +67,33 @@ export function KirtanSaanjhPartnerTableRowActions({
           <DropdownMenuItem>View Details</DropdownMenuItem>
         </Link>
         <DropdownMenuSeparator />
-        <DropdownMenuItem onClick={handleDelete} className="text-destructive">
+        <DropdownMenuItem
+          className="text-destructive focus:text-destructive"
+          disabled={deleting}
+          onSelect={(e) => { e.preventDefault(); setDeleteDialogOpen(true); }}
+        >
           <Trash2Icon className="size-4 mr-2" />
           Delete
         </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+
+    <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Delete Partner</AlertDialogTitle>
+          <AlertDialogDescription>
+            Delete this partner? This will soft-delete them from the system.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction onClick={handleDelete} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+            Delete
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+    </>
   );
 }

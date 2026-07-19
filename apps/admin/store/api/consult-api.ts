@@ -148,6 +148,22 @@ const consultApi = apiSlice.injectEndpoints({ overrideExisting: true,
         { type: "ConsultInstructorBookings", id: "PARTIAL-LIST" },
       ],
     }),
+
+    deleteConsultAppointmentBooking: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/consult/appointment-bookings/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: [{ type: "ConsultAppointmentBookings", id: "PARTIAL-LIST" }],
+    }),
+
+    deleteConsultInstructorBooking: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/consult/instructor-bookings/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: [{ type: "ConsultInstructorBookings", id: "PARTIAL-LIST" }],
+    }),
   }),
 });
 
@@ -164,4 +180,6 @@ export const {
   useLazyGetConsultInstructorBookingByIdQuery,
   useUpdateConsultInstructorBookingWorkflowMutation,
   useUpdateConsultInstructorBookingPaymentMutation,
+  useDeleteConsultAppointmentBookingMutation,
+  useDeleteConsultInstructorBookingMutation,
 } = consultApi;

@@ -217,6 +217,30 @@ const travelApi = apiSlice.injectEndpoints({ overrideExisting: true,
         { type: "TravelPackageBookings", id: "PARTIAL-LIST" },
       ],
     }),
+
+    deleteTravelFlightDeal: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/travel/flight-deals/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: [{ type: "TravelFlightDeals", id: "PARTIAL-LIST" }],
+    }),
+
+    deleteTravelFlightBooking: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/travel/flight-bookings/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: [{ type: "TravelFlightBookings", id: "PARTIAL-LIST" }],
+    }),
+
+    deleteTravelPackageBooking: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/travel/package-bookings/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: [{ type: "TravelPackageBookings", id: "PARTIAL-LIST" }],
+    }),
   }),
 });
 
@@ -240,4 +264,7 @@ export const {
   useLazyGetTravelPackageBookingByIdQuery,
   useUpdateTravelPackageBookingWorkflowMutation,
   useUpdateTravelPackageBookingPaymentMutation,
+  useDeleteTravelFlightDealMutation,
+  useDeleteTravelFlightBookingMutation,
+  useDeleteTravelPackageBookingMutation,
 } = travelApi;

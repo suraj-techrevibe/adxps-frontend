@@ -2,21 +2,33 @@
 
 import Link from "next/link";
 import React from "react";
-import { EllipsisIcon, UsersIcon, MailPlusIcon } from "lucide-react";
+import { EllipsisIcon, Trash2Icon, UsersIcon, MailPlusIcon } from "lucide-react";
 import { Row } from "@tanstack/react-table";
 
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@workspace/ui/components/dropdown-menu";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@workspace/ui/components/alert-dialog";
 import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
 
 import {
   useApproveEventMutation,
   useRejectEventMutation,
+  useDeleteEventMutation,
 } from "@/store/api/event-api";
 import { EventInfo, EventStatusEnum } from "@workspace/types/event";
 import { useAppSelector } from "@/hooks/use-app-selector";
@@ -29,9 +41,20 @@ interface EventTableRowActionsProps {
 
 export function EventTableRowActions({ row }: EventTableRowActionsProps) {
   const [isInviteDialogOpen, setIsInviteDialogOpen] = React.useState(false);
+  const [deleteDialogOpen, setDeleteDialogOpen] = React.useState(false);
   const [approveEvent] = useApproveEventMutation();
   const [rejectEvent] = useRejectEventMutation();
+  const [deleteEvent, { isLoading: deleting }] = useDeleteEventMutation();
   const profile = useAppSelector((state) => state.profile.info);
+
+  async function handleDelete() {
+    try {
+      await deleteEvent(row.original.id).unwrap();
+      toast.success("Event deleted");
+    } catch {
+      toast.error("Failed to delete event");
+    }
+  }
 
   return (
     <>
@@ -101,8 +124,34 @@ export function EventTableRowActions({ row }: EventTableRowActionsProps) {
             </DropdownMenuItem>
           </>
         )}
+        <DropdownMenuSeparator />
+        <DropdownMenuItem
+          className="text-destructive focus:text-destructive"
+          disabled={deleting}
+          onSelect={(e) => { e.preventDefault(); setDeleteDialogOpen(true); }}
+        >
+          <Trash2Icon className="mr-2 h-4 w-4" />
+          Delete
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+
+    <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Delete Event</AlertDialogTitle>
+          <AlertDialogDescription>
+            Delete this event? This will soft-delete it from the system.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction onClick={handleDelete} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+            Delete
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
 
     <EventGuestInviteDialog
       eventInfo={row.original}

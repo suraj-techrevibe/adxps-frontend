@@ -349,6 +349,29 @@ const eventApi = apiSlice.injectEndpoints({ overrideExisting: true,
       invalidatesTags: [{ type: "OrganizerRequests" as any, id: "LIST" }],
     }),
 
+    deleteEvent: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/events/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: [{ type: "Events", id: "PARTIAL-LIST" }],
+    }),
+
+    deleteEventBooking: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/events/bookings/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: [{ type: "EventBookings", id: "PARTIAL-LIST" }],
+    }),
+
+    deleteOrganizerRequest: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/organizer-requests/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: [{ type: "OrganizerRequests", id: "PARTIAL-LIST" }],
+    }),
   }),
 });
 
@@ -387,4 +410,7 @@ export const {
   useGetOrganizerRequestByIdQuery,
   useApproveOrganizerRequestMutation,
   useRejectOrganizerRequestMutation,
+  useDeleteEventMutation,
+  useDeleteEventBookingMutation,
+  useDeleteOrganizerRequestMutation,
 } = eventApi;

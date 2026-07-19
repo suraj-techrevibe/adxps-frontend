@@ -1,18 +1,32 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { EllipsisIcon } from "lucide-react";
+import { EllipsisIcon, Trash2Icon } from "lucide-react";
 import { Row } from "@tanstack/react-table";
 
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@workspace/ui/components/dropdown-menu";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@workspace/ui/components/alert-dialog";
+import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
 
 import { LoanInquiry } from "@workspace/types/taxation";
+import { useDeleteLoanInquiryMutation } from "@/store/api/taxation-api";
 
 interface LoanInquiryRowActionsProps {
   row: Row<LoanInquiry>;
@@ -21,7 +35,20 @@ interface LoanInquiryRowActionsProps {
 export function LoanInquiryTableRowActions({
   row,
 }: LoanInquiryRowActionsProps) {
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [deleteInquiry, { isLoading: deleting }] = useDeleteLoanInquiryMutation();
+
+  async function handleDelete() {
+    try {
+      await deleteInquiry(row.original.id).unwrap();
+      toast.success("Loan inquiry deleted");
+    } catch {
+      toast.error("Failed to delete loan inquiry");
+    }
+  }
+
   return (
+    <>
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button
@@ -36,7 +63,34 @@ export function LoanInquiryTableRowActions({
         <Link href={`/loan-inquiries/${row.original.id}`} prefetch={false}>
           <DropdownMenuItem>View</DropdownMenuItem>
         </Link>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem
+          className="text-destructive focus:text-destructive"
+          disabled={deleting}
+          onSelect={(e) => { e.preventDefault(); setDeleteDialogOpen(true); }}
+        >
+          <Trash2Icon className="mr-2 h-4 w-4" />
+          Delete
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+
+    <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Delete Loan Inquiry</AlertDialogTitle>
+          <AlertDialogDescription>
+            Delete this loan inquiry? This will soft-delete it from the system.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction onClick={handleDelete} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+            Delete
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+    </>
   );
 }

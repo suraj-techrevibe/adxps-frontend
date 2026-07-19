@@ -65,6 +65,14 @@ const careerApi = apiSlice.injectEndpoints({ overrideExisting: true,
         { type: "Careers", id: "PARTIAL-LIST" },
       ],
     }),
+
+    deleteCareer: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/careers/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: [{ type: "Careers", id: "PARTIAL-LIST" }],
+    }),
   }),
 });
 
@@ -76,4 +84,5 @@ export const {
   useCreateCareerMutation,
   useUpdateCareerMutation,
   useChangeCareerStatusMutation,
+  useDeleteCareerMutation,
 } = careerApi;

@@ -71,6 +71,14 @@ const testimonialApi = apiSlice.injectEndpoints({ overrideExisting: true,
         { type: "Testimonials", id: "PARTIAL-LIST" },
       ],
     }),
+
+    deleteTestimonial: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/testimonials/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: [{ type: "Testimonials", id: "PARTIAL-LIST" }],
+    }),
   }),
 });
 
@@ -82,4 +90,5 @@ export const {
   useCreateTestimonialMutation,
   useUpdateTestimonialMutation,
   useChangeTestimonialStatusMutation,
+  useDeleteTestimonialMutation,
 } = testimonialApi;

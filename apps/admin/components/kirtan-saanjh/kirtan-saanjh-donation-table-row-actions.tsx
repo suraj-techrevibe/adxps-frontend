@@ -1,18 +1,32 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { EllipsisIcon } from "lucide-react";
+import { EllipsisIcon, Trash2Icon } from "lucide-react";
 import { Row } from "@tanstack/react-table";
 
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@workspace/ui/components/dropdown-menu";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@workspace/ui/components/alert-dialog";
+import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
 
 import { KirtanSaanjhDonation } from "@workspace/types/kirtan-saanjh";
+import { useDeleteKirtanSaanjhDonationMutation } from "@/store/api/kirtan-saanjh-api";
 
 interface KirtanSaanjhDonationRowActionsProps {
   row: Row<KirtanSaanjhDonation>;
@@ -21,7 +35,20 @@ interface KirtanSaanjhDonationRowActionsProps {
 export function KirtanSaanjhDonationTableRowActions({
   row,
 }: KirtanSaanjhDonationRowActionsProps) {
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [deleteDonation, { isLoading: deleting }] = useDeleteKirtanSaanjhDonationMutation();
+
+  async function handleDelete() {
+    try {
+      await deleteDonation(row.original.id).unwrap();
+      toast.success("Donation deleted");
+    } catch {
+      toast.error("Failed to delete donation");
+    }
+  }
+
   return (
+    <>
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button
@@ -39,7 +66,34 @@ export function KirtanSaanjhDonationTableRowActions({
         >
           <DropdownMenuItem>View Details</DropdownMenuItem>
         </Link>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem
+          className="text-destructive focus:text-destructive"
+          disabled={deleting}
+          onSelect={(e) => { e.preventDefault(); setDeleteDialogOpen(true); }}
+        >
+          <Trash2Icon className="mr-2 h-4 w-4" />
+          Delete
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+
+    <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Delete Donation</AlertDialogTitle>
+          <AlertDialogDescription>
+            Delete this donation? This will soft-delete it from the system.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction onClick={handleDelete} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+            Delete
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+    </>
   );
 }

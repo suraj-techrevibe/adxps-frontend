@@ -41,6 +41,14 @@ const voucherApi = apiSlice.injectEndpoints({ overrideExisting: true,
         { type: "Vouchers", id: "PARTIAL-LIST" },
       ],
     }),
+
+    deleteVoucher: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/vouchers/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: [{ type: "Vouchers", id: "PARTIAL-LIST" }],
+    }),
   }),
 });
 
@@ -48,4 +56,5 @@ export const {
   useGetVouchersQuery,
   useLazyGetVouchersQuery,
   useChangeVoucherStatusByIdMutation,
+  useDeleteVoucherMutation,
 } = voucherApi;

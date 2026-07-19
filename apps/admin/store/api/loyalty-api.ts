@@ -24,10 +24,19 @@ const loyaltyApi = apiSlice.injectEndpoints({ overrideExisting: true,
             ]
           : [{ type: "LoyaltyTransactions", id: "PARTIAL-LIST" }],
     }),
+
+    deleteLoyaltyTransaction: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/loyalty/transactions/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: [{ type: "LoyaltyTransactions", id: "PARTIAL-LIST" }],
+    }),
   }),
 });
 
 export const {
   useGetLoyaltyTransactionsQuery,
   useLazyGetLoyaltyTransactionsQuery,
+  useDeleteLoyaltyTransactionMutation,
 } = loyaltyApi;

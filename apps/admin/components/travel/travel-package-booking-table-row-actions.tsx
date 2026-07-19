@@ -1,18 +1,32 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
-import { EllipsisIcon } from "lucide-react";
+import { EllipsisIcon, Trash2Icon } from "lucide-react";
 import { Row } from "@tanstack/react-table";
 
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@workspace/ui/components/dropdown-menu";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@workspace/ui/components/alert-dialog";
+import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
 
 import { TravelPackageBooking } from "@workspace/types/travel";
+import { useDeleteTravelPackageBookingMutation } from "@/store/api/travel-api";
 
 interface TravelPackageBookingRowActionsProps {
   row: Row<TravelPackageBooking>;
@@ -21,7 +35,20 @@ interface TravelPackageBookingRowActionsProps {
 export function TravelPackageBookingTableRowActions({
   row,
 }: TravelPackageBookingRowActionsProps) {
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [deleteBooking, { isLoading: deleting }] = useDeleteTravelPackageBookingMutation();
+
+  async function handleDelete() {
+    try {
+      await deleteBooking(row.original.id).unwrap();
+      toast.success("Package booking deleted");
+    } catch {
+      toast.error("Failed to delete package booking");
+    }
+  }
+
   return (
+    <>
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button
@@ -39,7 +66,34 @@ export function TravelPackageBookingTableRowActions({
         >
           <DropdownMenuItem>View</DropdownMenuItem>
         </Link>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem
+          className="text-destructive focus:text-destructive"
+          disabled={deleting}
+          onSelect={(e) => { e.preventDefault(); setDeleteDialogOpen(true); }}
+        >
+          <Trash2Icon className="mr-2 h-4 w-4" />
+          Delete
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+
+    <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Delete Package Booking</AlertDialogTitle>
+          <AlertDialogDescription>
+            Delete this package booking? This will soft-delete it from the system.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction onClick={handleDelete} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+            Delete
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+    </>
   );
 }

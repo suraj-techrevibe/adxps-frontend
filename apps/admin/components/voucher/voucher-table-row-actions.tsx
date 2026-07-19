@@ -1,23 +1,39 @@
 "use client";
 
+import { useState } from "react";
 import { Row } from "@tanstack/react-table";
-import { EllipsisIcon } from "lucide-react";
+import { EllipsisIcon, Trash2Icon } from "lucide-react";
 
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
   DropdownMenuGroup,
+  DropdownMenuItem,
   DropdownMenuLabel,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@workspace/ui/components/dropdown-menu";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@workspace/ui/components/alert-dialog";
 import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
 
 import { useAppSelector } from "@/hooks/use-app-selector";
 import { ModifiedVoucher } from "@workspace/types/voucher";
 import { voucherStatuses } from "@/constants/voucher/voucher-statuses";
-import { useChangeVoucherStatusByIdMutation } from "@/store/api/voucher-api";
+import {
+  useChangeVoucherStatusByIdMutation,
+  useDeleteVoucherMutation,
+} from "@/store/api/voucher-api";
 
 interface VoucherTableRowActionsProps {
   row: Row<ModifiedVoucher>;
@@ -25,8 +41,19 @@ interface VoucherTableRowActionsProps {
 
 export function VoucherTableRowActions({ row }: VoucherTableRowActionsProps) {
   const profile = useAppSelector((state) => state.profile.info);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
 
   const [changeVoucherStatus] = useChangeVoucherStatusByIdMutation();
+  const [deleteVoucher, { isLoading: deleting }] = useDeleteVoucherMutation();
+
+  async function handleDelete() {
+    try {
+      await deleteVoucher(row.original.id).unwrap();
+      toast.success("Voucher deleted");
+    } catch {
+      toast.error("Failed to delete voucher");
+    }
+  }
 
   async function handleChangeVoucherStatus(status: string) {
     try {
@@ -44,6 +71,7 @@ export function VoucherTableRowActions({ row }: VoucherTableRowActionsProps) {
   }
 
   return (
+    <>
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button
@@ -72,7 +100,34 @@ export function VoucherTableRowActions({ row }: VoucherTableRowActionsProps) {
             );
           })}
         </DropdownMenuGroup>
+        <DropdownMenuSeparator />
+        <DropdownMenuItem
+          className="text-destructive focus:text-destructive"
+          disabled={deleting}
+          onSelect={(e) => { e.preventDefault(); setDeleteDialogOpen(true); }}
+        >
+          <Trash2Icon className="mr-2 h-4 w-4" />
+          Delete
+        </DropdownMenuItem>
       </DropdownMenuContent>
     </DropdownMenu>
+
+    <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+      <AlertDialogContent>
+        <AlertDialogHeader>
+          <AlertDialogTitle>Delete Voucher</AlertDialogTitle>
+          <AlertDialogDescription>
+            Delete this voucher? This will soft-delete it from the system.
+          </AlertDialogDescription>
+        </AlertDialogHeader>
+        <AlertDialogFooter>
+          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogAction onClick={handleDelete} className="bg-destructive text-destructive-foreground hover:bg-destructive/90">
+            Delete
+          </AlertDialogAction>
+        </AlertDialogFooter>
+      </AlertDialogContent>
+    </AlertDialog>
+    </>
   );
 }

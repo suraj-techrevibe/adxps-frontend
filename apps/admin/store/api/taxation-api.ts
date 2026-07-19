@@ -182,6 +182,30 @@ const taxationApi = apiSlice.injectEndpoints({ overrideExisting: true,
         { type: "LoanInquiries", id: "PARTIAL-LIST" },
       ],
     }),
+
+    deleteTaxFiling: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/taxation/filings/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: [{ type: "TaxFilings", id: "PARTIAL-LIST" }],
+    }),
+
+    deleteTaxExpertBooking: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/taxation/expert-bookings/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: [{ type: "TaxExpertBookings", id: "PARTIAL-LIST" }],
+    }),
+
+    deleteLoanInquiry: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/taxation/loan-inquiries/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: [{ type: "LoanInquiries", id: "PARTIAL-LIST" }],
+    }),
   }),
 });
 
@@ -203,4 +227,7 @@ export const {
   useGetLoanInquiryByIdQuery,
   useLazyGetLoanInquiryByIdQuery,
   useUpdateLoanInquiryWorkflowMutation,
+  useDeleteTaxFilingMutation,
+  useDeleteTaxExpertBookingMutation,
+  useDeleteLoanInquiryMutation,
 } = taxationApi;

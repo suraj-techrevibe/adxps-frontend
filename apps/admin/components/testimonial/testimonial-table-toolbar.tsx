@@ -12,13 +12,13 @@ import { testimonialColumnHeaderMaps } from "@/constants/testimonial/testimonial
 
 interface TestimonialTableToolbarProps<TData> {
   table: Table<TData>;
-  fiscalYearFilter?: string;
-  onFiscalYearFilterChange?: (value: string) => void;
+  fiscalYearFilter?: string[];
+  onFiscalYearFilterChange?: (value: string[]) => void;
 }
 
 export function TestimonialTableToolbar<TData>({
   table,
-  fiscalYearFilter = "",
+  fiscalYearFilter = [],
   onFiscalYearFilterChange,
 }: TestimonialTableToolbarProps<TData>) {
   return (

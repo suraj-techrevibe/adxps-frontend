@@ -39,9 +39,9 @@ export function UserTable() {
 
   const [searchQuery, setSearchQuery] = React.useState<string>("");
   const debouncedSearchQuery = useDebounce(searchQuery, 300);
-  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>(getDefaultFiscalYear());
+  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string[]>([getDefaultFiscalYear()]);
 
-  const handleFiscalYearFilterChange = React.useCallback((value: string) => {
+  const handleFiscalYearFilterChange = React.useCallback((value: string[]) => {
     setFiscalYearFilter(value);
     setPagination((prev) => ({ ...prev, pageIndex: 0 }));
   }, []);
@@ -67,7 +67,7 @@ export function UserTable() {
       debouncedSearchQuery ? `search=${encodeURIComponent(debouncedSearchQuery)}` : "",
       filterParams ? `${filterParams}` : "",
       sortingParams ? `sortBy=${sortingParams}` : "",
-      fiscalYearFilter ? `fiscalYear=${encodeURIComponent(fiscalYearFilter)}` : "",
+      fiscalYearFilter.length > 0 ? fiscalYearFilter.map(fy => `fiscalYear=${encodeURIComponent(fy)}`).join("&") : "",
     ]
       .filter(Boolean)
       .join("&");

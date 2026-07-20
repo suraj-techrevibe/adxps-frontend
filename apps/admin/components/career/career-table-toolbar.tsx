@@ -12,13 +12,13 @@ import { careerColumnHeaderrMaps } from "@/constants/career/career-column-header
 
 interface CareerTableToolbarProps<TData> {
   table: Table<TData>;
-  fiscalYearFilter?: string;
-  onFiscalYearFilterChange?: (value: string) => void;
+  fiscalYearFilter?: string[];
+  onFiscalYearFilterChange?: (value: string[]) => void;
 }
 
 export function CareerTableToolbar<TData>({
   table,
-  fiscalYearFilter = "",
+  fiscalYearFilter = [],
   onFiscalYearFilterChange,
 }: CareerTableToolbarProps<TData>) {
   return (

@@ -10,13 +10,13 @@ import { consultInstructorBookingColumnHeaderMaps } from "@/constants/consult/co
 
 interface ConsultInstructorBookingTableToolbarProps<TData> {
   table: Table<TData>;
-  fiscalYearFilter?: string;
-  onFiscalYearFilterChange?: (value: string) => void;
+  fiscalYearFilter?: string[];
+  onFiscalYearFilterChange?: (value: string[]) => void;
 }
 
 export function ConsultInstructorBookingTableToolbar<TData>({
   table,
-  fiscalYearFilter = "",
+  fiscalYearFilter = [],
   onFiscalYearFilterChange,
 }: ConsultInstructorBookingTableToolbarProps<TData>) {
   return (

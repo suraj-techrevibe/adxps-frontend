@@ -10,13 +10,13 @@ import { taxFilingColumnHeaderMaps } from "@/constants/taxation/tax-filing-colum
 
 interface TaxFilingTableToolbarProps<TData> {
   table: Table<TData>;
-  fiscalYearFilter?: string;
-  onFiscalYearFilterChange?: (value: string) => void;
+  fiscalYearFilter?: string[];
+  onFiscalYearFilterChange?: (value: string[]) => void;
 }
 
 export function TaxFilingTableToolbar<TData>({
   table,
-  fiscalYearFilter = "",
+  fiscalYearFilter = [],
   onFiscalYearFilterChange,
 }: TaxFilingTableToolbarProps<TData>) {
   return (

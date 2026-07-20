@@ -13,15 +13,15 @@ interface RoleTableToolbarProps<TData> {
   table: Table<TData>;
   searchQuery?: string;
   onSearchChange?: (query: string) => void;
-  fiscalYearFilter?: string;
-  onFiscalYearFilterChange?: (value: string) => void;
+  fiscalYearFilter?: string[];
+  onFiscalYearFilterChange?: (value: string[]) => void;
 }
 
 export function RoleTableToolbar<TData>({
   table,
   searchQuery = "",
   onSearchChange,
-  fiscalYearFilter = "",
+  fiscalYearFilter = [],
   onFiscalYearFilterChange,
 }: RoleTableToolbarProps<TData>) {
   const columnHeaderMaps = new Map([

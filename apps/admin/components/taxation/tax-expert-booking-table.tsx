@@ -41,9 +41,9 @@ export function TaxExpertBookingTable() {
   const [paymentStatusFilter, setPaymentStatusFilter] = React.useState<
     string[]
   >([]);
-  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>(getDefaultFiscalYear());
+  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string[]>([getDefaultFiscalYear()]);
 
-  const handleFiscalYearFilterChange = React.useCallback((value: string) => {
+  const handleFiscalYearFilterChange = React.useCallback((value: string[]) => {
     setFiscalYearFilter(value);
     setPagination((prev) => ({ ...prev, pageIndex: 0 }));
   }, []);
@@ -85,7 +85,7 @@ export function TaxExpertBookingTable() {
       workflowStatusParams,
       paymentStatusParams,
       sortingParams ? `sortBy=${sortingParams}` : "",
-      fiscalYearFilter ? `fiscalYear=${encodeURIComponent(fiscalYearFilter)}` : "",
+      fiscalYearFilter.length > 0 ? fiscalYearFilter.map(fy => `fiscalYear=${encodeURIComponent(fy)}`).join("&") : "",
     ]
       .filter(Boolean)
       .join("&");

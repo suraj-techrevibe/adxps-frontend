@@ -10,13 +10,13 @@ import { loyaltyTransactionColumnHeaderMaps } from "@/constants/loyalty/loyalty-
 
 interface LoyaltyTransactionTableToolbarProps<TData> {
   table: Table<TData>;
-  fiscalYearFilter?: string;
-  onFiscalYearFilterChange?: (value: string) => void;
+  fiscalYearFilter?: string[];
+  onFiscalYearFilterChange?: (value: string[]) => void;
 }
 
 export function LoyaltyTransactionTableToolbar<TData>({
   table,
-  fiscalYearFilter = "",
+  fiscalYearFilter = [],
   onFiscalYearFilterChange,
 }: LoyaltyTransactionTableToolbarProps<TData>) {
   return (

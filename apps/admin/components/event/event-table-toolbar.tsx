@@ -12,13 +12,13 @@ import { eventColumnHeaderMaps } from "@/constants/event/event-column-headers";
 
 interface EventTableToolbarProps<TData> {
   table: Table<TData>;
-  fiscalYearFilter?: string;
-  onFiscalYearFilterChange?: (value: string) => void;
+  fiscalYearFilter?: string[];
+  onFiscalYearFilterChange?: (value: string[]) => void;
 }
 
 export function EventTableToolbar<TData>({
   table,
-  fiscalYearFilter = "",
+  fiscalYearFilter = [],
   onFiscalYearFilterChange,
 }: EventTableToolbarProps<TData>) {
   return (

@@ -15,15 +15,15 @@ interface UserTableToolbarProps<TData> {
   table: Table<TData>;
   searchQuery?: string;
   onSearchChange?: (query: string) => void;
-  fiscalYearFilter?: string;
-  onFiscalYearFilterChange?: (value: string) => void;
+  fiscalYearFilter?: string[];
+  onFiscalYearFilterChange?: (value: string[]) => void;
 }
 
 export function UserTableToolbar<TData>({
   table,
   searchQuery = "",
   onSearchChange,
-  fiscalYearFilter = "",
+  fiscalYearFilter = [],
   onFiscalYearFilterChange,
 }: UserTableToolbarProps<TData>) {
   return (

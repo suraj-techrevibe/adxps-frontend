@@ -47,7 +47,7 @@ export function EventBookingTable() {
     [],
   );
   const [globalFilter, setGlobalFilter] = React.useState<string>("");
-  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string>(getDefaultFiscalYear());
+  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string[]>([getDefaultFiscalYear()]);
 
   const queryString = React.useMemo(() => {
     const filterParams = columnFilters
@@ -72,7 +72,7 @@ export function EventBookingTable() {
       filterParams ? `${filterParams}` : "",
       sortingParams ? `sortBy=${sortingParams}` : "",
       globalFilter.length ? `keywords=${globalFilter}` : "",
-      fiscalYearFilter ? `fiscalYear=${encodeURIComponent(fiscalYearFilter)}` : "",
+      fiscalYearFilter.length > 0 ? fiscalYearFilter.map(fy => `fiscalYear=${encodeURIComponent(fy)}`).join("&") : "",
     ]
       .filter(Boolean)
       .join("&");
@@ -85,7 +85,7 @@ export function EventBookingTable() {
     setPagination((prev) => ({ ...prev, pageIndex: 0 }));
   }, []);
 
-  const handleFiscalYearFilterChange = React.useCallback((value: string) => {
+  const handleFiscalYearFilterChange = React.useCallback((value: string[]) => {
     setFiscalYearFilter(value);
     setPagination((prev) => ({ ...prev, pageIndex: 0 }));
   }, []);
@@ -130,8 +130,8 @@ export function EventBookingTable() {
           exportQueryParts.push(`keywords=${encodeURIComponent(globalFilter)}`);
         }
 
-        if (fiscalYearFilter) {
-          exportQueryParts.push(`fiscalYear=${encodeURIComponent(fiscalYearFilter)}`);
+        if (fiscalYearFilter.length > 0) {
+          fiscalYearFilter.forEach(fy => exportQueryParts.push(`fiscalYear=${encodeURIComponent(fy)}`));
         }
 
         const exportQueryString = exportQueryParts.join("&");

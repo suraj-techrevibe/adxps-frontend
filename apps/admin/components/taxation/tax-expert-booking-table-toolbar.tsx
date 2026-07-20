@@ -20,8 +20,8 @@ interface TaxExpertBookingTableToolbarProps<TData> {
   onWorkflowStatusFilterChange: (value: string[]) => void;
   paymentStatusFilter: string[];
   onPaymentStatusFilterChange: (value: string[]) => void;
-  fiscalYearFilter?: string;
-  onFiscalYearFilterChange?: (value: string) => void;
+  fiscalYearFilter?: string[];
+  onFiscalYearFilterChange?: (value: string[]) => void;
 }
 
 export function TaxExpertBookingTableToolbar<TData>({
@@ -32,7 +32,7 @@ export function TaxExpertBookingTableToolbar<TData>({
   onWorkflowStatusFilterChange,
   paymentStatusFilter,
   onPaymentStatusFilterChange,
-  fiscalYearFilter = "",
+  fiscalYearFilter = [],
   onFiscalYearFilterChange,
 }: TaxExpertBookingTableToolbarProps<TData>) {
   return (

@@ -11,13 +11,13 @@ import { kirtanSaanjhColumnHeaderMaps } from "@/constants/kirtan-saanjh/kirtan-s
 
 interface KirtanSaanjhDonationTableToolbarProps<TData> {
   table: Table<TData>;
-  fiscalYearFilter?: string;
-  onFiscalYearFilterChange?: (value: string) => void;
+  fiscalYearFilter?: string[];
+  onFiscalYearFilterChange?: (value: string[]) => void;
 }
 
 export function KirtanSaanjhDonationTableToolbar<TData>({
   table,
-  fiscalYearFilter = "",
+  fiscalYearFilter = [],
   onFiscalYearFilterChange,
 }: KirtanSaanjhDonationTableToolbarProps<TData>) {
   return (

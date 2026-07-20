@@ -15,8 +15,8 @@ interface EventBookingTableToolbarProps<TData> {
   table: Table<TData>;
   children: React.ReactNode;
   onExport?: (eventId?: string | number) => void;
-  fiscalYearFilter: string;
-  onFiscalYearFilterChange: (value: string) => void;
+  fiscalYearFilter: string[];
+  onFiscalYearFilterChange: (value: string[]) => void;
 }
 
 export function EventBookingTableToolbar<TData>({

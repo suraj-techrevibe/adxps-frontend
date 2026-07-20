@@ -12,13 +12,13 @@ import { FiscalYearFilter } from "@/components/shared/fiscal-year-filter";
 
 interface VoucherTableToolbarProps<TData> {
   table: Table<TData>;
-  fiscalYearFilter?: string;
-  onFiscalYearFilterChange?: (value: string) => void;
+  fiscalYearFilter?: string[];
+  onFiscalYearFilterChange?: (value: string[]) => void;
 }
 
 export function VoucherTableToolbar<TData>({
   table,
-  fiscalYearFilter = "",
+  fiscalYearFilter = [],
   onFiscalYearFilterChange,
 }: VoucherTableToolbarProps<TData>) {
   return (

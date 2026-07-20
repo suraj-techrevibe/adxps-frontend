@@ -23,13 +23,13 @@ const workflowStatusOptions = bookingWorkflowStatuses.map((s) => ({
 
 interface ContactSubmissionTableToolbarProps<TData> {
   table: Table<TData>;
-  fiscalYearFilter?: string;
-  onFiscalYearFilterChange?: (value: string) => void;
+  fiscalYearFilter?: string[];
+  onFiscalYearFilterChange?: (value: string[]) => void;
 }
 
 export function ContactSubmissionTableToolbar<TData>({
   table,
-  fiscalYearFilter = "",
+  fiscalYearFilter = [],
   onFiscalYearFilterChange,
 }: ContactSubmissionTableToolbarProps<TData>) {
   return (

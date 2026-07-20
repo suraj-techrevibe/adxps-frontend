@@ -10,13 +10,13 @@ import { travelPackageBookingColumnHeaderMaps } from "@/constants/travel/travel-
 
 interface TravelPackageBookingTableToolbarProps<TData> {
   table: Table<TData>;
-  fiscalYearFilter?: string;
-  onFiscalYearFilterChange?: (value: string) => void;
+  fiscalYearFilter?: string[];
+  onFiscalYearFilterChange?: (value: string[]) => void;
 }
 
 export function TravelPackageBookingTableToolbar<TData>({
   table,
-  fiscalYearFilter = "",
+  fiscalYearFilter = [],
   onFiscalYearFilterChange,
 }: TravelPackageBookingTableToolbarProps<TData>) {
   return (

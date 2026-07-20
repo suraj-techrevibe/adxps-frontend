@@ -20,8 +20,8 @@ import { Button } from "@workspace/ui/components/button";
 import { cn } from "@workspace/ui/lib/utils";
 
 interface FiscalYearFilterProps {
-  value: string;
-  onChange: (value: string) => void;
+  value: string[];
+  onChange: (value: string[]) => void;
 }
 
 function generateFiscalYears(): string[] {
@@ -50,15 +50,17 @@ export function FiscalYearFilter({
   value,
   onChange,
 }: FiscalYearFilterProps) {
+  const selectedValues = new Set(value);
+
   return (
     <Popover>
       <PopoverTrigger asChild>
         <Button variant="outline" size="default">
           <PlusCircleIcon />
           Fiscal Year
-          {!!value && (
+          {selectedValues.size > 0 && (
             <div className="rounded-full text-[10px] bg-primary text-background size-4 flex justify-center items-center">
-              1
+              {selectedValues.size}
             </div>
           )}
         </Button>
@@ -69,11 +71,18 @@ export function FiscalYearFilter({
             <CommandEmpty>No fiscal years found.</CommandEmpty>
             <CommandGroup>
               {fiscalYears.map((fy) => {
-                const isSelected = value === fy;
+                const isSelected = selectedValues.has(fy);
                 return (
                   <CommandItem
                     key={fy}
-                    onSelect={() => onChange(isSelected ? "" : fy)}
+                    onSelect={() => {
+                      if (isSelected) {
+                        selectedValues.delete(fy);
+                      } else {
+                        selectedValues.add(fy);
+                      }
+                      onChange(Array.from(selectedValues));
+                    }}
                   >
                     <div
                       className={cn(
@@ -92,15 +101,15 @@ export function FiscalYearFilter({
             </CommandGroup>
           </CommandList>
 
-          {!!value && (
+          {selectedValues.size > 0 && (
             <>
               <CommandSeparator />
               <CommandGroup>
                 <CommandItem
-                  onSelect={() => onChange("")}
+                  onSelect={() => onChange([])}
                   className="justify-center text-center"
                 >
-                  Clear filter
+                  Clear filters
                 </CommandItem>
               </CommandGroup>
             </>

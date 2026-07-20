@@ -74,13 +74,13 @@ function UpcomingEventsBadge(): React.ReactElement {
                 <div className="flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#F7941E] shrink-0" />
                     <span className={`${kalam.className} text-[#F7941E] text-[9px] sm:text-[10px] tracking-wide whitespace-nowrap`}>
-                        UPCOMING EVENTS
+                        Upcoming Saanjh
                     </span>
                 </div>
                 <span
                     className={`${baloo.className} font-extrabold text-white text-[9px] sm:text-[10px] uppercase tracking-wide -mt-px whitespace-nowrap`}
                 >
-                    Joining this Saanjh
+                    Joining this program
                 </span>
             </div>
         </div>

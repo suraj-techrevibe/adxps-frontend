@@ -29,6 +29,22 @@ interface CreateDonationCheckoutResponse {
   sessionId: string;
 }
 
+interface CommunityUpdate {
+  id: string;
+  title: string;
+  body: string;
+  tag: string;
+  image: string | null;
+  externalUrl: string | null;
+}
+
+interface PaginatedResponse<T> {
+  results: T[];
+  totalResults: number;
+  page: number;
+  limit: number;
+}
+
 const kirtanSaanjhApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     createVolunteer: builder.mutation<void, CreateVolunteerPayload>({
@@ -57,6 +73,10 @@ const kirtanSaanjhApi = apiSlice.injectEndpoints({
         body,
       }),
     }),
+
+    getCommunityUpdates: builder.query<PaginatedResponse<CommunityUpdate>, void>({
+      query: () => "/kirtan-saanjh/community-updates",
+    }),
   }),
 });
 
@@ -64,4 +84,5 @@ export const {
   useCreateVolunteerMutation,
   useCreatePartnerMutation,
   useCreateDonationCheckoutMutation,
+  useGetCommunityUpdatesQuery,
 } = kirtanSaanjhApi;

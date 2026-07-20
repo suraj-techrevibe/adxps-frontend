@@ -62,9 +62,9 @@ function NavyButton({ children, className, href }: { children: React.ReactNode; 
 // Social pill buttons
 
 const SOCIAL_LINKS: Record<string, string> = {
-    Instagram: "#",
-    Facebook: "#",
-    TikTok: "#",
+    Instagram: "https://www.instagram.com/kirtan.saanjh/",
+    Facebook: "https://www.facebook.com/profile.php?id=61591241262185",
+    TikTok: "https://www.tiktok.com/@kirtan.saanjh",
 };
 
 function SocialPillGroup(): React.ReactElement {
@@ -124,7 +124,7 @@ const CARDS: InvolvementCard[] = [
         heading: "Join the Community Group",
         body: "Our WhatsApp community is where events get planned, seats get organised, and the group actually connects between gatherings.",
         topOffset: "30px",
-        cta: <NavyButton href="#">Join on WhatsApp</NavyButton>,
+        cta: <NavyButton href="https://chat.whatsapp.com/LdJBcgYXaiZ1VQWvAFuU4e">Join on WhatsApp</NavyButton>,
     },
     {
         id: 3,

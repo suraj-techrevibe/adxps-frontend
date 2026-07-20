@@ -4,6 +4,8 @@ import {
   KirtanSaanjhVolunteer,
   KirtanSaanjhPartner,
   KirtanSaanjhDonation,
+  KirtanSaanjhUpdate,
+  KirtanSaanjhUpdatePayload,
   KirtanSaanjhWorkflowUpdatePayload,
 } from "@workspace/types/kirtan-saanjh";
 
@@ -153,6 +155,71 @@ const kirtanSaanjhApi = apiSlice.injectEndpoints({
       }),
       invalidatesTags: [{ type: "KirtanSaanjhDonations", id: "PARTIAL-LIST" }],
     }),
+
+    // Community Updates
+    getKirtanSaanjhUpdates: builder.query<
+      PaginatedResponse<KirtanSaanjhUpdate>,
+      string | void
+    >({
+      query: (payload) => ({
+        url: payload
+          ? `/kirtan-saanjh/updates?${payload}`
+          : `/kirtan-saanjh/updates`,
+      }),
+      providesTags: (response) =>
+        response
+          ? [
+              ...response.results.map(({ id }) => ({
+                type: "KirtanSaanjhUpdates" as const,
+                id,
+              })),
+              { type: "KirtanSaanjhUpdates", id: "PARTIAL-LIST" },
+            ]
+          : [{ type: "KirtanSaanjhUpdates", id: "PARTIAL-LIST" }],
+    }),
+
+    getKirtanSaanjhUpdateById: builder.query<KirtanSaanjhUpdate, string>({
+      query: (id) => `/kirtan-saanjh/updates/${id}`,
+      providesTags: (response) => [
+        { type: "KirtanSaanjhUpdates", id: response?.id },
+        { type: "KirtanSaanjhUpdates", id: "PARTIAL-LIST" },
+      ],
+    }),
+
+    createKirtanSaanjhUpdate: builder.mutation<
+      KirtanSaanjhUpdate,
+      KirtanSaanjhUpdatePayload
+    >({
+      query: (body) => ({
+        url: "/kirtan-saanjh/updates",
+        method: "POST",
+        body,
+      }),
+      invalidatesTags: [{ type: "KirtanSaanjhUpdates", id: "PARTIAL-LIST" }],
+    }),
+
+    updateKirtanSaanjhUpdate: builder.mutation<
+      KirtanSaanjhUpdate,
+      { id: string; body: KirtanSaanjhUpdatePayload }
+    >({
+      query: (payload) => ({
+        url: `/kirtan-saanjh/updates/${payload.id}`,
+        method: "PATCH",
+        body: payload.body,
+      }),
+      invalidatesTags: (response) => [
+        { type: "KirtanSaanjhUpdates", id: response?.id },
+        { type: "KirtanSaanjhUpdates", id: "PARTIAL-LIST" },
+      ],
+    }),
+
+    deleteKirtanSaanjhUpdate: builder.mutation<void, string>({
+      query: (id) => ({
+        url: `/kirtan-saanjh/updates/${id}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: [{ type: "KirtanSaanjhUpdates", id: "PARTIAL-LIST" }],
+    }),
   }),
 });
 
@@ -174,4 +241,11 @@ export const {
   useGetKirtanSaanjhDonationByIdQuery,
   useLazyGetKirtanSaanjhDonationByIdQuery,
   useDeleteKirtanSaanjhDonationMutation,
+  useGetKirtanSaanjhUpdatesQuery,
+  useLazyGetKirtanSaanjhUpdatesQuery,
+  useGetKirtanSaanjhUpdateByIdQuery,
+  useLazyGetKirtanSaanjhUpdateByIdQuery,
+  useCreateKirtanSaanjhUpdateMutation,
+  useUpdateKirtanSaanjhUpdateMutation,
+  useDeleteKirtanSaanjhUpdateMutation,
 } = kirtanSaanjhApi;

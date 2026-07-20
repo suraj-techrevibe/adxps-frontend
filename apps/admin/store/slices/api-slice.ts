@@ -98,7 +98,8 @@ export const apiSlice = createApi({
     "ContactSubmissions",
     "KirtanSaanjhVolunteers",
     "KirtanSaanjhPartners",
-    "KirtanSaanjhDonations"
+    "KirtanSaanjhDonations",
+    "KirtanSaanjhUpdates"
   ],
   endpoints: () => ({}),
 });

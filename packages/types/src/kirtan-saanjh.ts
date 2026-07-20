@@ -70,6 +70,34 @@ export type KirtanSaanjhDonation = {
   updatedAt: string;
 };
 
+export enum KirtanSaanjhUpdateStatusEnum {
+  DRAFT = "DRAFT",
+  PUBLISHED = "PUBLISHED",
+}
+
+export type KirtanSaanjhUpdate = {
+  id: string;
+  title: string;
+  body: string;
+  tag: string;
+  image: string | null;
+  externalUrl: string | null;
+  status: KirtanSaanjhUpdateStatusEnum;
+  order: number;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type KirtanSaanjhUpdatePayload = {
+  title?: string;
+  body?: string;
+  tag?: string;
+  image?: string | null;
+  externalUrl?: string | null;
+  status?: KirtanSaanjhUpdateStatusEnum;
+  order?: number;
+};
+
 export type KirtanSaanjhWorkflowUpdatePayload = {
   status: BookingWorkflowStatusEnum;
   adminNotes?: string;

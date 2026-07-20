@@ -126,8 +126,7 @@ export default function KirtanWhySection(): React.ReactElement {
                                         <li
                                             key={label}
                                             className="flex items-center gap-2.5 text-sm text-white/80"
-                                        >DD
-                                            <span className="size-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: "#F7941E" }} />
+                                        ><span className="size-1.5 rounded-full flex-shrink-0" style={{ backgroundColor: "#F7941E" }} />
                                             {label}
                                         </li>
                                     )

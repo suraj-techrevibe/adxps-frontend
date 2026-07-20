@@ -1,6 +1,7 @@
 import {
   BookingWorkflowStatusEnum,
   BookingPaymentStatusEnum,
+  KirtanSaanjhUpdateStatusEnum,
 } from "@workspace/types/kirtan-saanjh";
 
 export const kirtanSaanjhWorkflowStatuses = [
@@ -28,6 +29,19 @@ export const kirtanSaanjhWorkflowStatuses = [
     label: "Cancelled",
     value: BookingWorkflowStatusEnum.CANCELLED,
     className: "bg-destructive text-white",
+  },
+];
+
+export const kirtanSaanjhUpdateStatuses = [
+  {
+    label: "Draft",
+    value: KirtanSaanjhUpdateStatusEnum.DRAFT,
+    className: "bg-gray-500 text-white",
+  },
+  {
+    label: "Published",
+    value: KirtanSaanjhUpdateStatusEnum.PUBLISHED,
+    className: "bg-teal-500 text-white",
   },
 ];
 

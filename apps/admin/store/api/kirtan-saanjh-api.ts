@@ -7,6 +7,9 @@ import {
   KirtanSaanjhUpdate,
   KirtanSaanjhUpdatePayload,
   KirtanSaanjhWorkflowUpdatePayload,
+  KirtanSaanjhContent,
+  KirtanSaanjhContentPayload,
+  KirtanSaanjhContentSectionEnum,
 } from "@workspace/types/kirtan-saanjh";
 
 const kirtanSaanjhApi = apiSlice.injectEndpoints({
@@ -220,6 +223,28 @@ const kirtanSaanjhApi = apiSlice.injectEndpoints({
       }),
       invalidatesTags: [{ type: "KirtanSaanjhUpdates", id: "PARTIAL-LIST" }],
     }),
+
+    // Section Content
+    getKirtanSaanjhSectionContent: builder.query<KirtanSaanjhContent, KirtanSaanjhContentSectionEnum>({
+      query: (sectionId) => `/kirtan-saanjh/sections/${sectionId}`,
+      providesTags: (_result, _error, sectionId) => [
+        { type: "KirtanSaanjhContent", id: sectionId },
+      ],
+    }),
+
+    updateKirtanSaanjhSectionContent: builder.mutation<
+      KirtanSaanjhContent,
+      { sectionId: KirtanSaanjhContentSectionEnum; data: Record<string, unknown> }
+    >({
+      query: ({ sectionId, data }) => ({
+        url: `/kirtan-saanjh/sections/${sectionId}`,
+        method: "PATCH",
+        body: { data },
+      }),
+      invalidatesTags: (_result, _error, { sectionId }) => [
+        { type: "KirtanSaanjhContent", id: sectionId },
+      ],
+    }),
   }),
 });
 
@@ -248,4 +273,7 @@ export const {
   useCreateKirtanSaanjhUpdateMutation,
   useUpdateKirtanSaanjhUpdateMutation,
   useDeleteKirtanSaanjhUpdateMutation,
+  useGetKirtanSaanjhSectionContentQuery,
+  useLazyGetKirtanSaanjhSectionContentQuery,
+  useUpdateKirtanSaanjhSectionContentMutation,
 } = kirtanSaanjhApi;

@@ -24,6 +24,7 @@ import {
   BarChart3Icon,
   UserPlusIcon,
   HandshakeIcon,
+  FileTextIcon,
 } from "lucide-react";
 
 import { UserRoleEnum } from "@workspace/types/user";
@@ -274,6 +275,12 @@ const navLinks: NavLink[] = [
   {
     title: "Kirtan Saanjh",
     sublinks: [
+      {
+        title: "Content",
+        url: "/kirtan-saanjh/content",
+        icon: FileTextIcon,
+        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+      },
       {
         title: "Volunteers",
         url: "/kirtan-saanjh/volunteers",

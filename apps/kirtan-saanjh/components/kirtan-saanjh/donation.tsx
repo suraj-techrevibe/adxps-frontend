@@ -4,10 +4,23 @@ import React, { useMemo, useState, ChangeEvent } from "react";
 import Image from "next/image";
 import { Loader2Icon } from "lucide-react";
 import { toast } from "sonner";
-import { useCreateDonationCheckoutMutation } from "@/store/api/kirtanSaanjhApi";
+import { useCreateDonationCheckoutMutation, useGetSectionContentQuery } from "@/store/api/kirtanSaanjhApi";
 
-const PRESET_AMOUNTS = [10, 25, 50, 100] as const;
-const HORAC_SHARE = 0.1;
+const DEFAULT_PRESET_AMOUNTS = [10, 25, 50, 100] as const;
+const DEFAULT_HORAC_SHARE = 0.1;
+
+interface DonationContent {
+    label?: string;
+    title?: string;
+    description?: string;
+    presetAmounts?: number[];
+    horacShare?: number;
+    horacDescription?: string;
+    ctaText?: string;
+    currency?: string;
+    backgroundImage?: string;
+    horacLogoImage?: string;
+}
 
 function ContributeButton({ amount }: { amount: number }): React.ReactElement {
     const [checkout, { isLoading }] = useCreateDonationCheckoutMutation();
@@ -44,6 +57,12 @@ function ContributeButton({ amount }: { amount: number }): React.ReactElement {
 }
 
 export default function KirtanDonationSection(): React.ReactElement {
+    const { data: content } = useGetSectionContentQuery("donation");
+    const c = (content?.data ?? {}) as DonationContent;
+
+    const PRESET_AMOUNTS = c.presetAmounts ?? DEFAULT_PRESET_AMOUNTS;
+    const HORAC_SHARE = c.horacShare ?? DEFAULT_HORAC_SHARE;
+
     const [selected, setSelected] = useState<number | null>(25);
     const [custom, setCustom] = useState<string>("25");
 
@@ -63,7 +82,7 @@ export default function KirtanDonationSection(): React.ReactElement {
             <section id="contribute" className="relative w-full overflow-hidden" style={{ minHeight: "560px" }}>
 
                 {/* BG image */}
-                <Image src="/kirtan-saanjh/donation.jpg" alt="Donation background" fill className="object-cover object-center" priority />
+                <Image src={c.backgroundImage || "/kirtan-saanjh/donation.jpg"} alt="Donation background" fill className="object-cover object-center" priority />
 
                 {/* Dark overlay */}
                 <div className="absolute inset-0 bg-black/55 pointer-events-none" />
@@ -74,14 +93,15 @@ export default function KirtanDonationSection(): React.ReactElement {
                 {/* Content */}
                 <div className="relative z-20 flex flex-col items-center text-center px-6 py-20 md:px-16">
                     <p className="text-xs font-bold tracking-[0.25em] uppercase text-[#F7941E] mb-4">
-                        Support the Movement
+                        {c.label || "Support the Movement"}
                     </p>
                     <h2 className="text-3xl md:text-5xl font-semibold text-white mb-5 leading-tight">
-                        Chip in what you can.
+                        {c.title || "Chip in what you can."}
                     </h2>
                     <p className="text-base md:text-xl text-white/85 leading-relaxed max-w-3xl mb-10">
-                        Every contribution helps run the next Kirtan Saanjh — and{" "}
-                        <span className="text-[#F7941E] font-bold">10%</span> moves straight on to HORAC Nepal.
+                        {c.description
+                            ? c.description.replace("{horacShare}", String(HORAC_SHARE * 100))
+                            : `Every contribution helps run the next Kirtan Saanjh — and ${HORAC_SHARE * 100}% moves straight on to HORAC Nepal.`}
                     </p>
 
                     {/* Preset amounts — pill style */}
@@ -144,12 +164,14 @@ export default function KirtanDonationSection(): React.ReactElement {
                     {/* HORAC note */}
                     <div className="flex flex-col sm:flex-row items-center gap-4 mb-8 max-w-3xl">
                         <div className="relative w-12 h-12 flex-shrink-0">
-                            <Image src="/kirtan-saanjh/horalogo.png" alt="HORAC Nepal" fill className="object-contain" />
+                            <Image src={c.horacLogoImage || "/kirtan-saanjh/horalogo.png"} alt="HORAC Nepal" fill className="object-contain" />
                         </div>
                         <p className="text-white/70 text-base leading-relaxed">
-                            <span className="text-[#F7941E] font-bold">10%</span> of your contribution is directed to{" "}
-                            <span className="text-[#F7941E]/90 font-semibold">HORAC Nepal&apos;s</span> children&apos;s home in Kathmandu.
-                            The rest supports venue, music, and running future gatherings.
+                            {c.horacDescription || (
+                                <><span className="text-[#F7941E] font-bold">{HORAC_SHARE * 100}%</span> of your contribution is directed to{" "}
+                                <span className="text-[#F7941E]/90 font-semibold">HORAC Nepal&apos;s</span> children&apos;s home in Kathmandu.
+                                The rest supports venue, music, and running future gatherings.</>
+                            )}
                         </p>
                     </div>
 

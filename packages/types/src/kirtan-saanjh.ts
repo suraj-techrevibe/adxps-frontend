@@ -102,3 +102,28 @@ export type KirtanSaanjhWorkflowUpdatePayload = {
   status: BookingWorkflowStatusEnum;
   adminNotes?: string;
 };
+
+// Content section types
+export enum KirtanSaanjhContentSectionEnum {
+  HERO = "hero",
+  WHY = "why",
+  GET_INVOLVED = "get-involved",
+  VOLUNTEER = "volunteer",
+  DONATION = "donation",
+  COMMUNITY = "community",
+  HEADER = "header",
+  FOOTER = "footer",
+  EVENT_INFO_BAR = "event-info-bar",
+}
+
+export type KirtanSaanjhContent = {
+  id: string;
+  section: KirtanSaanjhContentSectionEnum;
+  data: Record<string, unknown>;
+  createdAt: string;
+  updatedAt: string;
+};
+
+export type KirtanSaanjhContentPayload = {
+  data: Record<string, unknown>;
+};

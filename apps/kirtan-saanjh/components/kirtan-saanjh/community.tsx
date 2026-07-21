@@ -4,7 +4,14 @@ import React, { useState, useRef, useEffect } from "react";
 import Image from "next/image";
 import { BookmarkIcon, ClockIcon, ExternalLinkIcon } from "lucide-react";
 import ScrollOrnament from "./scroll-ornament";
-import { useGetCommunityUpdatesQuery } from "@/store/api/kirtanSaanjhApi";
+import { useGetCommunityUpdatesQuery, useGetSectionContentQuery } from "@/store/api/kirtanSaanjhApi";
+
+interface CommunityContent {
+    label?: string;
+    title?: string;
+    description?: string;
+    defaultImage?: string;
+}
 
 interface CommunityUpdate {
     id: string;
@@ -63,6 +70,8 @@ export default function KirtanCommunitySection(): React.ReactElement {
     const [activeDot, setActiveDot] = useState<number>(0);
     const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
     const { data, isLoading } = useGetCommunityUpdatesQuery();
+    const { data: sectionContent } = useGetSectionContentQuery("community");
+    const sc = (sectionContent?.data ?? {}) as CommunityContent;
 
     const updates: CommunityUpdate[] = data?.results || [];
 
@@ -108,13 +117,13 @@ export default function KirtanCommunitySection(): React.ReactElement {
                 </div>
                 <div className="px-4 sm:ml-14 sm:text-left text-center">
                     <p className="text-[0.65rem] font-bold tracking-[0.22em] uppercase text-white/50 mb-2">
-                        From the Community
+                        {sc.label || "From the Community"}
                     </p>
                     <h2 className="text-2xl md:text-3xl font-semibold text-white leading-tight mb-3">
-                        Monthly updates &amp; activities
+                        {sc.title || "Monthly updates & activities"}
                     </h2>
                     <p className="text-white/65 text-sm md:text-base leading-relaxed max-w-2xl">
-                        A running log of what the community has been up to — swap these in as each month unfolds.
+                        {sc.description || "A running log of what the community has been up to — swap these in as each month unfolds."}
                     </p>
                 </div>
             </div>

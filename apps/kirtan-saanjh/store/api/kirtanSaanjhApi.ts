@@ -1,3 +1,8 @@
+import {
+  KirtanSaanjhContentSectionEnum,
+  KirtanSaanjhContent,
+  KirtanSaanjhContentPayload,
+} from "@workspace/types/kirtan-saanjh";
 import { apiSlice } from "@/store/slices/api-slice";
 
 interface CreateVolunteerPayload {
@@ -45,6 +50,8 @@ interface PaginatedResponse<T> {
   limit: number;
 }
 
+type ContentSectionResponse = KirtanSaanjhContent;
+
 const kirtanSaanjhApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     createVolunteer: builder.mutation<void, CreateVolunteerPayload>({
@@ -77,6 +84,27 @@ const kirtanSaanjhApi = apiSlice.injectEndpoints({
     getCommunityUpdates: builder.query<PaginatedResponse<CommunityUpdate>, void>({
       query: () => "/kirtan-saanjh/community-updates",
     }),
+
+    getSectionContent: builder.query<ContentSectionResponse, string>({
+      query: (sectionId) => `/kirtan-saanjh/sections/${sectionId}`,
+      providesTags: (_result, _error, sectionId) => [
+        { type: "KirtanSaanjhContent", id: sectionId },
+      ],
+    }),
+
+    updateSectionContent: builder.mutation<
+      ContentSectionResponse,
+      { sectionId: string; data: Record<string, unknown> }
+    >({
+      query: ({ sectionId, data }) => ({
+        url: `/kirtan-saanjh/sections/${sectionId}`,
+        method: "PATCH",
+        body: { data },
+      }),
+      invalidatesTags: (_result, _error, { sectionId }) => [
+        { type: "KirtanSaanjhContent", id: sectionId },
+      ],
+    }),
   }),
 });
 
@@ -85,4 +113,6 @@ export const {
   useCreatePartnerMutation,
   useCreateDonationCheckoutMutation,
   useGetCommunityUpdatesQuery,
+  useGetSectionContentQuery,
+  useUpdateSectionContentMutation,
 } = kirtanSaanjhApi;

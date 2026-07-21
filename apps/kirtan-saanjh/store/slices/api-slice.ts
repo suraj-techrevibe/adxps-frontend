@@ -66,6 +66,6 @@ const baseQueryWithReauth: BaseQueryFn<
 export const apiSlice = createApi({
   reducerPath: "api",
   baseQuery: baseQueryWithReauth,
-  tagTypes: ["KirtanVolunteers", "KirtanPartners", "KirtanDonations"],
+  tagTypes: ["KirtanVolunteers", "KirtanPartners", "KirtanDonations", "KirtanSaanjhContent"],
   endpoints: () => ({}),
 });

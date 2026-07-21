@@ -5,6 +5,7 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { AlignRightIcon } from "lucide-react";
 import React, { useEffect, useState } from "react";
+import { useGetSectionContentQuery } from "@/store/api/kirtanSaanjhApi";
 
 import {
     Sheet,
@@ -17,7 +18,12 @@ import {
 import { ScrollArea } from "@workspace/ui/components/scroll-area";
 import { cn } from "@workspace/ui/lib/utils";
 
-const NAV_LINKS = [
+interface HeaderContent {
+    logoImage?: string;
+    navLinks?: { title: string; href: string }[];
+}
+
+const DEFAULT_NAV_LINKS = [
     { title: "Home", href: "/" },
     { title: "Community", href: "/#community" },
     { title: "Volunteer", href: "/#volunteer" },
@@ -26,6 +32,9 @@ const NAV_LINKS = [
 
 export default function KirtanHeader(): React.ReactElement | null {
     const pathname = usePathname();
+    const { data: content } = useGetSectionContentQuery("header");
+    const c = (content?.data ?? {}) as HeaderContent;
+    const NAV_LINKS = c.navLinks ?? DEFAULT_NAV_LINKS;
     const [lastScrollY, setLastScrollY] = useState<number>(0);
     const [showNavbar, setShowNavbar] = useState<boolean>(true);
     const [scrolled, setScrolled] = useState<boolean>(false);
@@ -68,7 +77,7 @@ export default function KirtanHeader(): React.ReactElement | null {
                         scrolled ? "opacity-100" : "opacity-90"
                     )}>
                         <Image
-                            src="/kirtan-saanjh/log.png"
+                            src={c.logoImage || "/kirtan-saanjh/log.png"}
                             alt="Kirtan Saanjh"
                             fill
                             className="object-contain object-left"

@@ -1,8 +1,28 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
 import { Phone, Globe } from "lucide-react";
+import { useGetSectionContentQuery } from "@/store/api/kirtanSaanjhApi";
 
-const sponsors = [
+interface SponsorItem {
+    src: string;
+    label: string;
+}
+
+interface FooterContent {
+    sponsorLabel?: string;
+    sponsors?: SponsorItem[];
+    tagline?: string;
+    taglineSub?: string;
+    phone?: string;
+    website?: string;
+    copyright?: string;
+    logoImage?: string;
+    footerImage?: string;
+}
+
+const DEFAULT_SPONSORS: SponsorItem[] = [
     { src: "/kirtan-saanjh/icons/sponsor/gold.png", label: "GOLD SPONSOR" },
     { src: "/kirtan-saanjh/icons/sponsor/silver.png", label: "SILVER SPONSOR" },
     { src: "/kirtan-saanjh/icons/sponsor/venue.png", label: "VENUE PARTNER" },
@@ -13,9 +33,13 @@ const sponsors = [
 ];
 
 export default function KirtanFooter(): React.ReactElement {
+    const { data: content } = useGetSectionContentQuery("footer");
+    const c = (content?.data ?? {}) as FooterContent;
+    const sponsors = c.sponsors ?? DEFAULT_SPONSORS;
+
     return (
         <footer className="w-full relative overflow-hidden bg-[#0D1F3C]">
-            <Image src="/kirtan-saanjh/footer.png" alt="" width={2880} height={1088} className="w-full h-auto hidden md:block" priority />
+            <Image src={c.footerImage || "/kirtan-saanjh/footer.png"} alt="" width={2880} height={1088} className="w-full h-auto hidden md:block" priority />
             <style>{`
                 @keyframes marquee {
                     0% { transform: translateX(0); }
@@ -35,7 +59,7 @@ export default function KirtanFooter(): React.ReactElement {
                 <div className="flex flex-col items-center gap-6">
                     <span className="text-[#F7941E] text-center capitalize text-xl"
                         style={{ fontFamily: "Poppins, sans-serif", fontWeight: 400, lineHeight: 1 }}>
-                        With thanks to our partners
+                        {c.sponsorLabel || "With thanks to our partners"}
                     </span>
                     <div className="w-full overflow-hidden">
                         <div className="flex gap-6 md:gap-16 marquee-track" style={{ width: "fit-content" }}>
@@ -55,24 +79,24 @@ export default function KirtanFooter(): React.ReactElement {
                     <div className="flex flex-col md:flex-row justify-between items-start gap-4 md:gap-0">
                         <div>
                             <div className="relative" style={{ width: "clamp(160px, 25vw, 280px)", height: "clamp(50px, 8vw, 80px)" }}>
-                                <Image src="/kirtan-saanjh/log.png" alt="Kirtan Saanjh" fill className="object-contain object-left" />
+                                <Image src={c.logoImage || "/kirtan-saanjh/log.png"} alt="Kirtan Saanjh" fill className="object-contain object-left" />
                             </div>
                             <p className="text-[#B08F68] leading-none"
                                 style={{ fontFamily: "Poppins, sans-serif", fontWeight: 400, fontSize: "clamp(0.95rem, 3vw, 1.5rem)" }}>
-                                One purpose. One community.<br />
-                                One heart. An AD Events initiative.
+                                {c.tagline || "One purpose. One community."}<br />
+                                {c.taglineSub || "One heart. An AD Events initiative."}
                             </p>
                         </div>
                     </div>
                 </div>
                 <div className="text-left md:text-right w-full flex flex-col justify-between items-start pt-6 sm:pt-0 md:items-end">
-                    <p className="text-white text-base flex items-center gap-2"><Phone size={16} /> (02) 9059 8258</p>
-                    <p className="text-white/80 text-base mt-1 flex items-center gap-2"><Globe size={16} /> kirtan.adxps.com.au</p>
+                    <p className="text-white text-base flex items-center gap-2"><Phone size={16} /> {c.phone || "(02) 9059 8258"}</p>
+                    <p className="text-white/80 text-base mt-1 flex items-center gap-2"><Globe size={16} /> {c.website || "kirtan.adxps.com.au"}</p>
                 </div>
 
                 <div className="text-left md:text-right w-full flex flex-col justify-between items-start md:items-end">
                     <p className="text-white/40 text-xs text-center w-full mx-auto px-4 py-2 mt-8">
-                        &copy; 2026 AD Events, a division of AD Express Services Pty Ltd. Bring your family. Bring your friends. Bring your heart.
+                        {c.copyright || "© 2026 AD Events, a division of AD Express Services Pty Ltd. Bring your family. Bring your friends. Bring your heart."}
                     </p>
                 </div>
             </div>

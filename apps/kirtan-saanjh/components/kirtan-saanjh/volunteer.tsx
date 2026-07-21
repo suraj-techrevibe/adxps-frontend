@@ -6,6 +6,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { HeartHandshakeIcon, Loader2Icon, UsersIcon, MusicIcon, CameraIcon } from "lucide-react";
 import { toast } from "sonner";
+import { useGetSectionContentQuery } from "@/store/api/kirtanSaanjhApi";
 
 import {
     Form,
@@ -28,7 +29,18 @@ import { PhoneInput } from "@workspace/ui/components/phone-input";
 import { isValidPhoneNumber } from "@workspace/ui/components/phone-input";
 import { useCreateVolunteerMutation } from "@/store/api/kirtanSaanjhApi";
 
-const HELP_AREAS = [
+interface VolunteerContent {
+    sideHeading?: string;
+    sideTitle?: string;
+    benefits?: { icon: string; text: string }[];
+    formLabel?: string;
+    formTitle?: string;
+    formDescription?: string;
+    helpAreas?: string[];
+    buttonText?: string;
+}
+
+const DEFAULT_HELP_AREAS = [
     "Stage & Sound Setup",
     "Hospitality & Welcome",
     "Music & Kirtan",
@@ -36,6 +48,23 @@ const HELP_AREAS = [
     "Community Outreach",
     "Other",
 ] as const;
+
+const DEFAULT_BENEFITS = [
+    { icon: "Users", text: "Be part of a growing community" },
+    { icon: "Music", text: "Share your gifts and talents" },
+    { icon: "Camera", text: "Create lasting memories" },
+];
+
+const ICON_MAP: Record<string, typeof UsersIcon> = {
+    Users: UsersIcon,
+    Music: MusicIcon,
+    Camera: CameraIcon,
+    HeartHandshake: HeartHandshakeIcon,
+};
+
+function getIcon(name: string | undefined, fallback: typeof UsersIcon): typeof UsersIcon {
+    return (name && ICON_MAP[name]) || fallback;
+}
 
 const volunteerSchema = z.object({
     firstName: z.string().trim().nonempty({ message: "First name is required" }),
@@ -47,14 +76,16 @@ const volunteerSchema = z.object({
 
 type VolunteerFormValues = z.infer<typeof volunteerSchema>;
 
-const BENEFITS = [
-    { icon: UsersIcon, text: "Be part of a growing community" },
-    { icon: MusicIcon, text: "Share your gifts and talents" },
-    { icon: CameraIcon, text: "Create lasting memories" },
-];
-
 export default function KirtanVolunteerForm(): React.ReactElement {
     const [createVolunteer, { isLoading }] = useCreateVolunteerMutation();
+    const { data: content } = useGetSectionContentQuery("volunteer");
+    const c = (content?.data ?? {}) as VolunteerContent;
+
+    const helpAreas = (c.helpAreas ?? DEFAULT_HELP_AREAS) as readonly string[];
+    const benefits = (c.benefits ?? DEFAULT_BENEFITS).map((b) => ({
+        ...b,
+        Icon: getIcon(b.icon, UsersIcon),
+    }));
 
     const form = useForm<VolunteerFormValues>({
         mode: "onSubmit",
@@ -98,20 +129,20 @@ export default function KirtanVolunteerForm(): React.ReactElement {
                         <div className="flex items-center gap-3 mb-5">
                             <HeartHandshakeIcon className="size-7" style={{ color: "#D4AF6A" }} />
                             <span className="text-xs font-bold tracking-[0.25em] uppercase" style={{ color: "#D4AF6A" }}>
-                                Why Volunteer?
+                                {c.sideHeading || "Why Volunteer?"}
                             </span>
                         </div>
 
                         <h3 className="text-3xl md:text-4xl font-semibold leading-tight text-white mb-5">
-                            Your time creates community.
+                            {c.sideTitle || "Your time creates community."}
                         </h3>
 
                         <div className="space-y-5">
-                            {BENEFITS.map((item) => (
+                            {benefits.map((item) => (
                                 <div key={item.text} className="flex items-start gap-4">
                                     <div className="size-10 rounded-full flex items-center justify-center flex-shrink-0 mt-0.5"
                                         style={{ backgroundColor: "rgba(212,175,106,0.15)" }}>
-                                        <item.icon className="size-5" style={{ color: "#D4AF6A" }} />
+                                        <item.Icon className="size-5" style={{ color: "#D4AF6A" }} />
                                     </div>
                                     <div>
                                         <p className="text-white/90 text-base leading-relaxed">{item.text}</p>
@@ -127,14 +158,14 @@ export default function KirtanVolunteerForm(): React.ReactElement {
                     <div className="w-full max-w-lg">
                         <div className="mb-6 border-l-4 border-[#F7941E] pl-4">
                             <p className="text-xs font-bold tracking-[0.25em] uppercase text-[#F7941E] mb-2">
-                                Volunteer With Us
+                                {c.formLabel || "Volunteer With Us"}
                             </p>
                             <h2 className="text-4xl md:text-5xl font-semibold text-[#1a1a4e] leading-tight">
-                                Put your hand up.
+                                {c.formTitle || "Put your hand up."}
                             </h2>
                         </div>
                         <p className="text-base md:text-lg text-[#1a1a4e]/70 leading-relaxed mb-8 pl-4">
-                            Tell us a little about yourself and where you&apos;d like to help. We&apos;ll reach out before the next gathering.
+                            {c.formDescription || "Tell us a little about yourself and where you'd like to help. We'll reach out before the next gathering."}
                         </p>
 
                         <Form {...form}>
@@ -214,7 +245,7 @@ export default function KirtanVolunteerForm(): React.ReactElement {
                                                             <SelectValue placeholder="Select an area" />
                                                         </SelectTrigger>
                                                         <SelectContent>
-                                                            {HELP_AREAS.map((area) => (
+                                                            {helpAreas.map((area) => (
                                                                 <SelectItem key={area} value={area}>{area}</SelectItem>
                                                             ))}
                                                         </SelectContent>
@@ -251,12 +282,12 @@ export default function KirtanVolunteerForm(): React.ReactElement {
                                     disabled={isLoading}
                                     className="w-full h-12 rounded-xl bg-[#1a1a4e] text-white font-semibold uppercase tracking-[0.18em] text-sm hover:bg-[#2a2a6e] transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
                                 >
-                                    {isLoading ? (
+                                        {isLoading ? (
                                         <Loader2Icon className="size-4 animate-spin" />
                                     ) : (
                                         <>
                                             <HeartHandshakeIcon className="size-4" />
-                                            Register to Volunteer
+                                            {c.buttonText || "Register to Volunteer"}
                                         </>
                                     )}
                                 </button>

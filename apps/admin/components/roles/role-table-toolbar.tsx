@@ -21,8 +21,6 @@ export function RoleTableToolbar<TData>({
   table,
   searchQuery = "",
   onSearchChange,
-  fiscalYearFilter = [],
-  onFiscalYearFilterChange,
 }: RoleTableToolbarProps<TData>) {
   const columnHeaderMaps = new Map([
     ["name", "Role Name"],
@@ -45,10 +43,6 @@ export function RoleTableToolbar<TData>({
             className="pl-8"
           />
         </div>
-        <FiscalYearFilter
-          value={fiscalYearFilter}
-          onChange={onFiscalYearFilterChange || (() => {})}
-        />
       </div>
 
       <div className="flex items-center gap-2">

@@ -43,8 +43,12 @@ export function KirtanSaanjhUpdateTableRowActions({
     try {
       await deleteUpdate(row.original.id).unwrap();
       toast.success("Update deleted");
-    } catch {
-      toast.error("Failed to delete update");
+    } catch (error: unknown) {
+      const message =
+        typeof error === "object" && error !== null && "data" in error
+          ? (error as { data: { message: string } }).data?.message
+          : "Failed to delete update";
+      toast.error(message);
     }
   }
 

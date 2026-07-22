@@ -98,8 +98,12 @@ export function KirtanSaanjhUpdateDetail() {
       const result = await uploadAsset(formData).unwrap();
       setImage(result.url);
       toast.success("Image uploaded");
-    } catch {
-      toast.error("Failed to upload image");
+    } catch (error: unknown) {
+      const message =
+        typeof error === "object" && error !== null && "data" in error
+          ? (error as { data: { message: string } }).data?.message
+          : "Failed to upload image";
+      toast.error(message);
     } finally {
       setUploading(false);
     }
@@ -129,8 +133,12 @@ export function KirtanSaanjhUpdateDetail() {
         await updateUpdate({ id: params.updateId, body: payload }).unwrap();
         toast.success("Update saved");
       }
-    } catch {
-      toast.error("Failed to save update");
+    } catch (error: unknown) {
+      const message =
+        typeof error === "object" && error !== null && "data" in error
+          ? (error as { data: { message: string } }).data?.message
+          : "Failed to save update";
+      toast.error(message);
     }
   }
 
@@ -139,8 +147,12 @@ export function KirtanSaanjhUpdateDetail() {
       await deleteUpdate(params.updateId).unwrap();
       toast.success("Update deleted");
       router.push("/kirtan-saanjh/updates");
-    } catch {
-      toast.error("Failed to delete update");
+    } catch (error: unknown) {
+      const message =
+        typeof error === "object" && error !== null && "data" in error
+          ? (error as { data: { message: string } }).data?.message
+          : "Failed to delete update";
+      toast.error(message);
     }
   }
 
@@ -254,8 +266,12 @@ export function KirtanSaanjhUpdateDetail() {
                             await updateUpdate({ id: params.updateId, body: { status: s.value } }).unwrap();
                             setStatus(s.value);
                             toast.success(`Status changed to ${s.label}`);
-                          } catch {
-                            toast.error("Failed to update status");
+                          } catch (error: unknown) {
+                            const message =
+                              typeof error === "object" && error !== null && "data" in error
+                                ? (error as { data: { message: string } }).data?.message
+                                : "Failed to update status";
+                            toast.error(message);
                           }
                         } else {
                           setStatus(s.value);

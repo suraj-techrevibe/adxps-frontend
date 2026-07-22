@@ -34,8 +34,12 @@ function StatusCell({ update }: { update: KirtanSaanjhUpdate }) {
     try {
       await updateUpdate({ id: update.id, body: { status } }).unwrap();
       toast.success("Update status updated");
-    } catch {
-      toast.error("Failed to update status");
+    } catch (error: unknown) {
+      const message =
+        typeof error === "object" && error !== null && "data" in error
+          ? (error as { data: { message: string } }).data?.message
+          : "Failed to update status";
+      toast.error(message);
     }
   }
 

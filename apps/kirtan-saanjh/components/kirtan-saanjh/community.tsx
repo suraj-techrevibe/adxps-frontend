@@ -22,18 +22,68 @@ interface CommunityUpdate {
     externalUrl: string | null;
 }
 
+function getYouTubeEmbedUrl(url: string): string | null {
+    const patterns = [
+        /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
+        /^([a-zA-Z0-9_-]{11})$/,
+    ];
+    for (const pattern of patterns) {
+        const match = url.match(pattern);
+        if (match) return `https://www.youtube.com/embed/${match[1]}?autoplay=1&mute=1&loop=1&playlist=${match[1]}&controls=0&playsinline=1&rel=0`;
+    }
+    return null;
+}
+
+function getTikTokEmbedUrl(url: string): string | null {
+    const match = url.match(/tiktok\.com\/@[\w.-]+\/video\/(\d+)/);
+    if (match) return `https://www.tiktok.com/embed/v2/${match[1]}`;
+    return null;
+}
+
+function getVideoEmbedUrl(url: string): { type: "youtube"; embedUrl: string } | { type: "tiktok"; embedUrl: string } | null {
+    const youtube = getYouTubeEmbedUrl(url);
+    if (youtube) return { type: "youtube", embedUrl: youtube };
+    const tiktok = getTikTokEmbedUrl(url);
+    if (tiktok) return { type: "tiktok", embedUrl: tiktok };
+    return null;
+}
+
 function UpdateCard({ update }: { update: CommunityUpdate }): React.ReactElement {
+    const embed = update.image ? getVideoEmbedUrl(update.image) : null;
+
     return (
         <div className="relative overflow-hidden rounded-[42.5px] bg-black/20 pt-11 w-[85vw] md:w-[353.6px] h-[374px]"
             style={{
                 boxShadow: "0 2.55px 17px 0 rgba(0,0,0,0.4)",
             }}>
-            <Image
-                src={update.image || "/kirtan-saanjh/mountains.jpg"}
-                alt={update.title}
-                fill
-                className="object-cover object-center"
-            />
+            {embed ? (
+                <>
+                    {embed.type === "youtube" ? (
+                        <iframe
+                            src={embed.embedUrl}
+                            className="absolute inset-0 w-full h-full pointer-events-none"
+                            style={{ objectFit: "cover" }}
+                            allow="autoplay; encrypted-media"
+                            title={update.title}
+                        />
+                    ) : (
+                        <iframe
+                            src={embed.embedUrl}
+                            className="absolute inset-0 w-full h-full"
+                            style={{ objectFit: "cover" }}
+                            allow="autoplay; encrypted-media"
+                            title={update.title}
+                        />
+                    )}
+                </>
+            ) : (
+                <Image
+                    src={update.image || "/kirtan-saanjh/mountains.jpg"}
+                    alt={update.title}
+                    fill
+                    className="object-cover object-center"
+                />
+            )}
             <div className="absolute inset-0 bg-gradient-to-b from-black/50 via-black/20 to-black/60" />
 
             <div className="absolute top-0 left-0 right-0 p-5 z-10">

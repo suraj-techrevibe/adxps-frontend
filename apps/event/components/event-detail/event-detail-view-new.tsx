@@ -364,7 +364,7 @@ export function EventDetailViewNew({ eventInfo }: Props) {
                 <DrawerTitle>{eventInfo.title}</DrawerTitle>
                 <DrawerDescription className="sr-only">Book your tickets</DrawerDescription>
               </DrawerHeader>
-              <div className="px-4 pb-4 space-y-6">
+              <div className="flex-1 min-h-0 overflow-y-auto px-4 pb-4 space-y-6">
                 {!(eventInfo.allowCustomPrice && eventInfo.customPriceAmounts?.includes(0)) && (
                   <EventTicketActionCard eventInfo={eventInfo} hideMobileUI />
                 )}

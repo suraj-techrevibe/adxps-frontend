@@ -2,7 +2,8 @@
 
 import React from "react";
 import Image from "next/image";
-import { Phone, Globe } from "lucide-react";
+import Link from "next/link";
+import { Phone, Globe, FileText } from "lucide-react";
 import { useGetSectionContentQuery } from "@/store/api/kirtanSaanjhApi";
 
 interface SponsorItem {
@@ -89,9 +90,26 @@ export default function KirtanFooter(): React.ReactElement {
                         </div>
                     </div>
                 </div>
-                <div className="text-left md:text-right w-full flex flex-col justify-between items-start pt-6 sm:pt-0 md:items-end">
-                    <p className="text-white text-base flex items-center gap-2"><Phone size={16} /> {c.phone || "(02) 9059 8258"}</p>
+                <div className="w-full flex flex-col md:flex-row justify-between items-start gap-6 pt-8">
+                    <div className="flex flex-row flex-wrap items-center gap-x-5 gap-y-1">
+                        <span className="text-[#D4AF6A] text-xs font-semibold tracking-[0.12em] uppercase">Policies</span>
+                        <Link href="/policies?tab=terms" className="text-white/50 hover:text-[#F7941E] text-sm transition-colors">
+                            Terms & Conditions
+                        </Link>
+                        <Link href="/policies?tab=privacy" className="text-white/50 hover:text-[#F7941E] text-sm transition-colors">
+                            Privacy Policy
+                        </Link>
+                        <Link href="/policies?tab=volunteer-agreement" className="text-white/50 hover:text-[#F7941E] text-sm transition-colors">
+                            Volunteer Agreement
+                        </Link>
+                        <Link href="/policies?tab=media-consent" className="text-white/50 hover:text-[#F7941E] text-sm transition-colors">
+                            Media Consent
+                        </Link>
+                    </div>
+                    <div className="text-left md:text-right flex flex-col items-start md:items-end">
+                        <p className="text-white text-base flex items-center gap-2"><Phone size={16} /> {c.phone || "(02) 9059 8258"}</p>
                     <p className="text-white/80 text-base mt-1 flex items-center gap-2"><Globe size={16} /> {c.website || "kirtan.adxps.com.au"}</p>
+                    </div>
                 </div>
 
                 <div className="text-left md:text-right w-full flex flex-col justify-between items-start md:items-end">

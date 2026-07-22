@@ -4,6 +4,7 @@ import React from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import Link from "next/link";
 import { HeartHandshakeIcon, Loader2Icon, UsersIcon, MusicIcon, CameraIcon } from "lucide-react";
 import { toast } from "sonner";
 import { useGetSectionContentQuery } from "@/store/api/kirtanSaanjhApi";
@@ -80,6 +81,7 @@ export default function KirtanVolunteerForm(): React.ReactElement {
     const [createVolunteer, { isLoading }] = useCreateVolunteerMutation();
     const { data: content } = useGetSectionContentQuery("volunteer");
     const c = (content?.data ?? {}) as VolunteerContent;
+
 
     const helpAreas = (c.helpAreas ?? DEFAULT_HELP_AREAS) as readonly string[];
     const benefits = (c.benefits ?? DEFAULT_BENEFITS).map((b) => ({
@@ -291,6 +293,18 @@ export default function KirtanVolunteerForm(): React.ReactElement {
                                         </>
                                     )}
                                 </button>
+
+                                <p className="text-xs text-[#1a1a4e]/60 leading-relaxed text-center pt-2">
+                                    By registering, you agree to the{" "}
+                                    <Link
+                                        href="/policies?tab=volunteer-agreement"
+                                        target="_blank"
+                                        className="text-[#F7941E] hover:underline font-semibold"
+                                    >
+                                        Volunteer Agreement
+                                    </Link>
+                                    .
+                                </p>
                             </form>
                         </Form>
                     </div>

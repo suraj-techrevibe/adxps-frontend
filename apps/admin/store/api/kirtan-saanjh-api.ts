@@ -166,8 +166,8 @@ const kirtanSaanjhApi = apiSlice.injectEndpoints({
     >({
       query: (payload) => ({
         url: payload
-          ? `/kirtan-saanjh/updates?${payload}`
-          : `/kirtan-saanjh/updates`,
+          ? `/kirtan-saanjh/community-updates?${payload}`
+          : `/kirtan-saanjh/community-updates`,
       }),
       providesTags: (response) =>
         response
@@ -182,7 +182,7 @@ const kirtanSaanjhApi = apiSlice.injectEndpoints({
     }),
 
     getKirtanSaanjhUpdateById: builder.query<KirtanSaanjhUpdate, string>({
-      query: (id) => `/kirtan-saanjh/updates/${id}`,
+      query: (id) => `/kirtan-saanjh/community-updates/${id}`,
       providesTags: (response) => [
         { type: "KirtanSaanjhUpdates", id: response?.id },
         { type: "KirtanSaanjhUpdates", id: "PARTIAL-LIST" },
@@ -194,7 +194,7 @@ const kirtanSaanjhApi = apiSlice.injectEndpoints({
       KirtanSaanjhUpdatePayload
     >({
       query: (body) => ({
-        url: "/kirtan-saanjh/updates",
+        url: "/kirtan-saanjh/community-updates",
         method: "POST",
         body,
       }),
@@ -206,7 +206,7 @@ const kirtanSaanjhApi = apiSlice.injectEndpoints({
       { id: string; body: KirtanSaanjhUpdatePayload }
     >({
       query: (payload) => ({
-        url: `/kirtan-saanjh/updates/${payload.id}`,
+        url: `/kirtan-saanjh/community-updates/${payload.id}`,
         method: "PATCH",
         body: payload.body,
       }),
@@ -218,7 +218,7 @@ const kirtanSaanjhApi = apiSlice.injectEndpoints({
 
     deleteKirtanSaanjhUpdate: builder.mutation<void, string>({
       query: (id) => ({
-        url: `/kirtan-saanjh/updates/${id}`,
+        url: `/kirtan-saanjh/community-updates/${id}`,
         method: "DELETE",
       }),
       invalidatesTags: [{ type: "KirtanSaanjhUpdates", id: "PARTIAL-LIST" }],

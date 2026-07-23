@@ -25,6 +25,7 @@ import {
   UserPlusIcon,
   HandshakeIcon,
   FileTextIcon,
+  WorkflowIcon,
 } from "lucide-react";
 
 import { UserRoleEnum } from "@workspace/types/user";
@@ -49,6 +50,7 @@ type NavSublink = {
   url: string;
   icon: LucideIcon;
   roles: UserRoleEnum[];
+  target?: string;
 };
 
 type NavLink = {
@@ -333,6 +335,13 @@ const navLinks: NavLink[] = [
         url: "/contact-submissions",
         icon: MessageSquareQuoteIcon,
         roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+      },
+      {
+        title: "Queue Dashboard",
+        url: "https://api.adxps.com.au/v1/queues/admin",
+        icon: WorkflowIcon,
+        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+        target: "_blank",
       },
     ],
   },

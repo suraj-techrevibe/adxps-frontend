@@ -113,7 +113,7 @@ export function Sidebar({
                             }
                             className="data-[active=true]:bg-sidebar-primary data-[active=true]:text-sidebar-primary-foreground"
                           >
-                            <Link href={subitem.url} prefetch={false}>
+                            <Link href={subitem.url} prefetch={false} target={subitem.target} rel={subitem.target === "_blank" ? "noopener noreferrer" : undefined}>
                               <subitem.icon />
                               <span>{subitem.title}</span>
                             </Link>

@@ -22,14 +22,14 @@ interface CommunityUpdate {
     externalUrl: string | null;
 }
 
-function getYouTubeEmbedUrl(url: string): string | null {
+function getYouTubeVideoId(url: string): string | null {
     const patterns = [
         /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([a-zA-Z0-9_-]{11})/,
         /^([a-zA-Z0-9_-]{11})$/,
     ];
     for (const pattern of patterns) {
         const match = url.match(pattern);
-        if (match) return `https://www.youtube.com/embed/${match[1]}?autoplay=1&mute=1&loop=1&playlist=${match[1]}&controls=0&playsinline=1&rel=0`;
+        if (match?.[1]) return match[1];
     }
     return null;
 }
@@ -40,12 +40,92 @@ function getTikTokEmbedUrl(url: string): string | null {
     return null;
 }
 
-function getVideoEmbedUrl(url: string): { type: "youtube"; embedUrl: string } | { type: "tiktok"; embedUrl: string } | null {
-    const youtube = getYouTubeEmbedUrl(url);
-    if (youtube) return { type: "youtube", embedUrl: youtube };
+function getVideoEmbedUrl(url: string): { type: "youtube"; videoId: string } | { type: "tiktok"; embedUrl: string } | null {
+    const videoId = getYouTubeVideoId(url);
+    if (videoId) return { type: "youtube", videoId };
     const tiktok = getTikTokEmbedUrl(url);
     if (tiktok) return { type: "tiktok", embedUrl: tiktok };
     return null;
+}
+
+let ytPlayerCounter = 0;
+
+function createYouTubePlayer(containerId: string, videoId: string): Promise<any> {
+    return new Promise((resolve) => {
+        function init() {
+            const player = new (window as any).YT.Player(containerId, {
+                videoId,
+                height: "100%",
+                width: "100%",
+                playerVars: {
+                    autoplay: 1,
+                    controls: 0,
+                    loop: 1,
+                    playlist: videoId,
+                    mute: 1,
+                    playsinline: 1,
+                    rel: 0,
+                    modestbranding: 1,
+                    iv_load_policy: 3,
+                    fs: 0,
+                    disablekb: 1,
+                    cc_load_policy: 0,
+                },
+                events: {
+                    onReady: (event: any) => {
+                        event.target.mute();
+                        event.target.playVideo();
+                        resolve(player);
+                    },
+                },
+            });
+        }
+
+        if (typeof (window as any).YT?.Player === "function") {
+            init();
+            return;
+        }
+
+        const existing = document.querySelector<HTMLScriptElement>(
+            'script[src="https://www.youtube.com/iframe_api"]'
+        );
+        if (!existing) {
+            const tag = document.createElement("script");
+            tag.src = "https://www.youtube.com/iframe_api";
+            document.head.appendChild(tag);
+        }
+
+        const orig = (window as any).onYouTubeIframeAPIReady;
+        (window as any).onYouTubeIframeAPIReady = () => {
+            orig?.();
+            init();
+        };
+    });
+}
+
+function YouTubeAutoPlayer({ videoId }: { videoId: string }) {
+    const containerRef = useRef<HTMLDivElement>(null);
+    const playerRef = useRef<any>(null);
+    const instanceId = `yt-player-${++ytPlayerCounter}`;
+
+    useEffect(() => {
+        if (containerRef.current) {
+            containerRef.current.id = instanceId;
+        }
+
+        createYouTubePlayer(instanceId, videoId).then((player) => {
+            playerRef.current = player;
+        });
+
+        return () => {
+            if (playerRef.current && typeof playerRef.current.destroy === "function") {
+                playerRef.current.destroy();
+                playerRef.current = null;
+            }
+        };
+    }, [videoId, instanceId]);
+
+    return <div ref={containerRef} className="absolute inset-0 w-full h-full [&_iframe]:pointer-events-none [&_iframe]:w-full [&_iframe]:h-full" />;
 }
 
 function UpdateCard({ update }: { update: CommunityUpdate }): React.ReactElement {
@@ -57,25 +137,17 @@ function UpdateCard({ update }: { update: CommunityUpdate }): React.ReactElement
                 boxShadow: "0 2.55px 17px 0 rgba(0,0,0,0.4)",
             }}>
             {embed ? (
-                <>
-                    {embed.type === "youtube" ? (
-                        <iframe
-                            src={embed.embedUrl}
-                            className="absolute inset-0 w-full h-full pointer-events-none"
-                            style={{ objectFit: "cover" }}
-                            allow="autoplay; encrypted-media"
-                            title={update.title}
-                        />
-                    ) : (
-                        <iframe
-                            src={embed.embedUrl}
-                            className="absolute inset-0 w-full h-full"
-                            style={{ objectFit: "cover" }}
-                            allow="autoplay; encrypted-media"
-                            title={update.title}
-                        />
-                    )}
-                </>
+                embed.type === "youtube" ? (
+                    <YouTubeAutoPlayer videoId={embed.videoId} />
+                ) : (
+                    <iframe
+                        src={embed.embedUrl}
+                        className="absolute inset-0 w-full h-full"
+                        style={{ objectFit: "cover" }}
+                        allow="autoplay; encrypted-media"
+                        title={update.title}
+                    />
+                )
             ) : (
                 <Image
                     src={update.image || "/kirtan-saanjh/mountains.jpg"}

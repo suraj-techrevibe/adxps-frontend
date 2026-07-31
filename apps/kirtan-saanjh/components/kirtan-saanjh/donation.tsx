@@ -4,10 +4,19 @@ import React, { useMemo, useState, ChangeEvent } from "react";
 import Image from "next/image";
 import { Loader2Icon } from "lucide-react";
 import { toast } from "sonner";
-import { useCreateDonationCheckoutMutation, useGetSectionContentQuery } from "@/store/api/kirtanSaanjhApi";
+import { useCreateDonationCheckoutMutation, useGetTotalRaisedQuery, useGetSectionContentQuery } from "@/store/api/kirtanSaanjhApi";
 
 const DEFAULT_PRESET_AMOUNTS = [10, 25, 50, 100] as const;
 const DEFAULT_HORAC_SHARE = 0.1;
+
+function formatCurrency(amount: number): string {
+  return new Intl.NumberFormat("en-AU", {
+    style: "currency",
+    currency: "AUD",
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 0,
+  }).format(amount);
+}
 
 interface DonationContent {
     label?: string;
@@ -45,7 +54,7 @@ function ContributeButton({ amount }: { amount: number }): React.ReactElement {
         <button
             onClick={handleClick}
             disabled={isLoading}
-            className="rounded-xl bg-[#1a1a4e] text-white font-semibold uppercase tracking-[0.18em] text-sm h-12 px-8 hover:bg-[#2a2a6e] transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2"
+            className="rounded-xl bg-[#1a1a4e] text-white font-semibold uppercase tracking-[0.18em] text-sm h-12 px-8 hover:bg-[#2a2a6e] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 animate-bounce shadow-[0_0_20px_rgba(247,148,30,0.3)] hover:shadow-[0_0_30px_rgba(247,148,30,0.5)]"
         >
             {isLoading ? (
                 <Loader2Icon className="size-4 animate-spin" />
@@ -53,6 +62,28 @@ function ContributeButton({ amount }: { amount: number }): React.ReactElement {
                 "Contribute Now"
             )}
         </button>
+    );
+}
+
+function RaisedAmounts(): React.ReactElement {
+    const { data, isLoading } = useGetTotalRaisedQuery("30d");
+    const raised30Days = data?.raised30Days ?? 0;
+
+    return (
+        <div className="flex items-center justify-center gap-2 mb-4">
+            {isLoading ? (
+                <div className="w-56 h-10 rounded-xl bg-white/10 animate-pulse" />
+            ) : (
+                <>
+                    <span className="text-sm md:text-base font-bold text-[#F7941E] tabular-nums">
+                        {formatCurrency(raised30Days)}
+                    </span>
+                    <span className="text-white/50 text-[0.6rem] tracking-widest uppercase">
+                        Raised in Last 30 Days
+                    </span>
+                </>
+            )}
+        </div>
     );
 }
 
@@ -102,7 +133,7 @@ export default function KirtanDonationSection(): React.ReactElement {
                         {c.description
                             ? c.description.replace("{horacShare}", String(HORAC_SHARE * 100))
                             : `Every contribution helps run the next Kirtan Saanjh — and ${HORAC_SHARE * 100}% moves straight on to HORAC Nepal.`}
-                    </p>
+                     </p>
 
                     {/* Preset amounts — pill style */}
                     <div className="flex flex-wrap justify-center gap-3 mb-8 rounded-full bg-black/25 p-1.5 border border-white/10">
@@ -161,22 +192,11 @@ export default function KirtanDonationSection(): React.ReactElement {
                         </div>
                     </div>
 
-                    {/* HORAC note */}
-                    <div className="flex flex-col sm:flex-row items-center gap-4 mb-8 max-w-3xl">
-                        <div className="relative w-12 h-12 flex-shrink-0">
-                            <Image src={c.horacLogoImage || "/kirtan-saanjh/horalogo.png"} alt="HORAC Nepal" fill className="object-contain" />
-                        </div>
-                        <p className="text-white/70 text-base leading-relaxed">
-                            {c.horacDescription || (
-                                <><span className="text-[#F7941E] font-bold">{HORAC_SHARE * 100}%</span> of your contribution is directed to{" "}
-                                <span className="text-[#F7941E]/90 font-semibold">HORAC Nepal&apos;s</span> children&apos;s home in Kathmandu.
-                                The rest supports venue, music, and running future gatherings.</>
-                            )}
-                        </p>
-                    </div>
-
                     {/* CTA */}
                     <ContributeButton amount={amount} />
+
+                    {/* Raised amounts */}
+                    <RaisedAmounts />
                 </div>
             </section>
         </div>

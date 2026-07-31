@@ -52,6 +52,11 @@ interface PaginatedResponse<T> {
 
 type ContentSectionResponse = KirtanSaanjhContent;
 
+interface TotalRaisedResponse {
+    totalRaised: number;
+    raised30Days: number;
+}
+
 const kirtanSaanjhApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     createVolunteer: builder.mutation<void, CreateVolunteerPayload>({
@@ -85,6 +90,10 @@ const kirtanSaanjhApi = apiSlice.injectEndpoints({
       query: () => "/kirtan-saanjh/community-updates",
     }),
 
+    getTotalRaised: builder.query<TotalRaisedResponse, string | void>({
+      query: (duration) => `/kirtan-saanjh/donations/raised${duration ? `?duration=${duration}` : ""}`,
+    }),
+
     getSectionContent: builder.query<ContentSectionResponse, string>({
       query: (sectionId) => `/kirtan-saanjh/sections/${sectionId}`,
       providesTags: (_result, _error, sectionId) => [
@@ -113,6 +122,7 @@ export const {
   useCreatePartnerMutation,
   useCreateDonationCheckoutMutation,
   useGetCommunityUpdatesQuery,
+  useGetTotalRaisedQuery,
   useGetSectionContentQuery,
   useUpdateSectionContentMutation,
 } = kirtanSaanjhApi;

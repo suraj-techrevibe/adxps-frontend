@@ -10,12 +10,12 @@ const DEFAULT_PRESET_AMOUNTS = [10, 25, 50, 100] as const;
 const DEFAULT_HORAC_SHARE = 0.1;
 
 function formatCurrency(amount: number): string {
-  return new Intl.NumberFormat("en-AU", {
-    style: "currency",
-    currency: "AUD",
-    minimumFractionDigits: 0,
-    maximumFractionDigits: 0,
-  }).format(amount);
+    return new Intl.NumberFormat("en-AU", {
+        style: "currency",
+        currency: "AUD",
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 0,
+    }).format(amount);
 }
 
 interface DonationContent {
@@ -88,7 +88,7 @@ function RaisedAmounts(): React.ReactElement {
 }
 
 export default function KirtanDonationSection(): React.ReactElement {
-    const { data: content } = useGetSectionContentQuery("donation");
+    const { data: content } = useGetSectionContentQuery("contribution");
     const c = (content?.data ?? {}) as DonationContent;
 
     const PRESET_AMOUNTS = c.presetAmounts ?? DEFAULT_PRESET_AMOUNTS;
@@ -113,7 +113,7 @@ export default function KirtanDonationSection(): React.ReactElement {
             <section id="contribute" className="relative w-full overflow-hidden" style={{ minHeight: "560px" }}>
 
                 {/* BG image */}
-                <Image src={c.backgroundImage || "/kirtan-saanjh/donation.jpg"} alt="Donation background" fill className="object-cover object-center" priority />
+                <Image src={c.backgroundImage || "/kirtan-saanjh/contribution.jpg"} alt="Contribution background" fill className="object-cover object-center" priority />
 
                 {/* Dark overlay */}
                 <div className="absolute inset-0 bg-black/55 pointer-events-none" />
@@ -133,7 +133,7 @@ export default function KirtanDonationSection(): React.ReactElement {
                         {c.description
                             ? c.description.replace("{horacShare}", String(HORAC_SHARE * 100))
                             : `Every contribution helps run the next Kirtan Saanjh — and ${HORAC_SHARE * 100}% moves straight on to HORAC Nepal.`}
-                     </p>
+                    </p>
 
                     {/* Preset amounts — pill style */}
                     <div className="flex flex-wrap justify-center gap-3 mb-8 rounded-full bg-black/25 p-1.5 border border-white/10">

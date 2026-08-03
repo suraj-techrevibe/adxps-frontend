@@ -121,17 +121,17 @@ export const POLICIES: Policy[] = [
       {
         title: "3. Information We Collect",
         content:
-          "We only collect personal information that is reasonably necessary for the operation of Kirtan Saanjh.\n\nDepending on your interaction with us, we may collect:\n\nPersonal Information\n\u2022 Full Name\n\u2022 Mobile Number\n\u2022 Email Address\n\u2022 Residential or Postal Address\n\u2022 Date of Birth (where required)\n\u2022 Emergency Contact Details\n\u2022 Volunteer Application Information\n\u2022 Program Partner Information\n\u2022 Sponsor Information\n\u2022 Artist or Musician Information\n\u2022 Donation Records\n\u2022 Ticket Purchase Records\n\u2022 Participation History\n\nTechnical Information\nWhen you visit our website, we may automatically collect:\n\n\u2022 IP Address\n\u2022 Browser Type\n\u2022 Device Information\n\u2022 Operating System\n\u2022 Website Usage Statistics\n\u2022 Pages Visited\n\u2022 Date and Time of Access\n\u2022 Cookies and Similar Technologies",
+          "We only collect personal information that is reasonably necessary for the operation of Kirtan Saanjh.\n\nDepending on your interaction with us, we may collect:\n\nPersonal Information\n\u2022 Full Name\n\u2022 Mobile Number\n\u2022 Email Address\n\u2022 Residential or Postal Address\n\u2022 Date of Birth (where required)\n\u2022 Emergency Contact Details\n\u2022 Volunteer Application Information\n\u2022 Program Partner Information\n\u2022 Sponsor Information\n\u2022 Artist or Musician Information\n\u2022 Contribution Records\n\u2022 Ticket Purchase Records\n\u2022 Participation History\n\nTechnical Information\nWhen you visit our website, we may automatically collect:\n\n\u2022 IP Address\n\u2022 Browser Type\n\u2022 Device Information\n\u2022 Operating System\n\u2022 Website Usage Statistics\n\u2022 Pages Visited\n\u2022 Date and Time of Access\n\u2022 Cookies and Similar Technologies",
       },
       {
         title: "4. How We Collect Information",
         content:
-          "We may collect your information when you:\n\n\u2022 Purchase event tickets.\n\u2022 Register for Kirtan Saanjh programs.\n\u2022 Submit a volunteer application.\n\u2022 Apply as a program partner.\n\u2022 Make a donation.\n\u2022 Subscribe to newsletters.\n\u2022 Contact us through our website.\n\u2022 Complete online forms.\n\u2022 Participate in surveys.\n\u2022 Interact with our social media pages.\n\u2022 Attend Kirtan Saanjh events.",
+          "We may collect your information when you:\n\n\u2022 Purchase event tickets.\n\u2022 Register for Kirtan Saanjh programs.\n\u2022 Submit a volunteer application.\n\u2022 Apply as a program partner.\n\u2022 Make a contribution.\n\u2022 Subscribe to newsletters.\n\u2022 Contact us through our website.\n\u2022 Complete online forms.\n\u2022 Participate in surveys.\n\u2022 Interact with our social media pages.\n\u2022 Attend Kirtan Saanjh events.",
       },
       {
         title: "5. Why We Collect Your Information",
         content:
-          "We collect personal information for purposes including:\n\n\u2022 Event registration and administration.\n\u2022 Ticket management.\n\u2022 Volunteer recruitment and coordination.\n\u2022 Program partner management.\n\u2022 Sponsor management.\n\u2022 Artist and performer coordination.\n\u2022 Donation processing.\n\u2022 Customer support.\n\u2022 Responding to enquiries.\n\u2022 Event communication.\n\u2022 Emergency contact where required.\n\u2022 Security and fraud prevention.\n\u2022 Website improvement.\n\u2022 Legal and regulatory compliance.\n\u2022 Charitable reporting.\n\u2022 Internal administration.",
+          "We collect personal information for purposes including:\n\n\u2022 Event registration and administration.\n\u2022 Ticket management.\n\u2022 Volunteer recruitment and coordination.\n\u2022 Program partner management.\n\u2022 Sponsor management.\n\u2022 Artist and performer coordination.\n\u2022 Contribution processing.\n\u2022 Customer support.\n\u2022 Responding to enquiries.\n\u2022 Event communication.\n\u2022 Emergency contact where required.\n\u2022 Security and fraud prevention.\n\u2022 Website improvement.\n\u2022 Legal and regulatory compliance.\n\u2022 Charitable reporting.\n\u2022 Internal administration.",
       },
       {
         title: "6. Communications",
@@ -146,7 +146,7 @@ export const POLICIES: Policy[] = [
       {
         title: "8. Donations",
         content:
-          "Where you make a donation through our website, we may collect information necessary to process your contribution.\n\nDonation records may be maintained for:\n\n\u2022 Accounting purposes\n\u2022 Financial reporting\n\u2022 Compliance requirements\n\u2022 Internal auditing\n\u2022 Charitable reporting\n\nAs outlined in our Terms & Conditions:\n\n10% of ticket sale revenue, and\n10% of donations received through our website\nwill be contributed to our nominated charitable foundation supporting underprivileged children.",
+          "Where you make a contribution through our website, we may collect information necessary to process your contribution.\n\nDonation records may be maintained for:\n\n\u2022 Accounting purposes\n\u2022 Financial reporting\n\u2022 Compliance requirements\n\u2022 Internal auditing\n\u2022 Charitable reporting\n\nAs outlined in our Terms & Conditions:\n\n10% of ticket sale revenue, and\n10% of donations received through our website\nwill be contributed to our nominated charitable foundation supporting underprivileged children.",
       },
       {
         title: "9. Cookies",

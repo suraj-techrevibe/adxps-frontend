@@ -3,7 +3,7 @@ import { PaginatedResponse } from "@workspace/types/response";
 import {
   KirtanSaanjhVolunteer,
   KirtanSaanjhPartner,
-  KirtanSaanjhDonation,
+  KirtanSaanjhContribution,
   KirtanSaanjhUpdate,
   KirtanSaanjhUpdatePayload,
   KirtanSaanjhWorkflowUpdatePayload,
@@ -123,7 +123,7 @@ const kirtanSaanjhApi = apiSlice.injectEndpoints({
 
     // Donations
     getKirtanSaanjhDonations: builder.query<
-      PaginatedResponse<KirtanSaanjhDonation>,
+      PaginatedResponse<KirtanSaanjhContribution>,
       string | void
     >({
       query: (payload) => ({
@@ -143,7 +143,7 @@ const kirtanSaanjhApi = apiSlice.injectEndpoints({
           : [{ type: "KirtanSaanjhDonations", id: "PARTIAL-LIST" }],
     }),
 
-    getKirtanSaanjhDonationById: builder.query<KirtanSaanjhDonation, string>({
+    getKirtanSaanjhDonationById: builder.query<KirtanSaanjhContribution, string>({
       query: (id) => `/kirtan-saanjh/donations/${id}`,
       providesTags: (response) => [
         { type: "KirtanSaanjhDonations", id: response?.id },

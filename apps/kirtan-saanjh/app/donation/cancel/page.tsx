@@ -6,8 +6,8 @@ import { Button } from "@workspace/ui/components/button";
 import { Card, CardContent, CardFooter } from "@workspace/ui/components/card";
 
 export const metadata: Metadata = {
-  title: "Donation Cancelled | Kirtan Saanjh",
-  description: "Your donation was cancelled.",
+  title: "Contribution Cancelled | Kirtan Saanjh",
+  description: "Your contribution was cancelled.",
 };
 
 export default function DonationCancelPage() {
@@ -17,7 +17,7 @@ export default function DonationCancelPage() {
         <CardContent className="flex flex-col gap-4 items-center text-center pt-4">
           <CircleXIcon className="size-14 text-white/50" />
           <div className="space-y-2">
-            <h2 className="font-bold text-2xl">Donation Cancelled</h2>
+            <h2 className="font-bold text-2xl">Contribution Cancelled</h2>
             <p className="text-sm text-white/70">
               No payment has been charged. If you change your mind,
               we&apos;d love your support!

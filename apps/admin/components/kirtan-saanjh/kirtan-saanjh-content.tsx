@@ -151,7 +151,7 @@ function SponsorEditor({ value, onChange }: { value: SponsorItem[]; onChange: (v
     <div className="space-y-2">
       {items.map((s, i) => (
         <div key={i} className="flex gap-2 items-start">
-            <ImageField value={s.src} onChange={(v) => onChange(upd(items, i, { src: v }) as SponsorItem[])} placeholder="Image URL" />
+          <ImageField value={s.src} onChange={(v) => onChange(upd(items, i, { src: v }) as SponsorItem[])} placeholder="Image URL" />
           <Input className="flex-1" value={s.label} onChange={(e) => onChange(upd(items, i, { label: e.target.value }) as SponsorItem[])} placeholder="GOLD SPONSOR" />
           <Button variant="ghost" size="sm" onClick={() => onChange(items.filter((_, idx) => idx !== i))}><Trash2Icon className="size-3" /></Button>
         </div>
@@ -352,8 +352,8 @@ const SECTIONS: SectionConfig[] = [
     ),
   },
   {
-    key: KirtanSaanjhContentSectionEnum.DONATION,
-    title: "Donation Section",
+    key: KirtanSaanjhContentSectionEnum.CONTRIBUTION,
+    title: "Contribution Section",
     fields: (d, set) => (
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <SectionField label="Label"><Input value={String(d.label || "")} onChange={(e) => set({ ...d, label: e.target.value })} placeholder="Support the Movement" /></SectionField>
@@ -361,7 +361,7 @@ const SECTIONS: SectionConfig[] = [
         <SectionField label="CTA Text"><Input value={String(d.ctaText || "")} onChange={(e) => set({ ...d, ctaText: e.target.value })} placeholder="Contribute Now" /></SectionField>
         <SectionField label="Currency"><Input value={String(d.currency || "")} onChange={(e) => set({ ...d, currency: e.target.value })} placeholder="AUD" /></SectionField>
         <SectionField label="HORAC Share %"><Input type="number" value={d.horacShare != null ? Number(d.horacShare) : ""} onChange={(e) => set({ ...d, horacShare: Number(e.target.value) })} placeholder="0.1" /></SectionField>
-        <SectionField label="Background Image"><ImageField value={String(d.backgroundImage || "")} onChange={(v) => set({ ...d, backgroundImage: v })} placeholder="/kirtan-saanjh/donation.jpg" /></SectionField>
+        <SectionField label="Background Image"><ImageField value={String(d.backgroundImage || "")} onChange={(v) => set({ ...d, backgroundImage: v })} placeholder="/kirtan-saanjh/contribution.jpg" /></SectionField>
         <SectionField label="HORAC Logo Image"><ImageField value={String(d.horacLogoImage || "")} onChange={(v) => set({ ...d, horacLogoImage: v })} placeholder="/kirtan-saanjh/horalogo.png" /></SectionField>
         <div className="sm:col-span-2"><SectionField label="Preset Amounts"><NumberListEditor value={(d.presetAmounts || []) as number[]} onChange={(v) => set({ ...d, presetAmounts: v })} /></SectionField></div>
         <div className="sm:col-span-2"><SectionField label="Description"><Textarea value={String(d.description || "")} onChange={(e) => set({ ...d, description: e.target.value })} rows={3} /></SectionField></div>

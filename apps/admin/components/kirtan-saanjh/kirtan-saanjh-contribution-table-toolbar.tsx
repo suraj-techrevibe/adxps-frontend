@@ -9,17 +9,17 @@ import { FiscalYearFilter } from "@/components/shared/fiscal-year-filter";
 import { kirtanSaanjhPaymentStatuses } from "@/constants/kirtan-saanjh/kirtan-saanjh-statuses";
 import { kirtanSaanjhColumnHeaderMaps } from "@/constants/kirtan-saanjh/kirtan-saanjh-column-headers";
 
-interface KirtanSaanjhDonationTableToolbarProps<TData> {
+interface KirtanSaanjhContributionTableToolbarProps<TData> {
   table: Table<TData>;
   fiscalYearFilter?: string[];
   onFiscalYearFilterChange?: (value: string[]) => void;
 }
 
-export function KirtanSaanjhDonationTableToolbar<TData>({
+export function KirtanSaanjhContributionTableToolbar<TData>({
   table,
   fiscalYearFilter = [],
   onFiscalYearFilterChange,
-}: KirtanSaanjhDonationTableToolbarProps<TData>) {
+}: KirtanSaanjhContributionTableToolbarProps<TData>) {
   return (
     <div className="flex gap-2 items-center justify-between">
       <div className="flex flex-1 items-center gap-2">

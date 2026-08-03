@@ -6,8 +6,8 @@ import { Button } from "@workspace/ui/components/button";
 import { Card, CardContent, CardFooter } from "@workspace/ui/components/card";
 
 export const metadata: Metadata = {
-  title: "Donation Successful | Kirtan Saanjh",
-  description: "Thank you for your donation to Kirtan Saanjh.",
+  title: "Contribution Successful | Kirtan Saanjh",
+  description: "Thank you for your contribution to Kirtan Saanjh.",
 };
 
 export default function DonationSuccessPage() {

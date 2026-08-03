@@ -17,13 +17,13 @@ import {
 
 import { DataTable } from "@/components/shared/data-table";
 import { DataTablePagination } from "@/components/shared/data-table-pagination";
-import { KirtanSaanjhDonationTableToolbar } from "@/components/kirtan-saanjh/kirtan-saanjh-donation-table-toolbar";
-import { kirtanSaanjhDonationTableColumns } from "@/components/kirtan-saanjh/kirtan-saanjh-donation-table-columns";
+import { KirtanSaanjhContributionTableToolbar } from "@/components/kirtan-saanjh/kirtan-saanjh-contribution-table-toolbar";
+import { kirtanSaanjhContributionTableColumns } from "@/components/kirtan-saanjh/kirtan-saanjh-contribution-table-columns";
 
 import { getDefaultFiscalYear } from "@/components/shared/fiscal-year-filter";
 import { useGetKirtanSaanjhDonationsQuery } from "@/store/api/kirtan-saanjh-api";
 
-export function KirtanSaanjhDonationTable() {
+export function KirtanSaanjhContributionTable() {
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({});
   const [sorting, setSorting] = React.useState<SortingState>([]);
@@ -80,7 +80,7 @@ export function KirtanSaanjhDonationTable() {
 
   const table = useReactTable({
     data: donations?.results ?? [],
-    columns: kirtanSaanjhDonationTableColumns,
+    columns: kirtanSaanjhContributionTableColumns,
     state: {
       sorting,
       columnVisibility,
@@ -105,7 +105,7 @@ export function KirtanSaanjhDonationTable() {
 
   return (
     <div className="space-y-4">
-      <KirtanSaanjhDonationTableToolbar
+      <KirtanSaanjhContributionTableToolbar
         table={table}
         fiscalYearFilter={fiscalYearFilter}
         onFiscalYearFilterChange={handleFiscalYearFilterChange}

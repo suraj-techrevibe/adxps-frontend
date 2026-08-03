@@ -5,15 +5,15 @@ import { createColumnHelper } from "@tanstack/react-table";
 
 import { Badge } from "@workspace/ui/components/badge";
 import { DataTableColumnHeader } from "@/components/shared/data-table-column-header";
-import { KirtanSaanjhDonationTableRowActions } from "@/components/kirtan-saanjh/kirtan-saanjh-donation-table-row-actions";
+import { KirtanSaanjhContributionTableRowActions } from "@/components/kirtan-saanjh/kirtan-saanjh-contribution-table-row-actions";
 import { cn } from "@workspace/ui/lib/utils";
-import { KirtanSaanjhDonation } from "@workspace/types/kirtan-saanjh";
+import { KirtanSaanjhContribution } from "@workspace/types/kirtan-saanjh";
 import { kirtanSaanjhPaymentStatuses } from "@/constants/kirtan-saanjh/kirtan-saanjh-statuses";
 import { kirtanSaanjhColumnHeaderMaps } from "@/constants/kirtan-saanjh/kirtan-saanjh-column-headers";
 
-const columnHelper = createColumnHelper<KirtanSaanjhDonation>();
+const columnHelper = createColumnHelper<KirtanSaanjhContribution>();
 
-export const kirtanSaanjhDonationTableColumns = [
+export const kirtanSaanjhContributionTableColumns = [
   columnHelper.accessor("id", {
     header: (info) => (
       <DataTableColumnHeader
@@ -143,7 +143,7 @@ export const kirtanSaanjhDonationTableColumns = [
 
   columnHelper.display({
     id: "actions",
-    cell: (info) => <KirtanSaanjhDonationTableRowActions row={info.row} />,
+    cell: (info) => <KirtanSaanjhContributionTableRowActions row={info.row} />,
     enableSorting: false,
     enableHiding: false,
   }),

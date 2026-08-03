@@ -54,7 +54,7 @@ function ContributeButton({ amount }: { amount: number }): React.ReactElement {
         <button
             onClick={handleClick}
             disabled={isLoading}
-            className="rounded-xl bg-[#1a1a4e] text-white font-semibold uppercase tracking-[0.18em] text-sm h-12 px-8 hover:bg-[#2a2a6e] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 animate-bounce shadow-[0_0_20px_rgba(247,148,30,0.3)] hover:shadow-[0_0_30px_rgba(247,148,30,0.5)]"
+            className="rounded-xl bg-[#1a1a4e] text-white font-semibold uppercase tracking-[0.18em] text-sm h-12 px-8 hover:bg-[#2a2a6e] transition-all cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed inline-flex items-center justify-center gap-2 hover:shadow-[0_0_30px_rgba(247,148,30,0.1)]"
         >
             {isLoading ? (
                 <Loader2Icon className="size-4 animate-spin" />
@@ -70,7 +70,7 @@ function RaisedAmounts(): React.ReactElement {
     const raised30Days = data?.raised30Days ?? 0;
 
     return (
-        <div className="flex items-center justify-center gap-2 mb-4">
+        <div className="flex items-center justify-center gap-2 mt-2 mb-4">
             {isLoading ? (
                 <div className="w-56 h-10 rounded-xl bg-white/10 animate-pulse" />
             ) : (

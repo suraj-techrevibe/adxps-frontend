@@ -77,7 +77,7 @@ export default function KirtanHeader(): React.ReactElement | null {
                         scrolled ? "opacity-100" : "opacity-90"
                     )}>
                         <Image
-                            src={c.logoImage || "/kirtan-saanjh/log.png"}
+                            src={c.logoImage || "/kirtan-saanjh/Kirtan-saanjh-logo-file/horizantel-header-logo-svg-01.svg"}
                             alt="Kirtan Saanjh"
                             fill
                             className="object-contain object-left"

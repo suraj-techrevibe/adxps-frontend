@@ -80,7 +80,7 @@ export default function KirtanFooter(): React.ReactElement {
                     <div className="flex flex-col md:flex-row justify-between items-start gap-4 md:gap-0">
                         <div>
                             <div className="relative" style={{ width: "clamp(160px, 25vw, 280px)", height: "clamp(50px, 8vw, 80px)" }}>
-                                <Image src={c.logoImage || "/kirtan-saanjh/log.png"} alt="Kirtan Saanjh" fill className="object-contain object-left" />
+                                <Image src={c.logoImage || "/kirtan-saanjh/Kirtan-saanjh-logo-file/Footer-logo-horeantel-svg.svg"} alt="Kirtan Saanjh" fill className="object-contain object-left" />
                             </div>
                             <p className="text-[#B08F68] leading-none"
                                 style={{ fontFamily: "Poppins, sans-serif", fontWeight: 400, fontSize: "clamp(0.95rem, 3vw, 1.5rem)" }}>

@@ -387,6 +387,7 @@ const SECTIONS: SectionConfig[] = [
     fields: (d, set) => (
       <div className="grid grid-cols-1 gap-4">
         <SectionField label="Logo Image"><ImageField value={String(d.logoImage || "")} onChange={(v) => set({ ...d, logoImage: v })} placeholder="/kirtan-saanjh/log.png" /></SectionField>
+        <SectionField label="Favicon" description="Browser tab icon. Use .ico or .png format."><ImageField value={String(d.favicon || "")} onChange={(v) => set({ ...d, favicon: v })} placeholder="/icons/favicon.ico" /></SectionField>
         <SectionField label="Nav Links"><NavLinkEditor value={(d.navLinks || []) as any} onChange={(v) => set({ ...d, navLinks: v })} /></SectionField>
       </div>
     ),

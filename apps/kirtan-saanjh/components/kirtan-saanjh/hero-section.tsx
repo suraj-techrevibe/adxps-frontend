@@ -15,6 +15,7 @@ interface HeroContent {
   pillars?: { icon: string; label: string }[];
   backgroundImage?: string;
   instrumentsImage?: string;
+  ctaButtons?: { label: string; href: string; variant?: string }[];
 }
 
 const DEFAULT_PILLARS = [
@@ -99,19 +100,22 @@ export default function KirtanSaanjhHero(): React.ReactElement {
                     <EventInfoBar />
 
                     <div className="flex flex-row items-center gap-2 w-full sm:w-auto px-6 sm:px-0">
-
-                        <Link href="https://event.adxps.com.au/events/kirtan-saanjh-sydney-0TjK_7hy8b" className="flex-1 sm:flex-none">
-
-                            <Button className="font-bold uppercase cursor-pointer text-white text-[0.65rem] sm:text-sm leading-tight bg-[#1a1a4e] hover:bg-[#2a2a6e] w-full sm:w-[226px] h-12 px-2 sm:px-6 py-1.5 rounded-xl transition-colors">
-                                Reserve Your Place
-                            </Button>
-                        </Link>
-
-                        <Link href="/community-form" className="flex-1 sm:flex-none">
-                            <Button className="font-bold uppercase cursor-pointer text-white text-[0.65rem] sm:text-sm leading-tight bg-[rgba(20,12,4,0.55)] hover:bg-white/10 border border-white w-full sm:w-[226px] h-12 px-2 sm:px-6 py-1.5 rounded-xl transition-colors">
-                                Join the Community
-                            </Button>
-                        </Link>
+                        {(c.ctaButtons || [
+                            { label: "Reserve Your Place", href: "https://event.adxps.com.au/events/kirtan-saanjh-sydney", variant: "primary" },
+                            { label: "Join the Community", href: "/community-form", variant: "secondary" },
+                        ]).map((btn) => (
+                            <Link key={btn.href} href={btn.href} className="flex-1 sm:flex-none">
+                                <Button
+                                    className={`font-bold uppercase cursor-pointer text-white text-[0.65rem] sm:text-sm leading-tight w-full sm:w-[226px] h-12 px-2 sm:px-6 py-1.5 rounded-xl transition-colors ${
+                                        btn.variant === "primary"
+                                            ? "bg-[#1a1a4e] hover:bg-[#2a2a6e]"
+                                            : "bg-[rgba(20,12,4,0.55)] hover:bg-white/10 border border-white"
+                                    }`}
+                                >
+                                    {btn.label}
+                                </Button>
+                            </Link>
+                        ))}
                     </div>
                 </div>
 

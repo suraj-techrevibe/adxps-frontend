@@ -74,7 +74,7 @@ export default function KirtanWhySection(): React.ReactElement {
 
                         <Reveal delay={0.05}>
                             <h2 className="mt-2 text-[1.6rem] font-semibold leading-[1.2] text-white md:text-[1.9rem]">
-                                {c.whyHeading || "A Moment of Stillness,<br />A Journey Within."}
+                                {c.whyHeading || "A Moment of Stillness,A Journey Within."}
                             </h2>
                         </Reveal>
 

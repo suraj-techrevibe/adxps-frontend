@@ -11,7 +11,7 @@ type NavLinkItem = {
 
 export const navLinks: NavLinkItem[] = [
   {
-    href: "/#visas",
+    href: "/visa-services",
     title: "Visa Services",
   },
   {

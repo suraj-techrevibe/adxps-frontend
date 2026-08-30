@@ -13,7 +13,6 @@ import { footerLinks } from "@/constants/footer-links";
 export function Footer() {
   return (
     <footer className="relative w-full overflow-hidden bg-[#fff7e9] text-[#2b2768]">
-      {/* Support Strip */}
       <div className="relative border-y border-[#2b2768]/20 bg-[#ffe6bd]">
         <div className="pointer-events-none absolute inset-0 opacity-[0.12]">
           <div className="absolute left-[8%] top-1/2 h-32 w-32 -translate-y-1/2 rounded-full border-[28px] border-[#2b2768]" />
@@ -51,25 +50,24 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Main Footer */}
       <div className="relative overflow-hidden bg-[linear-gradient(180deg,#ffdca8_0%,#ffe4bb_100%)]">
-        {/* Real world map background */}
-        <div className="pointer-events-none absolute inset-x-0 top-8 bottom-10 opacity-[0.11]">
-          <div className="relative h-full w-full">
+        <div className="pointer-events-none absolute inset-x-0 bottom-[40px] top-[10px] z-0">
+          <div className="relative mx-auto h-full w-[98%] max-w-[1750px]">
             <Image
               unoptimized={true}
-              src="/footer-world-map.png"
+              src="/images/footer-world-map.png"
               alt=""
               fill
               sizes="100vw"
-              className="object-contain object-center"
+              className="object-contain object-center opacity-[0.52] contrast-125 mix-blend-multiply"
               aria-hidden="true"
             />
           </div>
         </div>
 
-        <div className="relative mx-auto grid w-full max-w-[96rem] grid-cols-1 gap-12 px-6 pb-28 pt-16 md:grid-cols-2 md:px-10 lg:grid-cols-[1.1fr_1.6fr_0.9fr] lg:gap-14 lg:pb-32 lg:pt-20 xl:px-14">
-          {/* Logo / About / Hours */}
+        <div className="pointer-events-none absolute inset-0 z-[1] bg-[#ffe2b4]/[0.02]" />
+
+        <div className="relative z-10 mx-auto grid w-full max-w-[96rem] grid-cols-1 gap-12 px-6 pb-28 pt-16 md:grid-cols-2 md:px-10 lg:grid-cols-[1.1fr_1.6fr_0.9fr] lg:gap-14 lg:pb-32 lg:pt-20 xl:px-14">
           <div>
             <Link
               prefetch={false}
@@ -105,7 +103,6 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Existing Footer Link Groups */}
           <div className="grid grid-cols-1 gap-10 sm:grid-cols-2">
             {footerLinks.map((item) => (
               <div key={item.title}>
@@ -130,7 +127,6 @@ export function Footer() {
             ))}
           </div>
 
-          {/* Location */}
           <div>
             <h3 className="text-xl font-bold">Location</h3>
 
@@ -182,8 +178,7 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Scalloped bottom decoration */}
-        <div className="pointer-events-none absolute bottom-0 left-0 h-[120px] w-full">
+        <div className="pointer-events-none absolute bottom-0 left-0 z-10 h-[120px] w-full">
           <svg
             viewBox="0 0 1600 120"
             preserveAspectRatio="none"
@@ -244,17 +239,11 @@ export function Footer() {
                 M0 0
                 L1600 0
                 L1600 20
-
                 C1510 100 1400 105 1300 58
-
                 C1210 14 1060 14 970 58
-
                 C880 103 790 103 700 58
-
                 C610 14 430 14 340 58
-
                 C245 103 90 103 0 20
-
                 Z
               "
               fill="#ffe4bb"
@@ -263,10 +252,8 @@ export function Footer() {
         </div>
       </div>
 
-      {/* Bottom Bar */}
       <div className="relative bg-[#fff7e9]">
         <div className="mx-auto flex w-full max-w-[96rem] flex-col items-center justify-between gap-5 px-6 py-6 md:flex-row md:px-10 xl:px-14">
-          {/* Social placeholders */}
           <div className="flex items-center gap-5">
             <span className="text-lg font-bold" aria-label="Facebook">
               f

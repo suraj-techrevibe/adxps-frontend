@@ -107,7 +107,7 @@ export const landingServices: Service[] = [
     title: "Visa Services",
     description:
       "Eligibility checks, document preparation and lodgement for student, visitor, graduate and skilled visa pathways.",
-    href: "/#visas",
+    href: "/visa-services",
     icon: ScrollTextIcon,
     imageUrl:
       "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNYyYlWISu47B0RTPyAwMgDlr2jQiShVJKxkfd",

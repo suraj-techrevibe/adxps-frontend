@@ -5,8 +5,14 @@ import Image from "next/image";
 import { Button } from "@workspace/ui/components/button";
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 
-const heroImage =
-  "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNUhvtpp39o8nODisd7qVCEgPp4SNQFMheZ6Rw";
+const heroImages = {
+  student: "/images/landing-hero-student.jpg",
+  education: "/images/landing-hero-education.jpg",
+  visa: "/images/landing-hero-visa.jpg",
+  consultation: "/images/landing-hero-consultation.jpg",
+  graduate: "/images/landing-hero-graduate.jpg",
+  career: "/images/landing-hero-career.jpg",
+};
 
 export function HeroSection() {
   return (
@@ -267,67 +273,101 @@ export function HeroSection() {
           </RevealWrapper>
         </div>
 
+        {/* DESKTOP IMAGE COMPOSITION */}
         <RevealWrapper
           delay={0.25}
           className="relative mx-auto hidden min-h-[760px] w-full max-w-[620px] lg:block"
         >
-          <div className="absolute left-0 top-[70px] h-[370px] w-[180px] overflow-hidden rounded-t-[95px] rounded-b-[95px] bg-[#8b42a7] shadow-2xl">
+          {/* TOP LEFT — STUDENT */}
+          <div className="absolute left-0 top-[70px] h-[370px] w-[180px] overflow-hidden rounded-b-[95px] rounded-t-[95px] bg-[#8b42a7] shadow-2xl">
             <Image
-              src={heroImage}
-              alt="AD Consult student"
+              src={heroImages.student}
+              alt="University student"
               fill
+              priority
+              quality={100}
               sizes="180px"
-              className="object-cover object-center"
+              className="object-cover"
+              style={{
+                objectPosition: "50% 42%",
+              }}
             />
           </div>
 
-          <div className="absolute left-[215px] top-0 h-[365px] w-[180px] overflow-hidden rounded-t-[95px] rounded-b-[95px] bg-[#ff8a00] shadow-2xl">
+          {/* TOP MIDDLE — EDUCATION */}
+          <div className="absolute left-[215px] top-0 h-[365px] w-[180px] overflow-hidden rounded-b-[95px] rounded-t-[95px] bg-[#ff8a00] shadow-2xl">
             <Image
-              src={heroImage}
-              alt="AD Consult education student"
+              src={heroImages.education}
+              alt="University students studying together"
               fill
+              priority
+              quality={100}
               sizes="180px"
-              className="object-cover object-center"
+              className="object-cover"
+              style={{
+                objectPosition: "48% 50%",
+              }}
             />
           </div>
 
-          <div className="absolute right-0 top-[145px] h-[345px] w-[175px] overflow-hidden rounded-t-[95px] rounded-b-[95px] bg-[#50483a] shadow-2xl">
+          {/* TOP RIGHT — VISA */}
+          <div className="absolute right-0 top-[145px] h-[345px] w-[175px] overflow-hidden rounded-b-[95px] rounded-t-[95px] bg-[#50483a] shadow-2xl">
             <Image
-              src={heroImage}
-              alt="AD Consult visa student"
+              src={heroImages.visa}
+              alt="International traveller holding a passport"
               fill
+              priority
+              quality={100}
               sizes="175px"
-              className="object-cover object-center"
+              className="object-cover"
+              style={{
+                objectPosition: "26% 50%",
+              }}
             />
           </div>
 
-          <div className="absolute left-0 top-[480px] h-[330px] w-[180px] overflow-hidden rounded-t-[95px] rounded-b-[95px] bg-[#f5f0df] shadow-2xl">
+          {/* BOTTOM LEFT — CONSULTATION */}
+          <div className="absolute left-0 top-[480px] h-[330px] w-[180px] overflow-hidden rounded-b-[95px] rounded-t-[95px] bg-[#f5f0df] shadow-2xl">
             <Image
-              src={heroImage}
-              alt="AD Consult consultation"
+              src={heroImages.consultation}
+              alt="Professional consultation"
               fill
+              quality={100}
               sizes="180px"
-              className="object-cover object-center"
+              className="object-cover"
+              style={{
+                objectPosition: "52% 45%",
+              }}
             />
           </div>
 
-          <div className="absolute left-[215px] top-[405px] h-[370px] w-[180px] overflow-hidden rounded-t-[95px] rounded-b-[95px] bg-[#f40078] shadow-2xl">
+          {/* BOTTOM MIDDLE — GRADUATE */}
+          <div className="absolute left-[215px] top-[405px] h-[370px] w-[180px] overflow-hidden rounded-b-[95px] rounded-t-[95px] bg-[#f40078] shadow-2xl">
             <Image
-              src={heroImage}
-              alt="AD Consult graduate"
+              src={heroImages.graduate}
+              alt="University graduate"
               fill
+              quality={100}
               sizes="180px"
-              className="object-cover object-center"
+              className="object-cover"
+              style={{
+                objectPosition: "50% 28%",
+              }}
             />
           </div>
 
-          <div className="absolute right-0 top-[525px] h-[300px] w-[175px] overflow-hidden rounded-t-[95px] rounded-b-[95px] bg-[#42c894] shadow-2xl">
+          {/* BOTTOM RIGHT — CAREER */}
+          <div className="absolute right-0 top-[525px] h-[300px] w-[175px] overflow-hidden rounded-b-[95px] rounded-t-[95px] bg-[#42c894] shadow-2xl">
             <Image
-              src={heroImage}
-              alt="AD Consult graduate student"
+              src={heroImages.career}
+              alt="Young professional building her career"
               fill
+              quality={100}
               sizes="175px"
-              className="object-cover object-center"
+              className="object-cover"
+              style={{
+                objectPosition: "50% 40%",
+              }}
             />
           </div>
 
@@ -338,14 +378,20 @@ export function HeroSection() {
           <div className="absolute right-4 top-[500px] h-8 w-8 rounded-full bg-[#4ad19c]" />
         </RevealWrapper>
 
+        {/* MOBILE HERO IMAGE */}
         <RevealWrapper className="relative mx-auto w-full max-w-[500px] lg:hidden">
           <div className="relative mx-auto aspect-[4/3] w-full overflow-hidden rounded-[48px] border border-white/10 bg-gradient-to-br from-[#8b42a7] via-[#ff9418] to-[#5b28e8]">
             <Image
-              src={heroImage}
+              src={heroImages.student}
               alt="AD Consult academic and career guidance"
               fill
+              priority
+              quality={100}
               sizes="(max-width: 1024px) 90vw, 500px"
               className="object-cover"
+              style={{
+                objectPosition: "50% 38%",
+              }}
             />
           </div>
         </RevealWrapper>

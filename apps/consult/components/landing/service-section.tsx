@@ -1,10 +1,55 @@
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRightIcon } from "lucide-react";
 
 import { landingServices } from "@/constants/services";
 
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
+
+/*
+ * Images prepared specifically for the very wide,
+ * shallow image frames used by the Figma service cards.
+ *
+ * Each file is 1600 × 550.
+ */
+const serviceImages: Record<
+  string,
+  {
+    src: string;
+    alt: string;
+  }
+> = {
+  education: {
+    src: "/images/landing-service-education-admission-fit.jpg",
+    alt: "Students discussing university study and admission",
+  },
+
+  "visa-services": {
+    src: "/images/landing-service-visa-services-fit.jpg",
+    alt: "International student preparing for travel and visa services",
+  },
+
+  "rpl-assessment": {
+    src: "/images/landing-service-rpl-assessment-fit.jpg",
+    alt: "Professional representing work experience and skills assessment",
+  },
+
+  insurance: {
+    src: "/images/landing-service-insurance-fit.jpg",
+    alt: "Couple reviewing insurance and important documents",
+  },
+
+  appeals: {
+    src: "/images/landing-service-visa-refusal-fit.jpg",
+    alt: "Professional visa refusal and appeals consultation",
+  },
+
+  "financial-guidance": {
+    src: "/images/landing-service-financial-guidance-fit.jpg",
+    alt: "Financial adviser discussing documents with a client",
+  },
+};
 
 const desktopPositions = [
   "left-[6%] top-[17%]",
@@ -84,9 +129,9 @@ export function ServiceSection() {
 
         {/* Desktop Journey */}
         <div className="relative mt-10 hidden h-[800px] lg:block">
-          {/* Main road */}
+          {/* Main Road */}
           <svg
-            className="absolute inset-0 h-full w-full"
+            className="pointer-events-none absolute inset-0 h-full w-full"
             viewBox="0 0 1400 800"
             preserveAspectRatio="none"
             fill="none"
@@ -123,54 +168,74 @@ export function ServiceSection() {
 
           {/* Service Cards */}
           {landingServices.map((option, index) => {
-            const Icon = option.icon;
+            const preparedImage = serviceImages[option.id];
+
+            const imageSrc = preparedImage?.src ?? option.imageUrl;
+
+            const imageAlt = preparedImage?.alt ?? option.title;
 
             return (
               <div
                 id={option.id}
                 key={option.id}
-                className={`absolute z-10 w-[250px] ${desktopPositions[index] ?? ""}`}
+                className={`absolute z-10 w-[250px] ${
+                  desktopPositions[index] ?? ""
+                }`}
               >
                 <RevealWrapper delay={index * 0.08}>
                   <Link
                     prefetch={false}
                     href={option.href}
-                    className={`group relative block min-h-[190px] rounded-[24px] border-2 bg-white/75 px-5 pb-5 pt-8 text-center shadow-sm backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-xl ${
+                    className={`group relative block overflow-visible rounded-[22px] border-2 bg-white/90 text-left shadow-[0_8px_22px_rgba(25,22,60,0.10)] backdrop-blur-md transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_14px_28px_rgba(25,22,60,0.16)] ${
                       borderColors[index] ?? "border-[#2b2768]"
                     }`}
                   >
-                    {/* Temporary icon until Figma card image assets are available */}
-                    <div className="absolute left-1/2 top-0 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[18px] border-4 border-white bg-[#fff1dd] text-[#2b2768] shadow-md">
-                      <Icon className="h-6 w-6" />
+                    {/* Visible Card */}
+                    <div className="overflow-hidden rounded-[19px]">
+                      {/* Image */}
+                      <div className="relative aspect-[32/11] w-full overflow-hidden bg-[#ebe9ef]">
+                        <Image
+                          src={imageSrc}
+                          alt={imageAlt}
+                          fill
+                          quality={100}
+                          sizes="250px"
+                          className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.015]"
+                        />
+                      </div>
+
+                      {/* Text Content */}
+                      <div className="px-5 pb-[18px] pt-[14px]">
+                        <h3 className="text-[16px] font-semibold leading-[1.2] text-[#2b2768]">
+                          {option.title}
+                        </h3>
+
+                        <p className="mt-[7px] text-[12px] leading-[1.5] text-[#6d6a70]">
+                          {option.description}
+                        </p>
+
+                        <div className="mt-[12px] inline-flex items-center gap-[7px] text-[12px] font-semibold text-[#ff9418]">
+                          <span>{option.actionLabel}</span>
+
+                          <span className="flex h-[19px] w-[19px] items-center justify-center rounded-full border border-[#ff9418] transition-transform duration-300 group-hover:translate-x-1">
+                            <ArrowUpRightIcon className="h-[11px] w-[11px]" />
+                          </span>
+                        </div>
+                      </div>
                     </div>
 
-                    <h3 className="mt-2 text-lg font-semibold leading-tight text-[#2b2768]">
-                      {option.title}
-                    </h3>
-
-                    <p className="mt-2 text-sm leading-5 text-[#6d6a70]">
-                      {option.description}
-                    </p>
-
-                    <div className="mt-4 inline-flex items-center gap-1 text-sm font-medium text-[#ff9418]">
-                      <span>{option.actionLabel}</span>
-
-                      <span className="flex h-5 w-5 items-center justify-center rounded-full border border-[#ff9418] transition-transform duration-300 group-hover:translate-x-1">
-                        <ArrowUpRightIcon className="h-3 w-3" />
-                      </span>
-                    </div>
-
-                    {/* Connector line */}
+                    {/* Connector Line */}
                     <div
-                      className={`absolute left-1/2 top-full w-[2px] -translate-x-1/2 ${
+                      className={`pointer-events-none absolute left-1/2 top-full w-[2px] -translate-x-1/2 ${
                         connectorHeights[index] ?? "h-16"
                       } ${dotColors[index] ?? "bg-[#2b2768]"}`}
                     />
 
-                    {/* Connector dot */}
+                    {/* Connector Dot */}
                     <div
-                      className={`absolute left-1/2 h-5 w-5 -translate-x-1/2 rounded-full ${
-                        connectorDotPositions[index] ?? "top-[calc(100%+56px)]"
+                      className={`pointer-events-none absolute left-1/2 h-5 w-5 -translate-x-1/2 rounded-full ${
+                        connectorDotPositions[index] ??
+                        "top-[calc(100%+56px)]"
                       } ${dotColors[index] ?? "bg-[#2b2768]"}`}
                     />
                   </Link>
@@ -182,20 +247,25 @@ export function ServiceSection() {
 
         {/* Mobile / Tablet Journey */}
         <div className="relative mt-12 lg:hidden">
-          {/* Vertical road */}
+          {/* Vertical Road */}
           <div className="absolute bottom-0 left-6 top-0 w-[18px] rounded-full bg-[#2d286f] sm:left-8">
             <div className="absolute bottom-3 left-1/2 top-3 -translate-x-1/2 border-l border-dashed border-white/60" />
           </div>
 
           <div className="relative flex flex-col gap-8 pl-16 sm:pl-20">
             {landingServices.map((option, index) => {
-              const Icon = option.icon;
+              const preparedImage = serviceImages[option.id];
+
+              const imageSrc = preparedImage?.src ?? option.imageUrl;
+
+              const imageAlt = preparedImage?.alt ?? option.title;
 
               return (
                 <RevealWrapper key={option.id} delay={index * 0.05}>
                   <div id={option.id} className="relative">
+                    {/* Road Dot */}
                     <div
-                      className={`absolute -left-[52px] top-8 h-5 w-5 rounded-full sm:-left-[60px] ${
+                      className={`absolute -left-[52px] top-[52px] h-5 w-5 rounded-full sm:-left-[60px] ${
                         dotColors[index] ?? "bg-[#ff9418]"
                       }`}
                     />
@@ -203,29 +273,38 @@ export function ServiceSection() {
                     <Link
                       prefetch={false}
                       href={option.href}
-                      className={`group block rounded-[24px] border-2 bg-white/80 p-5 shadow-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lg ${
+                      className={`group block overflow-hidden rounded-[22px] border-2 bg-white/90 shadow-sm backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-lg ${
                         borderColors[index] ?? "border-[#2b2768]"
                       }`}
                     >
-                      <div className="flex items-start gap-4">
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#fff1dd] text-[#2b2768]">
-                          <Icon className="h-6 w-6" />
-                        </div>
+                      {/* Mobile Image */}
+                      <div className="relative aspect-[32/11] w-full overflow-hidden bg-[#ebe9ef]">
+                        <Image
+                          src={imageSrc}
+                          alt={imageAlt}
+                          fill
+                          quality={100}
+                          sizes="(max-width: 1024px) 85vw, 500px"
+                          className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.015]"
+                        />
+                      </div>
 
-                        <div>
-                          <h3 className="text-lg font-semibold text-[#2b2768]">
-                            {option.title}
-                          </h3>
+                      {/* Mobile Content */}
+                      <div className="p-5">
+                        <h3 className="text-lg font-semibold text-[#2b2768]">
+                          {option.title}
+                        </h3>
 
-                          <p className="mt-2 text-sm leading-6 text-[#6d6a70]">
-                            {option.description}
-                          </p>
+                        <p className="mt-2 text-sm leading-6 text-[#6d6a70]">
+                          {option.description}
+                        </p>
 
-                          <div className="mt-3 inline-flex items-center gap-1 text-sm font-medium text-[#ff9418]">
-                            <span>{option.actionLabel}</span>
+                        <div className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-[#ff9418]">
+                          <span>{option.actionLabel}</span>
 
-                            <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
-                          </div>
+                          <span className="flex h-6 w-6 items-center justify-center rounded-full border border-[#ff9418]">
+                            <ArrowUpRightIcon className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+                          </span>
                         </div>
                       </div>
                     </Link>

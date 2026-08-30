@@ -17,6 +17,9 @@ const whyChooseUsItems = [
     backgroundColor: "bg-[#ff9418]",
     desktopOffset: "lg:mt-12",
     imageFirst: false,
+
+    // Normal centre position for the left image
+    imagePosition: "50% 50%",
   },
   {
     id: "expert-guidance",
@@ -30,6 +33,10 @@ const whyChooseUsItems = [
     backgroundColor: "bg-[#6418f3]",
     desktopOffset: "lg:mt-56",
     imageFirst: true,
+
+    // Important:
+    // keeps the person's full head visible in the circular frame
+    imagePosition: "50% 15%",
   },
   {
     id: "trusted-support",
@@ -43,6 +50,9 @@ const whyChooseUsItems = [
     backgroundColor: "bg-[#2b2768]",
     desktopOffset: "lg:mt-12",
     imageFirst: false,
+
+    // Normal centre position for the right image
+    imagePosition: "50% 50%",
   },
 ];
 
@@ -120,18 +130,22 @@ export function WhyChooseUsSection() {
               >
                 {item.imageFirst ? (
                   <>
-                    {/* Middle card image */}
+                    {/* Middle Card Image */}
                     <div className="relative mx-2 mt-2 aspect-square overflow-hidden rounded-full bg-white">
                       <Image
                         src={item.imageUrl}
                         alt={item.title}
                         fill
+                        quality={100}
                         sizes="(max-width: 768px) 90vw, 350px"
-                        className="object-cover object-center"
+                        className="object-cover"
+                        style={{
+                          objectPosition: item.imagePosition,
+                        }}
                       />
                     </div>
 
-                    {/* Middle card text */}
+                    {/* Middle Card Text */}
                     <div className="px-8 pb-14 pt-7 text-center sm:px-10">
                       <h3 className="text-2xl font-bold md:text-3xl">
                         {item.title}
@@ -144,6 +158,7 @@ export function WhyChooseUsSection() {
                             className="flex items-start gap-3 text-base leading-6 md:text-lg"
                           >
                             <CheckIcon className="mt-1 h-5 w-5 shrink-0" />
+
                             <span>{point}</span>
                           </li>
                         ))}
@@ -152,7 +167,7 @@ export function WhyChooseUsSection() {
                   </>
                 ) : (
                   <>
-                    {/* Side card text */}
+                    {/* Side Card Text */}
                     <div className="px-8 pb-6 pt-16 text-center sm:px-10">
                       <h3 className="text-2xl font-bold md:text-3xl">
                         {item.title}
@@ -165,20 +180,25 @@ export function WhyChooseUsSection() {
                             className="flex items-start gap-3 text-base leading-6 md:text-lg"
                           >
                             <CheckIcon className="mt-1 h-5 w-5 shrink-0" />
+
                             <span>{point}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    {/* Side card image */}
+                    {/* Side Card Image */}
                     <div className="relative mx-2 mb-2 aspect-square overflow-hidden rounded-full bg-white">
                       <Image
                         src={item.imageUrl}
                         alt={item.title}
                         fill
+                        quality={100}
                         sizes="(max-width: 768px) 90vw, 350px"
-                        className="object-cover object-center"
+                        className="object-cover"
+                        style={{
+                          objectPosition: item.imagePosition,
+                        }}
                       />
                     </div>
                   </>

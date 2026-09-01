@@ -6,7 +6,7 @@ import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 
 export function VisaCtaSection() {
   return (
-    <section className="relative h-[312px] w-full overflow-hidden bg-[#2a2662] px-6 md:px-10 xl:px-14">
+    <section className="relative h-[312px] w-full overflow-hidden bg-[#2a2662] px-6">
       {/* EXACT FIGMA LEFT RIBBON */}
       <div className="pointer-events-none absolute left-[10px] top-0 z-0 hidden md:block">
         <Image
@@ -32,7 +32,7 @@ export function VisaCtaSection() {
       </div>
 
       {/* MAIN CONTENT */}
-      <div className="relative z-10 mx-auto flex h-full w-full max-w-[1650px] flex-col items-center pt-[55px] text-center">
+      <div className="relative z-10 mx-auto flex h-full w-full max-w-[80rem] flex-col items-center pt-[55px] text-center">
         <RevealWrapper>
           <h2 className="text-[32px] font-bold leading-none tracking-tight text-[#ff9418] sm:text-[36px] md:text-[40px] lg:text-[44px]">
             Not sure which visa applies to you?
@@ -40,7 +40,7 @@ export function VisaCtaSection() {
         </RevealWrapper>
 
         <RevealWrapper delay={0.12}>
-          <p className="mt-[25px] max-w-[1480px] text-[17px] leading-[1.25] text-[#8b887d] md:text-[20px] lg:text-[21px]">
+          <p className="mt-[25px] max-w-4xl text-[17px] leading-[1.25] text-[#8b887d] md:text-[20px] lg:text-[21px]">
             Book a consultation and we&apos;ll confirm the right subclass before
             you spend anything on a government application fee.
           </p>

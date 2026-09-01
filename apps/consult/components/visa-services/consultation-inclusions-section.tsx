@@ -26,8 +26,8 @@ const inclusions = [
 
 export function ConsultationInclusionsSection() {
   return (
-    <section className="relative w-full bg-[#fff7e9] px-6 pb-[28px] pt-[14px] md:px-10 md:pb-[34px] md:pt-[18px] xl:px-14">
-      <div className="mx-auto grid w-full max-w-[1320px] grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
+    <section className="relative w-full bg-[#fff7e9] px-6 py-12 md:py-16">
+      <div className="mx-auto grid w-full max-w-[80rem] grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
         {/* LEFT CONTENT */}
         <RevealWrapper>
           <div className="lg:pt-3">

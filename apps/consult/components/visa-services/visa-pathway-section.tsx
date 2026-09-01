@@ -377,9 +377,9 @@ export function VisaPathwaySection() {
   return (
     <section
       id="visa-pathway"
-      className="relative w-full bg-[#fff7e9] px-6 pb-[18px] pt-[12px] md:px-10 md:pb-[22px] md:pt-[14px] xl:px-14"
+      className="relative w-full bg-[#fff7e9] px-6 py-12 md:py-16"
     >
-      <div className="mx-auto w-full max-w-[1520px]">
+      <div className="mx-auto w-full max-w-[80rem]">
         {/* HEADING */}
         <RevealWrapper>
           <h2 className="mb-[24px] text-center text-[32px] font-bold leading-none tracking-tight text-[#29256d] md:text-[36px]">

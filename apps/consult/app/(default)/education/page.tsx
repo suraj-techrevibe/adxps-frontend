@@ -1,0 +1,25 @@
+import HeroSection from "@/components/education/education-hero";
+import { WhyAustralia } from "@/components/education/education-services";
+import { HowWeHelpStudents } from "@/components/education/how-we-help-students";
+import { TuitionByQualification } from "@/components/education/tuition-by-qualification";
+import { RplCalloutBanner } from "@/components/education/rpl-callout-banner";
+import { CourseShortlistCta } from "@/components/education/course-shortlist-cta";
+
+export const metadata = {
+  title: "Education Services - AD Consult",
+  description:
+    "Explore our comprehensive education services including college admissions, education counselling, migration counselling, professional year programs, and PTE/NAATI preparation.",
+};
+
+export default function EducationPage() {
+  return (
+    <div className="w-full">
+      <HeroSection backgroundImageSrc="/images/education-hero.png" />
+      <WhyAustralia />
+      <HowWeHelpStudents />
+      <TuitionByQualification />
+      <RplCalloutBanner />
+      <CourseShortlistCta />
+    </div>
+  );
+}

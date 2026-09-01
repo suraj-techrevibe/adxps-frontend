@@ -1,9 +1,14 @@
 "use client";
 
+import {
+  AlignRightIcon,
+  ChevronDownIcon,
+  ChevronRightIcon,
+  ChevronUpIcon,
+} from "lucide-react";
 import Link from "next/link";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
-import { AlignRightIcon, ChevronDownIcon } from "lucide-react";
 
 import {
   Sheet,
@@ -39,6 +44,8 @@ export function Header() {
   const [lastScrollY, setLastScrollY] = useState<number>(0);
   const [showNavbar, setShowNavbar] = useState<boolean>(true);
 
+  const [isServiceOpen, setIsSerivceOpen] = useState<boolean>(false);
+
   function handleScroll() {
     const currentScrollY = window.scrollY;
 
@@ -61,60 +68,44 @@ export function Header() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 w-full border-b border-[#eee3d1] bg-[#fff8ec] transition-transform duration-300",
+        "sticky top-0 z-50 bg-background w-full transition-transform duration-300",
         showNavbar ? "translate-y-0" : "-translate-y-full"
       )}
     >
-      <div className="mx-auto flex min-h-[88px] w-full max-w-[96rem] items-center justify-between gap-6 px-5 py-3 md:px-8 lg:min-h-[112px] lg:px-10">
-        {/* Logo */}
-        <Link
-          prefetch={false}
-          href="/"
-          className="flex shrink-0 items-center"
-          aria-label="AD Consult Home"
-        >
+      <div className="max-w-[80rem] mx-auto w-full h-18 flex justify-between items-center px-6">
+        <Link prefetch={false} href="/" className="flex-1">
           <Image
             unoptimized={true}
             src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNhcQ68Cp3B2OFvNa4VC7UEWMchizoJmIApluR"
             alt="AD Consult"
-            width={110}
-            height={80}
-            className="h-auto w-[78px] object-contain sm:w-[88px] lg:w-[96px]"
-            priority
+            width={100}
+            height={100}
+            priority={true}
+            className="w-10 h-auto"
           />
         </Link>
 
-        {/* Desktop Navigation */}
-        <NavigationMenu
-          viewport={false}
-          className="hidden flex-1 justify-center xl:flex"
-        >
-          <NavigationMenuList className="gap-1 2xl:gap-3">
+        <NavigationMenu viewport={false} className="hidden lg:flex">
+          <NavigationMenuList>
             {navLinks.map((item) => {
               if (item.subItems) {
                 return (
                   <NavigationMenuItem key={item.title}>
-                    <Link prefetch={false} href={item.href}>
-                      <NavigationMenuTrigger className="bg-transparent px-3 text-[15px] font-semibold tracking-[0.04em] text-[#211b63] hover:bg-transparent hover:text-[#ff9418] focus:bg-transparent data-[state=open]:bg-transparent data-[state=open]:text-[#ff9418] 2xl:px-4 2xl:text-base">
-                        {item.title}
-                      </NavigationMenuTrigger>
-                    </Link>
-
-                    <NavigationMenuContent className="border-[#eee3d1] bg-[#fffaf1]">
-                      <ul className="grid w-[260px] gap-1 p-2">
+                    <NavigationMenuTrigger className="cursor-pointer">
+                      {item.title}
+                    </NavigationMenuTrigger>
+                    <NavigationMenuContent>
+                      <ul className="grid w-[240px] gap-2">
                         {item.subItems.map((subItem) => (
                           <li key={subItem.title}>
                             <Link
                               prefetch={false}
                               href={subItem.href}
-                              target={
-                                subItem.href.includes("https://")
-                                  ? "_blank"
-                                  : "_self"
-                              }
-                              className="block select-none rounded-md px-4 py-3 text-sm font-medium text-[#211b63] no-underline outline-none transition-colors hover:bg-[#fff0d8] hover:text-[#ff9418] focus:bg-[#fff0d8] focus:text-[#ff9418]"
+                              className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
                             >
-                              {subItem.title}
+                              <div className="text-sm font-medium leading-none">
+                                {subItem.title}
+                              </div>
                             </Link>
                           </li>
                         ))}
@@ -129,10 +120,7 @@ export function Header() {
                   <Link
                     prefetch={false}
                     href={item.href}
-                    className={cn(
-                      navigationMenuTriggerStyle(),
-                      "bg-transparent px-3 text-[15px] font-semibold tracking-[0.04em] text-[#211b63] hover:bg-transparent hover:text-[#ff9418] focus:bg-transparent 2xl:px-4 2xl:text-base"
-                    )}
+                    className={navigationMenuTriggerStyle()}
                   >
                     {item.title}
                   </Link>
@@ -142,53 +130,16 @@ export function Header() {
           </NavigationMenuList>
         </NavigationMenu>
 
-        {/* Desktop Actions */}
-        <div className="hidden shrink-0 items-center gap-3 xl:flex">
-          <div className="text-[#211b63]">
-            <DomainNavigationPopover domainNavItems={domainNavItems} />
-          </div>
-
-          <Link
-            prefetch={false}
-            href="/contact"
-            className="inline-flex h-12 items-center justify-center rounded-md border border-[#b8b4c6] bg-transparent px-5 text-[15px] font-semibold text-[#211b63] transition-colors hover:border-[#211b63] hover:bg-[#f4ecdf]"
-          >
-            Contact Us
-          </Link>
-
-          <Link
-            prefetch={false}
-            href="/book-appointment"
-            className="inline-flex h-12 items-center justify-center rounded-md bg-[#ff9418] px-5 text-[15px] font-semibold text-white transition-colors hover:bg-[#ec8400]"
-          >
-            Book Consultation
-          </Link>
-
-          <div className="ml-1">
-            <UserMenu />
-          </div>
-        </div>
-
-        {/* Tablet / Mobile Actions */}
-        <div className="flex items-center gap-2 xl:hidden">
-          <div className="hidden sm:block">
-            <DomainNavigationPopover domainNavItems={domainNavItems} />
-          </div>
+        <div className="flex items-center gap-2 flex-1 justify-end">
+          <DomainNavigationPopover domainNavItems={domainNavItems} />
 
           <UserMenu />
 
           <Sheet>
-            <SheetTrigger asChild>
-              <button
-                type="button"
-                className="inline-flex h-10 w-10 items-center justify-center rounded-md text-[#211b63] transition-colors hover:bg-[#f4ecdf]"
-                aria-label="Open navigation menu"
-              >
-                <AlignRightIcon className="h-7 w-7" />
-              </button>
+            <SheetTrigger asChild className="inline lg:hidden">
+              <AlignRightIcon className="w-7 h-7 cursor-pointer" />
             </SheetTrigger>
-
-            <SheetContent className="border-l-[#eee3d1] bg-[#fff8ec] p-0">
+            <SheetContent>
               <SheetHeader className="sr-only">
                 <SheetTitle>AD Consult</SheetTitle>
                 <SheetDescription>
@@ -196,60 +147,48 @@ export function Header() {
                 </SheetDescription>
               </SheetHeader>
 
-              <ScrollArea className="h-[100dvh] w-full">
-                <div className="flex min-h-[100dvh] flex-col px-6 py-10">
-                  {/* Mobile Logo */}
-                  <Link
-                    prefetch={false}
-                    href="/"
-                    className="mb-8 flex justify-center"
-                    aria-label="AD Consult Home"
-                  >
-                    <Image
-                      unoptimized={true}
-                      src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNhcQ68Cp3B2OFvNa4VC7UEWMchizoJmIApluR"
-                      alt="AD Consult"
-                      width={100}
-                      height={80}
-                      className="h-auto w-[90px] object-contain"
-                    />
-                  </Link>
-
-                  {/* Mobile Navigation */}
-                  <NavigationMenu className="w-full max-w-none">
-                    <NavigationMenuList className="flex w-full flex-col items-stretch gap-2">
+              <ScrollArea className="h-[100dvh] w-full py-12">
+                <div className="flex flex-col gap-4 items-start justify-center w-full px-4">
+                  <div className="max-h-max w-full">
+                    <div className="flex flex-col items-start w-full">
                       {navLinks.map((item) => {
                         if (item.subItems) {
                           return (
                             <Collapsible
                               key={item.title}
-                              className="w-full rounded-lg border border-[#eee3d1] bg-white/50"
+                              className="flex flex-col w-full"
+                              open={isServiceOpen}
+                              onOpenChange={(value) => setIsSerivceOpen(value)}
                             >
                               <CollapsibleTrigger asChild>
-                                <button
-                                  type="button"
-                                  className="flex w-full items-center justify-between px-4 py-3 text-left text-base font-semibold text-[#211b63]"
-                                >
-                                  <span>{item.title}</span>
-                                  <ChevronDownIcon className="h-4 w-4" />
-                                </button>
+                                <div className="flex gap-2 items-center justify-between w-full border-b py-3">
+                                  <p className="font-semibold text-sm">
+                                    {item.title}
+                                  </p>
+                                  {isServiceOpen ? (
+                                    <ChevronUpIcon className="size-4" />
+                                  ) : (
+                                    <ChevronDownIcon className="size-4" />
+                                  )}
+                                </div>
                               </CollapsibleTrigger>
 
                               <CollapsibleContent>
-                                <ul className="flex flex-col border-t border-[#eee3d1] px-2 py-2">
+                                <ul className="flex flex-col items-start w-full">
                                   {item.subItems.map((subItem) => (
-                                    <li key={subItem.title}>
+                                    <li
+                                      key={subItem.title}
+                                      className="w-full border-b py-3 pl-6"
+                                    >
                                       <Link
                                         prefetch={false}
                                         href={subItem.href}
-                                        target={
-                                          subItem.href.includes("https://")
-                                            ? "_blank"
-                                            : "_self"
-                                        }
-                                        className="block rounded-md px-4 py-3 text-sm font-medium text-[#211b63] transition-colors hover:bg-[#fff0d8] hover:text-[#ff9418]"
+                                        className="flex gap-2 justify-between items-center"
                                       >
-                                        {subItem.title}
+                                        <p className="text-sm font-medium">
+                                          {subItem.title}
+                                        </p>
+                                        <ChevronRightIcon className="size-4" />
                                       </Link>
                                     </li>
                                   ))}
@@ -260,45 +199,23 @@ export function Header() {
                         }
 
                         return (
-                          <NavigationMenuItem
+                          <Link
                             key={item.title}
-                            className="w-full"
+                            prefetch={false}
+                            href={item.href}
+                            className="flex gap-2 justify-between items-center w-full border-b py-3"
                           >
-                            <Link
-                              prefetch={false}
-                              href={item.href}
-                              className="block w-full rounded-lg border border-[#eee3d1] bg-white/50 px-4 py-3 text-base font-semibold text-[#211b63] transition-colors hover:bg-[#fff0d8] hover:text-[#ff9418]"
-                            >
+                            <p className="text-sm font-semibold">
                               {item.title}
-                            </Link>
-                          </NavigationMenuItem>
+                            </p>
+                            <ChevronRightIcon className="size-4" />
+                          </Link>
                         );
                       })}
-                    </NavigationMenuList>
-                  </NavigationMenu>
-
-                  {/* Mobile Main Actions */}
-                  <div className="mt-6 flex flex-col gap-3">
-                    <Link
-                      prefetch={false}
-                      href="/contact"
-                      className="inline-flex h-12 w-full items-center justify-center rounded-md border border-[#211b63] text-base font-semibold text-[#211b63] transition-colors hover:bg-[#f4ecdf]"
-                    >
-                      Contact Us
-                    </Link>
-
-                    <Link
-                      prefetch={false}
-                      href="/book-appointment"
-                      className="inline-flex h-12 w-full items-center justify-center rounded-md bg-[#ff9418] text-base font-semibold text-white transition-colors hover:bg-[#ec8400]"
-                    >
-                      Book Consultation
-                    </Link>
+                    </div>
                   </div>
 
-                  <div className="mt-6">
-                    <SheetButtons />
-                  </div>
+                  <SheetButtons />
                 </div>
               </ScrollArea>
             </SheetContent>

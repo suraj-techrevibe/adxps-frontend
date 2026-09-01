@@ -1,6 +1,5 @@
 import React from "react";
 import Link from "next/link";
-import { ArrowUpRightIcon, MailIcon } from "lucide-react";
 
 import {
   Accordion,
@@ -12,103 +11,152 @@ import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 
 import { faqs } from "@/constants/faqs";
 
+function SpiralIcon() {
+  return (
+    <svg
+      viewBox="0 0 82 82"
+      fill="none"
+      aria-hidden="true"
+      className="h-[58px] w-[58px] shrink-0"
+    >
+      <path
+        d="M66 10C47 3 24 9 14 26C4 43 9 64 25 72C40 80 59 74 67 61C74 49 71 33 61 26C52 19 40 21 34 29C28 37 30 48 37 53C44 58 53 55 56 48C59 42 56 35 51 33C46 31 41 34 40 39C39 43 42 46 46 46"
+        stroke="#08C6D7"
+        strokeWidth="6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+function MessageIcon() {
+  return (
+    <svg
+      viewBox="0 0 100 100"
+      fill="none"
+      aria-hidden="true"
+      className="h-[66px] w-[66px]"
+    >
+      <path
+        d="M17 17H83V67H36L17 83V17Z"
+        fill="#000000"
+      />
+    </svg>
+  );
+}
+
+function OrangeDecoration() {
+  return (
+    <svg
+      viewBox="0 0 310 220"
+      fill="none"
+      aria-hidden="true"
+      className="h-full w-full"
+    >
+      <path
+        d="M71 30C94 21 120 29 145 34C169 39 187 43 202 40C215 36 221 27 232 28C248 30 250 44 246 58C242 70 246 78 260 76C276 74 291 61 301 64C313 69 316 86 308 100C299 115 280 124 268 133C258 140 258 151 268 162C279 174 274 189 259 193C240 198 221 184 203 175C183 165 164 162 150 176C137 189 133 208 117 213C102 218 89 207 89 189C89 173 101 154 94 139C88 126 69 122 55 113C39 103 25 91 28 73C30 55 48 39 71 30Z"
+        fill="#FDBB5D"
+      />
+    </svg>
+  );
+}
+
 export function FaqSection() {
+  const firstFaqValue = faqs[0]?.id;
+
   return (
     <section
       id="faqs"
-      className="relative w-full overflow-hidden bg-[#fff7e9]"
+      className="relative w-full overflow-hidden bg-[#fef5e6]"
     >
-      <div className="mx-auto w-full max-w-[96rem] px-6 pb-20 pt-8 md:px-10 md:pb-24 md:pt-10 xl:px-14">
-        {/* Section Heading */}
-        <div className="mx-auto max-w-[820px] text-center">
-          <RevealWrapper>
-            <p className="text-sm font-medium uppercase tracking-[0.18em] text-[#2b2768] md:text-base">
-              FAQ
-            </p>
-          </RevealWrapper>
+      <div className="mx-auto w-full px-5 pb-[90px] pt-[38px] md:px-8 md:pt-[44px] lg:pb-[105px] lg:pt-[48px] xl:pt-[52px]">
+        <div className="mx-auto w-full max-w-[1300px]">
+          <div className="grid grid-cols-1 gap-12 xl:grid-cols-[815px_418px] xl:gap-[67px]">
+            <div>
+              <RevealWrapper>
+                <div className="flex items-center gap-[10px] text-[#29256d]">
+                  <SpiralIcon />
 
-          <RevealWrapper delay={0.15}>
-            <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#2b2768] sm:text-4xl md:text-5xl">
-              Frequently Asked Questions
-            </h2>
-          </RevealWrapper>
-
-          <RevealWrapper delay={0.25}>
-            <p className="mx-auto mt-5 max-w-[700px] text-base leading-7 text-[#77736e] sm:text-lg">
-              Find answers to common questions about our education, visa,
-              migration and consultation services.
-            </p>
-          </RevealWrapper>
-        </div>
-
-        {/* FAQ Content */}
-        <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[1.5fr_0.75fr] lg:items-start lg:gap-14">
-          {/* Accordion */}
-          <RevealWrapper>
-            <div className="overflow-hidden rounded-[28px] border border-[#ded7ca] bg-white">
-              <Accordion type="single" collapsible className="w-full">
-                {faqs.map((faq, index) => (
-                  <AccordionItem
-                    key={faq.id}
-                    value={faq.id}
-                    className={`border-[#e6dfd4] px-6 md:px-8 ${
-                      index === faqs.length - 1 ? "border-b-0" : ""
-                    }`}
-                  >
-                    <AccordionTrigger className="py-6 text-left text-base font-semibold leading-6 text-[#2b2768] hover:no-underline sm:text-lg md:py-7">
-                      {faq.question}
-                    </AccordionTrigger>
-
-                    <AccordionContent className="pb-6 pr-8 text-base leading-7 text-[#77736e]">
-                      {faq.answer}
-                    </AccordionContent>
-                  </AccordionItem>
-                ))}
-              </Accordion>
-            </div>
-          </RevealWrapper>
-
-          {/* More Questions Card */}
-          <RevealWrapper delay={0.2}>
-            <aside className="relative overflow-hidden rounded-[32px] bg-[#ff9418] px-7 py-10 text-white md:px-9 md:py-12">
-              <div className="pointer-events-none absolute -right-16 -top-16 h-52 w-52 rounded-full border-[30px] border-white/10" />
-
-              <div className="pointer-events-none absolute -bottom-20 -left-20 h-56 w-56 rounded-full border-[34px] border-white/10" />
-
-              <div className="pointer-events-none absolute bottom-14 right-8 h-6 w-6 rounded-full bg-white/20" />
-
-              <div className="relative z-10">
-                <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-[#ff9418] shadow-sm">
-                  <MailIcon className="h-7 w-7" />
+                  <h2 className="text-[30px] font-bold leading-none tracking-[-0.5px] sm:text-[32px] xl:text-[35px]">
+                    Frequently Asked Questions
+                  </h2>
                 </div>
+              </RevealWrapper>
 
-                <p className="mt-8 text-sm font-medium uppercase tracking-[0.17em] text-white/80">
-                  Need More Help?
-                </p>
+              <RevealWrapper delay={0.12}>
+                <div className="mt-[38px]">
+                  <Accordion
+                    type="single"
+                    collapsible
+                    defaultValue={firstFaqValue}
+                    className="flex w-full flex-col gap-[32px]"
+                  >
+                    {faqs.map((faq) => (
+                      <AccordionItem
+                        key={faq.id}
+                        value={faq.id}
+                        className="overflow-hidden rounded-[16px] border-0 bg-white"
+                      >
+                        <AccordionTrigger className="group min-h-[74px] w-full px-[32px] py-[18px] text-left text-[20px] font-normal leading-[1.25] text-[#111111] hover:no-underline xl:text-[22px] [&>svg]:hidden">
+                          <span className="pr-8">
+                            {faq.question}
+                          </span>
 
-                <h3 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl">
-                  Do you have more questions?
-                </h3>
+                          <span className="ml-auto flex h-[27px] w-[27px] shrink-0 items-center justify-center">
+                            <span className="relative block h-[24px] w-[24px]">
+                              <span className="absolute left-1/2 top-1/2 h-[1.5px] w-[20px] -translate-x-1/2 -translate-y-1/2 bg-[#353535]" />
 
-                <p className="mt-5 text-base leading-7 text-white/90">
-                  If you cannot find the answer you are looking for, contact our
-                  team and we&apos;ll help you with your enquiry.
-                </p>
+                              <span className="absolute left-1/2 top-1/2 h-[20px] w-[1.5px] -translate-x-1/2 -translate-y-1/2 bg-[#353535] transition-opacity duration-200 group-data-[state=open]:opacity-0" />
+                            </span>
+                          </span>
+                        </AccordionTrigger>
 
-                <Link
-                  prefetch={false}
-                  href="/contact"
-                  className="group mt-8 inline-flex min-h-[58px] w-full items-center justify-between rounded-xl bg-[#2b2768] px-6 py-4 text-base font-semibold text-white transition-all duration-300 hover:-translate-y-1 hover:bg-[#211b63] hover:shadow-lg sm:w-auto sm:min-w-[240px]"
-                >
-                  <span>Send Direct Mail</span>
+                        <AccordionContent className="px-[32px] pb-[22px] pt-0 text-[15px] font-normal leading-[1.9] text-[#151515] xl:text-[16px]">
+                          <p className="max-w-[660px]">
+                            {faq.answer}
+                          </p>
+                        </AccordionContent>
+                      </AccordionItem>
+                    ))}
+                  </Accordion>
+                </div>
+              </RevealWrapper>
+            </div>
 
-                  <span className="ml-6 flex h-8 w-8 items-center justify-center rounded-full border border-white/40">
-                    <ArrowUpRightIcon className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                  </span>
-                </Link>
+            <div className="relative min-h-[640px]">
+              <div className="pointer-events-none absolute left-[-2px] top-[8px] hidden h-[175px] w-[235px] xl:block">
+                <OrangeDecoration />
               </div>
-            </aside>
-          </RevealWrapper>
+
+              <RevealWrapper
+                delay={0.18}
+                className="relative z-10 xl:pt-[238px]"
+              >
+                <aside className="relative mx-auto flex min-h-[450px] w-full max-w-[418px] flex-col items-center rounded-[32px] bg-white px-[30px] pb-[30px] pt-[55px] text-center text-[#111111]">
+                  <MessageIcon />
+
+                  <h3 className="mt-[23px] text-[22px] font-normal leading-[1.2] xl:text-[23px]">
+                    Do you have more questions?
+                  </h3>
+
+                  <p className="mx-auto mt-[20px] max-w-[355px] text-[14px] font-normal leading-[1.85] text-[#171717] xl:text-[15px]">
+                    Have questions? Find quick answers to the most common
+                    inquiries about our features, services, and how everything
+                    works.
+                  </p>
+
+                  <Link
+                    prefetch={false}
+                    href="/contact"
+                    className="mt-auto flex h-[76px] w-full items-center justify-center bg-[#ff9418] px-5 text-[16px] font-normal text-white transition-colors duration-300 hover:bg-[#eb8508]"
+                  >
+                    Send Direct Mail
+                  </Link>
+                </aside>
+              </RevealWrapper>
+            </div>
+          </div>
         </div>
       </div>
     </section>

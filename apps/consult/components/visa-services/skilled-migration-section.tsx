@@ -7,8 +7,8 @@ import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 
 export function SkilledMigrationSection() {
   return (
-    <section className="relative w-full bg-[#fff7e9] px-6 pb-[10px] pt-[18px] md:px-10 md:pb-[12px] md:pt-[22px] xl:px-14">
-      <div className="mx-auto w-full max-w-[1060px]">
+    <section className="relative w-full bg-[#fff7e9] px-6 py-12 md:py-16">
+      <div className="mx-auto w-full max-w-[80rem]">
         {/* MOST POPULAR */}
         <RevealWrapper>
           <div className="mb-[18px] flex items-center justify-center gap-[9px]">

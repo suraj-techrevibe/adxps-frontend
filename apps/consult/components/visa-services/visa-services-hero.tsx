@@ -75,7 +75,7 @@ export function VisaServicesHero() {
         </div>
 
         {/* CONTENT */}
-        <div className="relative z-20 mx-auto w-full max-w-[1600px] px-6 pt-[72px] md:px-10 md:pt-[80px] xl:px-[92px] xl:pt-[86px]">
+        <div className="relative z-20 mx-auto w-full max-w-[80rem] px-6 pt-16 md:pt-20">
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-[0.97fr_1.03fr] lg:gap-[64px] xl:gap-[78px]">
             {/* LEFT */}
             <div className="relative z-20 max-w-[760px]">

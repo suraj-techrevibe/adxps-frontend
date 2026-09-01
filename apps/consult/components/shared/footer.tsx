@@ -10,43 +10,239 @@ import {
 
 import { footerLinks } from "@/constants/footer-links";
 
+function ConsultSupportIcon() {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      aria-hidden="true"
+      className="h-[45px] w-[45px]"
+    >
+      <rect
+        x="12"
+        y="20"
+        width="40"
+        height="29"
+        rx="2.5"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+
+      <path
+        d="M18 20V15C18 12.8 19.8 11 22 11H42C44.2 11 46 12.8 46 15V20"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+
+      <circle
+        cx="21"
+        cy="18"
+        r="7"
+        fill="#ff9418"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      />
+
+      <circle
+        cx="43"
+        cy="18"
+        r="7"
+        fill="#ff9418"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      />
+
+      <path
+        d="M18.5 17H23.5M21 14.5V19.5"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+
+      <path
+        d="M40.5 17H45.5M43 14.5V19.5"
+        stroke="currentColor"
+        strokeWidth="1.4"
+        strokeLinecap="round"
+      />
+
+      <circle
+        cx="32"
+        cy="34.5"
+        r="9"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+
+      <path
+        d="M32 28.5V40.5"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+
+      <path
+        d="M35.5 31H30C28.5 31 27.5 31.9 27.5 33.1C27.5 34.4 28.5 35.2 30 35.2H34C35.5 35.2 36.5 36.1 36.5 37.4C36.5 38.6 35.5 39.5 34 39.5H28.5"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+
+      <path
+        d="M17 26H22M42 26H47"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+      />
+
+      <path
+        d="M17 44L11 50M47 44L53 50"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+function TravelSupportIcon() {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      aria-hidden="true"
+      className="h-[45px] w-[45px]"
+    >
+      <circle
+        cx="29"
+        cy="30"
+        r="20"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+
+      <path
+        d="M9 30H49"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+
+      <path
+        d="M29 10C23.5 15.5 20 22.6 20 30C20 37.5 23.5 44.5 29 50"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+
+      <path
+        d="M29 10C34.5 15.5 38 22.6 38 30"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+
+      <path
+        d="M13 20.5C18 22.7 23.2 24 29 24C34.8 24 40 22.7 45 20.5"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      />
+
+      <path
+        d="M13 39.5C18 37.5 23 36.5 29 36.5"
+        stroke="currentColor"
+        strokeWidth="1.8"
+      />
+
+      <circle
+        cx="45"
+        cy="43"
+        r="10"
+        fill="#ff9418"
+        stroke="currentColor"
+        strokeWidth="2"
+      />
+
+      <path
+        d="M41 43L44 46L49.5 40"
+        stroke="currentColor"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 export function Footer() {
   return (
-    <footer className="relative w-full overflow-hidden bg-[#fff7e9] text-[#2b2768]">
-      <div className="relative border-y border-[#2b2768]/20 bg-[#ffe6bd]">
-        <div className="pointer-events-none absolute inset-0 opacity-[0.12]">
-          <div className="absolute left-[8%] top-1/2 h-32 w-32 -translate-y-1/2 rounded-full border-[28px] border-[#2b2768]" />
-          <div className="absolute right-[12%] top-1/2 h-40 w-40 -translate-y-1/2 rounded-full border-[32px] border-[#2b2768]" />
+    <footer className="relative -mt-[50px] w-full overflow-hidden bg-[#fff7e9] text-[#2b2768] md:-mt-[70px] lg:-mt-[88px]">
+      <div className="relative bg-[#fff7e9] pt-[22px] md:pt-[28px]">
+        <svg
+          className="pointer-events-none absolute inset-x-0 top-0 h-full w-full"
+          viewBox="0 0 1600 230"
+          preserveAspectRatio="none"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="
+              M0 58
+              C255 18 520 0 800 0
+              C1080 0 1345 18 1600 58
+              V230
+              H0
+              Z
+            "
+            fill="#ffe6bd"
+          />
+        </svg>
+
+        <div className="pointer-events-none absolute inset-x-0 top-0 bottom-0 z-[1] overflow-hidden">
+          <div className="relative mx-auto h-full w-[96%] max-w-[1750px]">
+            <Image
+              unoptimized={true}
+              src="/images/footer-world-map.png"
+              alt=""
+              fill
+              sizes="100vw"
+              className="object-cover object-center opacity-[0.085] mix-blend-multiply"
+              aria-hidden="true"
+            />
+          </div>
         </div>
 
-        <div className="relative mx-auto grid w-full max-w-[96rem] grid-cols-1 md:grid-cols-2">
-          <Link
-            prefetch={false}
-            href="/contact"
-            className="group flex min-h-[150px] items-center gap-5 px-6 py-8 transition-colors hover:bg-white/20 md:border-r md:border-[#2b2768]/20 md:px-10 xl:px-14"
-          >
-            <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-[#ff9418] text-3xl font-semibold text-[#2b2768]">
-              ?
-            </span>
+        <div className="relative z-10 border-b border-[#2b2768]/25">
+          <div className="mx-auto grid w-full max-w-[96rem] grid-cols-1 md:grid-cols-2">
+            <Link
+              prefetch={false}
+              href="/contact"
+              className="group flex min-h-[164px] items-center gap-[24px] px-6 py-8 transition-colors hover:bg-white/10 md:border-r md:border-[#2b2768]/25 md:px-10 xl:px-[92px]"
+            >
+              <span className="flex h-[88px] w-[88px] shrink-0 items-center justify-center rounded-full bg-[#ff9418] text-[#2b2768]">
+                <ConsultSupportIcon />
+              </span>
 
-            <p className="max-w-[360px] text-2xl font-medium leading-snug sm:text-3xl">
-              Need Any Support For Consult And Visa?
-            </p>
-          </Link>
+              <p className="max-w-[370px] text-[25px] font-normal leading-[1.42] sm:text-[28px]">
+                Need Any Support For
+                <br />
+                Consult And Visa?
+              </p>
+            </Link>
 
-          <Link
-            prefetch={false}
-            href="/contact"
-            className="group flex min-h-[150px] items-center gap-5 border-t border-[#2b2768]/20 px-6 py-8 transition-colors hover:bg-white/20 md:border-t-0 md:px-10 xl:px-14"
-          >
-            <span className="flex h-20 w-20 shrink-0 items-center justify-center rounded-full bg-[#ff9418] text-3xl text-[#2b2768]">
-              ✈
-            </span>
+            <Link
+              prefetch={false}
+              href="/contact"
+              className="group flex min-h-[164px] items-center gap-[24px] border-t border-[#2b2768]/25 px-6 py-8 transition-colors hover:bg-white/10 md:border-t-0 md:px-10 xl:px-[92px]"
+            >
+              <span className="flex h-[88px] w-[88px] shrink-0 items-center justify-center rounded-full bg-[#ff9418] text-[#2b2768]">
+                <TravelSupportIcon />
+              </span>
 
-            <p className="max-w-[380px] text-2xl font-medium leading-snug sm:text-3xl">
-              Are You Ready For Get Started Travelling?
-            </p>
-          </Link>
+              <p className="max-w-[390px] text-[25px] font-normal leading-[1.42] sm:text-[28px]">
+                Are You Ready For Get
+                <br />
+                Started Travelling?
+              </p>
+            </Link>
+          </div>
         </div>
       </div>
 
@@ -69,21 +265,29 @@ export function Footer() {
 
         <div className="relative z-10 mx-auto grid w-full max-w-[96rem] grid-cols-1 gap-12 px-6 pb-28 pt-16 md:grid-cols-2 md:px-10 lg:grid-cols-[1.1fr_1.6fr_0.9fr] lg:gap-14 lg:pb-32 lg:pt-20 xl:px-14">
           <div>
-            <Link
-              prefetch={false}
-              href="/"
-              className="inline-flex"
-              aria-label="AD Consult Home"
-            >
-              <Image
-                unoptimized={true}
-                src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNhcQ68Cp3B2OFvNa4VC7UEWMchizoJmIApluR"
-                alt="AD Consult"
-                width={130}
-                height={100}
-                className="h-auto w-[120px] object-contain"
+            <div className="relative inline-flex pt-[28px]">
+              <MapPinIcon
+                className="absolute left-[73px] top-[-9px] z-20 h-[40px] w-[40px] text-[#bda27c]/75"
+                fill="currentColor"
+                strokeWidth={1.1}
               />
-            </Link>
+
+              <Link
+                prefetch={false}
+                href="/"
+                className="inline-flex"
+                aria-label="AD Consult Home"
+              >
+                <Image
+                  unoptimized={true}
+                  src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNhcQ68Cp3B2OFvNa4VC7UEWMchizoJmIApluR"
+                  alt="AD Consult"
+                  width={130}
+                  height={100}
+                  className="h-auto w-[120px] object-contain"
+                />
+              </Link>
+            </div>
 
             <p className="mt-6 max-w-[360px] text-base leading-7 text-[#2b2768]/85">
               We offer consultation services to students and professionals who

@@ -15,23 +15,23 @@ export const navLinks: NavLinkItem[] = [
     title: "Visa Services",
   },
   {
-    href: "/#education",
+    href: "/education",
     title: "Education",
   },
   {
-    href: "/#rpl-assessment",
+    href: "/rpl-assessment",
     title: "RPL Assessment",
   },
   {
-    href: "/#insurance",
+    href: "/finance-planning",
+    title: "Finance Planning",
+  },
+  {
+    href: "/visa-refusal",
+    title: "Visa Refusal",
+  },
+  {
+    href: "/health-cover",
     title: "Insurance",
-  },
-  {
-    href: "/#appeals",
-    title: "Appeals",
-  },
-  {
-    href: "/#financial-guidance",
-    title: "Financial Guidance",
   },
 ];

@@ -12,7 +12,7 @@ export function SimpleStepsSection({
   promoImageSrc = "/rpl-assessment-photo.jpg",
 }: SimpleStepsSectionProps) {
   return (
-    <section className="w-full bg-white">
+    <section className="w-full">
       <div className="mx-auto max-w-[80rem] px-6 py-16 md:py-20">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-[0.95fr_1fr]">
           {/* Left column */}

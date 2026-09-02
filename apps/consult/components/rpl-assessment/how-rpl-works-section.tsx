@@ -32,7 +32,7 @@ export function HowRplWorksSection() {
     rplWorksBenefits as [RplWorksBenefit, RplWorksBenefit, RplWorksBenefit, RplWorksBenefit];
 
   return (
-    <section className="w-full bg-white">
+    <section className="w-full">
       <div className="mx-auto max-w-[80rem] px-6 py-16 md:py-20">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1fr_1.1fr]">
           {/* Column A */}

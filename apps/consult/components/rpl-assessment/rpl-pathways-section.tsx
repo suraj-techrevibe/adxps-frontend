@@ -6,7 +6,7 @@ import { rplPathways } from "@/constants/rpl";
 
 export function RplPathwaysSection() {
   return (
-    <section className="w-full bg-white">
+    <section className="w-full">
       <div className="mx-auto max-w-[80rem] px-6 py-16 md:py-20">
         {/* Header */}
         <div className="mx-auto max-w-3xl text-center">

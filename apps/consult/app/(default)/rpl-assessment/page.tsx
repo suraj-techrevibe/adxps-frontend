@@ -4,7 +4,7 @@ import { HowRplWorksSection } from "@/components/rpl-assessment/how-rpl-works-se
 import { RplPathwaysSection } from "@/components/rpl-assessment/rpl-pathways-section";
 import { VisaProcessStepsSection } from "@/components/rpl-assessment/visa-process-steps-section";
 import { WhyItMattersBanner } from "@/components/rpl-assessment/why-it-matters-banner";
-import { ScheduleConsultationCta } from "@/components/rpl-assessment/schedule-consultation-cta";
+import { CtaSection } from "@/components/shared/cta-section";
 
 export const metadata = {
   title: "RPL Assessment - AD Consult",
@@ -21,7 +21,11 @@ export default function RplAssessmentPage() {
       <HowRplWorksSection />
       <RplPathwaysSection />
       <VisaProcessStepsSection />
-      <ScheduleConsultationCta />
+      <CtaSection
+        heading="Ready to get recognized for your skills?"
+        description="Book a consultation and we'll assess your eligibility for RPL."
+        buttonText="Book RPL Assessment"
+      />
     </div>
   );
 }

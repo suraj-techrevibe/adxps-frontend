@@ -85,7 +85,7 @@ const DataRow = ({
 
 export default function CostComparisonSection() {
   return (
-    <section className="w-full bg-white py-20 font-sans">
+    <section className="w-full py-20 font-sans">
       <div className="max-w-[80rem] mx-auto px-6">
         {/* Header Area */}
         <div className="flex flex-col items-center text-center mb-16">
@@ -132,7 +132,7 @@ export default function CostComparisonSection() {
               bgColor="bg-[#2A2A5A]"
               textColor="text-[#8A8A9A]"
             />
-            <div className="bg-white mt-6">
+            <div className=" mt-6">
               <DataRow label="Tuition" value="$18,000 – $42,000" />
               <DataRow label="Living" value="$21,000 – $28,000" />
               <div className="mt-6">
@@ -152,7 +152,7 @@ export default function CostComparisonSection() {
               bgColor="bg-[#F29120]"
               textColor="text-[#333333]"
             />
-            <div className="bg-white mt-6">
+            <div className=" mt-6">
               <DataRow label="Tuition" value="$18,000 – $42,000" />
               <DataRow label="Living" value="$21,000 – $28,000" />
               <div className="mt-6">
@@ -172,7 +172,7 @@ export default function CostComparisonSection() {
               bgColor="bg-[#2A2A5A]"
               textColor="text-[#8A8A9A]"
             />
-            <div className="bg-white mt-6">
+            <div className=" mt-6">
               <DataRow label="Tuition" value="$18,000 – $42,000" />
               <DataRow label="Living" value="$21,000 – $28,000" />
               <div className="mt-6">

@@ -93,7 +93,7 @@ export const artReviewCases: ArtReviewCase[] = [
       "The most common ART review. Evidence of a genuine relationship that was not accepted by the Department — we build a stronger case with new evidence and compelling submissions.",
     ctaLabel: "Enquiry now",
     ctaHref: "#",
-    imageSrc: "/art-cases/partner.jpg",
+    imageSrc: "/images/visa-pathway-partner.png",
     accent: {
       border: "#ee8a26",
       text: "#ee8a26",
@@ -109,7 +109,7 @@ export const artReviewCases: ArtReviewCase[] = [
       "Refused due to insufficient financial evidence, weak ties to home country, or genuine temporary entrant concerns. We address every refusal reason directly.",
     ctaLabel: "Enquiry now",
     ctaHref: "#",
-    imageSrc: "/art-cases/visitor.jpg",
+    imageSrc: "/images/visa-pathway-visitor.png",
     accent: {
       border: "#2fae5b",
       text: "#2fae5b",
@@ -125,7 +125,7 @@ export const artReviewCases: ArtReviewCase[] = [
       "Visa cancelled on character grounds (Section 501). Highly complex. We prepare detailed representations and attend Tribunal hearings to argue your case.",
     ctaLabel: "Enquiry now",
     ctaHref: "#",
-    imageSrc: "/art-cases/character.jpg",
+    imageSrc: "/images/visa-pathway-temporary-graduate.png",
     accent: {
       border: "#8a1f2b",
       text: "#8a1f2b",
@@ -141,7 +141,7 @@ export const artReviewCases: ArtReviewCase[] = [
       "Cancelled for non-attendance, failure to comply with conditions, or GTE assessment concerns. We prepare review applications urgently.",
     ctaLabel: "Enquiry now",
     ctaHref: "#",
-    imageSrc: "/art-cases/student.jpg",
+    imageSrc: "/images/visa-pathway-student.png",
     accent: {
       border: "#ee8a26",
       text: "#ee8a26",
@@ -157,7 +157,7 @@ export const artReviewCases: ArtReviewCase[] = [
       "Employer sponsor sanctions or nominee visa cancellations. We represent both sponsors and visa holders at the ART.",
     ctaLabel: "Enquiry now",
     ctaHref: "#",
-    imageSrc: "/art-cases/sponsor.jpg",
+    imageSrc: "/images/visa-pathway-skilled-nominated.png",
     accent: {
       border: "#6a5ce0",
       text: "#6a5ce0",
@@ -173,7 +173,7 @@ export const artReviewCases: ArtReviewCase[] = [
       "Skills assessment issues, occupation list changes, or ineligibility findings. We identify grounds for review and prepare technical submissions.",
     ctaLabel: "Enquiry now",
     ctaHref: "#",
-    imageSrc: "/art-cases/skilled.jpg",
+    imageSrc: "/images/visa-pathway-skilled-independent.png",
     accent: {
       border: "#2fae5b",
       text: "#2fae5b",

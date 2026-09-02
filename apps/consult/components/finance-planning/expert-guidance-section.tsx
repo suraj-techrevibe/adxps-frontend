@@ -2,7 +2,7 @@ import React from "react";
 
 export default function ExpertGuidanceSection() {
   return (
-    <section className="w-full bg-white py-20 font-sans text-[#2A2A5A]">
+    <section className="w-full py-20 font-sans text-[#2A2A5A]">
       <div className="max-w-[80rem] mx-auto px-6">
         {/* Top Header */}
         <div className="flex items-center gap-2 mb-4 text-[#666666] uppercase tracking-widest text-sm font-semibold">
@@ -270,7 +270,7 @@ export default function ExpertGuidanceSection() {
             </div>
 
             {/* CTA Card */}
-            <div className="border-2 border-[#F29120] rounded-xl p-8 text-center bg-white">
+            <div className="border-2 border-[#F29120] rounded-xl p-8 text-center">
               <p className="text-xl md:text-2xl font-medium text-[#F29120] mb-6 leading-snug">
                 Get your personalised study budget
                 <br />

@@ -4,7 +4,7 @@ import { VisaCategoriesSection } from "@/components/visa-refusal/visa-categories
 import { OurProcessSection } from "@/components/visa-refusal/our-process-section";
 import UrgentReviewForm from "@/components/visa-refusal/urgent-review-form";
 import ImportantBanner from "@/components/visa-refusal/important-banner";
-import FinalCtaBanner from "@/components/visa-refusal/final-cta-banner";
+import { CtaSection } from "@/components/shared/cta-section";
 
 export const metadata = {
   title: "Visa Refusal - AD Consult",
@@ -21,7 +21,11 @@ export default function VisaRefusalPage() {
       <OurProcessSection />
       <UrgentReviewForm />
       <ImportantBanner />
-      <FinalCtaBanner />
+      <CtaSection
+        heading="Need help with your visa refusal?"
+        description="Book an urgent consultation and we'll review your options."
+        buttonText="Book Urgent Review"
+      />
     </div>
   );
 }

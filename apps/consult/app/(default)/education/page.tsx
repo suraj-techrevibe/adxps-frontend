@@ -3,7 +3,7 @@ import { WhyAustralia } from "@/components/education/education-services";
 import { HowWeHelpStudents } from "@/components/education/how-we-help-students";
 import { TuitionByQualification } from "@/components/education/tuition-by-qualification";
 import { RplCalloutBanner } from "@/components/education/rpl-callout-banner";
-import { CourseShortlistCta } from "@/components/education/course-shortlist-cta";
+import { CtaSection } from "@/components/shared/cta-section";
 
 export const metadata = {
   title: "Education Services - AD Consult",
@@ -19,7 +19,11 @@ export default function EducationPage() {
       <HowWeHelpStudents />
       <TuitionByQualification />
       <RplCalloutBanner />
-      <CourseShortlistCta />
+      <CtaSection
+        heading="Ready to start your education journey?"
+        description="Book a consultation and we'll help you find the right course and institution."
+        buttonText="Book Consultation"
+      />
     </div>
   );
 }

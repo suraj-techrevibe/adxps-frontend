@@ -86,7 +86,7 @@ const Step = ({
 }) => (
   <div className="flex flex-col items-center text-center flex-1 min-w-[250px]">
     <div
-      className="relative z-10 bg-white p-6 rounded-2xl border-2"
+      className="relative z-10   p-6 rounded-2xl border-2"
       style={{ borderColor: Orange }}
     >
       {icon}
@@ -146,7 +146,7 @@ export default function FinancialJourneySection() {
   ];
 
   return (
-    <section className="w-full bg-white py-20 font-sans">
+    <section className="w-full   py-20 font-sans">
       <div className="max-w-[80rem] mx-auto px-6">
         {/* Top Header */}
         <div className="flex flex-col items-center text-center mb-16">

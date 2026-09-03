@@ -1,10 +1,18 @@
 "use client";
 
-import React, { useState, useRef, useEffect } from "react";
+import React, { useEffect, useRef } from "react";
 import Image from "next/image";
 import { BookmarkIcon, ClockIcon, ExternalLinkIcon } from "lucide-react";
 import ScrollOrnament from "./scroll-ornament";
 import { useGetCommunityUpdatesQuery, useGetSectionContentQuery } from "@/store/api/kirtanSaanjhApi";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious,
+  CarouselIndicator,
+} from "@workspace/ui/components/carousel";
 
 interface CommunityContent {
     label?: string;
@@ -128,11 +136,16 @@ function YouTubeAutoPlayer({ videoId }: { videoId: string }) {
     return <div ref={containerRef} className="absolute inset-0 w-full h-full [&_iframe]:pointer-events-none [&_iframe]:w-full [&_iframe]:h-full" />;
 }
 
+function isValidImageSrc(src: string): boolean {
+    return src.startsWith("/") || src.startsWith("http://") || src.startsWith("https://");
+}
+
 function UpdateCard({ update }: { update: CommunityUpdate }): React.ReactElement {
     const embed = update.image ? getVideoEmbedUrl(update.image) : null;
+    const imageSrc = update.image && isValidImageSrc(update.image) ? update.image : "/kirtan-saanjh/mountains.jpg";
 
     return (
-        <div className="relative overflow-hidden rounded-[42.5px] bg-black/20 pt-11 w-[85vw] md:w-[353.6px] h-[374px]"
+        <div className="relative overflow-hidden rounded-[42.5px] bg-black/20 pt-11 w-full h-[374px]"
             style={{
                 boxShadow: "0 2.55px 17px 0 rgba(0,0,0,0.4)",
             }}>
@@ -150,7 +163,7 @@ function UpdateCard({ update }: { update: CommunityUpdate }): React.ReactElement
                 )
             ) : (
                 <Image
-                    src={update.image || "/kirtan-saanjh/mountains.jpg"}
+                    src={imageSrc}
                     alt={update.title}
                     fill
                     className="object-cover object-center"
@@ -189,43 +202,11 @@ function UpdateCard({ update }: { update: CommunityUpdate }): React.ReactElement
 }
 
 export default function KirtanCommunitySection(): React.ReactElement {
-    const [activeDot, setActiveDot] = useState<number>(0);
-    const cardRefs = useRef<(HTMLDivElement | null)[]>([]);
     const { data, isLoading } = useGetCommunityUpdatesQuery();
     const { data: sectionContent } = useGetSectionContentQuery("community");
     const sc = (sectionContent?.data ?? {}) as CommunityContent;
 
     const updates: CommunityUpdate[] = data?.results || [];
-
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        const index = cardRefs.current.findIndex(
-                            (ref) => ref === entry.target
-                        );
-                        if (index !== -1) setActiveDot(index);
-                    }
-                });
-            },
-            { threshold: 0.6 }
-        );
-
-        cardRefs.current.forEach((ref) => {
-            if (ref) observer.observe(ref);
-        });
-
-        return () => observer.disconnect();
-    }, [updates.length]);
-
-    function scrollToCard(index: number) {
-        cardRefs.current[index]?.scrollIntoView({
-            behavior: "smooth",
-            block: "nearest",
-            inline: "start",
-        });
-    }
 
     return (
         <section className="w-full px-6 md:px-16 pt-12" style={{ backgroundColor: "#0D1F3C" }}>
@@ -250,43 +231,31 @@ export default function KirtanCommunitySection(): React.ReactElement {
                 </div>
             </div>
 
-            <div className="flex flex-row md:justify-between gap-4 md:gap-5 mb-8 overflow-x-auto snap-x snap-mandatory scroll-smooth sm:ml-14 sm:pr-14" style={{ minHeight: "300px" }}>
-                {isLoading ? (
-                    <div className="flex flex-row gap-4 md:gap-5">
-                        {[1, 2, 3].map((i) => (
-                            <div key={i} className="w-[85vw] md:w-[353.6px] h-[374px] rounded-[42.5px] bg-white/5 animate-pulse flex-shrink-0" />
-                        ))}
-                    </div>
-                ) : updates.length === 0 ? (
-                    <div className="flex items-center justify-center w-full py-20">
-                        <p className="text-white/50 text-sm">No updates yet. Check back soon.</p>
-                    </div>
-                ) : (
-                    updates.map((u, i) => (
-                        <div
-                            key={u.id}
-                            ref={(el) => { cardRefs.current[i] = el; }}
-                            className="snap-start flex-shrink-0"
-                        >
-                            <UpdateCard update={u} />
-                        </div>
-                    ))
-                )}
-            </div>
-
-            {updates.length > 1 && (
-                <div className="flex justify-center items-center gap-3">
-                    {updates.map((_, i) => (
-                        <button
-                            key={i}
-                            onClick={() => scrollToCard(i)}
-                            className={`rounded-full transition-all ${activeDot === i
-                                ? "w-3 h-3 bg-white/70"
-                                : "w-2.5 h-2.5 border border-white/40 bg-transparent"
-                                }`}
-                        />
+            {isLoading ? (
+                <div className="flex flex-row gap-4 md:gap-5 sm:ml-14">
+                    {[1, 2, 3].map((i) => (
+                        <div key={i} className="w-[85vw] md:w-[353.6px] h-[374px] rounded-[42.5px] bg-white/5 animate-pulse flex-shrink-0" />
                     ))}
                 </div>
+            ) : updates.length === 0 ? (
+                <div className="flex items-center justify-center w-full py-20">
+                    <p className="text-white/50 text-sm">No updates yet. Check back soon.</p>
+                </div>
+            ) : (
+                <Carousel className="w-full sm:ml-14">
+                    <CarouselContent className="-ml-4">
+                        {updates.map((u) => (
+                            <CarouselItem key={u.id} className="sm:basis-1/2 lg:basis-1/3 pl-4">
+                                <UpdateCard update={u} />
+                            </CarouselItem>
+                        ))}
+                    </CarouselContent>
+                    <CarouselPrevious className="left-0 bg-white/20 border-white/40 text-white hover:bg-white/30" />
+                    <CarouselNext className="right-0 bg-white/20 border-white/40 text-white hover:bg-white/30" />
+                    {updates.length > 1 && (
+                        <CarouselIndicator className="pt-6 [&_button]:bg-white/40 [&_button.bg-foreground]:bg-white" />
+                    )}
+                </Carousel>
             )}
         </section>
     );

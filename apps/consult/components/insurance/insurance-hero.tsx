@@ -61,7 +61,7 @@ export default function InsuranceHero() {
           <div className="absolute inset-0 bg-gradient-to-r from-[#292568]/30 via-[#292568]/10 to-[#292568]/30" />
         </div>
 
-        <div className="relative z-10 mx-auto w-full max-w-[1720px] px-5 pb-[155px] pt-10 sm:px-7 sm:pb-[165px] sm:pt-12 md:px-10 md:pb-[175px] md:pt-14 lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(430px,0.95fr)] lg:gap-[50px] lg:px-[82px] lg:pb-[150px] lg:pt-[64px] xl:grid-cols-[minmax(0,760px)_minmax(0,715px)] xl:gap-[60px] xl:px-[96px] 2xl:gap-[75px]">
+        <div className="relative z-10 mx-auto w-full max-w-[1720px] px-5 pb-[155px] pt-10 sm:px-7 sm:pb-[165px] sm:pt-12 md:px-10 md:pb-[175px] md:pt-14 lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(430px,0.95fr)] lg:items-start lg:gap-[50px] lg:px-[82px] lg:pb-[150px] lg:pt-[64px] xl:grid-cols-[minmax(0,760px)_minmax(0,715px)] xl:gap-[60px] xl:px-[96px] 2xl:gap-[75px]">
           <div className="relative min-w-0">
             <h1 className="font-display text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-white sm:text-[43px] md:text-[49px] lg:text-[50px] xl:text-[55px]">
               Health Insurance Support
@@ -81,7 +81,7 @@ export default function InsuranceHero() {
               Strict time limits apply, so speed matters.
             </p>
 
-            <div className="relative mt-8 w-full max-w-[458px] rounded-[8px] border border-[#7435ee] bg-[#302a70]/80 px-5 py-5 backdrop-blur-[1px] sm:px-7 sm:py-[22px] md:ml-12 md:px-9 lg:ml-[70px] xl:ml-[175px] xl:px-[48px] xl:py-[23px]">
+            <div className="relative mt-8 w-full max-w-[458px] rounded-[8px] border border-[#7435ee] bg-[#302a70]/80 px-5 py-5 backdrop-blur-[1px] sm:px-7 sm:py-[22px] md:px-9 xl:px-[48px] xl:py-[23px]">
               <div className="absolute -right-[6px] top-1/2 h-[11px] w-[11px] -translate-y-1/2 rounded-full bg-[#7333ff] shadow-[0_0_10px_rgba(115,51,255,0.95)] sm:h-[12px] sm:w-[12px]" />
 
               <div className="flex items-start gap-3 sm:gap-[14px]">
@@ -122,19 +122,19 @@ export default function InsuranceHero() {
             </div>
           </div>
 
-          <div className="relative z-20 mt-10 w-full sm:mt-12 md:mt-14 lg:mt-[48px] xl:mt-[68px]">
-            <div className="relative mx-auto w-full max-w-[715px] overflow-hidden rounded-[16px] border border-[#78685d] bg-[#19164b] px-5 pb-3 pt-7 shadow-[0_16px_38px_rgba(12,9,51,0.2)] sm:rounded-[18px] sm:px-7 md:px-9 lg:px-8 xl:min-h-[606px] xl:px-[49px]">
+          <div className="relative z-20 mt-10 w-full sm:mt-12 md:mt-14 lg:mt-[52px] lg:self-start lg:translate-y-[55px] xl:mt-[52px] xl:translate-y-[70px]">
+            <div className="relative mx-auto flex w-full max-w-[690px] flex-col overflow-hidden rounded-[16px] border border-[#78685d] bg-[#19164b] px-5 pb-3 pt-7 shadow-[0_16px_38px_rgba(12,9,51,0.2)] sm:rounded-[18px] sm:px-7 md:px-9 lg:h-[585px] lg:px-[42px] lg:pb-[24px] lg:pt-[27px] xl:h-[590px] xl:px-[49px]">
               <div className="absolute left-4 right-4 top-0 h-[4px] rounded-full bg-gradient-to-r from-[#f59618] via-[#d9617e] to-[#f59618] sm:left-5 sm:right-5 sm:h-[5px]" />
 
-              <p className="text-[15px] font-semibold text-[#ff9817] sm:text-[16px] xl:text-[17px]">
+              <p className="shrink-0 text-[15px] font-semibold text-[#ff9817] sm:text-[16px] lg:text-[17px]">
                 We Help With
               </p>
 
-              <div className="mt-4 sm:mt-[18px]">
+              <div className="mt-4 flex flex-1 flex-col sm:mt-[18px]">
                 {insuranceSupportItems.map((item, index) => (
                   <div
                     key={item.title}
-                    className={`flex items-start gap-4 py-5 sm:items-center sm:gap-5 sm:py-[22px] xl:min-h-[116px] xl:py-0 ${
+                    className={`flex items-start gap-4 py-5 sm:items-center sm:gap-5 sm:py-[22px] lg:min-h-0 lg:flex-1 lg:py-0 ${
                       index !== insuranceSupportItems.length - 1
                         ? "border-b border-white/10"
                         : ""
@@ -153,11 +153,11 @@ export default function InsuranceHero() {
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <h2 className="text-[16px] font-semibold leading-[1.35] text-white sm:text-[17px] xl:text-[18px]">
+                      <h2 className="text-[16px] font-semibold leading-[1.35] text-white sm:text-[17px] lg:text-[18px]">
                         {item.title}
                       </h2>
 
-                      <p className="mt-1 max-w-[580px] text-[14px] font-normal leading-[1.6] text-[#9996b2] sm:text-[15px] sm:leading-[1.65] xl:text-[16px]">
+                      <p className="mt-1 max-w-[560px] text-[14px] font-normal leading-[1.6] text-[#9996b2] sm:text-[15px] sm:leading-[1.65] lg:text-[16px]">
                         {item.description}
                       </p>
                     </div>

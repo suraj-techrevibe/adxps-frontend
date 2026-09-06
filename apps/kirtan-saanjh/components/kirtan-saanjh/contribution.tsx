@@ -113,7 +113,7 @@ export default function KirtanDonationSection(): React.ReactElement {
             <section id="contribute" className="relative w-full overflow-hidden" style={{ minHeight: "560px" }}>
 
                 {/* BG image */}
-                <Image src={c.backgroundImage || "/kirtan-saanjh/contribution.jpg"} alt="Contribution background" fill className="object-cover object-center" priority />
+                <Image src={c.backgroundImage || "/kirtan-saanjh/donation.jpg"} alt="Contribution background" fill className="object-cover object-center" priority />
 
                 {/* Dark overlay */}
                 <div className="absolute inset-0 bg-black/55 pointer-events-none" />

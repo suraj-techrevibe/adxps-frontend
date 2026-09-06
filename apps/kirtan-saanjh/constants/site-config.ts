@@ -5,7 +5,7 @@ const baseSiteConfig = {
   shortName: "Kirtan Saanjh",
   description:
     "Join us for an evening of devotion, music, and community at Kirtan Saanjh.",
-  url: process.env.NEXT_PUBLIC_DOMAIN_API ?? "http://localhost:3008",
+  url: process.env.NEXT_PUBLIC_DOMAIN_KIRTAN ?? "http://localhost:3008",
   creator: "@techmandu",
   keywords: ["kirtan", "saanjh", "community", "devotion", "music"],
   icons: {

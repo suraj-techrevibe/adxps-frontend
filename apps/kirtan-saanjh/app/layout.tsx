@@ -49,6 +49,9 @@ export async function generateMetadata(): Promise<Metadata> {
     authors: siteConfig.authors,
     creator: siteConfig.creator,
     metadataBase: new URL(siteConfig.url),
+    alternates: {
+      canonical: "/",
+    },
     openGraph: siteConfig.openGraph,
     twitter: siteConfig.twitter,
     icons: favicon ? { ...siteConfig.icons, icon: favicon } : siteConfig.icons,

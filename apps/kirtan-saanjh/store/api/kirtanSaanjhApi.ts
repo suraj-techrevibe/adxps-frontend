@@ -87,7 +87,7 @@ const kirtanSaanjhApi = apiSlice.injectEndpoints({
     }),
 
     getCommunityUpdates: builder.query<PaginatedResponse<CommunityUpdate>, void>({
-      query: () => "/kirtan-saanjh/community-updates",
+      query: () => "/kirtan-saanjh/community-updates?limit=100",
     }),
 
     getTotalRaised: builder.query<TotalRaisedResponse, string | void>({

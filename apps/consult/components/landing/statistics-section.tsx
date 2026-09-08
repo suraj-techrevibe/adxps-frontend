@@ -57,7 +57,7 @@ export function StatisticsSection() {
     >
       <div className="relative w-full overflow-hidden bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(255,255,255,0.9)_100%),linear-gradient(90deg,#f5cd89_0%,#f5ce8e_52%,#f6d298_100%)]">
         <div
-          className="relative mx-auto hidden w-full max-w-[1817px] md:block"
+          className="relative mx-auto hidden w-full max-w-[1817px] lg:block"
           style={{
             containerType: "inline-size",
             aspectRatio: "1817 / 397",
@@ -157,31 +157,31 @@ export function StatisticsSection() {
           </RevealWrapper>
         </div>
 
-        <div className="mx-auto w-full max-w-[760px] px-6 pb-16 pt-14 md:hidden">
-          <div className="space-y-10">
+        <div className="mx-auto w-full max-w-[820px] px-4 pb-14 pt-12 sm:px-6 sm:pb-16 sm:pt-14 md:px-8 lg:hidden">
+          <div className="grid grid-cols-1 gap-8 sm:gap-10 md:grid-cols-3 md:gap-5">
             {statistics.map((item, index) => {
               const Icon = item.icon;
 
               return (
                 <RevealWrapper key={item.id} delay={index * 0.1}>
-                  <div className="flex items-start gap-6 text-[#2b2768]">
-                    <div className="flex h-[82px] w-[82px] shrink-0 items-center justify-center">
+                  <div className="flex items-start gap-4 text-[#2b2768] sm:gap-6 md:flex-col md:items-center md:gap-4 md:text-center">
+                    <div className="flex h-[68px] w-[68px] shrink-0 items-center justify-center sm:h-[82px] sm:w-[82px] md:h-[72px] md:w-[72px]">
                       <Icon
                         strokeWidth={item.strokeWidth}
                         className="h-full w-full"
                       />
                     </div>
 
-                    <div className="pt-1">
-                      <p className="text-[42px] font-bold leading-none tracking-[-0.8px]">
+                    <div className="min-w-0 pt-1 md:pt-0">
+                      <p className="text-[36px] font-bold leading-none tracking-[-0.8px] sm:text-[42px] md:text-[36px]">
                         {item.value}
                       </p>
 
-                      <div className="mt-3">
+                      <div className="mt-2 sm:mt-3 md:mt-2">
                         {item.labelLines.map((line) => (
                           <p
                             key={line}
-                            className="text-[24px] font-medium leading-[1.1] text-[#2b2768]"
+                            className="text-[20px] font-medium leading-[1.1] text-[#2b2768] sm:text-[24px] md:text-[18px]"
                           >
                             {line}
                           </p>
@@ -195,11 +195,11 @@ export function StatisticsSection() {
           </div>
 
           <RevealWrapper delay={0.35}>
-            <div className="mt-14 flex justify-center">
+            <div className="mt-12 flex justify-center sm:mt-14">
               <Link
                 prefetch={false}
                 href="/book-appointment"
-                className="flex h-[66px] w-[320px] items-center justify-center rounded-tl-[66px] rounded-br-[66px] bg-[#ff9418] text-[22px] font-normal text-white transition-colors duration-300 hover:bg-[#eb8508]"
+                className="flex h-[58px] w-full max-w-[320px] items-center justify-center rounded-tl-[58px] rounded-br-[58px] bg-[#ff9418] px-5 text-center text-[18px] font-normal text-white transition-colors duration-300 hover:bg-[#eb8508] sm:h-[66px] sm:rounded-tl-[66px] sm:rounded-br-[66px] sm:text-[22px]"
               >
                 Book Appointment
               </Link>

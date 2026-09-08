@@ -39,7 +39,7 @@ export function HowItWorksSection() {
       className="relative w-full overflow-hidden bg-[#fff7e9]"
     >
       <div
-        className="relative mx-auto hidden w-full max-w-[1810px] lg:block"
+        className="relative mx-auto hidden w-full max-w-[1810px] xl:block"
         style={{
           containerType: "inline-size",
         }}
@@ -125,9 +125,9 @@ export function HowItWorksSection() {
         </div>
       </div>
 
-      <div className="relative z-10 px-5 py-14 md:px-10 lg:hidden">
+      <div className="relative z-10 mx-auto w-full max-w-[1100px] px-4 py-12 sm:px-6 sm:py-14 md:px-8 md:py-16 lg:px-10 xl:hidden">
         <RevealWrapper>
-          <div className="relative overflow-hidden rounded-[34px] bg-[#999996] px-5 pb-8 pt-10 md:px-8">
+          <div className="relative overflow-hidden rounded-[24px] bg-[#999996] px-4 pb-6 pt-8 sm:rounded-[28px] sm:px-6 sm:pb-8 sm:pt-10 md:rounded-[34px] md:px-8">
             <div className="pointer-events-none absolute inset-0 overflow-hidden opacity-[0.16]">
               <svg
                 viewBox="0 0 800 900"
@@ -153,14 +153,14 @@ export function HowItWorksSection() {
               </svg>
             </div>
 
-            <div className="pointer-events-none absolute -left-[18%] top-[6%] h-[310px] w-[420px] rounded-full bg-[#fff7e9]/25 blur-[2px]" />
+            <div className="pointer-events-none absolute -left-[18%] top-[6%] h-[240px] w-[330px] rounded-full bg-[#fff7e9]/25 blur-[2px] sm:h-[310px] sm:w-[420px]" />
 
             <div className="relative z-10 text-center text-[#29256d]">
-              <div className="flex items-center justify-center gap-3">
+              <div className="flex items-center justify-center gap-2 sm:gap-3">
                 <svg
                   viewBox="0 0 30 30"
                   fill="none"
-                  className="h-6 w-6"
+                  className="h-5 w-5 shrink-0 sm:h-6 sm:w-6"
                   aria-hidden="true"
                 >
                   <rect
@@ -184,21 +184,21 @@ export function HowItWorksSection() {
                   />
                 </svg>
 
-                <p className="text-sm font-medium uppercase tracking-[0.22em]">
+                <p className="text-[11px] font-medium uppercase tracking-[0.16em] sm:text-sm sm:tracking-[0.22em]">
                   How It Works
                 </p>
               </div>
 
-              <h2 className="mx-auto mt-5 max-w-[650px] text-3xl font-bold leading-tight sm:text-4xl">
+              <h2 className="mx-auto mt-4 max-w-[650px] text-[27px] font-bold leading-[1.12] sm:mt-5 sm:text-[32px] sm:leading-tight md:text-[36px] lg:text-[40px]">
                 Four steps from first conversation to a lodged application
               </h2>
             </div>
 
-            <div className="relative z-10 mt-10 grid gap-5 md:grid-cols-2">
+            <div className="relative z-10 mt-8 grid grid-cols-1 gap-4 sm:mt-10 sm:gap-5 md:grid-cols-2">
               {steps.map((step, index) => (
                 <div
                   key={step.number}
-                  className="relative min-h-[270px] overflow-hidden rounded-[28px] border border-[#29256d]/25 bg-white/10 px-6 py-7 text-center text-[#29256d]"
+                  className="relative flex min-h-[230px] flex-col overflow-hidden rounded-[20px] border border-[#29256d]/25 bg-white/10 px-4 py-6 text-center text-[#29256d] sm:min-h-[250px] sm:rounded-[24px] sm:px-5 sm:py-7 md:min-h-[270px] md:rounded-[28px] md:px-6"
                 >
                   <div
                     className={`absolute left-0 top-0 h-[5px] w-full ${
@@ -213,7 +213,7 @@ export function HowItWorksSection() {
                   />
 
                   <span
-                    className="text-[46px] leading-none text-transparent"
+                    className="text-[38px] leading-none text-transparent sm:text-[42px] md:text-[46px]"
                     style={{
                       WebkitTextStroke: "1.2px #2b2768",
                     }}
@@ -221,11 +221,11 @@ export function HowItWorksSection() {
                     {step.number}
                   </span>
 
-                  <h3 className="mt-5 text-xl font-semibold leading-tight">
+                  <h3 className="mt-4 text-[18px] font-semibold leading-tight sm:mt-5 sm:text-xl">
                     {step.title}
                   </h3>
 
-                  <p className="mx-auto mt-5 max-w-[290px] text-base leading-7">
+                  <p className="mx-auto mt-4 max-w-[290px] text-[14px] leading-6 sm:mt-5 sm:text-[15px] sm:leading-7 md:text-base">
                     {step.description}
                   </p>
                 </div>

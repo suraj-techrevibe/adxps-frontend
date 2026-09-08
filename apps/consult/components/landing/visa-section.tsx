@@ -56,8 +56,7 @@ export function VisaSection() {
   const [visibleCards, setVisibleCards] = useState(3);
   const [carouselWidth, setCarouselWidth] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-
-  const gap = 42;
+  const [gap, setGap] = useState(42);
 
   useEffect(() => {
     const element = carouselRef.current;
@@ -73,10 +72,13 @@ export function VisaSection() {
 
       if (width < 640) {
         setVisibleCards(1);
+        setGap(16);
       } else if (width < 1024) {
         setVisibleCards(2);
+        setGap(24);
       } else {
         setVisibleCards(3);
+        setGap(42);
       }
     };
 
@@ -91,12 +93,12 @@ export function VisaSection() {
 
   const maxIndex = Math.max(
     visas.length - visibleCards,
-    0,
+    0
   );
 
   useEffect(() => {
     setCurrentIndex((index) =>
-      Math.min(index, maxIndex),
+      Math.min(index, maxIndex)
     );
   }, [maxIndex]);
 
@@ -107,7 +109,7 @@ export function VisaSection() {
 
     const timer = window.setInterval(() => {
       setCurrentIndex((index) =>
-        index >= maxIndex ? 0 : index + 1,
+        index >= maxIndex ? 0 : index + 1
       );
     }, 4500);
 
@@ -124,20 +126,20 @@ export function VisaSection() {
         gap * (visibleCards - 1)) /
       visibleCards
     );
-  }, [carouselWidth, visibleCards]);
+  }, [carouselWidth, visibleCards, gap]);
 
   const carouselOffset =
     currentIndex * (cardWidth + gap);
 
   const goPrevious = () => {
     setCurrentIndex((index) =>
-      index <= 0 ? maxIndex : index - 1,
+      index <= 0 ? maxIndex : index - 1
     );
   };
 
   const goNext = () => {
     setCurrentIndex((index) =>
-      index >= maxIndex ? 0 : index + 1,
+      index >= maxIndex ? 0 : index + 1
     );
   };
 
@@ -146,20 +148,20 @@ export function VisaSection() {
       id="visas"
       className="relative w-full overflow-hidden bg-[#fff7e9]"
     >
-      <div className="relative z-30 mx-auto w-full max-w-[1800px] px-5 pt-[72px] sm:px-8 md:px-12 md:pt-[82px] xl:px-[110px] xl:pt-[95px]">
-        <div className="relative mx-auto min-h-[620px] w-full max-w-[1580px] md:min-h-[640px] lg:min-h-[650px]">
+      <div className="relative z-30 mx-auto w-full max-w-[1800px] px-4 pt-12 sm:px-6 sm:pt-16 md:px-10 md:pt-[82px] lg:px-12 xl:px-[110px] xl:pt-[95px]">
+        <div className="relative mx-auto w-full max-w-[1580px] lg:min-h-[650px]">
           <RevealWrapper>
-            <div className="relative ml-auto min-h-[605px] w-full rounded-[42px] bg-[#ffe4c2] px-7 pb-[32px] pt-10 md:px-10 lg:w-[71%] lg:px-0 lg:pb-[34px] lg:pt-0">
-              <div className="w-full lg:pl-[355px] lg:pr-[70px] lg:pt-[120px] xl:pl-[390px] xl:pr-[80px] xl:pt-[128px]">
-                <p className="text-[14px] font-medium uppercase tracking-[0.22em] text-[#2b2768] md:text-[16px]">
+            <div className="relative ml-auto w-full rounded-[28px] bg-[#ffe4c2] px-5 pb-8 pt-8 sm:rounded-[34px] sm:px-7 sm:pt-10 md:rounded-[42px] md:px-10 lg:min-h-[605px] lg:w-[71%] lg:px-0 lg:pb-[34px] lg:pt-0">
+              <div className="w-full lg:pl-[355px] lg:pr-[50px] lg:pt-[110px] xl:pl-[390px] xl:pr-[80px] xl:pt-[128px]">
+                <p className="text-[12px] font-medium uppercase tracking-[0.18em] text-[#2b2768] sm:text-[14px] sm:tracking-[0.22em] md:text-[16px]">
                   Visa Types At A Glance
                 </p>
 
-                <h2 className="mt-[18px] max-w-[640px] text-[42px] font-bold leading-[1.08] tracking-[-1px] text-[#2b2768] md:text-[52px] xl:text-[58px]">
+                <h2 className="mt-4 max-w-[640px] text-[32px] font-bold leading-[1.1] tracking-[-0.7px] text-[#2b2768] sm:mt-[18px] sm:text-[40px] md:text-[48px] lg:text-[52px] xl:text-[58px]">
                   Get our best offers quickly
                 </h2>
 
-                <p className="mt-[22px] max-w-[690px] text-[18px] leading-[1.5] text-[#74716d] md:text-[21px] xl:text-[23px]">
+                <p className="mt-4 max-w-[690px] text-[15px] leading-[1.6] text-[#74716d] sm:mt-[20px] sm:text-[17px] md:mt-[22px] md:text-[19px] lg:text-[21px] xl:text-[23px]">
                   Explore visa options with professional guidance from our
                   experienced consultants. We help you understand the
                   requirements, prepare your documents and choose the pathway
@@ -169,7 +171,7 @@ export function VisaSection() {
                 <Link
                   prefetch={false}
                   href="/contact"
-                  className="relative z-40 mt-[24px] inline-flex h-[66px] min-w-[295px] items-center justify-center rounded-[15px] bg-[#ff9418] px-10 text-[21px] font-medium text-white transition-colors duration-300 hover:bg-[#eb8508] md:min-w-[320px] md:text-[23px]"
+                  className="relative z-40 mt-6 flex h-[56px] w-full max-w-[320px] items-center justify-center rounded-[14px] bg-[#ff9418] px-6 text-[17px] font-medium text-white transition-colors duration-300 hover:bg-[#eb8508] sm:h-[62px] sm:text-[19px] md:h-[66px] md:text-[21px] xl:text-[23px]"
                 >
                   Contact Us
                 </Link>
@@ -179,9 +181,9 @@ export function VisaSection() {
 
           <RevealWrapper
             delay={0.15}
-            className="relative z-40 mx-auto -mt-[25px] w-full max-w-[620px] lg:absolute lg:left-0 lg:top-[70px] lg:mt-0 lg:w-[47%] lg:max-w-[720px]"
+            className="relative z-40 mx-auto -mt-3 w-full max-w-[620px] sm:-mt-5 lg:absolute lg:left-0 lg:top-[70px] lg:mt-0 lg:w-[47%] lg:max-w-[720px]"
           >
-            <div className="relative aspect-[1/1.07] overflow-hidden border-[16px] border-[#34306d] bg-[#d9d9d9] shadow-[0_10px_18px_rgba(0,0,0,0.12)] xl:border-[17px]">
+            <div className="relative aspect-[1/1.07] overflow-hidden border-[8px] border-[#34306d] bg-[#d9d9d9] shadow-[0_10px_18px_rgba(0,0,0,0.12)] sm:border-[12px] md:border-[14px] lg:border-[16px] xl:border-[17px]">
               <Image
                 src={featureImage}
                 alt="Graduation cap on a globe representing international education"
@@ -195,40 +197,40 @@ export function VisaSection() {
                 }}
               />
 
-              <div className="absolute left-[4%] top-[8%] z-20 flex min-h-[56px] items-center gap-[10px] rounded-[9px] bg-white px-[14px] py-[9px] shadow-[0_5px_14px_rgba(0,0,0,0.12)]">
-                <GraduationCapIcon className="h-[18px] w-[18px] shrink-0 text-[#27235f]" />
+              <div className="absolute left-[3%] top-[6%] z-20 flex min-h-[42px] items-center gap-1.5 rounded-[7px] bg-white px-2 py-1.5 shadow-[0_5px_14px_rgba(0,0,0,0.12)] sm:left-[4%] sm:top-[8%] sm:min-h-[50px] sm:gap-2 sm:px-3 sm:py-2 md:min-h-[56px] md:gap-[10px] md:rounded-[9px] md:px-[14px] md:py-[9px]">
+                <GraduationCapIcon className="h-[14px] w-[14px] shrink-0 text-[#27235f] sm:h-[16px] sm:w-[16px] md:h-[18px] md:w-[18px]" />
 
-                <span className="text-[11px] font-medium leading-[14px] text-[#292929] md:text-[12px]">
+                <span className="text-[8px] font-medium leading-[10px] text-[#292929] sm:text-[10px] sm:leading-[12px] md:text-[12px] md:leading-[14px]">
                   Education
                   <br />
                   Counselling
                 </span>
               </div>
 
-              <div className="absolute right-[3%] top-[22%] z-20 flex min-h-[56px] items-center gap-[10px] rounded-[9px] bg-white px-[14px] py-[9px] shadow-[0_5px_14px_rgba(0,0,0,0.12)]">
-                <LandmarkIcon className="h-[18px] w-[18px] shrink-0 text-[#27235f]" />
+              <div className="absolute right-[2%] top-[20%] z-20 flex min-h-[42px] items-center gap-1.5 rounded-[7px] bg-white px-2 py-1.5 shadow-[0_5px_14px_rgba(0,0,0,0.12)] sm:right-[3%] sm:top-[22%] sm:min-h-[50px] sm:gap-2 sm:px-3 sm:py-2 md:min-h-[56px] md:gap-[10px] md:rounded-[9px] md:px-[14px] md:py-[9px]">
+                <LandmarkIcon className="h-[14px] w-[14px] shrink-0 text-[#27235f] sm:h-[16px] sm:w-[16px] md:h-[18px] md:w-[18px]" />
 
-                <span className="text-[11px] font-medium leading-[14px] text-[#292929] md:text-[12px]">
+                <span className="text-[8px] font-medium leading-[10px] text-[#292929] sm:text-[10px] sm:leading-[12px] md:text-[12px] md:leading-[14px]">
                   College
                   <br />
                   Admissions
                 </span>
               </div>
 
-              <div className="absolute left-[2%] top-[57%] z-20 flex min-h-[56px] items-center gap-[10px] rounded-[9px] bg-white px-[14px] py-[9px] shadow-[0_5px_14px_rgba(0,0,0,0.12)]">
-                <LanguagesIcon className="h-[18px] w-[18px] shrink-0 text-[#ff9418]" />
+              <div className="absolute left-[2%] top-[57%] z-20 flex min-h-[42px] items-center gap-1.5 rounded-[7px] bg-white px-2 py-1.5 shadow-[0_5px_14px_rgba(0,0,0,0.12)] sm:min-h-[50px] sm:gap-2 sm:px-3 sm:py-2 md:min-h-[56px] md:gap-[10px] md:rounded-[9px] md:px-[14px] md:py-[9px]">
+                <LanguagesIcon className="h-[14px] w-[14px] shrink-0 text-[#ff9418] sm:h-[16px] sm:w-[16px] md:h-[18px] md:w-[18px]" />
 
-                <span className="text-[11px] font-medium leading-[14px] text-[#292929] md:text-[12px]">
+                <span className="text-[8px] font-medium leading-[10px] text-[#292929] sm:text-[10px] sm:leading-[12px] md:text-[12px] md:leading-[14px]">
                   PTE
                   <br />
                   Preparation
                 </span>
               </div>
 
-              <div className="absolute bottom-[6%] right-[7%] z-20 flex min-h-[56px] items-center gap-[10px] rounded-[9px] bg-white px-[14px] py-[9px] shadow-[0_5px_14px_rgba(0,0,0,0.12)]">
-                <PlaneIcon className="h-[18px] w-[18px] shrink-0 text-[#37a7d7]" />
+              <div className="absolute bottom-[5%] right-[5%] z-20 flex min-h-[42px] items-center gap-1.5 rounded-[7px] bg-white px-2 py-1.5 shadow-[0_5px_14px_rgba(0,0,0,0.12)] sm:bottom-[6%] sm:right-[7%] sm:min-h-[50px] sm:gap-2 sm:px-3 sm:py-2 md:min-h-[56px] md:gap-[10px] md:rounded-[9px] md:px-[14px] md:py-[9px]">
+                <PlaneIcon className="h-[14px] w-[14px] shrink-0 text-[#37a7d7] sm:h-[16px] sm:w-[16px] md:h-[18px] md:w-[18px]" />
 
-                <span className="text-[11px] font-medium leading-[14px] text-[#292929] md:text-[12px]">
+                <span className="text-[8px] font-medium leading-[10px] text-[#292929] sm:text-[10px] sm:leading-[12px] md:text-[12px] md:leading-[14px]">
                   Migration
                   <br />
                   Counselling
@@ -239,9 +241,9 @@ export function VisaSection() {
         </div>
       </div>
 
-      <div className="relative z-10 bg-[#17115e] pb-[115px] pt-[215px] md:pt-[225px] lg:pt-[230px] xl:pt-[240px]">
+      <div className="relative z-10 bg-[#17115e] pb-20 pt-[150px] sm:pb-24 sm:pt-[190px] md:pb-[105px] md:pt-[215px] lg:pb-[115px] lg:pt-[230px] xl:pt-[240px]">
         <svg
-          className="pointer-events-none absolute left-0 top-0 h-[150px] w-full md:h-[160px] xl:h-[170px]"
+          className="pointer-events-none absolute left-0 top-0 h-[110px] w-full sm:h-[135px] md:h-[160px] xl:h-[170px]"
           viewBox="0 0 1800 170"
           preserveAspectRatio="none"
           fill="none"
@@ -279,7 +281,7 @@ export function VisaSection() {
           />
         </svg>
 
-        <div className="relative z-20 mx-auto w-full max-w-[1660px] px-5 sm:px-8 md:px-12 xl:px-[70px]">
+        <div className="relative z-20 mx-auto w-full max-w-[1660px] px-4 sm:px-6 md:px-10 lg:px-12 xl:px-[70px]">
           <div
             className="relative"
             onMouseEnter={() => setIsPaused(true)}
@@ -319,34 +321,34 @@ export function VisaSection() {
                         href={option.href}
                         className="group mx-auto block h-full w-full"
                       >
-                        <article className="relative flex h-full min-h-[585px] w-full flex-col">
-                          <div className="relative aspect-[1.34/1] overflow-hidden rounded-[27px] bg-[#ececec]">
+                        <article className="relative flex h-full min-h-[490px] w-full flex-col sm:min-h-[540px] lg:min-h-[585px]">
+                          <div className="relative aspect-[1.34/1] overflow-hidden rounded-[20px] bg-[#ececec] sm:rounded-[24px] lg:rounded-[27px]">
                             <Image
                               src={imageUrl}
                               alt={option.title}
                               fill
                               quality={100}
-                              sizes="(max-width: 640px) 90vw, (max-width: 1024px) 45vw, 31vw"
+                              sizes="(max-width: 640px) 94vw, (max-width: 1024px) 46vw, 31vw"
                               className="object-cover object-center transition-transform duration-500 group-hover:scale-[1.025]"
                             />
                           </div>
 
-                          <div className="relative z-10 mx-[32px] -mt-[92px] flex min-h-[370px] flex-1 flex-col items-center rounded-[27px] bg-white px-[32px] pb-[30px] pt-[37px] text-center">
-                            <div className="flex h-[57px] w-[57px] shrink-0 items-center justify-center rounded-[16px] bg-[#fff0db] text-[#2b2768]">
-                              <Icon className="h-[23px] w-[23px]" />
+                          <div className="relative z-10 mx-3 -mt-[58px] flex min-h-[300px] flex-1 flex-col items-center rounded-[20px] bg-white px-4 pb-6 pt-7 text-center sm:mx-5 sm:-mt-[72px] sm:min-h-[330px] sm:rounded-[24px] sm:px-5 sm:pb-7 sm:pt-8 md:mx-6 lg:mx-[32px] lg:-mt-[92px] lg:min-h-[370px] lg:rounded-[27px] lg:px-[32px] lg:pb-[30px] lg:pt-[37px]">
+                            <div className="flex h-[48px] w-[48px] shrink-0 items-center justify-center rounded-[13px] bg-[#fff0db] text-[#2b2768] sm:h-[52px] sm:w-[52px] sm:rounded-[15px] lg:h-[57px] lg:w-[57px] lg:rounded-[16px]">
+                              <Icon className="h-[20px] w-[20px] sm:h-[22px] sm:w-[22px] lg:h-[23px] lg:w-[23px]" />
                             </div>
 
-                            <h3 className="mt-[25px] min-h-[55px] text-[22px] font-semibold leading-[1.2] text-[#2b2768] xl:text-[24px]">
+                            <h3 className="mt-4 min-h-[44px] text-[18px] font-semibold leading-[1.2] text-[#2b2768] sm:mt-5 sm:text-[20px] lg:mt-[25px] lg:min-h-[55px] lg:text-[22px] xl:text-[24px]">
                               {option.title}
                             </h3>
 
-                            <p className="mt-[20px] line-clamp-3 max-w-[330px] text-[16px] leading-[1.55] text-[#74716d] xl:text-[18px]">
+                            <p className="mt-3 line-clamp-3 max-w-[330px] text-[14px] leading-[1.55] text-[#74716d] sm:mt-4 sm:text-[15px] lg:mt-[20px] lg:text-[16px] xl:text-[18px]">
                               {option.description}
                             </p>
 
-                            <div className="mt-auto pt-[26px]">
-                              <span className="flex h-[55px] w-[55px] items-center justify-center rounded-[16px] border border-[#ff9418] text-[#ff9418] transition-all duration-300 group-hover:bg-[#ff9418] group-hover:text-white">
-                                <ArrowUpRightIcon className="h-[21px] w-[21px]" />
+                            <div className="mt-auto pt-5 lg:pt-[26px]">
+                              <span className="flex h-[48px] w-[48px] items-center justify-center rounded-[14px] border border-[#ff9418] text-[#ff9418] transition-all duration-300 group-hover:bg-[#ff9418] group-hover:text-white lg:h-[55px] lg:w-[55px] lg:rounded-[16px]">
+                                <ArrowUpRightIcon className="h-[18px] w-[18px] lg:h-[21px] lg:w-[21px]" />
                               </span>
                             </div>
                           </div>
@@ -381,7 +383,7 @@ export function VisaSection() {
             )}
 
             {maxIndex > 0 && (
-              <div className="mt-[42px] flex justify-center gap-[10px]">
+              <div className="mt-8 flex justify-center gap-[10px] sm:mt-10 lg:mt-[42px]">
                 {Array.from({
                   length: maxIndex + 1,
                 }).map((_, index) => (

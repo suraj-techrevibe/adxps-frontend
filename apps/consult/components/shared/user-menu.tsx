@@ -53,19 +53,24 @@ export function UserMenu() {
 
   if (!profile) {
     return (
-      <div className="hidden lg:flex items-center gap-2">
+      <div className="hidden items-center gap-1 md:flex xl:gap-2">
         <Link
           prefetch={false}
           href={`${process.env.NEXT_PUBLIC_DOMAIN_AUTH}/login`}
         >
-          <Button className="cursor-pointer">Login</Button>
+          <Button className="h-8 cursor-pointer px-3 text-sm xl:h-9 xl:px-4">
+            Login
+          </Button>
         </Link>
 
         <Link
           prefetch={false}
           href={`${process.env.NEXT_PUBLIC_DOMAIN_AUTH}/signup`}
         >
-          <Button variant="outline" className="cursor-pointer">
+          <Button
+            variant="outline"
+            className="h-8 cursor-pointer px-3 text-sm xl:h-9 xl:px-4"
+          >
             Sign up
           </Button>
         </Link>
@@ -76,13 +81,13 @@ export function UserMenu() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger>
-        <Avatar className="hidden lg:flex border shadow-xs size-8 rounded-lg cursor-pointer">
+        <Avatar className="hidden size-8 cursor-pointer rounded-lg border shadow-xs md:flex">
           <AvatarImage
             src={profile.avatar}
             alt="avatar"
             className="rounded-lg"
           />
-          <AvatarFallback className="text-sm font-medium rounded-lg">
+          <AvatarFallback className="rounded-lg text-sm font-medium">
             {getInitials(profile.name)}
           </AvatarFallback>
         </Avatar>
@@ -97,18 +102,20 @@ export function UserMenu() {
             </span>
           </div>
         </DropdownMenuLabel>
+
         <DropdownMenuSeparator />
 
         <DropdownMenuGroup>
           {[UserRoleEnum.SUPER_ADMIN, UserRoleEnum.ADMIN].includes(
-            profile.role,
+            profile.role
           ) ? (
             <Link
               href={`${process.env.NEXT_PUBLIC_DOMAIN_ADMIN!}/dashboard`}
               prefetch={false}
             >
               <DropdownMenuItem className="cursor-pointer">
-                <LayoutGridIcon /> Admin Panel
+                <LayoutGridIcon />
+                Admin Panel
               </DropdownMenuItem>
             </Link>
           ) : (
@@ -118,28 +125,34 @@ export function UserMenu() {
                 prefetch={false}
               >
                 <DropdownMenuItem className="cursor-pointer">
-                  <UserCircleIcon /> Profile
+                  <UserCircleIcon />
+                  Profile
                 </DropdownMenuItem>
               </Link>
+
               <Link
                 href={`${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/ad-coins`}
                 prefetch={false}
               >
                 <DropdownMenuItem className="cursor-pointer">
-                  <CoinsIcon /> AD Coins
+                  <CoinsIcon />
+                  AD Coins
                 </DropdownMenuItem>
               </Link>
+
               <Link
                 href={`${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/managed-users`}
                 prefetch={false}
               >
                 <DropdownMenuItem className="cursor-pointer">
-                  <UsersIcon /> Managed Users
+                  <UsersIcon />
+                  Managed Users
                 </DropdownMenuItem>
               </Link>
             </>
           )}
         </DropdownMenuGroup>
+
         <DropdownMenuSeparator />
 
         <DropdownMenuItem className="cursor-pointer" onClick={handleLogout}>

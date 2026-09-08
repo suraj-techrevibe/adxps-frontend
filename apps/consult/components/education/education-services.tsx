@@ -57,48 +57,55 @@ export const whyAustraliaReasons: WhyAustraliaReason[] = [
       "Overseas Student Health Cover (OSHC) ensures access to medical care.",
   },
 ];
+
 export function WhyAustralia() {
   return (
     <section className="w-full bg-background">
-      <div className="mx-auto max-w-[80rem] px-6 py-16 md:py-20">
-        {/* Header */}
+      <div className="mx-auto w-full max-w-[80rem] px-4 py-12 sm:px-6 sm:py-16 md:px-8 md:py-20 lg:px-6">
         <div className="mx-auto max-w-3xl text-center">
           <div className="mb-3 flex items-center justify-center gap-2">
-            <IdCard className="size-5 text-[#2c1f6b]" strokeWidth={2} />
-            <span className="text-sm font-bold tracking-[0.18em] text-[#2c1f6b]">
+            <IdCard
+              className="size-4 shrink-0 text-[#2c1f6b] sm:size-5"
+              strokeWidth={2}
+            />
+
+            <span className="text-[12px] font-bold tracking-[0.15em] text-[#2c1f6b] sm:text-sm sm:tracking-[0.18em]">
               WHY AUSTRALIA
             </span>
           </div>
 
-          <h2 className="text-4xl font-extrabold tracking-tight text-[#241a5e] md:text-5xl">
+          <h2 className="text-[30px] font-extrabold leading-[1.12] tracking-tight text-[#241a5e] sm:text-4xl md:text-5xl">
             Why Study in Australia?
           </h2>
 
-          <p className="mt-5 text-lg leading-relaxed text-muted-foreground">
+          <p className="mx-auto mt-4 max-w-[720px] text-[15px] leading-7 text-muted-foreground sm:mt-5 sm:text-[17px] md:text-lg md:leading-relaxed">
             Australia offers world-class education, real work rights, and a
-            proven pathway to permanent residency — all while experiencing
-            one of the world&apos;s most liveable countries.
+            proven pathway to permanent residency — all while experiencing one
+            of the world&apos;s most liveable countries.
           </p>
         </div>
 
-        {/* Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-9 grid grid-cols-1 gap-4 sm:mt-10 sm:gap-5 md:mt-12 md:grid-cols-2 md:gap-6 lg:grid-cols-3">
           {whyAustraliaReasons.map((reason) => (
             <Card
               key={reason.id}
               className={cn(
-                "border bg-[#fdf1e0] shadow-sm transition-shadow hover:shadow-md",
+                "h-full border bg-[#fdf1e0] shadow-sm transition-shadow hover:shadow-md",
                 reason.highlighted
                   ? "border-2 border-[#f0954a]"
                   : "border-[#fdf1e0]"
               )}
             >
-              <CardContent className="p-8">
-                <div className="mb-4 text-4xl leading-none">{reason.icon}</div>
-                <h3 className="mb-2 text-2xl font-bold text-[#241a5e]">
+              <CardContent className="flex h-full flex-col p-5 sm:p-6 lg:p-8">
+                <div className="mb-3 text-[34px] leading-none sm:mb-4 sm:text-4xl">
+                  {reason.icon}
+                </div>
+
+                <h3 className="mb-2 text-[20px] font-bold leading-tight text-[#241a5e] sm:text-[22px] lg:text-2xl">
                   {reason.title}
                 </h3>
-                <p className="leading-relaxed text-muted-foreground">
+
+                <p className="text-[14px] leading-6 text-muted-foreground sm:text-[15px] sm:leading-7 lg:text-base lg:leading-relaxed">
                   {reason.description}
                 </p>
               </CardContent>

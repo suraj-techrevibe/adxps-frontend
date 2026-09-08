@@ -21,21 +21,20 @@ export function RplCalloutBanner({
   ctaHref = "#",
 }: RplCalloutBannerProps) {
   return (
-    <section className="w-full px-6 py-10 md:px-16">
-      <div className="relative mx-auto max-w-[80rem] overflow-hidden rounded-[32px] bg-neutral-500">
-        {/* background image */}
+    <section className="w-full px-4 py-8 sm:px-6 sm:py-10 md:px-10 lg:px-16">
+      <div className="relative mx-auto w-full max-w-[80rem] overflow-hidden rounded-[22px] bg-neutral-500 sm:rounded-[26px] md:rounded-[32px]">
         <div className="absolute inset-0 -z-20">
           <Image
             src={backgroundImageSrc}
             alt=""
             fill
+            sizes="100vw"
             className="object-cover"
           />
         </div>
-        {/* contrast overlay */}
+
         <div className="absolute inset-0 -z-10 bg-gradient-to-br from-neutral-400/40 via-neutral-500/30 to-neutral-600/50" />
 
-        {/* decorative wave lines */}
         <svg
           className="pointer-events-none absolute inset-0 h-full w-full text-[#241a5e]/20"
           preserveAspectRatio="none"
@@ -52,26 +51,29 @@ export function RplCalloutBanner({
           ))}
         </svg>
 
-        {/* content */}
-        <div className="relative flex flex-col items-center px-8 py-16 text-center md:px-16">
-          <div className="mb-4 flex items-center justify-center gap-2">
-            <IdCard className="size-5 text-[#241a5e]" strokeWidth={2} />
-            <span className="text-sm font-bold tracking-[0.18em] text-[#241a5e]">
+        <div className="relative flex flex-col items-center px-4 py-10 text-center sm:px-8 sm:py-12 md:px-12 md:py-16 lg:px-16">
+          <div className="mb-3 flex items-center justify-center gap-2 sm:mb-4">
+            <IdCard
+              className="size-4 shrink-0 text-[#241a5e] sm:size-5"
+              strokeWidth={2}
+            />
+
+            <span className="text-[12px] font-bold tracking-[0.15em] text-[#241a5e] sm:text-sm sm:tracking-[0.18em]">
               {eyebrow}
             </span>
           </div>
 
-          <h2 className="max-w-4xl text-3xl font-extrabold leading-tight text-[#241a5e] md:text-[42px]">
+          <h2 className="max-w-4xl text-[28px] font-extrabold leading-[1.15] text-[#241a5e] sm:text-[34px] md:text-[38px] lg:text-[42px] lg:leading-tight">
             {title}
           </h2>
 
-          <p className="mt-5 max-w-3xl text-lg leading-relaxed text-white md:text-xl">
+          <p className="mt-4 max-w-3xl text-[15px] leading-7 text-white sm:mt-5 sm:text-[17px] md:text-lg lg:text-xl lg:leading-relaxed">
             {description}
           </p>
 
           <Link
             href={ctaHref}
-            className="mt-8 inline-flex items-center justify-center rounded-2xl bg-gradient-to-r from-[#f5a53f] to-[#ee8a26] px-9 py-4 text-lg font-semibold text-white shadow-md transition-transform hover:scale-[1.02]"
+            className="mt-6 inline-flex min-h-[54px] w-full max-w-[300px] items-center justify-center rounded-xl bg-gradient-to-r from-[#f5a53f] to-[#ee8a26] px-5 py-3 text-[16px] font-semibold text-white shadow-md transition-transform hover:scale-[1.02] sm:mt-8 sm:w-auto sm:max-w-none sm:rounded-2xl sm:px-9 sm:py-4 sm:text-lg"
           >
             {ctaLabel}
           </Link>

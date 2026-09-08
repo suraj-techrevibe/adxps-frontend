@@ -152,7 +152,7 @@ function MobileCard({ item }: { item: WhyChooseItem }) {
 
   return (
     <article
-      className="mx-auto w-full max-w-[330px] overflow-hidden rounded-[165px] text-white"
+      className="mx-auto w-full max-w-[330px] overflow-hidden rounded-[999px] text-white"
       style={{
         backgroundColor: item.backgroundColor,
       }}
@@ -163,7 +163,7 @@ function MobileCard({ item }: { item: WhyChooseItem }) {
             src={item.imageUrl}
             alt={item.title}
             fill
-            sizes="(max-width: 640px) 92vw, 330px"
+            sizes="(max-width: 640px) calc(100vw - 40px), 330px"
             className={
               item.imageFit === "contain"
                 ? "object-contain"
@@ -171,31 +171,35 @@ function MobileCard({ item }: { item: WhyChooseItem }) {
             }
             style={{
               objectPosition: item.imagePosition,
+              transform: `scale(${item.imageScale})`,
             }}
           />
         </div>
       )}
 
       <div
-        className={`px-5 text-center ${isMiddle ? "pb-16 pt-5" : "pb-8 pt-16"
-          }`}
+        className={`px-4 text-center sm:px-5 ${
+          isMiddle
+            ? "pb-12 pt-5 sm:pb-16"
+            : "pb-7 pt-12 sm:pb-8 sm:pt-16"
+        }`}
       >
-        <h3 className="text-[28px] font-semibold leading-tight">
+        <h3 className="text-[24px] font-semibold leading-tight sm:text-[28px]">
           {item.title}
         </h3>
 
-        <ul className="mx-auto mt-3 w-fit space-y-1 text-left">
+        <ul className="mx-auto mt-3 w-fit max-w-full space-y-1 text-left">
           {item.points.map((point) => (
             <li
               key={point}
-              className="flex items-start gap-2 text-[17px] leading-7"
+              className="flex items-start gap-2 text-[15px] leading-6 sm:text-[17px] sm:leading-7"
             >
               <CheckIcon
                 strokeWidth={2}
-                className="mt-1 h-[19px] w-[19px] shrink-0"
+                className="mt-1 h-[18px] w-[18px] shrink-0 sm:h-[19px] sm:w-[19px]"
               />
 
-              <span>{point}</span>
+              <span className="min-w-0">{point}</span>
             </li>
           ))}
         </ul>
@@ -207,7 +211,7 @@ function MobileCard({ item }: { item: WhyChooseItem }) {
             src={item.imageUrl}
             alt={item.title}
             fill
-            sizes="(max-width: 640px) 92vw, 330px"
+            sizes="(max-width: 640px) calc(100vw - 40px), 330px"
             className={
               item.imageFit === "contain"
                 ? "object-contain"
@@ -215,6 +219,7 @@ function MobileCard({ item }: { item: WhyChooseItem }) {
             }
             style={{
               objectPosition: item.imagePosition,
+              transform: `scale(${item.imageScale})`,
             }}
           />
         </div>
@@ -279,25 +284,25 @@ export function WhyChooseUsSection() {
         </RevealWrapper>
       </div>
 
-      <div className="mx-auto w-full max-w-[700px] px-5 pb-16 pt-16 xl:hidden">
+      <div className="mx-auto w-full max-w-[760px] px-4 pb-14 pt-12 sm:px-6 sm:pb-16 sm:pt-16 md:px-8 xl:hidden">
         <RevealWrapper>
-          <div className="mx-auto mb-12 max-w-[500px] rounded-[18px] border border-[#2A2662] px-6 py-6 text-center">
-            <p className="mb-2 text-sm font-medium uppercase tracking-[0.16em] text-[#2A2662]">
+          <div className="mx-auto mb-10 w-full max-w-[500px] rounded-[18px] border border-[#2A2662] px-4 py-5 text-center sm:mb-12 sm:px-6 sm:py-6">
+            <p className="mb-2 text-[12px] font-medium uppercase tracking-[0.14em] text-[#2A2662] sm:text-sm sm:tracking-[0.16em]">
               Why Choose Us
             </p>
 
-            <h2 className="text-[30px] font-semibold leading-tight text-[#2A2662]">
+            <h2 className="text-[26px] font-semibold leading-[1.2] text-[#2A2662] sm:text-[30px] sm:leading-tight">
               Find Out What Makes Us Different From Others
             </h2>
 
-            <p className="mt-4 text-[16px] leading-7 text-[#6F6F70]">
+            <p className="mt-3 text-[14px] leading-6 text-[#6F6F70] sm:mt-4 sm:text-[16px] sm:leading-7">
               We provide personalised education and visa guidance with
               professional support throughout every stage of your journey.
             </p>
           </div>
         </RevealWrapper>
 
-        <div className="space-y-10">
+        <div className="space-y-8 sm:space-y-10">
           {whyChooseUsItems.map((item, index) => (
             <RevealWrapper key={item.id} delay={index * 0.15}>
               <MobileCard item={item} />

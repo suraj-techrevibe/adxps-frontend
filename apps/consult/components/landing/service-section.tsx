@@ -370,7 +370,6 @@ function MobileServiceCard({
 }) {
   const option = landingServices.find((service) => service.id === id);
   const content = serviceContent[id];
-  const layout = desktopLayouts[id];
 
   if (!option || !content) {
     return null;
@@ -378,15 +377,18 @@ function MobileServiceCard({
 
   return (
     <RevealWrapper delay={index * 0.05}>
-      <div id={id} className="relative pl-14">
-        <Link href={option.href} prefetch={false}>
+      <div
+        id={id}
+        className="relative mx-auto w-full max-w-[560px] sm:pl-8 md:pl-14"
+      >
+        <Link href={option.href} prefetch={false} className="block w-full">
           <div
-            className="relative min-h-[235px] rounded-[20px] px-5 pb-5 pt-4 text-center"
+            className="relative flex min-h-[220px] w-full flex-col rounded-[18px] px-4 pb-5 pt-4 text-center sm:min-h-[235px] sm:rounded-[20px] sm:px-5"
             style={{
               backgroundColor: "rgba(255,250,241,0.94)",
             }}
           >
-            <div className="relative mx-auto h-[50px] w-[50px] overflow-hidden rounded-full">
+            <div className="relative mx-auto h-[46px] w-[46px] shrink-0 overflow-hidden rounded-full sm:h-[50px] sm:w-[50px]">
               <Image
                 src="/images/service-consultant.jpg"
                 alt="AD Consult consultant"
@@ -399,18 +401,20 @@ function MobileServiceCard({
               />
             </div>
 
-            <h3 className="mt-3 text-[17px] font-medium leading-tight text-[#2A2662]">
+            <h3 className="mt-3 text-[16px] font-medium leading-tight text-[#2A2662] sm:text-[17px]">
               {content.titleLines.join(" ")}
             </h3>
 
-            <p className="mx-auto mt-2 max-w-[340px] text-[14px] leading-[1.45] text-[#6F6D70]">
+            <p className="mx-auto mt-2 max-w-[340px] text-[13px] leading-[1.5] text-[#6F6D70] sm:text-[14px] sm:leading-[1.45]">
               {content.descriptionLines.join(" ")}
             </p>
 
-            <div className="mt-4 flex items-center justify-center gap-2 text-[13px] text-[#F27A00]">
-              <span>{content.actionLabel}</span>
+            <div className="mt-auto flex flex-wrap items-center justify-center gap-2 pt-4 text-[12px] text-[#F27A00] sm:text-[13px]">
+              <span className="max-w-full text-center">
+                {content.actionLabel}
+              </span>
 
-              <span className="flex h-[22px] w-[22px] items-center justify-center rounded-full border border-[#F7941E]">
+              <span className="flex h-[22px] w-[22px] shrink-0 items-center justify-center rounded-full border border-[#F7941E]">
                 <ArrowUpRightIcon className="h-3 w-3" />
               </span>
             </div>
@@ -740,28 +744,28 @@ export function ServiceSection() {
         </div>
       </div>
 
-      <div className="mx-auto w-full max-w-[760px] px-5 pb-28 pt-14 xl:hidden">
+      <div className="mx-auto w-full max-w-[800px] px-4 pb-20 pt-12 sm:px-6 sm:pb-24 sm:pt-14 md:px-8 md:pb-28 xl:hidden">
         <RevealWrapper>
-          <div className="flex items-start gap-3 text-[#2A2662]">
+          <div className="flex items-start gap-2.5 text-[#2A2662] sm:gap-3">
             <FilesIcon
               strokeWidth={1.4}
-              className="mt-[2px] h-[22px] w-[22px] shrink-0"
+              className="mt-[2px] h-[20px] w-[20px] shrink-0 sm:h-[22px] sm:w-[22px]"
             />
 
-            <p className="text-[12px] font-medium uppercase leading-5 tracking-[0.13em]">
+            <p className="text-[11px] font-medium uppercase leading-5 tracking-[0.11em] sm:text-[12px] sm:tracking-[0.13em]">
               Registered Education &amp; Visa Consultants — Sydney
             </p>
           </div>
         </RevealWrapper>
 
         <RevealWrapper delay={0.15}>
-          <h2 className="mt-5 text-[34px] font-bold leading-[1.08] tracking-[-0.8px] text-[#2A2662] sm:text-[40px]">
+          <h2 className="mt-4 text-[28px] font-bold leading-[1.1] tracking-[-0.6px] text-[#2A2662] sm:mt-5 sm:text-[34px] sm:tracking-[-0.8px] md:text-[40px] md:leading-[1.08]">
             One consultant. Every step from enrolment to permanent residency.
           </h2>
         </RevealWrapper>
 
         <RevealWrapper delay={0.3}>
-          <p className="mt-4 text-[16px] leading-7 text-[#737174]">
+          <p className="mt-4 text-[14px] leading-6 text-[#737174] sm:text-[15px] sm:leading-7 md:text-[16px]">
             AD Consult handles student and skilled visa applications, course
             admissions, RPL qualifications, health cover, visa refusal appeals
             and proof-of-funds guidance — under one roof, so you&apos;re not
@@ -769,7 +773,7 @@ export function ServiceSection() {
           </p>
         </RevealWrapper>
 
-        <div className="relative mt-12 space-y-10">
+        <div className="relative mt-9 space-y-7 sm:mt-12 sm:space-y-9 md:space-y-10">
           {serviceOrder.map((id, index) => (
             <MobileServiceCard
               key={id}

@@ -61,6 +61,10 @@ function getTicketUrgency(ticket: EventInfo["tickets"][number]): TicketUrgency {
   return null;
 }
 
+function isTicketSoldOut(ticket: EventInfo["tickets"][number]): boolean {
+  return ticket.isLimited && ticket.total - ticket.sold <= 0;
+}
+
 function TicketUrgencyAlerts({ tickets }: { tickets: EventInfo["tickets"] }) {
   const urgent = tickets
     .map((t) => ({ ticket: t, urgency: getTicketUrgency(t) }))
@@ -135,9 +139,9 @@ export function EventTicketActionCard({
     );
   }, [bookedTickets]);
 
-  const allSold = eventInfo.tickets.every(
-    (ticket) => ticket.isLimited && ticket.total - ticket.sold <= 0
-  );
+  const allSold =
+    eventInfo.tickets.length > 0 &&
+    eventInfo.tickets.every((ticket) => isTicketSoldOut(ticket));
 
   const variantStyles = [
     { border: "border-l-purple-500", icon: "text-purple-500", Icon: StarIcon },
@@ -302,30 +306,29 @@ export function EventTicketActionCard({
                         )}
                       </div>
 
-                      {(!ticket.isLimited || remainingTickets > 0) && (
-                        isFree ? (
-                          <Button
-                            className="w-full"
-                            variant="outline"
-                            onClick={() => {
-                              setSelectedVariant(ticket.variant);
-                              setIsFreeEventDialogOpen(true);
-                            }}
-                          >
-                            Reserve Free Ticket
-                          </Button>
-                        ) : (
-                          <Button
-                            className="w-full"
-                            disabled={isProcessing}
-                            onClick={() => handlePaidTicket(ticket)}
-                          >
-                            {isDonating ? (
-                              <Loader2Icon className="size-4 animate-spin mr-2" />
-                            ) : null}
-                            Pay ${ticket.price}
-                          </Button>
-                        )
+                      {isTicketSoldOut(ticket) ? (
+                        <p className="text-sm text-destructive font-semibold">
+                          Already sold out
+                        </p>
+                      ) : (
+                        <Button
+                          className="w-full"
+                          variant={isFree ? "outline" : undefined}
+                          disabled={isProcessing}
+                          onClick={
+                            isFree
+                              ? () => {
+                                  setSelectedVariant(ticket.variant);
+                                  setIsFreeEventDialogOpen(true);
+                                }
+                              : () => handlePaidTicket(ticket)
+                          }
+                        >
+                          {isProcessing && !isFree ? (
+                            <Loader2Icon className="size-4 animate-spin mr-2" />
+                          ) : null}
+                          {isFree ? "Reserve Free Ticket" : `Pay $${ticket.price}`}
+                        </Button>
                       )}
                     </div>
                   );
@@ -372,46 +375,56 @@ export function EventTicketActionCard({
                       </div>
 
                       {!eventInfo.isExternalEvent && !eventInfo.isFree && (
-                        <div className="flex gap-4 items-end justify-between">
-                          <p className="text-sm text-muted-foreground">Quantity</p>
-                          <div className="flex gap-4 items-center">
-                            <Button
-                              size="icon"
-                              variant="outline"
-                              disabled={
-                                !bookedTickets[ticket.variant] ||
-                                bookedTickets[ticket.variant] === 0
-                              }
-                              onClick={() =>
-                                handleUpdateQuantity("remove", ticket.variant)
-                              }
-                            >
-                              <MinusIcon />
-                            </Button>
+                        isTicketSoldOut(ticket) ? (
+                          <p className="text-sm text-destructive font-semibold">
+                            Already sold out
+                          </p>
+                        ) : (
+                          <div className="flex gap-4 items-end justify-between">
+                            <p className="text-sm text-muted-foreground">Quantity</p>
+                            <div className="flex gap-4 items-center">
+                              <Button
+                                size="icon"
+                                variant="outline"
+                                disabled={
+                                  !bookedTickets[ticket.variant] ||
+                                  bookedTickets[ticket.variant] === 0
+                                }
+                                onClick={() =>
+                                  handleUpdateQuantity("remove", ticket.variant)
+                                }
+                              >
+                                <MinusIcon />
+                              </Button>
 
-                            <p className="font-semibold">
-                              {bookedTickets[ticket.variant] ?? "0"}
-                            </p>
+                              <p className="font-semibold">
+                                {bookedTickets[ticket.variant] ?? "0"}
+                              </p>
 
-                            <Button
-                              size="icon"
-                              variant="outline"
-                              disabled={
-                                totalTickets >= 10 ||
-                                bookedTickets[ticket.variant]! >= remainingTickets
-                              }
-                              onClick={() =>
-                                handleUpdateQuantity("add", ticket.variant)
-                              }
-                            >
-                              <PlusIcon />
-                            </Button>
+                              <Button
+                                size="icon"
+                                variant="outline"
+                                disabled={
+                                  totalTickets >= 10 ||
+                                  bookedTickets[ticket.variant]! >= remainingTickets
+                                }
+                                onClick={() =>
+                                  handleUpdateQuantity("add", ticket.variant)
+                                }
+                              >
+                                <PlusIcon />
+                              </Button>
+                            </div>
                           </div>
-                        </div>
+                        )
                       )}
 
-                      {!eventInfo.isExternalEvent && eventInfo.isFree &&
-                        (!ticket.isLimited || remainingTickets > 0) && (
+                      {!eventInfo.isExternalEvent && eventInfo.isFree && (
+                        isTicketSoldOut(ticket) ? (
+                          <p className="text-sm text-destructive font-semibold">
+                            Already sold out
+                          </p>
+                        ) : (
                           <Button
                             className="w-full"
                             onClick={() => {
@@ -421,7 +434,8 @@ export function EventTicketActionCard({
                           >
                             Reserve {ticket.variant}
                           </Button>
-                        )}
+                        )
+                      )}
                     </div>
                   );
                 })}
@@ -448,6 +462,10 @@ export function EventTicketActionCard({
                     No tickets available - all sold
                   </p>
                 ) : null
+              ) : allSold ? (
+                <p className="text-sm text-muted-foreground text-center py-2">
+                  Already sold out - all tickets sold
+                </p>
               ) : (
                 <>
                   {totalTickets > 0 && (
@@ -511,6 +529,10 @@ export function EventTicketActionCard({
             {eventInfo.isFree || isMixed ? (
               <h3 className="text-xl font-extrabold">
                 {isMixed ? "Get Tickets" : "Free"}
+              </h3>
+            ) : allSold ? (
+              <h3 className="text-xl font-extrabold text-destructive">
+                Already sold out
               </h3>
             ) : (
               <>
@@ -633,12 +655,17 @@ export function EventTicketActionCard({
                             disabled={isProcessing}
                             onClick={() => handlePaidTicket(ticket)}
                           >
-                            {isDonating ? (
+                            {isProcessing ? (
                               <Loader2Icon className="size-4 animate-spin mr-2" />
                             ) : null}
                             Pay ${ticket.price}
                           </Button>
                         )
+                      )}
+                      {isTicketSoldOut(ticket) && (
+                        <p className="text-sm text-destructive font-semibold">
+                          Already sold out
+                        </p>
                       )}
                     </div>
                   );
@@ -685,46 +712,56 @@ export function EventTicketActionCard({
                       </div>
 
                       {!eventInfo.isExternalEvent && !eventInfo.isFree && (
-                        <div className="flex gap-4 items-end justify-between">
-                          <p className="text-sm text-muted-foreground">Quantity</p>
-                          <div className="flex gap-4 items-center">
-                            <Button
-                              size="icon"
-                              variant="outline"
-                              disabled={
-                                !bookedTickets[ticket.variant] ||
-                                bookedTickets[ticket.variant] === 0
-                              }
-                              onClick={() =>
-                                handleUpdateQuantity("remove", ticket.variant)
-                              }
-                            >
-                              <MinusIcon />
-                            </Button>
+                        isTicketSoldOut(ticket) ? (
+                          <p className="text-sm text-destructive font-semibold">
+                            Already sold out
+                          </p>
+                        ) : (
+                          <div className="flex gap-4 items-end justify-between">
+                            <p className="text-sm text-muted-foreground">Quantity</p>
+                            <div className="flex gap-4 items-center">
+                              <Button
+                                size="icon"
+                                variant="outline"
+                                disabled={
+                                  !bookedTickets[ticket.variant] ||
+                                  bookedTickets[ticket.variant] === 0
+                                }
+                                onClick={() =>
+                                  handleUpdateQuantity("remove", ticket.variant)
+                                }
+                              >
+                                <MinusIcon />
+                              </Button>
 
-                            <p className="font-semibold">
-                              {bookedTickets[ticket.variant] ?? "0"}
-                            </p>
+                              <p className="font-semibold">
+                                {bookedTickets[ticket.variant] ?? "0"}
+                              </p>
 
-                            <Button
-                              size="icon"
-                              variant="outline"
-                              disabled={
-                                totalTickets >= 10 ||
-                                bookedTickets[ticket.variant]! >= remainingTickets
-                              }
-                              onClick={() =>
-                                handleUpdateQuantity("add", ticket.variant)
-                              }
-                            >
-                              <PlusIcon />
-                            </Button>
+                              <Button
+                                size="icon"
+                                variant="outline"
+                                disabled={
+                                  totalTickets >= 10 ||
+                                  bookedTickets[ticket.variant]! >= remainingTickets
+                                }
+                                onClick={() =>
+                                  handleUpdateQuantity("add", ticket.variant)
+                                }
+                              >
+                                <PlusIcon />
+                              </Button>
+                            </div>
                           </div>
-                        </div>
+                        )
                       )}
 
-                      {!eventInfo.isExternalEvent && eventInfo.isFree &&
-                        (!ticket.isLimited || remainingTickets > 0) && (
+                      {!eventInfo.isExternalEvent && eventInfo.isFree && (
+                        isTicketSoldOut(ticket) ? (
+                          <p className="text-sm text-destructive font-semibold">
+                            Already sold out
+                          </p>
+                        ) : (
                           <Button
                             className="w-full"
                             onClick={() => {
@@ -734,7 +771,8 @@ export function EventTicketActionCard({
                           >
                             Reserve {ticket.variant}
                           </Button>
-                        )}
+                        )
+                      )}
                     </div>
                   );
                 })}
@@ -770,9 +808,11 @@ export function EventTicketActionCard({
                   </>
                 )}
 
-                {eventInfo.isFree && allSold && (
+                {allSold && (
                   <p className="text-sm text-muted-foreground text-center py-2">
-                    No tickets available - all sold
+                    {eventInfo.isFree
+                      ? "No tickets available - all sold"
+                      : "Already sold out - all tickets sold"}
                   </p>
                 )}
               </>
@@ -780,7 +820,7 @@ export function EventTicketActionCard({
           </div>
 
           <DrawerFooter>
-            {!isMixed && !eventInfo.isExternalEvent && !eventInfo.isFree && (
+            {!isMixed && !eventInfo.isExternalEvent && !eventInfo.isFree && !allSold && (
               <Button
                 onClick={handleBuyTickets}
                 disabled={

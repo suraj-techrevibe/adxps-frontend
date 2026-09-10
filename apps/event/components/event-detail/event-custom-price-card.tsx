@@ -4,6 +4,7 @@ import { CheckIcon, HeartIcon, LockKeyholeIcon } from "lucide-react";
 import React from "react";
 
 import { Button } from "@workspace/ui/components/button";
+import { Badge } from "@workspace/ui/components/badge";
 import { toast } from "@workspace/ui/components/sonner";
 import {
   Drawer,
@@ -42,6 +43,12 @@ export function EventCustomPriceCard({
   const currency = eventInfo.currency || "AUD";
   const presetAmounts = eventInfo.customPriceAmounts;
 
+  const selectedTicket = eventInfo.tickets[0];
+  const isTicketSoldOut: boolean = !!(
+    selectedTicket?.isLimited &&
+    (selectedTicket?.total ?? 0) - (selectedTicket?.sold ?? 0) <= 0
+  );
+
   React.useEffect(() => {
     if (selected === 0) {
       setShowFreeDialog(true);
@@ -75,8 +82,7 @@ export function EventCustomPriceCard({
   async function handleCheckout() {
     if (amount <= 0 || !eventSlug) return;
 
-    const selectedTicket = eventInfo.tickets[0];
-    if (selectedTicket?.isLimited && selectedTicket.sold >= selectedTicket.total) {
+    if (isTicketSoldOut) {
       toast.error("This ticket is sold out.");
       return;
     }
@@ -99,7 +105,19 @@ export function EventCustomPriceCard({
     }
   }
 
-  const checkoutContent = (
+  const checkoutContent = isTicketSoldOut ? (
+    <div className="flex flex-col items-center justify-center py-8 gap-4 text-center">
+      <Badge
+        variant="destructive"
+        className="text-base px-4 py-2 rounded-full"
+      >
+        Already sold out
+      </Badge>
+      <p className="text-sm text-muted-foreground">
+        All {eventInfo.tickets[0]?.variant || "ticket"} tickets for this event have been sold.
+      </p>
+    </div>
+  ) : (
     <div className="flex flex-col gap-4">
       <div className="flex items-center gap-3">
         <span className="relative flex size-11 shrink-0 items-center justify-center rounded-full border border-white/80 bg-gradient-to-br from-[#fde68a] via-[#f59e0b] to-[#d97706] shadow-[0_10px_18px_rgba(245,158,11,0.22)] ring-2 ring-[#fef3c7]">
@@ -206,14 +224,31 @@ export function EventCustomPriceCard({
         <div className="lg:hidden fixed bottom-24 left-0 right-0 bg-background border-t border-b border-border px-6 w-full h-20 z-0">
         <div className="flex items-center justify-between w-full h-full">
           <div>
-            <h3 className="text-xl font-extrabold">Reserve {eventInfo.tickets[0]?.variant || "Ticket"}</h3>
-            <p className="text-xs text-muted-foreground">
-              Choose your pass type
-            </p>
+            {isTicketSoldOut ? (
+              <>
+                <h3 className="text-xl font-extrabold text-destructive">
+                  Already sold out
+                </h3>
+                <p className="text-xs text-muted-foreground">
+                  {eventInfo.tickets[0]?.variant || "Ticket"} tickets sold out
+                </p>
+              </>
+            ) : (
+              <>
+                <h3 className="text-xl font-extrabold">
+                  Reserve {eventInfo.tickets[0]?.variant || "Ticket"}
+                </h3>
+                <p className="text-xs text-muted-foreground">
+                  Choose your pass type
+                </p>
+              </>
+            )}
           </div>
-          <Button onClick={() => setIsDrawerOpen(true)}>
-            Select
-          </Button>
+          {!isTicketSoldOut && (
+            <Button onClick={() => setIsDrawerOpen(true)}>
+              Select
+            </Button>
+          )}
         </div>
       </div>
       )}
@@ -222,9 +257,15 @@ export function EventCustomPriceCard({
       <Drawer open={isDrawerOpen} onOpenChange={setIsDrawerOpen}>
         <DrawerContent>
           <DrawerHeader>
-            <DrawerTitle>Reserve {eventInfo.tickets[0]?.variant || "Ticket"}</DrawerTitle>
+            <DrawerTitle>
+              {isTicketSoldOut
+                ? `${eventInfo.tickets[0]?.variant || "Ticket"} - Sold Out`
+                : `Reserve ${eventInfo.tickets[0]?.variant || "Ticket"}`}
+            </DrawerTitle>
             <DrawerDescription className="sr-only">
-              Choose your pass type
+              {isTicketSoldOut
+                ? "Tickets are no longer available"
+                : "Choose your pass type"}
             </DrawerDescription>
           </DrawerHeader>
 

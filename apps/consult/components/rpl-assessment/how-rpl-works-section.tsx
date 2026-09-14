@@ -1,5 +1,5 @@
 import React from "react";
-import { IdCard } from "lucide-react";
+import Image from "next/image";
 
 import { rplWorksBenefits, type RplWorksBenefit } from "@/constants/rpl";
 
@@ -33,24 +33,27 @@ export function HowRplWorksSection() {
 
   return (
     <section className="w-full">
-      <div className="mx-auto max-w-[80rem] px-6 py-16 md:py-20">
+      <div className="mx-auto max-w-[80rem] px-6 pb-16 pt-8 md:pb-20 md:pt-10">
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1fr_1.1fr]">
-          {/* Column A */}
           <div className="flex flex-col gap-6">
             <BenefitCard benefit={savingTime} />
             <BenefitCard benefit={immigration} />
           </div>
 
-          {/* Column B — staggered lower */}
           <div className="flex flex-col gap-6 lg:mt-32">
             <BenefitCard benefit={careerProspects} />
             <BenefitCard benefit={licensing} />
           </div>
 
-          {/* Right column — heading + copy */}
           <div>
             <div className="mb-4 flex items-center gap-2">
-              <IdCard className="size-5 text-[#2c1f6b]" strokeWidth={2} />
+              <Image
+                src="/images/rpl-simple-steps-icon.png"
+                alt=""
+                width={20}
+                height={20}
+                className="size-5 object-contain"
+              />
               <span className="text-sm font-bold tracking-[0.18em] text-[#2c1f6b]">
                 HOW RPL WORKS
               </span>

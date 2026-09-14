@@ -1,28 +1,18 @@
 import React from "react";
+import Image from "next/image";
 
 export default function ExpertGuidanceSection() {
   return (
-    <section className="w-full py-12 font-sans text-[#2A2A5A] sm:py-16 lg:py-20">
+    <section className="w-full pb-12 pt-4 font-sans text-[#2A2A5A] sm:pb-16 sm:pt-6 lg:pb-20 lg:pt-8">
       <div className="mx-auto w-full max-w-[80rem] px-4 sm:px-6 md:px-8 lg:px-6">
         <div className="mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#666666] sm:mb-4 sm:text-sm sm:tracking-widest">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="20"
-            height="20"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            className="h-[18px] w-[18px] shrink-0 sm:h-5 sm:w-5"
-          >
-            <rect x="4" y="2" width="16" height="20" rx="2" ry="2" />
-            <line x1="8" y1="6" x2="16" y2="6" />
-            <circle cx="9" cy="14" r="1" />
-            <circle cx="15" cy="14" r="1" />
-            <path d="M9 18h6" />
-          </svg>
+          <Image
+            src="/images/rpl-simple-steps-icon.png"
+            alt=""
+            width={20}
+            height={20}
+            className="h-[18px] w-[18px] shrink-0 object-contain sm:h-5 sm:w-5"
+          />
 
           <span>EXPERT GUIDANCE</span>
         </div>
@@ -48,8 +38,7 @@ export default function ExpertGuidanceSection() {
             </p>
 
             <h2 className="mb-6 text-[20px] font-bold leading-snug sm:text-[22px] md:mb-8 md:text-2xl">
-              Studying abroad is an investment. We help you make it a sound
-              one.
+              Studying abroad is an investment. We help you make it a sound one.
             </h2>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:gap-6">

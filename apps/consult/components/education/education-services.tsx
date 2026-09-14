@@ -2,7 +2,6 @@ import React from "react";
 import { IdCard } from "lucide-react";
 
 import { Card, CardContent } from "@workspace/ui/components/card";
-import { cn } from "@workspace/ui/lib/utils";
 
 export interface WhyAustraliaReason {
   id: string;
@@ -61,7 +60,7 @@ export const whyAustraliaReasons: WhyAustraliaReason[] = [
 export function WhyAustralia() {
   return (
     <section className="w-full bg-background">
-      <div className="mx-auto w-full max-w-[80rem] px-4 py-12 sm:px-6 sm:py-16 md:px-8 md:py-20 lg:px-6">
+      <div className="mx-auto w-full max-w-[80rem] px-4 pb-12 pt-6 sm:px-6 sm:pb-16 sm:pt-8 md:px-8 md:pb-20 md:pt-8 lg:px-6">
         <div className="mx-auto max-w-3xl text-center">
           <div className="mb-3 flex items-center justify-center gap-2">
             <IdCard
@@ -89,12 +88,7 @@ export function WhyAustralia() {
           {whyAustraliaReasons.map((reason) => (
             <Card
               key={reason.id}
-              className={cn(
-                "h-full border bg-[#fdf1e0] shadow-sm transition-shadow hover:shadow-md",
-                reason.highlighted
-                  ? "border-2 border-[#f0954a]"
-                  : "border-[#fdf1e0]"
-              )}
+              className="h-full border-2 border-[#fdf1e0] bg-[#fdf1e0] shadow-sm transition-[border-color,box-shadow,transform] duration-300 hover:scale-[1.02] hover:border-[#f0954a] hover:shadow-md"
             >
               <CardContent className="flex h-full flex-col p-5 sm:p-6 lg:p-8">
                 <div className="mb-3 text-[34px] leading-none sm:mb-4 sm:text-4xl">

@@ -13,12 +13,14 @@ interface CtaSectionProps {
 
 export function CtaSection({
   heading = "Not sure which visa applies to you?",
-  description = "Book a consultation and we'll confirm the right subclass before you spend anything on a government application fee.",
+  description =
+    "Book a consultation and we'll confirm the right subclass before you spend anything on a government application fee.",
   buttonText = "Book your consultation",
   buttonHref = "/book-appointment",
 }: CtaSectionProps) {
   return (
     <section className="relative mb-6 w-full overflow-hidden bg-[#2a2662] px-4 py-12 sm:px-6 sm:py-14 md:py-20">
+      {/* Left ribbon - unchanged */}
       <div className="pointer-events-none absolute left-[10px] top-0 z-0 hidden md:block">
         <Image
           src="/images/visa-cta-ribbon-left.png"
@@ -30,14 +32,15 @@ export function CtaSection({
         />
       </div>
 
-      <div className="pointer-events-none absolute bottom-0 right-[23px] z-0 hidden md:block">
+      {/* Right ribbon - moved a bit more up */}
+      <div className="pointer-events-none absolute z-0 hidden overflow-hidden md:block md:bottom-[32px] md:right-[25px] md:h-[110px] md:w-[270px] lg:bottom-[55px] lg:right-[37px] lg:h-[133px] lg:w-[333px]">
         <Image
           src="/images/visa-cta-ribbon-right.png"
           alt=""
-          width={1140}
-          height={544}
+          fill
+          sizes="333px"
           unoptimized
-          className="h-[106px] w-[220px] object-fill lg:h-[136px] lg:w-[285px]"
+          className="object-fill"
         />
       </div>
 

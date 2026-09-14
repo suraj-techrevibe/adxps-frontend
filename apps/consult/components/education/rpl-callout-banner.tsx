@@ -41,10 +41,31 @@ export function RplCalloutBanner({
           viewBox="0 0 1440 420"
           fill="none"
         >
-          {Array.from({ length: 10 }).map((_, i) => (
+          {Array.from({ length: 14 }).map((_, i) => (
             <path
-              key={i}
-              d={`M0 ${60 + i * 24} C 220 ${20 + i * 18}, 480 ${120 + i * 14}, 760 ${50 + i * 20} C 1040 ${-10 + i * 22}, 1220 ${140 + i * 10}, 1440 ${70 + i * 16}`}
+              key={`left-${i}`}
+              d={`M 0 ${350 - i * 20}
+                  C ${40 + i * 14} ${255 - i * 10},
+                    ${150 + i * 18} ${165 - i * 2},
+                    ${325 + i * 24} ${155 + i * 9}
+                  C ${560 + i * 18} ${185 + i * 14},
+                    ${865 + i * 10} ${315 + i * 11},
+                    1440 ${355 - i * 6}`}
+              stroke="currentColor"
+              strokeWidth="1"
+            />
+          ))}
+
+          {Array.from({ length: 12 }).map((_, i) => (
+            <path
+              key={`right-${i}`}
+              d={`M ${880 + i * 24} -20
+                  C ${930 + i * 18} ${35 + i * 5},
+                    ${1010 + i * 16} ${95 + i * 10},
+                    ${1115 + i * 12} ${175 + i * 14}
+                  C ${1230 + i * 10} ${255 + i * 11},
+                    ${1340 + i * 6} ${330 + i * 7},
+                    1440 ${300 + i * 8}`}
               stroke="currentColor"
               strokeWidth="1"
             />

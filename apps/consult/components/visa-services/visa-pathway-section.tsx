@@ -43,7 +43,7 @@ const visaPathways: VisaPathway[] = [
     imageSrc: "/images/visa-pathway-student.png",
     accent: {
       border: "#ee8a26",
-      text: "#ee8a26",
+      text: "#9a4d00",
       gradientFrom: "#f3a94a",
     },
   },
@@ -59,7 +59,7 @@ const visaPathways: VisaPathway[] = [
     imageSrc: "/images/visa-pathway-visitor.png",
     accent: {
       border: "#2fae5b",
-      text: "#2fae5b",
+      text: "#166534",
       gradientFrom: "#4fd07a",
     },
   },
@@ -75,7 +75,7 @@ const visaPathways: VisaPathway[] = [
     imageSrc: "/images/visa-pathway-temporary-graduate.png",
     accent: {
       border: "#8a1f2b",
-      text: "#8a1f2b",
+      text: "#7f1d1d",
       gradientFrom: "#e0566a",
     },
   },
@@ -91,7 +91,7 @@ const visaPathways: VisaPathway[] = [
     imageSrc: "/images/visa-pathway-partner.png",
     accent: {
       border: "#6a5ce0",
-      text: "#6a5ce0",
+      text: "#4338a8",
       gradientFrom: "#8b7cf6",
     },
   },
@@ -106,9 +106,9 @@ const visaPathways: VisaPathway[] = [
     ctaHref: "/skilled-nominated-visa",
     imageSrc: "/images/visa-pathway-skilled-nominated.png",
     accent: {
-      border: "#2fae5b",
-      text: "#2fae5b",
-      gradientFrom: "#4fd07a",
+      border: "#159a91",
+      text: "#0f6f68",
+      gradientFrom: "#52cfc5",
     },
   },
   {
@@ -122,9 +122,9 @@ const visaPathways: VisaPathway[] = [
     ctaHref: "/permanent-residency-visa",
     imageSrc: "/images/visa-pathway-skilled-independent.png",
     accent: {
-      border: "#6a5ce0",
-      text: "#6a5ce0",
-      gradientFrom: "#8b7cf6",
+      border: "#3778d6",
+      text: "#2455a4",
+      gradientFrom: "#6ba4ef",
     },
   },
 ];
@@ -136,17 +136,16 @@ export function VisaPathwaySection() {
       className="relative w-full bg-[#fff7e9] px-6 py-12 md:py-16"
     >
       <div className="mx-auto w-full max-w-[80rem]">
-        {/* HEADING */}
         <RevealWrapper>
           <h2 className="mb-[24px] text-center text-[32px] font-bold leading-none tracking-tight text-[#29256d] md:text-[36px]">
             Visa Pathway
           </h2>
         </RevealWrapper>
 
-        {/* VISA CARDS */}
         <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {visaPathways.map((visa, index) => {
             const Icon = visa.icon;
+
             return (
               <RevealWrapper
                 key={visa.id}
@@ -157,7 +156,6 @@ export function VisaPathwaySection() {
                   className="group relative mx-auto flex h-full w-full max-w-[476px] flex-col overflow-hidden rounded-2xl border-2 bg-[#e9e9ea] shadow-[0_18px_40px_-15px_rgba(0,0,0,0.25)]"
                   style={{ borderColor: visa.accent.border }}
                 >
-                  {/* IMAGE HEADER */}
                   <div className="relative h-[230px] w-full">
                     <Image
                       src={visa.imageSrc}
@@ -169,7 +167,6 @@ export function VisaPathwaySection() {
                       className="object-cover"
                     />
 
-                    {/* COLOR WASH */}
                     <div
                       className="pointer-events-none absolute inset-0"
                       style={{
@@ -177,18 +174,17 @@ export function VisaPathwaySection() {
                       }}
                     />
 
-                    {/* BOTTOM FADE INTO CARD BODY */}
                     <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-b from-transparent to-[#e9e9ea]" />
 
-                    {/* ICON + LABEL */}
-                    <div className="absolute left-6 top-6 flex flex-col items-start gap-2">
+                    <div className="absolute left-6 top-6 z-10 inline-flex flex-col items-start gap-2">
                       <Icon
-                        className="size-9"
+                        className="size-9 self-center"
                         style={{ color: visa.accent.text }}
-                        strokeWidth={1.75}
+                        strokeWidth={2}
                       />
+
                       <span
-                        className="text-sm font-bold tracking-[0.14em]"
+                        className="text-left text-sm font-bold tracking-[0.14em]"
                         style={{ color: visa.accent.text }}
                       >
                         {visa.label}
@@ -196,14 +192,15 @@ export function VisaPathwaySection() {
                     </div>
                   </div>
 
-                  {/* CONTENT */}
                   <div className="px-6 pb-7 pt-2">
                     <h3 className="text-2xl font-extrabold leading-snug text-[#241a5e]">
                       {visa.title}
                     </h3>
+
                     <p className="mt-3 leading-relaxed text-[#5b5a63]">
                       {visa.description}
                     </p>
+
                     <Link
                       prefetch={false}
                       href={visa.ctaHref}

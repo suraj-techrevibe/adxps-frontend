@@ -1,130 +1,204 @@
 import React from "react";
+import Image from "next/image";
 
 export default function ContactFormSection() {
   return (
-    <section className="relative w-full overflow-hidden bg-[#d9c59a] py-12 sm:py-16 lg:py-20">
-      <div
-        className="pointer-events-none absolute inset-0 opacity-30"
-        style={{
-          backgroundImage: `
-            radial-gradient(circle at center, transparent 10px, rgba(42, 42, 90, 0.2) 11px, transparent 12px),
-            radial-gradient(circle at center, transparent 10px, rgba(42, 42, 90, 0.2) 11px, transparent 12px)
-          `,
-          backgroundSize: "80px 80px",
-          backgroundPosition: "0 0, 40px 40px",
-        }}
-      />
-
-      <div className="relative z-10 mx-auto w-full max-w-[80rem] px-4 sm:px-6 md:px-8 lg:px-6">
-        <div className="grid grid-cols-1 items-center gap-10 sm:gap-12 lg:grid-cols-2 lg:gap-16">
-          <div className="relative mx-auto h-[310px] w-full max-w-[600px] sm:h-[400px] md:h-[460px] lg:h-[500px]">
-            <div className="absolute right-2 top-3 z-20 sm:right-4 sm:top-0 md:right-10">
-              <div className="flex h-[120px] w-[120px] items-center justify-center rounded-full bg-[#2A9D8F] sm:h-40 sm:w-40 md:h-48 md:w-48">
-                <div className="h-[108px] w-[108px] rotate-12 overflow-hidden rounded-lg border-4 border-white bg-white shadow-xl sm:h-36 sm:w-36 md:h-44 md:w-44">
-                  <img
-                    src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&q=80&w=200"
-                    alt="Top view of desk"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              </div>
-            </div>
-
-            <div className="absolute bottom-0 left-0 w-[76%] rounded-[1.35rem] bg-white p-2 shadow-2xl sm:w-2/3 sm:rounded-[1.75rem] sm:p-3 md:w-3/4 md:rounded-[2rem]">
-              <div className="h-[220px] w-full overflow-hidden rounded-[1rem] sm:h-[285px] sm:rounded-[1.35rem] md:h-[330px] lg:h-[360px] lg:rounded-[1.5rem]">
-                <img
-                  src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&q=80&w=500"
-                  alt="Two advisors talking"
-                  className="h-full w-full object-cover"
+    <section className="relative w-full bg-[#fff7e9]">
+      <div className="relative bg-[#e7c98f]">
+        <div className="pointer-events-none absolute inset-0 overflow-hidden">
+          <svg className="h-full w-full" aria-hidden="true">
+            <defs>
+              <pattern
+                id="finance-contact-pattern"
+                width="118"
+                height="118"
+                patternUnits="userSpaceOnUse"
+              >
+                <path
+                  d="M0 59L59 0L118 59L59 118Z"
+                  fill="none"
+                  stroke="#fff6dd"
+                  strokeWidth="1.2"
+                  strokeOpacity="0.52"
                 />
-              </div>
-            </div>
 
-            <div className="absolute left-1 top-0 z-10 h-[70px] w-[70px] -rotate-12 rounded-[1.3rem] bg-gradient-to-br from-[#F29120] to-[#2A2A5A] shadow-xl sm:-top-6 sm:left-0 sm:h-24 sm:w-24 sm:rounded-[1.75rem] md:-top-10 md:h-32 md:w-32 md:rounded-[2rem]" />
+                <circle
+                  cx="0"
+                  cy="59"
+                  r="20"
+                  fill="none"
+                  stroke="#fff6dd"
+                  strokeWidth="1.2"
+                  strokeOpacity="0.52"
+                />
 
-            <div className="absolute bottom-0 left-3 z-20 h-[82px] w-[82px] rotate-12 rounded-[1.3rem] bg-gradient-to-br from-[#2A2A5A] to-[#F29120] shadow-xl sm:left-4 sm:h-28 sm:w-28 sm:rounded-[1.75rem] md:left-10 md:h-36 md:w-36 md:rounded-[2rem]" />
-          </div>
+                <circle
+                  cx="118"
+                  cy="59"
+                  r="20"
+                  fill="none"
+                  stroke="#fff6dd"
+                  strokeWidth="1.2"
+                  strokeOpacity="0.52"
+                />
 
-          <div className="w-full min-w-0">
-            <div className="mb-7 sm:mb-8 lg:mb-10">
-              <h2 className="mb-3 text-[28px] font-bold leading-tight text-[#2A2A5A] sm:text-3xl md:text-4xl">
-                Send Us a Message
-              </h2>
+                <circle
+                  cx="59"
+                  cy="0"
+                  r="20"
+                  fill="none"
+                  stroke="#fff6dd"
+                  strokeWidth="1.2"
+                  strokeOpacity="0.52"
+                />
 
-              <p className="text-[15px] leading-7 text-[#6a6a7b] sm:text-[17px] md:text-lg">
-                Fill up the form and one of our financial advisers will{" "}
-                <br className="hidden md:block" />
-                contact you via email.
-              </p>
-            </div>
+                <circle
+                  cx="59"
+                  cy="118"
+                  r="20"
+                  fill="none"
+                  stroke="#fff6dd"
+                  strokeWidth="1.2"
+                  strokeOpacity="0.52"
+                />
 
-            <div className="rounded-xl border border-[#2A2A5A] bg-transparent p-4 sm:rounded-2xl sm:p-6 md:p-8">
-              <div className="grid grid-cols-1 gap-x-6 gap-y-6 sm:gap-y-8 md:grid-cols-2">
-                <div className="relative min-w-0">
-                  <label className="absolute -top-2.5 left-3 z-10 bg-[#d9c59a] px-2 text-[11px] font-medium text-[#2A2A5A] sm:text-xs">
-                    Full Name
-                  </label>
+                <path
+                  d="M39 59C45 48 51 48 59 59C67 70 73 70 79 59"
+                  fill="none"
+                  stroke="#fff6dd"
+                  strokeWidth="1.2"
+                  strokeOpacity="0.52"
+                />
+              </pattern>
+            </defs>
 
-                  <input
-                    type="text"
-                    placeholder="Enter your name"
-                    className="w-full rounded-lg border border-[#2A2A5A] bg-transparent px-3 py-3 text-[14px] text-[#2A2A5A] placeholder-[#6a6a7b] focus:outline-none focus:ring-2 focus:ring-[#2A2A5A]/20 sm:px-4 sm:text-base"
-                  />
-                </div>
+            <rect
+              width="100%"
+              height="100%"
+              fill="url(#finance-contact-pattern)"
+            />
+          </svg>
+        </div>
 
-                <div className="relative min-w-0">
-                  <label className="absolute -top-2.5 left-3 z-10 bg-[#d9c59a] px-2 text-[11px] font-medium text-[#2A2A5A] sm:text-xs">
-                    Contact Number
-                  </label>
+        <div className="relative z-10 mx-auto w-full max-w-[90rem] px-4 pb-8 pt-10 sm:px-6 sm:pb-10 sm:pt-12 md:px-8 lg:px-6 lg:pb-10 lg:pt-12">
+          <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14 xl:gap-16">
+            <div className="relative mx-auto h-[480px] w-full max-w-[650px] sm:h-[530px] lg:mx-0 lg:h-[570px] lg:max-w-none">
+              <div className="absolute left-6 top-0 z-10 h-[96px] w-[96px] rotate-45 rounded-[22px] bg-gradient-to-br from-[#2A2A5A] via-[#73505b] to-[#F29120] shadow-[0_14px_28px_rgba(42,42,90,0.18)] sm:h-[110px] sm:w-[110px] lg:-top-[82px] lg:left-[80px] lg:h-[118px] lg:w-[118px] lg:rounded-[26px]" />
 
-                  <input
-                    type="text"
-                    placeholder="Enter your number"
-                    className="w-full rounded-lg border border-[#2A2A5A] bg-transparent px-3 py-3 text-[14px] text-[#2A2A5A] placeholder-[#6a6a7b] focus:outline-none focus:ring-2 focus:ring-[#2A2A5A]/20 sm:px-4 sm:text-base"
-                  />
-                </div>
-
-                <div className="relative min-w-0">
-                  <label className="absolute -top-2.5 left-3 z-10 bg-[#d9c59a] px-2 text-[11px] font-medium text-[#2A2A5A] sm:text-xs">
-                    Email
-                  </label>
-
-                  <input
-                    type="email"
-                    placeholder="Enter email address"
-                    className="w-full rounded-lg border border-[#2A2A5A] bg-transparent px-3 py-3 text-[14px] text-[#2A2A5A] placeholder-[#6a6a7b] focus:outline-none focus:ring-2 focus:ring-[#2A2A5A]/20 sm:px-4 sm:text-base"
-                  />
-                </div>
-
-                <div className="relative min-w-0">
-                  <label className="absolute -top-2.5 left-3 z-10 bg-[#d9c59a] px-2 text-[11px] font-medium text-[#2A2A5A] sm:text-xs">
-                    Address
-                  </label>
-
-                  <input
-                    type="text"
-                    placeholder="Enter your address"
-                    className="w-full rounded-lg border border-[#2A2A5A] bg-transparent px-3 py-3 text-[14px] text-[#2A2A5A] placeholder-[#6a6a7b] focus:outline-none focus:ring-2 focus:ring-[#2A2A5A]/20 sm:px-4 sm:text-base"
-                  />
-                </div>
-
-                <div className="relative min-w-0 md:col-span-2">
-                  <label className="absolute -top-2.5 left-3 z-10 max-w-[calc(100%-24px)] bg-[#d9c59a] px-2 text-[10px] font-medium leading-4 text-[#2A2A5A] sm:text-xs">
-                    Anything else you&apos;d like us to know?
-                  </label>
-
-                  <textarea
-                    rows={5}
-                    placeholder="A brief intro about yourself.."
-                    className="w-full resize-none rounded-lg border border-[#2A2A5A] bg-transparent px-3 py-3 text-[14px] text-[#2A2A5A] placeholder-[#6a6a7b] focus:outline-none focus:ring-2 focus:ring-[#2A2A5A]/20 sm:px-4 sm:text-base"
-                  />
+              <div className="absolute right-3 top-0 z-30 sm:right-8 lg:-top-[78px] lg:right-[4px]">
+                <div className="relative flex h-[145px] w-[145px] items-center justify-center rounded-full bg-[#12aaa6] sm:h-[170px] sm:w-[170px] lg:h-[188px] lg:w-[188px]">
+                  <div className="relative h-[134px] w-[134px] rotate-[10deg] overflow-hidden rounded-[18px] border-[5px] border-white bg-white shadow-[0_12px_25px_rgba(42,42,90,0.18)] sm:h-[158px] sm:w-[158px] lg:h-[176px] lg:w-[176px]">
+                    <Image
+                      src="/images/finance-planning-workspace.png"
+                      alt="Financial planning workspace"
+                      fill
+                      sizes="190px"
+                      className="object-cover"
+                    />
+                  </div>
                 </div>
               </div>
 
-              <div className="mt-6 flex justify-center sm:mt-8 sm:justify-end">
-                <button className="w-full max-w-[280px] rounded-lg bg-[#E88A23] px-6 py-3.5 text-[14px] font-semibold tracking-wide text-white shadow-md transition-colors hover:bg-[#d67a16] sm:w-auto sm:max-w-none sm:px-10 sm:py-4 sm:text-base">
-                  SEND MESSAGE
-                </button>
+              <div className="absolute left-0 top-[145px] w-[88%] sm:top-[160px] sm:w-[82%] lg:left-[64px] lg:top-[125px] lg:w-[480px]">
+                <div className="relative aspect-[1.41/1] w-full overflow-hidden rounded-[26px]">
+                  <Image
+                    src="/images/finance-consultation-meeting.png"
+                    alt="Financial consultation meeting"
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 90vw, 480px"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
+
+              <div className="absolute bottom-3 left-[90px] z-20 h-[98px] w-[98px] rotate-45 rounded-[22px] bg-gradient-to-br from-[#F29120] via-[#9a6257] to-[#2A2A5A] shadow-[0_14px_30px_rgba(42,42,90,0.18)] sm:left-[115px] sm:h-[115px] sm:w-[115px] lg:bottom-[2px] lg:left-[170px] lg:h-[125px] lg:w-[125px] lg:rounded-[26px]" />
+            </div>
+
+            <div className="mx-auto w-full max-w-[620px] lg:mx-0">
+              <div>
+                <h2 className="text-[30px] font-bold leading-[1.1] tracking-tight text-[#2A2A5A] sm:text-[32px] md:text-[34px]">
+                  Send Us a Message
+                </h2>
+
+                <p className="mt-1 max-w-[520px] text-[16px] leading-[1.5] text-[#6a6a7b] sm:text-[17px]">
+                  Fill up the form and one of our financial advisers will
+                  <br className="hidden sm:block" />
+                  contact you via email.
+                </p>
+              </div>
+
+              <div className="mt-10 rounded-[12px] border border-white/80 bg-transparent p-5 sm:mt-11 sm:p-6 md:p-7 lg:mt-10">
+                <div className="grid grid-cols-1 gap-x-4 gap-y-7 md:grid-cols-2">
+                  <div className="relative min-w-0">
+                    <label className="absolute -top-[9px] left-3 z-10 bg-[#e7c98f] px-2 text-[12px] font-medium text-[#2A2A5A] sm:text-[13px]">
+                      Full Name
+                    </label>
+
+                    <input
+                      type="text"
+                      placeholder="Enter your name"
+                      className="h-[58px] w-full rounded-[10px] border border-[#2A2A5A] bg-transparent px-4 text-[15px] text-[#2A2A5A] outline-none placeholder:text-[#68687b] focus:border-[#F29120] focus:ring-1 focus:ring-[#F29120] sm:text-[16px]"
+                    />
+                  </div>
+
+                  <div className="relative min-w-0">
+                    <label className="absolute -top-[9px] left-3 z-10 bg-[#e7c98f] px-2 text-[12px] font-medium text-[#2A2A5A] sm:text-[13px]">
+                      Contact Number
+                    </label>
+
+                    <input
+                      type="text"
+                      placeholder="Enter your number"
+                      className="h-[58px] w-full rounded-[10px] border border-[#2A2A5A] bg-transparent px-4 text-[15px] text-[#2A2A5A] outline-none placeholder:text-[#68687b] focus:border-[#F29120] focus:ring-1 focus:ring-[#F29120] sm:text-[16px]"
+                    />
+                  </div>
+
+                  <div className="relative min-w-0">
+                    <label className="absolute -top-[9px] left-3 z-10 bg-[#e7c98f] px-2 text-[12px] font-medium text-[#2A2A5A] sm:text-[13px]">
+                      Email
+                    </label>
+
+                    <input
+                      type="email"
+                      placeholder="Enter email address"
+                      className="h-[58px] w-full rounded-[10px] border border-[#2A2A5A] bg-transparent px-4 text-[15px] text-[#2A2A5A] outline-none placeholder:text-[#68687b] focus:border-[#F29120] focus:ring-1 focus:ring-[#F29120] sm:text-[16px]"
+                    />
+                  </div>
+
+                  <div className="relative min-w-0">
+                    <label className="absolute -top-[9px] left-3 z-10 bg-[#e7c98f] px-2 text-[12px] font-medium text-[#2A2A5A] sm:text-[13px]">
+                      Address
+                    </label>
+
+                    <input
+                      type="text"
+                      placeholder="Enter your address"
+                      className="h-[58px] w-full rounded-[10px] border border-[#2A2A5A] bg-transparent px-4 text-[15px] text-[#2A2A5A] outline-none placeholder:text-[#68687b] focus:border-[#F29120] focus:ring-1 focus:ring-[#F29120] sm:text-[16px]"
+                    />
+                  </div>
+
+                  <div className="relative min-w-0 md:col-span-2">
+                    <label className="absolute -top-[9px] left-3 z-10 bg-[#e7c98f] px-2 text-[12px] font-medium text-[#2A2A5A] sm:text-[13px]">
+                      Anything else you&apos;d like us to know?
+                    </label>
+
+                    <textarea
+                      rows={5}
+                      placeholder="A brief intro about yourself.."
+                      className="h-[150px] w-full resize-none rounded-[10px] border border-[#2A2A5A] bg-transparent px-4 py-5 text-[15px] leading-6 text-[#2A2A5A] outline-none placeholder:text-[#68687b] focus:border-[#F29120] focus:ring-1 focus:ring-[#F29120] sm:text-[16px]"
+                    />
+                  </div>
+                </div>
+
+                <div className="mt-8 flex justify-center">
+                  <button
+                    type="button"
+                    className="inline-flex min-h-[56px] w-full max-w-[280px] items-center justify-center rounded-[8px] bg-[#F29120] px-8 text-[16px] font-semibold text-white shadow-sm transition-colors hover:bg-[#dd7e16]"
+                  >
+                    SEND MESSAGE
+                  </button>
+                </div>
               </div>
             </div>
           </div>

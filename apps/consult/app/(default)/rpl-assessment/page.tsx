@@ -16,11 +16,11 @@ export default function RplAssessmentPage() {
   return (
     <div className="w-full">
       <RplAssessmentHero backgroundImageSrc="/images/rpl-hero-bg.png" />
-      <WhyItMattersBanner />
-      <SimpleStepsSection promoImageSrc="/images/rpl-assessment-photo.jpg" />
+      <SimpleStepsSection promoImageSrc="/images/rpl-assessment-photo.png" />
       <HowRplWorksSection />
       <RplPathwaysSection />
       <VisaProcessStepsSection />
+      <WhyItMattersBanner />
       <CtaSection
         heading="Ready to get recognized for your skills?"
         description="Book a consultation and we'll assess your eligibility for RPL."

@@ -1,7 +1,6 @@
 import type { LucideIcon } from "lucide-react";
 import { DollarSign, UserCheck, Home, ScrollText } from "lucide-react";
 
-// --- RPL Benefits (Hero section) ---
 export interface RplBenefit {
   id: string;
   icon: string;
@@ -46,7 +45,6 @@ export const rplBenefits: RplBenefit[] = [
   },
 ];
 
-// --- RPL Steps (Simple Steps section) ---
 export interface RplStep {
   id: string;
   number: number;
@@ -85,7 +83,6 @@ export const rplSteps: RplStep[] = [
   },
 ];
 
-// --- RPL Works Benefits (How RPL Works section) ---
 export interface RplWorksBenefit {
   id: string;
   icon: LucideIcon;
@@ -129,7 +126,6 @@ export const rplWorksBenefits: RplWorksBenefit[] = [
   },
 ];
 
-// --- RPL Pathways (Pathways section) ---
 export interface PathwayItem {
   id: string;
   title: string;
@@ -189,16 +185,68 @@ export const rplPathways: PathwayItem[] = [
   },
 ];
 
-// --- Visa Process Steps ---
 export interface VisaProcessStep {
   id: string;
   number: number;
   title: string;
+  description: string;
 }
 
 export const visaProcessSteps: VisaProcessStep[] = [
-  { id: "1", number: 1, title: "Submit Your USI Number" },
-  { id: "2", number: 2, title: "Upload Your Updated Resume" },
-  { id: "3", number: 3, title: "Provide Visa Proof" },
-  { id: "4", number: 4, title: "Complete 100 Points of ID Verification" },
+  {
+    id: "1",
+    number: 1,
+    title: "Submit Your USI Number",
+    description:
+      "Provide your Unique Student Identifier (USI) so your training and qualifications can be correctly linked to your student record.",
+  },
+  {
+    id: "2",
+    number: 2,
+    title: "Upload Your Updated Resume",
+    description:
+      "Provide your latest resume outlining your employment history, responsibilities, skills and relevant industry experience.",
+  },
+  {
+    id: "3",
+    number: 3,
+    title: "Provide Visa Proof",
+    description:
+      "Provide a copy of your current visa details where required to confirm your identity and current status in Australia.",
+  },
+  {
+    id: "4",
+    number: 4,
+    title: "Complete 100 Points of ID Verification",
+    description:
+      "Provide the required identification documents so your identity can be verified before your RPL assessment proceeds.",
+  },
+  {
+    id: "5",
+    number: 5,
+    title: "Provide Employer References",
+    description:
+      "Submit employer references or declarations confirming your role, responsibilities and relevant workplace experience.",
+  },
+  {
+    id: "6",
+    number: 6,
+    title: "Upload Work Samples or Portfolio",
+    description:
+      "Provide work samples, photos, project documents or portfolio evidence that demonstrates your practical skills and competency.",
+  },
+  {
+    id: "7",
+    number: 7,
+    title: "Provide Previous Qualifications",
+    description:
+      "Upload relevant certificates, statements of attainment, transcripts or training records from previous study and professional training.",
+  },
+  {
+    id: "8",
+    number: 8,
+    title: "Provide Employment Evidence",
+    description:
+      "Provide relevant job descriptions or employment records that help the assessor map your workplace duties against the required competencies.",
+  },
 ];

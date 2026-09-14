@@ -6,7 +6,7 @@ import { tuitionByQualification } from "@/constants/tuition-by-qualification";
 export function TuitionByQualification() {
   return (
     <section className="w-full bg-background">
-      <div className="mx-auto w-full max-w-[80rem] px-4 py-12 sm:px-6 sm:py-16 md:px-8 md:py-20 lg:px-6">
+      <div className="mx-auto w-full max-w-[80rem] px-4 pb-6 pt-12 sm:px-6 sm:pb-7 sm:pt-16 md:px-8 md:pb-8 md:pt-20 lg:px-6">
         <div className="mx-auto max-w-3xl text-center">
           <div className="mb-3 flex items-center justify-center gap-2">
             <IdCard

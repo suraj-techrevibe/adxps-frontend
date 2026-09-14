@@ -1,6 +1,5 @@
 import React from "react";
 import Image from "next/image";
-import { IdCard } from "lucide-react";
 
 import { rplSteps } from "@/constants/rpl";
 
@@ -9,16 +8,22 @@ interface SimpleStepsSectionProps {
 }
 
 export function SimpleStepsSection({
-  promoImageSrc = "/rpl-assessment-photo.jpg",
+  promoImageSrc = "/images/rpl-assessment-photo.png",
 }: SimpleStepsSectionProps) {
   return (
     <section className="w-full">
-      <div className="mx-auto max-w-[80rem] px-6 py-16 md:py-20">
+      <div className="mx-auto max-w-[80rem] px-6 pb-16 pt-8 md:pb-20 md:pt-10">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-[0.95fr_1fr]">
           {/* Left column */}
           <div>
             <div className="mb-4 flex items-center gap-2">
-              <IdCard className="size-5 text-[#2c1f6b]" strokeWidth={2} />
+              <Image
+                src="/images/rpl-simple-steps-icon.png"
+                alt=""
+                width={20}
+                height={20}
+                className="size-5 object-contain"
+              />
               <span className="text-sm font-bold tracking-[0.18em] text-[#2c1f6b]">
                 SIMPLE STEPS
               </span>

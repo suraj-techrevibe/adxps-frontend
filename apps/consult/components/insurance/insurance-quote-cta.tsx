@@ -3,7 +3,7 @@ import Link from "next/link";
 
 export default function InsuranceQuoteCta() {
   return (
-    <section className="relative w-full bg-[#fef5e6] pb-[96px] pt-[22px] sm:pb-[102px] sm:pt-[24px] md:pb-[108px] md:pt-[26px] lg:pb-[116px] lg:pt-[28px] xl:pb-[126px] xl:pt-[30px]">
+    <section className="relative w-full bg-[#fef5e6] pb-[34px] pt-[22px] sm:pb-[38px] sm:pt-[24px] md:pb-[42px] md:pt-[26px] lg:pb-[46px] lg:pt-[28px] xl:pb-[50px] xl:pt-[30px]">
       <div className="relative w-full overflow-hidden bg-[#2b2768]">
         <div className="relative w-full xl:aspect-[1800/312]">
           <div className="pointer-events-none absolute inset-0">

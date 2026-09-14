@@ -73,7 +73,7 @@ export function ArtReviewCasesSection() {
             const Icon = item.icon;
 
             const accent =
-              cardAccents[index % cardAccents.length] ?? cardAccents[0];
+              cardAccents[index % cardAccents.length] ?? cardAccents[0]!
 
             return (
               <div

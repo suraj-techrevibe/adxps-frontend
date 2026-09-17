@@ -69,6 +69,10 @@
     "./kirtan-saanjh": {
       "types": "./src/kirtan-saanjh.ts",
       "default": "./dist/kirtan-saanjh.js"
+    },
+    "./site-content": {
+      "types": "./src/site-content.ts",
+      "default": "./dist/site-content.js"
     }
   },
   "devDependencies": {

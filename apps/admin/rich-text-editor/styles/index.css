@@ -159,6 +159,23 @@
   @apply my-3 h-px w-full border-none bg-[var(--mt-hr)];
 }
 
+.minimal-tiptap-editor .ProseMirror .tableWrapper {
+  @apply my-3 max-w-full overflow-x-auto;
+}
+
+.minimal-tiptap-editor .ProseMirror table {
+  @apply w-full border-collapse text-sm;
+}
+
+.minimal-tiptap-editor .ProseMirror th,
+.minimal-tiptap-editor .ProseMirror td {
+  @apply border border-border px-3 py-2 text-left align-top;
+}
+
+.minimal-tiptap-editor .ProseMirror th {
+  @apply bg-muted font-semibold;
+}
+
 .minimal-tiptap-editor .ProseMirror-focused hr.ProseMirror-selectednode {
   @apply outline-muted-foreground rounded-full outline-2 outline-offset-1;
 }

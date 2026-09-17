@@ -4,14 +4,22 @@ import {
   MinusIcon,
   PlusIcon,
   QuoteIcon,
+  Table2Icon,
 } from "lucide-react";
 import * as React from "react";
 import type { Editor } from "@tiptap/react";
 import type { VariantProps } from "class-variance-authority";
 
 import type { toggleVariants } from "@workspace/ui/components/toggle";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@workspace/ui/components/dropdown-menu";
 
 import { ToolbarSection } from "../toolbar-section";
+import { ToolbarButton } from "../toolbar-button";
 import { LinkEditPopover } from "../link/link-edit-popover";
 import { ImageEditDialog } from "../image/image-edit-dialog";
 import type { FormatAction } from "../../types/rich-text-editor";
@@ -54,6 +62,49 @@ const formatActions: InsertElement[] = [
   },
 ];
 
+const tableSizes = [2, 3, 4] as const;
+
+function TableInsertMenu({
+  editor,
+  size,
+  variant,
+}: Pick<SectionFiveProps, "editor" | "size" | "variant">) {
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <ToolbarButton
+          tooltip="Insert table"
+          aria-label="Insert table"
+          size={size}
+          variant={variant}
+        >
+          <Table2Icon className="size-4" />
+        </ToolbarButton>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" className="min-w-32">
+        {tableSizes.map((tableSize) => (
+          <DropdownMenuItem
+            key={tableSize}
+            onClick={() =>
+              editor
+                .chain()
+                .focus()
+                .insertTable({
+                  rows: tableSize,
+                  cols: tableSize,
+                  withHeaderRow: true,
+                })
+                .run()
+            }
+          >
+            {tableSize} × {tableSize} table
+          </DropdownMenuItem>
+        ))}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
 interface SectionFiveProps extends VariantProps<typeof toggleVariants> {
   editor: Editor;
   activeActions?: InsertElementAction[];
@@ -71,6 +122,7 @@ export const SectionFive: React.FC<SectionFiveProps> = ({
     <>
       <LinkEditPopover editor={editor} size={size} variant={variant} />
       <ImageEditDialog editor={editor} size={size} variant={variant} />
+      <TableInsertMenu editor={editor} size={size} variant={variant} />
       <ToolbarSection
         editor={editor}
         actions={formatActions}

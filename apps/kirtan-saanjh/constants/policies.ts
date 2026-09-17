@@ -10,6 +10,26 @@ export interface Policy {
   sections: PolicySection[]
 }
 
+export interface PolicyTabSection {
+  title: string
+  html: string
+}
+
+export interface PolicyTab {
+  id: string
+  label: string
+  effectiveDate: string
+  sections: PolicyTabSection[]
+}
+
+export function textToHtml(text: string): string {
+  const escaped = text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+  return escaped.replace(/\n/g, "<br />")
+}
+
 export const POLICIES: Policy[] = [
   {
     id: "terms",

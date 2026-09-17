@@ -5,6 +5,12 @@ import { Highlight } from "@tiptap/extension-highlight";
 import { TextStyle } from "@tiptap/extension-text-style";
 import { useEditor, useEditorState } from "@tiptap/react";
 import { Typography } from "@tiptap/extension-typography";
+import {
+  Table,
+  TableCell,
+  TableHeader,
+  TableRow,
+} from "@tiptap/extension-table";
 import { Placeholder, Selection } from "@tiptap/extensions";
 import type { Content, UseEditorOptions } from "@tiptap/react";
 
@@ -90,6 +96,13 @@ const createExtensions = ({
     // underline
     // trailingNode
   }),
+  Table.configure({
+    resizable: true,
+    HTMLAttributes: { class: "editor-table" },
+  }),
+  TableRow,
+  TableHeader,
+  TableCell,
   Image.configure({
     allowedMimeTypes: ["image/*"],
     maxFileSize: 0.2 * 1024 * 1024,

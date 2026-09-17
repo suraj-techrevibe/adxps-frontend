@@ -345,6 +345,17 @@ const navLinks: NavLink[] = [
       },
     ],
   },
+  {
+    title: "Site Content",
+    sublinks: [
+      {
+        title: "Terms & Policies",
+        url: "/site-content",
+        icon: FileTextIcon,
+        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+      },
+    ],
+  },
 ];
 
 export { navLinks };

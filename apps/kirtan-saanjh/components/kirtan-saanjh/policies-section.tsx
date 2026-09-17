@@ -6,13 +6,18 @@ import Image from "next/image"
 import Link from "next/link"
 import { ChevronLeft, FileText } from "lucide-react"
 import { cn } from "@workspace/ui/lib/utils"
-import { POLICIES } from "@/constants/policies"
+import { HtmlContent } from "@workspace/ui/components/html-content"
+import { PolicyTab } from "@/constants/policies"
 
-export function PoliciesSection() {
+interface PoliciesSectionProps {
+  tabs: PolicyTab[]
+}
+
+export function PoliciesSection({ tabs }: PoliciesSectionProps) {
   const searchParams = useSearchParams()
   const router = useRouter()
-  const activeId = searchParams.get("tab") || POLICIES[0]!.id
-  const activePolicy = POLICIES.find((p) => p.id === activeId) ?? POLICIES[0]!
+  const activeId = searchParams.get("tab") || tabs[0]?.id
+  const activePolicy = tabs.find((p) => p.id === activeId) ?? tabs[0]
   const contentRef = useRef<HTMLDivElement>(null)
 
   function handleTabClick(id: string) {
@@ -57,7 +62,7 @@ export function PoliciesSection() {
             className="text-center font-serif text-[#E8C56A] font-bold leading-[1.1] tracking-[0.02em] mb-2"
             style={{ fontSize: "clamp(2rem, 5vw, 3.2rem)", textShadow: "0 2px 20px rgba(212,175,106,0.4)" }}
           >
-            Policies & Agreements
+            Policies &amp; Agreements
           </h1>
 
           <p className="text-center text-white/70 max-w-2xl text-sm md:text-base leading-relaxed">
@@ -68,7 +73,7 @@ export function PoliciesSection() {
           <div className="mt-6 flex items-center gap-2">
             <div className="w-12 h-px bg-gradient-to-r from-transparent to-[#D4AF6A]" />
             <span className="text-[#D4AF6A] text-xs tracking-[0.15em] uppercase font-semibold">
-              Effective {activePolicy.effectiveDate}
+              Effective {activePolicy?.effectiveDate}
             </span>
             <div className="w-12 h-px bg-gradient-to-l from-transparent to-[#D4AF6A]" />
           </div>
@@ -79,7 +84,7 @@ export function PoliciesSection() {
       <div className="sticky top-0 z-20 bg-[#0D1F3C] border-b border-[#D4AF6A]/20">
         <div className="max-w-5xl mx-auto px-4 md:px-8">
           <nav className="flex justify-center overflow-x-auto gap-1 py-3 scrollbar-none" style={{ scrollbarWidth: "none" }}>
-            {POLICIES.map((policy) => (
+            {tabs.map((policy) => (
               <button
                 key={policy.id}
                 onClick={() => handleTabClick(policy.id)}
@@ -99,21 +104,27 @@ export function PoliciesSection() {
 
       {/* Content */}
       <div ref={contentRef} className="max-w-4xl mx-auto px-6 md:px-8 py-10 md:py-16">
-        <div className="space-y-8">
-          {activePolicy.sections.map((section, i) => (
-            <div
-              key={i}
-              className="bg-white/[0.03] border border-[#D4AF6A]/10 rounded-xl p-6 md:p-8 hover:border-[#D4AF6A]/20 transition-colors"
-            >
-              <h2 className="text-[#E8C56A] font-serif text-lg md:text-xl font-semibold mb-4">
-                {section.title}
-              </h2>
-              <div className="text-white/70 text-sm md:text-base leading-relaxed whitespace-pre-line">
-                {section.content}
+        {activePolicy ? (
+          <div className="space-y-8">
+            {activePolicy.sections.map((section, i) => (
+              <div
+                key={i}
+                className="bg-white/[0.03] border border-[#D4AF6A]/10 rounded-xl p-6 md:p-8 hover:border-[#D4AF6A]/20 transition-colors"
+              >
+                {section.title && (
+                  <h2 className="text-[#E8C56A] font-serif text-lg md:text-xl font-semibold mb-4">
+                    {section.title}
+                  </h2>
+                )}
+                <div className="text-white/70 text-sm md:text-base leading-relaxed">
+                  <HtmlContent html={section.html || null} />
+                </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <p className="text-white/70 text-sm">No policy selected.</p>
+        )}
       </div>
     </div>
   )

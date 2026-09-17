@@ -50,16 +50,20 @@ export function RplPathwaysSection() {
                 </h3>
               </div>
 
-              <div className="rounded-2xl bg-[#f2f1ec] p-6 shadow-sm">
+              <div className="group rounded-2xl bg-[#f2f1ec] p-6 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.015] hover:shadow-[0_18px_40px_rgba(36,26,94,0.12)]">
                 <p className="leading-relaxed text-[#5b5a63]">
                   {item.description}
                 </p>
+
                 <Link
                   href={item.ctaHref}
-                  className="mt-4 inline-flex items-center gap-1.5 font-bold text-[#ee8a26] hover:underline"
+                  className="mt-4 inline-flex items-center gap-1.5 font-bold text-[#ee8a26] transition-all duration-300 hover:underline"
                 >
                   {item.ctaLabel}
-                  <ArrowRight className="size-4" strokeWidth={2.5} />
+                  <ArrowRight
+                    className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                    strokeWidth={2.5}
+                  />
                 </Link>
               </div>
             </div>

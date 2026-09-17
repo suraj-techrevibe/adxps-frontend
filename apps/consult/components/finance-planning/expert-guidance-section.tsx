@@ -3,7 +3,7 @@ import Image from "next/image";
 
 export default function ExpertGuidanceSection() {
   return (
-    <section className="w-full pb-12 pt-4 font-sans text-[#2A2A5A] sm:pb-16 sm:pt-6 lg:pb-20 lg:pt-8">
+    <section className="w-full pb-12 pt-0 font-sans text-[#2A2A5A] sm:pb-16 sm:pt-0 lg:pb-20 lg:pt-0">
       <div className="mx-auto w-full max-w-[80rem] px-4 sm:px-6 md:px-8 lg:px-6">
         <div className="mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] text-[#666666] sm:mb-4 sm:text-sm sm:tracking-widest">
           <Image
@@ -42,7 +42,7 @@ export default function ExpertGuidanceSection() {
             </h2>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:gap-6">
-              <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-[0_4px_20px_rgba(0,0,0,0.05)] sm:p-6">
+              <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-[0_4px_20px_rgba(0,0,0,0.05)] transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.015] hover:shadow-[0_16px_34px_rgba(42,42,90,0.16)] sm:p-6">
                 <div className="mb-3 flex items-start gap-3 sm:mb-4">
                   <svg
                     width="24"
@@ -70,7 +70,7 @@ export default function ExpertGuidanceSection() {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-[0_4px_20px_rgba(0,0,0,0.05)] sm:p-6">
+              <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-[0_4px_20px_rgba(0,0,0,0.05)] transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.015] hover:shadow-[0_16px_34px_rgba(42,42,90,0.16)] sm:p-6">
                 <div className="mb-3 flex items-start gap-3 sm:mb-4">
                   <svg
                     width="24"
@@ -97,7 +97,7 @@ export default function ExpertGuidanceSection() {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-[0_4px_20px_rgba(0,0,0,0.05)] sm:p-6">
+              <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-[0_4px_20px_rgba(0,0,0,0.05)] transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.015] hover:shadow-[0_16px_34px_rgba(42,42,90,0.16)] sm:p-6">
                 <div className="mb-3 flex items-start gap-3 sm:mb-4">
                   <svg
                     width="24"
@@ -114,7 +114,7 @@ export default function ExpertGuidanceSection() {
                   </svg>
 
                   <h3 className="text-[16px] font-bold leading-tight text-[#1E3A8A] sm:text-lg">
-                    Sponsor income & assets
+                    Sponsor income &amp; assets
                   </h3>
                 </div>
 
@@ -125,7 +125,7 @@ export default function ExpertGuidanceSection() {
                 </p>
               </div>
 
-              <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-[0_4px_20px_rgba(0,0,0,0.05)] sm:p-6">
+              <div className="rounded-xl border border-gray-100 bg-white p-5 shadow-[0_4px_20px_rgba(0,0,0,0.05)] transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.015] hover:shadow-[0_16px_34px_rgba(42,42,90,0.16)] sm:p-6">
                 <div className="mb-3 flex items-start gap-3 sm:mb-4">
                   <svg
                     width="24"
@@ -233,7 +233,7 @@ export default function ExpertGuidanceSection() {
 
                     <div className="min-w-0">
                       <h3 className="text-[16px] font-bold leading-tight text-white sm:text-lg">
-                        Need-Based & Diversity Awards
+                        Need-Based &amp; Diversity Awards
                       </h3>
 
                       <p className="mt-1 text-[13px] leading-6 text-gray-300 sm:text-[15px] sm:leading-relaxed lg:text-base">
@@ -263,7 +263,7 @@ export default function ExpertGuidanceSection() {
 
                     <div className="min-w-0">
                       <h3 className="text-[16px] font-bold leading-tight text-white sm:text-lg">
-                        Research & Institutional Grants
+                        Research &amp; Institutional Grants
                       </h3>
 
                       <p className="mt-1 text-[13px] leading-6 text-gray-300 sm:text-[15px] sm:leading-relaxed lg:text-base">

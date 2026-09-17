@@ -41,7 +41,7 @@ const cardAccents = [
 export function ArtReviewCasesSection() {
   return (
     <section className="w-full">
-      <div className="mx-auto max-w-[80rem] px-6 pb-16 pt-6 md:pb-20 md:pt-8">
+      <div className="mx-auto max-w-[80rem] px-6 pb-12 pt-0 md:pb-16 md:pt-0">
         <div className="mx-auto max-w-3xl text-center">
           <div className="mb-3 flex items-center justify-center gap-2">
             <Image
@@ -68,7 +68,7 @@ export function ArtReviewCasesSection() {
           </p>
         </div>
 
-        <div className="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
           {artReviewCases.map((item, index) => {
             const Icon = item.icon;
 

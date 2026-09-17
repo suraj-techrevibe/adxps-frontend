@@ -69,7 +69,7 @@ export default function InsuranceOverview() {
           {insuranceOptions.map((option) => (
             <article
               key={option.title}
-              className="flex h-full flex-col rounded-[16px] bg-white px-5 pb-7 pt-5 shadow-[0_4px_7px_rgba(56,45,30,0.22)] sm:rounded-[18px] sm:px-7 sm:pb-8 sm:pt-6 md:px-8 lg:min-h-[490px] lg:px-[39px] lg:pb-[30px] lg:pt-[28px]"
+              className="group flex h-full flex-col rounded-[16px] bg-white px-5 pb-7 pt-5 shadow-[0_4px_7px_rgba(56,45,30,0.22)] transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.015] hover:shadow-[0_18px_38px_rgba(43,39,104,0.16)] sm:rounded-[18px] sm:px-7 sm:pb-8 sm:pt-6 md:px-8 lg:min-h-[490px] lg:px-[39px] lg:pb-[30px] lg:pt-[28px]"
             >
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between sm:gap-5">
                 <div className="flex h-[68px] w-[68px] shrink-0 items-center justify-center sm:h-[74px] sm:w-[74px]">
@@ -119,7 +119,7 @@ export default function InsuranceOverview() {
                 >
                   Enquiry now
 
-                  <ArrowRight className="h-[17px] w-[17px] stroke-[2] sm:h-[18px] sm:w-[18px]" />
+                  <ArrowRight className="h-[17px] w-[17px] stroke-[2] transition-transform duration-300 group-hover:translate-x-1 sm:h-[18px] sm:w-[18px]" />
                 </Link>
               </div>
             </article>

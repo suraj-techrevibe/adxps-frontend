@@ -14,7 +14,6 @@ export function SimpleStepsSection({
     <section className="w-full">
       <div className="mx-auto max-w-[80rem] px-6 pb-16 pt-8 md:pb-20 md:pt-10">
         <div className="grid grid-cols-1 gap-16 lg:grid-cols-[0.95fr_1fr]">
-          {/* Left column */}
           <div>
             <div className="mb-4 flex items-center gap-2">
               <Image
@@ -24,6 +23,7 @@ export function SimpleStepsSection({
                 height={20}
                 className="size-5 object-contain"
               />
+
               <span className="text-sm font-bold tracking-[0.18em] text-[#2c1f6b]">
                 SIMPLE STEPS
               </span>
@@ -41,9 +41,7 @@ export function SimpleStepsSection({
               off work.
             </p>
 
-            {/* Promo card */}
             <div className="relative mt-10 max-w-md">
-              {/* stacked shadow card behind */}
               <div className="absolute -bottom-3 -right-3 h-full w-full rounded-2xl bg-[#241a5e]/20" />
 
               <div className="relative rounded-2xl bg-[#faf1de] p-8 shadow-lg">
@@ -63,26 +61,35 @@ export function SimpleStepsSection({
             </div>
           </div>
 
-          {/* Right column — vertical timeline */}
-          <div className="relative grid grid-cols-[auto_1fr] gap-x-8">
-            {/* connecting line */}
-            <div className="absolute left-[35px] top-[35px] bottom-[35px] w-px bg-[#c9c6da]" />
+          <div className="relative">
+            <div className="absolute bottom-[35px] left-[35px] top-[35px] w-px -translate-x-1/2 bg-[#c9c6da]" />
 
-            {rplSteps.map((step) => (
-              <React.Fragment key={step.id}>
-                <div className="relative z-10 flex h-[70px] w-[70px] items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_30%,_#3d3391,_#221a5e_70%)] text-3xl font-bold text-white shadow-md">
-                  {step.number}
+            <div className="relative">
+              {rplSteps.map((step, index) => (
+                <div
+                  key={step.id}
+                  className={`relative grid grid-cols-[70px_minmax(0,1fr)] items-start gap-x-10 ${
+                    index === rplSteps.length - 1
+                      ? "pb-0"
+                      : "pb-16 md:pb-20"
+                  }`}
+                >
+                  <div className="relative z-10 flex h-[70px] w-[70px] shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_30%,_#3d3391,_#221a5e_70%)] text-3xl font-bold leading-none text-white shadow-md">
+                    {step.number}
+                  </div>
+
+                  <div className="min-w-0 self-start text-left">
+                    <h3 className="text-xl font-bold leading-[1.2] text-[#241a5e]">
+                      {step.title}
+                    </h3>
+
+                    <p className="mt-3 max-w-[520px] text-base leading-7 text-muted-foreground">
+                      {step.description}
+                    </p>
+                  </div>
                 </div>
-                <div className="flex flex-col justify-center py-10 text-center">
-                  <h3 className="text-xl font-bold text-[#241a5e]">
-                    {step.title}
-                  </h3>
-                  <p className="mx-auto mt-1 max-w-sm leading-relaxed text-muted-foreground">
-                    {step.description}
-                  </p>
-                </div>
-              </React.Fragment>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>

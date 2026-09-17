@@ -13,66 +13,168 @@ export function ImportantBanner() {
           fill="none"
           aria-hidden="true"
         >
+          <defs>
+            <linearGradient
+              id="mainRibbonStroke"
+              x1="0"
+              y1="0"
+              x2="1280"
+              y2="360"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0%" stopColor="#4e4690" stopOpacity="0.58" />
+              <stop offset="45%" stopColor="#7067b2" stopOpacity="0.52" />
+              <stop offset="100%" stopColor="#453d83" stopOpacity="0.6" />
+            </linearGradient>
+
+            <linearGradient
+              id="secondaryRibbonStroke"
+              x1="1280"
+              y1="40"
+              x2="0"
+              y2="320"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0%" stopColor="#5b53a4" stopOpacity="0.48" />
+              <stop offset="45%" stopColor="#8b82c5" stopOpacity="0.42" />
+              <stop offset="100%" stopColor="#4b438b" stopOpacity="0.48" />
+            </linearGradient>
+
+            <linearGradient
+              id="softRibbonFillOne"
+              x1="0"
+              y1="0"
+              x2="1280"
+              y2="360"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0%" stopColor="#746cc0" stopOpacity="0.06" />
+              <stop offset="50%" stopColor="#9a91d7" stopOpacity="0.14" />
+              <stop offset="100%" stopColor="#6158a6" stopOpacity="0.06" />
+            </linearGradient>
+
+            <linearGradient
+              id="softRibbonFillTwo"
+              x1="1280"
+              y1="0"
+              x2="0"
+              y2="360"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop offset="0%" stopColor="#7068ba" stopOpacity="0.05" />
+              <stop offset="50%" stopColor="#958cd3" stopOpacity="0.11" />
+              <stop offset="100%" stopColor="#5b529d" stopOpacity="0.05" />
+            </linearGradient>
+          </defs>
+
+          {/* Broad soft ribbons */}
+          <path
+            d="
+              M -90 74
+              C 120 34, 280 78, 460 150
+              C 630 218, 790 248, 1000 170
+              C 1130 122, 1220 82, 1370 55
+            "
+            stroke="url(#softRibbonFillOne)"
+            strokeWidth="34"
+            strokeLinecap="round"
+          />
+
+          <path
+            d="
+              M -80 332
+              C 150 240, 320 194, 500 206
+              C 680 218, 850 318, 1040 288
+              C 1160 270, 1245 208, 1370 178
+            "
+            stroke="url(#softRibbonFillTwo)"
+            strokeWidth="30"
+            strokeLinecap="round"
+          />
+
+          {/* Upper ribbon lines */}
           <g
-            stroke="#5c5784"
-            strokeWidth="0.9"
-            strokeOpacity="0.34"
+            stroke="url(#mainRibbonStroke)"
+            strokeWidth="1.15"
+            strokeLinecap="round"
           >
-            {Array.from({ length: 22 }).map((_, index) => {
-              const offset = index * 13;
-
-              return (
-                <path
-                  key={`lower-${index}`}
-                  d={`
-                    M -30 ${350 - offset}
-                    C 90 ${230 - offset * 0.34},
-                      180 ${195 - offset * 0.18},
-                      350 ${190 - offset * 0.05}
-                    C 560 ${184 + offset * 0.08},
-                      750 ${130 + offset * 0.1},
-                      950 ${98 + offset * 0.15}
-                    C 1100 ${74 + offset * 0.2},
-                      1190 ${78 + offset * 0.22},
-                      1320 ${88 + offset * 0.25}
-                  `}
-                />
-              );
-            })}
-
-            {Array.from({ length: 15 }).map((_, index) => {
-              const offset = index * 11;
+            {Array.from({ length: 16 }).map((_, index) => {
+              const startY = 26 + index * 8;
+              const midLift = index * 7; // more spread in middle
+              const rightEndY = 24 + index * 15;
 
               return (
                 <path
                   key={`upper-${index}`}
                   d={`
-                    M -20 ${105 + offset}
-                    C 160 ${125 + offset * 0.55},
-                      260 ${150 + offset * 0.55},
-                      430 ${147 + offset * 0.42}
-                    C 625 ${142 + offset * 0.34},
-                      755 ${94 + offset * 0.3},
-                      920 ${71 + offset * 0.24}
-                    C 1070 ${50 + offset * 0.2},
-                      1190 ${57 + offset * 0.16},
-                      1310 ${80 + offset * 0.12}
+                    M -60 ${startY}
+                    C 150 ${startY - 5},
+                      300 ${80 + index * 2},
+                      470 ${138 + midLift}
+                    C 630 ${194 + midLift},
+                      810 ${238 - index * 4},
+                      980 ${188 - index * 6}
+                    C 1100 ${140 - index * 2},
+                      1210 ${52 + index * 7},
+                      1340 ${rightEndY}
                   `}
                 />
               );
             })}
+          </g>
 
-            {Array.from({ length: 9 }).map((_, index) => (
+          {/* Lower ribbon lines */}
+          <g
+            stroke="url(#secondaryRibbonStroke)"
+            strokeWidth="1.05"
+            strokeLinecap="round"
+          >
+            {Array.from({ length: 13 }).map((_, index) => {
+              const startY = 346 - index * 10;
+              const midDrop = index * 6; // more spread in middle
+              const rightEndY = 172 + index * 12;
+
+              return (
+                <path
+                  key={`lower-${index}`}
+                  d={`
+                    M -55 ${startY}
+                    C 160 ${270 - index * 5},
+                      320 ${205 - index * 2},
+                      500 ${190 - midDrop}
+                    C 660 ${176 - midDrop},
+                      835 ${300 + index * 3},
+                      1020 ${286 - index * 5}
+                    C 1140 ${260 - index * 2},
+                      1235 ${220 - index * 1.5},
+                      1340 ${rightEndY}
+                  `}
+                />
+              );
+            })}
+          </g>
+
+          {/* Center crossover/detail lines - more spread in middle */}
+          <g
+            stroke="#a79fdd"
+            strokeWidth="0.9"
+            strokeOpacity="0.26"
+            strokeLinecap="round"
+          >
+            {Array.from({ length: 8 }).map((_, index) => (
               <path
-                key={`fan-${index}`}
+                key={`mid-${index}`}
                 d={`
-                  M ${20 + index * 10} 365
-                  C ${20 + index * 12} 275,
-                    ${20 + index * 18} 205,
-                    ${110 + index * 35} 165
-                  C ${310 + index * 39} 72,
-                    ${680 + index * 36} 52,
-                    1300 ${65 + index * 13}
+                  M -40 ${132 + index * 12}
+                  C 160 ${100 + index * 4},
+                    320 ${118 + index * 3},
+                    500 ${155 + index * 8}
+                  C 650 ${190 + index * 9},
+                    820 ${250 - index * 7},
+                    1010 ${210 - index * 8}
+                  C 1140 ${182 - index * 5},
+                    1235 ${150 - index * 3},
+                    1340 ${138 + index * 7}
                 `}
               />
             ))}

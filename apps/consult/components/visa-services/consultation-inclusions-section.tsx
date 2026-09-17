@@ -26,11 +26,10 @@ const inclusions = [
 
 export function ConsultationInclusionsSection() {
   return (
-    <section className="relative w-full bg-[#fff7e9] px-6 py-12 md:py-16">
+    <section className="relative w-full bg-[#fff7e9] px-6 pb-12 pt-2 md:pb-16 md:pt-3">
       <div className="mx-auto grid w-full max-w-[80rem] grid-cols-1 gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-        {/* LEFT CONTENT */}
         <RevealWrapper>
-          <div className="lg:pt-3">
+          <div>
             <div className="flex items-center gap-3">
               <FileCheckIcon className="h-5 w-5 text-[#312d6e]" />
 
@@ -52,11 +51,10 @@ export function ConsultationInclusionsSection() {
           </div>
         </RevealWrapper>
 
-        {/* RIGHT CARDS */}
         <div className="flex flex-col gap-5">
           {inclusions.map((item, index) => (
             <RevealWrapper key={item.number} delay={index * 0.12}>
-              <article className="grid min-h-[170px] grid-cols-[70px_1fr] gap-3 rounded-[20px] bg-gradient-to-b from-[#171156] via-[#3c347d] to-[#9187e6] px-7 py-8 text-white shadow-[0_10px_30px_rgba(33,27,99,0.08)] sm:grid-cols-[82px_1fr] sm:px-9">
+              <article className="grid min-h-[170px] grid-cols-[70px_1fr] gap-3 rounded-[20px] bg-gradient-to-b from-[#171156] via-[#3c347d] to-[#9187e6] px-7 py-8 text-white shadow-[0_10px_30px_rgba(33,27,99,0.08)] transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.015] hover:shadow-[0_18px_40px_rgba(33,27,99,0.22)] sm:grid-cols-[82px_1fr] sm:px-9">
                 <div className="pt-1">
                   <span className="text-4xl font-bold leading-none text-[#ff9418] sm:text-[42px]">
                     {item.number}

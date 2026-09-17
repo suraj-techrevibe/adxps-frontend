@@ -133,7 +133,7 @@ export function VisaPathwaySection() {
   return (
     <section
       id="visa-pathway"
-      className="relative w-full bg-[#fff7e9] px-6 py-12 md:py-16"
+      className="relative w-full bg-[#fff7e9] px-6 pb-12 pt-0 md:pb-16 md:pt-0"
     >
       <div className="mx-auto w-full max-w-[80rem]">
         <RevealWrapper>
@@ -153,10 +153,10 @@ export function VisaPathwaySection() {
                 className="h-full"
               >
                 <article
-                  className="group relative mx-auto flex h-full w-full max-w-[476px] flex-col overflow-hidden rounded-2xl border-2 bg-[#e9e9ea] shadow-[0_18px_40px_-15px_rgba(0,0,0,0.25)]"
+                  className="group relative mx-auto flex h-full w-full max-w-[476px] flex-col overflow-hidden rounded-2xl border-2 bg-[#e9e9ea] shadow-[0_18px_40px_-15px_rgba(0,0,0,0.25)] transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_24px_50px_-16px_rgba(0,0,0,0.32)]"
                   style={{ borderColor: visa.accent.border }}
                 >
-                  <div className="relative h-[230px] w-full">
+                  <div className="relative h-[230px] w-full overflow-hidden">
                     <Image
                       src={visa.imageSrc}
                       alt={visa.title}
@@ -164,7 +164,7 @@ export function VisaPathwaySection() {
                       priority={index < 3}
                       quality={100}
                       sizes="(max-width: 768px) 92vw, (max-width: 1280px) 46vw, 476px"
-                      className="object-cover"
+                      className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.04]"
                     />
 
                     <div
@@ -178,7 +178,7 @@ export function VisaPathwaySection() {
 
                     <div className="absolute left-6 top-6 z-10 inline-flex flex-col items-start gap-2">
                       <Icon
-                        className="size-9 self-center"
+                        className="size-9 self-center transition-transform duration-300 ease-out group-hover:scale-110"
                         style={{ color: visa.accent.text }}
                         strokeWidth={2}
                       />
@@ -207,7 +207,11 @@ export function VisaPathwaySection() {
                       className="mt-5 inline-flex items-center gap-1.5 font-bold text-[#ee8a26] hover:underline"
                     >
                       {visa.ctaLabel}
-                      <ArrowRight className="size-4" strokeWidth={2.5} />
+
+                      <ArrowRight
+                        className="size-4 transition-transform duration-300 group-hover:translate-x-1"
+                        strokeWidth={2.5}
+                      />
                     </Link>
                   </div>
                 </article>

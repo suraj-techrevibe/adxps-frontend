@@ -10,7 +10,7 @@ function ProcessArrow() {
       viewBox="0 0 92 20"
       fill="none"
       aria-hidden="true"
-      className="h-5 w-[88px] xl:w-[94px]"
+      className="h-5 w-[82px] xl:w-[88px]"
     >
       <path
         d="M2 10H85"
@@ -18,6 +18,7 @@ function ProcessArrow() {
         strokeWidth="2"
         strokeLinecap="round"
       />
+
       <path
         d="M78 3L85 10L78 17"
         stroke="#332b78"
@@ -31,7 +32,7 @@ function ProcessArrow() {
 
 export function OurProcessSection() {
   return (
-    <section className="w-full pb-12 pt-0 sm:pb-16 sm:pt-2 lg:pb-20 lg:pt-3">
+    <section className="w-full pb-4 pt-0 sm:pb-6 sm:pt-2 lg:pb-8 lg:pt-3">
       <div className="mx-auto w-full max-w-[80rem] px-4 sm:px-6 md:px-8 lg:px-6">
         <div className="mx-auto max-w-3xl text-center">
           <div className="mb-3 flex items-center justify-center gap-2">
@@ -58,14 +59,14 @@ export function OurProcessSection() {
             <React.Fragment key={step.id}>
               <div className="flex w-full min-w-0 flex-col items-center text-center lg:flex-1">
                 <div className="relative">
-                  <div className="flex h-[120px] w-[120px] items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,_#4d40a8,_#241a4f_75%)] sm:h-[135px] sm:w-[135px] md:h-[145px] md:w-[145px] lg:h-[150px] lg:w-[150px] xl:h-[160px] xl:w-[160px]">
+                  <div className="flex h-[69px] w-[69px] items-center justify-center rounded-full bg-[radial-gradient(circle_at_35%_30%,_#4d40a8,_#241a4f_75%)] sm:h-[74px] sm:w-[74px] md:h-[78px] md:w-[78px] lg:h-[83px] lg:w-[83px] xl:h-[87px] xl:w-[87px]">
                     <ClipboardList
-                      className="size-12 text-white sm:size-14 lg:size-[58px] xl:size-16"
+                      className="size-[25px] text-white sm:size-7 md:size-[31px] lg:size-[31px] xl:size-8"
                       strokeWidth={1.35}
                     />
                   </div>
 
-                  <span className="absolute -right-2 -top-2 flex h-9 w-9 items-center justify-center rounded-full bg-[#ef4937] text-[16px] font-bold text-white shadow-md sm:h-10 sm:w-10 sm:text-lg xl:h-11 xl:w-11 xl:text-xl">
+                  <span className="absolute -right-1.5 -top-1.5 flex h-[23px] w-[23px] items-center justify-center rounded-full bg-[#ef4937] text-[10px] font-bold text-white shadow-md sm:h-6 sm:w-6 sm:text-[10px] lg:h-[25px] lg:w-[25px] lg:text-[11px]">
                     {step.number}
                   </span>
                 </div>
@@ -80,7 +81,7 @@ export function OurProcessSection() {
               </div>
 
               {index < processSteps.length - 1 && (
-                <div className="hidden shrink-0 lg:flex lg:w-[95px] lg:justify-center lg:pt-[125px] xl:w-[110px] xl:pt-[136px]">
+                <div className="hidden shrink-0 lg:flex lg:w-[88px] lg:justify-center lg:pt-[32px] xl:w-[102px] xl:pt-[34px]">
                   <ProcessArrow />
                 </div>
               )}

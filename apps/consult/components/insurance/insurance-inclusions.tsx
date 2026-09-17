@@ -32,7 +32,11 @@ export default function InsuranceInclusions() {
               </p>
 
               <div className="mt-8 flex items-center justify-center gap-3 sm:gap-4">
-                <div className="relative h-[58px] w-[145px] sm:h-[64px] sm:w-[160px]">
+                <button
+                  type="button"
+                  aria-label="Select Bupa"
+                  className="group relative h-[58px] w-[145px] cursor-pointer border-0 bg-transparent p-0 transition-all duration-300 ease-out hover:-translate-y-1 hover:drop-shadow-[0_8px_12px_rgba(0,0,0,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9817] focus-visible:ring-offset-2 focus-visible:ring-offset-[#2a2662] sm:h-[64px] sm:w-[160px]"
+                >
                   <svg
                     viewBox="0 0 180 72"
                     preserveAspectRatio="none"
@@ -47,16 +51,20 @@ export default function InsuranceInclusions() {
                          H1
                          C1 32 32 1 72 1
                          Z"
-                      fill="#ff9817"
+                      className="fill-[#ff9817] transition-colors duration-300 group-hover:fill-[#e77f00]"
                     />
                   </svg>
 
-                  <span className="absolute inset-0 flex items-center justify-center text-[20px] font-medium text-white sm:text-[23px]">
+                  <span className="absolute inset-0 flex items-center justify-center text-[20px] font-medium text-white transition-transform duration-300 group-hover:scale-[1.04] sm:text-[23px]">
                     Bupa
                   </span>
-                </div>
+                </button>
 
-                <div className="relative h-[58px] w-[145px] sm:h-[64px] sm:w-[160px]">
+                <button
+                  type="button"
+                  aria-label="Select NIB"
+                  className="group relative h-[58px] w-[145px] cursor-pointer border-0 bg-transparent p-0 transition-all duration-300 ease-out hover:-translate-y-1 hover:drop-shadow-[0_8px_12px_rgba(0,0,0,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9817] focus-visible:ring-offset-2 focus-visible:ring-offset-[#2a2662] sm:h-[64px] sm:w-[160px]"
+                >
                   <svg
                     viewBox="0 0 180 72"
                     preserveAspectRatio="none"
@@ -70,16 +78,15 @@ export default function InsuranceInclusions() {
                          H76
                          C34 71 1 41 1 1
                          Z"
-                      fill="#ffffff"
-                      stroke="#ff9817"
+                      className="fill-white stroke-[#ff9817] transition-colors duration-300 group-hover:fill-[#ff9817] group-hover:stroke-[#ff9817]"
                       strokeWidth="1.5"
                     />
                   </svg>
 
-                  <span className="absolute inset-0 flex items-center justify-center text-[20px] font-medium text-[#2a2662] sm:text-[23px]">
+                  <span className="absolute inset-0 flex items-center justify-center text-[20px] font-medium text-[#2a2662] transition-all duration-300 group-hover:scale-[1.04] group-hover:text-white sm:text-[23px]">
                     NIB
                   </span>
-                </div>
+                </button>
               </div>
             </div>
 
@@ -179,7 +186,11 @@ export default function InsuranceInclusions() {
                 </p>
 
                 <div className="ml-[19.5%] mt-[37px] flex items-center gap-[19px]">
-                  <div className="relative h-[70px] w-[180px]">
+                  <button
+                    type="button"
+                    aria-label="Select Bupa"
+                    className="group relative h-[70px] w-[180px] cursor-pointer border-0 bg-transparent p-0 transition-all duration-300 ease-out hover:-translate-y-[5px] hover:drop-shadow-[0_10px_14px_rgba(0,0,0,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9817] focus-visible:ring-offset-2 focus-visible:ring-offset-[#2a2662]"
+                  >
                     <svg
                       viewBox="0 0 180 72"
                       preserveAspectRatio="none"
@@ -194,16 +205,20 @@ export default function InsuranceInclusions() {
                            H1
                            C1 32 32 1 72 1
                            Z"
-                        fill="#ff9817"
+                        className="fill-[#ff9817] transition-colors duration-300 group-hover:fill-[#e77f00]"
                       />
                     </svg>
 
-                    <span className="absolute inset-0 flex items-center justify-center text-[25px] font-medium text-white">
+                    <span className="absolute inset-0 flex items-center justify-center text-[25px] font-medium text-white transition-transform duration-300 group-hover:scale-[1.04]">
                       Bupa
                     </span>
-                  </div>
+                  </button>
 
-                  <div className="relative h-[70px] w-[180px]">
+                  <button
+                    type="button"
+                    aria-label="Select NIB"
+                    className="group relative h-[70px] w-[180px] cursor-pointer border-0 bg-transparent p-0 transition-all duration-300 ease-out hover:-translate-y-[5px] hover:drop-shadow-[0_10px_14px_rgba(0,0,0,0.2)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9817] focus-visible:ring-offset-2 focus-visible:ring-offset-[#2a2662]"
+                  >
                     <svg
                       viewBox="0 0 180 72"
                       preserveAspectRatio="none"
@@ -217,16 +232,15 @@ export default function InsuranceInclusions() {
                            H76
                            C34 71 1 41 1 1
                            Z"
-                        fill="#ffffff"
-                        stroke="#ff9817"
+                        className="fill-white stroke-[#ff9817] transition-colors duration-300 group-hover:fill-[#ff9817] group-hover:stroke-[#ff9817]"
                         strokeWidth="1.5"
                       />
                     </svg>
 
-                    <span className="absolute inset-0 flex items-center justify-center text-[25px] font-medium text-[#2a2662]">
+                    <span className="absolute inset-0 flex items-center justify-center text-[25px] font-medium text-[#2a2662] transition-all duration-300 group-hover:scale-[1.04] group-hover:text-white">
                       NIB
                     </span>
-                  </div>
+                  </button>
                 </div>
               </div>
             </div>

@@ -153,7 +153,7 @@ export default function FinancialJourneySection() {
   ];
 
   return (
-    <section className="w-full pb-12 pt-4 font-sans sm:pb-16 sm:pt-6 lg:pb-20 lg:pt-8">
+    <section className="w-full pb-5 pt-0 font-sans sm:pb-6 sm:pt-0 lg:pb-8 lg:pt-0">
       <div className="mx-auto w-full max-w-[80rem] px-4 sm:px-6 md:px-8 lg:px-6">
         <div className="mb-10 flex flex-col items-center text-center sm:mb-12 lg:mb-16">
           <div

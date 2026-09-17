@@ -83,8 +83,20 @@ export default function ContactFormSection() {
         <div className="relative z-10 mx-auto w-full max-w-[90rem] px-4 pb-8 pt-10 sm:px-6 sm:pb-10 sm:pt-12 md:px-8 lg:px-6 lg:pb-10 lg:pt-12">
           <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14 xl:gap-16">
             <div className="relative mx-auto h-[480px] w-full max-w-[650px] sm:h-[530px] lg:mx-0 lg:h-[570px] lg:max-w-none">
-              <div className="absolute left-6 top-0 z-10 h-[96px] w-[96px] rotate-45 rounded-[22px] bg-gradient-to-br from-[#2A2A5A] via-[#73505b] to-[#F29120] shadow-[0_14px_28px_rgba(42,42,90,0.18)] sm:h-[110px] sm:w-[110px] lg:-top-[82px] lg:left-[80px] lg:h-[118px] lg:w-[118px] lg:rounded-[26px]" />
+              {/* Top-left finance image */}
+              <div className="absolute left-6 top-0 z-20 h-[96px] w-[96px] rotate-45 overflow-hidden rounded-[22px] border-[4px] border-white bg-white shadow-[0_14px_30px_rgba(42,42,90,0.2)] sm:h-[110px] sm:w-[110px] lg:-top-[82px] lg:left-[80px] lg:h-[118px] lg:w-[118px] lg:rounded-[26px]">
+                <div className="absolute -inset-[30%] -rotate-45">
+                  <Image
+                    src="/images/finance-budget-planning.png"
+                    alt="Budget and financial planning"
+                    fill
+                    sizes="140px"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
 
+              {/* Top-right workspace image */}
               <div className="absolute right-3 top-0 z-30 sm:right-8 lg:-top-[78px] lg:right-[4px]">
                 <div className="relative flex h-[145px] w-[145px] items-center justify-center rounded-full bg-[#12aaa6] sm:h-[170px] sm:w-[170px] lg:h-[188px] lg:w-[188px]">
                   <div className="relative h-[134px] w-[134px] rotate-[10deg] overflow-hidden rounded-[18px] border-[5px] border-white bg-white shadow-[0_12px_25px_rgba(42,42,90,0.18)] sm:h-[158px] sm:w-[158px] lg:h-[176px] lg:w-[176px]">
@@ -99,8 +111,9 @@ export default function ContactFormSection() {
                 </div>
               </div>
 
+              {/* Main consultation image */}
               <div className="absolute left-0 top-[145px] w-[88%] sm:top-[160px] sm:w-[82%] lg:left-[64px] lg:top-[125px] lg:w-[480px]">
-                <div className="relative aspect-[1.41/1] w-full overflow-hidden rounded-[26px]">
+                <div className="relative aspect-[1.41/1] w-full overflow-hidden rounded-[26px] shadow-[0_16px_34px_rgba(42,42,90,0.16)]">
                   <Image
                     src="/images/finance-consultation-meeting.png"
                     alt="Financial consultation meeting"
@@ -112,7 +125,18 @@ export default function ContactFormSection() {
                 </div>
               </div>
 
-              <div className="absolute bottom-3 left-[90px] z-20 h-[98px] w-[98px] rotate-45 rounded-[22px] bg-gradient-to-br from-[#F29120] via-[#9a6257] to-[#2A2A5A] shadow-[0_14px_30px_rgba(42,42,90,0.18)] sm:left-[115px] sm:h-[115px] sm:w-[115px] lg:bottom-[2px] lg:left-[170px] lg:h-[125px] lg:w-[125px] lg:rounded-[26px]" />
+              {/* Bottom finance documents image */}
+              <div className="absolute bottom-3 left-[90px] z-20 h-[98px] w-[98px] rotate-45 overflow-hidden rounded-[22px] border-[4px] border-white bg-white shadow-[0_14px_30px_rgba(42,42,90,0.2)] sm:left-[115px] sm:h-[115px] sm:w-[115px] lg:bottom-[2px] lg:left-[170px] lg:h-[125px] lg:w-[125px] lg:rounded-[26px]">
+                <div className="absolute -inset-[30%] -rotate-45">
+                  <Image
+                    src="/images/finance-documents-review.png"
+                    alt="Financial documents review"
+                    fill
+                    sizes="145px"
+                    className="object-cover"
+                  />
+                </div>
+              </div>
             </div>
 
             <div className="mx-auto w-full max-w-[620px] lg:mx-0">
@@ -138,7 +162,7 @@ export default function ContactFormSection() {
                     <input
                       type="text"
                       placeholder="Enter your name"
-                      className="h-[58px] w-full rounded-[10px] border border-[#2A2A5A] bg-transparent px-4 text-[15px] text-[#2A2A5A] outline-none placeholder:text-[#68687b] focus:border-[#F29120] focus:ring-1 focus:ring-[#F29120] sm:text-[16px]"
+                      className="h-[58px] w-full rounded-[10px] border border-[#2A2A5A] bg-transparent px-4 text-[15px] text-[#2A2A5A] outline-none placeholder:text-[#68687b] transition-colors focus:border-[#F29120] focus:ring-1 focus:ring-[#F29120] sm:text-[16px]"
                     />
                   </div>
 
@@ -150,7 +174,7 @@ export default function ContactFormSection() {
                     <input
                       type="text"
                       placeholder="Enter your number"
-                      className="h-[58px] w-full rounded-[10px] border border-[#2A2A5A] bg-transparent px-4 text-[15px] text-[#2A2A5A] outline-none placeholder:text-[#68687b] focus:border-[#F29120] focus:ring-1 focus:ring-[#F29120] sm:text-[16px]"
+                      className="h-[58px] w-full rounded-[10px] border border-[#2A2A5A] bg-transparent px-4 text-[15px] text-[#2A2A5A] outline-none placeholder:text-[#68687b] transition-colors focus:border-[#F29120] focus:ring-1 focus:ring-[#F29120] sm:text-[16px]"
                     />
                   </div>
 
@@ -162,7 +186,7 @@ export default function ContactFormSection() {
                     <input
                       type="email"
                       placeholder="Enter email address"
-                      className="h-[58px] w-full rounded-[10px] border border-[#2A2A5A] bg-transparent px-4 text-[15px] text-[#2A2A5A] outline-none placeholder:text-[#68687b] focus:border-[#F29120] focus:ring-1 focus:ring-[#F29120] sm:text-[16px]"
+                      className="h-[58px] w-full rounded-[10px] border border-[#2A2A5A] bg-transparent px-4 text-[15px] text-[#2A2A5A] outline-none placeholder:text-[#68687b] transition-colors focus:border-[#F29120] focus:ring-1 focus:ring-[#F29120] sm:text-[16px]"
                     />
                   </div>
 
@@ -174,7 +198,7 @@ export default function ContactFormSection() {
                     <input
                       type="text"
                       placeholder="Enter your address"
-                      className="h-[58px] w-full rounded-[10px] border border-[#2A2A5A] bg-transparent px-4 text-[15px] text-[#2A2A5A] outline-none placeholder:text-[#68687b] focus:border-[#F29120] focus:ring-1 focus:ring-[#F29120] sm:text-[16px]"
+                      className="h-[58px] w-full rounded-[10px] border border-[#2A2A5A] bg-transparent px-4 text-[15px] text-[#2A2A5A] outline-none placeholder:text-[#68687b] transition-colors focus:border-[#F29120] focus:ring-1 focus:ring-[#F29120] sm:text-[16px]"
                     />
                   </div>
 
@@ -186,7 +210,7 @@ export default function ContactFormSection() {
                     <textarea
                       rows={5}
                       placeholder="A brief intro about yourself.."
-                      className="h-[150px] w-full resize-none rounded-[10px] border border-[#2A2A5A] bg-transparent px-4 py-5 text-[15px] leading-6 text-[#2A2A5A] outline-none placeholder:text-[#68687b] focus:border-[#F29120] focus:ring-1 focus:ring-[#F29120] sm:text-[16px]"
+                      className="h-[150px] w-full resize-none rounded-[10px] border border-[#2A2A5A] bg-transparent px-4 py-5 text-[15px] leading-6 text-[#2A2A5A] outline-none placeholder:text-[#68687b] transition-colors focus:border-[#F29120] focus:ring-1 focus:ring-[#F29120] sm:text-[16px]"
                     />
                   </div>
                 </div>
@@ -194,7 +218,7 @@ export default function ContactFormSection() {
                 <div className="mt-8 flex justify-center">
                   <button
                     type="button"
-                    className="inline-flex min-h-[56px] w-full max-w-[280px] items-center justify-center rounded-[8px] bg-[#F29120] px-8 text-[16px] font-semibold text-white shadow-sm transition-colors hover:bg-[#dd7e16]"
+                    className="inline-flex min-h-[56px] w-full max-w-[280px] items-center justify-center rounded-[8px] bg-[#F29120] px-8 text-[16px] font-semibold text-white shadow-sm transition-colors duration-300 hover:bg-[#dd7e16]"
                   >
                     SEND MESSAGE
                   </button>

@@ -11,15 +11,17 @@ function BenefitCard({
   const Icon = benefit.icon;
 
   return (
-    <div className="rounded-3xl bg-white p-7 shadow-[0_10px_30px_-8px_rgba(36,26,94,0.18)]">
+    <div className="rounded-3xl bg-white p-7 shadow-[0_10px_30px_-8px_rgba(36,26,94,0.18)] transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.015] hover:shadow-[0_18px_42px_-10px_rgba(36,26,94,0.28)]">
       <div
         className={`mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br ${benefit.iconGradient} shadow-sm`}
       >
         <Icon className="size-7 text-white" strokeWidth={2} />
       </div>
+
       <h3 className="text-xl font-extrabold leading-snug text-[#241a5e]">
         {benefit.title}
       </h3>
+
       <p className="mt-3 leading-relaxed text-muted-foreground">
         {benefit.description}
       </p>
@@ -29,7 +31,12 @@ function BenefitCard({
 
 export function HowRplWorksSection() {
   const [savingTime, careerProspects, immigration, licensing] =
-    rplWorksBenefits as [RplWorksBenefit, RplWorksBenefit, RplWorksBenefit, RplWorksBenefit];
+    rplWorksBenefits as [
+      RplWorksBenefit,
+      RplWorksBenefit,
+      RplWorksBenefit,
+      RplWorksBenefit,
+    ];
 
   return (
     <section className="w-full">
@@ -54,6 +61,7 @@ export function HowRplWorksSection() {
                 height={20}
                 className="size-5 object-contain"
               />
+
               <span className="text-sm font-bold tracking-[0.18em] text-[#2c1f6b]">
                 HOW RPL WORKS
               </span>

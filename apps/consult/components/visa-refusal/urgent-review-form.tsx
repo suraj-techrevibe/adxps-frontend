@@ -2,7 +2,7 @@ import React from "react";
 
 export default function UrgentReviewForm() {
   return (
-    <section className="flex w-full flex-col items-center pb-16 pt-4 font-sans sm:pt-6 lg:pt-8">
+    <section className="flex w-full flex-col items-center pb-12 pt-0 font-sans sm:pb-14 sm:pt-0 lg:pb-16 lg:pt-0">
       <div className="mb-10 max-w-4xl px-4 text-center sm:mb-12">
         <div className="mb-4 flex items-center justify-center gap-2 text-sm font-semibold uppercase tracking-widest text-[#8A8A8A]">
           <svg

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 import { visaProcessSteps } from "@/constants/rpl";
@@ -8,31 +8,154 @@ import { visaProcessSteps } from "@/constants/rpl";
 export function VisaProcessStepsSection() {
   const patternId = "visa-steps-pattern";
   const stepsPerPage = 4;
-  const totalPages = Math.ceil(visaProcessSteps.length / stepsPerPage);
+
+  const totalPages = Math.ceil(
+    visaProcessSteps.length / stepsPerPage,
+  );
+
   const [activePage, setActivePage] = useState(0);
+  const [dragOffset, setDragOffset] = useState(0);
+  const [isDragging, setIsDragging] = useState(false);
+
+  const sliderRef = useRef<HTMLDivElement>(null);
+  const pointerStartXRef = useRef<number | null>(null);
+  const pointerCurrentXRef = useRef<number | null>(null);
+
+  const pages = Array.from(
+    { length: totalPages },
+    (_, pageIndex) =>
+      visaProcessSteps.slice(
+        pageIndex * stepsPerPage,
+        pageIndex * stepsPerPage + stepsPerPage,
+      ),
+  );
 
   const handlePrevious = () => {
     setActivePage((current) =>
-      current === 0 ? totalPages - 1 : current - 1
+      current === 0 ? totalPages - 1 : current - 1,
     );
   };
 
   const handleNext = () => {
     setActivePage((current) =>
-      current === totalPages - 1 ? 0 : current + 1
+      current === totalPages - 1 ? 0 : current + 1,
     );
   };
 
-  const pages = Array.from({ length: totalPages }, (_, pageIndex) =>
-    visaProcessSteps.slice(
-      pageIndex * stepsPerPage,
-      pageIndex * stepsPerPage + stepsPerPage
-    )
-  );
+  const resetDrag = () => {
+    pointerStartXRef.current = null;
+    pointerCurrentXRef.current = null;
+
+    setDragOffset(0);
+    setIsDragging(false);
+  };
+
+  const handlePointerDown = (
+    event: React.PointerEvent<HTMLDivElement>,
+  ) => {
+    if (event.pointerType === "mouse" && event.button !== 0) {
+      return;
+    }
+
+    pointerStartXRef.current = event.clientX;
+    pointerCurrentXRef.current = event.clientX;
+
+    setDragOffset(0);
+    setIsDragging(true);
+
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+
+  const handlePointerMove = (
+    event: React.PointerEvent<HTMLDivElement>,
+  ) => {
+    if (pointerStartXRef.current === null) {
+      return;
+    }
+
+    pointerCurrentXRef.current = event.clientX;
+
+    const distance =
+      event.clientX - pointerStartXRef.current;
+
+    const sliderWidth =
+      sliderRef.current?.clientWidth ?? 600;
+
+    const maximumDrag = Math.max(
+      sliderWidth * 0.45,
+      120,
+    );
+
+    const limitedDistance = Math.max(
+      -maximumDrag,
+      Math.min(maximumDrag, distance),
+    );
+
+    setDragOffset(limitedDistance);
+  };
+
+  const handlePointerUp = (
+    event: React.PointerEvent<HTMLDivElement>,
+  ) => {
+    if (
+      pointerStartXRef.current === null ||
+      pointerCurrentXRef.current === null
+    ) {
+      resetDrag();
+      return;
+    }
+
+    const distance =
+      pointerCurrentXRef.current -
+      pointerStartXRef.current;
+
+    const sliderWidth =
+      sliderRef.current?.clientWidth ?? 600;
+
+    const threshold = Math.min(
+      Math.max(sliderWidth * 0.12, 50),
+      90,
+    );
+
+    if (Math.abs(distance) >= threshold) {
+      if (distance < 0) {
+        handleNext();
+      } else {
+        handlePrevious();
+      }
+    }
+
+    if (
+      event.currentTarget.hasPointerCapture(event.pointerId)
+    ) {
+      event.currentTarget.releasePointerCapture(
+        event.pointerId,
+      );
+    }
+
+    resetDrag();
+  };
+
+  const handlePointerCancel = (
+    event: React.PointerEvent<HTMLDivElement>,
+  ) => {
+    if (
+      event.currentTarget.hasPointerCapture(event.pointerId)
+    ) {
+      event.currentTarget.releasePointerCapture(
+        event.pointerId,
+      );
+    }
+
+    resetDrag();
+  };
 
   return (
     <section className="relative w-full overflow-hidden bg-[#2b2570] py-14 sm:py-16 md:py-20">
-      <svg className="absolute inset-0 h-full w-full" aria-hidden="true">
+      <svg
+        className="absolute inset-0 h-full w-full"
+        aria-hidden="true"
+      >
         <defs>
           <pattern
             id={patternId}
@@ -100,14 +223,37 @@ export function VisaProcessStepsSection() {
             x2="1"
             y2="0"
           >
-            <stop offset="0%" stopColor="#2b2570" stopOpacity="0" />
-            <stop offset="70%" stopColor="#221c58" stopOpacity="0.5" />
-            <stop offset="100%" stopColor="#1a1546" stopOpacity="0.75" />
+            <stop
+              offset="0%"
+              stopColor="#2b2570"
+              stopOpacity="0"
+            />
+
+            <stop
+              offset="70%"
+              stopColor="#221c58"
+              stopOpacity="0.5"
+            />
+
+            <stop
+              offset="100%"
+              stopColor="#1a1546"
+              stopOpacity="0.75"
+            />
           </linearGradient>
         </defs>
 
-        <rect width="100%" height="100%" fill={`url(#${patternId})`} />
-        <rect width="100%" height="100%" fill="url(#visa-steps-fade)" />
+        <rect
+          width="100%"
+          height="100%"
+          fill={`url(#${patternId})`}
+        />
+
+        <rect
+          width="100%"
+          height="100%"
+          fill="url(#visa-steps-fade)"
+        />
       </svg>
 
       <div className="relative mx-auto w-full max-w-[80rem] px-6">
@@ -142,17 +288,38 @@ export function VisaProcessStepsSection() {
 
           <div className="pointer-events-none absolute left-12 right-12 top-[27px] h-[3px] bg-white sm:left-16 sm:right-16" />
 
-          <div className="overflow-hidden px-12 sm:px-16">
+          <div
+            ref={sliderRef}
+            className={`overflow-hidden px-12 sm:px-16 ${
+              isDragging
+                ? "cursor-grabbing"
+                : "cursor-grab"
+            }`}
+            style={{
+              touchAction: "pan-y",
+              userSelect: "none",
+            }}
+            onPointerDown={handlePointerDown}
+            onPointerMove={handlePointerMove}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerCancel}
+          >
             <div
-              className="flex transition-transform duration-700 ease-in-out"
+              className={`flex ${
+                isDragging
+                  ? "transition-none"
+                  : "transition-transform duration-700 ease-in-out"
+              }`}
               style={{
-                transform: `translateX(-${activePage * 100}%)`,
+                transform: `translate3d(calc(-${
+                  activePage * 100
+                }% + ${dragOffset}px), 0, 0)`,
               }}
             >
               {pages.map((page, pageIndex) => (
                 <div
                   key={pageIndex}
-                  className="grid min-w-full grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7"
+                  className="grid min-w-full shrink-0 grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-7"
                 >
                   {page.map((step) => (
                     <div

@@ -8,10 +8,7 @@ const whyChooseUsItems = [
   {
     id: "proven-success",
     title: "Proven Success",
-    points: [
-      "Beyond Border Immigration",
-      "Worldwide Visa Assistance",
-    ],
+    points: ["Beyond Border Immigration", "Worldwide Visa Assistance"],
     imageUrl: "/images/proven-success.jpg",
     backgroundColor: "#F7941E",
     type: "side",
@@ -22,10 +19,7 @@ const whyChooseUsItems = [
   {
     id: "expert-guidance",
     title: "Proven Success",
-    points: [
-      "Beyond Border Immigration",
-      "Worldwide Visa Assistance",
-    ],
+    points: ["Beyond Border Immigration", "Worldwide Visa Assistance"],
     imageUrl: "/images/expert-guidance.jpg",
     backgroundColor: "#5E17EB",
     type: "middle",
@@ -36,10 +30,7 @@ const whyChooseUsItems = [
   {
     id: "trusted-support",
     title: "Proven Success",
-    points: [
-      "Beyond Border Immigration",
-      "Worldwide Visa Assistance",
-    ],
+    points: ["Beyond Border Immigration", "Worldwide Visa Assistance"],
     imageUrl: "/images/trusted-support.jpg",
     backgroundColor: "#2A2662",
     type: "side",
@@ -228,6 +219,60 @@ function MobileCard({ item }: { item: WhyChooseItem }) {
   );
 }
 
+function DesktopConnector() {
+  return (
+    <svg
+      viewBox="-70 0 1280 900"
+      fill="none"
+      aria-hidden="true"
+      className="pointer-events-none absolute left-[-70px] top-0 z-0 h-[900px] w-[1280px]"
+    >
+      <defs>
+        <linearGradient
+          id="whyChooseUsConnector"
+          gradientUnits="userSpaceOnUse"
+          x1="-20"
+          y1="0"
+          x2="1160"
+          y2="0"
+        >
+          <stop offset="0" stopColor="#F7941E" />
+          <stop offset="0.35" stopColor="#E8527C" />
+          <stop offset="0.7" stopColor="#5E17EB" />
+          <stop offset="1" stopColor="#2A2662" />
+        </linearGradient>
+
+        <marker
+          id="whyChooseUsArrow"
+          viewBox="0 0 10 10"
+          refX="7"
+          refY="5"
+          markerWidth="7"
+          markerHeight="7"
+          orient="auto"
+        >
+          <path d="M0 0 L10 5 L0 10 L2.6 5 Z" fill="#2A2662" />
+        </marker>
+      </defs>
+
+      <circle cx="-13.5" cy="365" r="5" fill="#F7941E" />
+
+      <path
+        d="M -13.5 365
+           A 190 190 0 0 0 326.1 530.7
+           L 403.9 406.3
+           A 190 190 0 0 1 726.1 406.3
+           L 803.9 530.7
+           A 190 190 0 0 0 1153.2 403.6"
+        stroke="url(#whyChooseUsConnector)"
+        strokeWidth="3"
+        strokeLinecap="round"
+        markerEnd="url(#whyChooseUsArrow)"
+      />
+    </svg>
+  );
+}
+
 export function WhyChooseUsSection() {
   return (
     <section
@@ -235,8 +280,10 @@ export function WhyChooseUsSection() {
       className="relative w-full overflow-hidden bg-[linear-gradient(180deg,#FFF4E1_0%,#FFEBC9_100%)]"
     >
       <div className="relative mx-auto hidden h-[900px] w-[1130px] xl:block">
+        <DesktopConnector />
+
         <RevealWrapper className="absolute left-[355px] top-[52px] z-30 w-[420px]">
-          <div className="rounded-[16px] border border-[#2A2662] px-7 py-5 text-center">
+          <div className="rounded-[16px] border border-[#2A2662] bg-[#FFF4E1] px-7 py-5 text-center">
             <p className="mb-2 text-[14px] font-medium uppercase tracking-[0.18em] text-[#2A2662]">
               Why Choose Us
             </p>
@@ -251,16 +298,6 @@ export function WhyChooseUsSection() {
             </p>
           </div>
         </RevealWrapper>
-
-        <div className="pointer-events-none absolute left-[-107px] top-[295px] z-0 h-[390px] w-[1270px]">
-          <Image
-            src="/images/why-choose-arrow.svg"
-            alt=""
-            fill
-            sizes="1270px"
-            className="object-fill"
-          />
-        </div>
 
         <RevealWrapper
           delay={0}

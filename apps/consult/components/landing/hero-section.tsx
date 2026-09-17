@@ -13,7 +13,7 @@ const poppins = Poppins({
 const heroImages = {
   student: "/images/landing-hero-student.jpg",
   education: "/images/landing-hero-education.jpg",
-  visa: "/images/landing-hero-visa.jpg",
+  visa: "/images/landing-hero-student-reading.png",
   consultation: "/images/landing-hero-consultation.jpg",
   graduate: "/images/landing-hero-graduate.jpg",
   career: "/images/landing-hero-career.jpg",
@@ -75,7 +75,7 @@ export function HeroSection() {
               <Link
                 prefetch={false}
                 href="/book-appointment"
-                className="relative block h-[68px] min-w-0 flex-1 xl:max-w-[334px]"
+                className="group relative block h-[68px] min-w-0 flex-1 xl:max-w-[334px]"
               >
                 <svg
                   viewBox="0 0 334 68"
@@ -97,10 +97,11 @@ export function HeroSection() {
                     fill="transparent"
                     stroke="#2b2768"
                     strokeWidth="1.2"
+                    className="transition-colors duration-300 group-hover:fill-[#2b2768]"
                   />
                 </svg>
 
-                <span className="absolute inset-0 flex items-center justify-center pr-[8px] text-[16px] font-normal text-[#2b2768] md:text-[17px] xl:text-[18px]">
+                <span className="absolute inset-0 flex items-center justify-center pr-[8px] text-[16px] font-normal text-[#2b2768] transition-colors duration-300 group-hover:text-white md:text-[17px] xl:text-[18px]">
                   Book Appointment
                 </span>
               </Link>
@@ -108,7 +109,7 @@ export function HeroSection() {
               <Link
                 prefetch={false}
                 href="/contact"
-                className="relative block h-[68px] min-w-0 flex-1 xl:max-w-[334px]"
+                className="group relative block h-[68px] min-w-0 flex-1 xl:max-w-[334px]"
               >
                 <svg
                   viewBox="0 0 334 68"
@@ -127,6 +128,7 @@ export function HeroSection() {
                       Z
                     "
                     fill="#ff9418"
+                    className="transition-colors duration-300 group-hover:fill-[#e57f0c]"
                   />
                 </svg>
 
@@ -140,7 +142,7 @@ export function HeroSection() {
               <Link
                 prefetch={false}
                 href="/book-appointment"
-                className="flex h-[56px] w-full items-center justify-center rounded-full border border-[#2b2768] px-4 text-center text-[16px] font-medium text-[#2b2768]"
+                className="flex h-[56px] w-full items-center justify-center rounded-full border border-[#2b2768] px-4 text-center text-[16px] font-medium text-[#2b2768] transition-colors duration-300 hover:bg-[#2b2768] hover:text-white"
               >
                 Book Appointment
               </Link>
@@ -148,7 +150,7 @@ export function HeroSection() {
               <Link
                 prefetch={false}
                 href="/contact"
-                className="flex h-[56px] w-full items-center justify-center rounded-full bg-[#ff9418] px-4 text-center text-[16px] font-medium text-[#2b2768]"
+                className="flex h-[56px] w-full items-center justify-center rounded-full bg-[#ff9418] px-4 text-center text-[16px] font-medium text-[#2b2768] transition-colors duration-300 hover:bg-[#e57f0c]"
               >
                 Contact Us
               </Link>
@@ -210,6 +212,7 @@ export function HeroSection() {
 
                 <div className="min-w-0">
                   <p className="text-xs underline">Consultation Fee</p>
+
                   <p className="mt-1 text-xs text-white/80">
                     Fully adjusted on your service fee.
                   </p>
@@ -278,7 +281,7 @@ export function HeroSection() {
                   />
                 </svg>
 
-                <div className="absolute left-[13%] top-[4px] z-10 flex h-[82px] w-[21%] max-w-[190px] -translate-x-1/2 flex-col items-center justify-center rounded-[9px] border border-[#ff9418]/65 bg-[#fff2d8]/55 px-2 py-3 text-center 2xl:px-4">
+                <div className="absolute left-[13%] top-[4px] z-10 flex h-[82px] w-[21%] max-w-[190px] -translate-x-1/2 flex-col items-center justify-center rounded-[9px] border border-[#ff9418]/65 bg-[#fff2d8]/55 px-2 py-3 text-center transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_12px_26px_rgba(80,52,8,0.16)] 2xl:px-4">
                   <p className="text-[11px] font-medium leading-[15px] text-[#ff9418] 2xl:text-[12px] 2xl:leading-[16px]">
                     Student Visa
                   </p>
@@ -294,7 +297,7 @@ export function HeroSection() {
                   500
                 </div>
 
-                <div className="absolute left-[39%] top-[164px] z-20 flex h-[86px] w-[19%] max-w-[160px] -translate-x-1/2 flex-col items-center justify-center rounded-[9px] border border-[#ff9418]/65 bg-[#ffedd1] px-2 py-3 text-center 2xl:px-3">
+                <div className="absolute left-[39%] top-[164px] z-20 flex h-[86px] w-[19%] max-w-[160px] -translate-x-1/2 flex-col items-center justify-center rounded-[9px] border border-[#ff9418]/65 bg-[#ffedd1] px-2 py-3 text-center transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_12px_26px_rgba(80,52,8,0.16)] 2xl:px-3">
                   <p className="text-[10px] font-medium leading-[14px] text-[#ff9418] 2xl:text-[12px] 2xl:leading-[16px]">
                     Temporary Graduate Visa
                   </p>
@@ -310,7 +313,7 @@ export function HeroSection() {
                   485
                 </div>
 
-                <div className="absolute left-[65%] top-[28px] z-10 flex h-[98px] w-[21%] max-w-[196px] -translate-x-1/2 flex-col items-center justify-center rounded-[9px] border border-[#ff9418]/65 bg-[#fff2d8]/55 px-2 py-3 text-center 2xl:px-4">
+                <div className="absolute left-[65%] top-[28px] z-10 flex h-[98px] w-[21%] max-w-[196px] -translate-x-1/2 flex-col items-center justify-center rounded-[9px] border border-[#ff9418]/65 bg-[#fff2d8]/55 px-2 py-3 text-center transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_12px_26px_rgba(80,52,8,0.16)] 2xl:px-4">
                   <p className="text-[10px] font-medium leading-[14px] text-[#ff9418] 2xl:text-[12px] 2xl:leading-[16px]">
                     Skilled Nominated Visa
                   </p>
@@ -328,7 +331,7 @@ export function HeroSection() {
                   190
                 </div>
 
-                <div className="absolute left-[89%] top-[178px] z-10 flex h-[98px] w-[21%] max-w-[196px] -translate-x-1/2 flex-col items-center justify-center rounded-[9px] border border-[#ff9418]/65 bg-[#fff2d8]/55 px-2 py-3 text-center 2xl:px-4">
+                <div className="absolute left-[89%] top-[178px] z-10 flex h-[98px] w-[21%] max-w-[196px] -translate-x-1/2 flex-col items-center justify-center rounded-[9px] border border-[#ff9418]/65 bg-[#fff2d8]/55 px-2 py-3 text-center transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_12px_26px_rgba(80,52,8,0.16)] 2xl:px-4">
                   <p className="text-[10px] font-medium leading-[14px] text-[#ff9418] 2xl:text-[12px] 2xl:leading-[16px]">
                     Skilled Independent Visa
                   </p>
@@ -348,7 +351,7 @@ export function HeroSection() {
               </div>
 
               <div className="grid gap-3 sm:grid-cols-2 xl:hidden">
-                <div className="rounded-xl border border-[#ff9418]/40 bg-[#fff2d8]/65 p-4">
+                <div className="rounded-xl border border-[#ff9418]/40 bg-[#fff2d8]/65 p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_12px_26px_rgba(80,52,8,0.14)]">
                   <p className="font-semibold text-[#ff9418]">
                     Student Visa · 500
                   </p>
@@ -358,7 +361,7 @@ export function HeroSection() {
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[#ff9418]/40 bg-[#fff2d8]/65 p-4">
+                <div className="rounded-xl border border-[#ff9418]/40 bg-[#fff2d8]/65 p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_12px_26px_rgba(80,52,8,0.14)]">
                   <p className="font-semibold text-[#ff9418]">
                     Temporary Graduate Visa · 485
                   </p>
@@ -368,7 +371,7 @@ export function HeroSection() {
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[#ff9418]/40 bg-[#fff2d8]/65 p-4">
+                <div className="rounded-xl border border-[#ff9418]/40 bg-[#fff2d8]/65 p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_12px_26px_rgba(80,52,8,0.14)]">
                   <p className="font-semibold text-[#ff9418]">
                     Skilled Nominated Visa · 190
                   </p>
@@ -378,7 +381,7 @@ export function HeroSection() {
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[#ff9418]/40 bg-[#fff2d8]/65 p-4">
+                <div className="rounded-xl border border-[#ff9418]/40 bg-[#fff2d8]/65 p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_12px_26px_rgba(80,52,8,0.14)]">
                   <p className="font-semibold text-[#ff9418]">
                     Skilled Independent Visa · 189
                   </p>
@@ -421,15 +424,17 @@ export function HeroSection() {
           </div>
 
           <div className="absolute right-0 top-[20.35%] h-[43.6%] w-[29.92%] overflow-hidden rounded-[999px] bg-[#4f4639] shadow-[0_16px_32px_rgba(56,42,43,0.22)]">
-            <Image
-              src={heroImages.visa}
-              alt="Visa"
-              fill
-              priority
-              quality={100}
-              sizes="(max-width: 1536px) 14vw, 190px"
-              className="object-cover object-center"
-            />
+            <div className="relative h-full w-full scale-[1.05]">
+              <Image
+                src={heroImages.visa}
+                alt="Student studying"
+                fill
+                priority
+                quality={100}
+                sizes="(max-width: 1536px) 14vw, 190px"
+                className="object-cover object-center"
+              />
+            </div>
           </div>
 
           <div className="absolute left-0 top-[62.21%] h-[37.79%] w-[29.92%] overflow-hidden rounded-[999px] bg-[#f5edd9] shadow-[0_16px_32px_rgba(56,42,43,0.2)]">

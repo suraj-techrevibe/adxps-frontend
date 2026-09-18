@@ -58,12 +58,12 @@ export default function InsuranceHero() {
 
           <div className="absolute inset-0 bg-[#292568]/85" />
 
-          <div className="absolute inset-0 bg-gradient-to-r from-[#292568]/30 via-[#292568]/10 to-[#292568]/30" />
+          <div className="absolute inset-0 bg-gradient-to-r from-[#292568]/35 via-[#292568]/12 to-[#292568]/35" />
         </div>
 
-        <div className="relative z-10 mx-auto w-full max-w-[1720px] px-5 pb-[155px] pt-10 sm:px-7 sm:pb-[165px] sm:pt-12 md:px-10 md:pb-[175px] md:pt-14 lg:grid lg:grid-cols-[minmax(0,1.05fr)_minmax(430px,0.95fr)] lg:items-start lg:gap-[50px] lg:px-[82px] lg:pb-[150px] lg:pt-[64px] xl:grid-cols-[minmax(0,760px)_minmax(0,715px)] xl:gap-[60px] xl:px-[96px] 2xl:gap-[75px]">
+        <div className="relative z-10 mx-auto w-full max-w-[1720px] px-3 pb-[115px] pt-10 min-[390px]:px-4 sm:px-6 sm:pb-[135px] sm:pt-12 md:px-8 md:pb-[150px] md:pt-14 lg:px-10 lg:pb-[155px] lg:pt-16 xl:grid xl:grid-cols-[minmax(0,760px)_minmax(0,715px)] xl:items-start xl:gap-[60px] xl:px-[96px] xl:pb-[150px] xl:pt-[64px] 2xl:gap-[75px]">
           <div className="relative min-w-0">
-            <h1 className="font-display text-[36px] font-semibold leading-[1.08] tracking-[-0.025em] text-white sm:text-[43px] md:text-[49px] lg:text-[50px] xl:text-[55px]">
+            <h1 className="font-display text-[34px] font-semibold leading-[1.08] tracking-[-0.025em] text-white min-[390px]:text-[37px] sm:text-[43px] md:text-[48px] lg:text-[52px] xl:text-[55px]">
               Health Insurance Support
               <br className="hidden sm:block" />
               <span className="sm:hidden"> </span>
@@ -73,7 +73,7 @@ export default function InsuranceHero() {
               Applicants
             </h1>
 
-            <p className="mt-5 max-w-[770px] text-[15px] font-normal leading-[1.75] text-white/95 sm:text-[16px] sm:leading-[1.8] md:text-[17px] lg:text-[17px] xl:text-[18px]">
+            <p className="mt-5 max-w-[770px] text-[14px] font-normal leading-[1.7] text-white/95 min-[390px]:text-[15px] sm:text-[16px] sm:leading-[1.8] md:text-[17px] xl:text-[18px]">
               If a visa application has been refused, or a visa has been
               cancelled, you may be able to apply for a merits review at the
               Administrative Review Tribunal (ART) — Australia&apos;s tribunal
@@ -81,7 +81,7 @@ export default function InsuranceHero() {
               Strict time limits apply, so speed matters.
             </p>
 
-            <div className="relative mt-8 w-full max-w-[458px] rounded-[8px] border border-[#7435ee] bg-[#302a70]/80 px-5 py-5 backdrop-blur-[1px] sm:px-7 sm:py-[22px] md:px-9 xl:px-[48px] xl:py-[23px]">
+            <div className="relative mt-7 w-full max-w-[500px] rounded-[10px] border border-[#7435ee] bg-[#302a70]/80 px-4 py-4 backdrop-blur-[1px] min-[390px]:px-5 min-[390px]:py-5 sm:mt-8 sm:px-7 sm:py-[22px] md:px-8 xl:max-w-[458px] xl:px-[48px] xl:py-[23px]">
               <div className="absolute -right-[6px] top-1/2 h-[11px] w-[11px] -translate-y-1/2 rounded-full bg-[#7333ff] shadow-[0_0_10px_rgba(115,51,255,0.95)] sm:h-[12px] sm:w-[12px]" />
 
               <div className="flex items-start gap-3 sm:gap-[14px]">
@@ -90,29 +90,29 @@ export default function InsuranceHero() {
                   alt="Consultation Fee"
                   width={52}
                   height={52}
-                  className="mt-[1px] h-[38px] w-[38px] shrink-0 object-contain sm:h-[43px] sm:w-[43px]"
+                  className="mt-[1px] h-[36px] w-[36px] shrink-0 object-contain min-[390px]:h-[38px] min-[390px]:w-[38px] sm:h-[43px] sm:w-[43px]"
                 />
 
                 <div className="min-w-0 flex-1">
-                  <p className="text-[19px] font-semibold leading-[1.08] text-white sm:text-[21px] md:text-[23px]">
+                  <p className="text-[17px] font-semibold leading-[1.08] text-white min-[390px]:text-[18px] sm:text-[21px] md:text-[23px]">
                     Consultation
                   </p>
 
-                  <div className="mt-[3px] flex flex-wrap items-end gap-x-[9px] gap-y-2">
+                  <div className="mt-[4px] flex flex-wrap items-end gap-x-2 gap-y-2">
                     <div>
-                      <p className="text-[19px] font-semibold leading-none text-white sm:text-[21px] md:text-[23px]">
+                      <p className="text-[17px] font-semibold leading-none text-white min-[390px]:text-[18px] sm:text-[21px] md:text-[23px]">
                         Fee
                       </p>
 
-                      <div className="mt-[6px] h-[2px] w-[46px] bg-white/80 sm:w-[53px]" />
+                      <div className="mt-[6px] h-[2px] w-[42px] bg-white/80 sm:w-[53px]" />
                     </div>
 
-                    <p className="text-[24px] font-bold leading-none text-[#ff9817] sm:text-[27px] md:text-[30px]">
+                    <p className="text-[21px] font-bold leading-none text-[#ff9817] min-[390px]:text-[23px] sm:text-[27px] md:text-[30px]">
                       $150 Only
                     </p>
                   </div>
 
-                  <p className="mt-[10px] text-[11px] leading-[1.25] text-white/95 sm:text-[12px] md:text-[13px]">
+                  <p className="mt-[10px] text-[10px] leading-[1.3] text-white/95 min-[390px]:text-[11px] sm:text-[12px] md:text-[13px]">
                     then it will be deduct on
                     <br />
                     actual service fee later on
@@ -122,26 +122,26 @@ export default function InsuranceHero() {
             </div>
           </div>
 
-          <div className="relative z-20 mt-10 w-full sm:mt-12 md:mt-14 lg:mt-[52px] lg:self-start lg:translate-y-[55px] xl:mt-[52px] xl:translate-y-[70px]">
-            <div className="relative mx-auto flex w-full max-w-[690px] flex-col overflow-hidden rounded-[16px] border border-[#78685d] bg-[#19164b] px-5 pb-3 pt-7 shadow-[0_16px_38px_rgba(12,9,51,0.2)] sm:rounded-[18px] sm:px-7 md:px-9 lg:h-[585px] lg:px-[42px] lg:pb-[24px] lg:pt-[27px] xl:h-[590px] xl:px-[49px]">
+          <div className="relative z-20 mt-9 w-full sm:mt-11 md:mt-12 xl:mt-[52px] xl:self-start xl:translate-y-[70px]">
+            <div className="relative mx-auto w-full max-w-[820px] overflow-hidden rounded-[16px] border border-[#78685d] bg-[#19164b] px-4 pb-4 pt-6 shadow-[0_16px_38px_rgba(12,9,51,0.2)] min-[390px]:px-5 sm:rounded-[18px] sm:px-6 sm:pb-5 sm:pt-7 md:px-7 xl:flex xl:h-[590px] xl:max-w-[690px] xl:flex-col xl:px-[49px] xl:pb-[24px] xl:pt-[27px]">
               <div className="absolute left-4 right-4 top-0 h-[4px] rounded-full bg-gradient-to-r from-[#f59618] via-[#d9617e] to-[#f59618] sm:left-5 sm:right-5 sm:h-[5px]" />
 
-              <p className="shrink-0 text-[15px] font-semibold text-[#ff9817] sm:text-[16px] lg:text-[17px]">
+              <p className="text-[13px] font-semibold text-[#ff9817] min-[390px]:text-[14px] sm:text-[16px] xl:shrink-0 xl:text-[17px]">
                 We Help With
               </p>
 
-              <div className="mt-4 flex flex-1 flex-col sm:mt-[18px]">
+              <div className="mt-4 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 min-[390px]:gap-4 sm:mt-5 sm:gap-5 xl:flex xl:flex-1 xl:flex-col xl:gap-0">
                 {insuranceSupportItems.map((item, index) => (
                   <div
                     key={item.title}
-                    className={`flex items-start gap-4 py-5 sm:items-center sm:gap-5 sm:py-[22px] lg:min-h-0 lg:flex-1 lg:py-0 ${
+                    className={`flex min-h-[185px] flex-col items-start rounded-[14px] border border-white/[0.08] bg-white/[0.035] p-4 transition-colors duration-300 hover:bg-white/[0.06] min-[390px]:min-h-[195px] sm:min-h-[210px] sm:rounded-[16px] sm:p-5 md:min-h-[220px] xl:min-h-0 xl:flex-1 xl:flex-row xl:items-center xl:gap-5 xl:rounded-none xl:border-x-0 xl:border-t-0 xl:bg-transparent xl:p-0 xl:hover:bg-transparent ${
                       index !== insuranceSupportItems.length - 1
-                        ? "border-b border-white/10"
-                        : ""
+                        ? "xl:border-b xl:border-white/10"
+                        : "xl:border-b-0"
                     }`}
                   >
                     <div
-                      className={`flex h-[46px] w-[46px] shrink-0 items-center justify-center overflow-hidden rounded-[9px] border sm:h-[51px] sm:w-[51px] sm:rounded-[10px] ${item.wrapperClassName}`}
+                      className={`flex h-[44px] w-[44px] shrink-0 items-center justify-center overflow-hidden rounded-[9px] border sm:h-[48px] sm:w-[48px] xl:h-[51px] xl:w-[51px] xl:rounded-[10px] ${item.wrapperClassName}`}
                     >
                       <Image
                         src={item.icon}
@@ -152,12 +152,12 @@ export default function InsuranceHero() {
                       />
                     </div>
 
-                    <div className="min-w-0 flex-1">
-                      <h2 className="text-[16px] font-semibold leading-[1.35] text-white sm:text-[17px] lg:text-[18px]">
+                    <div className="mt-4 min-w-0 flex-1 xl:mt-0">
+                      <h2 className="text-[14px] font-semibold leading-[1.3] text-white min-[390px]:text-[15px] sm:text-[17px] xl:text-[18px]">
                         {item.title}
                       </h2>
 
-                      <p className="mt-1 max-w-[560px] text-[14px] font-normal leading-[1.6] text-[#9996b2] sm:text-[15px] sm:leading-[1.65] lg:text-[16px]">
+                      <p className="mt-2 text-[11px] font-normal leading-[1.6] text-[#aaa7bf] min-[390px]:text-[11.5px] sm:text-[13px] sm:leading-6 md:text-[14px] xl:mt-1 xl:max-w-[560px] xl:text-[16px] xl:leading-[1.6]">
                         {item.description}
                       </p>
                     </div>
@@ -168,7 +168,7 @@ export default function InsuranceHero() {
           </div>
         </div>
 
-        <div className="pointer-events-none absolute bottom-[-1px] left-0 z-[5] h-[100px] w-full sm:h-[125px] md:h-[150px] lg:h-[175px]">
+        <div className="pointer-events-none absolute bottom-[-1px] left-0 z-[5] h-[95px] w-full sm:h-[115px] md:h-[135px] lg:h-[150px] xl:h-[175px]">
           <svg
             viewBox="0 0 1810 180"
             preserveAspectRatio="none"

@@ -2,40 +2,40 @@ import Image from "next/image";
 
 export default function InsuranceInclusions() {
   return (
-    <section className="relative -mt-[24px] w-full overflow-hidden bg-[#fff7e9] sm:-mt-[30px] md:-mt-[40px] lg:-mt-[58px] xl:-mt-[72px]">
+    <section className="relative -mt-[16px] w-full overflow-hidden bg-[#fff7e9] min-[390px]:-mt-[20px] sm:-mt-[26px] md:-mt-[34px] lg:-mt-[42px] xl:-mt-[72px]">
       <div className="relative xl:hidden">
-        <div className="mx-auto w-full max-w-[1720px] px-5 py-10 sm:px-7 sm:py-12 md:px-10 md:py-14">
-          <div className="mx-auto max-w-[760px]">
-            <div className="rounded-[22px] bg-[#2a2662] px-6 py-8 sm:px-8 sm:py-10 md:px-10">
+        <div className="mx-auto w-full max-w-[1720px] px-3 py-9 min-[390px]:px-4 min-[390px]:py-10 sm:px-6 sm:py-12 md:px-8 md:py-14 lg:px-10">
+          <div className="mx-auto grid w-full max-w-[1050px] grid-cols-1 gap-6 md:grid-cols-[1fr_0.9fr] md:items-stretch md:gap-7 lg:gap-8">
+            <div className="rounded-[20px] bg-[#2a2662] px-5 py-7 min-[390px]:rounded-[22px] min-[390px]:px-6 min-[390px]:py-8 sm:px-8 sm:py-10 md:flex md:flex-col md:justify-center md:px-7 lg:px-9">
               <div className="flex items-center gap-2">
                 <Image
                   src="/images/insurance-inclusions-label-icon.png"
                   alt=""
                   width={24}
                   height={24}
-                  className="h-[20px] w-[20px] object-contain"
+                  className="h-[18px] w-[18px] object-contain sm:h-[20px] sm:w-[20px]"
                 />
 
-                <span className="text-[12px] font-medium uppercase tracking-[0.17em] text-[#ff9817] sm:text-[13px]">
+                <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-[#ff9817] min-[390px]:text-[12px] sm:text-[13px]">
                   What&apos;s Included
                 </span>
               </div>
 
-              <h2 className="font-display mt-5 text-[30px] font-semibold leading-[1.12] tracking-[-0.02em] text-[#ff9817] sm:text-[35px] md:text-[39px]">
+              <h2 className="font-display mt-4 text-[28px] font-semibold leading-[1.1] tracking-[-0.02em] text-[#ff9817] min-[390px]:text-[30px] sm:mt-5 sm:text-[35px] md:text-[34px] lg:text-[39px]">
                 What the $440 consultation fee covers.
               </h2>
 
-              <p className="mt-6 text-[16px] leading-[1.6] text-[#858470] sm:text-[18px] md:text-[20px]">
+              <p className="mt-5 text-[14px] leading-6 text-[#aaa994] min-[390px]:text-[15px] sm:mt-6 sm:text-[16px] sm:leading-7 md:text-[15px] lg:text-[18px] lg:leading-[1.6]">
                 We compare policies from our partnered providers against your
                 course length and budget, and handle the paperwork so the policy
                 is active before you lodge your visa application.
               </p>
 
-              <div className="mt-8 flex items-center justify-center gap-3 sm:gap-4">
+              <div className="mt-7 grid grid-cols-2 gap-3 min-[390px]:gap-4 sm:mt-8">
                 <button
                   type="button"
                   aria-label="Select Bupa"
-                  className="group relative h-[58px] w-[145px] cursor-pointer border-0 bg-transparent p-0 transition-all duration-300 ease-out hover:-translate-y-1 hover:drop-shadow-[0_8px_12px_rgba(0,0,0,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9817] focus-visible:ring-offset-2 focus-visible:ring-offset-[#2a2662] sm:h-[64px] sm:w-[160px]"
+                  className="group relative h-[52px] w-full cursor-pointer border-0 bg-transparent p-0 transition-all duration-300 ease-out hover:-translate-y-1 hover:drop-shadow-[0_8px_12px_rgba(0,0,0,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9817] focus-visible:ring-offset-2 focus-visible:ring-offset-[#2a2662] min-[390px]:h-[56px] sm:h-[62px]"
                 >
                   <svg
                     viewBox="0 0 180 72"
@@ -55,7 +55,7 @@ export default function InsuranceInclusions() {
                     />
                   </svg>
 
-                  <span className="absolute inset-0 flex items-center justify-center text-[20px] font-medium text-white transition-transform duration-300 group-hover:scale-[1.04] sm:text-[23px]">
+                  <span className="absolute inset-0 flex items-center justify-center text-[18px] font-medium text-white transition-transform duration-300 group-hover:scale-[1.04] min-[390px]:text-[20px] sm:text-[23px]">
                     Bupa
                   </span>
                 </button>
@@ -63,7 +63,7 @@ export default function InsuranceInclusions() {
                 <button
                   type="button"
                   aria-label="Select NIB"
-                  className="group relative h-[58px] w-[145px] cursor-pointer border-0 bg-transparent p-0 transition-all duration-300 ease-out hover:-translate-y-1 hover:drop-shadow-[0_8px_12px_rgba(0,0,0,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9817] focus-visible:ring-offset-2 focus-visible:ring-offset-[#2a2662] sm:h-[64px] sm:w-[160px]"
+                  className="group relative h-[52px] w-full cursor-pointer border-0 bg-transparent p-0 transition-all duration-300 ease-out hover:-translate-y-1 hover:drop-shadow-[0_8px_12px_rgba(0,0,0,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#ff9817] focus-visible:ring-offset-2 focus-visible:ring-offset-[#2a2662] min-[390px]:h-[56px] sm:h-[62px]"
                 >
                   <svg
                     viewBox="0 0 180 72"
@@ -83,21 +83,23 @@ export default function InsuranceInclusions() {
                     />
                   </svg>
 
-                  <span className="absolute inset-0 flex items-center justify-center text-[20px] font-medium text-[#2a2662] transition-all duration-300 group-hover:scale-[1.04] group-hover:text-white sm:text-[23px]">
+                  <span className="absolute inset-0 flex items-center justify-center text-[18px] font-medium text-[#2a2662] transition-all duration-300 group-hover:scale-[1.04] group-hover:text-white min-[390px]:text-[20px] sm:text-[23px]">
                     NIB
                   </span>
                 </button>
               </div>
             </div>
 
-            <div className="relative mx-auto mt-7 aspect-[1.3/1] w-full max-w-[620px] overflow-hidden rounded-[18px]">
+            <div className="relative mx-auto aspect-[1.25/1] w-full overflow-hidden rounded-[18px] sm:aspect-[1.45/1] md:aspect-auto md:min-h-[370px] md:rounded-[22px]">
               <Image
                 src="/images/insurance-policy-comparison.jpg"
                 alt="Insurance policy comparison"
                 fill
-                sizes="(max-width: 1279px) 90vw, 620px"
+                sizes="(max-width: 767px) 94vw, (max-width: 1279px) 45vw, 620px"
                 className="object-cover object-[center_52%]"
               />
+
+              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#2a2662]/18 via-transparent to-transparent" />
             </div>
           </div>
         </div>

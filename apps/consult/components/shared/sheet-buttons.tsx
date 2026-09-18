@@ -21,59 +21,78 @@ export function SheetButtons() {
   async function handleLogout() {
     try {
       await logoutUser().unwrap();
+
       dispatch(setProfileInfo(null));
+
       toast.success("You've been logged out");
-      window.location.href = `${process.env.NEXT_PUBLIC_DOMAIN_AUTH}/login`;
+
+      window.location.href =
+        `${process.env.NEXT_PUBLIC_DOMAIN_AUTH}/login`;
     } catch {
       toast.error("Failed to logout");
     }
   }
 
-  return (
-    <>
-      {profile ? (
-        <>
-          {[UserRoleEnum.SUPER_ADMIN, UserRoleEnum.ADMIN].includes(
-            profile.role,
-          ) ? (
-            <Link
-              prefetch={false}
-              href={`${process.env.NEXT_PUBLIC_DOMAIN_ADMIN}/dashboard`}
-            >
-              <Button>Go to Admin panel</Button>
-            </Link>
-          ) : (
-            <Link
-              prefetch={false}
-              href={`${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/profile`}
-            >
-              <Button>Go to Profile</Button>
-            </Link>
-          )}
+  if (profile) {
+    const isAdmin = [
+      UserRoleEnum.SUPER_ADMIN,
+      UserRoleEnum.ADMIN,
+    ].includes(profile.role);
 
-          <Button variant="outline" onClick={handleLogout}>
-            Logout
+    return (
+      <div className="flex w-full flex-col gap-3">
+        <Link
+          prefetch={false}
+          href={
+            isAdmin
+              ? `${process.env.NEXT_PUBLIC_DOMAIN_ADMIN}/dashboard`
+              : `${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/profile`
+          }
+          className="block w-full"
+        >
+          <Button className="h-[48px] w-full cursor-pointer rounded-[10px] text-[14px] font-medium sm:h-[52px] sm:text-[15px]">
+            {isAdmin
+              ? "Go to Admin panel"
+              : "Go to Profile"}
           </Button>
-        </>
-      ) : (
-        <>
-          <Link
-            prefetch={false}
-            href={`${process.env.NEXT_PUBLIC_DOMAIN_AUTH}/login`}
-          >
-            <Button className="cursor-pointer">Login</Button>
-          </Link>
+        </Link>
 
-          <Link
-            prefetch={false}
-            href={`${process.env.NEXT_PUBLIC_DOMAIN_AUTH}/signup`}
-          >
-            <Button variant="outline" className="cursor-pointer">
-              Sign up
-            </Button>
-          </Link>
-        </>
-      )}
-    </>
+        <Button
+          type="button"
+          variant="outline"
+          onClick={handleLogout}
+          className="h-[48px] w-full cursor-pointer rounded-[10px] text-[14px] font-medium sm:h-[52px] sm:text-[15px]"
+        >
+          Logout
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex w-full flex-col gap-3">
+      <Link
+        prefetch={false}
+        href={`${process.env.NEXT_PUBLIC_DOMAIN_AUTH}/login`}
+        className="block w-full"
+      >
+        <Button className="h-[48px] w-full cursor-pointer rounded-[10px] text-[14px] font-medium sm:h-[52px] sm:text-[15px]">
+          Login
+        </Button>
+      </Link>
+
+      <Link
+        prefetch={false}
+        href={`${process.env.NEXT_PUBLIC_DOMAIN_AUTH}/signup`}
+        className="block w-full"
+      >
+        <Button
+          variant="outline"
+          className="h-[48px] w-full cursor-pointer rounded-[10px] text-[14px] font-medium sm:h-[52px] sm:text-[15px]"
+        >
+          Sign up
+        </Button>
+      </Link>
+    </div>
   );
 }

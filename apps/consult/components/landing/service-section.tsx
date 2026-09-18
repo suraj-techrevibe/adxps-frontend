@@ -354,7 +354,7 @@ function DesktopServiceCard({
   );
 }
 
-function MobileServiceCard({
+function ResponsiveServiceCard({
   id,
   index,
 }: {
@@ -370,40 +370,31 @@ function MobileServiceCard({
   }
 
   return (
-    <RevealWrapper delay={index * 0.05}>
-      <div id={id} className="relative pl-14">
-        <span
-          className="absolute left-[25px] top-0 h-[calc(100%+40px)] w-[2px]"
+    <RevealWrapper delay={index * 0.06} className="h-full">
+      <Link
+        id={id}
+        href={option.href}
+        prefetch={false}
+        className="group block h-full"
+      >
+        <article
+          className="relative flex h-full min-h-[285px] flex-col overflow-hidden rounded-[20px] bg-[rgba(255,250,241,0.95)] px-3 pb-4 pt-4 shadow-[0_8px_24px_rgba(42,38,98,0.07)] backdrop-blur-[2px] transition-[transform,background-color,box-shadow] duration-300 ease-out group-hover:-translate-y-1 group-hover:bg-[#FFFAF1] group-hover:shadow-[0_18px_38px_-14px_rgba(42,38,98,0.30)] min-[390px]:min-h-[300px] min-[390px]:px-4 sm:min-h-[320px] sm:rounded-[24px] sm:p-5 md:min-h-[325px] lg:min-h-[340px] lg:p-6"
           style={{
-            backgroundColor: layout.connectorColor,
+            borderTop: `3px solid ${layout.connectorColor}`,
           }}
-        />
-
-        <span
-          className="absolute left-[25px] top-[72px] z-20 h-[19px] w-[19px] -translate-x-1/2 rounded-full shadow-[0_0_0_2px_rgba(255,255,255,0.7)]"
-          style={{
-            backgroundColor: layout.connectorColor,
-          }}
-        />
-
-        <Link
-          href={option.href}
-          prefetch={false}
-          className="group block"
         >
-          <div
-            className="relative min-h-[235px] rounded-[20px] bg-[rgba(255,250,241,0.94)] px-5 pb-5 pt-4 text-center transition-[background-color,box-shadow] duration-300 ease-out group-hover:bg-[#FFFAF1] group-hover:shadow-[0_16px_34px_-14px_rgba(42,38,98,0.32)]"
-            style={{
-              borderTop: `2px solid ${layout.connectorColor}`,
-              borderLeft: `2px solid ${layout.connectorColor}`,
-            }}
-          >
-            <div className="relative mx-auto h-[50px] w-[50px] overflow-hidden rounded-full ring-1 ring-black/5">
+          <div className="flex items-center gap-2.5 sm:gap-3">
+            <div
+              className="relative h-[46px] w-[46px] shrink-0 overflow-hidden rounded-full ring-1 ring-black/5 min-[390px]:h-[50px] min-[390px]:w-[50px] sm:h-[58px] sm:w-[58px] md:h-[64px] md:w-[64px]"
+              style={{
+                boxShadow: `0 7px 18px ${layout.connectorColor}20`,
+              }}
+            >
               <Image
                 src="/images/service-consultant.jpg"
                 alt="AD Consult consultant"
                 fill
-                sizes="50px"
+                sizes="64px"
                 className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.08]"
                 style={{
                   objectPosition: "50% 22%",
@@ -411,24 +402,40 @@ function MobileServiceCard({
               />
             </div>
 
-            <h3 className="mt-3 text-[17px] font-medium leading-tight text-[#2A2662]">
-              {content.titleLines.join(" ")}
-            </h3>
+            <div className="min-w-0 flex-1">
+              <span
+                className="mb-1.5 block h-[4px] w-[26px] rounded-full sm:mb-2 sm:h-[5px] sm:w-[32px]"
+                style={{
+                  backgroundColor: layout.connectorColor,
+                }}
+              />
 
-            <p className="mx-auto mt-2 max-w-[340px] text-[14px] leading-[1.45] text-[#6F6D70]">
-              {content.descriptionLines.join(" ")}
-            </p>
+              <h3 className="text-[14px] font-semibold leading-[1.2] text-[#2A2662] min-[390px]:text-[15px] sm:text-[18px] md:text-[19px] lg:text-[21px]">
+                {content.titleLines.join(" ")}
+              </h3>
+            </div>
+          </div>
 
-            <div className="mt-4 flex items-center justify-center gap-2 text-[13px] text-[#F27A00]">
-              <span>{content.actionLabel}</span>
+          <p className="mt-4 text-[11.5px] leading-[1.55] text-[#6F6D70] min-[390px]:text-[12px] sm:mt-5 sm:text-[14px] sm:leading-[1.6] md:text-[14.5px] lg:text-[15px]">
+            {content.descriptionLines.join(" ")}
+          </p>
 
-              <span className="flex h-[22px] w-[22px] items-center justify-center rounded-full border border-[#F7941E] transition-colors duration-300 ease-out group-hover:bg-[#F7941E] group-hover:text-white">
-                <ArrowUpRightIcon className="h-3 w-3 transition-transform duration-300 ease-out group-hover:translate-x-[1px] group-hover:-translate-y-[1px]" />
+          <div className="mt-auto border-t border-[#2A2662]/[0.08] pt-3 sm:pt-4">
+            <div className="flex items-center justify-between gap-2 text-[#F27A00]">
+              <span className="min-w-0 text-[10.5px] font-medium leading-[1.25] min-[390px]:text-[11px] sm:text-[13px] md:text-[13.5px] lg:text-[14px]">
+                {content.actionLabel}
+              </span>
+
+              <span className="flex h-[23px] w-[23px] shrink-0 items-center justify-center rounded-full border border-[#F7941E] transition-all duration-300 ease-out group-hover:bg-[#F7941E] group-hover:text-white min-[390px]:h-[25px] min-[390px]:w-[25px] sm:h-[28px] sm:w-[28px]">
+                <ArrowUpRightIcon
+                  strokeWidth={1.7}
+                  className="h-[11px] w-[11px] transition-transform duration-300 ease-out group-hover:translate-x-[1px] group-hover:-translate-y-[1px] sm:h-[13px] sm:w-[13px]"
+                />
               </span>
             </div>
           </div>
-        </Link>
-      </div>
+        </article>
+      </Link>
     </RevealWrapper>
   );
 }
@@ -594,43 +601,45 @@ export function ServiceSection() {
         />
       </div>
 
-      <div className="mx-auto w-full max-w-[760px] px-5 pb-24 pt-14 xl:hidden">
-        <RevealWrapper>
-          <div className="flex items-start gap-3 text-[#2A2662]">
-            <FilesIcon
-              strokeWidth={1.4}
-              className="mt-[2px] h-[22px] w-[22px] shrink-0"
-            />
+      <div className="mx-auto w-full px-3 pb-16 pt-14 min-[390px]:px-4 sm:px-6 sm:pb-20 sm:pt-16 md:px-8 md:pb-24 md:pt-20 lg:px-10 xl:hidden">
+        <div className="mx-auto w-full max-w-[1060px]">
+          <RevealWrapper>
+            <div className="flex items-start gap-3 text-[#2A2662] md:justify-center">
+              <FilesIcon
+                strokeWidth={1.4}
+                className="mt-[2px] h-[20px] w-[20px] shrink-0 sm:h-[22px] sm:w-[22px]"
+              />
 
-            <p className="text-[12px] font-medium uppercase leading-5 tracking-[0.13em]">
-              Registered Education &amp; Visa Consultants — Sydney
+              <p className="text-[10.5px] font-medium uppercase leading-5 tracking-[0.1em] min-[390px]:text-[11px] sm:text-[12px] sm:tracking-[0.13em] md:text-[13px] md:tracking-[0.15em]">
+                Registered Education &amp; Visa Consultants — Sydney
+              </p>
+            </div>
+          </RevealWrapper>
+
+          <RevealWrapper delay={0.15}>
+            <h2 className="mt-5 max-w-[820px] text-[29px] font-bold leading-[1.08] tracking-[-0.8px] text-[#2A2662] min-[390px]:text-[32px] sm:text-[38px] md:mx-auto md:mt-6 md:text-center md:text-[44px] md:leading-[1.1] lg:text-[48px]">
+              One consultant. Every step from enrolment to permanent residency.
+            </h2>
+          </RevealWrapper>
+
+          <RevealWrapper delay={0.3}>
+            <p className="mt-4 max-w-[860px] text-[14px] leading-6 text-[#737174] min-[390px]:text-[15px] sm:text-[16px] sm:leading-7 md:mx-auto md:mt-5 md:text-center md:text-[17px] lg:text-[18px] lg:leading-8">
+              AD Consult handles student and skilled visa applications, course
+              admissions, RPL qualifications, health cover, visa refusal appeals
+              and proof-of-funds guidance — under one roof, so you&apos;re not
+              repeating your story to five different providers.
             </p>
+          </RevealWrapper>
+
+          <div className="mt-10 grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 min-[390px]:gap-4 sm:mt-12 sm:gap-5 md:gap-6 lg:mt-14 lg:gap-7">
+            {serviceOrder.map((id, index) => (
+              <ResponsiveServiceCard
+                key={id}
+                id={id as DesktopServiceId}
+                index={index}
+              />
+            ))}
           </div>
-        </RevealWrapper>
-
-        <RevealWrapper delay={0.15}>
-          <h2 className="mt-5 text-[34px] font-bold leading-[1.08] tracking-[-0.8px] text-[#2A2662] sm:text-[40px]">
-            One consultant. Every step from enrolment to permanent residency.
-          </h2>
-        </RevealWrapper>
-
-        <RevealWrapper delay={0.3}>
-          <p className="mt-4 text-[16px] leading-7 text-[#737174]">
-            AD Consult handles student and skilled visa applications, course
-            admissions, RPL qualifications, health cover, visa refusal appeals
-            and proof-of-funds guidance — under one roof, so you&apos;re not
-            repeating your story to five different providers.
-          </p>
-        </RevealWrapper>
-
-        <div className="relative mt-12 space-y-10">
-          {serviceOrder.map((id, index) => (
-            <MobileServiceCard
-              key={id}
-              id={id as DesktopServiceId}
-              index={index}
-            />
-          ))}
         </div>
       </div>
     </section>

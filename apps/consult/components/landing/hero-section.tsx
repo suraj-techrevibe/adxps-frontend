@@ -48,10 +48,10 @@ export function HeroSection() {
         </svg>
       </div>
 
-      <div className="relative mx-auto grid w-full max-w-[1720px] grid-cols-1 px-4 sm:px-6 md:px-10 xl:grid-cols-[55%_45%] xl:px-[82px] 2xl:px-[96px]">
-        <div className="relative z-10 flex min-w-0 flex-col pb-10 pt-8 sm:pt-10 md:pt-12 xl:pb-0 xl:pt-[52px]">
+      <div className="relative mx-auto grid w-full max-w-[1720px] grid-cols-1 px-4 sm:px-6 md:px-8 lg:px-12 xl:grid-cols-[55%_45%] xl:px-[82px] 2xl:px-[96px]">
+        <div className="relative z-10 flex min-w-0 flex-col pb-10 pt-7 sm:pb-12 sm:pt-10 md:pb-14 md:pt-12 lg:pt-14 xl:pb-0 xl:pt-[52px]">
           <RevealWrapper>
-            <h1 className="max-w-[650px] text-[36px] font-semibold leading-[1.2] tracking-[-0.02em] sm:text-[44px] sm:leading-[1.24] md:text-[50px] lg:text-[52px] xl:text-[54px] xl:leading-[1.26]">
+            <h1 className="max-w-[650px] text-[34px] font-semibold leading-[1.18] tracking-[-0.02em] sm:text-[42px] sm:leading-[1.22] md:max-w-[760px] md:text-[48px] md:leading-[1.2] lg:text-[52px] xl:max-w-[650px] xl:text-[54px] xl:leading-[1.26]">
               Your Trusted Partner In
               <br className="hidden sm:block" />
               Academic And Career
@@ -61,7 +61,7 @@ export function HeroSection() {
           </RevealWrapper>
 
           <RevealWrapper delay={0.3}>
-            <p className="mt-5 max-w-[720px] text-[15px] font-normal leading-[1.7] text-[#2b2768] sm:mt-[24px] sm:text-[17px] sm:leading-[1.75] xl:text-[18px]">
+            <p className="mt-5 max-w-[760px] text-[15px] font-normal leading-[1.7] text-[#2b2768] sm:mt-[24px] sm:text-[16px] sm:leading-[1.75] md:text-[17px] lg:text-[18px] xl:max-w-[720px] xl:text-[18px]">
               From University Applications To Visas And Test Preparation, We
               <br className="hidden xl:block" />
               Provide Complete Guidance For Your Academic And Career
@@ -70,7 +70,132 @@ export function HeroSection() {
             </p>
           </RevealWrapper>
 
-          <RevealWrapper delay={0.5}>
+          <RevealWrapper
+            delay={0.45}
+            className="order-1 sm:order-none"
+          >
+            <div className="mt-7 xl:hidden sm:mt-8">
+              <div className="relative mx-auto w-full max-w-[390px] px-2 md:hidden">
+                <div className="relative flex h-[225px] items-center justify-center gap-3">
+                  <div className="relative h-[175px] w-[29%] translate-y-4 overflow-hidden rounded-[999px] bg-[#9243a8] shadow-[0_12px_26px_rgba(56,42,43,0.18)]">
+                    <Image
+                      src={heroImages.student}
+                      alt="Student"
+                      fill
+                      priority
+                      quality={100}
+                      sizes="30vw"
+                      className="object-cover object-[50%_25%]"
+                    />
+                  </div>
+
+                  <div className="relative h-[205px] w-[29%] -translate-y-3 overflow-hidden rounded-[999px] bg-[#ff8a00] shadow-[0_12px_26px_rgba(56,42,43,0.18)]">
+                    <Image
+                      src={heroImages.education}
+                      alt="Education"
+                      fill
+                      priority
+                      quality={100}
+                      sizes="30vw"
+                      className="object-cover object-center"
+                    />
+                  </div>
+
+                  <div className="relative h-[175px] w-[29%] translate-y-5 overflow-hidden rounded-[999px] bg-[#4f4639] shadow-[0_12px_26px_rgba(56,42,43,0.18)]">
+                    <Image
+                      src={heroImages.visa}
+                      alt="Student studying"
+                      fill
+                      priority
+                      quality={100}
+                      sizes="30vw"
+                      className="object-cover object-center"
+                    />
+                  </div>
+
+                  <div className="absolute right-[2%] top-[5px] h-5 w-5 rounded-full bg-[#ff9418]" />
+
+                  <div className="absolute bottom-[7px] left-[6%] h-4 w-4 rounded-full bg-[#9f56ba]/80" />
+                </div>
+              </div>
+
+              <div className="mx-auto hidden w-full max-w-[760px] grid-cols-3 gap-4 md:grid lg:gap-5">
+                <div className="relative aspect-[3/4] overflow-hidden rounded-[999px] bg-[#9243a8] shadow-[0_14px_28px_rgba(56,42,43,0.17)]">
+                  <Image
+                    src={heroImages.student}
+                    alt="Student"
+                    fill
+                    priority
+                    quality={100}
+                    sizes="(max-width: 1279px) 28vw, 220px"
+                    className="object-cover object-center"
+                  />
+                </div>
+
+                <div className="relative aspect-[3/4] -translate-y-3 overflow-hidden rounded-[999px] bg-[#ff8a00] shadow-[0_14px_28px_rgba(56,42,43,0.17)]">
+                  <Image
+                    src={heroImages.education}
+                    alt="Education"
+                    fill
+                    priority
+                    quality={100}
+                    sizes="(max-width: 1279px) 28vw, 220px"
+                    className="object-cover object-center"
+                  />
+                </div>
+
+                <div className="relative aspect-[3/4] translate-y-4 overflow-hidden rounded-[999px] bg-[#4f4639] shadow-[0_14px_28px_rgba(56,42,43,0.17)]">
+                  <Image
+                    src={heroImages.visa}
+                    alt="Student studying"
+                    fill
+                    priority
+                    quality={100}
+                    sizes="(max-width: 1279px) 28vw, 220px"
+                    className="object-cover object-center"
+                  />
+                </div>
+
+                <div className="relative aspect-[3/4] -translate-y-1 overflow-hidden rounded-[999px] bg-[#f5edd9] shadow-[0_14px_28px_rgba(56,42,43,0.17)]">
+                  <Image
+                    src={heroImages.consultation}
+                    alt="Consultation"
+                    fill
+                    quality={100}
+                    sizes="(max-width: 1279px) 28vw, 220px"
+                    className="object-cover object-center"
+                  />
+                </div>
+
+                <div className="relative aspect-[3/4] translate-y-3 overflow-hidden rounded-[999px] bg-[#f50078] shadow-[0_14px_28px_rgba(56,42,43,0.17)]">
+                  <Image
+                    src={heroImages.graduate}
+                    alt="Graduate"
+                    fill
+                    quality={100}
+                    sizes="(max-width: 1279px) 28vw, 220px"
+                    className="object-cover object-center"
+                  />
+                </div>
+
+                <div className="relative aspect-[3/4] translate-y-7 overflow-hidden rounded-[999px] bg-[#48cf97] shadow-[0_14px_28px_rgba(56,42,43,0.17)]">
+                  <Image
+                    src={heroImages.career}
+                    alt="Career"
+                    fill
+                    quality={100}
+                    sizes="(max-width: 1279px) 28vw, 220px"
+                    className="object-contain object-bottom"
+                  />
+                </div>
+              </div>
+            </div>
+          </RevealWrapper>
+
+          <RevealWrapper
+            delay={0.55}
+            className="order-2 sm:order-none"
+          >
             <div className="mt-[30px] hidden h-[68px] w-full max-w-[680px] items-stretch gap-[8px] sm:flex">
               <Link
                 prefetch={false}
@@ -138,11 +263,11 @@ export function HeroSection() {
               </Link>
             </div>
 
-            <div className="mt-7 flex flex-col gap-3 sm:hidden">
+            <div className="mt-5 flex flex-col gap-3 sm:hidden">
               <Link
                 prefetch={false}
                 href="/book-appointment"
-                className="flex h-[56px] w-full items-center justify-center rounded-full border border-[#2b2768] px-4 text-center text-[16px] font-medium text-[#2b2768] transition-colors duration-300 hover:bg-[#2b2768] hover:text-white"
+                className="flex h-[54px] w-full items-center justify-center rounded-full border border-[#2b2768] px-4 text-center text-[15px] font-medium text-[#2b2768] transition-colors duration-300 hover:bg-[#2b2768] hover:text-white"
               >
                 Book Appointment
               </Link>
@@ -150,15 +275,18 @@ export function HeroSection() {
               <Link
                 prefetch={false}
                 href="/contact"
-                className="flex h-[56px] w-full items-center justify-center rounded-full bg-[#ff9418] px-4 text-center text-[16px] font-medium text-[#2b2768] transition-colors duration-300 hover:bg-[#e57f0c]"
+                className="flex h-[54px] w-full items-center justify-center rounded-full bg-[#ff9418] px-4 text-center text-[15px] font-medium text-[#2b2768] transition-colors duration-300 hover:bg-[#e57f0c]"
               >
                 Contact Us
               </Link>
             </div>
           </RevealWrapper>
 
-          <RevealWrapper delay={0.65}>
-            <div className="mt-[26px] hidden h-[82px] w-full max-w-[615px] overflow-hidden rounded-[18px] bg-[#2b2768] shadow-[0_7px_20px_rgba(35,28,79,0.18)] sm:flex">
+          <RevealWrapper
+            delay={0.65}
+            className="order-3 sm:order-none"
+          >
+            <div className="mt-[26px] hidden h-[82px] w-full max-w-[680px] overflow-hidden rounded-[18px] bg-[#2b2768] shadow-[0_7px_20px_rgba(35,28,79,0.18)] sm:flex xl:max-w-[615px]">
               <div className="flex min-w-0 basis-[42%] items-center px-3 md:px-[20px]">
                 <span className="mr-2 shrink-0 text-[30px] font-semibold leading-none text-[#ffad38] md:text-[34px] xl:text-[38px]">
                   $150
@@ -204,23 +332,23 @@ export function HeroSection() {
               </div>
             </div>
 
-            <div className="mt-6 rounded-2xl bg-[#2b2768] p-4 text-white sm:hidden">
+            <div className="mt-6 rounded-2xl bg-[#2b2768] p-4 text-white shadow-[0_7px_20px_rgba(35,28,79,0.16)] sm:hidden">
               <div className="flex items-center gap-3">
-                <span className="shrink-0 text-3xl font-semibold text-[#ffad38]">
+                <span className="shrink-0 text-[30px] font-semibold text-[#ffad38]">
                   $150
                 </span>
 
                 <div className="min-w-0">
                   <p className="text-xs underline">Consultation Fee</p>
 
-                  <p className="mt-1 text-xs text-white/80">
+                  <p className="mt-1 text-xs leading-5 text-white/80">
                     Fully adjusted on your service fee.
                   </p>
                 </div>
               </div>
 
               <div className="mt-4 flex items-center gap-3 border-t border-white/15 pt-4">
-                <span className="shrink-0 text-3xl font-semibold">6</span>
+                <span className="shrink-0 text-[30px] font-semibold">6</span>
 
                 <div className="shrink-0 text-xs">
                   <p>Services</p>
@@ -229,16 +357,19 @@ export function HeroSection() {
 
                 <div className="h-8 w-px shrink-0 bg-white/20" />
 
-                <p className="min-w-0 text-[11px] leading-4 text-white/80">
+                <p className="min-w-0 text-[10px] leading-4 text-white/80 min-[375px]:text-[11px]">
                   Comprehensive Academic &amp; Career Consulting Solutions
                 </p>
               </div>
             </div>
           </RevealWrapper>
 
-          <RevealWrapper delay={0.8}>
-            <div className="relative mt-10 w-full max-w-[880px] pb-0 sm:mt-[48px]">
-              <p className="mb-[14px] text-[14px] font-normal text-[#ff9418]">
+          <RevealWrapper
+            delay={0.8}
+            className="order-4 sm:order-none"
+          >
+            <div className="relative mt-9 w-full max-w-[880px] pb-0 sm:mt-[44px] md:mt-[56px] xl:mt-[48px]">
+              <p className="mb-[14px] text-[13px] font-medium text-[#ff9418] sm:text-[14px]">
                 A Typical Study-to-PR Pathway
               </p>
 
@@ -350,43 +481,43 @@ export function HeroSection() {
                 </div>
               </div>
 
-              <div className="grid gap-3 sm:grid-cols-2 xl:hidden">
-                <div className="rounded-xl border border-[#ff9418]/40 bg-[#fff2d8]/65 p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_12px_26px_rgba(80,52,8,0.14)]">
-                  <p className="font-semibold text-[#ff9418]">
+              <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 md:gap-5 xl:hidden">
+                <div className="rounded-[16px] border border-[#ff9418]/40 bg-[#fff2d8]/65 p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_12px_26px_rgba(80,52,8,0.14)] md:p-5">
+                  <p className="text-[15px] font-semibold text-[#ff9418] md:text-[16px]">
                     Student Visa · 500
                   </p>
 
-                  <p className="mt-1 text-sm leading-6 text-[#2b2768]">
+                  <p className="mt-1.5 text-[13px] leading-5 text-[#2b2768] sm:text-sm sm:leading-6">
                     Enrol in a CRICOS course and apply for subclass 500.
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[#ff9418]/40 bg-[#fff2d8]/65 p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_12px_26px_rgba(80,52,8,0.14)]">
-                  <p className="font-semibold text-[#ff9418]">
+                <div className="rounded-[16px] border border-[#ff9418]/40 bg-[#fff2d8]/65 p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_12px_26px_rgba(80,52,8,0.14)] md:p-5">
+                  <p className="text-[15px] font-semibold text-[#ff9418] md:text-[16px]">
                     Temporary Graduate Visa · 485
                   </p>
 
-                  <p className="mt-1 text-sm leading-6 text-[#2b2768]">
+                  <p className="mt-1.5 text-[13px] leading-5 text-[#2b2768] sm:text-sm sm:leading-6">
                     Post-study work rights after course completion.
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[#ff9418]/40 bg-[#fff2d8]/65 p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_12px_26px_rgba(80,52,8,0.14)]">
-                  <p className="font-semibold text-[#ff9418]">
+                <div className="rounded-[16px] border border-[#ff9418]/40 bg-[#fff2d8]/65 p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_12px_26px_rgba(80,52,8,0.14)] md:p-5">
+                  <p className="text-[15px] font-semibold text-[#ff9418] md:text-[16px]">
                     Skilled Nominated Visa · 190
                   </p>
 
-                  <p className="mt-1 text-sm leading-6 text-[#2b2768]">
+                  <p className="mt-1.5 text-[13px] leading-5 text-[#2b2768] sm:text-sm sm:leading-6">
                     State-nominated permanent residency pathway.
                   </p>
                 </div>
 
-                <div className="rounded-xl border border-[#ff9418]/40 bg-[#fff2d8]/65 p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_12px_26px_rgba(80,52,8,0.14)]">
-                  <p className="font-semibold text-[#ff9418]">
+                <div className="rounded-[16px] border border-[#ff9418]/40 bg-[#fff2d8]/65 p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_12px_26px_rgba(80,52,8,0.14)] md:p-5">
+                  <p className="text-[15px] font-semibold text-[#ff9418] md:text-[16px]">
                     Skilled Independent Visa · 189
                   </p>
 
-                  <p className="mt-1 text-sm leading-6 text-[#2b2768]">
+                  <p className="mt-1.5 text-[13px] leading-5 text-[#2b2768] sm:text-sm sm:leading-6">
                     Points-tested permanent residency with no nomination.
                   </p>
                 </div>
@@ -473,20 +604,6 @@ export function HeroSection() {
           <div className="absolute left-[24.72%] top-[4.07%] aspect-square w-[5.98%] rounded-full bg-[#9f56ba]" />
           <div className="absolute left-[0.79%] top-[60.47%] aspect-square w-[4.25%] rounded-full bg-[#e6e1cd]" />
           <div className="absolute right-[1.89%] top-[65.7%] aspect-square w-[4.57%] rounded-full bg-[#48d09b]" />
-        </RevealWrapper>
-
-        <RevealWrapper className="relative mx-auto mt-4 w-full max-w-[480px] pb-10 sm:mt-8 xl:hidden">
-          <div className="relative mx-auto aspect-[4/3] w-full overflow-hidden rounded-[28px] bg-[#9243a8] shadow-[0_16px_32px_rgba(56,42,43,0.2)] sm:rounded-[44px]">
-            <Image
-              src={heroImages.student}
-              alt="AD Consult academic and career guidance"
-              fill
-              priority
-              quality={100}
-              sizes="(max-width: 1280px) 90vw, 480px"
-              className="object-cover object-center"
-            />
-          </div>
         </RevealWrapper>
       </div>
     </section>

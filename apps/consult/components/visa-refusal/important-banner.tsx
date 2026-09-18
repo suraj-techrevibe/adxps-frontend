@@ -1,11 +1,10 @@
-import React from "react";
 import Image from "next/image";
 import Link from "next/link";
 
 export function ImportantBanner() {
   return (
-    <section className="w-full px-4 pb-8 pt-2 sm:px-6 sm:pb-10 sm:pt-3 lg:px-6 lg:pb-12 lg:pt-4">
-      <div className="relative mx-auto w-full max-w-[80rem] overflow-hidden rounded-[34px] bg-[#969696]">
+    <section className="w-full px-3 pb-8 pt-2 min-[390px]:px-4 sm:px-6 sm:pb-10 sm:pt-3 md:px-8 lg:px-10 lg:pb-12 lg:pt-4 xl:px-6">
+      <div className="relative mx-auto w-full max-w-[80rem] overflow-hidden rounded-[22px] bg-[#969696] min-[390px]:rounded-[26px] sm:rounded-[30px] md:rounded-[34px]">
         <svg
           className="pointer-events-none absolute inset-0 h-full w-full"
           viewBox="0 0 1280 360"
@@ -67,7 +66,6 @@ export function ImportantBanner() {
             </linearGradient>
           </defs>
 
-          {/* Broad soft ribbons */}
           <path
             d="
               M -90 74
@@ -92,7 +90,6 @@ export function ImportantBanner() {
             strokeLinecap="round"
           />
 
-          {/* Upper ribbon lines */}
           <g
             stroke="url(#mainRibbonStroke)"
             strokeWidth="1.15"
@@ -100,7 +97,7 @@ export function ImportantBanner() {
           >
             {Array.from({ length: 16 }).map((_, index) => {
               const startY = 26 + index * 8;
-              const midLift = index * 7; // more spread in middle
+              const midLift = index * 7;
               const rightEndY = 24 + index * 15;
 
               return (
@@ -123,7 +120,6 @@ export function ImportantBanner() {
             })}
           </g>
 
-          {/* Lower ribbon lines */}
           <g
             stroke="url(#secondaryRibbonStroke)"
             strokeWidth="1.05"
@@ -131,7 +127,7 @@ export function ImportantBanner() {
           >
             {Array.from({ length: 13 }).map((_, index) => {
               const startY = 346 - index * 10;
-              const midDrop = index * 6; // more spread in middle
+              const midDrop = index * 6;
               const rightEndY = 172 + index * 12;
 
               return (
@@ -154,7 +150,6 @@ export function ImportantBanner() {
             })}
           </g>
 
-          {/* Center crossover/detail lines - more spread in middle */}
           <g
             stroke="#a79fdd"
             strokeWidth="0.9"
@@ -181,27 +176,27 @@ export function ImportantBanner() {
           </g>
         </svg>
 
-        <div className="relative z-10 grid grid-cols-1 items-center gap-8 px-8 py-10 sm:px-10 sm:py-12 md:px-12 lg:grid-cols-[1fr_auto] lg:gap-12 lg:px-14 lg:py-10 xl:px-16">
-          <div className="min-w-0">
-            <div className="mb-4 flex items-center gap-2">
+        <div className="relative z-10 flex flex-col gap-7 px-4 py-8 min-[390px]:px-5 min-[390px]:py-9 sm:px-8 sm:py-10 md:px-10 md:py-11 lg:px-12 lg:py-12 xl:grid xl:grid-cols-[1fr_auto] xl:items-center xl:gap-12 xl:px-16 xl:py-10">
+          <div className="min-w-0 text-center xl:text-left">
+            <div className="mb-3 flex items-center justify-center gap-2 xl:justify-start">
               <Image
                 src="/images/rpl-simple-steps-icon.png"
                 alt=""
                 width={20}
                 height={20}
-                className="size-5 object-contain"
+                className="h-[17px] w-[17px] object-contain min-[390px]:h-[18px] min-[390px]:w-[18px] sm:h-5 sm:w-5"
               />
 
-              <span className="text-[12px] font-semibold tracking-[0.18em] text-[#2c276f] sm:text-sm">
+              <span className="text-[10px] font-semibold tracking-[0.14em] text-[#2c276f] min-[390px]:text-[11px] sm:text-[13px] sm:tracking-[0.18em]">
                 IMPORTANT
               </span>
             </div>
 
-            <h2 className="text-[30px] font-extrabold leading-tight tracking-tight text-[#2c276f] sm:text-[36px] md:text-[42px] lg:text-[46px]">
+            <h2 className="text-[28px] font-extrabold leading-[1.1] tracking-tight text-[#2c276f] min-[390px]:text-[30px] sm:text-[36px] md:text-[42px] lg:text-[44px] xl:text-[46px]">
               Deadlines are fixed and short
             </h2>
 
-            <p className="mt-5 max-w-[760px] text-[16px] leading-8 text-white sm:text-[18px] sm:leading-8 md:text-[20px]">
+            <p className="mx-auto mt-4 max-w-[760px] text-[14px] leading-6 text-white/95 min-[390px]:text-[15px] sm:mt-5 sm:text-[16px] sm:leading-7 md:text-[18px] md:leading-8 lg:text-[19px] xl:mx-0 xl:text-[20px]">
               Review deadlines are typically counted in days, not weeks, from
               the date on your refusal letter, and cannot be extended once
               missed. If you&apos;ve received a refusal or cancellation notice,
@@ -210,10 +205,10 @@ export function ImportantBanner() {
             </p>
           </div>
 
-          <div className="flex justify-center lg:justify-end">
+          <div className="flex justify-center xl:justify-end">
             <Link
               href="#urgent-review"
-              className="inline-flex min-h-[58px] min-w-[290px] items-center justify-center rounded-full border border-white bg-[#302a72] px-8 text-[17px] font-medium text-white shadow-[0_7px_15px_rgba(0,0,0,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#272160] sm:min-w-[330px] sm:text-[18px] lg:min-w-[350px]"
+              className="inline-flex min-h-[50px] w-full max-w-[270px] items-center justify-center rounded-full border border-white bg-[#302a72] px-5 text-center text-[14px] font-medium text-white shadow-[0_7px_15px_rgba(0,0,0,0.16)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#272160] min-[390px]:min-h-[52px] min-[390px]:max-w-[290px] min-[390px]:text-[15px] sm:min-h-[56px] sm:max-w-[320px] sm:px-7 sm:text-[17px] xl:min-h-[58px] xl:min-w-[350px] xl:max-w-none xl:px-8 xl:text-[18px]"
             >
               Book urgent consultation
             </Link>

@@ -16,7 +16,7 @@ const DocumentIcon = () => (
     strokeWidth="2"
     strokeLinecap="round"
     strokeLinejoin="round"
-    className="h-7 w-7 sm:h-8 sm:w-8"
+    className="h-6 w-6 min-[390px]:h-7 min-[390px]:w-7 sm:h-8 sm:w-8"
   >
     <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
     <polyline points="14 2 14 8 20 8" />
@@ -36,7 +36,7 @@ const GraduationCapIcon = () => (
     strokeWidth="2"
     strokeLinecap="round"
     strokeLinejoin="round"
-    className="h-7 w-7 sm:h-8 sm:w-8"
+    className="h-6 w-6 min-[390px]:h-7 min-[390px]:w-7 sm:h-8 sm:w-8"
   >
     <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
     <path d="M6 12v5c3 3 9 3 12 0v-5" />
@@ -53,7 +53,7 @@ const MoneyNotesIcon = () => (
     strokeWidth="2"
     strokeLinecap="round"
     strokeLinejoin="round"
-    className="h-7 w-7 sm:h-8 sm:w-8"
+    className="h-6 w-6 min-[390px]:h-7 min-[390px]:w-7 sm:h-8 sm:w-8"
   >
     <rect x="2" y="6" width="20" height="12" rx="2" />
     <circle cx="12" cy="12" r="2" />
@@ -71,7 +71,7 @@ const LaptopWindowIcon = () => (
     strokeWidth="2"
     strokeLinecap="round"
     strokeLinejoin="round"
-    className="h-7 w-7 sm:h-8 sm:w-8"
+    className="h-6 w-6 min-[390px]:h-7 min-[390px]:w-7 sm:h-8 sm:w-8"
   >
     <rect x="3" y="4" width="18" height="12" rx="2" ry="2" />
     <line x1="2" y1="20" x2="22" y2="20" />
@@ -83,21 +83,37 @@ const Step = ({
   icon,
   title,
   description,
+  desktop = false,
 }: {
   number: number;
   icon: React.ReactNode;
   title: string;
   description: string;
+  desktop?: boolean;
 }) => (
-  <div className="flex min-w-0 flex-1 flex-col items-center text-center">
+  <div
+    className={
+      desktop
+        ? "flex min-w-0 flex-1 flex-col items-center text-center"
+        : "flex h-full min-w-0 flex-col items-center rounded-[16px] bg-white px-3 py-5 text-center shadow-[0_8px_24px_-14px_rgba(42,42,90,0.22)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_34px_-14px_rgba(42,42,90,0.25)] min-[390px]:px-4 min-[390px]:py-6 sm:rounded-[20px] sm:px-5 sm:py-7 md:px-6"
+    }
+  >
     <div
-      className="relative z-10 rounded-2xl border-2 p-5 sm:p-6"
+      className={
+        desktop
+          ? "relative z-10 rounded-2xl border-2 p-6"
+          : "relative z-10 rounded-[14px] border-2 p-4 min-[390px]:p-[18px] sm:rounded-2xl sm:p-5 md:p-6"
+      }
       style={{ borderColor: Orange }}
     >
       {icon}
 
       <div
-        className="absolute -right-3 -top-3 flex h-7 w-7 items-center justify-center rounded-full text-[12px] font-bold text-white sm:h-8 sm:w-8 sm:text-sm"
+        className={`absolute flex items-center justify-center rounded-full font-bold text-white ${
+          desktop
+            ? "-right-3 -top-3 h-8 w-8 text-sm"
+            : "-right-2.5 -top-2.5 h-6 w-6 text-[10px] min-[390px]:h-7 min-[390px]:w-7 min-[390px]:text-[11px] sm:-right-3 sm:-top-3 sm:h-8 sm:w-8 sm:text-sm"
+        }`}
         style={{ backgroundColor: Red }}
       >
         {number}
@@ -105,14 +121,22 @@ const Step = ({
     </div>
 
     <h3
-      className="mb-2 mt-6 text-[18px] font-bold leading-tight sm:mb-3 sm:mt-7 sm:text-xl lg:mt-8 lg:text-2xl"
+      className={
+        desktop
+          ? "mb-3 mt-8 text-2xl font-bold leading-tight"
+          : "mt-4 break-words text-[14px] font-bold leading-[1.3] min-[390px]:text-[15px] sm:mt-5 sm:text-[18px] md:text-[20px]"
+      }
       style={{ color: DarkBlue }}
     >
       {title}
     </h3>
 
     <p
-      className="max-w-[280px] text-[14px] leading-6 sm:text-[15px] sm:leading-7 lg:text-base lg:leading-relaxed"
+      className={
+        desktop
+          ? "max-w-[280px] text-base leading-relaxed"
+          : "mt-2 w-full max-w-[280px] break-words text-[10.5px] leading-[1.55] min-[390px]:text-[11px] sm:text-[12.5px] sm:leading-5 md:max-w-[320px] md:text-[14px] md:leading-6"
+      }
       style={{ color: Grey }}
     >
       {description}
@@ -153,11 +177,11 @@ export default function FinancialJourneySection() {
   ];
 
   return (
-    <section className="w-full pb-5 pt-0 font-sans sm:pb-6 sm:pt-0 lg:pb-8 lg:pt-0">
-      <div className="mx-auto w-full max-w-[80rem] px-4 sm:px-6 md:px-8 lg:px-6">
-        <div className="mb-10 flex flex-col items-center text-center sm:mb-12 lg:mb-16">
+    <section className="w-full pb-8 pt-0 font-sans sm:pb-10 md:pb-12 xl:pb-8">
+      <div className="mx-auto w-full max-w-[80rem] px-3 min-[390px]:px-4 sm:px-6 md:px-8 lg:px-10 xl:px-6">
+        <div className="mb-8 flex flex-col items-center text-center min-[390px]:mb-9 sm:mb-10 md:mb-12 xl:mb-16">
           <div
-            className="mb-3 flex items-center gap-2 text-[11px] font-semibold uppercase tracking-[0.14em] sm:mb-4 sm:text-sm sm:tracking-widest"
+            className="mb-3 flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.13em] min-[390px]:text-[11px] sm:mb-4 sm:text-[13px] sm:tracking-widest"
             style={{ color: Grey }}
           >
             <Image
@@ -165,21 +189,21 @@ export default function FinancialJourneySection() {
               alt=""
               width={20}
               height={20}
-              className="h-[18px] w-[18px] shrink-0 object-contain sm:h-5 sm:w-5"
+              className="h-[17px] w-[17px] shrink-0 object-contain min-[390px]:h-[18px] min-[390px]:w-[18px] sm:h-5 sm:w-5"
             />
 
             <span>HOW WE HELP</span>
           </div>
 
           <h1
-            className="max-w-4xl text-[30px] font-bold leading-[1.12] sm:text-[36px] md:text-[42px] lg:text-5xl"
+            className="max-w-4xl text-[28px] font-bold leading-[1.1] min-[390px]:text-[30px] sm:text-[36px] md:text-[42px] xl:text-5xl"
             style={{ color: DarkBlue }}
           >
             Your Financial Journey, Simplified
           </h1>
         </div>
 
-        <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 sm:gap-y-12 lg:hidden">
+        <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2 min-[390px]:gap-4 sm:gap-5 md:gap-6 xl:hidden">
           {steps.map((step) => (
             <Step
               key={step.number}
@@ -191,7 +215,7 @@ export default function FinancialJourneySection() {
           ))}
         </div>
 
-        <div className="hidden items-start justify-center lg:flex">
+        <div className="hidden items-start justify-center xl:flex">
           {steps.map((step, index) => (
             <React.Fragment key={step.number}>
               <Step
@@ -199,6 +223,7 @@ export default function FinancialJourneySection() {
                 icon={step.icon}
                 title={step.title}
                 description={step.description}
+                desktop
               />
 
               {index < steps.length - 1 && (

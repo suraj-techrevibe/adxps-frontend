@@ -16,7 +16,7 @@ function ConsultSupportIcon() {
       viewBox="0 0 64 64"
       fill="none"
       aria-hidden="true"
-      className="h-[38px] w-[38px] sm:h-[45px] sm:w-[45px]"
+      className="h-[32px] w-[32px] sm:h-[38px] sm:w-[38px] md:h-[42px] md:w-[42px] xl:h-[45px] xl:w-[45px]"
     >
       <rect
         x="12"
@@ -111,7 +111,7 @@ function TravelSupportIcon() {
       viewBox="0 0 64 64"
       fill="none"
       aria-hidden="true"
-      className="h-[38px] w-[38px] sm:h-[45px] sm:w-[45px]"
+      className="h-[32px] w-[32px] sm:h-[38px] sm:w-[38px] md:h-[42px] md:w-[42px] xl:h-[45px] xl:w-[45px]"
     >
       <circle
         cx="29"
@@ -173,8 +173,8 @@ function TravelSupportIcon() {
 
 export function Footer() {
   return (
-    <footer className="relative -mt-[50px] w-full overflow-hidden bg-[#fff7e9] text-[#2b2768] md:-mt-[70px] lg:-mt-[88px]">
-      <div className="relative bg-[#fff7e9] pt-[22px] md:pt-[28px]">
+    <footer className="relative -mt-[36px] w-full overflow-hidden bg-[#fff7e9] text-[#2b2768] sm:-mt-[44px] md:-mt-[60px] xl:-mt-[88px]">
+      <div className="relative bg-[#fff7e9] pt-[18px] sm:pt-[20px] md:pt-[24px] xl:pt-[28px]">
         <svg
           className="pointer-events-none absolute inset-x-0 top-0 h-full w-full"
           viewBox="0 0 1600 230"
@@ -195,7 +195,7 @@ export function Footer() {
           />
         </svg>
 
-        <div className="pointer-events-none absolute inset-x-0 top-0 bottom-0 z-[1] overflow-hidden">
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 top-0 z-[1] overflow-hidden">
           <div className="relative mx-auto h-full w-[96%] max-w-[1750px]">
             <Image
               unoptimized={true}
@@ -214,13 +214,13 @@ export function Footer() {
             <Link
               prefetch={false}
               href="/contact"
-              className="group flex min-h-[140px] items-center gap-4 px-4 py-7 transition-colors hover:bg-white/10 sm:min-h-[164px] sm:gap-[24px] sm:px-6 sm:py-8 md:border-r md:border-[#2b2768]/25 md:px-10 xl:px-[92px]"
+              className="group flex min-h-[112px] items-center gap-4 px-4 py-6 transition-colors hover:bg-white/10 min-[390px]:min-h-[120px] sm:min-h-[138px] sm:gap-5 sm:px-6 sm:py-7 md:min-h-[150px] md:border-r md:border-[#2b2768]/25 md:px-8 lg:px-10 xl:min-h-[164px] xl:gap-[24px] xl:px-[92px] xl:py-8"
             >
-              <span className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full bg-[#ff9418] text-[#2b2768] sm:h-[88px] sm:w-[88px]">
+              <span className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full bg-[#ff9418] text-[#2b2768] min-[390px]:h-[64px] min-[390px]:w-[64px] sm:h-[72px] sm:w-[72px] md:h-[78px] md:w-[78px] xl:h-[88px] xl:w-[88px]">
                 <ConsultSupportIcon />
               </span>
 
-              <p className="min-w-0 max-w-[370px] text-[20px] font-normal leading-[1.42] sm:text-[25px] lg:text-[28px]">
+              <p className="min-w-0 max-w-[370px] text-[17px] font-normal leading-[1.35] min-[390px]:text-[18px] sm:text-[21px] md:text-[22px] lg:text-[24px] xl:text-[28px] xl:leading-[1.42]">
                 Need Any Support For
                 <br />
                 Consult And Visa?
@@ -230,13 +230,13 @@ export function Footer() {
             <Link
               prefetch={false}
               href="/contact"
-              className="group flex min-h-[140px] items-center gap-4 border-t border-[#2b2768]/25 px-4 py-7 transition-colors hover:bg-white/10 sm:min-h-[164px] sm:gap-[24px] sm:px-6 sm:py-8 md:border-t-0 md:px-10 xl:px-[92px]"
+              className="group flex min-h-[112px] items-center gap-4 border-t border-[#2b2768]/25 px-4 py-6 transition-colors hover:bg-white/10 min-[390px]:min-h-[120px] sm:min-h-[138px] sm:gap-5 sm:px-6 sm:py-7 md:min-h-[150px] md:border-l-0 md:border-t-0 md:px-8 lg:px-10 xl:min-h-[164px] xl:gap-[24px] xl:px-[92px] xl:py-8"
             >
-              <span className="flex h-[72px] w-[72px] shrink-0 items-center justify-center rounded-full bg-[#ff9418] text-[#2b2768] sm:h-[88px] sm:w-[88px]">
+              <span className="flex h-[60px] w-[60px] shrink-0 items-center justify-center rounded-full bg-[#ff9418] text-[#2b2768] min-[390px]:h-[64px] min-[390px]:w-[64px] sm:h-[72px] sm:w-[72px] md:h-[78px] md:w-[78px] xl:h-[88px] xl:w-[88px]">
                 <TravelSupportIcon />
               </span>
 
-              <p className="min-w-0 max-w-[390px] text-[20px] font-normal leading-[1.42] sm:text-[25px] lg:text-[28px]">
+              <p className="min-w-0 max-w-[390px] text-[17px] font-normal leading-[1.35] min-[390px]:text-[18px] sm:text-[21px] md:text-[22px] lg:text-[24px] xl:text-[28px] xl:leading-[1.42]">
                 Are You Ready For Get
                 <br />
                 Started Travelling?
@@ -247,7 +247,7 @@ export function Footer() {
       </div>
 
       <div className="relative overflow-hidden bg-[linear-gradient(180deg,#ffdca8_0%,#ffe4bb_100%)]">
-        <div className="pointer-events-none absolute inset-x-0 bottom-[40px] top-[10px] z-0">
+        <div className="pointer-events-none absolute inset-x-0 bottom-[30px] top-[8px] z-0 sm:bottom-[35px] md:bottom-[40px] md:top-[10px]">
           <div className="relative mx-auto h-full w-[98%] max-w-[1750px]">
             <Image
               unoptimized={true}
@@ -255,7 +255,7 @@ export function Footer() {
               alt=""
               fill
               sizes="100vw"
-              className="object-contain object-center opacity-[0.52] contrast-125 mix-blend-multiply"
+              className="object-contain object-center opacity-[0.42] contrast-125 mix-blend-multiply sm:opacity-[0.48] xl:opacity-[0.52]"
               aria-hidden="true"
             />
           </div>
@@ -263,11 +263,11 @@ export function Footer() {
 
         <div className="pointer-events-none absolute inset-0 z-[1] bg-[#ffe2b4]/[0.02]" />
 
-        <div className="relative z-10 mx-auto grid w-full max-w-[96rem] grid-cols-1 gap-10 px-4 pb-28 pt-14 sm:px-6 sm:pt-16 md:grid-cols-2 md:gap-12 md:px-10 lg:grid-cols-[1.1fr_1.6fr_0.9fr] lg:gap-14 lg:pb-32 lg:pt-20 xl:px-14">
-          <div>
-            <div className="relative inline-flex pt-[28px]">
+        <div className="relative z-10 mx-auto grid w-full max-w-[96rem] grid-cols-1 gap-9 px-4 pb-24 pt-12 sm:px-6 sm:pb-28 sm:pt-14 md:grid-cols-2 md:gap-x-10 md:gap-y-12 md:px-8 md:pb-32 md:pt-16 lg:px-10 xl:grid-cols-[1.1fr_1.6fr_0.9fr] xl:gap-14 xl:px-14 xl:pb-32 xl:pt-20">
+          <div className="min-w-0">
+            <div className="relative inline-flex pt-[24px] sm:pt-[26px] xl:pt-[28px]">
               <MapPinIcon
-                className="absolute left-[73px] top-[-9px] z-20 h-[40px] w-[40px] text-[#bda27c]/75"
+                className="absolute left-[62px] top-[-5px] z-20 h-[34px] w-[34px] text-[#bda27c]/75 sm:left-[68px] sm:top-[-7px] sm:h-[37px] sm:w-[37px] xl:left-[73px] xl:top-[-9px] xl:h-[40px] xl:w-[40px]"
                 fill="currentColor"
                 strokeWidth={1.1}
               />
@@ -284,44 +284,49 @@ export function Footer() {
                   alt="AD Consult"
                   width={130}
                   height={100}
-                  className="h-auto w-[120px] object-contain"
+                  className="h-auto w-[102px] object-contain sm:w-[112px] xl:w-[120px]"
                 />
               </Link>
             </div>
 
-            <p className="mt-6 max-w-[360px] text-base leading-7 text-[#2b2768]/85">
+            <p className="mt-5 max-w-[390px] text-[14px] leading-6 text-[#2b2768]/85 sm:mt-6 sm:text-[15px] sm:leading-7 xl:max-w-[360px] xl:text-base">
               We offer consultation services to students and professionals who
               aspire to pursue higher education or career opportunities abroad.
             </p>
 
-            <div className="mt-8">
-              <h3 className="text-xl font-bold">Working Hour</h3>
+            <div className="mt-6 sm:mt-7 xl:mt-8">
+              <h3 className="text-[18px] font-bold sm:text-[19px] xl:text-xl">
+                Working Hour
+              </h3>
 
-              <p className="mt-4 text-sm font-medium uppercase tracking-wide sm:text-base">
+              <p className="mt-3 text-[12px] font-medium uppercase leading-6 tracking-wide min-[390px]:text-[13px] sm:mt-4 sm:text-[14px] xl:text-base">
                 Monday to Friday : 09 AM - 06 PM
               </p>
 
-              <p className="mt-2 text-sm font-medium uppercase tracking-wide sm:text-base">
+              <p className="mt-1 text-[12px] font-medium uppercase leading-6 tracking-wide min-[390px]:text-[13px] sm:mt-2 sm:text-[14px] xl:text-base">
                 Closed on weekends
               </p>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 sm:gap-10">
+          <div className="grid grid-cols-2 gap-x-5 gap-y-8 sm:gap-x-8 md:gap-x-10 xl:gap-10">
             {footerLinks.map((item) => (
               <div key={item.title} className="min-w-0">
-                <h3 className="text-xl font-bold">{item.title}</h3>
+                <h3 className="text-[17px] font-bold min-[390px]:text-[18px] sm:text-[19px] xl:text-xl">
+                  {item.title}
+                </h3>
 
-                <ul className="mt-5 space-y-4">
+                <ul className="mt-4 space-y-3 sm:mt-5 sm:space-y-4">
                   {item.items.map((subItem) => (
                     <li key={subItem.title}>
                       <Link
                         prefetch={false}
                         href={subItem.href}
                         target={item.target}
-                        className="group flex items-start gap-2 text-base leading-6 text-[#2b2768]/90 transition-colors hover:text-[#ff8f00]"
+                        className="group flex items-start gap-1.5 text-[13px] leading-5 text-[#2b2768]/90 transition-colors hover:text-[#ff8f00] min-[390px]:text-[14px] sm:gap-2 sm:text-[15px] sm:leading-6 xl:text-base"
                       >
-                        <ChevronRightIcon className="mt-1 h-4 w-4 shrink-0 text-[#ff8f00]" />
+                        <ChevronRightIcon className="mt-[3px] h-3.5 w-3.5 shrink-0 text-[#ff8f00] sm:mt-1 sm:h-4 sm:w-4" />
+
                         <span className="min-w-0 break-words">
                           {subItem.title}
                         </span>
@@ -333,58 +338,62 @@ export function Footer() {
             ))}
           </div>
 
-          <div className="min-w-0">
-            <h3 className="text-xl font-bold">Location</h3>
+          <div className="min-w-0 md:col-span-2 xl:col-span-1">
+            <div className="rounded-[22px] border border-[#2b2768]/10 bg-white/15 p-5 backdrop-blur-[1px] sm:rounded-[24px] sm:p-6 xl:border-0 xl:bg-transparent xl:p-0 xl:backdrop-blur-none">
+              <h3 className="text-[18px] font-bold sm:text-[19px] xl:text-xl">
+                Location
+              </h3>
 
-            <div className="mt-5 space-y-5">
-              <div className="flex items-start gap-3">
-                <MapPinIcon className="mt-1 h-5 w-5 shrink-0 text-[#ff8f00]" />
+              <div className="mt-4 grid grid-cols-1 gap-4 sm:mt-5 sm:grid-cols-2 sm:gap-5 md:grid-cols-3 xl:grid-cols-1 xl:space-y-0">
+                <div className="flex items-start gap-3">
+                  <MapPinIcon className="mt-1 h-[18px] w-[18px] shrink-0 text-[#ff8f00] sm:h-5 sm:w-5" />
 
-                <p className="min-w-0 text-base leading-7 text-[#2b2768]/90">
-                  Level 1, 154 Marsden street,
-                  <br />
-                  Parramatta 2150 NSW
-                </p>
-              </div>
+                  <p className="min-w-0 text-[14px] leading-6 text-[#2b2768]/90 sm:text-[15px] sm:leading-7 xl:text-base">
+                    Level 1, 154 Marsden street,
+                    <br />
+                    Parramatta 2150 NSW
+                  </p>
+                </div>
 
-              <div className="flex min-w-0 items-start gap-3">
-                <MailIcon className="mt-1 h-5 w-5 shrink-0 text-[#ff8f00]" />
-
-                <Link
-                  prefetch={false}
-                  href="mailto:consult@adxps.com.au"
-                  className="min-w-0 break-words text-base leading-7 text-[#2b2768]/90 transition-colors hover:text-[#ff8f00]"
-                >
-                  consult@adxps.com.au
-                </Link>
-              </div>
-
-              <div className="flex items-start gap-3">
-                <PhoneIcon className="mt-1 h-5 w-5 shrink-0 text-[#ff8f00]" />
-
-                <div className="flex min-w-0 flex-col gap-1 text-base text-[#2b2768]/90">
-                  <Link
-                    prefetch={false}
-                    href="tel:+61290598258"
-                    className="transition-colors hover:text-[#ff8f00]"
-                  >
-                    (02) 9059 8258
-                  </Link>
+                <div className="flex min-w-0 items-start gap-3">
+                  <MailIcon className="mt-1 h-[18px] w-[18px] shrink-0 text-[#ff8f00] sm:h-5 sm:w-5" />
 
                   <Link
                     prefetch={false}
-                    href="tel:+61451618045"
-                    className="transition-colors hover:text-[#ff8f00]"
+                    href="mailto:consult@adxps.com.au"
+                    className="min-w-0 break-words text-[14px] leading-6 text-[#2b2768]/90 transition-colors hover:text-[#ff8f00] sm:text-[15px] sm:leading-7 xl:text-base"
                   >
-                    +61 451 618 045
+                    consult@adxps.com.au
                   </Link>
+                </div>
+
+                <div className="flex items-start gap-3">
+                  <PhoneIcon className="mt-1 h-[18px] w-[18px] shrink-0 text-[#ff8f00] sm:h-5 sm:w-5" />
+
+                  <div className="flex min-w-0 flex-col gap-1 text-[14px] leading-6 text-[#2b2768]/90 sm:text-[15px] xl:text-base">
+                    <Link
+                      prefetch={false}
+                      href="tel:+61290598258"
+                      className="transition-colors hover:text-[#ff8f00]"
+                    >
+                      (02) 9059 8258
+                    </Link>
+
+                    <Link
+                      prefetch={false}
+                      href="tel:+61451618045"
+                      className="transition-colors hover:text-[#ff8f00]"
+                    >
+                      +61 451 618 045
+                    </Link>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
         </div>
 
-        <div className="pointer-events-none absolute bottom-0 left-0 z-10 h-[90px] w-full sm:h-[110px] lg:h-[120px]">
+        <div className="pointer-events-none absolute bottom-0 left-0 z-10 h-[72px] w-full sm:h-[90px] md:h-[105px] xl:h-[120px]">
           <svg
             viewBox="0 0 1600 120"
             preserveAspectRatio="none"
@@ -459,30 +468,42 @@ export function Footer() {
       </div>
 
       <div className="relative bg-[#fff7e9]">
-        <div className="mx-auto flex w-full max-w-[96rem] flex-col items-center justify-between gap-5 px-4 py-6 sm:px-6 md:flex-row md:px-10 xl:px-14">
+        <div className="mx-auto flex w-full max-w-[96rem] flex-col items-center justify-between gap-4 px-4 py-5 sm:px-6 sm:py-6 md:gap-5 md:px-8 lg:flex-row lg:px-10 xl:px-14">
           <div className="flex items-center gap-5">
-            <span className="text-lg font-bold" aria-label="Facebook">
+            <span
+              className="text-lg font-bold"
+              aria-label="Facebook"
+            >
               f
             </span>
 
-            <span className="text-lg font-bold" aria-label="Instagram">
+            <span
+              className="text-lg font-bold"
+              aria-label="Instagram"
+            >
               ◎
             </span>
 
-            <span className="text-lg font-medium" aria-label="X">
+            <span
+              className="text-lg font-medium"
+              aria-label="X"
+            >
               X
             </span>
 
-            <span className="text-sm font-bold" aria-label="LinkedIn">
+            <span
+              className="text-sm font-bold"
+              aria-label="LinkedIn"
+            >
               in
             </span>
           </div>
 
-          <p className="text-center text-sm text-[#2b2768]/80 sm:text-base">
+          <p className="text-center text-[13px] text-[#2b2768]/80 sm:text-sm md:text-[15px] xl:text-base">
             © AD Consult {new Date().getFullYear()} | All Rights Reserved
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-sm sm:text-base">
+          <div className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-[13px] sm:gap-x-6 sm:text-sm md:text-[15px] xl:text-base">
             <Link
               prefetch={false}
               href="/terms-of-service"

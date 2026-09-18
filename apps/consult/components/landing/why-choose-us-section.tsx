@@ -138,27 +138,35 @@ function DesktopCard({ item }: { item: WhyChooseItem }) {
   );
 }
 
-function MobileCard({ item }: { item: WhyChooseItem }) {
-  const isMiddle = item.type === "middle";
+function MobileCard({
+  item,
+  index,
+}: {
+  item: WhyChooseItem;
+  index: number;
+}) {
+  const imageFirst = index % 2 === 0;
 
   return (
     <article
-      className="mx-auto w-full max-w-[330px] overflow-hidden rounded-[999px] text-white"
+      className="relative overflow-hidden rounded-[28px] px-4 py-4 text-white shadow-[0_12px_28px_rgba(42,38,98,0.10)]"
       style={{
         backgroundColor: item.backgroundColor,
       }}
     >
-      {isMiddle && (
-        <div className="relative mx-[4px] mt-[4px] aspect-square overflow-hidden rounded-full bg-white">
+      <div
+        className={`flex items-center gap-4 ${
+          imageFirst ? "flex-row" : "flex-row-reverse"
+        }`}
+      >
+        <div className="relative h-[108px] w-[108px] shrink-0 overflow-hidden rounded-full bg-white ring-2 ring-white/30 min-[390px]:h-[118px] min-[390px]:w-[118px]">
           <Image
             src={item.imageUrl}
             alt={item.title}
             fill
-            sizes="(max-width: 640px) calc(100vw - 40px), 330px"
+            sizes="118px"
             className={
-              item.imageFit === "contain"
-                ? "object-contain"
-                : "object-cover"
+              item.imageFit === "contain" ? "object-contain" : "object-cover"
             }
             style={{
               objectPosition: item.imagePosition,
@@ -166,28 +174,73 @@ function MobileCard({ item }: { item: WhyChooseItem }) {
             }}
           />
         </div>
-      )}
 
-      <div
-        className={`px-4 text-center sm:px-5 ${
-          isMiddle
-            ? "pb-12 pt-5 sm:pb-16"
-            : "pb-7 pt-12 sm:pb-8 sm:pt-16"
-        }`}
-      >
-        <h3 className="text-[24px] font-semibold leading-tight sm:text-[28px]">
+        <div className="min-w-0 flex-1">
+          <h3 className="text-[20px] font-semibold leading-tight min-[390px]:text-[21px]">
+            {item.title}
+          </h3>
+
+          <ul className="mt-3 space-y-2">
+            {item.points.map((point) => (
+              <li
+                key={point}
+                className="flex items-start gap-2 text-[13px] leading-[1.45] min-[390px]:text-[14px]"
+              >
+                <CheckIcon
+                  strokeWidth={2}
+                  className="mt-[2px] h-[16px] w-[16px] shrink-0"
+                />
+
+                <span className="min-w-0">{point}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </article>
+  );
+}
+
+function TabletCard({ item }: { item: WhyChooseItem }) {
+  return (
+    <article
+      className="group flex min-h-[390px] min-w-0 flex-col overflow-hidden rounded-[38px] text-white shadow-[0_14px_32px_rgba(42,38,98,0.10)] transition-transform duration-300 ease-out hover:-translate-y-1.5"
+      style={{
+        backgroundColor: item.backgroundColor,
+      }}
+    >
+      <div className="px-4 pt-4">
+        <div className="relative mx-auto aspect-square w-full max-w-[210px] overflow-hidden rounded-full bg-white ring-2 ring-white/25 lg:max-w-[235px]">
+          <Image
+            src={item.imageUrl}
+            alt={item.title}
+            fill
+            sizes="(max-width: 1024px) 28vw, 235px"
+            className={
+              item.imageFit === "contain" ? "object-contain" : "object-cover"
+            }
+            style={{
+              objectPosition: item.imagePosition,
+              transform: `scale(${item.imageScale})`,
+            }}
+          />
+        </div>
+      </div>
+
+      <div className="flex flex-1 flex-col px-4 pb-6 pt-5 text-center lg:px-5">
+        <h3 className="text-[21px] font-semibold leading-tight lg:text-[24px]">
           {item.title}
         </h3>
 
-        <ul className="mx-auto mt-3 w-fit max-w-full space-y-1 text-left">
+        <ul className="mx-auto mt-4 w-full max-w-[220px] space-y-2 text-left">
           {item.points.map((point) => (
             <li
               key={point}
-              className="flex items-start gap-2 text-[15px] leading-6 sm:text-[17px] sm:leading-7"
+              className="flex items-start gap-2 text-[13px] leading-[1.45] lg:text-[14px]"
             >
               <CheckIcon
                 strokeWidth={2}
-                className="mt-1 h-[18px] w-[18px] shrink-0 sm:h-[19px] sm:w-[19px]"
+                className="mt-[2px] h-[16px] w-[16px] shrink-0 lg:h-[17px] lg:w-[17px]"
               />
 
               <span className="min-w-0">{point}</span>
@@ -195,26 +248,6 @@ function MobileCard({ item }: { item: WhyChooseItem }) {
           ))}
         </ul>
       </div>
-
-      {!isMiddle && (
-        <div className="relative mx-[4px] mb-[4px] aspect-square overflow-hidden rounded-full bg-white">
-          <Image
-            src={item.imageUrl}
-            alt={item.title}
-            fill
-            sizes="(max-width: 640px) calc(100vw - 40px), 330px"
-            className={
-              item.imageFit === "contain"
-                ? "object-contain"
-                : "object-cover"
-            }
-            style={{
-              objectPosition: item.imagePosition,
-              transform: `scale(${item.imageScale})`,
-            }}
-          />
-        </div>
-      )}
     </article>
   );
 }
@@ -321,28 +354,36 @@ export function WhyChooseUsSection() {
         </RevealWrapper>
       </div>
 
-      <div className="mx-auto w-full max-w-[760px] px-4 pb-14 pt-12 sm:px-6 sm:pb-16 sm:pt-16 md:px-8 xl:hidden">
+      <div className="mx-auto w-full px-4 pb-14 pt-12 sm:px-6 sm:pb-16 sm:pt-16 md:px-8 md:pb-20 md:pt-20 xl:hidden">
         <RevealWrapper>
-          <div className="mx-auto mb-10 w-full max-w-[500px] rounded-[18px] border border-[#2A2662] px-4 py-5 text-center sm:mb-12 sm:px-6 sm:py-6">
+          <div className="mx-auto mb-8 w-full max-w-[520px] rounded-[18px] border border-[#2A2662] bg-[#FFF4E1]/40 px-4 py-5 text-center sm:mb-10 sm:px-6 sm:py-6 md:mb-12 md:max-w-[650px] md:px-8 md:py-7">
             <p className="mb-2 text-[12px] font-medium uppercase tracking-[0.14em] text-[#2A2662] sm:text-sm sm:tracking-[0.16em]">
               Why Choose Us
             </p>
 
-            <h2 className="text-[26px] font-semibold leading-[1.2] text-[#2A2662] sm:text-[30px] sm:leading-tight">
+            <h2 className="text-[26px] font-semibold leading-[1.2] tracking-[-0.4px] text-[#2A2662] sm:text-[30px] md:text-[34px] md:leading-[1.15]">
               Find Out What Makes Us Different From Others
             </h2>
 
-            <p className="mt-3 text-[14px] leading-6 text-[#6F6F70] sm:mt-4 sm:text-[16px] sm:leading-7">
+            <p className="mx-auto mt-3 max-w-[560px] text-[14px] leading-6 text-[#6F6F70] sm:mt-4 sm:text-[16px] sm:leading-7 md:text-[17px]">
               We provide personalised education and visa guidance with
               professional support throughout every stage of your journey.
             </p>
           </div>
         </RevealWrapper>
 
-        <div className="space-y-8 sm:space-y-10">
+        <div className="mx-auto max-w-[520px] space-y-4 md:hidden">
           {whyChooseUsItems.map((item, index) => (
-            <RevealWrapper key={item.id} delay={index * 0.15}>
-              <MobileCard item={item} />
+            <RevealWrapper key={item.id} delay={index * 0.12}>
+              <MobileCard item={item} index={index} />
+            </RevealWrapper>
+          ))}
+        </div>
+
+        <div className="mx-auto hidden w-full max-w-[1050px] grid-cols-3 gap-4 md:grid lg:gap-6">
+          {whyChooseUsItems.map((item, index) => (
+            <RevealWrapper key={item.id} delay={index * 0.12}>
+              <TabletCard item={item} />
             </RevealWrapper>
           ))}
         </div>

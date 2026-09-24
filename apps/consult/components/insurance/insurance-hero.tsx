@@ -61,9 +61,9 @@ export default function InsuranceHero() {
           <div className="absolute inset-0 bg-gradient-to-r from-[#292568]/35 via-[#292568]/12 to-[#292568]/35" />
         </div>
 
-        <div className="relative z-10 mx-auto w-full max-w-[1720px] px-3 pb-[115px] pt-10 min-[390px]:px-4 sm:px-6 sm:pb-[135px] sm:pt-12 md:px-8 md:pb-[150px] md:pt-14 lg:px-10 lg:pb-[155px] lg:pt-16 xl:grid xl:grid-cols-[minmax(0,760px)_minmax(0,715px)] xl:items-start xl:gap-[60px] xl:px-[96px] xl:pb-[150px] xl:pt-[64px] 2xl:gap-[75px]">
+        <div className="relative z-10 mx-auto w-full max-w-[80rem] px-3 pb-[115px] pt-10 min-[390px]:px-4 sm:px-6 sm:pb-[135px] sm:pt-12 md:px-8 md:pb-[150px] md:pt-14 lg:px-10 lg:pb-[155px] lg:pt-16 xl:grid xl:grid-cols-[minmax(0,1.02fr)_minmax(0,0.98fr)] xl:items-start xl:gap-8 xl:px-6 xl:pb-[150px] xl:pt-[64px] 2xl:gap-10">
           <div className="relative min-w-0">
-            <h1 className="font-display text-[34px] font-semibold leading-[1.08] tracking-[-0.025em] text-white min-[390px]:text-[37px] sm:text-[43px] md:text-[48px] lg:text-[52px] xl:text-[55px]">
+            <h1 className="max-w-[600px] font-display text-[34px] font-semibold leading-[1.08] tracking-[-0.025em] text-white min-[390px]:text-[37px] sm:text-[43px] md:text-[48px] lg:text-[52px] xl:text-[54px]">
               Health Insurance Support
               <br className="hidden sm:block" />
               <span className="sm:hidden"> </span>
@@ -73,7 +73,7 @@ export default function InsuranceHero() {
               Applicants
             </h1>
 
-            <p className="mt-5 max-w-[770px] text-[14px] font-normal leading-[1.7] text-white/95 min-[390px]:text-[15px] sm:text-[16px] sm:leading-[1.8] md:text-[17px] xl:text-[18px]">
+            <p className="mt-5 max-w-[620px] text-[14px] font-normal leading-[1.7] text-white/95 min-[390px]:text-[15px] sm:text-[16px] sm:leading-[1.8] md:text-[17px] xl:text-[18px]">
               If a visa application has been refused, or a visa has been
               cancelled, you may be able to apply for a merits review at the
               Administrative Review Tribunal (ART) — Australia&apos;s tribunal
@@ -122,8 +122,8 @@ export default function InsuranceHero() {
             </div>
           </div>
 
-          <div className="relative z-20 mt-9 w-full sm:mt-11 md:mt-12 xl:mt-[52px] xl:self-start xl:translate-y-[70px]">
-            <div className="relative mx-auto w-full max-w-[820px] overflow-hidden rounded-[16px] border border-[#78685d] bg-[#19164b] px-4 pb-4 pt-6 shadow-[0_16px_38px_rgba(12,9,51,0.2)] min-[390px]:px-5 sm:rounded-[18px] sm:px-6 sm:pb-5 sm:pt-7 md:px-7 xl:flex xl:h-[590px] xl:max-w-[690px] xl:flex-col xl:px-[49px] xl:pb-[24px] xl:pt-[27px]">
+          <div className="relative z-20 mt-9 w-full sm:mt-11 md:mt-12 xl:mt-0 xl:self-start xl:justify-self-end">
+            <div className="relative mx-auto w-full max-w-[820px] overflow-hidden rounded-[16px] border border-[#78685d] bg-[#19164b] px-4 pb-4 pt-6 shadow-[0_16px_38px_rgba(12,9,51,0.2)] min-[390px]:px-5 sm:rounded-[18px] sm:px-6 sm:pb-5 sm:pt-7 md:px-7 xl:mx-0 xl:flex xl:h-[560px] xl:max-w-[560px] xl:flex-col xl:px-8 xl:pb-6 xl:pt-7 2xl:max-w-[575px]">
               <div className="absolute left-4 right-4 top-0 h-[4px] rounded-full bg-gradient-to-r from-[#f59618] via-[#d9617e] to-[#f59618] sm:left-5 sm:right-5 sm:h-[5px]" />
 
               <p className="text-[13px] font-semibold text-[#ff9817] min-[390px]:text-[14px] sm:text-[16px] xl:shrink-0 xl:text-[17px]">
@@ -157,7 +157,7 @@ export default function InsuranceHero() {
                         {item.title}
                       </h2>
 
-                      <p className="mt-2 text-[11px] font-normal leading-[1.6] text-[#aaa7bf] min-[390px]:text-[11.5px] sm:text-[13px] sm:leading-6 md:text-[14px] xl:mt-1 xl:max-w-[560px] xl:text-[16px] xl:leading-[1.6]">
+                      <p className="mt-2 text-[11px] font-normal leading-[1.6] text-[#aaa7bf] min-[390px]:text-[11.5px] sm:text-[13px] sm:leading-6 md:text-[14px] xl:mt-1 xl:max-w-[460px] xl:text-[15px] xl:leading-[1.6]">
                         {item.description}
                       </p>
                     </div>

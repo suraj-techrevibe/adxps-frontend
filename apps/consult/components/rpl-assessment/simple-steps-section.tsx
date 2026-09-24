@@ -67,21 +67,27 @@ export function SimpleStepsSection({
               {rplSteps.map((step) => (
                 <article
                   key={step.id}
-                  className="group relative flex min-h-[205px] flex-col overflow-hidden rounded-[18px] border border-[#e7e3f3] bg-white p-4 shadow-[0_8px_24px_rgba(36,26,94,0.08)] transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_16px_34px_rgba(36,26,94,0.15)] min-[390px]:min-h-[215px] min-[390px]:p-5 sm:min-h-[230px] sm:rounded-[20px] sm:p-6 md:min-h-[225px] md:p-4 lg:min-h-[235px] lg:p-5"
+                  className="group relative flex min-h-[205px] flex-col overflow-hidden rounded-[18px] border border-[#e7e3f3] bg-white p-4 shadow-[0_8px_24px_rgba(36,26,94,0.08)] transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#ff9418]/35 hover:shadow-[0_16px_34px_rgba(36,26,94,0.15)] min-[390px]:min-h-[215px] min-[390px]:p-5 sm:min-h-[230px] sm:rounded-[20px] sm:p-6 md:min-h-[225px] md:p-4 lg:min-h-[235px] lg:p-5"
                 >
+                  <div className="pointer-events-none absolute -left-8 -top-8 h-24 w-24 rounded-full bg-[#ff9418]/0 blur-2xl transition-all duration-300 group-hover:bg-[#ff9418]/10" />
+
                   <div className="flex items-start justify-between gap-3">
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_30%,_#3d3391,_#221a5e_70%)] text-[17px] font-bold leading-none text-white shadow-md min-[390px]:h-12 min-[390px]:w-12 min-[390px]:text-[18px] sm:h-[54px] sm:w-[54px] sm:text-xl">
-                      {step.number}
+                    <div className="relative">
+                      <div className="absolute inset-0 rounded-full bg-[#ff9418]/0 transition-all duration-300 group-hover:scale-[1.35] group-hover:bg-[#ff9418]/15 group-hover:blur-[6px]" />
+
+                      <div className="relative flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_30%,_#3d3391,_#221a5e_70%)] text-[17px] font-bold leading-none text-white shadow-md ring-0 ring-[#ff9418]/20 transition-all duration-300 ease-out group-hover:-rotate-3 group-hover:scale-110 group-hover:ring-4 group-hover:shadow-[0_10px_25px_rgba(255,148,24,0.3)] min-[390px]:h-12 min-[390px]:w-12 min-[390px]:text-[18px] sm:h-[54px] sm:w-[54px] sm:text-xl">
+                        {step.number}
+                      </div>
                     </div>
 
-                    <span className="mt-2 block h-[4px] w-8 rounded-full bg-[#ff9418]/65 transition-all duration-300 group-hover:w-11" />
+                    <span className="mt-2 block h-[4px] w-8 rounded-full bg-[#ff9418]/65 transition-all duration-300 group-hover:w-12 group-hover:bg-[#ff9418]" />
                   </div>
 
-                  <h3 className="mt-4 text-[15px] font-bold leading-[1.25] text-[#241a5e] min-[390px]:text-[16px] sm:mt-5 sm:text-[18px] md:text-[16px] lg:text-[18px]">
+                  <h3 className="mt-4 text-[15px] font-bold leading-[1.25] text-[#241a5e] transition-colors duration-300 group-hover:text-[#d97808] min-[390px]:text-[16px] sm:mt-5 sm:text-[18px] md:text-[16px] lg:text-[18px]">
                     {step.title}
                   </h3>
 
-                  <p className="mt-2.5 text-[10.5px] leading-[1.6] text-muted-foreground min-[390px]:text-[11px] sm:mt-3 sm:text-[13px] sm:leading-6 md:text-[11.5px] lg:text-[13px]">
+                  <p className="mt-2.5 text-[10.5px] leading-[1.6] text-muted-foreground transition-colors duration-300 group-hover:text-[#5f5a6e] min-[390px]:text-[11px] sm:mt-3 sm:text-[13px] sm:leading-6 md:text-[11.5px] lg:text-[13px]">
                     {step.description}
                   </p>
                 </article>
@@ -146,20 +152,26 @@ export function SimpleStepsSection({
               {rplSteps.map((step, index) => (
                 <div
                   key={step.id}
-                  className={`relative grid grid-cols-[70px_minmax(0,1fr)] items-start gap-x-10 ${
+                  className={`group relative grid cursor-default grid-cols-[70px_minmax(0,1fr)] items-start gap-x-10 ${
                     index === rplSteps.length - 1 ? "pb-0" : "pb-20"
                   }`}
                 >
-                  <div className="relative z-10 flex h-[70px] w-[70px] shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_30%,_#3d3391,_#221a5e_70%)] text-3xl font-bold leading-none text-white shadow-md">
-                    {step.number}
+                  <div className="relative z-10">
+                    <div className="absolute inset-0 rounded-full bg-[#ff9418]/0 transition-all duration-300 ease-out group-hover:scale-[1.45] group-hover:bg-[#ff9418]/15 group-hover:blur-[9px]" />
+
+                    <div className="relative flex h-[70px] w-[70px] shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_30%,_#3d3391,_#221a5e_70%)] text-3xl font-bold leading-none text-white shadow-md ring-0 ring-[#ff9418]/20 transition-all duration-300 ease-out group-hover:-rotate-3 group-hover:scale-110 group-hover:ring-[5px] group-hover:shadow-[0_12px_30px_rgba(255,148,24,0.32)]">
+                      {step.number}
+                    </div>
                   </div>
 
-                  <div className="min-w-0 self-start text-left">
-                    <h3 className="text-xl font-bold leading-[1.2] text-[#241a5e]">
+                  <div className="-m-4 min-w-0 self-start rounded-[18px] p-4 text-left transition-all duration-300 ease-out group-hover:translate-x-1 group-hover:bg-white/45 group-hover:shadow-[0_10px_30px_rgba(36,26,94,0.06)]">
+                    <h3 className="text-xl font-bold leading-[1.2] text-[#241a5e] transition-colors duration-300 group-hover:text-[#d97808]">
                       {step.title}
                     </h3>
 
-                    <p className="mt-3 max-w-[520px] text-base leading-7 text-muted-foreground">
+                    <span className="mt-2 block h-[3px] w-0 rounded-full bg-[#ff9418] transition-all duration-300 group-hover:w-12" />
+
+                    <p className="mt-3 max-w-[520px] text-base leading-7 text-muted-foreground transition-colors duration-300 group-hover:text-[#5f5a6e]">
                       {step.description}
                     </p>
                   </div>

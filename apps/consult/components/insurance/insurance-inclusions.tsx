@@ -107,6 +107,40 @@ export default function InsuranceInclusions() {
 
       <div className="relative hidden xl:block">
         <svg
+          width="0"
+          height="0"
+          className="absolute"
+          aria-hidden="true"
+        >
+          <defs>
+            <clipPath
+              id="insuranceRoundedImageClip"
+              clipPathUnits="objectBoundingBox"
+            >
+              <path
+                d="
+                  M 0.487 0.010
+
+                  L 0.973 0.156
+                  Q 1 0.164 0.995 0.206
+
+                  L 0.901 0.958
+                  Q 0.896 1 0.851 0.990
+
+                  L 0.045 0.803
+                  Q 0 0.793 0.023 0.753
+
+                  L 0.427 0.048
+                  Q 0.454 0 0.487 0.010
+
+                  Z
+                "
+              />
+            </clipPath>
+          </defs>
+        </svg>
+
+        <svg
           viewBox="0 0 1807 907"
           preserveAspectRatio="none"
           aria-hidden="true"
@@ -250,8 +284,7 @@ export default function InsuranceInclusions() {
             <div
               className="absolute left-[42.3%] top-[28.7%] z-20 h-[67%] w-[57.5%] overflow-hidden"
               style={{
-                clipPath:
-                  "polygon(45.4% 0%, 100% 16.4%, 89.6% 100%, 0% 79.3%)",
+                clipPath: "url(#insuranceRoundedImageClip)",
               }}
             >
               <div className="absolute -inset-[12%] rotate-[10deg]">

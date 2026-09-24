@@ -8,7 +8,6 @@ export interface WhyAustraliaReason {
   icon: string;
   title: string;
   description: string;
-  highlighted?: boolean;
 }
 
 export const whyAustraliaReasons: WhyAustraliaReason[] = [
@@ -18,7 +17,6 @@ export const whyAustraliaReasons: WhyAustraliaReason[] = [
     title: "World-Class Education",
     description:
       "8 Australian universities in the global top 100. Degrees recognised worldwide.",
-    highlighted: true,
   },
   {
     id: "2",
@@ -88,11 +86,7 @@ export function WhyAustralia() {
           {whyAustraliaReasons.map((reason) => (
             <Card
               key={reason.id}
-              className={`group h-full overflow-hidden border-2 bg-[#fdf1e0] shadow-sm transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-[#f0954a] hover:shadow-md ${
-                reason.highlighted
-                  ? "border-[#f0a261]/55"
-                  : "border-[#fdf1e0]"
-              }`}
+              className="group h-full overflow-hidden border-2 border-[#fdf1e0] bg-[#fdf1e0] shadow-sm transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-[#f0954a] hover:shadow-md"
             >
               <CardContent className="flex h-full min-h-[240px] flex-col p-4 min-[390px]:min-h-[250px] min-[390px]:p-4 sm:min-h-[270px] sm:p-5 md:min-h-[280px] md:p-6 lg:min-h-[300px] lg:p-8">
                 <div className="flex items-start justify-between gap-2">

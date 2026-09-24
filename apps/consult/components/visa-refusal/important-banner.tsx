@@ -7,169 +7,124 @@ export function ImportantBanner() {
       <div className="relative mx-auto w-full max-w-[80rem] overflow-hidden rounded-[22px] bg-[#969696] min-[390px]:rounded-[26px] sm:rounded-[30px] md:rounded-[34px]">
         <svg
           className="pointer-events-none absolute inset-0 h-full w-full"
-          viewBox="0 0 1280 360"
+          viewBox="0 0 1440 420"
           preserveAspectRatio="none"
           fill="none"
           aria-hidden="true"
         >
           <defs>
             <linearGradient
-              id="mainRibbonStroke"
+              id="importantLeftFlow"
               x1="0"
-              y1="0"
-              x2="1280"
-              y2="360"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop offset="0%" stopColor="#4e4690" stopOpacity="0.58" />
-              <stop offset="45%" stopColor="#7067b2" stopOpacity="0.52" />
-              <stop offset="100%" stopColor="#453d83" stopOpacity="0.6" />
-            </linearGradient>
-
-            <linearGradient
-              id="secondaryRibbonStroke"
-              x1="1280"
               y1="40"
-              x2="0"
-              y2="320"
+              x2="1440"
+              y2="390"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor="#5b53a4" stopOpacity="0.48" />
-              <stop offset="45%" stopColor="#8b82c5" stopOpacity="0.42" />
-              <stop offset="100%" stopColor="#4b438b" stopOpacity="0.48" />
+              <stop offset="0%" stopColor="#40377f" stopOpacity="0.42" />
+              <stop offset="38%" stopColor="#574e97" stopOpacity="0.37" />
+              <stop offset="72%" stopColor="#6760a8" stopOpacity="0.33" />
+              <stop offset="100%" stopColor="#40377f" stopOpacity="0.36" />
             </linearGradient>
 
             <linearGradient
-              id="softRibbonFillOne"
-              x1="0"
-              y1="0"
-              x2="1280"
-              y2="360"
+              id="importantRightFlow"
+              x1="900"
+              y1="-60"
+              x2="1440"
+              y2="430"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor="#746cc0" stopOpacity="0.06" />
-              <stop offset="50%" stopColor="#9a91d7" stopOpacity="0.14" />
-              <stop offset="100%" stopColor="#6158a6" stopOpacity="0.06" />
-            </linearGradient>
-
-            <linearGradient
-              id="softRibbonFillTwo"
-              x1="1280"
-              y1="0"
-              x2="0"
-              y2="360"
-              gradientUnits="userSpaceOnUse"
-            >
-              <stop offset="0%" stopColor="#7068ba" stopOpacity="0.05" />
-              <stop offset="50%" stopColor="#958cd3" stopOpacity="0.11" />
-              <stop offset="100%" stopColor="#5b529d" stopOpacity="0.05" />
+              <stop offset="0%" stopColor="#40377f" stopOpacity="0.4" />
+              <stop offset="46%" stopColor="#5c549b" stopOpacity="0.36" />
+              <stop offset="100%" stopColor="#453d86" stopOpacity="0.39" />
             </linearGradient>
           </defs>
 
-          <path
-            d="
-              M -90 74
-              C 120 34, 280 78, 460 150
-              C 630 218, 790 248, 1000 170
-              C 1130 122, 1220 82, 1370 55
-            "
-            stroke="url(#softRibbonFillOne)"
-            strokeWidth="34"
-            strokeLinecap="round"
-          />
-
-          <path
-            d="
-              M -80 332
-              C 150 240, 320 194, 500 206
-              C 680 218, 850 318, 1040 288
-              C 1160 270, 1245 208, 1370 178
-            "
-            stroke="url(#softRibbonFillTwo)"
-            strokeWidth="30"
-            strokeLinecap="round"
-          />
-
+          {/* Wide left ribbon */}
           <g
-            stroke="url(#mainRibbonStroke)"
-            strokeWidth="1.15"
+            stroke="url(#importantLeftFlow)"
+            strokeWidth="1.2"
             strokeLinecap="round"
           >
-            {Array.from({ length: 16 }).map((_, index) => {
-              const startY = 26 + index * 8;
-              const midLift = index * 7;
-              const rightEndY = 24 + index * 15;
+            {Array.from({ length: 17 }).map((_, index) => (
+              <path
+                key={`left-flow-${index}`}
+                d={`
+                  M -100 ${40 + index * 16}
 
-              return (
-                <path
-                  key={`upper-${index}`}
-                  d={`
-                    M -60 ${startY}
-                    C 150 ${startY - 5},
-                      300 ${80 + index * 2},
-                      470 ${138 + midLift}
-                    C 630 ${194 + midLift},
-                      810 ${238 - index * 4},
-                      980 ${188 - index * 6}
-                    C 1100 ${140 - index * 2},
-                      1210 ${52 + index * 7},
-                      1340 ${rightEndY}
-                  `}
-                />
-              );
-            })}
+                  C 70 ${52 + index * 7},
+                    195 ${84 + index * 8},
+                    320 ${138 + index * 9}
+
+                  C 450 ${194 + index * 8},
+                    545 ${250 + index * 7},
+                    665 ${290 + index * 6}
+
+                  C 800 ${336 + index * 4},
+                    940 ${358 + index * 2},
+                    1080 ${348 - index * 3}
+
+                  C 1210 ${340 - index * 4},
+                    1320 ${302 - index * 6},
+                    1530 ${246 - index * 8}
+                `}
+              />
+            ))}
           </g>
 
+          {/* Wide top-right descending ribbon */}
           <g
-            stroke="url(#secondaryRibbonStroke)"
-            strokeWidth="1.05"
+            stroke="url(#importantRightFlow)"
+            strokeWidth="1.2"
             strokeLinecap="round"
           >
-            {Array.from({ length: 13 }).map((_, index) => {
-              const startY = 346 - index * 10;
-              const midDrop = index * 6;
-              const rightEndY = 172 + index * 12;
+            {Array.from({ length: 16 }).map((_, index) => (
+              <path
+                key={`right-flow-${index}`}
+                d={`
+                  M ${840 + index * 23} -80
 
-              return (
-                <path
-                  key={`lower-${index}`}
-                  d={`
-                    M -55 ${startY}
-                    C 160 ${270 - index * 5},
-                      320 ${205 - index * 2},
-                      500 ${190 - midDrop}
-                    C 660 ${176 - midDrop},
-                      835 ${300 + index * 3},
-                      1020 ${286 - index * 5}
-                    C 1140 ${260 - index * 2},
-                      1235 ${220 - index * 1.5},
-                      1340 ${rightEndY}
-                  `}
-                />
-              );
-            })}
+                  C ${900 + index * 19} ${15 + index * 8},
+                    ${950 + index * 16} ${105 + index * 12},
+                    ${1010 + index * 14} ${190 + index * 15}
+
+                  C ${1080 + index * 12} ${275 + index * 13},
+                    ${1160 + index * 9} ${340 + index * 9},
+                    ${1250 + index * 6} ${380 + index * 5}
+
+                  C ${1340 + index * 4} ${420 - index * 3},
+                    ${1410 + index * 3} ${420 - index * 5},
+                    ${1530 + index * 2} ${370 - index * 7}
+                `}
+              />
+            ))}
           </g>
 
+          {/* Additional broad middle strands */}
           <g
-            stroke="#a79fdd"
+            stroke="#61599e"
             strokeWidth="0.9"
-            strokeOpacity="0.26"
+            strokeOpacity="0.24"
             strokeLinecap="round"
           >
             {Array.from({ length: 8 }).map((_, index) => (
               <path
-                key={`mid-${index}`}
+                key={`middle-flow-${index}`}
                 d={`
-                  M -40 ${132 + index * 12}
-                  C 160 ${100 + index * 4},
-                    320 ${118 + index * 3},
-                    500 ${155 + index * 8}
-                  C 650 ${190 + index * 9},
-                    820 ${250 - index * 7},
-                    1010 ${210 - index * 8}
-                  C 1140 ${182 - index * 5},
-                    1235 ${150 - index * 3},
-                    1340 ${138 + index * 7}
+                  M -100 ${125 + index * 16}
+
+                  C 120 ${140 + index * 7},
+                    290 ${180 + index * 8},
+                    470 ${228 + index * 9}
+
+                  C 650 ${280 + index * 7},
+                    820 ${322 + index * 5},
+                    1000 ${336 + index * 2}
+
+                  C 1170 ${350 - index * 3},
+                    1320 ${314 - index * 5},
+                    1530 ${254 - index * 7}
                 `}
               />
             ))}

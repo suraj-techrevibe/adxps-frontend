@@ -6,8 +6,9 @@ import {
   ChevronRightIcon,
   ChevronUpIcon,
 } from "lucide-react";
-import Link from "next/link";
 import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import React, { useState } from "react";
 
 import {
@@ -29,17 +30,18 @@ import {
   NavigationMenuItem,
   NavigationMenuList,
   NavigationMenuTrigger,
-  navigationMenuTriggerStyle,
 } from "@workspace/ui/components/navigation-menu";
-import { UserMenu } from "@/components/shared/user-menu";
-import { SheetButtons } from "@/components/shared/sheet-buttons";
 import { ScrollArea } from "@workspace/ui/components/scroll-area";
 import { DomainNavigationPopover } from "@workspace/ui/components/domain-navigation-popover";
 
+import { UserMenu } from "@/components/shared/user-menu";
+import { SheetButtons } from "@/components/shared/sheet-buttons";
 import { navLinks } from "@/constants/nav-links";
 import { domainNavItems } from "@/constants/domain-nav-items";
 
 export function Header() {
+  const pathname = usePathname();
+
   const [isServiceOpen, setIsServiceOpen] = useState<boolean>(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] =
     useState<boolean>(false);
@@ -49,19 +51,32 @@ export function Header() {
     setIsServiceOpen(false);
   };
 
-  const openServicesMenu = () => {
-    setIsServiceOpen(true);
-    setIsMobileMenuOpen(true);
+  const isPathActive = (href: string) => {
+    if (href === "/") {
+      return pathname === "/";
+    }
+
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
+  const isItemActive = (item: (typeof navLinks)[number]) => {
+    if (isPathActive(item.href)) {
+      return true;
+    }
+
+    return (
+      item.subItems?.some((subItem) => isPathActive(subItem.href)) ?? false
+    );
   };
 
   return (
-    <header className="sticky top-0 z-[100] w-full border-b border-black/[0.05] bg-background shadow-[0_2px_12px_rgba(0,0,0,0.06)]">
-      <div className="mx-auto flex h-16 w-full max-w-[80rem] items-center justify-between gap-3 bg-background px-4 sm:h-[72px] sm:px-6 md:px-8 min-[1200px]:px-6">
+    <header className="sticky top-0 z-[100] w-full border-b border-black/[0.05] bg-[#fffaf1] shadow-[0_2px_12px_rgba(0,0,0,0.05)]">
+      <div className="relative mx-auto flex h-16 w-full max-w-[80rem] items-center justify-between gap-3 px-4 sm:h-[72px] sm:px-6 md:px-8 min-[1200px]:h-[82px] min-[1200px]:px-6">
         <Link
           prefetch={false}
           href="/"
-          className="flex shrink-0 items-center"
           aria-label="AD Consult home"
+          className="flex shrink-0 items-center"
         >
           <Image
             unoptimized={true}
@@ -70,67 +85,85 @@ export function Header() {
             width={100}
             height={100}
             priority={true}
-            className="h-auto w-[38px] sm:w-[42px] md:w-[44px] min-[1200px]:w-10"
+            className="h-auto w-[44px] sm:w-[48px] md:w-[52px] min-[1200px]:w-[64px]"
           />
         </Link>
 
-        <NavigationMenu
-          viewport={false}
-          className="hidden min-[1200px]:flex"
-        >
-          <NavigationMenuList>
-            {navLinks.map((item) => {
-              if (item.subItems) {
+        <div className="hidden min-[1200px]:absolute min-[1200px]:bottom-0 min-[1200px]:left-[145px] min-[1200px]:right-[250px] min-[1200px]:top-0 min-[1200px]:flex min-[1200px]:items-center min-[1200px]:justify-center">
+          <NavigationMenu
+            viewport={false}
+            className="flex w-full max-w-full justify-center"
+          >
+            <NavigationMenuList className="flex w-full items-center justify-center gap-0 min-[1300px]:gap-0.5 min-[1400px]:gap-1">
+              {navLinks.map((item) => {
+                const active = isItemActive(item);
+
+                if (item.subItems) {
+                  return (
+                    <NavigationMenuItem key={item.title}>
+                      <NavigationMenuTrigger
+                        className={`h-[46px] cursor-pointer whitespace-nowrap rounded-[8px] border-0 bg-transparent px-2.5 text-[13px] font-medium shadow-none transition-all hover:bg-[#fff5e8] focus:bg-[#fff5e8] min-[1300px]:px-3 min-[1300px]:text-[14px] min-[1450px]:px-4 min-[1450px]:text-[15px] ${
+                          active
+                            ? "bg-[#FFF0D0] text-[#A85D00] hover:bg-[#FFF0D0] focus:bg-[#FFF0D0]"
+                            : "text-[#514D83] hover:text-[#2b2768]"
+                        }`}
+                      >
+                        {item.title}
+                      </NavigationMenuTrigger>
+
+                      <NavigationMenuContent>
+                        <ul className="grid w-[240px] gap-2 rounded-xl bg-white p-2 shadow-xl">
+                          {item.subItems.map((subItem) => {
+                            const subItemActive = isPathActive(subItem.href);
+
+                            return (
+                              <li key={subItem.title}>
+                                <Link
+                                  prefetch={false}
+                                  href={subItem.href}
+                                  className={`block select-none rounded-lg p-3 text-sm font-medium leading-none no-underline outline-none transition-colors ${
+                                    subItemActive
+                                      ? "bg-[#FFF0D0] text-[#A85D00]"
+                                      : "text-[#2b2768] hover:bg-[#fff5e8]"
+                                  }`}
+                                >
+                                  {subItem.title}
+                                </Link>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </NavigationMenuContent>
+                    </NavigationMenuItem>
+                  );
+                }
+
                 return (
                   <NavigationMenuItem key={item.title}>
-                    <NavigationMenuTrigger className="cursor-pointer">
+                    <Link
+                      prefetch={false}
+                      href={item.href}
+                      className={`inline-flex h-[46px] items-center justify-center whitespace-nowrap rounded-[8px] border-0 px-2.5 text-[13px] font-medium shadow-none transition-all min-[1300px]:px-3 min-[1300px]:text-[14px] min-[1450px]:px-4 min-[1450px]:text-[15px] ${
+                        active
+                          ? "bg-[#FFF0D0] text-[#A85D00]"
+                          : "bg-transparent text-[#514D83] hover:bg-[#fff5e8] hover:text-[#2b2768]"
+                      }`}
+                    >
                       {item.title}
-                    </NavigationMenuTrigger>
-
-                    <NavigationMenuContent>
-                      <ul className="grid w-[240px] gap-2">
-                        {item.subItems.map((subItem) => (
-                          <li key={subItem.title}>
-                            <Link
-                              prefetch={false}
-                              href={subItem.href}
-                              className="block select-none space-y-1 rounded-md p-3 leading-none no-underline outline-none transition-colors hover:bg-accent hover:text-accent-foreground focus:bg-accent focus:text-accent-foreground"
-                            >
-                              <div className="text-sm font-medium leading-none">
-                                {subItem.title}
-                              </div>
-                            </Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </NavigationMenuContent>
+                    </Link>
                   </NavigationMenuItem>
                 );
-              }
+              })}
+            </NavigationMenuList>
+          </NavigationMenu>
+        </div>
 
-              return (
-                <NavigationMenuItem key={item.title}>
-                  <Link
-                    prefetch={false}
-                    href={item.href}
-                    className={navigationMenuTriggerStyle()}
-                  >
-                    {item.title}
-                  </Link>
-                </NavigationMenuItem>
-              );
-            })}
-          </NavigationMenuList>
-        </NavigationMenu>
-
-        <div className="flex min-w-0 flex-1 items-center justify-end gap-1 sm:gap-1.5 md:gap-2">
+        <div className="ml-auto flex min-w-0 items-center justify-end gap-1.5 sm:gap-2 min-[1200px]:gap-2.5">
           <div className="flex shrink-0 items-center">
-            <DomainNavigationPopover
-              domainNavItems={domainNavItems}
-            />
+            <DomainNavigationPopover domainNavItems={domainNavItems} />
           </div>
 
-          <div className="flex shrink-0 items-center">
+          <div className="hidden shrink-0 items-center min-[1200px]:flex">
             <UserMenu />
           </div>
 
@@ -148,7 +181,7 @@ export function Header() {
               <button
                 type="button"
                 aria-label="Open navigation menu"
-                className="ml-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring sm:h-11 sm:w-11 min-[1200px]:hidden"
+                className="ml-0.5 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-[#2b2768] transition-colors hover:bg-[#fff0db] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F29120]/40 sm:h-11 sm:w-11 min-[1200px]:hidden"
               >
                 <AlignRightIcon className="h-6 w-6 sm:h-[26px] sm:w-[26px]" />
               </button>
@@ -178,7 +211,7 @@ export function Header() {
                         alt="AD Consult"
                         width={100}
                         height={100}
-                        className="h-auto w-[44px] sm:w-[48px]"
+                        className="h-auto w-[52px] sm:w-[56px]"
                       />
                     </Link>
                   </div>
@@ -186,6 +219,8 @@ export function Header() {
                   <nav className="w-full">
                     <div className="flex w-full flex-col items-start">
                       {navLinks.map((item) => {
+                        const active = isItemActive(item);
+
                         if (item.subItems) {
                           return (
                             <Collapsible
@@ -197,7 +232,11 @@ export function Header() {
                               <CollapsibleTrigger asChild>
                                 <button
                                   type="button"
-                                  className="flex min-h-[52px] w-full items-center justify-between gap-3 border-b px-1 py-3 text-left sm:min-h-[56px] sm:px-2"
+                                  className={`flex min-h-[52px] w-full items-center justify-between gap-3 border-b px-2 py-3 text-left transition-colors sm:min-h-[56px] ${
+                                    active
+                                      ? "bg-[#FFF0D0] text-[#A85D00]"
+                                      : "text-[#2b2768]"
+                                  }`}
                                 >
                                   <span className="min-w-0 text-[15px] font-semibold sm:text-[16px]">
                                     {item.title}
@@ -213,25 +252,35 @@ export function Header() {
 
                               <CollapsibleContent className="w-full">
                                 <ul className="flex w-full flex-col items-start bg-muted/20">
-                                  {item.subItems.map((subItem) => (
-                                    <li
-                                      key={subItem.title}
-                                      className="w-full border-b"
-                                    >
-                                      <Link
-                                        prefetch={false}
-                                        href={subItem.href}
-                                        onClick={closeMobileMenu}
-                                        className="flex min-h-[50px] w-full items-center justify-between gap-3 py-3 pl-4 pr-1 transition-colors hover:bg-muted/40 sm:min-h-[54px] sm:pl-6 sm:pr-2"
-                                      >
-                                        <span className="min-w-0 text-[14px] font-medium leading-5 sm:text-[15px]">
-                                          {subItem.title}
-                                        </span>
+                                  {item.subItems.map((subItem) => {
+                                    const subItemActive = isPathActive(
+                                      subItem.href,
+                                    );
 
-                                        <ChevronRightIcon className="h-4 w-4 shrink-0" />
-                                      </Link>
-                                    </li>
-                                  ))}
+                                    return (
+                                      <li
+                                        key={subItem.title}
+                                        className="w-full border-b"
+                                      >
+                                        <Link
+                                          prefetch={false}
+                                          href={subItem.href}
+                                          onClick={closeMobileMenu}
+                                          className={`flex min-h-[50px] w-full items-center justify-between gap-3 py-3 pl-4 pr-1 transition-colors sm:min-h-[54px] sm:pl-6 sm:pr-2 ${
+                                            subItemActive
+                                              ? "bg-[#FFF0D0] text-[#A85D00]"
+                                              : "hover:bg-muted/40"
+                                          }`}
+                                        >
+                                          <span className="min-w-0 text-[14px] font-medium leading-5 sm:text-[15px]">
+                                            {subItem.title}
+                                          </span>
+
+                                          <ChevronRightIcon className="h-4 w-4 shrink-0" />
+                                        </Link>
+                                      </li>
+                                    );
+                                  })}
                                 </ul>
                               </CollapsibleContent>
                             </Collapsible>
@@ -244,7 +293,11 @@ export function Header() {
                             prefetch={false}
                             href={item.href}
                             onClick={closeMobileMenu}
-                            className="flex min-h-[52px] w-full items-center justify-between gap-3 border-b px-1 py-3 transition-colors hover:bg-muted/30 sm:min-h-[56px] sm:px-2"
+                            className={`flex min-h-[52px] w-full items-center justify-between gap-3 border-b px-2 py-3 transition-colors sm:min-h-[56px] ${
+                              active
+                                ? "bg-[#FFF0D0] text-[#A85D00]"
+                                : "text-[#2b2768] hover:bg-muted/30"
+                            }`}
                           >
                             <span className="min-w-0 text-[15px] font-semibold sm:text-[16px]">
                               {item.title}
@@ -264,43 +317,6 @@ export function Header() {
               </ScrollArea>
             </SheetContent>
           </Sheet>
-        </div>
-      </div>
-
-      <div className="border-t border-black/[0.05] bg-background min-[1200px]:hidden">
-        <div className="mx-auto w-full max-w-[80rem] overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          <nav
-            className="flex min-w-max items-center gap-1 px-4 py-2 sm:gap-2 sm:px-6 md:justify-center md:px-8"
-            aria-label="Primary mobile navigation"
-          >
-            {navLinks.map((item) => {
-              if (item.subItems) {
-                return (
-                  <button
-                    key={item.title}
-                    type="button"
-                    onClick={openServicesMenu}
-                    className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full px-3 text-[13px] font-medium text-[#2b2768] transition-colors hover:bg-[#fff0db] sm:h-10 sm:px-4 sm:text-[14px]"
-                  >
-                    {item.title}
-
-                    <ChevronDownIcon className="h-3.5 w-3.5 shrink-0" />
-                  </button>
-                );
-              }
-
-              return (
-                <Link
-                  key={item.title}
-                  prefetch={false}
-                  href={item.href}
-                  className="inline-flex h-9 shrink-0 items-center rounded-full px-3 text-[13px] font-medium text-[#2b2768] transition-colors hover:bg-[#fff0db] sm:h-10 sm:px-4 sm:text-[14px]"
-                >
-                  {item.title}
-                </Link>
-              );
-            })}
-          </nav>
         </div>
       </div>
     </header>

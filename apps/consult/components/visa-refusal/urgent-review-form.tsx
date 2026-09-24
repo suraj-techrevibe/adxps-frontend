@@ -32,34 +32,36 @@ export default function UrgentReviewForm() {
         </p>
       </div>
 
-      <div className="relative w-full max-w-3xl px-3 min-[390px]:px-4 sm:px-6 md:px-8">
+      <div className="relative w-full max-w-[80rem] px-3 min-[390px]:px-4 sm:px-6 md:px-8 lg:px-10 xl:px-6">
         <div className="h-1 w-full rounded-t-[12px] bg-gradient-to-r from-[#7B2CBF] to-[#F08A24]" />
 
         <div className="rounded-b-[18px] rounded-tr-[18px] bg-white p-4 shadow-[0_10px_40px_rgba(0,0,0,0.08)] min-[390px]:p-5 sm:p-6 md:rounded-b-[20px] md:rounded-tr-[20px] md:p-8 lg:p-10">
-          <div className="mb-6 flex items-start gap-3 rounded-[12px] border border-[#F5D6B3] bg-[#FFFBF5] p-4 min-[390px]:p-5 sm:mb-7 md:mb-8">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width="24"
-              height="24"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="#E88A23"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              className="mt-0.5 h-5 w-5 shrink-0 sm:h-6 sm:w-6"
-              aria-hidden="true"
-            >
-              <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
-              <line x1="12" y1="9" x2="12" y2="13" />
-              <line x1="12" y1="17" x2="12.01" y2="17" />
-            </svg>
+          <div className="relative mb-6 flex w-full items-center gap-3 overflow-hidden rounded-[12px] border border-[#F1AAA4] bg-[#FFF4F3] px-4 py-4 shadow-[0_5px_16px_rgba(197,55,47,0.06)] min-[390px]:px-5 sm:mb-7 sm:px-6 md:mb-8 lg:px-7">
+            <div className="absolute bottom-0 left-0 top-0 w-[4px] bg-[#D9433B]" />
 
-            <p className="min-w-0 text-[12px] font-medium leading-[1.55] text-[#E88A23] min-[390px]:text-[13px] sm:text-[14px] md:text-[15px] md:leading-relaxed lg:text-base">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#FDE2E0] sm:h-10 sm:w-10">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#D9433B"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-5 w-5 sm:h-[22px] sm:w-[22px]"
+                aria-hidden="true"
+              >
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                <line x1="12" y1="9" x2="12" y2="13" />
+                <line x1="12" y1="17" x2="12.01" y2="17" />
+              </svg>
+            </div>
+
+            <p className="min-w-0 flex-1 text-[12px] font-medium leading-[1.55] text-[#B93630] min-[390px]:text-[13px] sm:text-[14px] md:text-[15px] md:leading-relaxed xl:whitespace-nowrap xl:text-[14px] 2xl:text-[15px]">
               If you have just received a refusal, you may have as few as 28
-              days to lodge your ART review.{" "}
-              <br className="hidden md:block" />
-              Please contact us immediately.
+              days to lodge your ART review. Please contact us immediately.
             </p>
           </div>
 

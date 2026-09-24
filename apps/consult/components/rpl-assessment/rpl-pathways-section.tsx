@@ -37,10 +37,7 @@ export function RplPathwaysSection() {
 
         <div className="mt-8 grid grid-cols-1 gap-x-3 gap-y-5 min-[360px]:grid-cols-2 min-[390px]:gap-x-4 min-[390px]:gap-y-6 sm:mt-10 sm:gap-5 md:mt-12 md:gap-6 lg:gap-7 xl:grid-cols-3 xl:gap-x-10 xl:gap-y-10">
           {rplPathways.map((item) => (
-            <div
-              key={item.id}
-              className="flex h-full flex-col"
-            >
+            <div key={item.id} className="flex h-full flex-col">
               <div className="mb-3 flex min-h-[44px] items-center gap-2 min-[390px]:gap-2.5 sm:mb-4 sm:min-h-[52px] sm:gap-3 xl:min-h-0">
                 <Image
                   src="/images/rpl-pathway-arrow-icon.png"
@@ -77,13 +74,13 @@ export function RplPathwaysSection() {
           ))}
         </div>
 
-        <div className="-mb-3 mt-3 flex justify-center sm:-mb-4 sm:mt-4 md:-mb-5 md:mt-3 xl:-mb-7 xl:-mt-5">
+        <div className="mb-0 mt-5 flex justify-center sm:mt-6 md:mt-7 lg:mt-8 xl:mt-8">
           <Image
             src="/images/rpl-pathways-down-arrow.png"
             alt=""
             width={494}
             height={1342}
-            className="h-[115px] w-auto object-contain min-[390px]:h-[125px] sm:h-[150px] md:h-[180px] lg:h-[205px] xl:h-[236px]"
+            className="h-[115px] w-auto object-contain min-[390px]:h-[125px] sm:h-[150px] md:h-[180px] lg:h-[205px] xl:h-[220px]"
           />
         </div>
       </div>

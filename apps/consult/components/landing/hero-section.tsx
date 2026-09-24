@@ -485,12 +485,12 @@ export function HeroSection() {
                   />
                 </svg>
 
-                <div className="absolute left-[13%] top-[4px] z-10 flex h-[82px] w-[21%] max-w-[190px] -translate-x-1/2 flex-col items-center justify-center rounded-[9px] border border-[#ff9418]/65 bg-[#fff2d8]/55 px-2 py-3 text-center transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_12px_26px_rgba(80,52,8,0.16)] 2xl:px-4">
-                  <p className="text-[11px] font-medium leading-[15px] text-[#ff9418] 2xl:text-[12px] 2xl:leading-[16px]">
+                <div className="absolute left-[13%] top-[4px] z-10 flex h-[106px] w-[22%] max-w-[196px] -translate-x-1/2 flex-col items-center justify-center rounded-[10px] border border-[#ff9418]/65 bg-[#fff2d8]/70 px-3 py-3 text-center transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_12px_26px_rgba(80,52,8,0.16)]">
+                  <p className="text-[10px] font-medium leading-[14px] text-[#ff7f0a]">
                     Student Visa
                   </p>
 
-                  <p className="mt-[5px] text-[9.5px] leading-[13px] text-[#ff9418] 2xl:text-[11.5px] 2xl:leading-[15px]">
+                  <p className="mt-[6px] text-[9px] leading-[13px] text-[#ff7f0a]">
                     Enrol in a CRICOS course,
                     <br />
                     apply for subclass 500
@@ -501,15 +501,19 @@ export function HeroSection() {
                   500
                 </div>
 
-                <div className="absolute left-[39%] top-[164px] z-20 flex h-[86px] w-[19%] max-w-[160px] -translate-x-1/2 flex-col items-center justify-center rounded-[9px] border border-[#ff9418]/65 bg-[#ffedd1] px-2 py-3 text-center transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_12px_26px_rgba(80,52,8,0.16)] 2xl:px-3">
-                  <p className="text-[10px] font-medium leading-[14px] text-[#ff9418] 2xl:text-[12px] 2xl:leading-[16px]">
-                    Temporary Graduate Visa
+                <div className="absolute left-[39%] top-[154px] z-20 flex h-[106px] w-[22%] max-w-[196px] -translate-x-1/2 flex-col items-center justify-center rounded-[10px] border border-[#ff9418]/65 bg-[#fff2d8]/70 px-3 py-3 text-center transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_12px_26px_rgba(80,52,8,0.16)]">
+                  <p className="text-[10px] font-medium leading-[14px] text-[#ff7f0a]">
+                    Temporary
+                    <br />
+                    Graduate Visa
                   </p>
 
-                  <p className="mt-[5px] text-[9px] leading-[13px] text-[#ff9418] 2xl:text-[11.5px] 2xl:leading-[15px]">
+                  <p className="mt-[6px] text-[9px] leading-[13px] text-[#ff7f0a]">
                     Post-study work rights
                     <br />
-                    after course completion
+                    after course
+                    <br />
+                    completion
                   </p>
                 </div>
 
@@ -517,12 +521,14 @@ export function HeroSection() {
                   485
                 </div>
 
-                <div className="absolute left-[65%] top-[28px] z-10 flex h-[98px] w-[21%] max-w-[196px] -translate-x-1/2 flex-col items-center justify-center rounded-[9px] border border-[#ff9418]/65 bg-[#fff2d8]/55 px-2 py-3 text-center transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_12px_26px_rgba(80,52,8,0.16)] 2xl:px-4">
-                  <p className="text-[10px] font-medium leading-[14px] text-[#ff9418] 2xl:text-[12px] 2xl:leading-[16px]">
-                    Skilled Nominated Visa
+                <div className="absolute left-[65%] top-[24px] z-10 flex h-[106px] w-[22%] max-w-[196px] -translate-x-1/2 flex-col items-center justify-center rounded-[10px] border border-[#ff9418]/65 bg-[#fff2d8]/70 px-3 py-3 text-center transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_12px_26px_rgba(80,52,8,0.16)]">
+                  <p className="text-[10px] font-medium leading-[14px] text-[#ff7f0a]">
+                    Skilled
+                    <br />
+                    Nominated Visa
                   </p>
 
-                  <p className="mt-[5px] text-[9px] leading-[13px] text-[#ff9418] 2xl:text-[11.5px] 2xl:leading-[15px]">
+                  <p className="mt-[6px] text-[9px] leading-[13px] text-[#ff7f0a]">
                     State-nominated
                     <br />
                     permanent residency
@@ -535,12 +541,14 @@ export function HeroSection() {
                   190
                 </div>
 
-                <div className="absolute left-[89%] top-[178px] z-10 flex h-[98px] w-[21%] max-w-[196px] -translate-x-1/2 flex-col items-center justify-center rounded-[9px] border border-[#ff9418]/65 bg-[#fff2d8]/55 px-2 py-3 text-center transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_12px_26px_rgba(80,52,8,0.16)] 2xl:px-4">
-                  <p className="text-[10px] font-medium leading-[14px] text-[#ff9418] 2xl:text-[12px] 2xl:leading-[16px]">
-                    Skilled Independent Visa
+                <div className="absolute left-[89%] top-[174px] z-10 flex h-[106px] w-[22%] max-w-[196px] -translate-x-1/2 flex-col items-center justify-center rounded-[10px] border border-[#ff9418]/65 bg-[#fff2d8]/70 px-3 py-3 text-center transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_12px_26px_rgba(80,52,8,0.16)]">
+                  <p className="text-[10px] font-medium leading-[14px] text-[#ff7f0a]">
+                    Skilled
+                    <br />
+                    Independent Visa
                   </p>
 
-                  <p className="mt-[5px] text-[9px] leading-[13px] text-[#ff9418] 2xl:text-[11.5px] 2xl:leading-[15px]">
+                  <p className="mt-[6px] text-[9px] leading-[13px] text-[#ff7f0a]">
                     Points-tested permanent
                     <br />
                     residency, no nomination

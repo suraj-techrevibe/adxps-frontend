@@ -197,25 +197,7 @@ export function Header() {
               </SheetHeader>
 
               <ScrollArea className="h-[100dvh] w-full">
-                <div className="flex min-h-[100dvh] w-full flex-col px-4 pb-8 pt-8 sm:px-6 sm:pb-10 sm:pt-10 md:px-7">
-                  <div className="mb-6 flex items-center sm:mb-8">
-                    <Link
-                      prefetch={false}
-                      href="/"
-                      onClick={closeMobileMenu}
-                      className="inline-flex items-center"
-                    >
-                      <Image
-                        unoptimized={true}
-                        src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNhcQ68Cp3B2OFvNa4VC7UEWMchizoJmIApluR"
-                        alt="AD Consult"
-                        width={100}
-                        height={100}
-                        className="h-auto w-[52px] sm:w-[56px]"
-                      />
-                    </Link>
-                  </div>
-
+                <div className="flex min-h-[100dvh] w-full flex-col px-4 pb-8 pt-[76px] sm:px-6 sm:pb-10 sm:pt-[84px] md:px-7">
                   <nav className="w-full">
                     <div className="flex w-full flex-col items-start">
                       {navLinks.map((item) => {

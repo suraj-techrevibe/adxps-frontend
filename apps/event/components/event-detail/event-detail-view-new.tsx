@@ -40,7 +40,6 @@ import { EventCustomPriceCard } from "@/components/event-detail/event-custom-pri
 import { EventCard } from "@/components/shared/event-card";
 
 import { formatInTimeZone } from "date-fns-tz";
-import { cn } from "@workspace/ui/lib/utils";
 import { EventInfo } from "@workspace/types/event";
 import { getInitials } from "@workspace/utils/get-initials";
 

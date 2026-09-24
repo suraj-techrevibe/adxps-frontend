@@ -170,6 +170,27 @@ export const eventBookingTableColumns = [
     enableHiding: false,
   }),
 
+  columnHelper.display({
+    id: "isFree",
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={eventBookingColumnHeaderMaps}
+      />
+    ),
+    cell: (info) => {
+      return (
+        <div className="flex gap-1 flex-wrap">
+          <Badge variant="outline">
+            {info.row.original.totalAmount === 0 ? "Free" : "Paid"}
+          </Badge>
+        </div>
+      );
+    },
+    enableSorting: false,
+    enableHiding: true,
+  }),
+
   columnHelper.accessor("payment.status", {
     header: (info) => (
       <DataTableColumnHeader

@@ -10,7 +10,7 @@ export function ServicesSection() {
     return (
         <section
             id="plan-events"
-            className="relative w-full overflow-hidden min-h-screen flex items-center"
+            className="relative w-full overflow-hidden"
         >
             {/* Background image */}
             <div className="absolute inset-0 z-0">
@@ -25,9 +25,9 @@ export function ServicesSection() {
                 <div className="absolute inset-0 bg-[#1e2a6e]/80" />
             </div>
 
-            {/* Content */}``
-            <div className="relative z-10 w-full max-w-[80rem] mx-auto p-6">
-                <div className="max-w-3xl flex flex-col gap-6">
+            {/* Content */}
+            <div className="relative z-10 w-full max-w-[80rem] mx-auto px-6 py-6 sm:py-10 lg:py-12">
+                <div className="max-w-3xl mx-auto flex flex-col gap-6">
 
 
                     {/* Label */}
@@ -92,7 +92,7 @@ export function ServicesSection() {
                                         <span className="mt-1 text-white/50">•</span>
                                         <span>
                                             <span className="font-semibold text-white">{item.label}</span>
-                                            {" — "}
+                                            {": "}
                                             {item.description}
                                         </span>
                                     </li>

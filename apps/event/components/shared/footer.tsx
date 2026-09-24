@@ -3,7 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { Facebook, Instagram, Github, MessageCircle, MapPinIcon, MailIcon, PhoneIcon, ChevronUp } from "lucide-react";
+import { MapPinIcon, MailIcon, PhoneIcon, ChevronUp } from "lucide-react";
 
 import { footerLinks } from "@/constants/footer-links";
 import { footerContact, footerSocials } from "@/constants/footer-links";
@@ -12,8 +12,8 @@ export function Footer() {
   return (
     <footer className="w-full">
       {/* ── Main content area ── */}
-      <div className="bg-white px-6 pt-12 pb-0">
-        <div className="max-w-[80rem] mx-auto flex flex-col items-center gap-4"> 
+      <div className="bg-white pt-12 pb-0">
+        <div className="max-w-[80rem] mx-auto px-6 flex flex-col items-center gap-4"> 
 
           {/* Logo */}
           <Link prefetch={false} href="/">
@@ -122,8 +122,8 @@ export function Footer() {
       </div>
 
       {/* ── Dark bottom bar ── */}
-      <div className="bg-[#1e2a6e] px-6 py-4 -mt-[2px]">
-        <div className="max-w-[80rem] mx-auto flex flex-col sm:flex-row items-center justify-between gap-3">
+      <div className="bg-[#1e2a6e] py-4 -mt-[2px]">
+        <div className="max-w-[80rem] mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-3">
 
           <p className="text-sm text-white/70">
             © {new Date().getFullYear()}, AD Events

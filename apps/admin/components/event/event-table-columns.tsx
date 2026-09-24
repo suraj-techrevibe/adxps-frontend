@@ -139,14 +139,26 @@ export const eventTableColumns = [
           <Badge variant="outline">
             {info.getValue<boolean>() ? "Free" : "Paid"}
           </Badge>
-
-          {info.row.original.isExternalEvent && (
-            <Badge variant="outline">External</Badge>
-          )}
         </div>
       );
     },
     enableSorting: false,
+    enableHiding: true,
+  }),
+
+  columnHelper.accessor("isExternalEvent", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={eventColumnHeaderMaps}
+      />
+    ),
+    cell: (info) => (
+      <Badge variant="outline">
+        {info.getValue<boolean>() ? "External" : "Internal"}
+      </Badge>
+    ),
+    enableSorting: true,
     enableHiding: true,
   }),
 

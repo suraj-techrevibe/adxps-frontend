@@ -1,9 +1,10 @@
 "use client";
 
 import React, { useState, useCallback, useRef } from "react";
+import Image from "next/image";
 import { SaveIcon, CloudAlertIcon, PlusIcon, Trash2Icon, UploadIcon } from "lucide-react";
 import { toast } from "@workspace/ui/components/sonner";
-import { Card, CardContent, CardHeader, CardTitle } from "@workspace/ui/components/card";
+import { Card, CardContent, CardTitle } from "@workspace/ui/components/card";
 import { Button } from "@workspace/ui/components/button";
 import { Input } from "@workspace/ui/components/input";
 import { Textarea } from "@workspace/ui/components/textarea";
@@ -50,8 +51,14 @@ function ImageField({ value, onChange, placeholder }: { value: string; onChange:
         {isLoading ? "..." : "Upload"}
       </Button>
       {value && (
-        <div className="size-10 rounded overflow-hidden border shrink-0">
-          <img src={value} alt="" className="w-full h-full object-cover" />
+        <div className="size-10 rounded overflow-hidden border shrink-0 relative">
+          <Image
+            src={value}
+            alt=""
+            fill
+            className="object-cover"
+            sizes="40px"
+          />
         </div>
       )}
     </div>
@@ -453,6 +460,7 @@ export function KirtanSaanjhContent() {
   return (
     <Accordion type="multiple" className="w-full space-y-4">
       {SECTIONS.map((section) => {
+        // eslint-disable-next-line react-hooks/rules-of-hooks
         const { sectionData, setSectionData, isLoading, isError, hasChanges, handleSave } = useSection(section);
 
         return (

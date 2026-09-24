@@ -16,7 +16,7 @@ export function CtaBannerSection() {
     return (
         <section
             id="contact-us"
-            className="relative w-full overflow-hidden min-h-[492px] bg-[#1e2a6e] px-6 py-20 flex flex-col items-center justify-center text-center"
+            className="relative w-full overflow-hidden min-h-[492px] bg-[#1e2a6e] px-6 py-20 sm:py-12 lg:py-16 flex flex-col items-center justify-center text-center"
         >
             {/* Background pattern image overlay */}
             <div

@@ -299,6 +299,10 @@ export type EventGalleryImageReorderPayload = {
   };
 };
 
+export type EventGalleryImagesReorderPayload = {
+  ids: string[];
+};
+
 export type CustomPriceCheckoutPayload = {
   slug: string;
   body: {

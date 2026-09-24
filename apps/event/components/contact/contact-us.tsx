@@ -9,9 +9,6 @@ import {
     Phone,
     MapPin,
     MessageCircle,
-    Twitter,
-    Instagram,
-    Linkedin,
     CheckCircle,
     Loader,
 } from "lucide-react";
@@ -43,12 +40,6 @@ export const contactInfo = {
         { label: "LinkedIn", href: "#" },
     ],
 } as const;
-
-const SOCIAL_ICONS: Record<string, React.ReactNode> = {
-    "Twitter / X": <Twitter size={15} />,
-    Instagram: <Instagram size={15} />,
-    LinkedIn: <Linkedin size={15} />,
-};
 
 interface FieldProps {
     label: string;
@@ -97,7 +88,7 @@ export function ContactSection() {
             setSubmitted(true);
             reset();
 
-        } catch (error) {
+        } catch {
 
             toast.error("Failed to send message. Please try again later.");
         }
@@ -107,7 +98,7 @@ export function ContactSection() {
     return (
         <section
             id="contact"
-            className="w-full min-h-screen  px-6 py-20 flex flex-col items-center justify-center"
+            className="w-full min-h-dvh  px-6 py-20 flex flex-col items-center justify-center"
         >
             {/* ── Header ── */}
             <RevealWrapper>
@@ -191,7 +182,7 @@ export function ContactSection() {
                                         Message Sent!
                                     </p>
                                     <p className="text-sm text-muted-foreground">
-                                        Thanks for reaching out. We'll get back to you shortly.
+                                        Thanks for reaching out. We&apos;ll get back to you shortly.
                                     </p>
                                 </div>
                                 <Button

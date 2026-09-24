@@ -8,6 +8,8 @@ import { FiscalYearFilter } from "@/components/shared/fiscal-year-filter";
 
 import { eventStatuses } from "@/constants/event/event-statuses";
 import { eventCategories } from "@/constants/event/event-categories";
+import { eventPricingOptions } from "@/constants/event/event-pricing";
+import { eventExternalOptions } from "@/constants/event/event-external";
 import { eventColumnHeaderMaps } from "@/constants/event/event-column-headers";
 
 interface EventTableToolbarProps<TData> {
@@ -37,6 +39,22 @@ export function EventTableToolbar<TData>({
             column={table.getColumn("status")}
             title="Status"
             options={eventStatuses}
+          />
+        )}
+
+        {table.getColumn("isFree") && (
+          <DataTableFacetedFilter
+            column={table.getColumn("isFree")}
+            title="Pricing"
+            options={eventPricingOptions}
+          />
+        )}
+
+        {table.getColumn("isExternalEvent") && (
+          <DataTableFacetedFilter
+            column={table.getColumn("isExternalEvent")}
+            title="External"
+            options={eventExternalOptions}
           />
         )}
 

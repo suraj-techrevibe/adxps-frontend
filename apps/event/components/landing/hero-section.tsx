@@ -9,7 +9,6 @@ import { useForm } from "react-hook-form";
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 import { Button } from "@workspace/ui/components/button";
 
-// ─── Slide data ───────────────────────────────────────────────────────────────
 const HERO_SLIDES = [
 
   {
@@ -24,20 +23,19 @@ const HERO_SLIDES = [
     subheading:
       "From peaceful gatherings to powerful performances, discover events that inspire, uplift, and stay with you forever.",
     backgroundImage:
-      "https://images.unsplash.com/photo-1506157786151-b8491531f063?w=1600&q=80",
+      "https://images.unsplash.com/photo-1506157786151-b8491531f063?w=2070&q=80",
   },
   {
     heading: "Bringing People Together.",
     subheading:
       "We specialize in creating memorable events that celebrate life's most extraordinary moments.",
     backgroundImage:
-      "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=1600&q=80",
+      "https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?w=2070&q=80",
   },
 ] as const;
 
 const SLIDE_INTERVAL_MS = 5000;
 
-// ─── Location / type data (unchanged) ────────────────────────────────────────
 const eventTypes = {
   label: "Event Type",
   options: [
@@ -115,7 +113,7 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative w-full min-h-screen flex flex-col items-center justify-center overflow-hidden"
+      className="relative w-full min-h-[calc(100dvh-4.5rem-1px)] flex flex-col items-center justify-center overflow-hidden"
     >
       {/* ── Sliding backgrounds ── */}
       {HERO_SLIDES.map((slide, i) => (
@@ -134,10 +132,10 @@ export function HeroSection() {
         </div>
       ))}
       {/* Single shared dark overlay — avoids double-dark flash during crossfade */}
-      <div className="absolute inset-0 z-[1] bg-black/60" />
+      <div className="absolute inset-0 z-1 bg-black/60" />
 
       {/* ── Content ── */}
-      <div className="relative z-10 w-full max-w-[80rem] mx-auto px-6 py-20 flex flex-col items-center gap-8 text-center">
+      <div className="relative z-10 w-full max-w-[80rem] mx-auto px-6 py-20 sm:py-12 lg:py-16 flex flex-col items-center gap-8 text-center">
 
         {/* Heading + subheading — CSS opacity crossfade, no remount */}
         <div className="relative flex flex-col items-center gap-4 max-w-5xl w-full">

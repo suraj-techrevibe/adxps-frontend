@@ -8,7 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@workspace/ui/componen
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@workspace/ui/components/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@workspace/ui/components/select";
 import { Calendar, TrendingUp, Users, DollarSign, Package, Plane, CalendarCheck, FileText } from "lucide-react";
-import { useGetDashboardAnalyticsQuery, useGetEventAnalyticsQuery, useGetTravelAnalyticsQuery, useGetConsultAnalyticsQuery, useGetTaxationAnalyticsQuery } from "@/store/api/analytics-api";
+import { useGetDashboardAnalyticsQuery, useGetEventAnalyticsQuery, useGetTravelAnalyticsQuery, useGetConsultAnalyticsQuery, useGetTaxationAnalyticsQuery, EventAnalyticsPeriod } from "@/store/api/analytics-api";
 
 const AnalyticsDashboard: React.FC = () => {
   const [period, setPeriod] = useState("30d");
@@ -16,7 +16,7 @@ const AnalyticsDashboard: React.FC = () => {
 
   // API queries for real data
   const { data: dashboardData, isLoading: dashboardLoading, error: dashboardError } = useGetDashboardAnalyticsQuery(period);
-  const { data: eventData, isLoading: eventLoading, error: eventError } = useGetEventAnalyticsQuery(period);
+  const { data: eventData, isLoading: eventLoading, error: eventError } = useGetEventAnalyticsQuery({ period: period as EventAnalyticsPeriod });
   const { data: travelData, isLoading: travelLoading, error: travelError } = useGetTravelAnalyticsQuery(period);
   const { data: consultData, isLoading: consultLoading, error: consultError } = useGetConsultAnalyticsQuery(period);
   const { data: taxationData, isLoading: taxationLoading, error: taxationError } = useGetTaxationAnalyticsQuery(period);
@@ -41,9 +41,9 @@ const AnalyticsDashboard: React.FC = () => {
   }
     
   const formatCurrency = (amount: number) => {
-    return new Intl.NumberFormat('en-US', {
+    return new Intl.NumberFormat('en-AU', {
       style: 'currency',
-      currency: 'USD'
+      currency: 'AUD'
     }).format(amount);
   };
 
@@ -72,7 +72,7 @@ const AnalyticsDashboard: React.FC = () => {
   // Calculate percentages for dashboard pie charts
   const getEventPaidPercentage = () => {
     if (!data?.totals?.events || !eventData?.revenueByStatus) return 0;
-    const paidCount = eventData.revenueByStatus.find((item: { _id: string; }) => item._id === 'PAID')?.count || 0;
+    const paidCount = eventData?.revenueByStatus.find((item: { status: string }) => item.status === 'PAID')?.count || 0;
     return (paidCount / data.totals.events) * 100;
   };
 
@@ -611,7 +611,7 @@ const AnalyticsDashboard: React.FC = () => {
                   </CardHeader>
                   <CardContent>
                     <div className="text-2xl font-bold">
-                      {formatCurrency(eventData?.revenueByStatus.reduce((sum, item) => sum + item.totalRevenue, 0) || 0)}
+                      {formatCurrency(eventData?.totalRevenue || 0)}
                     </div>
                     <p className="text-xs text-muted-foreground">All event revenue</p>
                   </CardContent>
@@ -623,7 +623,7 @@ const AnalyticsDashboard: React.FC = () => {
                     <TrendingUp className="h-4 w-4 text-muted-foreground" />
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold">{eventData?.revenueByStatus.find(item => item._id === 'PAID')?.count || 0}</div>
+                    <div className="text-2xl font-bold">{eventData?.paidBookings || 0}</div>
                     <p className="text-xs text-muted-foreground">Completed payments</p>
                   </CardContent>
                 </Card>
@@ -634,8 +634,8 @@ const AnalyticsDashboard: React.FC = () => {
                     <Users className="h-4 w-4 text-muted-foreground" />
                   </CardHeader>
                   <CardContent>
-                    <div className="text-2xl font-bold">{eventData?.topEvents[0]?.count || 0}</div>
-                    <p className="text-xs text-muted-foreground">{eventData?.topEvents[0]?._id || 'N/A'}</p>
+                    <div className="text-2xl font-bold">{eventData?.topRevenueEvents?.[0]?.title || 'N/A'}</div>
+                    <p className="text-xs text-muted-foreground">{eventData?.topRevenueEvents?.[0] ? formatCurrency(eventData.topRevenueEvents[0].revenue) : 'No revenue data'}</p>
                   </CardContent>
                 </Card>
               </div>
@@ -650,9 +650,9 @@ const AnalyticsDashboard: React.FC = () => {
                   <CardContent>
                     <div className="space-y-4">
                       {eventData?.revenueByStatus && eventData.revenueByStatus.length > 0 ? (
-                        eventData.revenueByStatus.map((item, index) => (
+                        eventData.revenueByStatus.map((item: { status: string; count: number; totalRevenue: number }, index: number) => (
                           <div key={index} className="flex justify-between items-center p-3 border rounded">
-                            <span className="font-medium">{item._id}</span>
+                            <span className="font-medium">{item.status}</span>
                             <div className="text-right">
                               <div className="font-bold">{item.count} bookings</div>
                               <div className="text-sm text-gray-600">
@@ -679,10 +679,10 @@ const AnalyticsDashboard: React.FC = () => {
                   <CardContent>
                     <div className="space-y-4">
                       {eventData?.paymentMethods && eventData.paymentMethods.length > 0 ? (
-                        eventData.paymentMethods.map((method, index) => (
+                        eventData.paymentMethods.map((method: { method: string; count: number }, index: number) => (
                           <div key={index} className="flex justify-between items-center p-3 border rounded">
                             <span className="font-medium">
-                              {method._id && method._id !== 'NONE' ? method._id : 'No payment method data'}
+                              {method.method && method.method !== 'UNKNOWN' ? method.method : 'No payment method data'}
                             </span>
                             <div className="text-right">
                               <div className="font-bold">{method.count} bookings</div>

@@ -1,7 +1,7 @@
 import React from "react";
 import { Metadata } from "next";
 import EventOverviewDashboard from "@/components/event/event-overview-dashboard";
-import EventGalleryManager from "@/components/event/event-gallery-manager";
+import EventGalleryPreviewCard from "@/components/event/event-gallery-preview-card";
 
 export const metadata: Metadata = {
   title: "Event Overview - Admin Panel",
@@ -9,9 +9,9 @@ export const metadata: Metadata = {
 
 export default function EventOverviewPage() {
   return (
-    <main className="p-6 space-y-8">
+    <main className="space-y-6">
       <EventOverviewDashboard />
-      <EventGalleryManager />
+      <EventGalleryPreviewCard />
     </main>
   );
 }

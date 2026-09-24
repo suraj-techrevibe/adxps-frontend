@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import React, { useEffect, useState } from "react";
+import React from "react";
 import { AlignRightIcon, ChevronDownIcon } from "lucide-react";
 
 import {
@@ -36,35 +36,9 @@ import { navLinks } from "@/constants/nav-links";
 import { domainNavItems } from "@/constants/domain-nav-items";
 
 export function Header() {
-  const [lastScrollY, setLastScrollY] = useState<number>(0);
-  const [showNavbar, setShowNavbar] = useState<boolean>(true);
-
-  function handleScroll() {
-    const currentScrollY = window.scrollY;
-
-    if (currentScrollY > 72 && currentScrollY > lastScrollY) {
-      setShowNavbar(false);
-    } else {
-      setShowNavbar(true);
-    }
-
-    setLastScrollY(currentScrollY);
-  }
-
-  useEffect(() => {
-    window.addEventListener("scroll", handleScroll);
-
-    return () => window.removeEventListener("scroll", handleScroll);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lastScrollY]);
-
   return (
-    <header
-      className={cn(
-        "sticky top-0 z-50 bg-background w-full max-w-[80rem] mx-auto h-18 px-6 flex justify-between items-center border-b border-border transition-transform duration-300",
-        showNavbar ? "translate-y-0" : "-translate-y-full"
-      )}
-    >
+    <header className="sticky top-0 z-50 w-full bg-background border-b border-border">
+      <div className="mx-auto w-full max-w-[80rem] h-18 px-6 flex justify-between items-center">
       <Link prefetch={false} href="/" className="flex-1">
         <Image
           unoptimized={true}
@@ -72,7 +46,7 @@ export function Header() {
           alt="logo"
           width={100}
           height={100}
-          className="w-auto h-15"
+          className="w-auto h-11"
         />
       </Link>
 
@@ -202,6 +176,7 @@ export function Header() {
             </ScrollArea>
           </SheetContent>
         </Sheet>
+      </div>
       </div>
     </header>
   );

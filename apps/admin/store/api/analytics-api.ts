@@ -30,17 +30,54 @@ export interface AnalyticsData {
   };
 }
 
+export type EventAnalyticsPeriod = "7d" | "30d" | "90d" | "1y";
+
+export interface EventAnalyticsRequest {
+  period: EventAnalyticsPeriod;
+  eventId?: string;
+}
+
+export interface EventAnalyticsStatusItem {
+  status: string;
+  count: number;
+  totalRevenue: number;
+}
+
+export interface EventAnalyticsDayItem {
+  date: string;
+  count: number;
+  revenue: number;
+}
+
+export interface EventAnalyticsEventItem {
+  eventId: string;
+  title: string;
+  organizerName: string;
+  paidBookings: number;
+  revenue: number;
+}
+
+export interface EventAnalyticsLatestEventItem extends EventAnalyticsEventItem {
+  createdAt: string;
+  status: string;
+}
+
+export interface EventAnalyticsPaymentMethodItem {
+  method: string;
+  count: number;
+}
+
 export interface EventAnalyticsData {
-  period: string;
+  period: EventAnalyticsPeriod;
   totalBookings: number;
-  revenueByStatus: Array<{ _id: string; totalRevenue: number; count: number }>;
-  bookingsByDay: Array<{
-    _id: { year: number; month: number; day: number };
-    count: number;
-    revenue: number;
-  }>;
-  topEvents: Array<{ _id: string; count: number; revenue: number }>;
-  paymentMethods: Array<{ _id: string; count: number }>;
+  paidBookings: number;
+  totalRevenue: number;
+  revenueByStatus: EventAnalyticsStatusItem[];
+  bookingsByDay: EventAnalyticsDayItem[];
+  latestEvents: EventAnalyticsLatestEventItem[];
+  topRevenueEvents: EventAnalyticsEventItem[];
+  paymentMethods: EventAnalyticsPaymentMethodItem[];
+  eventOptions: EventAnalyticsEventItem[];
 }
 
 export interface TravelAnalyticsData {
@@ -76,10 +113,14 @@ const analyticsApi = apiSlice.injectEndpoints({ overrideExisting: true,
       providesTags: ["Analytics"],
     }),
 
-    getEventAnalytics: builder.query<EventAnalyticsData, string | void>({
-      query: (period) => ({
-        url: `/analytics/events/analytics${period ? `?period=${period}` : ""}`,
-      }),
+    getEventAnalytics: builder.query<EventAnalyticsData, EventAnalyticsRequest>({
+      query: ({ period, eventId }) => {
+        const params = new URLSearchParams({ period });
+        if (eventId) {
+          params.set("eventId", eventId);
+        }
+        return { url: `/analytics/events/analytics?${params.toString()}` };
+      },
       providesTags: ["Analytics"],
     }),
 

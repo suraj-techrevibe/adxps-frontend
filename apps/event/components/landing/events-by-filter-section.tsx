@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useMemo, useEffect, useCallback } from "react";
+import Link from "next/link";
 import {
     Search,
     ChevronLeft,
@@ -109,9 +110,9 @@ function StateEventsColumn({
         <div className="flex flex-col gap-3">
             {/* Column header */}
             <div className="flex items-center justify-between">
-                <h3 className="text-white font-semibold text-base">{title}</h3>
+                <h3 className="text-foreground font-semibold text-base">{title}</h3>
                 <div className="flex items-center gap-3">
-                    <p className="text-xs text-white/40">
+                    <p className="text-xs text-muted-foreground">
                         {isLoading ? "" : `${events.length} event${events.length !== 1 ? "s" : ""}`}
                     </p>
                     {!isLoading && events.length > 0 && (
@@ -120,7 +121,7 @@ function StateEventsColumn({
                                 onClick={() => scrollBy("prev")}
                                 disabled={!canPrev}
                                 aria-label="Previous"
-                                className="flex items-center justify-center w-6 h-6 rounded-sm border border-white/20 hover:border-[#f5a623] hover:text-[#f5a623] text-white/60 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                                className="flex items-center justify-center w-6 h-6 rounded-sm border border-border hover:border-[#f5a623] hover:text-[#f5a623] text-muted-foreground transition-all disabled:opacity-30 disabled:cursor-not-allowed"
                             >
                                 <ChevronLeft className="size-3.5" />
                             </button>
@@ -128,7 +129,7 @@ function StateEventsColumn({
                                 onClick={() => scrollBy("next")}
                                 disabled={!canNext}
                                 aria-label="Next"
-                                className="flex items-center justify-center w-6 h-6 rounded-sm border border-white/20 hover:border-[#f5a623] hover:text-[#f5a623] text-white/60 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                                className="flex items-center justify-center w-6 h-6 rounded-sm border border-border hover:border-[#f5a623] hover:text-[#f5a623] text-muted-foreground transition-all disabled:opacity-30 disabled:cursor-not-allowed"
                             >
                                 <ChevronRight className="size-3.5" />
                             </button>
@@ -152,7 +153,7 @@ function StateEventsColumn({
                     >
                         {events.map((event) => (
                             <div key={event.id} className="shrink-0 w-[200px]">
-                                <EventCard eventInfo={event} status="upcoming" />
+                                <EventCard eventInfo={event} status="upcoming" textColor="text-foreground" />
                             </div>
                         ))}
                     </div>
@@ -189,8 +190,6 @@ export function EventsByFilterSection() {
         document.addEventListener("mousedown", handler);
         return () => document.removeEventListener("mousedown", handler);
     }, []);
-
-    const hasFilters = !!(applied.keywords || applied.states.length > 0 || applied.date);
 
     const queryString = useMemo(
         () => buildQueryString(applied),
@@ -287,17 +286,17 @@ export function EventsByFilterSection() {
     return (
         <section
             id="events-by-filter"
-            className="relative w-full max-w-[80rem] mx-auto"
+            className="relative w-full bg-[#faf8ef]"
         >
-            <div className="w-full p-3 flex flex-col gap-3">
+            <div className="w-full max-w-[80rem] mx-auto px-6 py-3 flex flex-col gap-3">
 
                 {/* Section header */}
                 <RevealWrapper className="text-center flex flex-col gap-1">
-                    <h2 className="text-2xl md:text-3xl font-semibold text-white tracking-wide">
+                    <h2 className="text-2xl md:text-3xl font-semibold text-foreground tracking-wide">
                         Find Your Event
                     </h2>
-                    <p className="text-sm text-white/60">
-                        Search by keyword, state, date — or combine multiple filters
+                    <p className="text-sm text-muted-foreground">
+                        Search by keyword, state, date or combine multiple filters
                     </p>
                 </RevealWrapper>
 
@@ -306,18 +305,18 @@ export function EventsByFilterSection() {
                     <div className="flex flex-wrap items-center gap-2">
 
                         {/* Search input */}
-                        <div className="flex-1 min-w-[180px] flex items-center gap-2 bg-white/10 border border-white/20 rounded-sm px-3 py-2">
-                            <Search className="size-4 text-white/50 shrink-0" />
+                        <div className="flex-1 min-w-[180px] flex items-center gap-2 bg-background border border-border rounded-sm px-3 py-2">
+                            <Search className="size-4 text-muted-foreground shrink-0" />
                             <input
                                 type="text"
                                 value={draft.keywords}
                                 onChange={(e) => setDraft((prev) => ({ ...prev, keywords: e.target.value }))}
                                 onKeyDown={(e) => e.key === "Enter" && handleApply()}
                                 placeholder="Search events…"
-                                className="flex-1 bg-transparent text-white text-sm placeholder:text-white/40 outline-none"
+                                className="flex-1 bg-transparent text-foreground text-sm placeholder:text-muted-foreground outline-none"
                             />
                             {draft.keywords && (
-                                <button onClick={() => setDraft((prev) => ({ ...prev, keywords: "" }))} className="text-white/40 hover:text-white">
+                                <button onClick={() => setDraft((prev) => ({ ...prev, keywords: "" }))} className="text-muted-foreground hover:text-foreground">
                                     <X className="size-3.5" />
                                 </button>
                             )}
@@ -327,21 +326,21 @@ export function EventsByFilterSection() {
                         <div ref={statesRef} className="relative">
                             <button
                                 onClick={() => { setStatesOpen((o) => !o); setDateOpen(false); }}
-                                className="flex items-center gap-2 bg-white/10 border border-white/20 text-white text-sm rounded-sm px-3 py-2 hover:bg-white/15 transition-colors whitespace-nowrap"
+                                className="flex items-center gap-2 bg-background border border-border text-foreground text-sm rounded-sm px-3 py-2 hover:bg-accent transition-colors whitespace-nowrap"
                             >
                                 <span>
                                     {draft.states.length === 0 ? "State" : draft.states.join(", ")}
                                 </span>
-                                <ChevronDown className={`size-3.5 text-white/50 transition-transform ${statesOpen ? "rotate-180" : ""}`} />
+                                <ChevronDown className={`size-3.5 text-muted-foreground transition-transform ${statesOpen ? "rotate-180" : ""}`} />
                             </button>
 
                             {statesOpen && (
-                                <div className="absolute top-full mt-1 left-0 z-50 w-52 bg-[#1a2260] border border-white/20 rounded-sm shadow-lg py-1">
+                                <div className="absolute top-full mt-1 left-0 z-50 w-52 bg-popover border border-border rounded-sm shadow-lg py-1">
                                     {AU_STATES.map((state) => (
                                         <button
                                             key={state}
                                             onClick={() => toggleState(state)}
-                                            className={`w-full flex items-center justify-between px-4 py-2 text-sm transition-colors ${draft.states.includes(state) ? "bg-[#f5a623]/20 text-[#f5a623]" : "text-white/80 hover:bg-white/10"}`}
+                                            className={`w-full flex items-center justify-between px-4 py-2 text-sm transition-colors ${draft.states.includes(state) ? "bg-[#f5a623]/20 text-[#f5a623]" : "text-popover-foreground hover:bg-accent"}`}
                                         >
                                             <span>{state}</span>
                                             {draft.states.includes(state) && <span className="text-[#f5a623] text-xs">✓</span>}
@@ -350,7 +349,7 @@ export function EventsByFilterSection() {
                                     {draft.states.length > 0 && (
                                         <button
                                             onClick={() => setDraft((prev) => ({ ...prev, states: [] }))}
-                                            className="w-full px-4 py-2 text-xs text-white/40 hover:text-white/70 border-t border-white/10 text-left"
+                                            className="w-full px-4 py-2 text-xs text-muted-foreground hover:text-foreground border-t border-border text-left"
                                         >
                                             Clear states
                                         </button>
@@ -363,19 +362,19 @@ export function EventsByFilterSection() {
                         <div ref={dateRef} className="relative">
                             <button
                                 onClick={() => { setDateOpen((o) => !o); setStatesOpen(false); }}
-                                className="flex items-center gap-2 bg-white/10 border border-white/20 text-white text-sm rounded-sm px-3 py-2 hover:bg-white/15 transition-colors whitespace-nowrap"
+                                className="flex items-center gap-2 bg-background border border-border text-foreground text-sm rounded-sm px-3 py-2 hover:bg-accent transition-colors whitespace-nowrap"
                             >
                                 <span>{draft.date || "Date"}</span>
-                                <ChevronDown className={`size-3.5 text-white/50 transition-transform ${dateOpen ? "rotate-180" : ""}`} />
+                                <ChevronDown className={`size-3.5 text-muted-foreground transition-transform ${dateOpen ? "rotate-180" : ""}`} />
                             </button>
 
                             {dateOpen && (
-                                <div className="absolute top-full mt-1 left-0 z-50 w-36 bg-[#1a2260] border border-white/20 rounded-sm shadow-lg py-1">
+                                <div className="absolute top-full mt-1 left-0 z-50 w-36 bg-popover border border-border rounded-sm shadow-lg py-1">
                                     {DATE_FILTER_OPTIONS.map((opt) => (
                                         <button
                                             key={opt}
                                             onClick={() => { setDraft((prev) => ({ ...prev, date: prev.date === opt ? "" : opt })); setDateOpen(false); }}
-                                            className={`w-full px-4 py-2 text-sm text-left transition-colors ${draft.date === opt ? "bg-[#f5a623]/20 text-[#f5a623]" : "text-white/80 hover:bg-white/10"}`}
+                                            className={`w-full px-4 py-2 text-sm text-left transition-colors ${draft.date === opt ? "bg-[#f5a623]/20 text-[#f5a623]" : "text-popover-foreground hover:bg-accent"}`}
                                         >
                                             {opt}
                                         </button>
@@ -383,7 +382,7 @@ export function EventsByFilterSection() {
                                     {draft.date && (
                                         <button
                                             onClick={() => { setDraft((prev) => ({ ...prev, date: "" })); setDateOpen(false); }}
-                                            className="w-full px-4 py-2 text-xs text-white/40 hover:text-white/70 border-t border-white/10 text-left"
+                                            className="w-full px-4 py-2 text-xs text-muted-foreground hover:text-foreground border-t border-border text-left"
                                         >
                                             Clear
                                         </button>
@@ -405,7 +404,7 @@ export function EventsByFilterSection() {
                         {(tags.length > 0 || searchActive) && (
                             <button
                                 onClick={handleClearAll}
-                                className="flex items-center gap-1.5 border border-white/20 text-white/60 hover:text-white hover:border-white/40 text-sm px-4 py-2 rounded-sm transition-colors"
+                                className="flex items-center gap-1.5 border border-border text-muted-foreground hover:text-foreground hover:border-foreground/40 text-sm px-4 py-2 rounded-sm transition-colors"
                             >
                                 <X className="size-3.5" />
                                 Reset
@@ -416,14 +415,14 @@ export function EventsByFilterSection() {
                     <div className="min-h-[32px] flex flex-wrap items-center gap-2 mt-3">
                         {tags.length > 0 && (
                             <>
-                                <span className="text-xs text-white/50">Active:</span>
+                                <span className="text-xs text-muted-foreground">Active:</span>
                                 {tags.map((tag) => (
                                     <span
                                         key={tag.key}
                                         className="inline-flex items-center gap-1 bg-[#f5a623]/20 border border-[#f5a623]/40 text-[#f5a623] text-xs rounded-sm px-2 py-0.5"
                                     >
                                         {tag.label}
-                                        <button onClick={() => removeTag(tag.key)} aria-label={`Remove ${tag.label}`} className="hover:text-white">
+                                        <button onClick={() => removeTag(tag.key)} aria-label={`Remove ${tag.label}`} className="hover:text-foreground">
                                             <X className="size-3" />
                                         </button>
                                     </span>
@@ -437,7 +436,7 @@ export function EventsByFilterSection() {
                 {searchActive && (
                     <div className="flex flex-col gap-3 min-h-[340px]">
                         <div className="flex items-center justify-between">
-                            <p className="text-sm text-white/50">
+                            <p className="text-sm text-muted-foreground">
                                 {isLoading
                                     ? "Loading…"
                                     : events.length === 0
@@ -449,7 +448,7 @@ export function EventsByFilterSection() {
                                     onClick={prevCard}
                                     disabled={cardIndex === 0 || events.length === 0}
                                     aria-label="Previous"
-                                    className="flex items-center justify-center w-8 h-8 rounded-sm border border-white/20 hover:border-[#f5a623] hover:text-[#f5a623] text-white/60 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                                    className="flex items-center justify-center w-8 h-8 rounded-sm border border-border hover:border-[#f5a623] hover:text-[#f5a623] text-muted-foreground transition-all disabled:opacity-30 disabled:cursor-not-allowed"
                                 >
                                     <ChevronLeft className="size-4" />
                                 </button>
@@ -457,7 +456,7 @@ export function EventsByFilterSection() {
                                     onClick={nextCard}
                                     disabled={cardIndex >= events.length - 1 || events.length === 0}
                                     aria-label="Next"
-                                    className="flex items-center justify-center w-8 h-8 rounded-sm border border-white/20 hover:border-[#f5a623] hover:text-[#f5a623] text-white/60 transition-all disabled:opacity-30 disabled:cursor-not-allowed"
+                                    className="flex items-center justify-center w-8 h-8 rounded-sm border border-border hover:border-[#f5a623] hover:text-[#f5a623] text-muted-foreground transition-all disabled:opacity-30 disabled:cursor-not-allowed"
                                 >
                                     <ChevronRight className="size-4" />
                                 </button>
@@ -471,7 +470,7 @@ export function EventsByFilterSection() {
                                 ))}
                             </div>
                         ) : events.length === 0 ? (
-                            <div className="min-h-[300px] flex items-center justify-center text-white/40 text-sm">
+                            <div className="min-h-[300px] flex items-center justify-center text-muted-foreground text-sm">
                                 No events match your filters. Try adjusting or clearing them.
                             </div>
                         ) : (
@@ -481,7 +480,7 @@ export function EventsByFilterSection() {
                             >
                                 {events.map((event) => (
                                     <div key={event.id} className="shrink-0 w-[220px]">
-                                        <EventCard eventInfo={event} status="upcoming" />
+                                        <EventCard eventInfo={event} status="upcoming" textColor="text-foreground" />
                                     </div>
                                 ))}
                             </div>
@@ -512,14 +511,14 @@ export function EventsByFilterSection() {
                         )}
                         {!upcomingLoading && (nswEvents.length > 0 || vicEvents.length > 0) && (
                             <RevealWrapper className="flex flex-col items-center gap-2 mt-8">
-                                <p className="text-xs text-white/40">Looking for more?</p>
-                                <a
+                                <p className="text-xs text-muted-foreground">Looking for more?</p>
+                                <Link
                                     href="/events"
                                     className="inline-flex items-center gap-2 bg-[#f5a623] hover:bg-[#e09610] text-white text-sm font-semibold px-6 py-2.5 rounded-sm transition-colors"
                                 >
                                     Explore Events
                                     <ChevronRight className="size-4" />
-                                </a>
+                                </Link>
                             </RevealWrapper>
                         )}
                     </div>

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useRef } from "react";
+import Image from "next/image";
 import { useParams, useRouter } from "next/navigation";
 import { CloudAlertIcon, Trash2Icon, SaveIcon, UploadIcon } from "lucide-react";
 
@@ -36,7 +37,6 @@ import {
 import { cn } from "@workspace/ui/lib/utils";
 import {
   KirtanSaanjhUpdateStatusEnum,
-  type KirtanSaanjhUpdate,
 } from "@workspace/types/kirtan-saanjh";
 import {
   useGetKirtanSaanjhUpdateByIdQuery,
@@ -335,10 +335,12 @@ export function KirtanSaanjhUpdateDetail() {
             </div>
             {image && (
               <div className="mt-2 relative w-48 h-28 rounded overflow-hidden border">
-                <img
+                <Image
                   src={image}
                   alt="Preview"
-                  className="w-full h-full object-cover"
+                  fill
+                  className="object-cover"
+                  sizes="48px"
                 />
               </div>
             )}

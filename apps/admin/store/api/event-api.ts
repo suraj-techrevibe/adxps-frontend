@@ -9,6 +9,7 @@ import {
   EventGalleryImage,
   EventGalleryImageAddPayload,
   EventGalleryImageReorderPayload,
+  EventGalleryImagesReorderPayload,
   EventGalleryImageUpdatePayload,
   EventInfo,
   EventManagementUser,
@@ -288,6 +289,15 @@ const eventApi = apiSlice.injectEndpoints({ overrideExisting: true,
       invalidatesTags: [{ type: "EventGalleryImages", id: "PARTIAL-LIST" }],
     }),
 
+    reorderEventGalleryImages: builder.mutation<EventGalleryImage[], EventGalleryImagesReorderPayload>({
+      query: (body) => ({
+        url: `/events/gallery/reorder`,
+        method: "PATCH",
+        body,
+      }),
+      invalidatesTags: [{ type: "EventGalleryImages", id: "PARTIAL-LIST" }],
+    }),
+
     deleteEventGalleryImage: builder.mutation<void, string>({
       query: (id) => ({
         url: `/events/gallery/${id}`,
@@ -402,6 +412,7 @@ export const {
   useAddEventGalleryImageMutation,
   useUpdateEventGalleryImageMutation,
   useReorderEventGalleryImageMutation,
+  useReorderEventGalleryImagesMutation,
   useDeleteEventGalleryImageMutation,
   useApproveEventMutation,
   useRejectEventMutation,

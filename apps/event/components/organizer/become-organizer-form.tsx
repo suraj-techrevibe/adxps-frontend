@@ -65,7 +65,7 @@ export function BecomeOrganizerForm() {
     };
 
     return (
-        <section className="w-full min-h-screen px-6 py-20 flex flex-col items-center justify-center">
+        <section className="w-full min-h-dvh px-6 py-20 flex flex-col items-center justify-center">
 
             {/* Header */}
             <RevealWrapper>
@@ -115,7 +115,7 @@ export function BecomeOrganizerForm() {
 
                         <div className="mt-auto pt-4">
                             <p className="text-xs text-blue-100/50 leading-relaxed">
-                                Applications are reviewed within 2–3 business days. You'll receive an
+                                Applications are reviewed within 2–3 business days. You&apos;ll receive an
                                 email once your account is approved.
                             </p>
                         </div>
@@ -131,7 +131,7 @@ export function BecomeOrganizerForm() {
                                         Application Submitted!
                                     </p>
                                     <p className="text-sm text-muted-foreground">
-                                        Thank you for applying. We'll review your details and reach out within 2–3 business days.
+                                        Thank you for applying. We&apos;ll review your details and reach out within 2–3 business days.
                                     </p>
                                 </div>
                                 <Button

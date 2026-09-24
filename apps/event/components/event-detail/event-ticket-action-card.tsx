@@ -153,12 +153,6 @@ export function EventTicketActionCard({
 
   const isMixed = hasMixedPricing(eventInfo.tickets);
 
-  function getBadgeVariant(remaining: number) {
-    if (remaining <= 5) return "destructive" as const;
-    if (remaining <= 10) return "secondary" as const;
-    return "default" as const;
-  }
-
   function getBadgeClass(remaining: number) {
     if (remaining <= 5) return "bg-red-100 text-red-800 hover:bg-red-100 dark:bg-red-900 dark:text-red-200";
     if (remaining <= 10) return "bg-amber-100 text-amber-800 hover:bg-amber-100 dark:bg-amber-900 dark:text-amber-200";

@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { CircleDivideIcon, FilePenLineIcon, SearchIcon } from "lucide-react";
+import { FilePenLineIcon, SearchIcon } from "lucide-react";
 import { format } from "date-fns";
 import { useMemo, useState } from "react";
 import { Badge } from "@workspace/ui/components/badge";

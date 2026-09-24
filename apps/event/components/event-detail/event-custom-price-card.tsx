@@ -37,6 +37,13 @@ export function EventCustomPriceCard({
   const [isDrawerOpen, setIsDrawerOpen] = React.useState(false);
   const [customPriceCheckout, { isLoading }] = useCustomPriceCheckoutMutation();
 
+  React.useEffect(() => {
+    if (selected === 0) {
+      setShowFreeDialog(true);
+      setIsDrawerOpen(false);
+    }
+  }, [selected]);
+
   if (!eventInfo.allowCustomPrice) return null;
 
   const eventSlug = eventInfo.slug;
@@ -48,13 +55,6 @@ export function EventCustomPriceCard({
     selectedTicket?.isLimited &&
     (selectedTicket?.total ?? 0) - (selectedTicket?.sold ?? 0) <= 0
   );
-
-  React.useEffect(() => {
-    if (selected === 0) {
-      setShowFreeDialog(true);
-      setIsDrawerOpen(false);
-    }
-  }, [selected]);
 
   function selectAmount(amount: number) {
     setSelected(amount);

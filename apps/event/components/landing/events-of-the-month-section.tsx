@@ -3,7 +3,7 @@
 import React, { useState, useCallback } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { CalendarDays, MapPin, ChevronLeft, ChevronRight } from "lucide-react";
+import { CalendarDays, ChevronLeft, ChevronRight } from "lucide-react";
 
 import { formatInTimeZone } from "date-fns-tz";
 
@@ -60,9 +60,9 @@ export function EventsOfTheMonthSection() {
   return (
     <section
       id="events-of-the-month"
-      className="relative w-full max-w-[80rem] mx-auto"
+      className="relative w-full max-w-[80rem] mx-auto sm:px-6"
     >
-      <div className="w-full  py-3">
+      <div className="w-full py-3 sm:py-12 lg:py-16">
         {/* Section title */}
         <RevealWrapper>
           <h2 className="text-center text-2xl md:text-3xl font-semibold text-white mb-8 tracking-wide">

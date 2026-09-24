@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Open_Sans, Outfit } from "next/font/google";
+import { IBM_Plex_Mono, Open_Sans, Outfit, Source_Serif_4 } from "next/font/google";
 
 import "@workspace/ui/styles/globals.css";
 
@@ -26,6 +26,11 @@ const fontMono = IBM_Plex_Mono({
   weight: "400",
 });
 
+const fontSerif = Source_Serif_4({
+  subsets: ["latin"],
+  variable: "--font-serif",
+});
+
 export const metadata: Metadata = {
   title: siteConfig.name,
   description: siteConfig.description,
@@ -46,7 +51,7 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth" suppressHydrationWarning>
       <body
-        className={`${fontSans.variable} ${fontDisplay.variable} ${fontMono.variable} font-sans antialiased `}
+        className={`${fontSans.variable} ${fontDisplay.variable} ${fontMono.variable} ${fontSerif.variable} font-sans antialiased `}
       >
         <StoreProvider>
           <ThemeProvider

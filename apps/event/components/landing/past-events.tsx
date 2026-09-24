@@ -44,10 +44,10 @@ const PastEvents = () => {
 
     return (
         <section
-            id="events-of-the-month"
+            id="past-events"
             className="relative w-full max-w-[80rem] mx-auto"
         >
-            <div className="w-full py-12">
+            <div className="w-full py-12 sm:py-12 lg:py-16">
                 <div className="flex flex-col gap-4 w-full px-6 py-8 rounded-xl">
 
                     {/* ── Header row ── */}

@@ -72,9 +72,9 @@ export function GallerySection() {
     return (
         <section
             id="our-gallery"
-            className="w-full px-6 py-6 "
+            className="w-full py-6 sm:py-12 lg:py-16"
         >
-            <div className="max-w-[80rem] mx-auto flex flex-col items-center gap-10">
+            <div className="max-w-[80rem] mx-auto px-6 flex flex-col items-center gap-10">
                 {
                     isLoading ? (
                         <div className="flex gap-4 overflow-hidden">

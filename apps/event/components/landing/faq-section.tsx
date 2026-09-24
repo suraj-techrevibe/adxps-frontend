@@ -14,7 +14,7 @@ export function FaqSection() {
   return (
     <section
       id="faqs"
-      className="px-6 py-12 flex flex-col gap-6 md:gap-12 items-center"
+      className="px-6 py-12 sm:py-12 lg:py-16 flex flex-col gap-6 md:gap-12 items-center"
     >
       <div className="text-center w-full max-w-2xl space-y-1">
         <RevealWrapper>

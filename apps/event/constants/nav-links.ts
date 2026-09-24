@@ -10,18 +10,18 @@ export type NavItem = {
 };
 
 export const navLinks: NavItem[] = [
-  { title: "HOME", href: "/#home" },
+  { title: "Home", href: "/#home" },
 
   {
-    title: "PLAN EVENTS",
+    title: "Plan Events",
     href: "/#plan-events"
   },
 
   {
-    title: "EVENTS", href: "/#events",
+    title: "Events", href: "/#events",
   },
 
-  { title: "CONTACT US", href: "/#contact-us" },
+  { title: "Contact Us", href: "/#contact-us" },
 
   { title: "FAQ", href: "/#faqs" },
 ];

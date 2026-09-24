@@ -5,6 +5,7 @@ const eventColumnHeaders = {
   description: "Description",
   categories: "Category",
   isFree: "Type",
+  isExternalEvent: "External",
   cover: "Cover Image",
   venue: "Venue",
   schedule_occurrences: "Scheduled At",

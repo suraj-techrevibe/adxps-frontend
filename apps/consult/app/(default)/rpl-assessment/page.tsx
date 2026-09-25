@@ -15,12 +15,18 @@ export const metadata = {
 export default function RplAssessmentPage() {
   return (
     <div className="w-full">
-      <RplAssessmentHero backgroundImageSrc="/images/rpl-hero-bg.png" />
+      <RplAssessmentHero backgroundImageSrc="/images/education-hero.png" />
+
       <SimpleStepsSection promoImageSrc="/images/rpl-assessment-photo.png" />
+
       <HowRplWorksSection />
+
       <RplPathwaysSection />
+
       <VisaProcessStepsSection />
+
       <WhyItMattersBanner />
+
       <CtaSection
         heading="Ready to get recognized for your skills?"
         description="Book a consultation and we'll assess your eligibility for RPL."

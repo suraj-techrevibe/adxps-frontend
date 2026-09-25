@@ -27,13 +27,13 @@ export default function RplAssessmentHero({
             className="object-cover object-center"
           />
 
-          <div className="absolute inset-0 bg-[#292568]/82" />
+          <div className="absolute inset-0 bg-[#292568]/58" />
 
-          <div className="absolute inset-y-0 left-0 w-[82%] bg-gradient-to-r from-[#252160]/65 via-[#252160]/28 to-transparent sm:w-[72%] md:w-[64%] xl:w-[52%]" />
+          <div className="absolute inset-y-0 left-0 w-[82%] bg-gradient-to-r from-[#252160]/42 via-[#252160]/18 to-transparent sm:w-[72%] md:w-[64%] xl:w-[52%]" />
 
-          <div className="absolute inset-y-0 right-0 w-[72%] bg-gradient-to-l from-[#252160]/54 to-transparent sm:w-[62%] md:w-[56%] xl:w-[46%]" />
+          <div className="absolute inset-y-0 right-0 w-[72%] bg-gradient-to-l from-[#252160]/34 to-transparent sm:w-[62%] md:w-[56%] xl:w-[46%]" />
 
-          <div className="absolute inset-0 bg-[#443c91]/10" />
+          <div className="absolute inset-0 bg-[#443c91]/5" />
         </div>
 
         <div className="relative z-20 mx-auto w-full max-w-[80rem] px-3 pb-[115px] pt-10 min-[390px]:px-4 sm:px-6 sm:pb-[135px] sm:pt-12 md:px-8 md:pb-[150px] md:pt-14 lg:px-10 lg:pt-16 xl:px-6 xl:pb-[155px] xl:pt-20">

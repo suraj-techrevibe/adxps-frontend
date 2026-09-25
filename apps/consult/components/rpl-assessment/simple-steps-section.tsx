@@ -11,8 +11,8 @@ export function SimpleStepsSection({
   promoImageSrc = "/images/rpl-assessment-photo.png",
 }: SimpleStepsSectionProps) {
   return (
-    <section className="w-full bg-background">
-      <div className="mx-auto w-full max-w-[80rem] px-3 pb-12 pt-8 min-[390px]:px-4 sm:px-6 sm:pb-16 sm:pt-10 md:px-8 md:pb-20 lg:px-10 xl:px-6">
+    <section className="relative z-20 w-full bg-background">
+      <div className="relative z-20 mx-auto w-full max-w-[80rem] px-3 pb-12 pt-8 min-[390px]:px-4 sm:px-6 sm:pb-16 sm:pt-10 md:px-8 md:pb-20 lg:px-10 xl:-mt-[35px] xl:px-6 xl:pt-0">
         <div className="xl:hidden">
           <div className="mx-auto max-w-[900px]">
             <div className="mb-3 flex items-center gap-2 sm:mb-4">
@@ -96,87 +96,91 @@ export function SimpleStepsSection({
           </div>
         </div>
 
-        <div className="hidden xl:grid xl:grid-cols-[0.95fr_1fr] xl:gap-16">
-          <div>
-            <div className="mb-4 flex items-center gap-2">
+        <div className="relative z-30 hidden xl:block">
+          <div className="mb-10 flex justify-center">
+            <div className="flex items-center gap-2">
               <Image
                 src="/images/rpl-simple-steps-icon.png"
                 alt=""
                 width={20}
                 height={20}
-                className="size-5 object-contain"
+                className="h-5 w-5 object-contain"
               />
 
               <span className="text-sm font-bold tracking-[0.18em] text-[#2c1f6b]">
                 SIMPLE STEPS
               </span>
             </div>
+          </div>
 
-            <h2 className="text-[42px] font-extrabold text-[#241a5e]">
-              4 Simple Steps to Success
-            </h2>
+          <div className="grid grid-cols-[0.95fr_1fr] items-start gap-16">
+            <div>
+              <h2 className="text-[42px] font-extrabold leading-[1.08] text-[#241a5e]">
+                4 Simple Steps to Success
+              </h2>
 
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              Getting the recognition you deserve has never been easier.
-              Through the Recognition of Prior Learning (RPL) process, your
-              extensive skills, knowledge, and career experience can earn you
-              the qualifications you rightfully deserve, without taking time
-              off work.
-            </p>
+              <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
+                Getting the recognition you deserve has never been easier.
+                Through the Recognition of Prior Learning (RPL) process, your
+                extensive skills, knowledge, and career experience can earn you
+                the qualifications you rightfully deserve, without taking time
+                off work.
+              </p>
 
-            <div className="relative mt-10 max-w-md">
-              <div className="absolute -bottom-3 -right-3 h-full w-full rounded-2xl bg-[#241a5e]/20" />
+              <div className="relative mt-10 max-w-md">
+                <div className="absolute -bottom-3 -right-3 h-full w-full rounded-2xl bg-[#241a5e]/20" />
 
-              <div className="relative rounded-2xl bg-[#faf1de] p-8 shadow-lg">
-                <h3 className="text-[28px] font-extrabold leading-tight text-[#241a5e]">
-                  You&apos;re Just 60 Seconds Away from Transforming Your Life
-                </h3>
+                <div className="relative rounded-2xl bg-[#faf1de] p-8 shadow-lg">
+                  <h3 className="text-[28px] font-extrabold leading-tight text-[#241a5e]">
+                    You&apos;re Just 60 Seconds Away from Transforming Your Life
+                  </h3>
 
-                <div className="relative mt-6 aspect-square w-full overflow-hidden rounded-xl">
-                  <Image
-                    src={promoImageSrc}
-                    alt="Assessment paperwork"
-                    fill
-                    sizes="420px"
-                    className="object-cover"
-                  />
+                  <div className="relative mt-6 aspect-square w-full overflow-hidden rounded-xl">
+                    <Image
+                      src={promoImageSrc}
+                      alt="Assessment paperwork"
+                      fill
+                      sizes="420px"
+                      className="object-cover"
+                    />
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-
-          <div className="relative">
-            <div className="absolute bottom-[35px] left-[35px] top-[35px] w-px -translate-x-1/2 bg-[#c9c6da]" />
 
             <div className="relative">
-              {rplSteps.map((step, index) => (
-                <div
-                  key={step.id}
-                  className={`group relative grid cursor-default grid-cols-[70px_minmax(0,1fr)] items-start gap-x-10 ${
-                    index === rplSteps.length - 1 ? "pb-0" : "pb-20"
-                  }`}
-                >
-                  <div className="relative z-10">
-                    <div className="absolute inset-0 rounded-full bg-[#ff9418]/0 transition-all duration-300 ease-out group-hover:scale-[1.45] group-hover:bg-[#ff9418]/15 group-hover:blur-[9px]" />
+              <div className="absolute bottom-[35px] left-[35px] top-[35px] w-px -translate-x-1/2 bg-[#c9c6da]" />
 
-                    <div className="relative flex h-[70px] w-[70px] shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_30%,_#3d3391,_#221a5e_70%)] text-3xl font-bold leading-none text-white shadow-md ring-0 ring-[#ff9418]/20 transition-all duration-300 ease-out group-hover:-rotate-3 group-hover:scale-110 group-hover:ring-[5px] group-hover:shadow-[0_12px_30px_rgba(255,148,24,0.32)]">
-                      {step.number}
+              <div className="relative">
+                {rplSteps.map((step, index) => (
+                  <div
+                    key={step.id}
+                    className={`group relative grid cursor-default grid-cols-[70px_minmax(0,1fr)] items-start gap-x-10 ${
+                      index === rplSteps.length - 1 ? "pb-0" : "pb-20"
+                    }`}
+                  >
+                    <div className="relative z-10">
+                      <div className="absolute inset-0 rounded-full bg-[#ff9418]/0 transition-all duration-300 ease-out group-hover:scale-[1.45] group-hover:bg-[#ff9418]/15 group-hover:blur-[9px]" />
+
+                      <div className="relative flex h-[70px] w-[70px] shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_30%_30%,_#3d3391,_#221a5e_70%)] text-3xl font-bold leading-none text-white shadow-md ring-0 ring-[#ff9418]/20 transition-all duration-300 ease-out group-hover:-rotate-3 group-hover:scale-110 group-hover:ring-[5px] group-hover:shadow-[0_12px_30px_rgba(255,148,24,0.32)]">
+                        {step.number}
+                      </div>
+                    </div>
+
+                    <div className="-m-4 min-w-0 self-start rounded-[18px] p-4 text-left transition-all duration-300 ease-out group-hover:translate-x-1 group-hover:bg-white/45 group-hover:shadow-[0_10px_30px_rgba(36,26,94,0.06)]">
+                      <h3 className="text-xl font-bold leading-[1.2] text-[#241a5e] transition-colors duration-300 group-hover:text-[#d97808]">
+                        {step.title}
+                      </h3>
+
+                      <span className="mt-2 block h-[3px] w-0 rounded-full bg-[#ff9418] transition-all duration-300 group-hover:w-12" />
+
+                      <p className="mt-3 max-w-[520px] text-base leading-7 text-muted-foreground transition-colors duration-300 group-hover:text-[#5f5a6e]">
+                        {step.description}
+                      </p>
                     </div>
                   </div>
-
-                  <div className="-m-4 min-w-0 self-start rounded-[18px] p-4 text-left transition-all duration-300 ease-out group-hover:translate-x-1 group-hover:bg-white/45 group-hover:shadow-[0_10px_30px_rgba(36,26,94,0.06)]">
-                    <h3 className="text-xl font-bold leading-[1.2] text-[#241a5e] transition-colors duration-300 group-hover:text-[#d97808]">
-                      {step.title}
-                    </h3>
-
-                    <span className="mt-2 block h-[3px] w-0 rounded-full bg-[#ff9418] transition-all duration-300 group-hover:w-12" />
-
-                    <p className="mt-3 max-w-[520px] text-base leading-7 text-muted-foreground transition-colors duration-300 group-hover:text-[#5f5a6e]">
-                      {step.description}
-                    </p>
-                  </div>
-                </div>
-              ))}
+                ))}
+              </div>
             </div>
           </div>
         </div>

@@ -8,6 +8,9 @@ const baseSiteConfig = {
   url: process.env.NEXT_PUBLIC_DOMAIN_CONSULT ?? "http://localhost:3006",
   creator: "@techmandu",
   keywords: [
+    "Best migration agent in Parramatta",
+    "AD Consult",
+    "skilled work regional visa benefits",
     "ad consult",
     "consultancy",
     "college admissions",

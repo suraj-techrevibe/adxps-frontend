@@ -7,7 +7,13 @@ const baseSiteConfig = {
     "We are a trusted agency providing secure and efficient ticket booking for concerts, sports, and events.",
   url: process.env.NEXT_PUBLIC_DOMAIN_EVENT ?? "http://localhost:3007",
   creator: "@techmandu",
-  keywords: ["ad events", "event ticket booking"],
+  keywords: [
+    "buy event tickets Sydney",
+    "concert ticket booking Sydney",
+    "event organisers Parramatta",
+    "ad events",
+    "event ticket booking",
+  ],
   icons: {
     icon: "/icons/favicon.ico",
     apple: "/icons/apple-touch-icon.png",

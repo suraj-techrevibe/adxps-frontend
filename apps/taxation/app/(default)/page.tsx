@@ -1,5 +1,7 @@
+import type { Metadata } from "next";
 import React from "react";
 
+import { siteConfig } from "@/constants/site-config";
 import { FaqSection } from "@/components/landing/faq-section";
 import { WhySection } from "@/components/landing/why-section";
 import { HeroSection } from "@/components/landing/hero-section";
@@ -9,6 +11,32 @@ import Testimonials from "@/components/landing/Testimonials";
 import LoanCategories from "@/components/landing/LoanCategories";
 import HeroWithForm from "@/components/landing/HeroWithForm";
 import ServicesSection from "@/components/landing/ServicesSection";
+
+const title = "Tax Agent Parramatta | Online TFN & Tax Returns Sydney";
+const description =
+  "We are a trusted tax-return agency dedicated to providing accurate, reliable, and personalized tax services for individuals and businesses.";
+
+export const metadata: Metadata = {
+  title,
+  description,
+  keywords: [
+    "TFN tax return online Sydney",
+    "Best home loan broker Sydney",
+    "tax agent Parramatta",
+    "tax accountant for small business",
+    "tax return for students",
+  ],
+  openGraph: {
+    ...siteConfig.openGraph,
+    title,
+    description,
+  },
+  twitter: {
+    ...siteConfig.twitter,
+    title,
+    description,
+  },
+};
 
 export default function LandingPage() {
   return (

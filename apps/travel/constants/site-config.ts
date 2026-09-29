@@ -8,6 +8,10 @@ const baseSiteConfig = {
   url: process.env.NEXT_PUBLIC_DOMAIN_TRAVEL ?? "http://localhost:3005",
   creator: "@techmandu",
   keywords: [
+    "Nepal tour packages Australia",
+    "Nepal tour packages from Sydney",
+    "Everest Base Camp trek package Australia",
+    "travel agency for Nepalese in Sydney",
     "ad travel",
     "travel flight booking",
     "travel package booking",

@@ -8,6 +8,11 @@ const baseSiteConfig = {
   url: process.env.NEXT_PUBLIC_DOMAIN_TAX ?? "http://localhost:3004",
   creator: "@techmandu",
   keywords: [
+    "TFN tax return online Sydney",
+    "Best home loan broker Sydney",
+    "tax agent Parramatta",
+    "tax accountant for small business",
+    "tax return for students",
     "ad tax",
     "tax return",
     "file tax",

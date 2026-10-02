@@ -3,7 +3,6 @@
 import {
   AlignRightIcon,
   ChevronDownIcon,
-  ChevronRightIcon,
   ChevronUpIcon,
 } from "lucide-react";
 import Image from "next/image";
@@ -19,11 +18,13 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@workspace/ui/components/sheet";
+
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@workspace/ui/components/collapsible";
+
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -31,6 +32,7 @@ import {
   NavigationMenuList,
   NavigationMenuTrigger,
 } from "@workspace/ui/components/navigation-menu";
+
 import { ScrollArea } from "@workspace/ui/components/scroll-area";
 import { DomainNavigationPopover } from "@workspace/ui/components/domain-navigation-popover";
 
@@ -70,8 +72,14 @@ export function Header() {
   };
 
   return (
-    <header className="sticky top-0 z-[100] w-full border-b border-black/[0.05] bg-[#fffaf1] shadow-[0_2px_12px_rgba(0,0,0,0.05)]">
+    <header
+      className={`sticky top-0 w-full border-b border-black/[0.05] bg-[#fffaf1] shadow-[0_2px_12px_rgba(0,0,0,0.05)] ${
+        isMobileMenuOpen ? "z-[40]" : "z-[100]"
+      }`}
+    >
       <div className="relative mx-auto flex h-16 w-full max-w-[80rem] items-center justify-between gap-3 px-4 sm:h-[72px] sm:px-6 md:px-8 min-[1200px]:h-[82px] min-[1200px]:px-6">
+
+        {/* LOGO */}
         <Link
           prefetch={false}
           href="/"
@@ -89,12 +97,17 @@ export function Header() {
           />
         </Link>
 
+        {/* ========================= */}
+        {/* DESKTOP NAVIGATION */}
+        {/* ========================= */}
+
         <div className="hidden min-[1200px]:absolute min-[1200px]:bottom-0 min-[1200px]:left-[145px] min-[1200px]:right-[250px] min-[1200px]:top-0 min-[1200px]:flex min-[1200px]:items-center min-[1200px]:justify-center">
           <NavigationMenu
             viewport={false}
             className="flex w-full max-w-full justify-center"
           >
             <NavigationMenuList className="flex w-full items-center justify-center gap-0 min-[1300px]:gap-0.5 min-[1400px]:gap-1">
+
               {navLinks.map((item) => {
                 const active = isItemActive(item);
 
@@ -154,11 +167,17 @@ export function Header() {
                   </NavigationMenuItem>
                 );
               })}
+
             </NavigationMenuList>
           </NavigationMenu>
         </div>
 
+        {/* ========================= */}
+        {/* RIGHT SIDE HEADER */}
+        {/* ========================= */}
+
         <div className="ml-auto flex min-w-0 items-center justify-end gap-1.5 sm:gap-2 min-[1200px]:gap-2.5">
+
           <div className="flex shrink-0 items-center">
             <DomainNavigationPopover domainNavItems={domainNavItems} />
           </div>
@@ -166,6 +185,10 @@ export function Header() {
           <div className="hidden shrink-0 items-center min-[1200px]:flex">
             <UserMenu />
           </div>
+
+          {/* ========================= */}
+          {/* MOBILE MENU */}
+          {/* ========================= */}
 
           <Sheet
             open={isMobileMenuOpen}
@@ -187,7 +210,22 @@ export function Header() {
               </button>
             </SheetTrigger>
 
-            <SheetContent className="w-[92vw] max-w-[390px] p-0 sm:w-[430px] sm:max-w-[430px] md:w-[460px] md:max-w-[460px]">
+            <SheetContent
+              side="right"
+              className="
+                z-[60]
+                w-[56vw]
+                min-w-[245px]
+                max-w-[285px]
+                border-l
+                border-black/[0.06]
+                bg-[#fffaf1]
+                p-0
+                sm:w-[285px]
+                sm:min-w-[285px]
+                sm:max-w-[285px]
+              "
+            >
               <SheetHeader className="sr-only">
                 <SheetTitle>AD Consult</SheetTitle>
 
@@ -197,9 +235,23 @@ export function Header() {
               </SheetHeader>
 
               <ScrollArea className="h-[100dvh] w-full">
-                <div className="flex min-h-[100dvh] w-full flex-col px-4 pb-8 pt-[76px] sm:px-6 sm:pb-10 sm:pt-[84px] md:px-7">
+
+                <div
+                  className="
+                    flex
+                    min-h-[100dvh]
+                    w-full
+                    flex-col
+                    items-center
+                    px-5
+                    pb-10
+                    pt-[72px]
+                  "
+                >
+                  {/* NAVIGATION */}
                   <nav className="w-full">
-                    <div className="flex w-full flex-col items-start">
+                    <div className="flex w-full flex-col items-center">
+
                       {navLinks.map((item) => {
                         const active = isItemActive(item);
 
@@ -207,33 +259,49 @@ export function Header() {
                           return (
                             <Collapsible
                               key={item.title}
-                              className="flex w-full flex-col"
+                              className="flex w-full flex-col items-center"
                               open={isServiceOpen}
                               onOpenChange={setIsServiceOpen}
                             >
                               <CollapsibleTrigger asChild>
                                 <button
                                   type="button"
-                                  className={`flex min-h-[52px] w-full items-center justify-between gap-3 border-b px-2 py-3 text-left transition-colors sm:min-h-[56px] ${
-                                    active
-                                      ? "bg-[#FFF0D0] text-[#A85D00]"
-                                      : "text-[#2b2768]"
-                                  }`}
+                                  className={`
+                                    flex
+                                    min-h-[40px]
+                                    w-full
+                                    items-center
+                                    justify-center
+                                    border-0
+                                    bg-transparent
+                                    px-2
+                                    py-2
+                                    text-center
+                                    text-[13px]
+                                    font-medium
+                                    transition-colors
+                                    sm:min-h-[44px]
+                                    sm:text-[14px]
+                                    ${
+                                      active
+                                        ? "text-[#A85D00]"
+                                        : "text-[#2b2768] hover:text-[#A85D00]"
+                                    }
+                                  `}
                                 >
-                                  <span className="min-w-0 text-[15px] font-semibold sm:text-[16px]">
-                                    {item.title}
-                                  </span>
+                                  <span>{item.title}</span>
 
                                   {isServiceOpen ? (
-                                    <ChevronUpIcon className="h-[18px] w-[18px] shrink-0" />
+                                    <ChevronUpIcon className="ml-1.5 h-3.5 w-3.5" />
                                   ) : (
-                                    <ChevronDownIcon className="h-[18px] w-[18px] shrink-0" />
+                                    <ChevronDownIcon className="ml-1.5 h-3.5 w-3.5" />
                                   )}
                                 </button>
                               </CollapsibleTrigger>
 
                               <CollapsibleContent className="w-full">
-                                <ul className="flex w-full flex-col items-start bg-muted/20">
+                                <ul className="flex w-full flex-col items-center pb-1">
+
                                   {item.subItems.map((subItem) => {
                                     const subItemActive = isPathActive(
                                       subItem.href,
@@ -242,27 +310,37 @@ export function Header() {
                                     return (
                                       <li
                                         key={subItem.title}
-                                        className="w-full border-b"
+                                        className="w-full"
                                       >
                                         <Link
                                           prefetch={false}
                                           href={subItem.href}
                                           onClick={closeMobileMenu}
-                                          className={`flex min-h-[50px] w-full items-center justify-between gap-3 py-3 pl-4 pr-1 transition-colors sm:min-h-[54px] sm:pl-6 sm:pr-2 ${
-                                            subItemActive
-                                              ? "bg-[#FFF0D0] text-[#A85D00]"
-                                              : "hover:bg-muted/40"
-                                          }`}
+                                          className={`
+                                            flex
+                                            min-h-[34px]
+                                            w-full
+                                            items-center
+                                            justify-center
+                                            px-2
+                                            py-1.5
+                                            text-center
+                                            text-[12px]
+                                            font-normal
+                                            transition-colors
+                                            ${
+                                              subItemActive
+                                                ? "text-[#A85D00]"
+                                                : "text-[#514D83] hover:text-[#A85D00]"
+                                            }
+                                          `}
                                         >
-                                          <span className="min-w-0 text-[14px] font-medium leading-5 sm:text-[15px]">
-                                            {subItem.title}
-                                          </span>
-
-                                          <ChevronRightIcon className="h-4 w-4 shrink-0" />
+                                          {subItem.title}
                                         </Link>
                                       </li>
                                     );
                                   })}
+
                                 </ul>
                               </CollapsibleContent>
                             </Collapsible>
@@ -275,30 +353,47 @@ export function Header() {
                             prefetch={false}
                             href={item.href}
                             onClick={closeMobileMenu}
-                            className={`flex min-h-[52px] w-full items-center justify-between gap-3 border-b px-2 py-3 transition-colors sm:min-h-[56px] ${
-                              active
-                                ? "bg-[#FFF0D0] text-[#A85D00]"
-                                : "text-[#2b2768] hover:bg-muted/30"
-                            }`}
+                            className={`
+                              flex
+                              min-h-[40px]
+                              w-full
+                              items-center
+                              justify-center
+                              border-0
+                              bg-transparent
+                              px-2
+                              py-2
+                              text-center
+                              text-[13px]
+                              font-medium
+                              transition-colors
+                              sm:min-h-[44px]
+                              sm:text-[14px]
+                              ${
+                                active
+                                  ? "text-[#A85D00]"
+                                  : "text-[#2b2768] hover:text-[#A85D00]"
+                              }
+                            `}
                           >
-                            <span className="min-w-0 text-[15px] font-semibold sm:text-[16px]">
-                              {item.title}
-                            </span>
-
-                            <ChevronRightIcon className="h-[18px] w-[18px] shrink-0" />
+                            {item.title}
                           </Link>
                         );
                       })}
+
                     </div>
                   </nav>
 
-                  <div className="mt-7 w-full sm:mt-8">
+                  {/* LOGIN / SIGN UP */}
+                  <div className="mt-3 flex w-[118px] flex-col items-center justify-center">
                     <SheetButtons />
                   </div>
+
                 </div>
               </ScrollArea>
             </SheetContent>
           </Sheet>
+
         </div>
       </div>
     </header>

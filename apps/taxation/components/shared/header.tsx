@@ -2,8 +2,19 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { AlignRightIcon } from "lucide-react";
+import {
+  AlignRightIcon,
+  CalculatorIcon,
+  ChevronRightIcon,
+  FileTextIcon,
+  HomeIcon,
+  LandmarkIcon,
+  ReceiptTextIcon,
+  SendIcon,
+  UserRoundIcon,
+} from "lucide-react";
 import React, { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 import {
   Sheet,
@@ -13,12 +24,14 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@workspace/ui/components/sheet";
+
 import {
   NavigationMenu,
   NavigationMenuItem,
   NavigationMenuList,
   navigationMenuTriggerStyle,
 } from "@workspace/ui/components/navigation-menu";
+
 import { UserMenu } from "@/components/shared/user-menu";
 import { SheetButtons } from "@/components/shared/sheet-buttons";
 import { ScrollArea } from "@workspace/ui/components/scroll-area";
@@ -28,12 +41,56 @@ import { cn } from "@workspace/ui/lib/utils";
 import { navLinks } from "@/constants/nav-links";
 import { domainNavItems } from "@/constants/domain-nav-items";
 
+function getMobileNavIcon(title: string) {
+  const normalizedTitle = title.toLowerCase().trim();
+
+  if (normalizedTitle === "home") {
+    return HomeIcon;
+  }
+
+  if (normalizedTitle.includes("tax")) {
+    return CalculatorIcon;
+  }
+
+  if (
+    normalizedTitle.includes("return") ||
+    normalizedTitle.includes("lodg")
+  ) {
+    return FileTextIcon;
+  }
+
+  if (
+    normalizedTitle.includes("invoice") ||
+    normalizedTitle.includes("receipt")
+  ) {
+    return ReceiptTextIcon;
+  }
+
+  if (
+    normalizedTitle.includes("business") ||
+    normalizedTitle.includes("company")
+  ) {
+    return LandmarkIcon;
+  }
+
+  return CalculatorIcon;
+}
+
 export function Header() {
+  const pathname = usePathname();
+
   const [lastScrollY, setLastScrollY] = useState<number>(0);
   const [showNavbar, setShowNavbar] = useState<boolean>(true);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] =
+    useState<boolean>(false);
 
   useEffect(() => {
     function handleScroll() {
+      if (isMobileMenuOpen) {
+        setShowNavbar(true);
+        return;
+      }
+
       const currentScrollY = window.scrollY;
 
       if (currentScrollY > 72 && currentScrollY > lastScrollY) {
@@ -48,26 +105,43 @@ export function Header() {
     window.addEventListener("scroll", handleScroll);
 
     return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
+  }, [lastScrollY, isMobileMenuOpen]);
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+  };
+
+  const isPathActive = (href: string) => {
+    if (href === "/") {
+      return pathname === "/";
+    }
+
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
 
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 bg-background w-full max-w-[80rem] mx-auto h-18 px-6 flex justify-between items-center border-b border-border transition-transform duration-300",
-        showNavbar ? "translate-y-0" : "-translate-y-full"
+        "sticky top-0 w-full max-w-[80rem] mx-auto h-18 px-6 flex justify-between items-center border-b border-border bg-background transition-transform duration-300",
+        isMobileMenuOpen ? "z-[40]" : "z-50",
+        showNavbar || isMobileMenuOpen
+          ? "translate-y-0"
+          : "-translate-y-full",
       )}
     >
+      {/* LOGO */}
       <Link prefetch={false} href="/" className="flex-1">
         <Image
           unoptimized={true}
           src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRN0FH94znVdF8GQs6p1hBtMnlVyHgYjcm2PXRK"
-          alt="logo"
+          alt="AD Tax"
           width={100}
           height={100}
-          className="w-auto h-12"
+          className="h-12 w-auto"
         />
       </Link>
 
+      {/* DESKTOP NAVIGATION */}
       <NavigationMenu className="hidden lg:flex">
         <NavigationMenuList>
           {navLinks.map((item) => {
@@ -86,44 +160,210 @@ export function Header() {
         </NavigationMenuList>
       </NavigationMenu>
 
-      <div className="flex items-center gap-2 flex-1 justify-end">
+      {/* RIGHT SIDE */}
+      <div className="flex flex-1 items-center justify-end gap-2">
         <DomainNavigationPopover domainNavItems={domainNavItems} />
 
-        <UserMenu />
+        <div className="hidden lg:block">
+          <UserMenu />
+        </div>
 
-        <Sheet>
-          <SheetTrigger asChild className="inline lg:hidden">
-            <AlignRightIcon className="w-7 h-7 cursor-pointer" />
+        {/* MOBILE DRAWER */}
+        <Sheet
+          open={isMobileMenuOpen}
+          onOpenChange={(open) => {
+            setIsMobileMenuOpen(open);
+
+            if (open) {
+              setShowNavbar(true);
+            }
+          }}
+        >
+          <SheetTrigger asChild>
+            <button
+              type="button"
+              aria-label="Open navigation menu"
+              className="inline-flex h-10 w-10 items-center justify-center lg:hidden"
+            >
+              <AlignRightIcon className="h-7 w-7 cursor-pointer" />
+            </button>
           </SheetTrigger>
-          <SheetContent>
+
+          <SheetContent
+            side="right"
+            className="
+              z-[60]
+              w-[76vw]
+              min-w-[300px]
+              max-w-[390px]
+              overflow-hidden
+              border-l
+              border-black/[0.06]
+              bg-white
+              p-0
+              sm:w-[390px]
+              sm:max-w-[390px]
+            "
+          >
             <SheetHeader className="sr-only">
               <SheetTitle>AD Tax</SheetTitle>
+
               <SheetDescription>
                 We Crunch Numbers, So You Don’t Have To
               </SheetDescription>
             </SheetHeader>
 
-            <ScrollArea className="h-[100dvh] w-full py-12">
-              <div className="flex flex-col justify-center items-center gap-4 h-full">
-                <NavigationMenu className="max-h-max">
-                  <NavigationMenuList className="flex-col gap-4">
+            <ScrollArea className="h-[100dvh] w-full">
+              <div className="relative flex min-h-[100dvh] w-full flex-col bg-white">
+
+                {/* MOBILE LOGO */}
+                <div className="flex items-center px-7 pb-5 pt-7 pr-16">
+                  <Link
+                    prefetch={false}
+                    href="/"
+                    onClick={closeMobileMenu}
+                    className="flex items-center"
+                  >
+                    <Image
+                      unoptimized={true}
+                      src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRN0FH94znVdF8GQs6p1hBtMnlVyHgYjcm2PXRK"
+                      alt="AD Tax"
+                      width={120}
+                      height={120}
+                      className="h-[50px] w-auto object-contain"
+                    />
+                  </Link>
+                </div>
+
+                {/* WELCOME */}
+                <div className="px-7 pb-5 pt-1">
+                  <div className="flex items-center gap-4">
+                    <div className="flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-full bg-[#FFF5E6]">
+                      <UserRoundIcon
+                        className="h-8 w-8 text-[#F59E0B]"
+                        strokeWidth={1.8}
+                      />
+                    </div>
+
+                    <div className="min-w-0">
+                      <p className="text-[18px] font-semibold text-[#202758]">
+                        Welcome!
+                      </p>
+
+                      <p className="mt-0.5 text-[13px] text-[#8B8B9E]">
+                        Manage your account &amp; settings
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="mx-7 h-px bg-[#ECECF0]" />
+
+                {/* MOBILE NAVIGATION */}
+                <nav className="px-6 py-5">
+                  <div className="flex flex-col gap-2">
                     {navLinks.map((item) => {
+                      const active = isPathActive(item.href);
+                      const Icon = getMobileNavIcon(item.title);
+
                       return (
-                        <NavigationMenuItem key={item.title}>
-                          <Link
-                            prefetch={false}
-                            href={item.href}
-                            className={navigationMenuTriggerStyle()}
+                        <Link
+                          key={item.title}
+                          prefetch={false}
+                          href={item.href}
+                          onClick={closeMobileMenu}
+                          className={`
+                            relative
+                            flex
+                            min-h-[58px]
+                            w-full
+                            items-center
+                            gap-4
+                            rounded-xl
+                            px-4
+                            transition-all
+                            duration-200
+                            ${
+                              active
+                                ? "bg-[#FFF9ED] text-[#F59E0B]"
+                                : "bg-transparent text-[#202758] hover:bg-[#FAFAFC]"
+                            }
+                          `}
+                        >
+                          {active && (
+                            <span className="absolute -left-3 top-1/2 h-[48px] w-[4px] -translate-y-1/2 rounded-full bg-[#F59E0B]" />
+                          )}
+
+                          <span
+                            className={`
+                              flex
+                              h-[42px]
+                              w-[42px]
+                              shrink-0
+                              items-center
+                              justify-center
+                              rounded-xl
+                              shadow-[0_4px_12px_rgba(31,39,87,0.06)]
+                              ${
+                                active
+                                  ? "bg-[#FFF5DD] text-[#F59E0B]"
+                                  : "bg-[#F8F8FB] text-[#656983]"
+                              }
+                            `}
                           >
+                            <Icon
+                              className="h-[23px] w-[23px]"
+                              strokeWidth={1.8}
+                            />
+                          </span>
+
+                          <span className="flex-1 text-[16px] font-medium">
                             {item.title}
-                          </Link>
-                        </NavigationMenuItem>
+                          </span>
+
+                          <ChevronRightIcon
+                            className="h-5 w-5 shrink-0 text-[#7B7B8B]"
+                            strokeWidth={1.8}
+                          />
+                        </Link>
                       );
                     })}
-                  </NavigationMenuList>
-                </NavigationMenu>
+                  </div>
+                </nav>
 
-                <SheetButtons />
+                {/* AUTH */}
+                <div className="mx-7 h-px bg-[#ECECF0]" />
+
+                <div className="px-6 py-6">
+                  <SheetButtons />
+                </div>
+
+                {/* BOTTOM BRANDING */}
+                <div className="mt-auto overflow-hidden">
+                  <div className="relative min-h-[150px] w-full overflow-hidden px-10 pb-8 pt-10">
+                    <div className="pointer-events-none absolute -bottom-[95px] -right-[85px] h-[220px] w-[300px] rounded-[50%] bg-[#FFF5E2]" />
+
+                    <div className="pointer-events-none absolute -bottom-[115px] -right-[10px] h-[200px] w-[290px] rounded-[50%] bg-[#FFF9EE]" />
+
+                    <div className="relative z-10 flex items-end gap-5">
+                      <div className="flex flex-col items-center">
+                        <SendIcon
+                          className="h-7 w-7 rotate-[-15deg] text-[#F59E0B]"
+                          strokeWidth={1.8}
+                        />
+
+                        <div className="mt-1 h-[24px] w-[45px] rounded-[50%] border-b border-dashed border-[#F59E0B]/40" />
+                      </div>
+
+                      <p className="pb-1 text-[12px] italic leading-[1.6] text-[#8B829C]">
+                        Smarter Tax
+                        <br />
+                        Simpler Finances
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
               </div>
             </ScrollArea>
           </SheetContent>

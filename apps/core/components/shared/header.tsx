@@ -2,13 +2,23 @@
 
 import {
   AlignRightIcon,
+  BriefcaseBusinessIcon,
   ChevronDownIcon,
   ChevronRightIcon,
   ChevronUpIcon,
+  CircleHelpIcon,
+  FileTextIcon,
+  HomeIcon,
+  LandmarkIcon,
+  SendIcon,
+  SettingsIcon,
+  UserRoundIcon,
 } from "lucide-react";
+
 import Link from "next/link";
 import Image from "next/image";
 import React, { useEffect, useState } from "react";
+import { usePathname } from "next/navigation";
 
 import {
   Sheet,
@@ -18,11 +28,13 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@workspace/ui/components/sheet";
+
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@workspace/ui/components/collapsible";
+
 import {
   NavigationMenu,
   NavigationMenuContent,
@@ -31,6 +43,7 @@ import {
   NavigationMenuTrigger,
   navigationMenuTriggerStyle,
 } from "@workspace/ui/components/navigation-menu";
+
 import { UserMenu } from "@/components/shared/user-menu";
 import { SheetButtons } from "@/components/shared/sheet-buttons";
 import { ScrollArea } from "@workspace/ui/components/scroll-area";
@@ -40,13 +53,61 @@ import { cn } from "@workspace/ui/lib/utils";
 import { navLinks } from "@/constants/nav-links";
 import { domainNavItems } from "@/constants/domain-nav-items";
 
+function getMobileNavIcon(title: string) {
+  const normalizedTitle = title.toLowerCase().trim();
+
+  if (normalizedTitle === "home") {
+    return HomeIcon;
+  }
+
+  if (
+    normalizedTitle.includes("service") ||
+    normalizedTitle.includes("business")
+  ) {
+    return BriefcaseBusinessIcon;
+  }
+
+  if (
+    normalizedTitle.includes("document") ||
+    normalizedTitle.includes("form")
+  ) {
+    return FileTextIcon;
+  }
+
+  if (
+    normalizedTitle.includes("visa") ||
+    normalizedTitle.includes("government")
+  ) {
+    return LandmarkIcon;
+  }
+
+  if (
+    normalizedTitle.includes("support") ||
+    normalizedTitle.includes("help") ||
+    normalizedTitle.includes("faq")
+  ) {
+    return CircleHelpIcon;
+  }
+
+  return SettingsIcon;
+}
+
 export function Header() {
+  const pathname = usePathname();
+
   const [lastScrollY, setLastScrollY] = useState<number>(0);
   const [showNavbar, setShowNavbar] = useState<boolean>(true);
 
-  const [isServiceOpen, setIsSerivceOpen] = useState<boolean>(false);
+  const [isServiceOpen, setIsServiceOpen] = useState<boolean>(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] =
+    useState<boolean>(false);
 
   function handleScroll() {
+    if (isMobileMenuOpen) {
+      setShowNavbar(true);
+      return;
+    }
+
     const currentScrollY = window.scrollY;
 
     if (currentScrollY > 72 && currentScrollY > lastScrollY) {
@@ -63,30 +124,71 @@ export function Header() {
 
     return () => window.removeEventListener("scroll", handleScroll);
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lastScrollY]);
+  }, [lastScrollY, isMobileMenuOpen]);
+
+  const closeMobileMenu = () => {
+    setIsMobileMenuOpen(false);
+    setIsServiceOpen(false);
+  };
+
+  const isPathActive = (href: string) => {
+    if (href === "/") {
+      return pathname === "/";
+    }
+
+    return pathname === href || pathname.startsWith(`${href}/`);
+  };
+
+  const isItemActive = (item: (typeof navLinks)[number]) => {
+    if (isPathActive(item.href)) {
+      return true;
+    }
+
+    return (
+      item.subItems?.some((subItem) => isPathActive(subItem.href)) ?? false
+    );
+  };
 
   return (
     <header
       id="header"
       className={cn(
-        "sticky top-0 z-50 bg-background w-full transition-transform duration-300",
-        showNavbar ? "translate-y-0" : "-translate-y-full"
+        "sticky top-0 w-full bg-background transition-transform duration-300",
+        isMobileMenuOpen ? "z-[40]" : "z-50",
+        showNavbar || isMobileMenuOpen
+          ? "translate-y-0"
+          : "-translate-y-full",
       )}
     >
-      <div className="max-w-[80rem] mx-auto w-full h-18 flex justify-between items-center px-6">
-        <Link prefetch={false} href="/" className="flex-1">
+      <div className="mx-auto flex h-18 w-full max-w-[80rem] items-center justify-between px-6">
+        {/* ========================= */}
+        {/* LOGO */}
+        {/* ========================= */}
+
+        <Link
+          prefetch={false}
+          href="/"
+          className="flex flex-1"
+        >
           <Image
             unoptimized={true}
             src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNtJjbFMWQV3HATceW7Uf05v1CSaNu9wmoPsFg"
-            alt="logo"
+            alt="AD Express Services"
             width={100}
             height={100}
             priority={true}
-            className="w-10 h-auto"
+            className="h-auto w-10"
           />
         </Link>
 
-        <NavigationMenu viewport={false} className="hidden lg:flex">
+        {/* ========================= */}
+        {/* DESKTOP NAVIGATION */}
+        {/* ========================= */}
+
+        <NavigationMenu
+          viewport={false}
+          className="hidden lg:flex"
+        >
           <NavigationMenuList>
             {navLinks.map((item) => {
               if (item.subItems) {
@@ -95,8 +197,9 @@ export function Header() {
                     <NavigationMenuTrigger className="cursor-pointer">
                       {item.title}
                     </NavigationMenuTrigger>
+
                     <NavigationMenuContent>
-                      <ul className="grid grid-cols-2 gap-2 p-1 w-[480px] xl:w-[560px]">
+                      <ul className="grid w-[480px] grid-cols-2 gap-2 p-1 xl:w-[560px]">
                         {item.subItems.map((subItem) => (
                           <li key={subItem.title}>
                             <Link
@@ -107,6 +210,7 @@ export function Header() {
                               <div className="text-sm font-medium leading-none">
                                 {subItem.title}
                               </div>
+
                               <p className="line-clamp-2 text-sm leading-snug text-muted-foreground">
                                 {subItem.description}
                               </p>
@@ -134,69 +238,273 @@ export function Header() {
           </NavigationMenuList>
         </NavigationMenu>
 
-        <div className="flex items-center gap-2 flex-1 justify-end">
-          <DomainNavigationPopover domainNavItems={domainNavItems} />
+        {/* ========================= */}
+        {/* RIGHT SIDE */}
+        {/* ========================= */}
 
-          <UserMenu />
+        <div className="flex flex-1 items-center justify-end gap-2">
+          <DomainNavigationPopover
+            domainNavItems={domainNavItems}
+          />
 
-          <Sheet>
-            <SheetTrigger asChild className="inline lg:hidden">
-              <AlignRightIcon className="w-7 h-7 cursor-pointer" />
+          <div className="hidden lg:block">
+            <UserMenu />
+          </div>
+
+          {/* ========================= */}
+          {/* MOBILE DRAWER */}
+          {/* ========================= */}
+
+          <Sheet
+            open={isMobileMenuOpen}
+            onOpenChange={(open) => {
+              setIsMobileMenuOpen(open);
+
+              if (!open) {
+                setIsServiceOpen(false);
+              }
+
+              if (open) {
+                setShowNavbar(true);
+              }
+            }}
+          >
+            <SheetTrigger asChild>
+              <button
+                type="button"
+                aria-label="Open navigation menu"
+                className="inline-flex h-10 w-10 items-center justify-center lg:hidden"
+              >
+                <AlignRightIcon className="h-7 w-7 cursor-pointer" />
+              </button>
             </SheetTrigger>
-            <SheetContent>
+
+            <SheetContent
+              side="right"
+              className="
+                z-[60]
+                w-[76vw]
+                min-w-[300px]
+                max-w-[390px]
+                overflow-hidden
+                border-l
+                border-black/[0.06]
+                bg-white
+                p-0
+                sm:w-[390px]
+                sm:max-w-[390px]
+              "
+            >
               <SheetHeader className="sr-only">
-                <SheetTitle>AD Express Services</SheetTitle>
+                <SheetTitle>
+                  AD Express Services
+                </SheetTitle>
+
                 <SheetDescription>
                   Comprehensive Solutions for Your Needs
                 </SheetDescription>
               </SheetHeader>
 
-              <ScrollArea className="h-[100dvh] w-full py-12">
-                <div className="flex flex-col gap-4 items-start justify-center w-full px-4">
-                  <div className="max-h-max w-full">
-                    <div className="flex flex-col items-start w-full">
+              <ScrollArea className="h-[100dvh] w-full">
+                <div className="relative flex min-h-[100dvh] w-full flex-col bg-white">
+
+                  {/* ========================= */}
+                  {/* MOBILE LOGO */}
+                  {/* ========================= */}
+
+                  <div className="flex items-center px-7 pb-5 pt-7 pr-16">
+                    <Link
+                      prefetch={false}
+                      href="/"
+                      onClick={closeMobileMenu}
+                      className="flex items-center"
+                    >
+                      <Image
+                        unoptimized={true}
+                        src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNtJjbFMWQV3HATceW7Uf05v1CSaNu9wmoPsFg"
+                        alt="AD Express Services"
+                        width={100}
+                        height={100}
+                        priority={true}
+                        className="h-[48px] w-auto object-contain"
+                      />
+                    </Link>
+                  </div>
+
+                  {/* ========================= */}
+                  {/* WELCOME */}
+                  {/* ========================= */}
+
+                  <div className="px-7 pb-5 pt-1">
+                    <div className="flex items-center gap-4">
+                      <div
+                        className="
+                          flex
+                          h-[62px]
+                          w-[62px]
+                          shrink-0
+                          items-center
+                          justify-center
+                          rounded-full
+                          bg-[#FFF5E6]
+                        "
+                      >
+                        <UserRoundIcon
+                          className="h-8 w-8 text-[#F59E0B]"
+                          strokeWidth={1.8}
+                        />
+                      </div>
+
+                      <div className="min-w-0">
+                        <p className="text-[18px] font-semibold text-[#202758]">
+                          Welcome!
+                        </p>
+
+                        <p className="mt-0.5 text-[13px] text-[#8B8B9E]">
+                          Manage your account &amp; settings
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mx-7 h-px bg-[#ECECF0]" />
+
+                  {/* ========================= */}
+                  {/* MOBILE NAVIGATION */}
+                  {/* ========================= */}
+
+                  <nav className="px-6 py-5">
+                    <div className="flex flex-col gap-2">
                       {navLinks.map((item) => {
+                        const active = isItemActive(item);
+                        const Icon = getMobileNavIcon(item.title);
+
                         if (item.subItems) {
                           return (
                             <Collapsible
                               key={item.title}
-                              className="flex flex-col w-full"
+                              className="w-full"
                               open={isServiceOpen}
-                              onOpenChange={(value) => setIsSerivceOpen(value)}
+                              onOpenChange={setIsServiceOpen}
                             >
                               <CollapsibleTrigger asChild>
-                                <div className="flex gap-2 items-center justify-between w-full border-b py-3">
-                                  <p className="font-semibold text-sm">
-                                    {item.title}
-                                  </p>
-                                  {isServiceOpen ? (
-                                    <ChevronUpIcon className="size-4" />
-                                  ) : (
-                                    <ChevronDownIcon className="size-4" />
+                                <button
+                                  type="button"
+                                  className={`
+                                    relative
+                                    flex
+                                    min-h-[58px]
+                                    w-full
+                                    items-center
+                                    gap-4
+                                    rounded-xl
+                                    px-4
+                                    text-left
+                                    transition-all
+                                    duration-200
+                                    ${
+                                      active
+                                        ? "bg-[#FFF9ED] text-[#F59E0B]"
+                                        : "bg-transparent text-[#202758] hover:bg-[#FAFAFC]"
+                                    }
+                                  `}
+                                >
+                                  {active && (
+                                    <span
+                                      className="
+                                        absolute
+                                        -left-3
+                                        top-1/2
+                                        h-[48px]
+                                        w-[4px]
+                                        -translate-y-1/2
+                                        rounded-full
+                                        bg-[#F59E0B]
+                                      "
+                                    />
                                   )}
-                                </div>
+
+                                  <span
+                                    className={`
+                                      flex
+                                      h-[42px]
+                                      w-[42px]
+                                      shrink-0
+                                      items-center
+                                      justify-center
+                                      rounded-xl
+                                      shadow-[0_4px_12px_rgba(31,39,87,0.06)]
+                                      ${
+                                        active
+                                          ? "bg-[#FFF5DD] text-[#F59E0B]"
+                                          : "bg-[#F8F8FB] text-[#656983]"
+                                      }
+                                    `}
+                                  >
+                                    <Icon
+                                      className="h-[23px] w-[23px]"
+                                      strokeWidth={1.8}
+                                    />
+                                  </span>
+
+                                  <span className="flex-1 text-[16px] font-medium">
+                                    {item.title}
+                                  </span>
+
+                                  {isServiceOpen ? (
+                                    <ChevronUpIcon
+                                      className="h-5 w-5 text-[#7B7B8B]"
+                                      strokeWidth={1.8}
+                                    />
+                                  ) : (
+                                    <ChevronDownIcon
+                                      className="h-5 w-5 text-[#7B7B8B]"
+                                      strokeWidth={1.8}
+                                    />
+                                  )}
+                                </button>
                               </CollapsibleTrigger>
 
                               <CollapsibleContent>
-                                <ul className="flex flex-col items-start w-full">
-                                  {item.subItems.map((subItem) => (
-                                    <li
-                                      key={subItem.title}
-                                      className="w-full border-b py-3 pl-6"
-                                    >
+                                <div className="ml-[58px] flex flex-col py-2">
+                                  {item.subItems.map((subItem) => {
+                                    const subItemActive =
+                                      isPathActive(subItem.href);
+
+                                    return (
                                       <Link
+                                        key={subItem.title}
                                         prefetch={false}
                                         href={subItem.href}
-                                        className="flex gap-2 justify-between items-center"
+                                        onClick={closeMobileMenu}
+                                        className={`
+                                          flex
+                                          items-center
+                                          gap-3
+                                          rounded-lg
+                                          px-3
+                                          py-2.5
+                                          text-[14px]
+                                          transition-colors
+                                          ${
+                                            subItemActive
+                                              ? "font-medium text-[#F59E0B]"
+                                              : "text-[#57577E] hover:bg-[#FAFAFC] hover:text-[#F59E0B]"
+                                          }
+                                        `}
                                       >
-                                        <p className="text-sm font-medium">
+                                        <span className="flex-1">
                                           {subItem.title}
-                                        </p>
-                                        <ChevronRightIcon className="size-4" />
+                                        </span>
+
+                                        <ChevronRightIcon
+                                          className="h-4 w-4 shrink-0"
+                                          strokeWidth={1.8}
+                                        />
                                       </Link>
-                                    </li>
-                                  ))}
-                                </ul>
+                                    );
+                                  })}
+                                </div>
                               </CollapsibleContent>
                             </Collapsible>
                           );
@@ -207,19 +515,166 @@ export function Header() {
                             key={item.title}
                             prefetch={false}
                             href={item.href}
-                            className="flex gap-2 justify-between items-center w-full border-b py-3"
+                            onClick={closeMobileMenu}
+                            className={`
+                              relative
+                              flex
+                              min-h-[58px]
+                              w-full
+                              items-center
+                              gap-4
+                              rounded-xl
+                              px-4
+                              transition-all
+                              duration-200
+                              ${
+                                active
+                                  ? "bg-[#FFF9ED] text-[#F59E0B]"
+                                  : "bg-transparent text-[#202758] hover:bg-[#FAFAFC]"
+                              }
+                            `}
                           >
-                            <p className="text-sm font-semibold">
+                            {active && (
+                              <span
+                                className="
+                                  absolute
+                                  -left-3
+                                  top-1/2
+                                  h-[48px]
+                                  w-[4px]
+                                  -translate-y-1/2
+                                  rounded-full
+                                  bg-[#F59E0B]
+                                "
+                              />
+                            )}
+
+                            <span
+                              className={`
+                                flex
+                                h-[42px]
+                                w-[42px]
+                                shrink-0
+                                items-center
+                                justify-center
+                                rounded-xl
+                                shadow-[0_4px_12px_rgba(31,39,87,0.06)]
+                                ${
+                                  active
+                                    ? "bg-[#FFF5DD] text-[#F59E0B]"
+                                    : "bg-[#F8F8FB] text-[#656983]"
+                                }
+                              `}
+                            >
+                              <Icon
+                                className="h-[23px] w-[23px]"
+                                strokeWidth={1.8}
+                              />
+                            </span>
+
+                            <span className="flex-1 text-[16px] font-medium">
                               {item.title}
-                            </p>
-                            <ChevronRightIcon className="size-4" />
+                            </span>
+
+                            <ChevronRightIcon
+                              className="h-5 w-5 text-[#7B7B8B]"
+                              strokeWidth={1.8}
+                            />
                           </Link>
                         );
                       })}
                     </div>
+                  </nav>
+
+                  {/* ========================= */}
+                  {/* AUTH SECTION */}
+                  {/* ========================= */}
+
+                  <div className="mx-7 h-px bg-[#ECECF0]" />
+
+                  <div className="px-6 py-6">
+                    <SheetButtons />
                   </div>
 
-                  <SheetButtons />
+                  {/* ========================= */}
+                  {/* BOTTOM BRANDING */}
+                  {/* ========================= */}
+
+                  <div className="mt-auto overflow-hidden">
+                    <div
+                      className="
+                        relative
+                        min-h-[150px]
+                        w-full
+                        overflow-hidden
+                        px-10
+                        pb-8
+                        pt-10
+                      "
+                    >
+                      <div
+                        className="
+                          pointer-events-none
+                          absolute
+                          -bottom-[95px]
+                          -right-[85px]
+                          h-[220px]
+                          w-[300px]
+                          rounded-[50%]
+                          bg-[#FFF5E2]
+                        "
+                      />
+
+                      <div
+                        className="
+                          pointer-events-none
+                          absolute
+                          -bottom-[115px]
+                          -right-[10px]
+                          h-[200px]
+                          w-[290px]
+                          rounded-[50%]
+                          bg-[#FFF9EE]
+                        "
+                      />
+
+                      <div className="relative z-10 flex items-end gap-5">
+                        <div className="flex flex-col items-center">
+                          <SendIcon
+                            className="h-7 w-7 rotate-[-15deg] text-[#F59E0B]"
+                            strokeWidth={1.8}
+                          />
+
+                          <div
+                            className="
+                              mt-1
+                              h-[24px]
+                              w-[45px]
+                              rounded-[50%]
+                              border-b
+                              border-dashed
+                              border-[#F59E0B]/40
+                            "
+                          />
+                        </div>
+
+                        <p
+                          className="
+                            pb-1
+                            text-[12px]
+                            italic
+                            leading-[1.6]
+                            text-[#8B829C]
+                          "
+                        >
+                          Easy Services
+                          <br />
+                          Smarter Solutions
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
                 </div>
               </ScrollArea>
             </SheetContent>

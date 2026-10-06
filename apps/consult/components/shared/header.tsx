@@ -2,9 +2,20 @@
 
 import {
   AlignRightIcon,
+  BookOpenIcon,
+  BriefcaseBusinessIcon,
   ChevronDownIcon,
+  ChevronRightIcon,
   ChevronUpIcon,
+  CircleHelpIcon,
+  GraduationCapIcon,
+  HomeIcon,
+  LandmarkIcon,
+  SendIcon,
+  ShieldCheckIcon,
+  UserRoundIcon,
 } from "lucide-react";
+
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -40,6 +51,40 @@ import { UserMenu } from "@/components/shared/user-menu";
 import { SheetButtons } from "@/components/shared/sheet-buttons";
 import { navLinks } from "@/constants/nav-links";
 import { domainNavItems } from "@/constants/domain-nav-items";
+
+function getMobileNavIcon(title: string) {
+  const normalizedTitle = title.toLowerCase().trim();
+
+  if (normalizedTitle === "home") {
+    return HomeIcon;
+  }
+
+  if (normalizedTitle.includes("visa")) {
+    return LandmarkIcon;
+  }
+
+  if (normalizedTitle.includes("education")) {
+    return GraduationCapIcon;
+  }
+
+  if (normalizedTitle.includes("rpl")) {
+    return BookOpenIcon;
+  }
+
+  if (normalizedTitle.includes("finance")) {
+    return BriefcaseBusinessIcon;
+  }
+
+  if (normalizedTitle.includes("insurance")) {
+    return ShieldCheckIcon;
+  }
+
+  if (normalizedTitle.includes("refusal")) {
+    return CircleHelpIcon;
+  }
+
+  return BookOpenIcon;
+}
 
 export function Header() {
   const pathname = usePathname();
@@ -78,7 +123,6 @@ export function Header() {
       }`}
     >
       <div className="relative mx-auto flex h-16 w-full max-w-[80rem] items-center justify-between gap-3 px-4 sm:h-[72px] sm:px-6 md:px-8 min-[1200px]:h-[82px] min-[1200px]:px-6">
-
         {/* LOGO */}
         <Link
           prefetch={false}
@@ -107,7 +151,6 @@ export function Header() {
             className="flex w-full max-w-full justify-center"
           >
             <NavigationMenuList className="flex w-full items-center justify-center gap-0 min-[1300px]:gap-0.5 min-[1400px]:gap-1">
-
               {navLinks.map((item) => {
                 const active = isItemActive(item);
 
@@ -167,7 +210,6 @@ export function Header() {
                   </NavigationMenuItem>
                 );
               })}
-
             </NavigationMenuList>
           </NavigationMenu>
         </div>
@@ -177,7 +219,6 @@ export function Header() {
         {/* ========================= */}
 
         <div className="ml-auto flex min-w-0 items-center justify-end gap-1.5 sm:gap-2 min-[1200px]:gap-2.5">
-
           <div className="flex shrink-0 items-center">
             <DomainNavigationPopover domainNavItems={domainNavItems} />
           </div>
@@ -214,16 +255,16 @@ export function Header() {
               side="right"
               className="
                 z-[60]
-                w-[56vw]
-                min-w-[245px]
-                max-w-[285px]
+                w-[76vw]
+                min-w-[300px]
+                max-w-[390px]
+                overflow-hidden
                 border-l
                 border-black/[0.06]
-                bg-[#fffaf1]
+                bg-white
                 p-0
-                sm:w-[285px]
-                sm:min-w-[285px]
-                sm:max-w-[285px]
+                sm:w-[390px]
+                sm:max-w-[390px]
               "
             >
               <SheetHeader className="sr-only">
@@ -235,31 +276,85 @@ export function Header() {
               </SheetHeader>
 
               <ScrollArea className="h-[100dvh] w-full">
+                <div className="relative flex min-h-[100dvh] w-full flex-col bg-white">
 
-                <div
-                  className="
-                    flex
-                    min-h-[100dvh]
-                    w-full
-                    flex-col
-                    items-center
-                    px-5
-                    pb-10
-                    pt-[72px]
-                  "
-                >
+                  {/* ========================= */}
+                  {/* MOBILE LOGO */}
+                  {/* ========================= */}
+
+                  <div className="flex items-center px-7 pb-5 pt-7 pr-16">
+                    <Link
+                      prefetch={false}
+                      href="/"
+                      onClick={closeMobileMenu}
+                      className="flex items-center"
+                    >
+                      <Image
+                        unoptimized={true}
+                        src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNhcQ68Cp3B2OFvNa4VC7UEWMchizoJmIApluR"
+                        alt="AD Consult"
+                        width={120}
+                        height={120}
+                        className="h-[48px] w-auto object-contain"
+                      />
+                    </Link>
+                  </div>
+
+                  {/* ========================= */}
+                  {/* WELCOME SECTION */}
+                  {/* ========================= */}
+
+                  <div className="px-7 pb-5 pt-1">
+                    <div className="flex items-center gap-4">
+                      <div
+                        className="
+                          flex
+                          h-[62px]
+                          w-[62px]
+                          shrink-0
+                          items-center
+                          justify-center
+                          rounded-full
+                          bg-[#F6F4FB]
+                        "
+                      >
+                        <UserRoundIcon
+                          className="h-8 w-8 text-[#2B2768]"
+                          strokeWidth={1.8}
+                        />
+                      </div>
+
+                      <div className="min-w-0">
+                        <p className="text-[18px] font-semibold text-[#2B2768]">
+                          Welcome!
+                        </p>
+
+                        <p className="mt-0.5 text-[13px] text-[#8B8B9E]">
+                          Manage your account &amp; settings
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="mx-7 h-px bg-[#ECECF0]" />
+
+                  {/* ========================= */}
                   {/* NAVIGATION */}
-                  <nav className="w-full">
-                    <div className="flex w-full flex-col items-center">
+                  {/* ========================= */}
+
+                  <nav className="px-6 py-5">
+                    <div className="flex flex-col gap-2">
 
                       {navLinks.map((item) => {
                         const active = isItemActive(item);
+
+                        const Icon = getMobileNavIcon(item.title);
 
                         if (item.subItems) {
                           return (
                             <Collapsible
                               key={item.title}
-                              className="flex w-full flex-col items-center"
+                              className="w-full"
                               open={isServiceOpen}
                               onOpenChange={setIsServiceOpen}
                             >
@@ -267,81 +362,110 @@ export function Header() {
                                 <button
                                   type="button"
                                   className={`
+                                    relative
                                     flex
-                                    min-h-[40px]
+                                    min-h-[58px]
                                     w-full
                                     items-center
-                                    justify-center
-                                    border-0
-                                    bg-transparent
-                                    px-2
-                                    py-2
-                                    text-center
-                                    text-[13px]
-                                    font-medium
-                                    transition-colors
-                                    sm:min-h-[44px]
-                                    sm:text-[14px]
+                                    gap-4
+                                    rounded-xl
+                                    px-4
+                                    text-left
+                                    transition-all
+                                    duration-200
                                     ${
                                       active
-                                        ? "text-[#A85D00]"
-                                        : "text-[#2b2768] hover:text-[#A85D00]"
+                                        ? "bg-[#FFF9ED] text-[#F59E0B]"
+                                        : "bg-transparent text-[#2B2768] hover:bg-[#FAFAFC]"
                                     }
                                   `}
                                 >
-                                  <span>{item.title}</span>
+                                  {active && (
+                                    <span
+                                      className="
+                                        absolute
+                                        -left-3
+                                        top-1/2
+                                        h-[48px]
+                                        w-[4px]
+                                        -translate-y-1/2
+                                        rounded-full
+                                        bg-[#F59E0B]
+                                      "
+                                    />
+                                  )}
+
+                                  <span
+                                    className={`
+                                      flex
+                                      h-[42px]
+                                      w-[42px]
+                                      shrink-0
+                                      items-center
+                                      justify-center
+                                      rounded-xl
+                                      shadow-[0_4px_12px_rgba(31,39,87,0.06)]
+                                      ${
+                                        active
+                                          ? "bg-[#FFF5DD] text-[#F59E0B]"
+                                          : "bg-[#F8F8FB] text-[#57577E]"
+                                      }
+                                    `}
+                                  >
+                                    <Icon
+                                      className="h-[23px] w-[23px]"
+                                      strokeWidth={1.8}
+                                    />
+                                  </span>
+
+                                  <span className="flex-1 text-[16px] font-medium">
+                                    {item.title}
+                                  </span>
 
                                   {isServiceOpen ? (
-                                    <ChevronUpIcon className="ml-1.5 h-3.5 w-3.5" />
+                                    <ChevronUpIcon
+                                      className="h-5 w-5 text-[#7B7B8B]"
+                                      strokeWidth={1.8}
+                                    />
                                   ) : (
-                                    <ChevronDownIcon className="ml-1.5 h-3.5 w-3.5" />
+                                    <ChevronDownIcon
+                                      className="h-5 w-5 text-[#7B7B8B]"
+                                      strokeWidth={1.8}
+                                    />
                                   )}
                                 </button>
                               </CollapsibleTrigger>
 
-                              <CollapsibleContent className="w-full">
-                                <ul className="flex w-full flex-col items-center pb-1">
-
+                              <CollapsibleContent>
+                                <div className="ml-[58px] flex flex-col py-2">
                                   {item.subItems.map((subItem) => {
-                                    const subItemActive = isPathActive(
-                                      subItem.href,
-                                    );
+                                    const subItemActive =
+                                      isPathActive(subItem.href);
 
                                     return (
-                                      <li
+                                      <Link
                                         key={subItem.title}
-                                        className="w-full"
+                                        prefetch={false}
+                                        href={subItem.href}
+                                        onClick={closeMobileMenu}
+                                        className={`
+                                          rounded-lg
+                                          px-3
+                                          py-2.5
+                                          text-[14px]
+                                          transition-colors
+                                          ${
+                                            subItemActive
+                                              ? "font-medium text-[#F59E0B]"
+                                              : "text-[#57577E] hover:bg-[#FAFAFC] hover:text-[#F59E0B]"
+                                          }
+                                        `}
                                       >
-                                        <Link
-                                          prefetch={false}
-                                          href={subItem.href}
-                                          onClick={closeMobileMenu}
-                                          className={`
-                                            flex
-                                            min-h-[34px]
-                                            w-full
-                                            items-center
-                                            justify-center
-                                            px-2
-                                            py-1.5
-                                            text-center
-                                            text-[12px]
-                                            font-normal
-                                            transition-colors
-                                            ${
-                                              subItemActive
-                                                ? "text-[#A85D00]"
-                                                : "text-[#514D83] hover:text-[#A85D00]"
-                                            }
-                                          `}
-                                        >
-                                          {subItem.title}
-                                        </Link>
-                                      </li>
+                                        {subItem.title}
+                                      </Link>
                                     );
                                   })}
-
-                                </ul>
+                                </div>
                               </CollapsibleContent>
                             </Collapsible>
                           );
@@ -354,46 +478,159 @@ export function Header() {
                             href={item.href}
                             onClick={closeMobileMenu}
                             className={`
+                              relative
                               flex
-                              min-h-[40px]
+                              min-h-[58px]
                               w-full
                               items-center
-                              justify-center
-                              border-0
-                              bg-transparent
-                              px-2
-                              py-2
-                              text-center
-                              text-[13px]
-                              font-medium
-                              transition-colors
-                              sm:min-h-[44px]
-                              sm:text-[14px]
+                              gap-4
+                              rounded-xl
+                              px-4
+                              transition-all
+                              duration-200
                               ${
                                 active
-                                  ? "text-[#A85D00]"
-                                  : "text-[#2b2768] hover:text-[#A85D00]"
+                                  ? "bg-[#FFF9ED] text-[#F59E0B]"
+                                  : "bg-transparent text-[#2B2768] hover:bg-[#FAFAFC]"
                               }
                             `}
                           >
-                            {item.title}
+                            {active && (
+                              <span
+                                className="
+                                  absolute
+                                  -left-3
+                                  top-1/2
+                                  h-[48px]
+                                  w-[4px]
+                                  -translate-y-1/2
+                                  rounded-full
+                                  bg-[#F59E0B]
+                                "
+                              />
+                            )}
+
+                            <span
+                              className={`
+                                flex
+                                h-[42px]
+                                w-[42px]
+                                shrink-0
+                                items-center
+                                justify-center
+                                rounded-xl
+                                shadow-[0_4px_12px_rgba(31,39,87,0.06)]
+                                ${
+                                  active
+                                    ? "bg-[#FFF5DD] text-[#F59E0B]"
+                                    : "bg-[#F8F8FB] text-[#57577E]"
+                                }
+                              `}
+                            >
+                              <Icon
+                                className="h-[23px] w-[23px]"
+                                strokeWidth={1.8}
+                              />
+                            </span>
+
+                            <span className="flex-1 text-[16px] font-medium">
+                              {item.title}
+                            </span>
+
+                            <ChevronRightIcon
+                              className="h-5 w-5 text-[#7B7B8B]"
+                              strokeWidth={1.8}
+                            />
                           </Link>
                         );
                       })}
-
                     </div>
                   </nav>
 
-                  {/* LOGIN / SIGN UP */}
-                  <div className="mt-3 flex w-[118px] flex-col items-center justify-center">
+                  {/* ========================= */}
+                  {/* AUTH SECTION */}
+                  {/* ========================= */}
+
+                  <div className="mx-7 h-px bg-[#ECECF0]" />
+
+                  <div className="px-6 py-6">
                     <SheetButtons />
+                  </div>
+
+                  {/* ========================= */}
+                  {/* BOTTOM BRANDING */}
+                  {/* ========================= */}
+
+                  <div className="mt-auto overflow-hidden">
+                    <div className="relative min-h-[150px] w-full overflow-hidden px-10 pb-8 pt-10">
+
+                      <div
+                        className="
+                          pointer-events-none
+                          absolute
+                          -bottom-[95px]
+                          -right-[85px]
+                          h-[220px]
+                          w-[300px]
+                          rounded-[50%]
+                          bg-[#FFF5E2]
+                        "
+                      />
+
+                      <div
+                        className="
+                          pointer-events-none
+                          absolute
+                          -bottom-[115px]
+                          -right-[10px]
+                          h-[200px]
+                          w-[290px]
+                          rounded-[50%]
+                          bg-[#FFF9EE]
+                        "
+                      />
+
+                      <div className="relative z-10 flex items-end gap-5">
+                        <div className="flex flex-col items-center">
+                          <SendIcon
+                            className="h-7 w-7 rotate-[-15deg] text-[#F59E0B]"
+                            strokeWidth={1.8}
+                          />
+
+                          <div
+                            className="
+                              mt-1
+                              h-[24px]
+                              w-[45px]
+                              rounded-[50%]
+                              border-b
+                              border-dashed
+                              border-[#F59E0B]/40
+                            "
+                          />
+                        </div>
+
+                        <p
+                          className="
+                            pb-1
+                            text-[12px]
+                            italic
+                            leading-[1.6]
+                            text-[#8B829C]
+                          "
+                        >
+                          Better Guidance
+                          <br />
+                          Brighter Futures
+                        </p>
+                      </div>
+                    </div>
                   </div>
 
                 </div>
               </ScrollArea>
             </SheetContent>
           </Sheet>
-
         </div>
       </div>
     </header>

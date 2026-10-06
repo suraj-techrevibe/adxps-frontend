@@ -2,16 +2,22 @@
 
 import {
   AlignRightIcon,
+  BanknoteIcon,
   BriefcaseBusinessIcon,
+  CalendarDaysIcon,
+  CalculatorIcon,
   ChevronDownIcon,
-  ChevronRightIcon,
   ChevronUpIcon,
   CircleHelpIcon,
-  FileTextIcon,
+  GraduationCapIcon,
+  HandshakeIcon,
   HomeIcon,
   LandmarkIcon,
+  MonitorCogIcon,
+  PlaneIcon,
   SendIcon,
   SettingsIcon,
+  UsersIcon,
   UserRoundIcon,
 } from "lucide-react";
 
@@ -53,6 +59,10 @@ import { cn } from "@workspace/ui/lib/utils";
 import { navLinks } from "@/constants/nav-links";
 import { domainNavItems } from "@/constants/domain-nav-items";
 
+/* ========================================================= */
+/* MAIN MOBILE NAV ICONS */
+/* ========================================================= */
+
 function getMobileNavIcon(title: string) {
   const normalizedTitle = title.toLowerCase().trim();
 
@@ -60,33 +70,91 @@ function getMobileNavIcon(title: string) {
     return HomeIcon;
   }
 
+  if (normalizedTitle.includes("service")) {
+    return SettingsIcon;
+  }
+
+  if (normalizedTitle.includes("team")) {
+    return UsersIcon;
+  }
+
   if (
-    normalizedTitle.includes("service") ||
-    normalizedTitle.includes("business")
+    normalizedTitle.includes("career") ||
+    normalizedTitle.includes("job")
   ) {
     return BriefcaseBusinessIcon;
   }
 
   if (
-    normalizedTitle.includes("document") ||
-    normalizedTitle.includes("form")
+    normalizedTitle.includes("faq") ||
+    normalizedTitle.includes("help") ||
+    normalizedTitle.includes("support")
   ) {
-    return FileTextIcon;
+    return CircleHelpIcon;
+  }
+
+  return SettingsIcon;
+}
+
+/* ========================================================= */
+/* SERVICE SUBMENU ICONS */
+/* ========================================================= */
+
+function getSubMenuIcon(title: string) {
+  const normalizedTitle = title.toLowerCase().trim();
+
+  if (
+    normalizedTitle.includes("travel") ||
+    normalizedTitle.includes("booking")
+  ) {
+    return PlaneIcon;
   }
 
   if (
-    normalizedTitle.includes("visa") ||
-    normalizedTitle.includes("government")
+    normalizedTitle.includes("education") ||
+    normalizedTitle.includes("visa")
+  ) {
+    return GraduationCapIcon;
+  }
+
+  if (
+    normalizedTitle.includes("tax") ||
+    normalizedTitle.includes("finance")
+  ) {
+    return CalculatorIcon;
+  }
+
+  if (
+    normalizedTitle.includes("remittance") ||
+    normalizedTitle.includes("money")
+  ) {
+    return BanknoteIcon;
+  }
+
+  if (normalizedTitle.includes("event")) {
+    return CalendarDaysIcon;
+  }
+
+  if (
+    normalizedTitle.includes("it") ||
+    normalizedTitle.includes("technology") ||
+    normalizedTitle.includes("solution")
+  ) {
+    return MonitorCogIcon;
+  }
+
+  if (
+    normalizedTitle.includes("government") ||
+    normalizedTitle.includes("business")
   ) {
     return LandmarkIcon;
   }
 
   if (
-    normalizedTitle.includes("support") ||
-    normalizedTitle.includes("help") ||
-    normalizedTitle.includes("faq")
+    normalizedTitle.includes("consult") ||
+    normalizedTitle.includes("partner")
   ) {
-    return CircleHelpIcon;
+    return HandshakeIcon;
   }
 
   return SettingsIcon;
@@ -99,6 +167,7 @@ export function Header() {
   const [showNavbar, setShowNavbar] = useState<boolean>(true);
 
   const [isServiceOpen, setIsServiceOpen] = useState<boolean>(false);
+
   const [isMobileMenuOpen, setIsMobileMenuOpen] =
     useState<boolean>(false);
 
@@ -161,9 +230,10 @@ export function Header() {
       )}
     >
       <div className="mx-auto flex h-18 w-full max-w-[80rem] items-center justify-between px-6">
-        {/* ========================= */}
+
+        {/* ================================================= */}
         {/* LOGO */}
-        {/* ========================= */}
+        {/* ================================================= */}
 
         <Link
           prefetch={false}
@@ -181,9 +251,9 @@ export function Header() {
           />
         </Link>
 
-        {/* ========================= */}
+        {/* ================================================= */}
         {/* DESKTOP NAVIGATION */}
-        {/* ========================= */}
+        {/* ================================================= */}
 
         <NavigationMenu
           viewport={false}
@@ -238,9 +308,9 @@ export function Header() {
           </NavigationMenuList>
         </NavigationMenu>
 
-        {/* ========================= */}
+        {/* ================================================= */}
         {/* RIGHT SIDE */}
-        {/* ========================= */}
+        {/* ================================================= */}
 
         <div className="flex flex-1 items-center justify-end gap-2">
           <DomainNavigationPopover
@@ -251,9 +321,9 @@ export function Header() {
             <UserMenu />
           </div>
 
-          {/* ========================= */}
+          {/* ================================================= */}
           {/* MOBILE DRAWER */}
-          {/* ========================= */}
+          {/* ================================================= */}
 
           <Sheet
             open={isMobileMenuOpen}
@@ -308,9 +378,9 @@ export function Header() {
               <ScrollArea className="h-[100dvh] w-full">
                 <div className="relative flex min-h-[100dvh] w-full flex-col bg-white">
 
-                  {/* ========================= */}
+                  {/* ================================================= */}
                   {/* MOBILE LOGO */}
-                  {/* ========================= */}
+                  {/* ================================================= */}
 
                   <div className="flex items-center px-7 pb-5 pt-7 pr-16">
                     <Link
@@ -331,9 +401,9 @@ export function Header() {
                     </Link>
                   </div>
 
-                  {/* ========================= */}
+                  {/* ================================================= */}
                   {/* WELCOME */}
-                  {/* ========================= */}
+                  {/* ================================================= */}
 
                   <div className="px-7 pb-5 pt-1">
                     <div className="flex items-center gap-4">
@@ -369,16 +439,23 @@ export function Header() {
 
                   <div className="mx-7 h-px bg-[#ECECF0]" />
 
-                  {/* ========================= */}
+                  {/* ================================================= */}
                   {/* MOBILE NAVIGATION */}
-                  {/* ========================= */}
+                  {/* ================================================= */}
 
                   <nav className="px-6 py-5">
                     <div className="flex flex-col gap-2">
                       {navLinks.map((item) => {
                         const active = isItemActive(item);
-                        const Icon = getMobileNavIcon(item.title);
 
+                        const Icon =
+                          getMobileNavIcon(item.title);
+
+                        /*
+                         * =============================================
+                         * DROPDOWN ITEM
+                         * =============================================
+                         */
                         if (item.subItems) {
                           return (
                             <Collapsible
@@ -451,14 +528,15 @@ export function Header() {
                                     {item.title}
                                   </span>
 
+                                  {/* Only the expandable parent gets an arrow */}
                                   {isServiceOpen ? (
                                     <ChevronUpIcon
-                                      className="h-5 w-5 text-[#7B7B8B]"
+                                      className="h-5 w-5 shrink-0 text-[#7B7B8B]"
                                       strokeWidth={1.8}
                                     />
                                   ) : (
                                     <ChevronDownIcon
-                                      className="h-5 w-5 text-[#7B7B8B]"
+                                      className="h-5 w-5 shrink-0 text-[#7B7B8B]"
                                       strokeWidth={1.8}
                                     />
                                   )}
@@ -466,10 +544,16 @@ export function Header() {
                               </CollapsibleTrigger>
 
                               <CollapsibleContent>
-                                <div className="ml-[58px] flex flex-col py-2">
+                                <div className="flex flex-col gap-1 py-2 pl-[54px] pr-1">
+
                                   {item.subItems.map((subItem) => {
                                     const subItemActive =
                                       isPathActive(subItem.href);
+
+                                    const SubIcon =
+                                      getSubMenuIcon(
+                                        subItem.title,
+                                      );
 
                                     return (
                                       <Link
@@ -479,36 +563,66 @@ export function Header() {
                                         onClick={closeMobileMenu}
                                         className={`
                                           flex
+                                          min-h-[42px]
+                                          w-full
                                           items-center
                                           gap-3
                                           rounded-lg
                                           px-3
-                                          py-2.5
-                                          text-[14px]
+                                          py-2
                                           transition-colors
                                           ${
                                             subItemActive
-                                              ? "font-medium text-[#F59E0B]"
+                                              ? "bg-[#FFF9ED] font-medium text-[#F59E0B]"
                                               : "text-[#57577E] hover:bg-[#FAFAFC] hover:text-[#F59E0B]"
                                           }
                                         `}
                                       >
-                                        <span className="flex-1">
+                                        <span
+                                          className={`
+                                            flex
+                                            h-8
+                                            w-8
+                                            shrink-0
+                                            items-center
+                                            justify-center
+                                            rounded-lg
+                                            ${
+                                              subItemActive
+                                                ? "bg-[#FFF3D8] text-[#F59E0B]"
+                                                : "bg-[#F8F8FB] text-[#77778D]"
+                                            }
+                                          `}
+                                        >
+                                          <SubIcon
+                                            className="h-[17px] w-[17px]"
+                                            strokeWidth={1.8}
+                                          />
+                                        </span>
+
+                                        <span className="flex-1 text-[13px] font-medium">
                                           {subItem.title}
                                         </span>
 
-                                        <ChevronRightIcon
-                                          className="h-4 w-4 shrink-0"
-                                          strokeWidth={1.8}
-                                        />
+                                        {/*
+                                          No arrow here because
+                                          submenu entries are direct links.
+                                        */}
                                       </Link>
                                     );
                                   })}
+
                                 </div>
                               </CollapsibleContent>
                             </Collapsible>
                           );
                         }
+
+                        /*
+                         * =============================================
+                         * DIRECT NAV ITEM
+                         * =============================================
+                         */
 
                         return (
                           <Link
@@ -576,19 +690,20 @@ export function Header() {
                               {item.title}
                             </span>
 
-                            <ChevronRightIcon
-                              className="h-5 w-5 text-[#7B7B8B]"
-                              strokeWidth={1.8}
-                            />
+                            {/*
+                              No arrow:
+                              Home, Team, Career, FAQs, etc.
+                              are direct links.
+                            */}
                           </Link>
                         );
                       })}
                     </div>
                   </nav>
 
-                  {/* ========================= */}
+                  {/* ================================================= */}
                   {/* AUTH SECTION */}
-                  {/* ========================= */}
+                  {/* ================================================= */}
 
                   <div className="mx-7 h-px bg-[#ECECF0]" />
 
@@ -596,30 +711,21 @@ export function Header() {
                     <SheetButtons />
                   </div>
 
-                  {/* ========================= */}
+                  {/* ================================================= */}
                   {/* BOTTOM BRANDING */}
-                  {/* ========================= */}
+                  {/* ================================================= */}
 
-                  <div className="mt-auto overflow-hidden">
-                    <div
-                      className="
-                        relative
-                        min-h-[150px]
-                        w-full
-                        overflow-hidden
-                        px-10
-                        pb-8
-                        pt-10
-                      "
-                    >
+                  <div className="mt-auto w-full overflow-hidden">
+                    <div className="relative flex min-h-[105px] w-full items-center justify-center overflow-hidden px-6 py-5">
+
                       <div
                         className="
                           pointer-events-none
                           absolute
-                          -bottom-[95px]
-                          -right-[85px]
-                          h-[220px]
-                          w-[300px]
+                          -bottom-[82px]
+                          -right-[55px]
+                          h-[150px]
+                          w-[250px]
                           rounded-[50%]
                           bg-[#FFF5E2]
                         "
@@ -629,27 +735,28 @@ export function Header() {
                         className="
                           pointer-events-none
                           absolute
-                          -bottom-[115px]
-                          -right-[10px]
-                          h-[200px]
-                          w-[290px]
+                          -bottom-[100px]
+                          right-[15px]
+                          h-[145px]
+                          w-[230px]
                           rounded-[50%]
                           bg-[#FFF9EE]
                         "
                       />
 
-                      <div className="relative z-10 flex items-end gap-5">
-                        <div className="flex flex-col items-center">
+                      <div className="relative z-10 flex w-full max-w-[190px] items-center justify-center gap-4">
+
+                        <div className="flex shrink-0 flex-col items-center justify-center">
                           <SendIcon
-                            className="h-7 w-7 rotate-[-15deg] text-[#F59E0B]"
+                            className="h-6 w-6 rotate-[-15deg] text-[#F59E0B]"
                             strokeWidth={1.8}
                           />
 
                           <div
                             className="
                               mt-1
-                              h-[24px]
-                              w-[45px]
+                              h-[15px]
+                              w-[32px]
                               rounded-[50%]
                               border-b
                               border-dashed
@@ -660,8 +767,9 @@ export function Header() {
 
                         <p
                           className="
-                            pb-1
-                            text-[12px]
+                            m-0
+                            text-left
+                            text-[10px]
                             italic
                             leading-[1.6]
                             text-[#8B829C]
@@ -671,6 +779,7 @@ export function Header() {
                           <br />
                           Smarter Solutions
                         </p>
+
                       </div>
                     </div>
                   </div>

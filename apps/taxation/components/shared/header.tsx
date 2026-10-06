@@ -5,7 +5,6 @@ import Image from "next/image";
 import {
   AlignRightIcon,
   CalculatorIcon,
-  ChevronRightIcon,
   FileTextIcon,
   HomeIcon,
   LandmarkIcon,
@@ -129,8 +128,15 @@ export function Header() {
           : "-translate-y-full",
       )}
     >
+      {/* ========================= */}
       {/* LOGO */}
-      <Link prefetch={false} href="/" className="flex-1">
+      {/* ========================= */}
+
+      <Link
+        prefetch={false}
+        href="/"
+        className="flex-1"
+      >
         <Image
           unoptimized={true}
           src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRN0FH94znVdF8GQs6p1hBtMnlVyHgYjcm2PXRK"
@@ -141,7 +147,10 @@ export function Header() {
         />
       </Link>
 
+      {/* ========================= */}
       {/* DESKTOP NAVIGATION */}
+      {/* ========================= */}
+
       <NavigationMenu className="hidden lg:flex">
         <NavigationMenuList>
           {navLinks.map((item) => {
@@ -160,15 +169,23 @@ export function Header() {
         </NavigationMenuList>
       </NavigationMenu>
 
+      {/* ========================= */}
       {/* RIGHT SIDE */}
+      {/* ========================= */}
+
       <div className="flex flex-1 items-center justify-end gap-2">
-        <DomainNavigationPopover domainNavItems={domainNavItems} />
+        <DomainNavigationPopover
+          domainNavItems={domainNavItems}
+        />
 
         <div className="hidden lg:block">
           <UserMenu />
         </div>
 
+        {/* ========================= */}
         {/* MOBILE DRAWER */}
+        {/* ========================= */}
+
         <Sheet
           open={isMobileMenuOpen}
           onOpenChange={(open) => {
@@ -206,7 +223,9 @@ export function Header() {
             "
           >
             <SheetHeader className="sr-only">
-              <SheetTitle>AD Tax</SheetTitle>
+              <SheetTitle>
+                AD Tax
+              </SheetTitle>
 
               <SheetDescription>
                 We Crunch Numbers, So You Don’t Have To
@@ -216,7 +235,10 @@ export function Header() {
             <ScrollArea className="h-[100dvh] w-full">
               <div className="relative flex min-h-[100dvh] w-full flex-col bg-white">
 
+                {/* ========================= */}
                 {/* MOBILE LOGO */}
+                {/* ========================= */}
+
                 <div className="flex items-center px-7 pb-5 pt-7 pr-16">
                   <Link
                     prefetch={false}
@@ -235,10 +257,24 @@ export function Header() {
                   </Link>
                 </div>
 
+                {/* ========================= */}
                 {/* WELCOME */}
+                {/* ========================= */}
+
                 <div className="px-7 pb-5 pt-1">
                   <div className="flex items-center gap-4">
-                    <div className="flex h-[62px] w-[62px] shrink-0 items-center justify-center rounded-full bg-[#FFF5E6]">
+                    <div
+                      className="
+                        flex
+                        h-[62px]
+                        w-[62px]
+                        shrink-0
+                        items-center
+                        justify-center
+                        rounded-full
+                        bg-[#FFF5E6]
+                      "
+                    >
                       <UserRoundIcon
                         className="h-8 w-8 text-[#F59E0B]"
                         strokeWidth={1.8}
@@ -259,7 +295,10 @@ export function Header() {
 
                 <div className="mx-7 h-px bg-[#ECECF0]" />
 
+                {/* ========================= */}
                 {/* MOBILE NAVIGATION */}
+                {/* ========================= */}
+
                 <nav className="px-6 py-5">
                   <div className="flex flex-col gap-2">
                     {navLinks.map((item) => {
@@ -290,10 +329,23 @@ export function Header() {
                             }
                           `}
                         >
+                          {/* Active indicator */}
                           {active && (
-                            <span className="absolute -left-3 top-1/2 h-[48px] w-[4px] -translate-y-1/2 rounded-full bg-[#F59E0B]" />
+                            <span
+                              className="
+                                absolute
+                                -left-3
+                                top-1/2
+                                h-[48px]
+                                w-[4px]
+                                -translate-y-1/2
+                                rounded-full
+                                bg-[#F59E0B]
+                              "
+                            />
                           )}
 
+                          {/* Icon */}
                           <span
                             className={`
                               flex
@@ -321,45 +373,100 @@ export function Header() {
                             {item.title}
                           </span>
 
-                          <ChevronRightIcon
-                            className="h-5 w-5 shrink-0 text-[#7B7B8B]"
-                            strokeWidth={1.8}
-                          />
+                          {/*
+                           * No arrow here.
+                           * These items are direct links,
+                           * not dropdowns.
+                           */}
                         </Link>
                       );
                     })}
                   </div>
                 </nav>
 
+                {/* ========================= */}
                 {/* AUTH */}
+                {/* ========================= */}
+
                 <div className="mx-7 h-px bg-[#ECECF0]" />
 
                 <div className="px-6 py-6">
                   <SheetButtons />
                 </div>
 
+                {/* ========================= */}
                 {/* BOTTOM BRANDING */}
-                <div className="mt-auto overflow-hidden">
-                  <div className="relative min-h-[150px] w-full overflow-hidden px-10 pb-8 pt-10">
-                    <div className="pointer-events-none absolute -bottom-[95px] -right-[85px] h-[220px] w-[300px] rounded-[50%] bg-[#FFF5E2]" />
+                {/* ========================= */}
 
-                    <div className="pointer-events-none absolute -bottom-[115px] -right-[10px] h-[200px] w-[290px] rounded-[50%] bg-[#FFF9EE]" />
+                <div className="mt-auto w-full overflow-hidden">
+                  <div className="relative flex min-h-[105px] w-full items-center justify-center overflow-hidden px-6 py-5">
 
-                    <div className="relative z-10 flex items-end gap-5">
-                      <div className="flex flex-col items-center">
+                    {/* Decorative background */}
+                    <div
+                      className="
+                        pointer-events-none
+                        absolute
+                        -bottom-[82px]
+                        -right-[55px]
+                        h-[150px]
+                        w-[250px]
+                        rounded-[50%]
+                        bg-[#FFF5E2]
+                      "
+                    />
+
+                    <div
+                      className="
+                        pointer-events-none
+                        absolute
+                        -bottom-[100px]
+                        right-[15px]
+                        h-[145px]
+                        w-[230px]
+                        rounded-[50%]
+                        bg-[#FFF9EE]
+                      "
+                    />
+
+                    {/* Branding content */}
+                    <div className="relative z-10 flex w-full max-w-[190px] items-center justify-center gap-4">
+
+                      {/* Plane */}
+                      <div className="flex shrink-0 flex-col items-center justify-center">
                         <SendIcon
-                          className="h-7 w-7 rotate-[-15deg] text-[#F59E0B]"
+                          className="h-6 w-6 rotate-[-15deg] text-[#F59E0B]"
                           strokeWidth={1.8}
                         />
 
-                        <div className="mt-1 h-[24px] w-[45px] rounded-[50%] border-b border-dashed border-[#F59E0B]/40" />
+                        <div
+                          className="
+                            mt-1
+                            h-[15px]
+                            w-[32px]
+                            rounded-[50%]
+                            border-b
+                            border-dashed
+                            border-[#F59E0B]/40
+                          "
+                        />
                       </div>
 
-                      <p className="pb-1 text-[12px] italic leading-[1.6] text-[#8B829C]">
+                      {/* Text */}
+                      <p
+                        className="
+                          m-0
+                          text-left
+                          text-[10px]
+                          italic
+                          leading-[1.6]
+                          text-[#8B829C]
+                        "
+                      >
                         Smarter Tax
                         <br />
                         Simpler Finances
                       </p>
+
                     </div>
                   </div>
                 </div>

@@ -5,7 +5,6 @@ import Image from "next/image";
 import {
   AlignRightIcon,
   CalendarDaysIcon,
-  ChevronRightIcon,
   CompassIcon,
   HomeIcon,
   MapIcon,
@@ -203,7 +202,6 @@ export function Header() {
           domainNavItems={domainNavItems}
         />
 
-        {/* Desktop only */}
         <div className="hidden lg:block">
           <UserMenu />
         </div>
@@ -318,7 +316,6 @@ export function Header() {
                   </div>
                 </div>
 
-                {/* Divider */}
                 <div className="mx-7 h-px bg-[#ECECF0]" />
 
                 {/* ========================= */}
@@ -355,7 +352,6 @@ export function Header() {
                             }
                           `}
                         >
-                          {/* Active indicator */}
                           {active && (
                             <span
                               className="
@@ -371,7 +367,6 @@ export function Header() {
                             />
                           )}
 
-                          {/* Icon */}
                           <span
                             className={`
                               flex
@@ -399,10 +394,7 @@ export function Header() {
                             {item.title}
                           </span>
 
-                          <ChevronRightIcon
-                            className="h-5 w-5 shrink-0 text-[#7B7B8B]"
-                            strokeWidth={1.8}
-                          />
+                          {/* No arrow for direct links */}
                         </Link>
                       );
                     })}
@@ -420,30 +412,20 @@ export function Header() {
                 </div>
 
                 {/* ========================= */}
-                {/* BOTTOM DECORATION */}
+                {/* BOTTOM BRANDING */}
                 {/* ========================= */}
 
-                <div className="mt-auto overflow-hidden">
-                  <div
-                    className="
-                      relative
-                      min-h-[155px]
-                      w-full
-                      overflow-hidden
-                      px-10
-                      pb-8
-                      pt-10
-                    "
-                  >
-                    {/* Decorative background */}
+                <div className="mt-auto w-full overflow-hidden">
+                  <div className="relative flex min-h-[105px] w-full items-center justify-center overflow-hidden px-6 py-5">
+
                     <div
                       className="
                         pointer-events-none
                         absolute
-                        -bottom-[95px]
-                        -right-[85px]
-                        h-[220px]
-                        w-[300px]
+                        -bottom-[82px]
+                        -right-[55px]
+                        h-[150px]
+                        w-[250px]
                         rounded-[50%]
                         bg-[#FFF1E2]
                       "
@@ -453,27 +435,27 @@ export function Header() {
                       className="
                         pointer-events-none
                         absolute
-                        -bottom-[115px]
-                        -right-[10px]
-                        h-[200px]
-                        w-[290px]
+                        -bottom-[100px]
+                        right-[15px]
+                        h-[145px]
+                        w-[230px]
                         rounded-[50%]
                         bg-[#FFF7ED]
                       "
                     />
 
-                    <div className="relative z-10 flex items-end gap-5">
-                      <div className="flex flex-col items-center">
+                    <div className="relative z-10 flex w-full max-w-[190px] items-center justify-center gap-4">
+                      <div className="flex shrink-0 flex-col items-center justify-center">
                         <SendIcon
-                          className="h-7 w-7 rotate-[-15deg] text-[#F97316]"
+                          className="h-6 w-6 rotate-[-15deg] text-[#F97316]"
                           strokeWidth={1.8}
                         />
 
                         <div
                           className="
                             mt-1
-                            h-[24px]
-                            w-[45px]
+                            h-[15px]
+                            w-[32px]
                             rounded-[50%]
                             border-b
                             border-dashed
@@ -484,8 +466,9 @@ export function Header() {
 
                       <p
                         className="
-                          pb-1
-                          text-[12px]
+                          m-0
+                          text-left
+                          text-[10px]
                           italic
                           leading-[1.6]
                           text-[#8B829C]

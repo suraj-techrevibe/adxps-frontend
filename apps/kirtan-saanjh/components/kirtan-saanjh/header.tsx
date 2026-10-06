@@ -5,7 +5,6 @@ import Image from "next/image";
 import { usePathname } from "next/navigation";
 import {
   AlignRightIcon,
-  ChevronRightIcon,
   HandHeartIcon,
   HeartHandshakeIcon,
   HomeIcon,
@@ -143,8 +142,10 @@ export default function KirtanHeader(): React.ReactElement | null {
       typeof window !== "undefined" &&
       href.includes("#")
     ) {
-      return window.location.hash ===
-        href.substring(href.indexOf("#"));
+      return (
+        window.location.hash ===
+        href.substring(href.indexOf("#"))
+      );
     }
 
     return false;
@@ -393,9 +394,7 @@ export default function KirtanHeader(): React.ReactElement | null {
                           key={item.title}
                           prefetch={false}
                           href={item.href}
-                          onClick={
-                            closeMobileMenu
-                          }
+                          onClick={closeMobileMenu}
                           className={cn(
                             `
                               relative
@@ -414,7 +413,6 @@ export default function KirtanHeader(): React.ReactElement | null {
                               : "bg-transparent text-[#1a1a4e] hover:bg-[#FFF8EE]",
                           )}
                         >
-                          {/* Active indicator */}
                           {active && (
                             <span
                               className="
@@ -430,7 +428,6 @@ export default function KirtanHeader(): React.ReactElement | null {
                             />
                           )}
 
-                          {/* Icon */}
                           <span
                             className={cn(
                               `
@@ -458,10 +455,7 @@ export default function KirtanHeader(): React.ReactElement | null {
                             {item.title}
                           </span>
 
-                          <ChevronRightIcon
-                            className="h-5 w-5 shrink-0 text-[#7B7B8B]"
-                            strokeWidth={1.8}
-                          />
+                          {/* No arrow: these are direct links */}
                         </Link>
                       );
                     })}
@@ -499,26 +493,17 @@ export default function KirtanHeader(): React.ReactElement | null {
                 {/* BOTTOM BRANDING */}
                 {/* ========================= */}
 
-                <div className="mt-auto overflow-hidden">
-                  <div
-                    className="
-                      relative
-                      min-h-[160px]
-                      w-full
-                      overflow-hidden
-                      px-10
-                      pb-8
-                      pt-10
-                    "
-                  >
+                <div className="mt-auto w-full overflow-hidden">
+                  <div className="relative flex min-h-[105px] w-full items-center justify-center overflow-hidden px-6 py-5">
+
                     <div
                       className="
                         pointer-events-none
                         absolute
-                        -bottom-[95px]
-                        -right-[85px]
-                        h-[220px]
-                        w-[300px]
+                        -bottom-[82px]
+                        -right-[55px]
+                        h-[150px]
+                        w-[250px]
                         rounded-[50%]
                         bg-[#FFEFD8]
                       "
@@ -528,27 +513,27 @@ export default function KirtanHeader(): React.ReactElement | null {
                       className="
                         pointer-events-none
                         absolute
-                        -bottom-[115px]
-                        -right-[10px]
-                        h-[200px]
-                        w-[290px]
+                        -bottom-[100px]
+                        right-[15px]
+                        h-[145px]
+                        w-[230px]
                         rounded-[50%]
                         bg-[#FFF7EB]
                       "
                     />
 
-                    <div className="relative z-10 flex items-end gap-5">
-                      <div className="flex flex-col items-center">
+                    <div className="relative z-10 flex w-full max-w-[190px] items-center justify-center gap-4">
+                      <div className="flex shrink-0 flex-col items-center justify-center">
                         <SendIcon
-                          className="h-7 w-7 rotate-[-15deg] text-[#F7941E]"
+                          className="h-6 w-6 rotate-[-15deg] text-[#F7941E]"
                           strokeWidth={1.8}
                         />
 
                         <div
                           className="
                             mt-1
-                            h-[24px]
-                            w-[45px]
+                            h-[15px]
+                            w-[32px]
                             rounded-[50%]
                             border-b
                             border-dashed
@@ -559,8 +544,9 @@ export default function KirtanHeader(): React.ReactElement | null {
 
                       <p
                         className="
-                          pb-1
-                          text-[12px]
+                          m-0
+                          text-left
+                          text-[10px]
                           italic
                           leading-[1.6]
                           text-[#8B829C]

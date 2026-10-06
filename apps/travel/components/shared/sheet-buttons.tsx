@@ -3,7 +3,6 @@
 import React from "react";
 import Link from "next/link";
 import {
-  ChevronRightIcon,
   LogInIcon,
   LogOutIcon,
   ShieldCheckIcon,
@@ -90,11 +89,6 @@ export function SheetButtons() {
             <span className="flex-1 text-left text-[16px] font-medium">
               {isAdmin ? "Go to Admin panel" : "Go to Profile"}
             </span>
-
-            <ChevronRightIcon
-              className="h-5 w-5 shrink-0"
-              strokeWidth={1.8}
-            />
           </div>
         </Link>
 
@@ -129,11 +123,6 @@ export function SheetButtons() {
           <span className="flex-1 text-left text-[16px] font-medium">
             Logout
           </span>
-
-          <ChevronRightIcon
-            className="h-5 w-5 shrink-0 text-[#7B7B8B]"
-            strokeWidth={1.8}
-          />
         </button>
       </div>
     );
@@ -172,11 +161,6 @@ export function SheetButtons() {
           <span className="flex-1 text-left text-[16px] font-medium">
             Login
           </span>
-
-          <ChevronRightIcon
-            className="h-5 w-5 shrink-0"
-            strokeWidth={1.8}
-          />
         </div>
       </Link>
 
@@ -213,11 +197,6 @@ export function SheetButtons() {
           <span className="flex-1 text-left text-[16px] font-medium">
             Sign up
           </span>
-
-          <ChevronRightIcon
-            className="h-5 w-5 shrink-0 text-[#7B7B8B]"
-            strokeWidth={1.8}
-          />
         </div>
       </Link>
     </div>

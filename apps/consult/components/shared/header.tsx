@@ -5,7 +5,6 @@ import {
   BookOpenIcon,
   BriefcaseBusinessIcon,
   ChevronDownIcon,
-  ChevronRightIcon,
   ChevronUpIcon,
   CircleHelpIcon,
   GraduationCapIcon,
@@ -277,7 +276,6 @@ export function Header() {
 
               <ScrollArea className="h-[100dvh] w-full">
                 <div className="relative flex min-h-[100dvh] w-full flex-col bg-white">
-
                   {/* ========================= */}
                   {/* MOBILE LOGO */}
                   {/* ========================= */}
@@ -344,12 +342,14 @@ export function Header() {
 
                   <nav className="px-6 py-5">
                     <div className="flex flex-col gap-2">
-
                       {navLinks.map((item) => {
                         const active = isItemActive(item);
-
                         const Icon = getMobileNavIcon(item.title);
 
+                        /*
+                         * Only items with subItems get
+                         * a dropdown arrow.
+                         */
                         if (item.subItems) {
                           return (
                             <Collapsible
@@ -424,12 +424,12 @@ export function Header() {
 
                                   {isServiceOpen ? (
                                     <ChevronUpIcon
-                                      className="h-5 w-5 text-[#7B7B8B]"
+                                      className="h-5 w-5 shrink-0 text-[#7B7B8B]"
                                       strokeWidth={1.8}
                                     />
                                   ) : (
                                     <ChevronDownIcon
-                                      className="h-5 w-5 text-[#7B7B8B]"
+                                      className="h-5 w-5 shrink-0 text-[#7B7B8B]"
                                       strokeWidth={1.8}
                                     />
                                   )}
@@ -471,6 +471,11 @@ export function Header() {
                           );
                         }
 
+                        /*
+                         * Normal links:
+                         * no dropdown arrow,
+                         * no right chevron.
+                         */
                         return (
                           <Link
                             key={item.title}
@@ -536,11 +541,6 @@ export function Header() {
                             <span className="flex-1 text-[16px] font-medium">
                               {item.title}
                             </span>
-
-                            <ChevronRightIcon
-                              className="h-5 w-5 text-[#7B7B8B]"
-                              strokeWidth={1.8}
-                            />
                           </Link>
                         );
                       })}
@@ -561,17 +561,16 @@ export function Header() {
                   {/* BOTTOM BRANDING */}
                   {/* ========================= */}
 
-                  <div className="mt-auto overflow-hidden">
-                    <div className="relative min-h-[150px] w-full overflow-hidden px-10 pb-8 pt-10">
-
+                  <div className="mt-auto w-full overflow-hidden">
+                    <div className="relative flex min-h-[105px] w-full items-center justify-center overflow-hidden px-6 py-5">
                       <div
                         className="
                           pointer-events-none
                           absolute
-                          -bottom-[95px]
-                          -right-[85px]
-                          h-[220px]
-                          w-[300px]
+                          -bottom-[82px]
+                          -right-[55px]
+                          h-[150px]
+                          w-[250px]
                           rounded-[50%]
                           bg-[#FFF5E2]
                         "
@@ -581,27 +580,27 @@ export function Header() {
                         className="
                           pointer-events-none
                           absolute
-                          -bottom-[115px]
-                          -right-[10px]
-                          h-[200px]
-                          w-[290px]
+                          -bottom-[100px]
+                          right-[15px]
+                          h-[145px]
+                          w-[230px]
                           rounded-[50%]
                           bg-[#FFF9EE]
                         "
                       />
 
-                      <div className="relative z-10 flex items-end gap-5">
-                        <div className="flex flex-col items-center">
+                      <div className="relative z-10 flex w-full max-w-[190px] items-center justify-center gap-4">
+                        <div className="flex shrink-0 flex-col items-center justify-center">
                           <SendIcon
-                            className="h-7 w-7 rotate-[-15deg] text-[#F59E0B]"
+                            className="h-6 w-6 rotate-[-15deg] text-[#F59E0B]"
                             strokeWidth={1.8}
                           />
 
                           <div
                             className="
                               mt-1
-                              h-[24px]
-                              w-[45px]
+                              h-[15px]
+                              w-[32px]
                               rounded-[50%]
                               border-b
                               border-dashed
@@ -612,8 +611,9 @@ export function Header() {
 
                         <p
                           className="
-                            pb-1
-                            text-[12px]
+                            m-0
+                            text-left
+                            text-[10px]
                             italic
                             leading-[1.6]
                             text-[#8B829C]
@@ -626,7 +626,6 @@ export function Header() {
                       </div>
                     </div>
                   </div>
-
                 </div>
               </ScrollArea>
             </SheetContent>

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { Button } from "@workspace/ui/components/button";
 import { useAppSelector } from "@/hooks/use-app-selector";
 import { Skeleton } from "@workspace/ui/components/skeleton";
@@ -552,7 +553,12 @@ const AnalyticsDashboard: React.FC = () => {
                   <CardContent>
                     <div className="space-y-4">
                       <div>
-                        <h4 className="font-semibold mb-2">Event Bookings</h4>
+                        <div className="flex items-center justify-between mb-2">
+                          <h4 className="font-semibold">Event Bookings</h4>
+                          <Button variant="outline" size="sm" asChild>
+                            <Link href="/event-bookings">View All</Link>
+                          </Button>
+                        </div>
                         {data?.recentActivity?.eventBookings.map((booking:any, index:any) => (
                           <div key={index} className="text-sm text-muted-foreground mb-1 p-3 backdrop-blur-sm bg-white/30 rounded-lg border border-white/20 shadow-sm">
                             <span className="font-medium">{booking.referenceNumber}</span> - {booking.customer?.name} - {formatCurrency(booking.totalAmount)}
@@ -560,7 +566,12 @@ const AnalyticsDashboard: React.FC = () => {
                         ))}
                       </div>
                       <div>
-                        <h4 className="font-semibold mb-2">Travel Bookings</h4>
+                        <div className="flex items-center justify-between mb-2">
+                          <h4 className="font-semibold">Travel Bookings</h4>
+                          <Button variant="outline" size="sm" asChild>
+                            <Link href="/travel-flight-bookings">View All</Link>
+                          </Button>
+                        </div>
                         {data?.recentActivity?.travelBookings.map((booking:any, index:any) => (
                           <div key={index} className="text-sm text-muted-foreground mb-1 p-3 backdrop-blur-sm bg-white/30 rounded-lg border border-white/20 shadow-sm">
                             <span className="font-medium">{booking.referenceNumber}</span> - {booking.firstName} {booking.lastName} - {formatCurrency(booking.payment?.amount || 0)}

@@ -23,7 +23,7 @@ import {
 
 import Link from "next/link";
 import Image from "next/image";
-import React, { useEffect, useState } from "react";
+import React, { useState } from "react";
 import { usePathname } from "next/navigation";
 
 import {
@@ -55,7 +55,6 @@ import { SheetButtons } from "@/components/shared/sheet-buttons";
 import { ScrollArea } from "@workspace/ui/components/scroll-area";
 import { DomainNavigationPopover } from "@workspace/ui/components/domain-navigation-popover";
 
-import { cn } from "@workspace/ui/lib/utils";
 import { navLinks } from "@/constants/nav-links";
 import { domainNavItems } from "@/constants/domain-nav-items";
 
@@ -163,37 +162,11 @@ function getSubMenuIcon(title: string) {
 export function Header() {
   const pathname = usePathname();
 
-  const [lastScrollY, setLastScrollY] = useState<number>(0);
-  const [showNavbar, setShowNavbar] = useState<boolean>(true);
-
-  const [isServiceOpen, setIsServiceOpen] = useState<boolean>(false);
+  const [isServiceOpen, setIsServiceOpen] =
+    useState<boolean>(false);
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] =
     useState<boolean>(false);
-
-  function handleScroll() {
-    if (isMobileMenuOpen) {
-      setShowNavbar(true);
-      return;
-    }
-
-    const currentScrollY = window.scrollY;
-
-    if (currentScrollY > 72 && currentScrollY > lastScrollY) {
-      setShowNavbar(false);
-    } else {
-      setShowNavbar(true);
-    }
-
-    setLastScrollY(currentScrollY);
-  }
-
-  useEffect(() => {
-    window.addEventListener("scroll", handleScroll);
-
-    return () => window.removeEventListener("scroll", handleScroll);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [lastScrollY, isMobileMenuOpen]);
 
   const closeMobileMenu = () => {
     setIsMobileMenuOpen(false);
@@ -214,23 +187,27 @@ export function Header() {
     }
 
     return (
-      item.subItems?.some((subItem) => isPathActive(subItem.href)) ?? false
+      item.subItems?.some((subItem) =>
+        isPathActive(subItem.href),
+      ) ?? false
     );
   };
 
   return (
     <header
       id="header"
-      className={cn(
-        "sticky top-0 w-full bg-background transition-transform duration-300",
-        isMobileMenuOpen ? "z-[40]" : "z-50",
-        showNavbar || isMobileMenuOpen
-          ? "translate-y-0"
-          : "-translate-y-full",
-      )}
+      className={`
+        sticky
+        top-0
+        w-full
+        border-b
+        border-border
+        bg-background
+        shadow-sm
+        ${isMobileMenuOpen ? "z-[40]" : "z-[100]"}
+      `}
     >
       <div className="mx-auto flex h-18 w-full max-w-[80rem] items-center justify-between px-6">
-
         {/* ================================================= */}
         {/* LOGO */}
         {/* ================================================= */}
@@ -333,10 +310,6 @@ export function Header() {
               if (!open) {
                 setIsServiceOpen(false);
               }
-
-              if (open) {
-                setShowNavbar(true);
-              }
             }}
           >
             <SheetTrigger asChild>
@@ -377,7 +350,6 @@ export function Header() {
 
               <ScrollArea className="h-[100dvh] w-full">
                 <div className="relative flex min-h-[100dvh] w-full flex-col bg-white">
-
                   {/* ================================================= */}
                   {/* MOBILE LOGO */}
                   {/* ================================================= */}
@@ -446,16 +418,12 @@ export function Header() {
                   <nav className="px-6 py-5">
                     <div className="flex flex-col gap-2">
                       {navLinks.map((item) => {
-                        const active = isItemActive(item);
+                        const active =
+                          isItemActive(item);
 
                         const Icon =
                           getMobileNavIcon(item.title);
 
-                        /*
-                         * =============================================
-                         * DROPDOWN ITEM
-                         * =============================================
-                         */
                         if (item.subItems) {
                           return (
                             <Collapsible
@@ -528,7 +496,6 @@ export function Header() {
                                     {item.title}
                                   </span>
 
-                                  {/* Only the expandable parent gets an arrow */}
                                   {isServiceOpen ? (
                                     <ChevronUpIcon
                                       className="h-5 w-5 shrink-0 text-[#7B7B8B]"
@@ -545,84 +512,85 @@ export function Header() {
 
                               <CollapsibleContent>
                                 <div className="flex flex-col gap-1 py-2 pl-[54px] pr-1">
+                                  {item.subItems.map(
+                                    (subItem) => {
+                                      const subItemActive =
+                                        isPathActive(
+                                          subItem.href,
+                                        );
 
-                                  {item.subItems.map((subItem) => {
-                                    const subItemActive =
-                                      isPathActive(subItem.href);
+                                      const SubIcon =
+                                        getSubMenuIcon(
+                                          subItem.title,
+                                        );
 
-                                    const SubIcon =
-                                      getSubMenuIcon(
-                                        subItem.title,
-                                      );
-
-                                    return (
-                                      <Link
-                                        key={subItem.title}
-                                        prefetch={false}
-                                        href={subItem.href}
-                                        onClick={closeMobileMenu}
-                                        className={`
-                                          flex
-                                          min-h-[42px]
-                                          w-full
-                                          items-center
-                                          gap-3
-                                          rounded-lg
-                                          px-3
-                                          py-2
-                                          transition-colors
-                                          ${
-                                            subItemActive
-                                              ? "bg-[#FFF9ED] font-medium text-[#F59E0B]"
-                                              : "text-[#57577E] hover:bg-[#FAFAFC] hover:text-[#F59E0B]"
+                                      return (
+                                        <Link
+                                          key={
+                                            subItem.title
                                           }
-                                        `}
-                                      >
-                                        <span
+                                          prefetch={false}
+                                          href={
+                                            subItem.href
+                                          }
+                                          onClick={
+                                            closeMobileMenu
+                                          }
                                           className={`
                                             flex
-                                            h-8
-                                            w-8
-                                            shrink-0
+                                            min-h-[42px]
+                                            w-full
                                             items-center
-                                            justify-center
+                                            gap-3
                                             rounded-lg
+                                            px-3
+                                            py-2
+                                            transition-colors
                                             ${
                                               subItemActive
-                                                ? "bg-[#FFF3D8] text-[#F59E0B]"
-                                                : "bg-[#F8F8FB] text-[#77778D]"
+                                                ? "bg-[#FFF9ED] font-medium text-[#F59E0B]"
+                                                : "text-[#57577E] hover:bg-[#FAFAFC] hover:text-[#F59E0B]"
                                             }
                                           `}
                                         >
-                                          <SubIcon
-                                            className="h-[17px] w-[17px]"
-                                            strokeWidth={1.8}
-                                          />
-                                        </span>
+                                          <span
+                                            className={`
+                                              flex
+                                              h-8
+                                              w-8
+                                              shrink-0
+                                              items-center
+                                              justify-center
+                                              rounded-lg
+                                              ${
+                                                subItemActive
+                                                  ? "bg-[#FFF3D8] text-[#F59E0B]"
+                                                  : "bg-[#F8F8FB] text-[#77778D]"
+                                              }
+                                            `}
+                                          >
+                                            <SubIcon
+                                              className="h-[17px] w-[17px]"
+                                              strokeWidth={
+                                                1.8
+                                              }
+                                            />
+                                          </span>
 
-                                        <span className="flex-1 text-[13px] font-medium">
-                                          {subItem.title}
-                                        </span>
-
-                                        {/*
-                                          No arrow here because
-                                          submenu entries are direct links.
-                                        */}
-                                      </Link>
-                                    );
-                                  })}
-
+                                          <span className="flex-1 text-[13px] font-medium">
+                                            {
+                                              subItem.title
+                                            }
+                                          </span>
+                                        </Link>
+                                      );
+                                    },
+                                  )}
                                 </div>
                               </CollapsibleContent>
                             </Collapsible>
                           );
                         }
-
-                        /*
-                         * =============================================
-                         * DIRECT NAV ITEM
-                         * =============================================
-                         */
 
                         return (
                           <Link
@@ -689,12 +657,6 @@ export function Header() {
                             <span className="flex-1 text-[16px] font-medium">
                               {item.title}
                             </span>
-
-                            {/*
-                              No arrow:
-                              Home, Team, Career, FAQs, etc.
-                              are direct links.
-                            */}
                           </Link>
                         );
                       })}
@@ -717,7 +679,6 @@ export function Header() {
 
                   <div className="mt-auto w-full overflow-hidden">
                     <div className="relative flex min-h-[105px] w-full items-center justify-center overflow-hidden px-6 py-5">
-
                       <div
                         className="
                           pointer-events-none
@@ -745,7 +706,6 @@ export function Header() {
                       />
 
                       <div className="relative z-10 flex w-full max-w-[190px] items-center justify-center gap-4">
-
                         <div className="flex shrink-0 flex-col items-center justify-center">
                           <SendIcon
                             className="h-6 w-6 rotate-[-15deg] text-[#F59E0B]"
@@ -779,11 +739,9 @@ export function Header() {
                           <br />
                           Smarter Solutions
                         </p>
-
                       </div>
                     </div>
                   </div>
-
                 </div>
               </ScrollArea>
             </SheetContent>

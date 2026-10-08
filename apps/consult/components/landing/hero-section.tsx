@@ -146,7 +146,6 @@ export function HeroSection() {
                   </div>
 
                   <div className="absolute right-[2%] top-[5px] h-5 w-5 rounded-full bg-[#ff9418]" />
-
                   <div className="absolute bottom-[7px] left-[6%] h-4 w-4 rounded-full bg-[#9f56ba]/80" />
                 </div>
               </div>
@@ -440,6 +439,10 @@ export function HeroSection() {
             </div>
           </RevealWrapper>
 
+          {/* ===================================================== */}
+          {/* STUDY TO PR PATHWAY */}
+          {/* ===================================================== */}
+
           <RevealWrapper delay={0.8} className="order-4 sm:order-none">
             <div className="relative mt-9 w-full max-w-[650px] pb-0 sm:mt-[44px] md:mt-[56px] xl:mt-[48px]">
               <p className="mb-[14px] text-[13px] font-medium text-[#ff9418] sm:text-[14px]">
@@ -471,13 +474,12 @@ export function HeroSection() {
 
                   <path
                     d="
-                      M5 118
-                      C58 186 108 165 146 137
-                      C218 83 274 54 336 67
-                      C380 72 430 78 468 96
-                      C500 112 525 168 563 178
-                      C640 177 687 84 756 88
-                      C814 92 852 100 895 114
+                      M5 155
+                      C45 155 80 155 117 155
+                      C190 155 270 71 351 71
+                      C430 71 505 176 585 176
+                      C655 176 730 92 801 92
+                      C840 92 870 102 895 112
                     "
                     stroke="url(#heroPathGradient)"
                     strokeWidth="3.2"
@@ -485,6 +487,8 @@ export function HeroSection() {
                     strokeLinejoin="round"
                   />
                 </svg>
+
+                {/* STUDENT VISA */}
 
                 <div className="absolute left-[13%] top-[4px] z-10 flex h-[106px] w-[22%] max-w-[196px] -translate-x-1/2 flex-col items-center justify-center rounded-[10px] border border-[#ff9418]/65 bg-[#fff2d8]/70 px-3 py-3 text-center transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_12px_26px_rgba(80,52,8,0.16)]">
                   <p className="text-[10px] font-medium leading-[14px] text-[#ff7f0a]">
@@ -501,6 +505,8 @@ export function HeroSection() {
                 <div className="absolute left-[13%] top-[186px] z-20 flex h-[42px] w-[42px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#ff9418] text-[11px] font-medium text-[#2b2768] shadow-[0_4px_8px_rgba(80,52,8,0.25)] 2xl:h-[46px] 2xl:w-[46px] 2xl:text-[12px]">
                   500
                 </div>
+
+                {/* TEMPORARY GRADUATE VISA */}
 
                 <div className="absolute left-[39%] top-[154px] z-20 flex h-[106px] w-[22%] max-w-[196px] -translate-x-1/2 flex-col items-center justify-center rounded-[10px] border border-[#ff9418]/65 bg-[#fff2d8]/70 px-3 py-3 text-center transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_12px_26px_rgba(80,52,8,0.16)]">
                   <p className="text-[10px] font-medium leading-[14px] text-[#ff7f0a]">
@@ -522,6 +528,8 @@ export function HeroSection() {
                   485
                 </div>
 
+                {/* SKILLED NOMINATED VISA */}
+
                 <div className="absolute left-[65%] top-[24px] z-10 flex h-[106px] w-[22%] max-w-[196px] -translate-x-1/2 flex-col items-center justify-center rounded-[10px] border border-[#ff9418]/65 bg-[#fff2d8]/70 px-3 py-3 text-center transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_12px_26px_rgba(80,52,8,0.16)]">
                   <p className="text-[10px] font-medium leading-[14px] text-[#ff7f0a]">
                     Skilled
@@ -541,6 +549,8 @@ export function HeroSection() {
                 <div className="absolute left-[65%] top-[203px] z-20 flex h-[42px] w-[42px] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#ff9418] text-[11px] font-medium text-[#2b2768] shadow-[0_4px_8px_rgba(80,52,8,0.25)] 2xl:h-[46px] 2xl:w-[46px] 2xl:text-[12px]">
                   190
                 </div>
+
+                {/* SKILLED INDEPENDENT VISA */}
 
                 <div className="absolute left-[89%] top-[174px] z-10 flex h-[106px] w-[22%] max-w-[196px] -translate-x-1/2 flex-col items-center justify-center rounded-[10px] border border-[#ff9418]/65 bg-[#fff2d8]/70 px-3 py-3 text-center transition-all duration-300 ease-out hover:-translate-y-1 hover:scale-[1.02] hover:shadow-[0_12px_26px_rgba(80,52,8,0.16)]">
                   <p className="text-[10px] font-medium leading-[14px] text-[#ff7f0a]">
@@ -562,6 +572,8 @@ export function HeroSection() {
                   189
                 </div>
               </div>
+
+              {/* MOBILE / TABLET */}
 
               <div className="grid gap-3 sm:grid-cols-2 sm:gap-4 md:gap-5 xl:hidden">
                 <div className="rounded-[16px] border border-[#ff9418]/40 bg-[#fff2d8]/65 p-4 transition-all duration-300 ease-out hover:-translate-y-1 hover:shadow-[0_12px_26px_rgba(80,52,8,0.14)] md:p-5">
@@ -607,6 +619,10 @@ export function HeroSection() {
             </div>
           </RevealWrapper>
         </div>
+
+        {/* ===================================================== */}
+        {/* DESKTOP HERO IMAGES */}
+        {/* ===================================================== */}
 
         <RevealWrapper
           delay={0.25}
@@ -684,7 +700,9 @@ export function HeroSection() {
           </div>
 
           <div className="absolute left-[24.72%] top-[4.07%] aspect-square w-[5.98%] rounded-full bg-[#9f56ba]" />
+
           <div className="absolute left-[0.79%] top-[60.47%] aspect-square w-[4.25%] rounded-full bg-[#e6e1cd]" />
+
           <div className="absolute right-[1.89%] top-[65.7%] aspect-square w-[4.57%] rounded-full bg-[#48d09b]" />
         </RevealWrapper>
       </div>

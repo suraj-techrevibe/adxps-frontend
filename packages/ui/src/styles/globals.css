@@ -515,3 +515,9 @@
   background-color: var(--muted);
 }
 
+/* Radix wraps the nav <ul> in an inline position:relative div that hijacks the
+   dropdown's absolute positioning; force it static (no Indicator is rendered) */
+[data-slot="navigation-menu"] div:has(> [data-slot="navigation-menu-list"]) {
+  position: static !important;
+}
+

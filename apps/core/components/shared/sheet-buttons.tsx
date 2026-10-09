@@ -64,12 +64,12 @@ export function SheetButtons() {
               items-center
               gap-4
               rounded-[14px]
-              bg-[#F59E0B]
+              bg-[#FF8A00]
               px-4
-              text-white
-              shadow-[0_8px_20px_rgba(245,158,11,0.16)]
+              text-[#1A1B3A]
+              shadow-[0_8px_20px_rgba(255,138,0,0.16)]
               transition-colors
-              hover:bg-[#E69108]
+              hover:bg-[#E67A00]
             "
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center">
@@ -107,7 +107,7 @@ export function SheetButtons() {
             border-[#E6E6EC]
             bg-white
             px-4
-            text-[#202758]
+            text-[#1A1B3A]
             shadow-[0_4px_12px_rgba(31,39,87,0.04)]
             transition-colors
             hover:bg-[#FAFAFC]
@@ -143,12 +143,12 @@ export function SheetButtons() {
             items-center
             gap-4
             rounded-[14px]
-            bg-[#F59E0B]
+            bg-[#FF8A00]
             px-4
-            text-white
-            shadow-[0_8px_20px_rgba(245,158,11,0.16)]
+            text-[#1A1B3A]
+            shadow-[0_8px_20px_rgba(255,138,0,0.16)]
             transition-colors
-            hover:bg-[#E69108]
+            hover:bg-[#E67A00]
           "
         >
           <span className="flex h-10 w-10 shrink-0 items-center justify-center">
@@ -181,7 +181,7 @@ export function SheetButtons() {
             border-[#E6E6EC]
             bg-white
             px-4
-            text-[#202758]
+            text-[#1A1B3A]
             shadow-[0_4px_12px_rgba(31,39,87,0.04)]
             transition-colors
             hover:bg-[#FAFAFC]

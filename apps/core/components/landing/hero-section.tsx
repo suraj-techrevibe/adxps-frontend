@@ -69,9 +69,9 @@ export function HeroSection() {
   return (
     <section
       id="hero-section"
-      className="relative isolate grid overflow-hidden bg-[#faf8ef] lg:min-h-[calc(100vh-4.5rem)] lg:grid-cols-2"
+      className="relative isolate grid overflow-hidden bg-[#faf8ef] lg:min-h-[calc(100vh-6rem)] lg:grid-cols-2"
     >
-      <div className="relative flex min-h-[30rem] items-center overflow-hidden px-5 py-10 sm:px-10 lg:min-h-[calc(100vh-4.5rem)] lg:px-16 xl:px-24">
+      <div className="relative flex min-h-[30rem] items-center overflow-hidden px-5 py-10 sm:px-10 lg:min-h-[calc(100vh-6rem)] lg:px-16 xl:px-24">
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute inset-0 bg-[#faf8ef]" />
           <div className="absolute left-0 top-0 h-[28%] w-[28%] bg-[#19145d]/10 [clip-path:polygon(0_0,100%_0,0_100%)]" />
@@ -171,7 +171,7 @@ export function HeroSection() {
         </motion.div>
       </div>
 
-      <div className="relative min-h-[30rem] overflow-hidden bg-[#fff2d7] px-5 py-8 sm:min-h-[42rem] sm:px-8 lg:min-h-[calc(100vh-4.5rem)]">
+      <div className="relative min-h-[30rem] overflow-hidden bg-[#fff2d7] px-5 py-8 sm:min-h-[42rem] sm:px-8 lg:min-h-[calc(100vh-6rem)]">
         <div className="pointer-events-none absolute inset-0">
           <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(251,151,0,0.34),rgba(255,246,229,0.55)_34%,rgba(25,20,93,0.18)),linear-gradient(180deg,rgba(255,255,255,0.72),rgba(251,151,0,0.12)_54%)]" />
           <div className="absolute -right-20 top-0 h-[55%] w-[48%] bg-[#19145d]/10 [clip-path:polygon(55%_0,100%_0,100%_100%,0_16%)]" />

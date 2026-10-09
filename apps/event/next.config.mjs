@@ -42,6 +42,12 @@ const nextConfig = {
         pathname: "/f/**",
         search: "",
       },
+      {
+        protocol: "https",
+        hostname: "images.unsplash.com",
+        port: "",
+        pathname: "/**",
+      },
     ],
   },
 };

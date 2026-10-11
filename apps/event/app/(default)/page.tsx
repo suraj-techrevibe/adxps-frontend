@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   keywords: [
     "buy event tickets Sydney",
     "concert ticket booking Sydney",
-    "event organisers Parramatta",
+    "event organisers Sydney",
   ],
   openGraph: {
     ...siteConfig.openGraph,

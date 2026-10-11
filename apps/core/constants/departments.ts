@@ -19,7 +19,7 @@ const departments: Department[] = [
     name: "Directors",
     members: [
       {
-        name: "Aasish Adhikari",
+        name: "Aashish Adhikari",
         role: "CEO & Founder",
         avatar:
           "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNtqInT5WQV3HATceW7Uf05v1CSaNu9wmoPsFg",
@@ -34,7 +34,7 @@ const departments: Department[] = [
     name: "Managing Directors",
     members: [
       {
-        name: "Aasish Shrestha",
+        name: "Aashish Shrestha",
         role: "Manager",
         avatar:
           "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNjdcmV0CY8I2r4eVwQt3CT6AnWdkPO7LsHvNu",

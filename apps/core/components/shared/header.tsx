@@ -310,7 +310,7 @@ export function Header() {
         <div className="flex flex-1 items-center justify-end gap-3">
 
           {/* RESTORED: DOMAIN NAVIGATION POPOVER (BUSINESS HUB) */}
-          <div className="hidden sm:block text-gray-600 [&_button:hover]:text-[#C2570B]">
+          <div className="block text-gray-600 [&_button:hover]:text-[#C2570B]">
             <DomainNavigationPopover domainNavItems={domainNavItems} />
           </div>
 

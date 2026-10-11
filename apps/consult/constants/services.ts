@@ -150,7 +150,7 @@ export const landingServices: Service[] = [
     id: "financial-guidance",
     title: "Financial Guidance",
     description:
-      "Consultation on proof-of-funds evidence, savings, education loans and sponsor finances to meet visa requirements.",
+      "Consultation on proof of funds evidence, savings, education loans and sponsor finances to meet visa requirements.",
     href: "/#financial-guidance",
     icon: BriefcaseBusinessIcon,
     imageUrl:

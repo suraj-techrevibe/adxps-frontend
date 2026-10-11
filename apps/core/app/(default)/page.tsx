@@ -9,16 +9,16 @@ import { ServiceSection } from "@/components/landing/service-section";
 import { TestimonialSection } from "@/components/landing/testimonial-section";
 import { TrustedPartnerSection } from "@/components/landing/trusted-partner-section";
 
-const title = "AD Express Services Parramatta | Business & Migrant Services";
+const title = "AD Express Services | Sydney-Based Business & Migrant Services";
 const description =
-  "AD Express Services in Parramatta offers all-in-one business and migrant services in Australia. Visas, tax, travel, remittance and more under one roof.";
+  "AD Express Services is Sydney-based and provides services in Australia. Visas, tax, travel, remittance and more under one roof.";
 
 export const metadata: Metadata = {
   title,
   description,
   keywords: [
-    "AD Express Services Parramatta",
-    "business services Parramatta",
+    "AD Express Services Sydney",
+    "Sydney based business services",
     "all-in-one migrant services Australia",
   ],
   openGraph: {

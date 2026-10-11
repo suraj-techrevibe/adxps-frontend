@@ -4,12 +4,12 @@ const baseSiteConfig = {
   name: "AD Express Services",
   shortName: "ADXPS",
   description:
-    "AD Express Services in Parramatta offers all-in-one business and migrant services in Australia. Visas, tax, travel, remittance and more under one roof.",
+    "AD Express Services is Sydney-based and provides services in Australia. Visas, tax, travel, remittance and more under one roof.",
   url: process.env.NEXT_PUBLIC_DOMAIN_CORE ?? "http://localhost:3000",
   creator: "@techmandu",
   keywords: [
-    "AD Express Services Parramatta",
-    "business services Parramatta",
+    "AD Express Services Sydney",
+    "Sydney based business services",
     "all-in-one migrant services Australia",
     "ad express services",
     "all-in-one agency",

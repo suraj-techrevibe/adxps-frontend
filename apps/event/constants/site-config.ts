@@ -10,7 +10,7 @@ const baseSiteConfig = {
   keywords: [
     "buy event tickets Sydney",
     "concert ticket booking Sydney",
-    "event organisers Parramatta",
+    "event organisers Sydney",
     "ad events",
     "event ticket booking",
   ],

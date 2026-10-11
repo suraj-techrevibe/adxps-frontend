@@ -12,7 +12,7 @@ import LoanCategories from "@/components/landing/LoanCategories";
 import HeroWithForm from "@/components/landing/HeroWithForm";
 import ServicesSection from "@/components/landing/ServicesSection";
 
-const title = "Tax Agent Parramatta | Online TFN & Tax Returns Sydney";
+const title = "Tax Agent Sydney | Online TFN & Tax Returns Australia";
 const description =
   "We are a trusted tax-return agency dedicated to providing accurate, reliable, and personalized tax services for individuals and businesses.";
 
@@ -22,7 +22,7 @@ export const metadata: Metadata = {
   keywords: [
     "TFN tax return online Sydney",
     "Best home loan broker Sydney",
-    "tax agent Parramatta",
+    "tax agent Sydney",
     "tax accountant for small business",
     "tax return for students",
   ],

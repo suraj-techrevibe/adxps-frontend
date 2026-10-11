@@ -10,7 +10,7 @@ const baseSiteConfig = {
   keywords: [
     "TFN tax return online Sydney",
     "Best home loan broker Sydney",
-    "tax agent Parramatta",
+    "tax agent Sydney",
     "tax accountant for small business",
     "tax return for students",
     "ad tax",

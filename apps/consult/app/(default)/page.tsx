@@ -10,7 +10,7 @@ import { WhyChooseUsSection } from "@/components/landing/why-choose-us-section";
 import { StatisticsSection } from "@/components/landing/statistics-section";
 import { HowItWorksSection } from "@/components/landing/how-it-works-section";
 
-const title = "Trusted Migration Agent in Parramatta | AD Consult";
+const title = "Trusted Migration Agent in Sydney | AD Consult";
 const description =
   "We offer comprehensive and professional consultation services to students and professionals who aspire to pursue higher education or career opportunities abroad.";
 
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   title,
   description,
   keywords: [
-    "Best migration agent in Parramatta",
+    "Best migration agent in Sydney",
     "AD Consult",
     "skilled work regional visa benefits",
   ],

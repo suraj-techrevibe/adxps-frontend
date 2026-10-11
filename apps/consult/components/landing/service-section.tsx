@@ -1060,7 +1060,7 @@ export function ServiceSection() {
 
                   RPL qualifications, health cover, visa refusal appeals and
 
-                  proof-of-funds
+                  guidance on proof of funds —
 
                 </span>
 
@@ -1068,17 +1068,9 @@ export function ServiceSection() {
 
                 <span className="block whitespace-nowrap">
 
-                  guidance — under one roof, so you&apos;re not repeating your
+                  under one roof, so you&apos;re not repeating your
 
-                  story to five
-
-                </span>
-
-
-
-                <span className="block whitespace-nowrap">
-
-                  different providers.
+                  story to five different providers.
 
                 </span>
 
@@ -1254,7 +1246,7 @@ export function ServiceSection() {
 
               admissions, RPL qualifications, health cover, visa refusal appeals
 
-              and proof-of-funds guidance — under one roof, so you&apos;re not
+              and guidance on proof of funds — under one roof, so you&apos;re not
 
               repeating your story to five different providers.
 

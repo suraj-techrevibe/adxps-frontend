@@ -5,9 +5,9 @@ import { Metadata } from "next";
 import { FlightBookingForm } from "@/components/flight/flight-booking-form";
 
 export const metadata: Metadata = {
-  title: "Book Flight - AD Travel",
+  title: "Book Flights - AD Travels",
   description:
-    "Book your next flight with AD Travel for the best prices, easy booking, and great travel options worldwide.",
+    "Book your next flight with AD Travels for the best prices, easy booking, and great travel options worldwide.",
 };
 
 type BookFlightPageProps = {

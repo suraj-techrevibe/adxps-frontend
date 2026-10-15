@@ -228,6 +228,24 @@ export type EventBooking = {
   updatedAt: string;
 };
 
+export type PublicTicketResponse = {
+  booking: {
+    id: string;
+    referenceNumber: string;
+    customerName: string;
+    currency: string | null;
+    totalAmount: number;
+    tickets: Array<{ id: string; variant: string; price: number; status: EventBookingTicketStatusEnum; qrUrl: string }>;
+  };
+  event: {
+    title: string;
+    cover: string;
+    venue: EventInfo["venue"];
+    schedule: EventInfo["schedule"];
+    organizer: EventInfo["organizer"];
+  };
+};
+
 export type EventBookingChangePaymentPayload = {
   id: string;
   body: {

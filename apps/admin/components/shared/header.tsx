@@ -39,7 +39,7 @@ export function Header() {
       await logoutUser().unwrap();
       dispatch(setProfileInfo(null));
       toast.success("You've been logged out");
-      window.location.href = `${process.env.NEXT_PUBLIC_DOMAIN_AUTH}/login`;
+      window.location.href = "/";
     } catch {
       toast.error("Failed to logout");
     }
@@ -87,13 +87,13 @@ export function Header() {
             <DropdownMenuSeparator />
 
             <DropdownMenuGroup>
-              <Link href={process.env.NEXT_PUBLIC_DOMAIN_CORE!}>
+              <Link href={process.env.NEXT_PUBLIC_DOMAIN_CORE ?? "http://localhost:3000"}>
                 <DropdownMenuItem>
                   <HouseIcon /> Main Page
                 </DropdownMenuItem>
               </Link>
               <Link
-                href={`${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/managed-users`}
+                href={`${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT ?? "http://localhost:3002"}/managed-users`}
                 prefetch={false}
               >
                 <DropdownMenuItem className="cursor-pointer">

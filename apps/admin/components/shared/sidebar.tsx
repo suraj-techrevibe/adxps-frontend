@@ -36,7 +36,7 @@ export function Sidebar({
               asChild
               className="data-[slot=sidebar-menu-button]:!p-1.5"
             >
-              <Link href={process.env.NEXT_PUBLIC_DOMAIN_CORE!}>
+              <Link href={process.env.NEXT_PUBLIC_DOMAIN_CORE ?? "http://localhost:3000"}>
                 <Image
                   unoptimized={true}
                   src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNtJjbFMWQV3HATceW7Uf05v1CSaNu9wmoPsFg"

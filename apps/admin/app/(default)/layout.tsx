@@ -6,6 +6,8 @@ import {
 } from "@workspace/ui/components/sidebar";
 import { Header } from "@/components/shared/header";
 import { Sidebar } from "@/components/shared/sidebar";
+import { AccessControlLayout } from "@/components/layout/access-control-layout";
+import { UserRoleEnum } from "@workspace/types/user";
 
 export default function DefaultLayout({
   children,
@@ -13,12 +15,21 @@ export default function DefaultLayout({
   children: React.ReactNode;
 }) {
   return (
-    <SidebarProvider>
-      <Sidebar variant="inset" />
-      <SidebarInset className="overflow-x-hidden">
-        <Header />
-        <div className="px-4 lg:px-6 py-4 lg:py-6">{children}</div>
-      </SidebarInset>
-    </SidebarProvider>
+    <AccessControlLayout allowedRoles={[
+      UserRoleEnum.ADMIN,
+      UserRoleEnum.SUPER_ADMIN,
+      UserRoleEnum.EVENT_ADMIN,
+      UserRoleEnum.TRAVEL_ADMIN,
+      UserRoleEnum.CONSULT_ADMIN,
+      UserRoleEnum.TAXATION_ADMIN,
+    ]}>
+      <SidebarProvider>
+        <Sidebar variant="inset" />
+        <SidebarInset className="overflow-x-hidden">
+          <Header />
+          <div className="px-4 lg:px-6 py-4 lg:py-6">{children}</div>
+        </SidebarInset>
+      </SidebarProvider>
+    </AccessControlLayout>
   );
 }

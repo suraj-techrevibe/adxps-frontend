@@ -58,6 +58,7 @@ type User = {
   managedBy?: string;
   managedByUser?: User;
   authorizedModules?: string[];
+  authorizedPermissions?: string[];
   // Additional profile fields
   language?: string;
   occupation?: string;
@@ -112,13 +113,26 @@ type UserUpdatePayload = {
   };
 };
 
+const ADMIN_PORTAL_ROLES = [
+  UserRoleEnum.ADMIN,
+  UserRoleEnum.SUPER_ADMIN,
+] as const;
+
+const hasAdminPortalAccess = (
+  user: Pick<User, "role" | "authorizedPermissions">
+) =>
+  ADMIN_PORTAL_ROLES.includes(user.role as (typeof ADMIN_PORTAL_ROLES)[number]) ||
+  user.authorizedPermissions?.includes("GET_DASHBOARD_ANALYTICS") === true;
+
 export { 
   AgentStatusEnum,
   type User, 
   type Agent,
   type UserUpdatePayload,
   type ModuleStats,
-  type HierarchyStats
+  type HierarchyStats,
+  ADMIN_PORTAL_ROLES,
+  hasAdminPortalAccess
 };
 
 // API Request Types

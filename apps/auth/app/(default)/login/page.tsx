@@ -16,7 +16,7 @@ export default function LoginPage() {
       <div className="flex flex-col items-center gap-2">
         <Link
           prefetch={false}
-          href={process.env.NEXT_PUBLIC_DOMAIN_CORE!}
+          href={process.env.NEXT_PUBLIC_DOMAIN_CORE ?? "http://localhost:3000"}
           className="flex flex-col items-center gap-2 font-medium"
         >
           <Image

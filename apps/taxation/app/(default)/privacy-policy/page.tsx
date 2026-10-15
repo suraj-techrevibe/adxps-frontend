@@ -2,6 +2,8 @@ import { Metadata } from "next";
 
 import { HtmlContent } from "@workspace/ui/components/html-content";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: "Privacy Policy - AD Tax",
   description:

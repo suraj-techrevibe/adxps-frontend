@@ -3,6 +3,7 @@ import {
   EventCreatePayload,
   EventGalleryImage,
   EventInfo,
+  PublicTicketResponse,
   EventTicketsCheckoutPayload,
   EventTicketsCheckoutResponse,
   ReserveFreeEventPayload,
@@ -41,6 +42,10 @@ const eventApi = apiSlice.injectEndpoints({
         { type: "PublicEvents", id: response?.id },
         { type: "PublicEvents", id: "PARTIAL-LIST" },
       ],
+    }),
+
+    getPublicTicket: builder.query<PublicTicketResponse, string>({
+      query: (ticketToken) => `/events/public/tickets/${encodeURIComponent(ticketToken)}`,
     }),
 
     checkoutEventTickets: builder.mutation<
@@ -125,6 +130,7 @@ export const {
   useGetPublicEventsQuery,
   useLazyGetPublicEventsQuery,
   useGetEventByIdQuery,
+  useGetPublicTicketQuery,
   useLazyGetEventByIdQuery,
   useCheckoutEventTicketsMutation,
   useReserveFreeEventMutation,

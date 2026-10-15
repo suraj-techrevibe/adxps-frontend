@@ -52,7 +52,7 @@ const baseQueryWithReauth: BaseQueryFn<
           result = await baseQuery(args, api, extraOptions);
         } else {
           window.location.replace(
-            `${process.env.NEXT_PUBLIC_DOMAIN_AUTH!}/login`
+            "/"
           );
         }
       } finally {

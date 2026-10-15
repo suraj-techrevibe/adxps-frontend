@@ -3,14 +3,12 @@ import { IBM_Plex_Mono, Open_Sans, Outfit } from "next/font/google";
 
 import "@workspace/ui/styles/globals.css";
 
-import { UserRoleEnum } from "@workspace/types/user";
 import { siteConfig } from "@/constants/shared/site-config";
 
 import { Toaster } from "@workspace/ui/components/sonner";
 import { StoreProvider } from "@/components/provider/store-provider";
 import { ThemeProvider } from "@workspace/ui/components/theme-provider";
 import { ProfileProvider } from "@/components/provider/profile-provider";
-import { AccessControlLayout } from "@/components/layout/access-control-layout";
 
 const fontSans = Open_Sans({
   subsets: ["latin"],
@@ -57,20 +55,7 @@ export default function RootLayout({
             enableSystem={false}
             disableTransitionOnChange
           >
-            <ProfileProvider>
-              <AccessControlLayout
-                allowedRoles={[
-                  UserRoleEnum.ADMIN,
-                  UserRoleEnum.SUPER_ADMIN,
-                  UserRoleEnum.EVENT_ADMIN,
-                  UserRoleEnum.TRAVEL_ADMIN,
-                  UserRoleEnum.CONSULT_ADMIN,
-                  UserRoleEnum.TAXATION_ADMIN
-                ]}
-              >
-                {children}
-              </AccessControlLayout>
-            </ProfileProvider>
+            <ProfileProvider>{children}</ProfileProvider>
             <Toaster />
           </ThemeProvider>
         </StoreProvider>

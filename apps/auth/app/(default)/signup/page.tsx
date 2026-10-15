@@ -17,7 +17,7 @@ export default function SignupPage() {
       <div className="flex flex-col items-center gap-2">
         <Link
           prefetch={false}
-          href={process.env.NEXT_PUBLIC_DOMAIN_CORE!}
+          href={process.env.NEXT_PUBLIC_DOMAIN_CORE ?? "http://localhost:3000"}
           className="flex flex-col items-center gap-2 font-medium"
         >
           <Image
@@ -52,14 +52,14 @@ export default function SignupPage() {
         By clicking continue, you agree to our&nbsp;
         <Link
           prefetch={false}
-          href={`${process.env.NEXT_PUBLIC_DOMAIN_CORE}/terms-of-service`}
+          href={`${process.env.NEXT_PUBLIC_DOMAIN_CORE ?? "http://localhost:3000"}/terms-of-service`}
         >
           Terms of Service
         </Link>
         &nbsp;and&nbsp;
         <Link
           prefetch={false}
-          href={`${process.env.NEXT_PUBLIC_DOMAIN_CORE}/privacy-policy`}
+          href={`${process.env.NEXT_PUBLIC_DOMAIN_CORE ?? "http://localhost:3000"}/privacy-policy`}
         >
           Privacy Policy
         </Link>

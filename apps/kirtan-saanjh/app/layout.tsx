@@ -11,6 +11,11 @@ import { StoreProvider } from "@/components/provider/store-provider";
 import KirtanFooter from "@/components/kirtan-saanjh/footer";
 import KirtanHeader from "@/components/kirtan-saanjh/header";
 
+// The header/footer load content through RTK Query at runtime. Keep these
+// API-backed pages out of static generation so builds do not depend on the
+// backend being available.
+export const dynamic = "force-dynamic";
+
 const fontSans = Open_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
@@ -27,21 +32,7 @@ const fontMono = IBM_Plex_Mono({
   weight: "400",
 });
 
-async function getFavicon(): Promise<string | undefined> {
-  try {
-    const res = await fetch(`${process.env.NEXT_PUBLIC_DOMAIN_API}/kirtan-saanjh/sections/header`, {
-      next: { revalidate: 300 },
-    });
-    if (!res.ok) return undefined;
-    const json = await res.json();
-    return json?.data?.favicon as string | undefined;
-  } catch {
-    return undefined;
-  }
-}
-
-export async function generateMetadata(): Promise<Metadata> {
-  const favicon = await getFavicon();
+export function generateMetadata(): Metadata {
   return {
     title: siteConfig.name,
     description: siteConfig.description,
@@ -54,7 +45,7 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     openGraph: siteConfig.openGraph,
     twitter: siteConfig.twitter,
-    icons: favicon ? { ...siteConfig.icons, icon: favicon } : siteConfig.icons,
+    icons: siteConfig.icons,
   };
 }
 

@@ -20,7 +20,8 @@ import {
 import { apiSlice } from "@/store/slices/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
 
-const eventApi = apiSlice.injectEndpoints({ overrideExisting: true,
+const eventApi = apiSlice.injectEndpoints({
+  overrideExisting: true,
   endpoints: (builder) => ({
     getEvents: builder.query<PaginatedResponse<EventInfo>, string | void>({
       query: (payload) => ({
@@ -104,7 +105,9 @@ const eventApi = apiSlice.injectEndpoints({ overrideExisting: true,
     }),
 
     getEventBookings: builder.query<
-      PaginatedResponse<EventBooking>,
+      PaginatedResponse<EventBooking> & {
+        ticketStatusCounts?: Record<string, number>;
+      },
       string | void
     >({
       query: (payload) => ({
@@ -132,7 +135,10 @@ const eventApi = apiSlice.injectEndpoints({ overrideExisting: true,
 
     inviteGuestToEvent: builder.mutation<
       EventBooking,
-      { eventId: string; body: { email: string; name?: string; phone?: string } }
+      {
+        eventId: string;
+        body: { email: string; name?: string; phone?: string };
+      }
     >({
       query: ({ eventId, body }) => ({
         url: `/events/${eventId}/invite-guest`,
@@ -243,7 +249,10 @@ const eventApi = apiSlice.injectEndpoints({ overrideExisting: true,
     }),
 
     // Event Gallery Images
-    getEventGalleryImages: builder.query<PaginatedResponse<EventGalleryImage>, string | void>({
+    getEventGalleryImages: builder.query<
+      PaginatedResponse<EventGalleryImage>,
+      string | void
+    >({
       query: (params) => ({
         url: params ? `/events/gallery?${params}` : `/events/gallery`,
       }),
@@ -259,7 +268,10 @@ const eventApi = apiSlice.injectEndpoints({ overrideExisting: true,
           : [{ type: "EventGalleryImages", id: "PARTIAL-LIST" }],
     }),
 
-    addEventGalleryImage: builder.mutation<EventGalleryImage, EventGalleryImageAddPayload>({
+    addEventGalleryImage: builder.mutation<
+      EventGalleryImage,
+      EventGalleryImageAddPayload
+    >({
       query: (body) => ({
         url: `/events/gallery`,
         method: "POST",
@@ -268,7 +280,10 @@ const eventApi = apiSlice.injectEndpoints({ overrideExisting: true,
       invalidatesTags: [{ type: "EventGalleryImages", id: "PARTIAL-LIST" }],
     }),
 
-    updateEventGalleryImage: builder.mutation<EventGalleryImage, EventGalleryImageUpdatePayload>({
+    updateEventGalleryImage: builder.mutation<
+      EventGalleryImage,
+      EventGalleryImageUpdatePayload
+    >({
       query: ({ id, body }) => ({
         url: `/events/gallery/${id}`,
         method: "PATCH",
@@ -280,7 +295,10 @@ const eventApi = apiSlice.injectEndpoints({ overrideExisting: true,
       ],
     }),
 
-    reorderEventGalleryImage: builder.mutation<EventGalleryImage, EventGalleryImageReorderPayload>({
+    reorderEventGalleryImage: builder.mutation<
+      EventGalleryImage,
+      EventGalleryImageReorderPayload
+    >({
       query: ({ id, body }) => ({
         url: `/events/gallery/${id}/reorder`,
         method: "PATCH",
@@ -289,7 +307,10 @@ const eventApi = apiSlice.injectEndpoints({ overrideExisting: true,
       invalidatesTags: [{ type: "EventGalleryImages", id: "PARTIAL-LIST" }],
     }),
 
-    reorderEventGalleryImages: builder.mutation<EventGalleryImage[], EventGalleryImagesReorderPayload>({
+    reorderEventGalleryImages: builder.mutation<
+      EventGalleryImage[],
+      EventGalleryImagesReorderPayload
+    >({
       query: (body) => ({
         url: `/events/gallery/reorder`,
         method: "PATCH",
@@ -350,7 +371,10 @@ const eventApi = apiSlice.injectEndpoints({ overrideExisting: true,
       invalidatesTags: [{ type: "OrganizerRequests" as any, id: "LIST" }],
     }),
 
-    rejectOrganizerRequest: builder.mutation<any, { requestId: string; rejectionReason: string }>({
+    rejectOrganizerRequest: builder.mutation<
+      any,
+      { requestId: string; rejectionReason: string }
+    >({
       query: ({ requestId, rejectionReason }) => ({
         url: `/organizer-requests/${requestId}/reject`,
         method: "PATCH",

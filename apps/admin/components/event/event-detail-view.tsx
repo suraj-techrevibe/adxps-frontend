@@ -68,9 +68,9 @@ export function EventDetailView() {
           new Date(
             eventInfo.schedule.occurrences[
               eventInfo.schedule.occurrences.length - 1
-            ]?.end ?? ""
+            ]?.end ?? "",
           ),
-          new Date()
+          new Date(),
         )
       : false;
 
@@ -117,7 +117,7 @@ export function EventDetailView() {
                 "flex justify-center mb-3 bg-transparent",
                 eventInfo.status === EventStatusEnum.DRAFT
                   ? "border-primary text-primary"
-                  : "border-destructive text-destructive"
+                  : "border-destructive text-destructive",
               )}
             >
               <AlertCircleIcon />
@@ -203,7 +203,7 @@ export function EventDetailView() {
                   className={cn(
                     "flex flex-col gap-4",
                     eventInfo.schedule.occurrences.length > 1 &&
-                      "border p-4 rounded-xl"
+                      "border p-4 rounded-xl",
                   )}
                 >
                   {eventInfo.schedule.occurrences.map((occurence, index) => {
@@ -226,12 +226,12 @@ export function EventDetailView() {
                                 {formatInTimeZone(
                                   occurence.start,
                                   eventInfo.schedule.timezone,
-                                  "EEE, dd MMM yyyy, hh:mm aa"
+                                  "EEE, dd MMM yyyy, hh:mm aa",
                                 )}
                                 {formatInTimeZone(
                                   occurence.end,
                                   eventInfo.schedule.timezone,
-                                  " - hh:mm aa"
+                                  " - hh:mm aa",
                                 )}
                                 &nbsp;(
                                 {getTzAbbreviation(eventInfo.schedule.timezone)}
@@ -252,7 +252,7 @@ export function EventDetailView() {
                                 {formatInTimeZone(
                                   occurence.entry,
                                   eventInfo.schedule.timezone,
-                                  "hh:mm aa"
+                                  "hh:mm aa",
                                 )}
                               </p>
                             </div>
@@ -399,22 +399,28 @@ export function EventDetailView() {
               </div>
 
               <div className="space-y-4">
-                <h4 className="text-lg font-bold">Guests</h4>
+                <h4 className="text-lg font-bold">
+                  Our Partners and Communities
+                </h4>
 
-                {eventInfo.guests.length === 0 ? (
+                {eventInfo.partnersAndCommunities.length === 0 ? (
                   <p className="text-sm text-muted-foreground">
-                    This event does not have any guests listed at the moment.
+                    This event does not have any partners or communities listed
+                    at the moment.
                   </p>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {eventInfo.guests.map((guest, idx) => {
+                    {eventInfo.partnersAndCommunities.map((guest, idx) => {
                       return (
                         <div
                           key={idx}
                           className="flex items-center gap-3 rounded-xl border bg-card p-3 sm:p-4 hover:shadow-sm transition-shadow"
                         >
                           <Avatar className="size-10 sm:size-12 border shadow-xs shrink-0">
-                            <AvatarImage src={guest.avatar || ""} alt={guest.name} />
+                            <AvatarImage
+                              src={guest.avatar || ""}
+                              alt={guest.name}
+                            />
                             <AvatarFallback className="text-sm font-bold">
                               {getInitials(guest.name)}
                             </AvatarFallback>
@@ -424,7 +430,10 @@ export function EventDetailView() {
                             <p className="text-sm sm:text-base font-semibold truncate">
                               {guest.name}
                             </p>
-                            <Badge variant="secondary" className="text-[11px] px-2 py-0 h-5 font-normal mt-0.5">
+                            <Badge
+                              variant="secondary"
+                              className="text-[11px] px-2 py-0 h-5 font-normal mt-0.5"
+                            >
                               {guest.role}
                             </Badge>
                           </div>
@@ -440,7 +449,10 @@ export function EventDetailView() {
 
                 <div className="flex items-center gap-4 rounded-xl border bg-card p-4 sm:p-5">
                   <Avatar className="size-14 sm:size-16 border-2 border-primary/20 shadow-sm">
-                    <AvatarImage src={eventInfo.organizer.avatar || ""} alt={eventInfo.organizer.name} />
+                    <AvatarImage
+                      src={eventInfo.organizer.avatar || ""}
+                      alt={eventInfo.organizer.name}
+                    />
                     <AvatarFallback className="text-base sm:text-lg font-bold">
                       {getInitials(eventInfo.organizer.name)}
                     </AvatarFallback>
@@ -454,8 +466,8 @@ export function EventDetailView() {
                       {eventInfo.organizer.email}
                     </p>
                   </div>
-                  </div>
                 </div>
+              </div>
             </div>
           </div>
 

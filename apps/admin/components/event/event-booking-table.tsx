@@ -81,13 +81,24 @@ export function EventBookingTable({ eventId }: EventBookingTableProps) {
       filterParams ? `${filterParams}` : "",
       sortingParams ? `sortBy=${sortingParams}` : "",
       globalFilter.length ? `keywords=${globalFilter}` : "",
-      fiscalYearFilter.length > 0 ? fiscalYearFilter.map(fy => `fiscalYear=${encodeURIComponent(fy)}`).join("&") : "",
+      fiscalYearFilter.length > 0
+        ? fiscalYearFilter
+            .map((fy) => `fiscalYear=${encodeURIComponent(fy)}`)
+            .join("&")
+        : "",
     ]
       .filter(Boolean)
       .join("&");
 
     return resolvedQueryString;
-  }, [columnFilters, sorting, pagination, globalFilter, fiscalYearFilter, eventId]);
+  }, [
+    columnFilters,
+    sorting,
+    pagination,
+    globalFilter,
+    fiscalYearFilter,
+    eventId,
+  ]);
 
   const handleChangeGlobalFilter = React.useCallback((value: string) => {
     setGlobalFilter(value);
@@ -130,7 +141,9 @@ export function EventBookingTable({ eventId }: EventBookingTableProps) {
           });
 
         if (scopedEventId) {
-          filterParams.push(`eventId=${encodeURIComponent(String(scopedEventId))}`);
+          filterParams.push(
+            `eventId=${encodeURIComponent(String(scopedEventId))}`,
+          );
         }
 
         if (filterParams.length > 0) {
@@ -142,7 +155,9 @@ export function EventBookingTable({ eventId }: EventBookingTableProps) {
         }
 
         if (fiscalYearFilter.length > 0) {
-          fiscalYearFilter.forEach(fy => exportQueryParts.push(`fiscalYear=${encodeURIComponent(fy)}`));
+          fiscalYearFilter.forEach((fy) =>
+            exportQueryParts.push(`fiscalYear=${encodeURIComponent(fy)}`),
+          );
         }
 
         const exportQueryString = exportQueryParts.join("&");
@@ -165,7 +180,7 @@ export function EventBookingTable({ eventId }: EventBookingTableProps) {
         let eventTitle = undefined;
         if (scopedEventId) {
           const selectedEvent = allEvents?.results.find(
-            (e: any) => e.id === scopedEventId
+            (e: any) => e.id === scopedEventId,
           );
           eventTitle = selectedEvent?.title;
         }
@@ -181,7 +196,14 @@ export function EventBookingTable({ eventId }: EventBookingTableProps) {
         toast.error("Failed to export bookings. Please try again.");
       }
     },
-    [columnFilters, globalFilter, fiscalYearFilter, allEvents, fetchBookingsForExport, eventId]
+    [
+      columnFilters,
+      globalFilter,
+      fiscalYearFilter,
+      allEvents,
+      fetchBookingsForExport,
+      eventId,
+    ],
   );
 
   const table = useReactTable({
@@ -213,6 +235,22 @@ export function EventBookingTable({ eventId }: EventBookingTableProps) {
     globalFilter.length > 0 ||
     columnFilters.length > 0 ||
     fiscalYearFilter.length > 0;
+
+  const ticketStatusCounts = React.useMemo(() => {
+    if (eventBookings?.ticketStatusCounts) {
+      return new Map(Object.entries(eventBookings.ticketStatusCounts));
+    }
+
+    const counts = new Map<string, number>();
+
+    for (const booking of eventBookings?.results ?? []) {
+      for (const ticket of booking.tickets) {
+        counts.set(ticket.status, (counts.get(ticket.status) ?? 0) + 1);
+      }
+    }
+
+    return counts;
+  }, [eventBookings?.results]);
 
   const showEmptyState =
     !!eventId &&
@@ -253,10 +291,13 @@ export function EventBookingTable({ eventId }: EventBookingTableProps) {
           <span key={status.value} className="flex items-center gap-1.5">
             <span
               className={cn(
-                "size-2.5 rounded-full shrink-0",
-                status.className
+                "inline-flex min-w-5 h-5 items-center justify-center rounded-full px-1 text-[11px] font-bold leading-none",
+                status.className,
               )}
-            />
+              aria-label={`${status.label}: ${ticketStatusCounts.get(status.value) ?? 0}`}
+            >
+              {ticketStatusCounts.get(status.value) ?? 0}
+            </span>
             <span>{status.label}</span>
           </span>
         ))}

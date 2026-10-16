@@ -91,7 +91,11 @@ import { cn } from "@workspace/ui/lib/utils";
 import { timezones } from "@/constants/shared/timezones";
 import { currencies } from "@/constants/shared/currencies";
 import { EventCreatePayload } from "@workspace/types/event";
-import { useUploadAssetMutation, useUploadMultipleAssetsMutation, useDeleteAssetMutation } from "@/store/api/asset-api";
+import {
+  useUploadAssetMutation,
+  useUploadMultipleAssetsMutation,
+  useDeleteAssetMutation,
+} from "@/store/api/asset-api";
 import { getIsoStringByTz } from "@/helpers/get-iso-string-by-tz";
 import { eventFormSchema, EventFormValues } from "@/schemas/event";
 import { eventCategories } from "@/constants/event/event-categories";
@@ -149,7 +153,7 @@ export function EventEditForm() {
       isFree: "",
       currency: "",
       tickets: [],
-      guests: [],
+      partnersAndCommunities: [],
       organizer: {
         name: "",
         email: "",
@@ -184,7 +188,10 @@ export function EventEditForm() {
         isExternalEvent,
         redirectLink,
         allowCustomPrice,
-        customPriceAmount1, customPriceAmount2, customPriceAmount3, customPriceNote,
+        customPriceAmount1,
+        customPriceAmount2,
+        customPriceAmount3,
+        customPriceNote,
         ...others
       } = formValues;
 
@@ -198,11 +205,11 @@ export function EventEditForm() {
           ...venue,
           coordinates:
             isValidCoordinate(venue?.coordinates?.lat) &&
-              isValidCoordinate(venue?.coordinates?.lng)
+            isValidCoordinate(venue?.coordinates?.lng)
               ? {
-                lat: parseFloat(venue!.coordinates!.lat!),
-                lng: parseFloat(venue!.coordinates!.lng!),
-              }
+                  lat: parseFloat(venue!.coordinates!.lat!),
+                  lng: parseFloat(venue!.coordinates!.lng!),
+                }
               : null,
         },
         schedule: {
@@ -211,17 +218,17 @@ export function EventEditForm() {
             start: getIsoStringByTz(
               occurence.date!,
               occurence.startTime,
-              schedule.timezone
+              schedule.timezone,
             ),
             end: getIsoStringByTz(
               occurence.date!,
               occurence.endTime,
-              schedule.timezone
+              schedule.timezone,
             ),
             entry: getIsoStringByTz(
               occurence.date!,
               occurence.entryTime,
-              schedule.timezone
+              schedule.timezone,
             ),
           })),
         },
@@ -251,7 +258,11 @@ export function EventEditForm() {
         isExternalEvent: isExternalEvent === "yes",
         redirectLink: isExternalEvent === "yes" ? redirectLink : null,
         allowCustomPrice: allowCustomPrice === "yes",
-        customPriceAmounts: [customPriceAmount1, customPriceAmount2, customPriceAmount3]
+        customPriceAmounts: [
+          customPriceAmount1,
+          customPriceAmount2,
+          customPriceAmount3,
+        ]
           .map((s) => (s ? Number(s.trim()) : NaN))
           .filter((n) => !isNaN(n)),
         customPriceNote: customPriceNote || "",
@@ -289,13 +300,13 @@ export function EventEditForm() {
           ...eventInfo.venue,
           coordinates: eventInfo.venue.coordinates
             ? {
-              lat: eventInfo.venue.coordinates.lat.toString(),
-              lng: eventInfo.venue.coordinates.lng.toString(),
-            }
+                lat: eventInfo.venue.coordinates.lat.toString(),
+                lng: eventInfo.venue.coordinates.lng.toString(),
+              }
             : {
-              lat: "",
-              lng: "",
-            },
+                lat: "",
+                lng: "",
+              },
         },
         schedule: {
           timezone: eventInfo.schedule.timezone,
@@ -304,23 +315,23 @@ export function EventEditForm() {
               formatInTimeZone(
                 occurence.start,
                 eventInfo.schedule.timezone,
-                "yyyy-MM-dd"
-              )
+                "yyyy-MM-dd",
+              ),
             ),
             startTime: formatInTimeZone(
               occurence.start,
               eventInfo.schedule.timezone,
-              "kk:mm"
+              "kk:mm",
             ),
             endTime: formatInTimeZone(
               occurence.end,
               eventInfo.schedule.timezone,
-              "kk:mm"
+              "kk:mm",
             ),
             entryTime: formatInTimeZone(
               occurence.entry,
               eventInfo.schedule.timezone,
-              "kk:mm"
+              "kk:mm",
             ),
           })),
         },
@@ -334,7 +345,7 @@ export function EventEditForm() {
           total: ticket.total.toString(),
           sold: ticket.sold.toString(),
         })),
-        guests: eventInfo.guests,
+        partnersAndCommunities: eventInfo.partnersAndCommunities ?? [],
         organizer: eventInfo.organizer,
         policy: eventInfo.policy ?? "",
         tags: eventInfo.tags,
@@ -391,7 +402,7 @@ export function EventEditForm() {
         <EventVenueFormCard />
         <EventScheduleFormCard />
         <EventTicketsFormCard />
-        <EventGuestsFormCard />
+        <EventPartnersAndCommunitiesFormCard />
         <EventOrganizerFormCard />
         <EventCustomPriceSettingsFormCard />
         <EventAdditionalInfoFormCard />
@@ -422,14 +433,14 @@ function EventBasicInfoFormCard() {
     (_file: File, message: string) => {
       form.setError("cover.files", { type: "validate", message });
     },
-    [form]
+    [form],
   );
 
   const onGalleryReject = React.useCallback(
     (_file: File, message: string) => {
       form.setError("images.files", { type: "validate", message });
     },
-    [form]
+    [form],
   );
 
   async function handleUploadCover(files: File[]) {
@@ -493,7 +504,7 @@ function EventBasicInfoFormCard() {
                     className={cn(
                       "w-full justify-between hover:bg-transparent hover:text-foreground",
                       !field.value.length &&
-                      "text-muted-foreground hover:text-muted-foreground"
+                        "text-muted-foreground hover:text-muted-foreground",
                     )}
                   >
                     {field.value.length > 0 ? (
@@ -523,7 +534,7 @@ function EventBasicInfoFormCard() {
                             onSelect={() => {
                               if (isSelected) {
                                 field.onChange(
-                                  field.value.filter((c) => c !== option.value)
+                                  field.value.filter((c) => c !== option.value),
                                 );
                               } else {
                                 field.onChange([...field.value, option.value]);
@@ -536,7 +547,7 @@ function EventBasicInfoFormCard() {
                                 "ml-auto",
                                 field.value.includes(option.value)
                                   ? "opacity-100"
-                                  : "opacity-0"
+                                  : "opacity-0",
                               )}
                             />
                           </CommandItem>
@@ -620,7 +631,7 @@ function EventBasicInfoFormCard() {
                       className={cn(
                         "w-full justify-between hover:bg-transparent hover:text-foreground",
                         !field.value &&
-                        "text-muted-foreground hover:text-muted-foreground"
+                          "text-muted-foreground hover:text-muted-foreground",
                       )}
                     >
                       {field.value ? (
@@ -658,7 +669,7 @@ function EventBasicInfoFormCard() {
                               <CheckIcon
                                 className={cn(
                                   "ml-auto",
-                                  isSelected ? "opacity-100" : "opacity-0"
+                                  isSelected ? "opacity-100" : "opacity-0",
                                 )}
                               />
                             </CommandItem>
@@ -723,7 +734,12 @@ function EventBasicInfoFormCard() {
         name="cover.files"
         render={({ field }) => (
           <FormItem className="col-span-1 sm:col-span-2">
-            <FormLabel>Cover Image <span className="text-muted-foreground font-normal">(thumbnail — 1 image)</span></FormLabel>
+            <FormLabel>
+              Cover Image{" "}
+              <span className="text-muted-foreground font-normal">
+                (thumbnail — 1 image)
+              </span>
+            </FormLabel>
             <FormControl>
               <FileUpload
                 maxFiles={1}
@@ -742,11 +758,17 @@ function EventBasicInfoFormCard() {
                     <div className="flex items-center justify-center rounded-full border p-2.5">
                       <UploadIcon className="size-6 text-muted-foreground" />
                     </div>
-                    <p className="font-medium text-sm">Drag & drop cover image here</p>
-                    <p className="text-muted-foreground text-xs">Or click to browse (1 image, up to 2MB)</p>
+                    <p className="font-medium text-sm">
+                      Drag & drop cover image here
+                    </p>
+                    <p className="text-muted-foreground text-xs">
+                      Or click to browse (1 image, up to 2MB)
+                    </p>
                   </div>
                   <FileUploadTrigger asChild>
-                    <Button variant="outline" size="sm" className="mt-2 w-fit">Browse file</Button>
+                    <Button variant="outline" size="sm" className="mt-2 w-fit">
+                      Browse file
+                    </Button>
                   </FileUploadTrigger>
                 </FileUploadDropzone>
                 <FileUploadList>
@@ -760,7 +782,11 @@ function EventBasicInfoFormCard() {
                           variant="ghost"
                           size="icon"
                           className="size-7"
-                          onClick={() => field.onChange(field.value.filter((_item, i) => i !== index))}
+                          onClick={() =>
+                            field.onChange(
+                              field.value.filter((_item, i) => i !== index),
+                            )
+                          }
                           disabled={isCoverUploading}
                         >
                           {isCoverUploading ? <Spinner /> : <XIcon />}
@@ -812,7 +838,12 @@ function EventBasicInfoFormCard() {
           const remaining = 3 - galleryAssets.length;
           return (
             <FormItem className="col-span-1 sm:col-span-2">
-              <FormLabel>Gallery Images <span className="text-muted-foreground font-normal">(optional — up to 3)</span></FormLabel>
+              <FormLabel>
+                Gallery Images{" "}
+                <span className="text-muted-foreground font-normal">
+                  (optional — up to 3)
+                </span>
+              </FormLabel>
               <FormControl>
                 <FileUpload
                   maxFiles={remaining > 0 ? remaining : 1}
@@ -831,11 +862,21 @@ function EventBasicInfoFormCard() {
                       <div className="flex items-center justify-center rounded-full border p-2.5">
                         <UploadIcon className="size-6 text-muted-foreground" />
                       </div>
-                      <p className="font-medium text-sm">Drag & drop gallery images here</p>
-                      <p className="text-muted-foreground text-xs">Or click to browse (up to 3 images, 2MB each)</p>
+                      <p className="font-medium text-sm">
+                        Drag & drop gallery images here
+                      </p>
+                      <p className="text-muted-foreground text-xs">
+                        Or click to browse (up to 3 images, 2MB each)
+                      </p>
                     </div>
                     <FileUploadTrigger asChild>
-                      <Button variant="outline" size="sm" className="mt-2 w-fit">Browse files</Button>
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="mt-2 w-fit"
+                      >
+                        Browse files
+                      </Button>
                     </FileUploadTrigger>
                   </FileUploadDropzone>
                   <FileUploadList>
@@ -849,7 +890,11 @@ function EventBasicInfoFormCard() {
                             variant="ghost"
                             size="icon"
                             className="size-7"
-                            onClick={() => field.onChange(field.value.filter((_item, i) => i !== index))}
+                            onClick={() =>
+                              field.onChange(
+                                field.value.filter((_item, i) => i !== index),
+                              )
+                            }
                             disabled={isGalleryUploading}
                           >
                             {isGalleryUploading ? <Spinner /> : <XIcon />}
@@ -1088,7 +1133,7 @@ function EventScheduleFormCard() {
                       className={cn(
                         "w-full justify-between hover:bg-transparent hover:text-foreground",
                         !field.value &&
-                        "text-muted-foreground hover:text-muted-foreground"
+                          "text-muted-foreground hover:text-muted-foreground",
                       )}
                     >
                       {field.value ? (
@@ -1123,7 +1168,7 @@ function EventScheduleFormCard() {
                               <CheckIcon
                                 className={cn(
                                   "ml-auto",
-                                  isSelected ? "opacity-100" : "opacity-0"
+                                  isSelected ? "opacity-100" : "opacity-0",
                                 )}
                               />
                             </CommandItem>
@@ -1190,7 +1235,7 @@ function EventScheduleFormCard() {
                                   className={cn(
                                     "w-full pl-3 text-left font-normal hover:bg-background text-foreground hover:text-foreground",
                                     !field.value &&
-                                    "text-muted-foreground hover:text-muted-foreground"
+                                      "text-muted-foreground hover:text-muted-foreground",
                                   )}
                                 >
                                   {field.value ? (
@@ -1318,7 +1363,7 @@ function EventTicketsFormCard() {
       <Card
         className={cn(
           "py-4 gap-2 shadow-xs",
-          !!form.formState.errors.tickets && "border-destructive"
+          !!form.formState.errors.tickets && "border-destructive",
         )}
       >
         <CardHeader className="px-4">
@@ -1467,11 +1512,7 @@ function EventTicketsFormCard() {
                               <FormItem>
                                 <FormLabel>Sold tickets</FormLabel>
                                 <FormControl>
-                                  <Input
-                                    type="number"
-                                    disabled
-                                    {...field}
-                                  />
+                                  <Input type="number" disabled {...field} />
                                 </FormControl>
                                 <FormMessage />
                               </FormItem>
@@ -1514,14 +1555,14 @@ function EventTicketsFormCard() {
   );
 }
 
-function GuestAvatarField({ index }: { index: number }) {
+function PartnerCommunityAvatarField({ index }: { index: number }) {
   const form = useFormContext<EventFormValues>();
   const [uploadAsset] = useUploadAssetMutation();
   const [deleteAsset] = useDeleteAssetMutation();
   const [files, setFiles] = React.useState<File[]>([]);
   const [isUploading, setIsUploading] = React.useState(false);
   const [isDeleting, setIsDeleting] = React.useState(false);
-  const existingAvatar = form.watch(`guests.${index}.avatar`);
+  const existingAvatar = form.watch(`partnersAndCommunities.${index}.avatar`);
 
   async function handleUpload(avatarFiles: File[]) {
     try {
@@ -1530,7 +1571,7 @@ function GuestAvatarField({ index }: { index: number }) {
         const formData = new FormData();
         formData.append("file", avatarFiles[0]);
         const asset = await uploadAsset(formData).unwrap();
-        form.setValue(`guests.${index}.avatar`, asset.url);
+        form.setValue(`partnersAndCommunities.${index}.avatar`, asset.url);
         setFiles([]);
       }
     } catch {
@@ -1545,7 +1586,7 @@ function GuestAvatarField({ index }: { index: number }) {
     setIsDeleting(true);
     try {
       await deleteAsset({ url: existingAvatar! }).unwrap();
-      form.setValue(`guests.${index}.avatar`, "");
+      form.setValue(`partnersAndCommunities.${index}.avatar`, "");
     } catch {
       toast.error("Failed to delete avatar.");
     } finally {
@@ -1564,8 +1605,18 @@ function GuestAvatarField({ index }: { index: number }) {
           unoptimized
           className="size-10 rounded-full border object-cover shrink-0"
         />
-        <Button type="button" variant="ghost" size="icon" onClick={handleDelete} disabled={isDeleting}>
-          {isDeleting ? <Loader2Icon className="size-4 animate-spin" /> : <TrashIcon className="size-4" />}
+        <Button
+          type="button"
+          variant="ghost"
+          size="icon"
+          onClick={handleDelete}
+          disabled={isDeleting}
+        >
+          {isDeleting ? (
+            <Loader2Icon className="size-4 animate-spin" />
+          ) : (
+            <TrashIcon className="size-4" />
+          )}
         </Button>
       </div>
     );
@@ -1583,7 +1634,9 @@ function GuestAvatarField({ index }: { index: number }) {
       disabled={isUploading}
       className="min-w-0"
     >
-      <FileUploadDropzone className={cn(isUploading && "opacity-50 pointer-events-none")}>
+      <FileUploadDropzone
+        className={cn(isUploading && "opacity-50 pointer-events-none")}
+      >
         <div className="flex flex-col items-center gap-1 text-center">
           {isUploading ? (
             <Loader2Icon className="size-5 animate-spin text-muted-foreground" />
@@ -1595,16 +1648,29 @@ function GuestAvatarField({ index }: { index: number }) {
           )}
         </div>
         <FileUploadTrigger asChild>
-          <Button variant="outline" size="sm" className="mt-1 w-fit">Browse</Button>
+          <Button variant="outline" size="sm" className="mt-1 w-fit">
+            Browse
+          </Button>
         </FileUploadTrigger>
       </FileUploadDropzone>
       <FileUploadList>
         {files.map((file, fi) => (
-          <FileUploadItem key={fi} value={file} className="min-w-0 overflow-hidden">
+          <FileUploadItem
+            key={fi}
+            value={file}
+            className="min-w-0 overflow-hidden"
+          >
             <FileUploadItemPreview />
             <FileUploadItemMetadata />
             <FileUploadItemDelete asChild>
-              <Button type="button" variant="ghost" size="icon" className="size-7 shrink-0" onClick={() => setFiles([])} disabled={isUploading}>
+              <Button
+                type="button"
+                variant="ghost"
+                size="icon"
+                className="size-7 shrink-0"
+                onClick={() => setFiles([])}
+                disabled={isUploading}
+              >
                 <XIcon />
               </Button>
             </FileUploadItemDelete>
@@ -1615,15 +1681,15 @@ function GuestAvatarField({ index }: { index: number }) {
   );
 }
 
-function EventGuestsFormCard() {
+function EventPartnersAndCommunitiesFormCard() {
   const form = useFormContext<EventFormValues>();
 
   const {
-    fields: guestFields,
-    append: appendGuest,
-    remove: removeGuest,
+    fields: partnerCommunityFields,
+    append: appendPartnerCommunity,
+    remove: removePartnerCommunity,
   } = useFieldArray({
-    name: "guests",
+    name: "partnersAndCommunities",
     control: form.control,
   });
 
@@ -1632,18 +1698,19 @@ function EventGuestsFormCard() {
       <Card
         className={cn(
           "py-4 gap-2 shadow-xs",
-          !!form.formState.errors.guests && "border-destructive"
+          !!form.formState.errors.partnersAndCommunities &&
+            "border-destructive",
         )}
       >
         <CardHeader className="px-4">
-          <CardTitle>Guests</CardTitle>
+          <CardTitle>Partners and Communities</CardTitle>
           <CardAction>
             <Button
               type="button"
               size="sm"
               variant="outline"
               onClick={() =>
-                appendGuest({
+                appendPartnerCommunity({
                   name: "",
                   role: "",
                   phone: "",
@@ -1652,55 +1719,55 @@ function EventGuestsFormCard() {
               }
             >
               <PlusIcon />
-              Add Guest
+              Add Partner or Community
             </Button>
           </CardAction>
         </CardHeader>
         <CardContent className="px-4">
-          {guestFields.length === 0 ? (
+          {partnerCommunityFields.length === 0 ? (
             <div className="flex flex-col gap-2 items-center justify-center py-12">
               <UserX2Icon className="size-9" />
 
               <div className="text-center">
-                <h3 className="font-bold text-lg">No Guests Added Yet</h3>
+                <h3 className="font-bold text-lg">
+                  No Partners and Communities Added Yet
+                </h3>
                 <p className="text-sm text-muted-foreground max-w-md">
-                  Click &quot;Add Guest&quot; to include a new participant in
-                  the event.
+                  Click &quot;Add Partner or Community&quot; to add a public
+                  partner or community to the event.
                 </p>
               </div>
             </div>
           ) : (
             <div className="flex flex-col gap-4">
-              {guestFields.map((field, index) => {
+              {partnerCommunityFields.map((field, index) => {
                 return (
                   <div
                     key={field.id}
                     className="border rounded-lg p-4 space-y-2"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <p className="text-sm font-medium">Guest {index + 1}</p>
+                      <p className="text-sm font-medium">
+                        Partner or Community {index + 1}
+                      </p>
                       <Button
                         type="button"
                         size="icon"
                         variant="outline"
-                        onClick={() => removeGuest(index)}
+                        onClick={() => removePartnerCommunity(index)}
                       >
                         <TrashIcon />
                       </Button>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
-
                       <FormField
                         control={form.control}
-                        name={`guests.${index}.name`}
+                        name={`partnersAndCommunities.${index}.name`}
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel>Name</FormLabel>
                             <FormControl>
-                              <Input
-                                placeholder="Enter name"
-                                {...field}
-                              />
+                              <Input placeholder="Enter name" {...field} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -1709,7 +1776,7 @@ function EventGuestsFormCard() {
 
                       <FormField
                         control={form.control}
-                        name={`guests.${index}.role`}
+                        name={`partnersAndCommunities.${index}.role`}
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel>Role/Category</FormLabel>
@@ -1726,7 +1793,7 @@ function EventGuestsFormCard() {
 
                       <FormField
                         control={form.control}
-                        name={`guests.${index}.phone`}
+                        name={`partnersAndCommunities.${index}.phone`}
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel>Phone</FormLabel>
@@ -1746,12 +1813,12 @@ function EventGuestsFormCard() {
 
                       <FormField
                         control={form.control}
-                        name={`guests.${index}.avatar`}
+                        name={`partnersAndCommunities.${index}.avatar`}
                         render={() => (
                           <FormItem>
                             <FormLabel>Avatar</FormLabel>
                             <FormControl>
-                              <GuestAvatarField index={index} />
+                              <PartnerCommunityAvatarField index={index} />
                             </FormControl>
                             <FormMessage />
                           </FormItem>
@@ -1766,9 +1833,9 @@ function EventGuestsFormCard() {
         </CardContent>
       </Card>
 
-      {!!form.formState.errors.guests && (
+      {!!form.formState.errors.partnersAndCommunities && (
         <p className="text-destructive text-sm">
-          {form.formState.errors.guests.message}
+          {form.formState.errors.partnersAndCommunities.message}
         </p>
       )}
     </div>
@@ -1870,7 +1937,11 @@ function EventOrganizerFormCard() {
                         }
                       }}
                     >
-                      {isOrgAvatarDeleting ? <Loader2Icon className="size-4 animate-spin" /> : <TrashIcon className="size-4" />}
+                      {isOrgAvatarDeleting ? (
+                        <Loader2Icon className="size-4 animate-spin" />
+                      ) : (
+                        <TrashIcon className="size-4" />
+                      )}
                     </Button>
                   </div>
                 ) : (
@@ -1885,24 +1956,41 @@ function EventOrganizerFormCard() {
                     disabled={isOrgAvatarUploading}
                     className="min-w-0"
                   >
-                    <FileUploadDropzone className={cn(isOrgAvatarUploading && "opacity-50 pointer-events-none")}>
+                    <FileUploadDropzone
+                      className={cn(
+                        isOrgAvatarUploading &&
+                          "opacity-50 pointer-events-none",
+                      )}
+                    >
                       <div className="flex flex-col items-center gap-1 text-center">
                         {isOrgAvatarUploading ? (
                           <Loader2Icon className="size-5 animate-spin text-muted-foreground" />
                         ) : (
                           <>
                             <UploadIcon className="size-5 text-muted-foreground" />
-                            <p className="text-xs text-muted-foreground">Upload avatar</p>
+                            <p className="text-xs text-muted-foreground">
+                              Upload avatar
+                            </p>
                           </>
                         )}
                       </div>
                       <FileUploadTrigger asChild>
-                        <Button variant="outline" size="sm" className="mt-1 w-fit">Browse</Button>
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          className="mt-1 w-fit"
+                        >
+                          Browse
+                        </Button>
                       </FileUploadTrigger>
                     </FileUploadDropzone>
                     <FileUploadList>
                       {orgAvatarFiles.map((file, fi) => (
-                        <FileUploadItem key={fi} value={file} className="min-w-0 overflow-hidden">
+                        <FileUploadItem
+                          key={fi}
+                          value={file}
+                          className="min-w-0 overflow-hidden"
+                        >
                           <FileUploadItemPreview />
                           <FileUploadItemMetadata />
                           <FileUploadItemDelete asChild>
@@ -1969,64 +2057,82 @@ function EventCustomPriceSettingsFormCard() {
         />
 
         {watchAllowCustomPrice === "yes" && (
-        <>
-        <div className="col-span-1 sm:col-span-2 flex gap-3">
-          <FormField
-            control={form.control}
-            name="customPriceAmount1"
-            render={({ field }) => (
-              <FormItem className="w-28">
-                <FormLabel>Amount 1</FormLabel>
-                <FormControl>
-                  <Input type="number" min={0} placeholder="15" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="customPriceAmount2"
-            render={({ field }) => (
-              <FormItem className="w-28">
-                <FormLabel>Amount 2</FormLabel>
-                <FormControl>
-                  <Input type="number" min={0} placeholder="20" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-          <FormField
-            control={form.control}
-            name="customPriceAmount3"
-            render={({ field }) => (
-              <FormItem className="w-28">
-                <FormLabel>Amount 3</FormLabel>
-                <FormControl>
-                  <Input type="number" min={0} placeholder="25" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        </div>
-        <div className="col-span-1 sm:col-span-2">
-          <FormField
-            control={form.control}
-            name="customPriceNote"
-            render={({ field }) => (
-              <FormItem>
-                <FormLabel>Note (displays below reserve button)</FormLabel>
-                <FormControl>
-                  <Input placeholder="Thank you for your support!" {...field} />
-                </FormControl>
-                <FormMessage />
-              </FormItem>
-            )}
-          />
-        </div>
-        </>
+          <>
+            <div className="col-span-1 sm:col-span-2 flex gap-3">
+              <FormField
+                control={form.control}
+                name="customPriceAmount1"
+                render={({ field }) => (
+                  <FormItem className="w-28">
+                    <FormLabel>Amount 1</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="number"
+                        min={0}
+                        placeholder="15"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="customPriceAmount2"
+                render={({ field }) => (
+                  <FormItem className="w-28">
+                    <FormLabel>Amount 2</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="number"
+                        min={0}
+                        placeholder="20"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+              <FormField
+                control={form.control}
+                name="customPriceAmount3"
+                render={({ field }) => (
+                  <FormItem className="w-28">
+                    <FormLabel>Amount 3</FormLabel>
+                    <FormControl>
+                      <Input
+                        type="number"
+                        min={0}
+                        placeholder="25"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+            <div className="col-span-1 sm:col-span-2">
+              <FormField
+                control={form.control}
+                name="customPriceNote"
+                render={({ field }) => (
+                  <FormItem>
+                    <FormLabel>Note (displays below reserve button)</FormLabel>
+                    <FormControl>
+                      <Input
+                        placeholder="Thank you for your support!"
+                        {...field}
+                      />
+                    </FormControl>
+                    <FormMessage />
+                  </FormItem>
+                )}
+              />
+            </div>
+          </>
         )}
       </CardContent>
     </Card>

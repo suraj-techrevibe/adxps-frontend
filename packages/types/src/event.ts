@@ -52,6 +52,8 @@ export type EventGuest = {
   avatar?: string;
 };
 
+export type EventPartnerCommunity = EventGuest;
+
 export type EventOrganizer = {
   name: string;
   email: string;
@@ -85,6 +87,7 @@ export type EventInfo = {
   currency: string | null;
   tickets: EventTicket[];
   guests: EventGuest[];
+  partnersAndCommunities: EventPartnerCommunity[];
   organizer: EventOrganizer;
   policy: string | null;
   minimumAge: number | null;
@@ -116,7 +119,7 @@ export type EventCreatePayload = {
   isFree: boolean;
   currency?: string | null;
   tickets?: Omit<EventTicket, "sold">[];
-  guests: EventGuest[];
+  partnersAndCommunities: EventPartnerCommunity[];
   organizer: EventOrganizer;
   policy: string | null;
   minimumAge?: number | null;
@@ -235,7 +238,13 @@ export type PublicTicketResponse = {
     customerName: string;
     currency: string | null;
     totalAmount: number;
-    tickets: Array<{ id: string; variant: string; price: number; status: EventBookingTicketStatusEnum; qrUrl: string }>;
+    tickets: Array<{
+      id: string;
+      variant: string;
+      price: number;
+      status: EventBookingTicketStatusEnum;
+      qrUrl: string;
+    }>;
   };
   event: {
     title: string;

@@ -115,11 +115,11 @@ const eventFormSchema = z
               .refine(
                 (value) =>
                   value.match(
-                    /^(?:([01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?|(?:0?[1-9]|1[0-2]):[0-5]\d(?::[0-5]\d)?\s?[APap][Mm])$/
+                    /^(?:([01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?|(?:0?[1-9]|1[0-2]):[0-5]\d(?::[0-5]\d)?\s?[APap][Mm])$/,
                   ),
                 {
                   error: "Please enter a valid entry time.",
-                }
+                },
               ),
             startTime: z
               .string()
@@ -130,11 +130,11 @@ const eventFormSchema = z
               .refine(
                 (value) =>
                   value.match(
-                    /^(?:([01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?|(?:0?[1-9]|1[0-2]):[0-5]\d(?::[0-5]\d)?\s?[APap][Mm])$/
+                    /^(?:([01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?|(?:0?[1-9]|1[0-2]):[0-5]\d(?::[0-5]\d)?\s?[APap][Mm])$/,
                   ),
                 {
                   error: "Please enter a valid start time.",
-                }
+                },
               ),
             endTime: z
               .string()
@@ -145,11 +145,11 @@ const eventFormSchema = z
               .refine(
                 (value) =>
                   value.match(
-                    /^(?:([01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?|(?:0?[1-9]|1[0-2]):[0-5]\d(?::[0-5]\d)?\s?[APap][Mm])$/
+                    /^(?:([01]\d|2[0-3]):[0-5]\d(?::[0-5]\d)?|(?:0?[1-9]|1[0-2]):[0-5]\d(?::[0-5]\d)?\s?[APap][Mm])$/,
                   ),
                 {
                   error: "Please enter a valid end time.",
-                }
+                },
               ),
           })
           .superRefine((values, ctx) => {
@@ -201,7 +201,7 @@ const eventFormSchema = z
                 path: ["entryTime"],
               });
             }
-          })
+          }),
       ),
       timezone: z.string().trim().nonempty({
         error: "Please enter timezone.",
@@ -235,11 +235,11 @@ const eventFormSchema = z
             .refine(
               (value) =>
                 !["booking", "fee"].some((word) =>
-                  value.toLowerCase().includes(word)
+                  value.toLowerCase().includes(word),
                 ),
               {
                 error: "Please use another name for variant.",
-              }
+              },
             ),
           price: z.string().trim().optional(),
           bookingFee: z.string().trim().optional(),
@@ -247,35 +247,37 @@ const eventFormSchema = z
             error: "Please select an option.",
           }),
           total: z.string().trim().optional(),
-        })
+        }),
       )
       .min(1, {
         error: "Please add at least one ticket item.",
       }),
-    guests: z.array(
+    partnersAndCommunities: z.array(
       z.object({
         name: z
           .string()
           .trim()
           .nonempty({
-            error: "Please enter guest name.",
+            error: "Please enter partner or community name.",
           })
           .min(2, {
-            error: "Guest name must be at least 2 characters long",
+            error:
+              "Partner or community name must be at least 2 characters long",
           }),
         role: z
           .string()
           .trim()
           .nonempty({
-            error: "Please enter guest role.",
+            error: "Please enter partner or community role.",
           })
           .min(2, {
-            error: "Guest role must be at least 2 characters long",
+            error:
+              "Partner or community role must be at least 2 characters long",
           }),
-    phone: z.string().trim().optional(),
-    avatar: z.string().trim().optional(),
-  })
-),
+        phone: z.string().trim().optional(),
+        avatar: z.string().trim().optional(),
+      }),
+    ),
     organizer: z.object({
       name: z
         .string()
@@ -295,14 +297,14 @@ const eventFormSchema = z
         .refine(
           (value) =>
             value.match(
-              /^(?!\.)(?!.*\.\.)([a-z0-9_'+\-\.]*)[a-z0-9_+-]@([a-z0-9][a-z0-9\-]*\.)+[a-z]{2,}$/i
+              /^(?!\.)(?!.*\.\.)([a-z0-9_'+\-\.]*)[a-z0-9_+-]@([a-z0-9][a-z0-9\-]*\.)+[a-z]{2,}$/i,
             ),
           {
-          error: "Please enter a valid email.",
-        }
-      ),
-    avatar: z.string().trim().optional(),
-  }),
+            error: "Please enter a valid email.",
+          },
+        ),
+      avatar: z.string().trim().optional(),
+    }),
     policy: z.string().trim().optional(),
     minimumAge: z
       .string()
@@ -321,7 +323,7 @@ const eventFormSchema = z
         },
         {
           error: "Minimum age must be an whole number.",
-        }
+        },
       )
       .optional(),
     isTransferable: z.string().nonempty({
@@ -330,7 +332,7 @@ const eventFormSchema = z
     tags: z.array(
       z.string().trim().nonempty({
         error: "Please enter tag.",
-      })
+      }),
     ),
     isExternalEvent: z.string().nonempty({
       error: "Please select an option.",
@@ -482,7 +484,7 @@ const eventFormSchema = z
         });
       } else if (
         !/^(https?:\/\/)?([a-zA-Z0-9-]+\.)+[a-zA-Z]{2,}(\/[^\s]*)?$/.test(
-          values.redirectLink
+          values.redirectLink,
         )
       ) {
         ctx.addIssue({
@@ -504,7 +506,7 @@ const eventBookingFormSchema = z.object({
         Object.values(value).reduce((sum, quantity) => sum + quantity, 0) > 0,
       {
         error: "Please add at least one ticket to proceed.",
-      }
+      },
     ),
   customer: z.object({
     name: z.string().trim().nonempty({
@@ -519,11 +521,11 @@ const eventBookingFormSchema = z.object({
       .refine(
         (value) =>
           value.match(
-            /^(?!\.)(?!.*\.\.)([a-z0-9_'+\-\.]*)[a-z0-9_+-]@([a-z0-9][a-z0-9\-]*\.)+[a-z]{2,}$/i
+            /^(?!\.)(?!.*\.\.)([a-z0-9_'+\-\.]*)[a-z0-9_+-]@([a-z0-9][a-z0-9\-]*\.)+[a-z]{2,}$/i,
           ),
         {
           error: "Please enter a valid email address.",
-        }
+        },
       ),
     phone: z
       .string()

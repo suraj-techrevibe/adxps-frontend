@@ -8,11 +8,14 @@ import { EventInfo } from "@workspace/types/event";
 import { getInitials } from "@workspace/utils/get-initials";
 
 type Props = {
-  guests: EventInfo["guests"];
+  partnersAndCommunities: EventInfo["partnersAndCommunities"];
   organizer: EventInfo["organizer"];
 };
 
-export function EventDetailPeople({ guests, organizer }: Props) {
+export function EventDetailPeople({
+  partnersAndCommunities,
+  organizer,
+}: Props) {
   return (
     <div className="space-y-6">
       {/* Organizer */}
@@ -26,34 +29,44 @@ export function EventDetailPeople({ guests, organizer }: Props) {
             </AvatarFallback>
           </Avatar>
           <div className="space-y-0.5">
-            <p className="text-base sm:text-lg font-semibold">{organizer.name}</p>
+            <p className="text-base sm:text-lg font-semibold">
+              {organizer.name}
+            </p>
             <p className="text-sm text-muted-foreground">Organizer</p>
           </div>
         </div>
       </div>
 
-      {/* Guests */}
-      {guests.length > 0 && (
+      {/* Partners and communities */}
+      {partnersAndCommunities.length > 0 && (
         <div className="space-y-4">
           <h4 className="text-lg sm:text-xl font-bold">
             Our Community &amp; Partners
           </h4>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {guests.map((guest, idx) => (
+            {partnersAndCommunities.map((partnerCommunity, idx) => (
               <div
                 key={idx}
                 className="flex items-center gap-3 rounded-xl border bg-card p-3 sm:p-4 hover:shadow-sm transition-shadow"
               >
                 <Avatar className="size-10 sm:size-12 border shadow-xs shrink-0">
-                  <AvatarImage src={guest.avatar || ""} alt={guest.name} />
+                  <AvatarImage
+                    src={partnerCommunity.avatar || ""}
+                    alt={partnerCommunity.name}
+                  />
                   <AvatarFallback className="text-sm font-bold">
-                    {getInitials(guest.name)}
+                    {getInitials(partnerCommunity.name)}
                   </AvatarFallback>
                 </Avatar>
                 <div className="min-w-0">
-                  <p className="text-sm sm:text-base font-semibold truncate">{guest.name}</p>
-                  <Badge variant="secondary" className="text-[11px] px-2 py-0 h-5 font-normal mt-0.5">
-                    {guest.role}
+                  <p className="text-sm sm:text-base font-semibold truncate">
+                    {partnerCommunity.name}
+                  </p>
+                  <Badge
+                    variant="secondary"
+                    className="text-[11px] px-2 py-0 h-5 font-normal mt-0.5"
+                  >
+                    {partnerCommunity.role}
                   </Badge>
                 </div>
               </div>

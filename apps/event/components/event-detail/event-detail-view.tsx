@@ -37,9 +37,9 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
         ? (eventInfo.schedule.occurrences[
             eventInfo.schedule.occurrences.length - 1
           ]?.end ?? "")
-        : ""
+        : "",
     ),
-    new Date()
+    new Date(),
   );
 
   return (
@@ -93,7 +93,7 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
                 className={cn(
                   "flex flex-col gap-4",
                   eventInfo.schedule.occurrences.length > 1 &&
-                    "border p-4 rounded-xl"
+                    "border p-4 rounded-xl",
                 )}
               >
                 {eventInfo.schedule.occurrences.map((occurence, index) => {
@@ -116,12 +116,12 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
                               {formatInTimeZone(
                                 occurence.start,
                                 eventInfo.schedule.timezone,
-                                "EEE, dd MMM yyyy, hh:mm aa"
+                                "EEE, dd MMM yyyy, hh:mm aa",
                               )}
                               {formatInTimeZone(
                                 occurence.end,
                                 eventInfo.schedule.timezone,
-                                " - hh:mm aa"
+                                " - hh:mm aa",
                               )}
                               &nbsp;(
                               {getTzAbbreviation(eventInfo.schedule.timezone)})
@@ -139,7 +139,7 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
                               {formatInTimeZone(
                                 occurence.entry,
                                 eventInfo.schedule.timezone,
-                                "hh:mm aa"
+                                "hh:mm aa",
                               )}
                             </p>
                           </div>
@@ -249,24 +249,30 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
             </div>
 
             <div className="space-y-3">
-              <h4 className="text-lg font-bold">Guests</h4>
+              <h4 className="text-lg font-bold">
+                Our Partners and Communities
+              </h4>
 
-              {eventInfo.guests.length === 0 ? (
+              {eventInfo.partnersAndCommunities.length === 0 ? (
                 <div>
                   <p className="text-sm text-muted-foreground">
-                    This event does not have any guests listed at the moment.
+                    This event does not have any partners or communities listed
+                    at the moment.
                   </p>
                 </div>
               ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  {eventInfo.guests.map((guest, idx) => {
+                  {eventInfo.partnersAndCommunities.map((guest, idx) => {
                     return (
                       <div
                         key={idx}
                         className="flex gap-2.5 items-center border p-4 rounded-xl shadow-xs"
                       >
                         <Avatar className="border shadow-xs size-10">
-                          <AvatarImage src={guest.avatar || ""} alt={guest.name} />
+                          <AvatarImage
+                            src={guest.avatar || ""}
+                            alt={guest.name}
+                          />
                           <AvatarFallback className="text-sm font-bold">
                             {getInitials(guest.name)}
                           </AvatarFallback>
@@ -293,7 +299,10 @@ export function EventDetailView({ eventInfo }: EventDetailViewProps) {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                 <div className="flex gap-2.5 items-center border p-4 rounded-xl shadow-xs">
                   <Avatar className="border shadow-xs size-10">
-                    <AvatarImage src={eventInfo.organizer.avatar || ""} alt={eventInfo.organizer.name} />
+                    <AvatarImage
+                      src={eventInfo.organizer.avatar || ""}
+                      alt={eventInfo.organizer.name}
+                    />
                     <AvatarFallback className="text-sm font-bold">
                       {getInitials(eventInfo.organizer.name)}
                     </AvatarFallback>

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import React from "react";
-import { EllipsisIcon, Trash2Icon, UsersIcon, MailPlusIcon } from "lucide-react";
+import { EllipsisIcon, Trash2Icon, UsersIcon, MailPlusIcon, ClipboardListIcon } from "lucide-react";
 import { Row } from "@tanstack/react-table";
 
 import {
@@ -74,6 +74,12 @@ export function EventTableRowActions({ row }: EventTableRowActionsProps) {
         </Link>
         <Link href={`/events/${row.original.id}/edit`} prefetch={false}>
           <DropdownMenuItem>Edit</DropdownMenuItem>
+        </Link>
+        <Link href={`/events/${row.original.id}/bookings`} prefetch={false}>
+          <DropdownMenuItem>
+            <ClipboardListIcon className="mr-2 h-4 w-4" />
+            List Bookings
+          </DropdownMenuItem>
         </Link>
 
         {/* Show Manage Users button only for super admin and module admin (not agents) */}

@@ -16,11 +16,13 @@ import { Skeleton } from "@workspace/ui/components/skeleton";
 interface DataTableProps<TData> {
   table: ReactTable<TData>;
   isLoading?: boolean;
+  emptyMessage?: string;
 }
 
 export function DataTable<TData>({
   table,
   isLoading = false,
+  emptyMessage = "No results.",
 }: DataTableProps<TData>) {
   return (
     <div className="rounded-md border">
@@ -83,7 +85,7 @@ export function DataTable<TData>({
                     colSpan={table.getAllColumns().length}
                     className="h-24 text-center"
                   >
-                    No results.
+                    {emptyMessage}
                   </TableCell>
                 </TableRow>
               )}

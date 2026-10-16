@@ -9,9 +9,10 @@ import { Badge } from "@workspace/ui/components/badge";
 import { DataTableColumnHeader } from "@/components/shared/data-table-column-header";
 import { EventBookingTableRowActions } from "@/components/event/event-booking-table-row-actions";
 
-import { EventBooking, EventBookingPaymentStatusEnum } from "@workspace/types/event";
+import { EventBooking, EventBookingPaymentStatusEnum, EventBookingTicketStatusEnum } from "@workspace/types/event";
 import { eventBookingColumnHeaderMaps } from "@/constants/event/event-booking-column-headers";
 import { eventBookingPaymentStatuses } from "@/constants/event/event-booking-payment-statuses";
+import { eventBookingTicketStatuses } from "@/constants/event/event-booking-ticket-statuses";
 import { eventBookingPaymentStatusTransitions } from "@/constants/event/event-booking-payment-status-transitions";
 import { useChangeEventBookingPaymentByIdMutation } from "@/store/api/event-api";
 import { toast } from "@workspace/ui/components/sonner";
@@ -31,19 +32,6 @@ import {
 } from "@workspace/ui/components/tooltip";
 
 const columnHelper = createColumnHelper<EventBooking>();
-
-const TICKET_VARIANT_COLORS = [
-  "bg-blue-500",
-  "bg-purple-500",
-  "bg-orange-500",
-  "bg-pink-500",
-  "bg-teal-500",
-  "bg-indigo-500",
-  "bg-red-500",
-  "bg-yellow-500",
-  "bg-green-500",
-  "bg-cyan-500",
-];
 
 export const eventBookingTableColumns = [
   columnHelper.accessor("id", {
@@ -150,7 +138,7 @@ export const eventBookingTableColumns = [
       />
     ),
     cell: (info) => {
-      return <TicketVariantBubblesCell tickets={info.getValue()} />;
+      return <TicketStatusBubblesCell tickets={info.getValue()} />;
     },
     enableSorting: false,
     enableHiding: true,
@@ -235,37 +223,59 @@ export const eventBookingTableColumns = [
   }),
 ];
 
-function TicketVariantBubblesCell({
+function TicketStatusBubblesCell({
   tickets,
 }: {
   tickets: EventBooking["tickets"];
 }) {
-  const variantCounts = React.useMemo(() => {
-    const counts: Record<string, number> = {};
+  const statusBreakdown = React.useMemo(() => {
+    const map = new Map<
+      EventBookingTicketStatusEnum,
+      { count: number; variantCounts: Record<string, number> }
+    >();
     for (const ticket of tickets) {
-      counts[ticket.variant] = (counts[ticket.variant] ?? 0) + 1;
+      const entry = map.get(ticket.status) ?? { count: 0, variantCounts: {} };
+      entry.count += 1;
+      entry.variantCounts[ticket.variant] =
+        (entry.variantCounts[ticket.variant] ?? 0) + 1;
+      map.set(ticket.status, entry);
     }
-    return Object.entries(counts);
+    return eventBookingTicketStatuses
+      .map((status) => ({
+        status,
+        count: map.get(status.value)?.count ?? 0,
+        variantCounts: map.get(status.value)?.variantCounts ?? {},
+      }))
+      .filter((item) => item.count > 0);
   }, [tickets]);
 
   return (
     <TooltipProvider delayDuration={100}>
       <div className="flex items-center gap-1.5">
-        {variantCounts.map(([variant, count], idx) => (
-          <Tooltip key={variant}>
+        {statusBreakdown.map(({ status, count, variantCounts }) => (
+          <Tooltip key={status.value}>
             <TooltipTrigger asChild>
               <div className="flex items-center gap-1 cursor-default">
                 <span
                   className={cn(
                     "size-3 rounded-full shrink-0",
-                    TICKET_VARIANT_COLORS[idx % TICKET_VARIANT_COLORS.length]
+                    status.className
                   )}
                 />
                 <span className="text-xs font-medium">{count}</span>
               </div>
             </TooltipTrigger>
-            <TooltipContent side="top">
-              <p>{variant} ({count})</p>
+            <TooltipContent side="top" className="space-y-0.5">
+              <p className="font-medium">
+                {status.label}: {count}
+              </p>
+              {Object.entries(variantCounts).map(
+                ([variant, variantCount]) => (
+                  <p key={variant} className="text-xs">
+                    {variant}: {variantCount}
+                  </p>
+                )
+              )}
             </TooltipContent>
           </Tooltip>
         ))}

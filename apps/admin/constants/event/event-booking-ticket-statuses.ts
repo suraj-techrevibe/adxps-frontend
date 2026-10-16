@@ -4,7 +4,7 @@ export const eventBookingTicketStatuses = [
   {
     label: "Valid",
     value: EventBookingTicketStatusEnum.VALID,
-    className: "bg-teal-500 dark:bg-teal-600 text-white",
+    className: "bg-green-500 dark:bg-green-600 text-white",
   },
   {
     label: "Check in",
@@ -14,11 +14,11 @@ export const eventBookingTicketStatuses = [
   {
     label: "Refunded",
     value: EventBookingTicketStatusEnum.REFUNDED,
-    className: "bg-destructive text-white",
+    className: "bg-amber-500 dark:bg-amber-600 text-white",
   },
   {
     label: "Cancelled",
     value: EventBookingTicketStatusEnum.CANCELLED,
-    className: "bg-destructive text-white",
+    className: "bg-zinc-500 dark:bg-zinc-600 text-white",
   },
 ];

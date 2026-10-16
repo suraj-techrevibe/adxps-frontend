@@ -19,6 +19,7 @@ interface EventBookingTableToolbarProps<TData> {
   onExport?: (eventId?: string | number) => void;
   fiscalYearFilter: string[];
   onFiscalYearFilterChange: (value: string[]) => void;
+  hideEventFilter?: boolean;
 }
 
 export function EventBookingTableToolbar<TData>({
@@ -27,6 +28,7 @@ export function EventBookingTableToolbar<TData>({
   onExport,
   fiscalYearFilter,
   onFiscalYearFilterChange,
+  hideEventFilter = false,
 }: EventBookingTableToolbarProps<TData>) {
   const selectedEventId = table
     .getColumn("eventId")
@@ -36,7 +38,9 @@ export function EventBookingTableToolbar<TData>({
     <div className="flex gap-2 items-center justify-between">
       <div className="flex flex-1 items-center gap-2">
         {children}
-        <EventBookingTableEventFilter column={table.getColumn("eventId")} />
+        {!hideEventFilter && (
+          <EventBookingTableEventFilter column={table.getColumn("eventId")} />
+        )}
         <EventBookingTableTicketTypeFilter column={table.getColumn("ticketVariant")} />
 
         {table.getColumn("isFree") && (

@@ -16,10 +16,12 @@ import {
 } from "@tanstack/react-table";
 import { toast } from "@workspace/ui/components/sonner";
 
+import { cn } from "@workspace/ui/lib/utils";
 import { DataTable } from "@/components/shared/data-table";
 import { DataTablePagination } from "@/components/shared/data-table-pagination";
 import { EventBookingTableToolbar } from "@/components/event/event-booking-toolbar";
 import { eventBookingTableColumns } from "@/components/event/event-booking-table-columns";
+import { eventBookingTicketStatuses } from "@/constants/event/event-booking-ticket-statuses";
 
 import {
   useGetEventBookingsQuery,
@@ -30,7 +32,11 @@ import { getDefaultFiscalYear } from "./event-booking-table-fiscal-year-filter";
 import { EventBookingTableSearchInput } from "./event-booking-table-search-input";
 import { exportBookingsToCSV } from "@/utils/export-to-csv";
 
-export function EventBookingTable() {
+interface EventBookingTableProps {
+  eventId?: string;
+}
+
+export function EventBookingTable({ eventId }: EventBookingTableProps) {
   const [columnVisibility, setColumnVisibility] =
     React.useState<VisibilityState>({
       eventId: false,
@@ -47,7 +53,9 @@ export function EventBookingTable() {
     [],
   );
   const [globalFilter, setGlobalFilter] = React.useState<string>("");
-  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string[]>([getDefaultFiscalYear()]);
+  const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string[]>(
+    eventId ? [] : [getDefaultFiscalYear()],
+  );
 
   const queryString = React.useMemo(() => {
     const filterParams = columnFilters
@@ -69,6 +77,7 @@ export function EventBookingTable() {
     const resolvedQueryString = [
       `limit=${pagination.pageSize}`,
       `page=${pagination.pageIndex + 1}`,
+      eventId ? `eventId=${encodeURIComponent(eventId)}` : "",
       filterParams ? `${filterParams}` : "",
       sortingParams ? `sortBy=${sortingParams}` : "",
       globalFilter.length ? `keywords=${globalFilter}` : "",
@@ -78,7 +87,7 @@ export function EventBookingTable() {
       .join("&");
 
     return resolvedQueryString;
-  }, [columnFilters, sorting, pagination, globalFilter, fiscalYearFilter]);
+  }, [columnFilters, sorting, pagination, globalFilter, fiscalYearFilter, eventId]);
 
   const handleChangeGlobalFilter = React.useCallback((value: string) => {
     setGlobalFilter(value);
@@ -98,8 +107,10 @@ export function EventBookingTable() {
   const [fetchBookingsForExport] = useLazyGetEventBookingsQuery();
 
   const handleExport = React.useCallback(
-    async (eventId?: string | number) => {
+    async (selectedEventId?: string | number) => {
       try {
+        const scopedEventId = eventId ?? selectedEventId;
+
         // Build query for export (all results, no pagination limit)
         const exportQueryParts = [
           "limit=10000", // Large limit to get all results
@@ -118,8 +129,8 @@ export function EventBookingTable() {
             return `${filter.id}=${encodeURIComponent(String(filter.value))}`;
           });
 
-        if (eventId) {
-          filterParams.push(`eventId=${encodeURIComponent(String(eventId))}`);
+        if (scopedEventId) {
+          filterParams.push(`eventId=${encodeURIComponent(String(scopedEventId))}`);
         }
 
         if (filterParams.length > 0) {
@@ -152,9 +163,9 @@ export function EventBookingTable() {
 
         // Get event title if specific event was selected
         let eventTitle = undefined;
-        if (eventId) {
+        if (scopedEventId) {
           const selectedEvent = allEvents?.results.find(
-            (e: any) => e.id === eventId
+            (e: any) => e.id === scopedEventId
           );
           eventTitle = selectedEvent?.title;
         }
@@ -170,7 +181,7 @@ export function EventBookingTable() {
         toast.error("Failed to export bookings. Please try again.");
       }
     },
-    [columnFilters, globalFilter, fiscalYearFilter, allEvents, fetchBookingsForExport]
+    [columnFilters, globalFilter, fiscalYearFilter, allEvents, fetchBookingsForExport, eventId]
   );
 
   const table = useReactTable({
@@ -198,6 +209,28 @@ export function EventBookingTable() {
     getFacetedUniqueValues: getFacetedUniqueValues(),
   });
 
+  const hasActiveFilters =
+    globalFilter.length > 0 ||
+    columnFilters.length > 0 ||
+    fiscalYearFilter.length > 0;
+
+  const showEmptyState =
+    !!eventId &&
+    !isLoading &&
+    (eventBookings?.totalResults ?? 0) === 0 &&
+    !hasActiveFilters;
+
+  if (showEmptyState) {
+    return (
+      <div className="rounded-md border p-6 text-center space-y-1">
+        <p className="font-medium">No bookings yet</p>
+        <p className="text-sm text-muted-foreground">
+          This event doesn&apos;t have any bookings yet.
+        </p>
+      </div>
+    );
+  }
+
   return (
     <div className="space-y-4">
       <EventBookingTableToolbar
@@ -205,13 +238,36 @@ export function EventBookingTable() {
         onExport={handleExport}
         fiscalYearFilter={fiscalYearFilter}
         onFiscalYearFilterChange={handleFiscalYearFilterChange}
+        hideEventFilter={!!eventId}
       >
         <EventBookingTableSearchInput
           text={globalFilter}
           handleChangeText={handleChangeGlobalFilter}
         />
       </EventBookingTableToolbar>
-      <DataTable table={table} isLoading={isLoading} />
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs">
+        <span className="font-medium text-muted-foreground">
+          Ticket status:
+        </span>
+        {eventBookingTicketStatuses.map((status) => (
+          <span key={status.value} className="flex items-center gap-1.5">
+            <span
+              className={cn(
+                "size-2.5 rounded-full shrink-0",
+                status.className
+              )}
+            />
+            <span>{status.label}</span>
+          </span>
+        ))}
+      </div>
+      <DataTable
+        table={table}
+        isLoading={isLoading}
+        emptyMessage={
+          hasActiveFilters ? "No bookings match your search." : "No results."
+        }
+      />
       <DataTablePagination table={table} />
     </div>
   );

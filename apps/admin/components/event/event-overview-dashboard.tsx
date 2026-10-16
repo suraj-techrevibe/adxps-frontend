@@ -12,6 +12,7 @@ import {
   CardTitle,
 } from "@workspace/ui/components/card";
 import { Skeleton } from "@workspace/ui/components/skeleton";
+import { Spinner } from "@workspace/ui/components/spinner";
 import {
   Command,
   CommandEmpty,
@@ -199,11 +200,13 @@ const EventOverviewDashboard: React.FC = () => {
   const searchOptions = useMemo(
     () =>
       debouncedSearchText
-        ? (searchEventsData?.results ?? []).map((event) => ({
-            eventId: event.id,
-            title: event.title,
-            organizerName: event.organizer?.name ?? "Unknown organizer",
-          }))
+        ? (searchEventsData?.results ?? [])
+            .filter((event) => !event.isExternalEvent)
+            .map((event) => ({
+              eventId: event.id,
+              title: event.title,
+              organizerName: event.organizer?.name ?? "Unknown organizer",
+            }))
         : [],
     [searchEventsData?.results, debouncedSearchText]
   );
@@ -483,54 +486,55 @@ const chartOptions: ChartOptions<"doughnut"> = {
 
                   <CommandSeparator />
 
-                  <CommandGroup heading="Latest events">
-                    {latestOptions.length === 0 ? (
-                      <CommandItem disabled>No recent events found</CommandItem>
-                    ) : (
-                      latestOptions.map((option) => (
-                        <CommandItem
-                          key={option.eventId}
-                          value={option.eventId}
-                          onSelect={() => {
-                            setSelectedEventId(option.eventId);
-                            setSelectedEventMeta({
-                              title: option.title,
-                              organizerName: option.organizerName,
-                            });
-                            setSearchText("");
-                            setEventPopoverOpen(false);
-                          }}
-                        >
-                          <CheckIcon
-                            className={cn(
-                              "mr-2 h-4 w-4",
-                              selectedEventId === option.eventId
-                                ? "opacity-100"
-                                : "opacity-0"
-                            )}
-                          />
-                          <div className="flex flex-col flex-1 truncate">
-                            <span className="truncate">
-                              {option.title || "Untitled event"}
-                            </span>
-                            <span className="text-xs text-muted-foreground truncate">
-                              {option.organizerName}
-                            </span>
-                          </div>
-                        </CommandItem>
-                      ))
-                    )}
-                  </CommandGroup>
+                  {!searchText && (
+                    <CommandGroup heading="Latest events">
+                      {latestOptions.length === 0 ? (
+                        <CommandItem disabled>No recent events found</CommandItem>
+                      ) : (
+                        latestOptions.map((option) => (
+                          <CommandItem
+                            key={option.eventId}
+                            value={option.eventId}
+                            onSelect={() => {
+                              setSelectedEventId(option.eventId);
+                              setSelectedEventMeta({
+                                title: option.title,
+                                organizerName: option.organizerName,
+                              });
+                              setSearchText("");
+                              setEventPopoverOpen(false);
+                            }}
+                          >
+                            <CheckIcon
+                              className={cn(
+                                "mr-2 h-4 w-4",
+                                selectedEventId === option.eventId
+                                  ? "opacity-100"
+                                  : "opacity-0"
+                              )}
+                            />
+                            <div className="flex flex-col flex-1 truncate">
+                              <span className="truncate">
+                                {option.title || "Untitled event"}
+                              </span>
+                              <span className="text-xs text-muted-foreground truncate">
+                                {option.organizerName}
+                              </span>
+                            </div>
+                          </CommandItem>
+                        ))
+                      )}
+                    </CommandGroup>
+                  )}
 
-                  {debouncedSearchText && (
+                  {searchText && (
                     <>
                       <CommandSeparator />
                       <CommandGroup heading="Search results">
-                        {isSearchLoading ? (
-                          <CommandItem disabled>
-                            <span className="text-sm text-muted-foreground">
-                              Searching...
-                            </span>
+                        {isSearchLoading ||
+                        searchText !== debouncedSearchText ? (
+                          <CommandItem disabled className="justify-center">
+                            <Spinner className="size-4" />
                           </CommandItem>
                         ) : searchOptions.length === 0 ? (
                           <CommandItem disabled>

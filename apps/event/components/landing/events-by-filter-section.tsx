@@ -228,6 +228,14 @@ export function EventsByFilterSection() {
         [upcomingData]
     );
 
+    const otherEvents = useMemo(
+        () => (upcomingData?.results ?? []).filter((e) => {
+            const state = e.venue.state?.toUpperCase() ?? "";
+            return state !== "NSW" && state !== "VIC";
+        }),
+        [upcomingData]
+    );
+
     // ── Applied filter tags
     const tags: { key: string; label: string }[] = [];
     if (applied.keywords) tags.push({ key: "keywords", label: `"${applied.keywords}"` });
@@ -545,6 +553,15 @@ export function EventsByFilterSection() {
                                 <StateEventsColumn
                                     title="VIC"
                                     events={vicEvents}
+                                    isLoading={upcomingLoading}
+                                />
+                            </RevealWrapper>
+                        )}
+                        {(upcomingLoading || otherEvents.length > 0) && (
+                            <RevealWrapper>
+                                <StateEventsColumn
+                                    title="Other States"
+                                    events={otherEvents}
                                     isLoading={upcomingLoading}
                                 />
                             </RevealWrapper>

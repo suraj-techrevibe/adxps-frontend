@@ -297,7 +297,7 @@ const eventFormSchema = z
         .refine(
           (value) =>
             value.match(
-              /^(?!\.)(?!.*\.\.)([a-z0-9_'+\-\.]*)[a-z0-9_+-]@([a-z0-9][a-z0-9\-]*\.)+[a-z]{2,}$/i,
+              /^(?!\.)(?!.*\.\.)([a-z0-9_'+\-.]*)[a-z0-9_+-]@([a-z0-9][a-z0-9-]*\.)+[a-z]{2,}$/i,
             ),
           {
             error: "Please enter a valid email.",
@@ -521,7 +521,7 @@ const eventBookingFormSchema = z.object({
       .refine(
         (value) =>
           value.match(
-            /^(?!\.)(?!.*\.\.)([a-z0-9_'+\-\.]*)[a-z0-9_+-]@([a-z0-9][a-z0-9\-]*\.)+[a-z]{2,}$/i,
+            /^(?!\.)(?!.*\.\.)([a-z0-9_'+\-.]*)[a-z0-9_+-]@([a-z0-9][a-z0-9-]*\.)+[a-z]{2,}$/i,
           ),
         {
           error: "Please enter a valid email address.",

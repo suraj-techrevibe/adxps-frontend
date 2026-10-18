@@ -2,6 +2,7 @@ import {
   EventBooking,
   EventBookingChangePaymentPayload,
   EventBookingCreatePayload,
+  EventBookingTicketStatusEnum,
   EventChangeStatusPayload,
   EventCreatePayload,
   EventEOMPayload,

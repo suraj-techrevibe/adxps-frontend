@@ -94,7 +94,7 @@ export function EventGridCard({
 
                 {/* Content Body */}
                 <div className="p-4 flex flex-col flex-1">
-                    <h3 className="font-semibold text-[#1A1B3A] text-[15px] leading-snug line-clamp-2 mb-3">
+                    <h3 className="font-semibold text-[#1A1B3A] text-[15px] leading-snug line-clamp-1 mb-3">
                         {eventInfo.title}
                     </h3>
 

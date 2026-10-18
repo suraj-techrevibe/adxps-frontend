@@ -1,4 +1,5 @@
 import * as React from "react";
+import Image from "next/image";
 import { Loader2Icon } from "lucide-react";
 import { InfoIcon, TrashIcon } from "lucide-react";
 import { NodeViewWrapper, type NodeViewProps } from "@tiptap/react";
@@ -265,8 +266,7 @@ export const ImageViewBlock: React.FC<NodeViewProps> = ({
                   setImageState((prev) => ({ ...prev, isZoomed: false }))
                 }
               >
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
+                <Image
                   className={cn(
                     "h-auto rounded object-contain transition-shadow",
                     {
@@ -281,6 +281,7 @@ export const ImageViewBlock: React.FC<NodeViewProps> = ({
                   width={currentWidth}
                   height={currentHeight}
                   src={imageState.src}
+                  unoptimized
                   onError={handleImageError}
                   onLoad={handleImageLoad}
                   alt={node.attrs.alt || ""}

@@ -82,6 +82,7 @@ import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
 import { Spinner } from "@workspace/ui/components/spinner";
 import { Calendar } from "@workspace/ui/components/calendar";
+import { CoverCropDialog } from "@workspace/ui/components/event-cover-cropper";
 
 import {
   useGetEventByIdQuery,
@@ -429,6 +430,19 @@ function EventBasicInfoFormCard() {
 
   const form = useFormContext<EventFormValues>();
 
+  const [coverCrop, setCoverCrop] = React.useState<{
+    src: string;
+    fileName: string;
+    sourceType: string;
+  } | null>(null);
+
+  function closeCoverCrop() {
+    setCoverCrop((current) => {
+      if (current) URL.revokeObjectURL(current.src);
+      return null;
+    });
+  }
+
   const onCoverReject = React.useCallback(
     (_file: File, message: string) => {
       form.setError("cover.files", { type: "validate", message });
@@ -444,18 +458,31 @@ function EventBasicInfoFormCard() {
   );
 
   async function handleUploadCover(files: File[]) {
+    const file = files[0];
+    if (!file) return;
+    const src = URL.createObjectURL(file);
+    setCoverCrop({ src, fileName: file.name, sourceType: file.type });
+  }
+
+  async function handleCropSave(file: File) {
     try {
-      if (files[0]) {
-        const formData = new FormData();
-        formData.append("file", files[0]);
-        const asset = await uploadAsset(formData).unwrap();
-        form.setValue("cover.asset", asset.url);
-        form.setValue("cover.files", []);
-      }
+      const formData = new FormData();
+      formData.append("file", file);
+      const asset = await uploadAsset(formData).unwrap();
+      form.setValue("cover.asset", asset.url);
+      form.setValue("cover.files", []);
+      closeCoverCrop();
     } catch {
       toast.error("Failed to upload cover image.");
-      form.setValue("cover.files", []);
+      // Keep the dialog open so the user can retry or cancel.
+      throw new Error("Failed to upload cover image.");
     }
+  }
+
+  function handleCropCancel() {
+    if (isCoverUploading) return;
+    form.setValue("cover.files", []);
+    closeCoverCrop();
   }
 
   async function handleUploadGallery(files: File[]) {
@@ -751,7 +778,7 @@ function EventBasicInfoFormCard() {
                 onValueChange={field.onChange}
                 onUpload={handleUploadCover}
                 onFileReject={onCoverReject}
-                disabled={isCoverUploading || !!form.watch("cover.asset")}
+                disabled={isCoverUploading || !!coverCrop || !!form.watch("cover.asset")}
               >
                 <FileUploadDropzone>
                   <div className="flex flex-col items-center gap-1 text-center">
@@ -819,11 +846,21 @@ function EventBasicInfoFormCard() {
                   size="icon"
                   className="size-7"
                   onClick={() => form.setValue("cover.asset", undefined)}
+                  disabled={isCoverUploading}
                 >
                   <XIcon />
                 </Button>
               </div>
             )}
+
+            <CoverCropDialog
+              src={coverCrop?.src ?? null}
+              fileName={coverCrop?.fileName}
+              sourceType={coverCrop?.sourceType}
+              onSave={handleCropSave}
+              onCancel={handleCropCancel}
+              isSaving={isCoverUploading}
+            />
             <FormMessage />
           </FormItem>
         )}

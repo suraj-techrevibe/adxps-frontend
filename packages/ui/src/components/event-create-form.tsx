@@ -15,14 +15,14 @@ import {
   XIcon,
 } from "lucide-react";
 import React from "react";
+import Image from "next/image";
 import { format } from "date-fns";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useFieldArray, useForm, useFormContext } from "react-hook-form";
+import { useFieldArray, useForm, useFormContext, type Resolver } from "react-hook-form";
 
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -62,6 +62,7 @@ import {
   FileUploadTrigger,
 } from "./file-upload";
 import { RichTextEditor } from "../rich-text-editor";
+import { CoverCropDialog } from "./event-cover-cropper";
 import { Input } from "./input";
 import { PhoneInput } from "./phone-input";
 import { toast } from "./sonner";
@@ -121,7 +122,7 @@ export function EventCreateForm({
 
   const form = useForm<EventFormValues>({
     mode: "onBlur",
-    resolver: zodResolver(eventFormSchema) as any,
+    resolver: zodResolver(eventFormSchema) as unknown as Resolver<EventFormValues>,
     defaultValues: {
       title: "",
       description: "",
@@ -179,7 +180,6 @@ export function EventCreateForm({
         policy,
         isExternalEvent,
         redirectLink,
-        allowCustomPrice,
         customPriceAmount1,
         customPriceAmount2,
         customPriceAmount3,
@@ -295,7 +295,19 @@ function EventBasicInfoFormCard() {
   const { uploadAsset, uploadMultipleAssets } = useEventFormUpload();
   const [isCoverUploading, setIsCoverUploading] = React.useState(false);
   const [isGalleryUploading, setIsGalleryUploading] = React.useState(false);
+  const [coverCrop, setCoverCrop] = React.useState<{
+    src: string;
+    fileName: string;
+    sourceType: string;
+  } | null>(null);
   const form = useFormContext<EventFormValues>();
+
+  function closeCoverCrop() {
+    setCoverCrop((current) => {
+      if (current) URL.revokeObjectURL(current.src);
+      return null;
+    });
+  }
 
   const onCoverReject = React.useCallback(
     (_file: File, message: string) => {
@@ -312,21 +324,34 @@ function EventBasicInfoFormCard() {
   );
 
   async function handleUploadCover(files: File[]) {
+    const file = files[0];
+    if (!file) return;
+    const src = URL.createObjectURL(file);
+    setCoverCrop({ src, fileName: file.name, sourceType: file.type });
+  }
+
+  async function handleCropSave(file: File) {
+    setIsCoverUploading(true);
     try {
-      setIsCoverUploading(true);
-      if (files[0]) {
-        const formData = new FormData();
-        formData.append("file", files[0]);
-        const asset = await uploadAsset(formData);
-        form.setValue("cover.asset", asset.url);
-        form.setValue("cover.files", []);
-      }
+      const formData = new FormData();
+      formData.append("file", file);
+      const asset = await uploadAsset(formData);
+      form.setValue("cover.asset", asset.url);
+      form.setValue("cover.files", []);
+      closeCoverCrop();
     } catch {
       toast.error("Failed to upload cover image.");
-      form.setValue("cover.files", []);
+      // Keep the dialog open so the user can retry or cancel.
+      throw new Error("Failed to upload cover image.");
     } finally {
       setIsCoverUploading(false);
     }
+  }
+
+  function handleCropCancel() {
+    if (isCoverUploading) return;
+    form.setValue("cover.files", []);
+    closeCoverCrop();
   }
 
   async function handleUploadGallery(files: File[]) {
@@ -613,7 +638,7 @@ function EventBasicInfoFormCard() {
                 onValueChange={field.onChange}
                 onUpload={handleUploadCover}
                 onFileReject={onCoverReject}
-                disabled={isCoverUploading || !!form.watch("cover.asset")}
+                disabled={isCoverUploading || !!coverCrop || !!form.watch("cover.asset")}
               >
                 <FileUploadDropzone>
                   <div className="flex flex-col items-center gap-1 text-center">
@@ -663,10 +688,12 @@ function EventBasicInfoFormCard() {
             {form.watch("cover.asset") && (
               <div className="relative flex items-center justify-between gap-2.5 rounded-md border p-3 mt-1">
                 <div className="flex items-center gap-3">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
+                  <Image
                     src={form.watch("cover.asset") ?? ""}
                     alt="cover"
+                    width={40}
+                    height={40}
+                    unoptimized
                     className="size-10 rounded border object-cover"
                   />
                   <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">
@@ -679,11 +706,21 @@ function EventBasicInfoFormCard() {
                   size="icon"
                   className="size-7"
                   onClick={() => form.setValue("cover.asset", undefined)}
+                  disabled={isCoverUploading}
                 >
                   <XIcon />
                 </Button>
               </div>
             )}
+
+            <CoverCropDialog
+              src={coverCrop?.src ?? null}
+              fileName={coverCrop?.fileName}
+              sourceType={coverCrop?.sourceType}
+              onSave={handleCropSave}
+              onCancel={handleCropCancel}
+              isSaving={isCoverUploading}
+            />
             <FormMessage />
           </FormItem>
         )}
@@ -774,10 +811,12 @@ function EventBasicInfoFormCard() {
                       className="relative flex items-center justify-between gap-2.5 rounded-md border p-3"
                     >
                       <div className="flex items-center gap-3">
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img
+                        <Image
                           src={url}
                           alt={`gallery-image-${index + 1}`}
+                          width={40}
+                          height={40}
+                          unoptimized
                           className="size-10 rounded border object-cover"
                         />
                         <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-muted text-muted-foreground">
@@ -1330,10 +1369,12 @@ function PartnerCommunityAvatarField({ index }: { index: number }) {
   if (existingAvatar) {
     return (
       <div className="flex items-center gap-2">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
+        <Image
           src={existingAvatar}
           alt="avatar"
+          width={40}
+          height={40}
+          unoptimized
           className="size-10 rounded-full border object-cover shrink-0"
         />
         <Button
@@ -1627,16 +1668,18 @@ function EventOrganizerFormCard() {
         <FormField
           control={form.control}
           name="organizer.avatar"
-          render={({ field }) => (
+          render={() => (
             <FormItem>
               <FormLabel>Avatar</FormLabel>
               <FormControl>
                 {existingAvatar ? (
                   <div className="flex items-center gap-3">
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img
+                    <Image
                       src={existingAvatar}
                       alt="avatar"
+                      width={40}
+                      height={40}
+                      unoptimized
                       className="size-10 rounded-full border object-cover shrink-0"
                     />
                     <Button

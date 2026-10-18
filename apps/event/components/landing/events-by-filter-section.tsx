@@ -236,6 +236,17 @@ export function EventsByFilterSection() {
         [upcomingData]
     );
 
+    const otherStatesLabel = useMemo(() => {
+        const states: string[] = [];
+        for (const e of otherEvents) {
+            const state = e.venue.state?.toUpperCase() ?? "";
+            if (state && !states.includes(state)) states.push(state);
+        }
+        if (states.length === 0) return "Other States";
+        if (states.length === 1) return `Others (${states[0]})`;
+        return `Others (${states.join(", ")})`;
+    }, [otherEvents]);
+
     // ── Applied filter tags
     const tags: { key: string; label: string }[] = [];
     if (applied.keywords) tags.push({ key: "keywords", label: `"${applied.keywords}"` });
@@ -560,7 +571,7 @@ export function EventsByFilterSection() {
                         {(upcomingLoading || otherEvents.length > 0) && (
                             <RevealWrapper>
                                 <StateEventsColumn
-                                    title="Other States"
+                                    title={otherStatesLabel}
                                     events={otherEvents}
                                     isLoading={upcomingLoading}
                                 />

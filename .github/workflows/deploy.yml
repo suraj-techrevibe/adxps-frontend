@@ -6,12 +6,65 @@ on:
       - main
 
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.detect.outputs.apps }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect changed apps
+        id: detect
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          CURRENT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+
+          if [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            changed_files=$(git ls-files)
+          else
+            changed_files=$(git diff --name-only "$BEFORE_SHA" "$CURRENT_SHA")
+          fi
+
+          apps=""
+          all_apps="false"
+          for file in $changed_files; do
+            case "$file" in
+              packages/*|package.json|pnpm-lock.yaml|turbo.json|ecosystem.config.json|next.config.*)
+                all_apps="true"
+                ;;
+            esac
+          done
+
+          if [ "$all_apps" = "true" ]; then
+            apps="core auth account admin taxation travel consult event kirtan-saanjh"
+          else
+            for app in core auth account admin taxation travel consult event kirtan-saanjh; do
+              if printf '%s\n' "$changed_files" | grep -q "^apps/$app/"; then
+                apps="$apps $app"
+              fi
+            done
+          fi
+
+          apps=$(echo "$apps" | xargs)
+          echo "Changed apps: ${apps:-none}"
+          echo "apps=$apps" >> "$GITHUB_OUTPUT"
+
   deploy:
+    needs: changes
+    if: needs.changes.outputs.apps != ''
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+
+      - name: Set changed apps
+        run: echo "CHANGED_APPS=${{ needs.changes.outputs.apps }}" >> "$GITHUB_ENV"
 
       - name: Setup SSH Key
         run: |
@@ -76,33 +129,43 @@ jobs:
             echo "📦 Installing dependencies..."
             pnpm install --frozen-lockfile
 
-            # ── Clean previous build artifacts ────────────────────
-            echo "🧹 Cleaning previous builds..."
-            for app in core auth account admin taxation travel consult event kirtan-saanjh; do
+            # ── Clean previous build artifacts for changed apps ─────
+            echo "🧹 Cleaning changed app builds..."
+            for app in $CHANGED_APPS; do
               rm -rf apps/$app/.next
             done
 
             # ── Kill any leftover build workers ───────────────────
             pkill -f "jest-worker/processChild" || true
 
-            # ── Build all apps sequentially ───────────────────────
-            echo "🏗️  Building all apps with Turbo (sequential)..."
-            pnpm turbo build --force --concurrency=1
+            # ── Build only changed apps and their dependencies ─────
+            echo "🏗️  Building changed apps with Turbo (sequential)..."
+            turbo_filters=""
+            for app in $CHANGED_APPS; do
+              turbo_filters="$turbo_filters --filter=$app..."
+            done
+            pnpm turbo build $turbo_filters --force --concurrency=1
 
             # ── Kill leftover build workers after build ────────────
             echo "🧹 Cleaning up build workers..."
             pkill -f "jest-worker/processChild" || true
 
-            # ── Restart PM2 processes ─────────────────────────────
-            echo "🔄 Restarting PM2 processes..."
+            # ── Restart only changed PM2 processes ─────────────────
+            echo "🔄 Restarting changed PM2 processes..."
+            for app in $CHANGED_APPS; do
+              pm2_app="adxps-$app"
+              if [ "$app" = "kirtan-saanjh" ]; then
+                pm2_app="adxps-kirtan"
+              fi
 
-            if pm2 describe adxps-core > /dev/null 2>&1; then
-              echo "  ↻ Restarting existing PM2 processes..."
-              pm2 restart ecosystem.config.json
-            else
-              echo "  ▶ Starting PM2 processes for first time..."
-              pm2 start ecosystem.config.json
-            fi
+              if pm2 describe "$pm2_app" > /dev/null 2>&1; then
+                echo "  ↻ Restarting $pm2_app..."
+                pm2 restart "$pm2_app"
+              else
+                echo "  ▶ Starting $pm2_app..."
+                pm2 start ecosystem.config.json --only "$pm2_app"
+              fi
+            done
 
             pm2 save
 

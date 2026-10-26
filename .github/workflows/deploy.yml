@@ -200,7 +200,17 @@ jobs:
             esac
 
             echo "🔎 Checking $APP health on port $PORT..."
-            if ! curl --fail --silent --show-error --max-time 20 "http://127.0.0.1:$PORT/" > /dev/null; then
+            healthy="false"
+            for attempt in $(seq 1 30); do
+              if curl --fail --silent --show-error --max-time 5 "http://127.0.0.1:$PORT/" > /dev/null; then
+                healthy="true"
+                break
+              fi
+              echo "  ⏳ $APP is still starting (attempt $attempt/30)..."
+              sleep 2
+            done
+
+            if [ "$healthy" != "true" ]; then
               echo "❌ New $APP build failed health check; restoring previous build..."
               pm2 startOrReload ecosystem.config.json --only "$pm2_app" --update-env
               restore_previous_build

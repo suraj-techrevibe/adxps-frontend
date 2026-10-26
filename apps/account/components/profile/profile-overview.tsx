@@ -17,6 +17,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@workspace/ui/componen
 import { cn } from "@workspace/ui/lib/utils";
 import { useGetProfileQuery, useUpdateProfileMutation, useUploadAvatarMutation, useDeleteAvatarMutation, useChangePasswordMutation } from "@/store/api/user-api";
 import Address from "@/components/my-address/Address";
+import { isValidPassword } from "@workspace/types/password";
 
 const SERVICE_OPTIONS = [
   "Travel & Bookings",
@@ -218,8 +219,8 @@ export function ProfileOverview() {
       toast.error("Fill in both password fields");
       return;
     }
-    if (newPw.length < 8) {
-      toast.error("New password must be at least 8 characters");
+    if (!isValidPassword(newPw)) {
+      toast.error("Password must be 8–20 characters and include uppercase, lowercase, a number, and a special character");
       return;
     }
     try {

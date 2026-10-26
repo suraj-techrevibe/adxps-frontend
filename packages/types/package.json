@@ -18,6 +18,10 @@
       "types": "./src/auth.ts",
       "default": "./dist/auth.js"
     },
+    "./password": {
+      "types": "./src/password.ts",
+      "default": "./dist/password.js"
+    },
     "./shared": {
       "types": "./src/shared.ts",
       "default": "./dist/shared.js"

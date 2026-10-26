@@ -21,14 +21,14 @@ export default function AgentsPage() {
           <div>
             <h1 className="text-2xl font-bold text-gray-900">Agent Management</h1>
             <p className="text-gray-600 mt-1">
-              Assign users to agents and manage agent relationships
+              Invite agents and manage their assigned users
             </p>
           </div>
           <button
             onClick={() => setShowCreateAgent(true)}
             className="px-4 py-2 rounded-md border border-blue-600 text-blue-600 hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
           >
-            Create Agent
+            Invite Agent
           </button>
         </div>
 

@@ -1,15 +1,11 @@
 import React from "react";
 import { Metadata } from "next";
-import AnalyticsDashboard from "@/components/analytics/analytics-dashboard";
+import { DashboardRouter } from "@/components/dashboard/dashboard-router";
 
 export const metadata: Metadata = {
   title: "Analytics Dashboard - Admin Panel",
 };
 
 export default function AdminDashboardPage() {
-  return (
-    <main>
-      <AnalyticsDashboard />
-    </main>
-  );
+  return <main><DashboardRouter /></main>;
 }

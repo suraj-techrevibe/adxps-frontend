@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useGetProfileQuery } from "@/store/api/user-api";
-import { useGetManagedUsersByAgentQuery } from "@/store/api/user-api";
+import { useGetMyManagedUsersQuery } from "@/store/api/user-api";
+import { AgentReferralWorkspace } from "@/components/agents/AgentReferralWorkspace";
 
 export function AgentDashboard() {
   const { data, isLoading: profileLoading } = useGetProfileQuery();
@@ -8,8 +9,7 @@ export function AgentDashboard() {
 
   const profile = data as any || null;
   
-  const { data: managedUsers, isLoading: usersLoading, error: usersError } = useGetManagedUsersByAgentQuery({
-    agentId: profile?.id || "",
+  const { data: managedUsers, isLoading: usersLoading, error: usersError } = useGetMyManagedUsersQuery({
     page,
     limit: 10
   }, {
@@ -59,7 +59,7 @@ export function AgentDashboard() {
           </div>
           <div className="text-right">
             <p className="text-sm text-gray-500">Agent ID: {profile?.id}</p>
-            <p className="text-sm text-gray-500">Status: {profile?.status}</p>
+            <p className="text-sm text-gray-500">Status: {profile?.agentStatus}</p>
           </div>
         </div>
 
@@ -79,10 +79,12 @@ export function AgentDashboard() {
           
           <div className="bg-white rounded-lg shadow p-6">
             <h3 className="text-lg font-semibold text-gray-900 mb-2">Status</h3>
-            <p className="text-3xl font-bold text-yellow-600">{profile?.status}</p>
+            <p className="text-3xl font-bold text-yellow-600">{profile?.agentStatus}</p>
             <p className="text-sm text-gray-500 mt-1">Account status</p>
           </div>
         </div>
+
+        <AgentReferralWorkspace />
 
         {/* Managed Users Table */}
         <div className="bg-white rounded-lg shadow">

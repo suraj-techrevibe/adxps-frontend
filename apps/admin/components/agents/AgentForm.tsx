@@ -55,7 +55,7 @@ export function AgentForm({ open, onOpenChange, onSuccess }: AgentFormProps) {
     try {
       setIsSubmitting(true);
       await createAgent(data).unwrap();
-      setAlertMessage("Agent created successfully");
+      setAlertMessage("Agent invitation sent successfully");
       setShowAlert(true);
       form.reset();
       onOpenChange(false);
@@ -74,7 +74,10 @@ export function AgentForm({ open, onOpenChange, onSuccess }: AgentFormProps) {
     <div className="fixed inset-0 flex items-center justify-center z-50 bg-black/30 backdrop-blur-sm">
       <div className="bg-accent rounded-lg p-6 w-full max-w-md">
         <div className="flex justify-between items-center mb-4">
-          <h2 className="text-xl font-semibold">Create Agent</h2>
+            <div>
+              <h2 className="text-xl font-semibold">Invite Agent</h2>
+              <p className="text-sm text-muted-foreground mt-1">They will receive a secure link to set their password.</p>
+            </div>
           <button
             onClick={() => onOpenChange(false)}
             className="text-gray-400 hover:text-gray-600"
@@ -210,7 +213,7 @@ export function AgentForm({ open, onOpenChange, onSuccess }: AgentFormProps) {
                 disabled={isSubmitting}
                 className="px-4 py-2 border rounded-md border-blue-600 text-blue-600 hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50"
               >
-                {isSubmitting ? "Creating..." : "Create Agent"}
+                {isSubmitting ? "Sending invite..." : "Invite Agent"}
               </button>
             </div>
           </form>

@@ -64,6 +64,13 @@ const userApi = apiSlice.injectEndpoints({
           : [{ type: "Users", id: "PARTIAL-LIST" }],
     }),
 
+    getMyManagedUsers: builder.query<PaginatedResponse<User>, { page?: number; limit?: number }>({
+      query: ({ page = 1, limit = 10 }) => ({
+        url: `/users/me/managed-users?page=${page}&limit=${limit}`,
+      }),
+      providesTags: ["Users"],
+    }),
+
     getUserById: builder.query<User, string>({
       query: (id) => `/users/${id}`,
       providesTags: (response) => [
@@ -109,4 +116,5 @@ export const {
   useDeleteUserMutation,
   useGetManagedUsersByAgentQuery,
   useLazyGetManagedUsersByAgentQuery,
+  useGetMyManagedUsersQuery,
 } = userApi;

@@ -118,11 +118,20 @@ const ADMIN_PORTAL_ROLES = [
   UserRoleEnum.SUPER_ADMIN,
 ] as const;
 
+const AGENT_PORTAL_ROLES = [
+  UserRoleEnum.EVENT_AGENT,
+  UserRoleEnum.TRAVEL_AGENT,
+  UserRoleEnum.CONSULT_AGENT,
+  UserRoleEnum.TAXATION_AGENT,
+] as const;
+
 const hasAdminPortalAccess = (
   user: Pick<User, "role" | "authorizedPermissions">
 ) =>
   ADMIN_PORTAL_ROLES.includes(user.role as (typeof ADMIN_PORTAL_ROLES)[number]) ||
-  user.authorizedPermissions?.includes("GET_DASHBOARD_ANALYTICS") === true;
+  user.authorizedPermissions?.includes("GET_DASHBOARD_ANALYTICS") === true ||
+  (AGENT_PORTAL_ROLES.includes(user.role as (typeof AGENT_PORTAL_ROLES)[number]) &&
+    (user.authorizedPermissions?.some((permission) => permission.startsWith("VIEW_") && permission.endsWith("_USERS")) ?? false));
 
 export { 
   AgentStatusEnum,
@@ -132,6 +141,7 @@ export {
   type ModuleStats,
   type HierarchyStats,
   ADMIN_PORTAL_ROLES,
+  AGENT_PORTAL_ROLES,
   hasAdminPortalAccess
 };
 

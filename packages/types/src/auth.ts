@@ -14,6 +14,8 @@ type SignupUserPayload = {
   email: string;
   phone: string;
   password: string;
+  agentReferralId?: string;
+  agentReferralToken?: string;
 };
 
 type VerifyAccountPayload = {

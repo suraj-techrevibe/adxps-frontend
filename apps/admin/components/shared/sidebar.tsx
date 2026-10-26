@@ -56,12 +56,13 @@ export function Sidebar({
         {navLinks.map((item) => {
           const isSuperOrAdmin =
             profile?.role === "SUPER_ADMIN" || profile?.role === "ADMIN";
+          const isAgent = profile?.role?.endsWith("_AGENT") === true;
 
           // Check if module is authorized
           const isModuleAuthorized =
             !item.module ||
             isSuperOrAdmin ||
-            (profile?.authorizedModules &&
+            (!isAgent && profile?.authorizedModules &&
               Array.isArray(profile.authorizedModules) &&
               profile.authorizedModules.includes(item.module));
 
@@ -73,7 +74,7 @@ export function Sidebar({
 
             // Module-based check: if this nav group's module is authorized
             if (
-              item.module &&
+              !isAgent && item.module &&
               profile?.authorizedModules?.includes(item.module)
             )
               return true;
@@ -94,7 +95,7 @@ export function Sidebar({
                     const hasRoleAccess =
                       profile?.role && subitem.roles.includes(profile.role);
                     const hasModuleAccess =
-                      item.module &&
+                      !isAgent && item.module &&
                       profile?.authorizedModules?.includes(item.module);
 
                     if (hasRoleAccess || hasModuleAccess) {

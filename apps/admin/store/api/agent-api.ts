@@ -75,6 +75,20 @@ export const agentApi = apiSlice.injectEndpoints({
       invalidatesTags: ["Agent", "Hierarchy", "Users"],
     }),
 
+    getMyReferrals: builder.query<any, { page?: number; limit?: number }>({
+      query: ({ page = 1, limit = 20 } = {}) => `/agents/referrals?page=${page}&limit=${limit}`,
+      providesTags: ["Agent"],
+    }),
+
+    createReferral: builder.mutation<any, { name: string; email: string; phone: string; source: "FORM" | "INVITE" }>({
+      query: (data) => ({
+        url: "/agents/referrals",
+        method: "POST",
+        body: data,
+      }),
+      invalidatesTags: ["Agent"],
+    }),
+
     updateAgent: builder.mutation({
       query: ({ agentId, data }) => ({
         url: `/agents/${agentId}`,
@@ -188,6 +202,8 @@ export const {
   useGetAgentsByModuleQuery,
   useGetAgentByIdQuery,
   useCreateAgentMutation,
+  useGetMyReferralsQuery,
+  useCreateReferralMutation,
   useUpdateAgentMutation,
   useUpdateAgentStatusMutation,
   useDeleteAgentMutation,

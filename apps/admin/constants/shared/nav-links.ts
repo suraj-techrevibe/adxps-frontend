@@ -70,6 +70,10 @@ const navLinks: NavLink[] = [
         roles: [
           UserRoleEnum.ADMIN,
           UserRoleEnum.SUPER_ADMIN,
+          UserRoleEnum.EVENT_AGENT,
+          UserRoleEnum.TRAVEL_AGENT,
+          UserRoleEnum.CONSULT_AGENT,
+          UserRoleEnum.TAXATION_AGENT,
         ],
       }
     ],

@@ -2,17 +2,8 @@
 
 import { useEffect } from "react";
 import { startTransition } from "react";
-import { Inter } from "next/font/google";
 import { useRouter } from "next/navigation";
 
-import "@workspace/ui/styles/globals.css";
-
-import { Button } from "@workspace/ui/components/button";
-
-const interFont = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-});
 
 export default function GlobalErrorPage({
   error,
@@ -36,21 +27,19 @@ export default function GlobalErrorPage({
 
   return (
     <html>
-      <body className={`${interFont.variable}`}>
-        <main className="w-full min-h-screen flex flex-col justify-center items-center px-6 py-6">
-          <div className="max-w-xl flex flex-col justify-center items-center gap-6">
-            <div className="text-center">
-              <h2 className="text-3xl font-bold text-foreground">
+      <body style={{ margin: 0, fontFamily: "Arial, sans-serif", color: "#172033", background: "#f8fafc" }}>
+        <main style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center", padding: "24px" }}>
+          <div style={{ maxWidth: "560px", textAlign: "center" }}>
+              <h2 style={{ margin: "0 0 16px", fontSize: "30px", lineHeight: 1.2, fontWeight: 700 }}>
                 Oops, something went wrong!
               </h2>
-              <p className="text-lg text-muted-foreground">
+              <p style={{ margin: "0 0 24px", fontSize: "18px", lineHeight: 1.6, color: "#64748b" }}>
                 We&apos;re sorry, but an unexpected error has occurred. Please
                 try again later or contact support if the issue persists.
               </p>
-            </div>
-            <Button variant="outline" onClick={handleReset}>
+            <button type="button" onClick={handleReset} style={{ cursor: "pointer", border: "1px solid #cbd5e1", borderRadius: "8px", background: "white", padding: "10px 18px", fontSize: "15px", fontWeight: 600, color: "#172033" }}>
               Try again
-            </Button>
+            </button>
           </div>
         </main>
       </body>

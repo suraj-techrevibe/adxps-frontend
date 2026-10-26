@@ -40,7 +40,6 @@ export function SetPasswordForm() {
   const searchParams = useSearchParams();
   const email = searchParams.get("email");
   const code = searchParams.get("code");
-  const isAgentInvite = searchParams.get("invite") === "agent";
 
   const [resetPassword, { isLoading }] = useResetPasswordMutation();
 
@@ -83,7 +82,7 @@ export function SetPasswordForm() {
           name="password"
           render={({ field }) => (
             <FormItem>
-              <FormLabel>{isAgentInvite ? "Create your agent password" : "New Password"}</FormLabel>
+              <FormLabel>New Password</FormLabel>
               <FormControl>
                 <PasswordInput placeholder="Enter new password" {...field} />
               </FormControl>
@@ -106,13 +105,8 @@ export function SetPasswordForm() {
           )}
         />
 
-        {isAgentInvite && (
-          <p className="text-sm text-muted-foreground">
-            Use 8–20 characters with uppercase, lowercase, a number, and a special character.
-          </p>
-        )}
         <Button type="submit" disabled={isLoading} className="w-full">
-          {isLoading ? <Loader2Icon className="size-4 animate-spin" /> : isAgentInvite ? "Accept Invitation" : "Set Password & Activate Account"}
+          {isLoading ? <Loader2Icon className="size-4 animate-spin" /> : "Set Password & Activate Account"}
         </Button>
       </form>
     </Form>

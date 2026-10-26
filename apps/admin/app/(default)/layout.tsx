@@ -22,10 +22,6 @@ export default function DefaultLayout({
       UserRoleEnum.TRAVEL_ADMIN,
       UserRoleEnum.CONSULT_ADMIN,
       UserRoleEnum.TAXATION_ADMIN,
-      UserRoleEnum.EVENT_AGENT,
-      UserRoleEnum.TRAVEL_AGENT,
-      UserRoleEnum.CONSULT_AGENT,
-      UserRoleEnum.TAXATION_AGENT,
     ]}>
       <SidebarProvider>
         <Sidebar variant="inset" />

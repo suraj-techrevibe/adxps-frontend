@@ -28,10 +28,7 @@ export function AccessControlLayout({
     profile &&
       (allowedRoles.length === 0 ||
         allowedRoles.includes(profile.role) ||
-        profile.authorizedPermissions?.includes("GET_DASHBOARD_ANALYTICS") ||
-        (profile.role.endsWith("_AGENT") && profile.authorizedPermissions?.some(
-          (permission) => permission.startsWith("VIEW_") && permission.endsWith("_USERS")
-        )))
+        profile.authorizedPermissions?.includes("GET_DASHBOARD_ANALYTICS"))
   );
   const isAuthorized = Boolean(
     profile && hasAdminPortalAccess(profile) && hasAllowedRole

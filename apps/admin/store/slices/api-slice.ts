@@ -88,9 +88,7 @@ export const apiSlice = createApi({
     "LoyaltyTransactions",
     "Vouchers",
     "Analytics",
-    "Agent",
     "User",
-    "Hierarchy",
     "EventGalleryImages",
     "Roles",
     "OrganizerRequests",
@@ -102,6 +100,7 @@ export const apiSlice = createApi({
     "KirtanSaanjhUpdates",
     "KirtanSaanjhContent",
     "SiteContent",
+    "AuditActivities",
   ],
   endpoints: () => ({}),
 });

@@ -18,7 +18,7 @@ export function AccessControlLayout({
 }: AccessControlLayout) {
   const profile = useAppSelector((state) => state.profile.info);
   const isLoading = useAppSelector((state) => state.profile.isLoading);
-  const modules = ["EVENTS", "TRAVEL", "CONSULT", "INQUIRY", "ASSETS", "TAXATION", "REMIT", "TESTIMONIAL", "CAREER", "LOYALTY", "VOUCHERS", "ANALYTICS", "AGENTS", "ROLES", "USERS"];
+  const modules = ["EVENTS", "TRAVEL", "CONSULT", "INQUIRY", "ASSETS", "TAXATION", "REMIT", "TESTIMONIAL", "CAREER", "LOYALTY", "VOUCHERS", "ANALYTICS", "ROLES", "USERS"];
 
   if (isLoading) {
     return (

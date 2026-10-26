@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { HouseIcon, LogOutIcon, UsersIcon } from "lucide-react";
+import { HouseIcon, LogOutIcon } from "lucide-react";
 
 import {
   Avatar,
@@ -90,14 +90,6 @@ export function Header() {
               <Link href={process.env.NEXT_PUBLIC_DOMAIN_CORE ?? "http://localhost:3000"}>
                 <DropdownMenuItem>
                   <HouseIcon /> Main Page
-                </DropdownMenuItem>
-              </Link>
-              <Link
-                href={`${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT ?? "http://localhost:3002"}/managed-users`}
-                prefetch={false}
-              >
-                <DropdownMenuItem className="cursor-pointer">
-                  <UsersIcon /> Managed Users
                 </DropdownMenuItem>
               </Link>
             </DropdownMenuGroup>

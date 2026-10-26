@@ -26,6 +26,7 @@ import {
   HandshakeIcon,
   FileTextIcon,
   WorkflowIcon,
+  ActivityIcon,
 } from "lucide-react";
 
 import { UserRoleEnum } from "@workspace/types/user";
@@ -39,10 +40,6 @@ const ALL_USER_ROLES = [
   UserRoleEnum.TRAVEL_ADMIN,
   UserRoleEnum.CONSULT_ADMIN,
   UserRoleEnum.TAXATION_ADMIN,
-  UserRoleEnum.EVENT_AGENT,
-  UserRoleEnum.TRAVEL_AGENT,
-  UserRoleEnum.CONSULT_AGENT,
-  UserRoleEnum.TAXATION_AGENT,
 ];
 
 type NavSublink = {
@@ -70,27 +67,12 @@ const navLinks: NavLink[] = [
         roles: [
           UserRoleEnum.ADMIN,
           UserRoleEnum.SUPER_ADMIN,
-          UserRoleEnum.EVENT_AGENT,
-          UserRoleEnum.TRAVEL_AGENT,
-          UserRoleEnum.CONSULT_AGENT,
-          UserRoleEnum.TAXATION_AGENT,
         ],
-      }
-    ],
-  },
-  {
-    title: "Agent Management",
-    sublinks: [
-      {
-        title: "Agents",
-        url: "/analytics",
-        icon: BarChart3Icon,
-        roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
       },
       {
-        title: "Agent & User",
-        url: "/agents",
-        icon: Users2Icon,
+        title: "Recent activity",
+        url: "/activity",
+        icon: ActivityIcon,
         roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
       },
     ],

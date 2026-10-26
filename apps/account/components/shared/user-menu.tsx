@@ -7,7 +7,6 @@ import {
   HouseIcon,
   LogOutIcon,
   UserCircleIcon,
-  UsersIcon,
 } from "lucide-react";
 
 import {
@@ -108,14 +107,6 @@ export function UserMenu() {
             </DropdownMenuItem>
           </Link>
 
-          <Link
-            href={`${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/managed-users`}
-            prefetch={false}
-          >
-            <DropdownMenuItem className="cursor-pointer">
-              <UsersIcon /> Managed Users
-            </DropdownMenuItem>
-          </Link>
           <Link href={process.env.NEXT_PUBLIC_DOMAIN_CORE!} prefetch={false}>
             <DropdownMenuItem className="cursor-pointer">
               <HouseIcon /> Main Page

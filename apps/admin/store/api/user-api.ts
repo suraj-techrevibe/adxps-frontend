@@ -48,29 +48,6 @@ const userApi = apiSlice.injectEndpoints({
           : [{ type: "Users", id: "PARTIAL-LIST" }],
     }),
 
-    getManagedUsersByAgent: builder.query<PaginatedResponse<User>, { agentId: string; page?: number; limit?: number }>({
-      query: ({ agentId, page = 1, limit = 10 }) => ({
-        url: `/agents/${agentId}/users?page=${page}&limit=${limit}`,
-      }),
-      providesTags: (response) =>
-        response
-          ? [
-              ...(response?.results || []).map(({ id }) => ({
-                type: "Users" as const,
-                id,
-              })),
-              { type: "Users", id: "PARTIAL-LIST" },
-            ]
-          : [{ type: "Users", id: "PARTIAL-LIST" }],
-    }),
-
-    getMyManagedUsers: builder.query<PaginatedResponse<User>, { page?: number; limit?: number }>({
-      query: ({ page = 1, limit = 10 }) => ({
-        url: `/users/me/managed-users?page=${page}&limit=${limit}`,
-      }),
-      providesTags: ["Users"],
-    }),
-
     getUserById: builder.query<User, string>({
       query: (id) => `/users/${id}`,
       providesTags: (response) => [
@@ -88,8 +65,6 @@ const userApi = apiSlice.injectEndpoints({
       invalidatesTags: (response) => [
         { type: "Users", id: response?.id },
         { type: "Users", id: "PARTIAL-LIST" },
-        "Agent",
-        "Hierarchy",
       ],
     }),
 
@@ -114,7 +89,4 @@ export const {
   useLazyGetUserByIdQuery,
   useUpdateUserRoleByIdMutation,
   useDeleteUserMutation,
-  useGetManagedUsersByAgentQuery,
-  useLazyGetManagedUsersByAgentQuery,
-  useGetMyManagedUsersQuery,
 } = userApi;

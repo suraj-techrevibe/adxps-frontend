@@ -27,11 +27,6 @@ const sideNavLinks = [
     icon: ReceiptIcon,
   },
   {
-    title: "Managed Users",
-    url: "/managed-users",
-    icon: UsersIcon,
-  },
-  {
     title: "Help Center",
     url: "/help-center",
     icon: HelpCircleIcon,

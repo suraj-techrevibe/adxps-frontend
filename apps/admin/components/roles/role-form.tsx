@@ -91,13 +91,13 @@ export function RoleForm({ initialData, roleId }: RoleFormProps) {
 
   // Simple grouping logic for permissions
   const groupedPermissions: Record<string, string[]> = {
-    "User Management": permissions.filter((p: string) => p.includes("USER") || p.includes("AGENT")),
+    "User Management": permissions.filter((p: string) => p.includes("USER")),
     "Taxation": permissions.filter((p: string) => p.includes("TAX")),
     "Travel": permissions.filter((p: string) => p.includes("TRAVEL")),
     "Consult": permissions.filter((p: string) => p.includes("CONSULT")),
     "Events": permissions.filter((p: string) => p.includes("EVENT")),
     "Others": permissions.filter((p: string) => 
-      !p.includes("USER") && !p.includes("AGENT") && !p.includes("TAX") && 
+      !p.includes("USER") && !p.includes("TAX") &&
       !p.includes("TRAVEL") && !p.includes("CONSULT") && !p.includes("EVENT")
     ),
   };

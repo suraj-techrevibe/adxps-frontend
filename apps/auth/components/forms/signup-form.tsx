@@ -29,8 +29,6 @@ export function SignupForm() {
   const [signupUser, { isLoading }] = useSignupUserMutation();
   const searchParams = useSearchParams();
   const referralCode = searchParams.get("referralCode");
-  const agentReferralId = searchParams.get("referralId");
-  const agentReferralToken = searchParams.get("referralToken");
 
   const form = useForm<SignupFormValues>({
     mode: "onSubmit",
@@ -46,7 +44,7 @@ export function SignupForm() {
 
   async function handleFormSubmit(formValues: SignupFormValues) {
     try {
-      await signupUser({ ...formValues, agentReferralId: agentReferralId ?? undefined, agentReferralToken: agentReferralToken ?? undefined }).unwrap();
+      await signupUser(formValues).unwrap();
       toast.success("Verification email sent. Please check your email.");
       router.push(
         `/verify-account?email=${encodeURIComponent(formValues.email)}&referralCode=${encodeURIComponent(referralCode ?? "")}`

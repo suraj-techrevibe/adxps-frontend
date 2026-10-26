@@ -52,19 +52,26 @@ jobs:
 
           apps=$(echo "$apps" | xargs)
           echo "Changed apps: ${apps:-none}"
-          echo "apps=$apps" >> "$GITHUB_OUTPUT"
+          if [ -n "$apps" ]; then
+            apps_json=$(printf '%s\n' $apps | jq -R . | jq -cs .)
+          else
+            apps_json='[]'
+          fi
+          echo "apps=$apps_json" >> "$GITHUB_OUTPUT"
 
   deploy:
     needs: changes
-    if: needs.changes.outputs.apps != ''
+    if: needs.changes.outputs.apps != '[]'
     runs-on: ubuntu-latest
+    name: Deploy frontend (${{ matrix.app }})
+    strategy:
+      max-parallel: 1
+      matrix:
+        app: ${{ fromJSON(needs.changes.outputs.apps) }}
 
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
-
-      - name: Set changed apps
-        run: echo "CHANGED_APPS=${{ needs.changes.outputs.apps }}" >> "$GITHUB_ENV"
 
       - name: Setup SSH Key
         run: |
@@ -76,7 +83,7 @@ jobs:
       - name: Deploy via SSH
         run: |
           ssh -o StrictHostKeyChecking=no \
-          ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} << 'DEPLOY_EOF'
+          ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "APP='${{ matrix.app }}' bash -s" << 'DEPLOY_EOF'
 
             set -e
 
@@ -131,39 +138,30 @@ jobs:
 
             # ── Back up current builds before compiling ────────────
             # Keep the last working build available if a new build fails.
-            BUILD_BACKUP="/tmp/adxps-next-backup-$$"
+            BUILD_BACKUP="/tmp/adxps-next-backup-$APP-$$"
             mkdir -p "$BUILD_BACKUP"
-            restore_previous_builds() {
-              for app in $CHANGED_APPS; do
-                if [ -d "$BUILD_BACKUP/$app/.next" ]; then
-                  rm -rf "apps/$app/.next"
-                  mv "$BUILD_BACKUP/$app/.next" "apps/$app/.next"
-                fi
-              done
+            restore_previous_build() {
+              if [ -d "$BUILD_BACKUP/.next" ]; then
+                rm -rf "apps/$APP/.next"
+                mv "$BUILD_BACKUP/.next" "apps/$APP/.next"
+              fi
             }
             cleanup_build_backup() {
               rm -rf "$BUILD_BACKUP"
             }
-            trap 'status=$?; if [ "$status" -ne 0 ]; then echo "❌ Build failed; restoring previous builds..."; restore_previous_builds; fi; cleanup_build_backup; exit "$status"' EXIT
+            trap 'status=$?; if [ "$status" -ne 0 ]; then echo "❌ Build failed; restoring previous build for $APP..."; restore_previous_build; fi; cleanup_build_backup; exit "$status"' EXIT
 
             echo "📦 Backing up current builds..."
-            for app in $CHANGED_APPS; do
-              mkdir -p "$BUILD_BACKUP/$app"
-              if [ -d "apps/$app/.next" ]; then
-                mv "apps/$app/.next" "$BUILD_BACKUP/$app/.next"
-              fi
-            done
+            if [ -d "apps/$APP/.next" ]; then
+              mv "apps/$APP/.next" "$BUILD_BACKUP/.next"
+            fi
 
             # ── Kill any leftover build workers ───────────────────
             pkill -f "jest-worker/processChild" || true
 
             # ── Build only changed apps and their dependencies ─────
-            echo "🏗️  Building changed apps with Turbo (sequential)..."
-            turbo_filters=""
-            for app in $CHANGED_APPS; do
-              turbo_filters="$turbo_filters --filter=$app..."
-            done
-            pnpm turbo build $turbo_filters --force --concurrency=1
+            echo "🏗️  Building $APP with Turbo and its workspace dependencies..."
+            pnpm turbo build --filter="$APP..." --force --concurrency=1
 
             cleanup_build_backup
 
@@ -172,21 +170,19 @@ jobs:
             pkill -f "jest-worker/processChild" || true
 
             # ── Restart only changed PM2 processes ─────────────────
-            echo "🔄 Restarting changed PM2 processes..."
-            for app in $CHANGED_APPS; do
-              pm2_app="adxps-$app"
-              if [ "$app" = "kirtan-saanjh" ]; then
-                pm2_app="adxps-kirtan"
-              fi
+            echo "🔄 Restarting PM2 process for $APP..."
+            pm2_app="adxps-$APP"
+            if [ "$APP" = "kirtan-saanjh" ]; then
+              pm2_app="adxps-kirtan"
+            fi
 
-              if pm2 describe "$pm2_app" > /dev/null 2>&1; then
-                echo "  ↻ Restarting $pm2_app..."
-                pm2 restart "$pm2_app"
-              else
-                echo "  ▶ Starting $pm2_app..."
-                pm2 start ecosystem.config.json --only "$pm2_app"
-              fi
-            done
+            if pm2 describe "$pm2_app" > /dev/null 2>&1; then
+              echo "  ↻ Restarting $pm2_app..."
+              pm2 restart "$pm2_app"
+            else
+              echo "  ▶ Starting $pm2_app..."
+              pm2 start ecosystem.config.json --only "$pm2_app"
+            fi
 
             pm2 save
 

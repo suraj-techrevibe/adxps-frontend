@@ -129,10 +129,29 @@ jobs:
             echo "📦 Installing dependencies..."
             pnpm install --frozen-lockfile
 
-            # ── Clean previous build artifacts for changed apps ─────
-            echo "🧹 Cleaning changed app builds..."
+            # ── Back up current builds before compiling ────────────
+            # Keep the last working build available if a new build fails.
+            BUILD_BACKUP="/tmp/adxps-next-backup-$$"
+            mkdir -p "$BUILD_BACKUP"
+            restore_previous_builds() {
+              for app in $CHANGED_APPS; do
+                if [ -d "$BUILD_BACKUP/$app/.next" ]; then
+                  rm -rf "apps/$app/.next"
+                  mv "$BUILD_BACKUP/$app/.next" "apps/$app/.next"
+                fi
+              done
+            }
+            cleanup_build_backup() {
+              rm -rf "$BUILD_BACKUP"
+            }
+            trap 'status=$?; if [ "$status" -ne 0 ]; then echo "❌ Build failed; restoring previous builds..."; restore_previous_builds; fi; cleanup_build_backup; exit "$status"' EXIT
+
+            echo "📦 Backing up current builds..."
             for app in $CHANGED_APPS; do
-              rm -rf apps/$app/.next
+              mkdir -p "$BUILD_BACKUP/$app"
+              if [ -d "apps/$app/.next" ]; then
+                mv "apps/$app/.next" "$BUILD_BACKUP/$app/.next"
+              fi
             done
 
             # ── Kill any leftover build workers ───────────────────
@@ -145,6 +164,8 @@ jobs:
               turbo_filters="$turbo_filters --filter=$app..."
             done
             pnpm turbo build $turbo_filters --force --concurrency=1
+
+            cleanup_build_backup
 
             # ── Kill leftover build workers after build ────────────
             echo "🧹 Cleaning up build workers..."

@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@work
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@workspace/ui/components/select";
 import { Calendar, TrendingUp, Users, DollarSign, Package, Plane, CalendarCheck, FileText } from "lucide-react";
 import { useGetDashboardAnalyticsQuery, useGetEventAnalyticsQuery, useGetTravelAnalyticsQuery, useGetConsultAnalyticsQuery, useGetTaxationAnalyticsQuery, EventAnalyticsPeriod } from "@/store/api/analytics-api";
+import { DashboardOverview } from "@/components/analytics/dashboard-overview";
 const AnalyticsDashboard: React.FC = () => {
   const [period, setPeriod] = useState("30d");
   const [activeTab, setActiveTab] = useState("dashboard");
@@ -229,6 +230,22 @@ const AnalyticsDashboard: React.FC = () => {
       </CardContent>
     </Card>
   );
+
+  if (activeTab === "dashboard") {
+    return (
+      <DashboardOverview
+        period={period}
+        setPeriod={setPeriod}
+        onRefresh={() => window.location.reload()}
+        isLoading={isLoading}
+        data={dashboardData}
+        eventData={eventData}
+        travelData={travelData}
+        formatCurrency={formatCurrency}
+      />
+    );
+  }
+
   return (
     <div className="w-full min-w-0 space-y-4 overflow-x-hidden px-3 py-4 sm:space-y-6 sm:px-4 lg:px-6">
       {/* Header */}

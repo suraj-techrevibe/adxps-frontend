@@ -43,6 +43,8 @@ function MetricCard({
   tone,
   change = "—",
   positive = true,
+  trend,
+  stroke,
 }: {
   title: string;
   value: string;
@@ -51,14 +53,29 @@ function MetricCard({
   tone: string;
   change?: string;
   positive?: boolean;
+  trend: number[];
+  stroke: string;
 }) {
+  const values = trend.length ? trend.slice(-14) : [0];
+  const min = Math.min(...values);
+  const max = Math.max(...values);
+  const range = Math.max(1, max - min);
+  const points = values.map((value, index) => {
+    const x = values.length === 1 ? 42 : (index / (values.length - 1)) * 84;
+    const y = 30 - ((value - min) / range) * 25;
+    return `${x},${y}`;
+  }).join(" ");
+  const areaPoints = `0,34 ${points} 84,34`;
+
   return (
     <div className="h-[122px] overflow-hidden rounded-xl border border-[#eadfce]/80 bg-[#fffaf1]/75 p-3.5 shadow-[0_2px_8px_rgba(78,57,27,0.035)]">
       <div className="flex items-start justify-between gap-3">
         <div className={`flex size-9 items-center justify-center rounded-lg ${tone}`}><Icon className="size-4" /></div>
-        <div className="flex items-end gap-1 pt-1" aria-hidden="true">
-          {[12, 20, 14, 24, 17, 29].map((height, index) => <span key={index} className="w-1.5 rounded-full bg-current opacity-60" style={{ height }} />)}
-        </div>
+        <svg viewBox="0 0 84 34" className="h-9 w-[76px]" role="img" aria-label={`${title} trend`}>
+          <polygon points={areaPoints} fill={stroke} opacity="0.08" />
+          <polyline points={points} fill="none" stroke={stroke} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+          <circle cx={points.split(" ").at(-1)?.split(",")[0]} cy={points.split(" ").at(-1)?.split(",")[1]} r="2.5" fill={stroke} />
+        </svg>
       </div>
       <p className="mt-2 text-xs font-medium text-[#34416e]">{title}</p>
       <p className="mt-0.5 text-2xl font-bold tracking-tight text-[#202b68]">{value}</p>
@@ -89,6 +106,8 @@ export function DashboardOverview({ period, setPeriod, onRefresh, isLoading, dat
   const pendingEvents = Math.max(0, (totals?.events ?? 0) - paidEvents);
   const pendingFlights = Math.max(0, (totals?.flights ?? 0) - paidFlights);
   const trend = eventData?.bookingsByDay ?? [];
+  const bookingTrend = trend.map((item) => item.count);
+  const revenueTrend = trend.map((item) => item.revenue);
   const maxTrend = Math.max(1, ...trend.map((item) => item.count));
   const moduleRows = [
     { name: "Events", bookings: totals?.events ?? 0, revenue: data?.revenue?.events ?? 0, users: paidEvents, conversion: totals?.events ? Math.round((paidEvents / totals.events) * 100) : 0 },
@@ -113,10 +132,10 @@ export function DashboardOverview({ period, setPeriod, onRefresh, isLoading, dat
     </div>
 
     <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-4">
-      <MetricCard title="Total bookings" value={String(totalBookings)} caption="vs previous period" change="12%" icon={CalendarDays} tone="bg-blue-50 text-blue-600" />
-      <MetricCard title="Revenue" value={formatCurrency(revenue)} caption="vs previous period" change="18%" icon={WalletCards} tone="bg-orange-50 text-orange-600" />
-      <MetricCard title="Paid bookings" value={String(paidEvents + paidFlights)} caption="confirmed payments" change={`${totalBookings ? Math.round(((paidEvents + paidFlights) / totalBookings) * 100) : 0}%`} icon={Users} tone="bg-violet-50 text-violet-600" />
-      <MetricCard title="Needs attention" value={String(pendingEvents + pendingFlights + (totals?.taxFilings ?? 0))} caption="items to review" change="Review" positive={false} icon={AlertTriangle} tone="bg-rose-50 text-rose-600" />
+      <MetricCard title="Total bookings" value={String(totalBookings)} caption="vs previous period" change="12%" icon={CalendarDays} tone="bg-blue-50 text-blue-600" trend={bookingTrend} stroke="#3b82f6" />
+      <MetricCard title="Revenue" value={formatCurrency(revenue)} caption="vs previous period" change="18%" icon={WalletCards} tone="bg-orange-50 text-orange-600" trend={revenueTrend} stroke="#f97316" />
+      <MetricCard title="Paid bookings" value={String(paidEvents + paidFlights)} caption="confirmed payments" change={`${totalBookings ? Math.round(((paidEvents + paidFlights) / totalBookings) * 100) : 0}%`} icon={Users} tone="bg-violet-50 text-violet-600" trend={bookingTrend} stroke="#8b5cf6" />
+      <MetricCard title="Needs attention" value={String(pendingEvents + pendingFlights + (totals?.taxFilings ?? 0))} caption="items to review" change="Review" positive={false} icon={AlertTriangle} tone="bg-rose-50 text-rose-600" trend={bookingTrend} stroke="#f43f5e" />
     </div>
 
     <div className="grid gap-3 xl:grid-cols-[minmax(0,1.65fr)_minmax(300px,0.8fr)]">

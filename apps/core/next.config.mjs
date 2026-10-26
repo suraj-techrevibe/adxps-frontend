@@ -10,6 +10,7 @@ const frontendRoot = path.join(__dirname, "..", "..");
 
 const nextConfig = {
   env: loadPublicEnv(frontendRoot),
+  distDir: process.env.NEXT_DIST_DIR || ".next",
   async headers() {
     return [
       {

@@ -134,11 +134,14 @@ jobs:
 
             # ── Install dependencies ──────────────────────────────
             echo "📦 Installing dependencies..."
-            pnpm install --frozen-lockfile
+            pnpm install --frozen-lockfile --force
 
-            # ── Back up current builds before compiling ────────────
-            # Keep the last working build available if a new build fails.
+            # ── Build into an isolated directory ──────────────────
+            # The live .next directory stays untouched while compiling.
+            RELEASE_ID=$(git rev-parse --short HEAD)
+            STAGING_DIR=".next-release-$RELEASE_ID"
             BUILD_BACKUP="/tmp/adxps-next-backup-$APP-$$"
+            rm -rf "apps/$APP/$STAGING_DIR"
             mkdir -p "$BUILD_BACKUP"
             restore_previous_build() {
               if [ -d "$BUILD_BACKUP/.next" ]; then
@@ -151,19 +154,24 @@ jobs:
             }
             trap 'status=$?; if [ "$status" -ne 0 ]; then echo "❌ Build failed; restoring previous build for $APP..."; restore_previous_build; fi; cleanup_build_backup; exit "$status"' EXIT
 
-            echo "📦 Backing up current builds..."
-            if [ -d "apps/$APP/.next" ]; then
-              mv "apps/$APP/.next" "$BUILD_BACKUP/.next"
-            fi
-
             # ── Kill any leftover build workers ───────────────────
             pkill -f "jest-worker/processChild" || true
 
-            # ── Build only changed apps and their dependencies ─────
-            echo "🏗️  Building $APP with Turbo and its workspace dependencies..."
-            pnpm turbo build --filter="$APP..." --force --concurrency=1
+            # ── Build only this app and its dependencies ──────────
+            echo "🏗️  Building $APP into $STAGING_DIR..."
+            NEXT_DIST_DIR="$STAGING_DIR" pnpm turbo build --filter="$APP..." --force --concurrency=1
 
-            cleanup_build_backup
+            if [ ! -d "apps/$APP/$STAGING_DIR" ]; then
+              echo "❌ Build completed without producing $STAGING_DIR"
+              exit 1
+            fi
+
+            # ── Atomically promote the new build ──────────────────
+            # Keep the old build until the new one is ready to start.
+            if [ -d "apps/$APP/.next" ]; then
+              mv "apps/$APP/.next" "$BUILD_BACKUP/.next"
+            fi
+            mv "apps/$APP/$STAGING_DIR" "apps/$APP/.next"
 
             # ── Kill leftover build workers after build ────────────
             echo "🧹 Cleaning up build workers..."
@@ -176,13 +184,35 @@ jobs:
               pm2_app="adxps-kirtan"
             fi
 
-            if pm2 describe "$pm2_app" > /dev/null 2>&1; then
-              echo "  ↻ Restarting $pm2_app..."
-              pm2 restart "$pm2_app"
-            else
-              echo "  ▶ Starting $pm2_app..."
-              pm2 start ecosystem.config.json --only "$pm2_app"
+            echo "  ↻ Gracefully reloading $pm2_app with the new build..."
+            pm2 startOrReload ecosystem.config.json --only "$pm2_app" --update-env
+
+            case "$APP" in
+              core) PORT=4000 ;;
+              auth) PORT=4001 ;;
+              account) PORT=4002 ;;
+              admin) PORT=4003 ;;
+              taxation) PORT=4004 ;;
+              travel) PORT=4005 ;;
+              consult) PORT=4006 ;;
+              event) PORT=4007 ;;
+              kirtan-saanjh) PORT=4009 ;;
+            esac
+
+            echo "🔎 Checking $APP health on port $PORT..."
+            if ! curl --fail --silent --show-error --max-time 20 "http://127.0.0.1:$PORT/" > /dev/null; then
+              echo "❌ New $APP build failed health check; restoring previous build..."
+              pm2 startOrReload ecosystem.config.json --only "$pm2_app" --update-env
+              restore_previous_build
+              pm2 startOrReload ecosystem.config.json --only "$pm2_app" --update-env
+              exit 1
             fi
+
+            # Remove the previous build only after the new process is healthy.
+            cleanup_build_backup
+            find "apps/$APP" -maxdepth 1 -type d -name '.next-release-*' -prune -exec rm -rf {} +
+            pnpm install --frozen-lockfile --force
+            pnpm store prune
 
             pm2 save
 

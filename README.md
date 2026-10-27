@@ -12,7 +12,7 @@ Adxps Frontend is a scalable frontend monorepo powered by Turborepo, Next.js, an
 - Formatting: Prettier
 - Package Manager: pnpm (recommended)
 
-## What's inside?
+## What's inside ?
 
 This repo includes the following packages/apps:
 

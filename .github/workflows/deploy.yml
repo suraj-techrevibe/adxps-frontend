@@ -199,10 +199,19 @@ jobs:
               kirtan-saanjh) PORT=4009 ;;
             esac
 
-            echo "🔎 Checking $APP health on port $PORT..."
+            # Probe a route that exists in each app. The auth app intentionally
+            # has no root page, so probing "/" would return a valid 404 and
+            # incorrectly roll back a healthy deployment.
+            case "$APP" in
+              auth) HEALTH_PATH="/login" ;;
+              admin) HEALTH_PATH="/dashboard" ;;
+              *) HEALTH_PATH="/" ;;
+            esac
+
+            echo "🔎 Checking $APP health on port $PORT$HEALTH_PATH..."
             healthy="false"
             for attempt in $(seq 1 30); do
-              if curl --fail --silent --show-error --max-time 5 "http://127.0.0.1:$PORT/" > /dev/null; then
+              if curl --fail --silent --show-error --max-time 5 "http://127.0.0.1:$PORT$HEALTH_PATH" > /dev/null; then
                 healthy="true"
                 break
               fi

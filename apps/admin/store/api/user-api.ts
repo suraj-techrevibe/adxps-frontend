@@ -28,6 +28,20 @@ const userApi = apiSlice.injectEndpoints({
           : [{ type: "Users", id: "PARTIAL-LIST" }],
     }),
 
+    inviteUser: builder.mutation<{ message: string; user: User }, {
+      name: string;
+      email: string;
+      phone: string;
+      role: string;
+    }>({
+      query: (body) => ({
+        url: "/users/invite",
+        method: "POST",
+        body,
+      }),
+      invalidatesTags: [{ type: "Users", id: "PARTIAL-LIST" }],
+    }),
+
     searchUsers: builder.query<User[], string>({
       query: (searchTerm) => ({
         url: `/users?search=${encodeURIComponent(searchTerm)}`,
@@ -82,6 +96,7 @@ export const {
   useGetProfileQuery,
   useLazyGetProfileQuery,
   useGetUsersQuery,
+  useInviteUserMutation,
   useLazyGetUsersQuery,
   useSearchUsersQuery,
   useLazySearchUsersQuery,

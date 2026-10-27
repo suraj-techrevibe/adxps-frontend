@@ -3,6 +3,9 @@ import { Metadata } from "next";
 
 import { UserTable } from "@/components/user/user-table";
 import { ListLayout } from "@/components/layout/list-layout";
+import Link from "next/link";
+import { Button } from "@workspace/ui/components/button";
+import { UserPlusIcon } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Users - Admin Panel",
@@ -10,7 +13,18 @@ export const metadata: Metadata = {
 
 export default function UserListPage() {
   return (
-    <ListLayout title="Users" subtitle="Here's a list of all the users.">
+    <ListLayout
+      title="Users"
+      subtitle="Manage platform users and invite administrators with RBAC access."
+      actionBar={
+        <Button asChild>
+          <Link href="/users/invite">
+            <UserPlusIcon className="mr-2 size-4" />
+            Invite user
+          </Link>
+        </Button>
+      }
+    >
       <UserTable />
     </ListLayout>
   );

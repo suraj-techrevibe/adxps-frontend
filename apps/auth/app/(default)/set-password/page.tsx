@@ -32,7 +32,7 @@ export default function SetPasswordPage() {
 
         <h1 className="text-xl font-bold">Set Your Password</h1>
         <p className="text-center text-sm text-muted-foreground">
-          Your organiser account is ready. Set a password to activate it.
+          Your ADXPS account is ready. Set a password to activate it.
         </p>
       </div>
 

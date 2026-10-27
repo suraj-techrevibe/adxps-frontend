@@ -25,6 +25,7 @@ import { UserRoleEnum } from "@workspace/types/user";
 import { useGetRolesQuery } from "@/store/api/role-api";
 import { useInviteUserMutation } from "@/store/api/user-api";
 
+// Keep invitation UI changes scoped to the admin deployment module.
 const inviteUserSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Enter a valid email address"),

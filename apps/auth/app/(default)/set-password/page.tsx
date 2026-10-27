@@ -10,6 +10,7 @@ export const metadata: Metadata = {
   description: "Set your password to activate your ADXPS organiser account.",
 };
 
+// Shared password setup is used by both invited users and other account activations.
 export default function SetPasswordPage() {
   return (
     <div className="flex flex-col gap-6">

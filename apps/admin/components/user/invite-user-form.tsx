@@ -17,6 +17,7 @@ import {
   FormMessage,
 } from "@workspace/ui/components/form";
 import { Input } from "@workspace/ui/components/input";
+import { PhoneInput, isValidPhoneNumber } from "@workspace/ui/components/phone-input";
 import { Button } from "@workspace/ui/components/button";
 import { toast } from "@workspace/ui/components/sonner";
 import { ApiErrorResponse } from "@workspace/types/response";
@@ -29,7 +30,7 @@ import { useInviteUserMutation } from "@/store/api/user-api";
 const inviteUserSchema = z.object({
   name: z.string().trim().min(2, "Name must be at least 2 characters"),
   email: z.string().email("Enter a valid email address"),
-  phone: z.string().min(10, "Phone number must be at least 10 digits"),
+  phone: z.string().min(1, "Phone number is required").refine(isValidPhoneNumber, "Enter a valid phone number"),
   role: z.string().min(1, "Select a role"),
 });
 
@@ -98,7 +99,15 @@ export function InviteUserForm() {
           <FormField control={form.control} name="phone" render={({ field }) => (
             <FormItem>
               <FormLabel>Phone number</FormLabel>
-              <FormControl><Input placeholder="+61 400 000 000" {...field} /></FormControl>
+              <FormControl>
+                <PhoneInput
+                  value={field.value || undefined}
+                  onChange={field.onChange}
+                  placeholder="Enter phone number"
+                  defaultCountry="AU"
+                  className="w-full"
+                />
+              </FormControl>
               <FormMessage />
             </FormItem>
           )} />

@@ -18,7 +18,7 @@ export default function UserListPage() {
       title="Users"
       subtitle="Manage platform users and invite administrators with RBAC access."
       actionBar={
-        <PermissionGate permission="USER_INVITE">
+        <PermissionGate permission="MANAGE_USERS">
           <Button asChild>
             <Link href="/users/invite">
               <UserPlusIcon className="mr-2 size-4" />Invite user

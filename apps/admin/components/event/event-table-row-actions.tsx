@@ -31,9 +31,8 @@ import {
   useDeleteEventMutation,
 } from "@/store/api/event-api";
 import { EventInfo, EventStatusEnum } from "@workspace/types/event";
-import { useAppSelector } from "@/hooks/use-app-selector";
-import { UserRoleEnum } from "@workspace/types/user";
 import { EventGuestInviteDialog } from "@/components/event/event-guest-invite-dialog";
+import { PermissionGate } from "@/components/shared/permission-gate";
 
 interface EventTableRowActionsProps {
   row: Row<EventInfo>;
@@ -45,7 +44,6 @@ export function EventTableRowActions({ row }: EventTableRowActionsProps) {
   const [approveEvent] = useApproveEventMutation();
   const [rejectEvent] = useRejectEventMutation();
   const [deleteEvent, { isLoading: deleting }] = useDeleteEventMutation();
-  const profile = useAppSelector((state) => state.profile.info);
 
   async function handleDelete() {
     try {
@@ -82,28 +80,23 @@ export function EventTableRowActions({ row }: EventTableRowActionsProps) {
           </DropdownMenuItem>
         </Link>
 
-        {/* Show Manage Users button only for super admin and module admin (not agents) */}
-        {profile && 
-         (profile.role === UserRoleEnum.SUPER_ADMIN || 
-          profile.role === UserRoleEnum.EVENT_ADMIN ||
-          profile.role === UserRoleEnum.TRAVEL_ADMIN ||
-          profile.role === UserRoleEnum.CONSULT_ADMIN ||
-          profile.role === UserRoleEnum.TAXATION_ADMIN) && (
+        <PermissionGate permission="VIEW_EVENT_USERS">
           <Link href={`/events/${row.original.id}/manage-users`} prefetch={false}>
             <DropdownMenuItem>
               <UsersIcon className="mr-2 h-4 w-4" />
               Manage Users
             </DropdownMenuItem>
           </Link>
-        )}
+        </PermissionGate>
 
-        <DropdownMenuItem onClick={() => setIsInviteDialogOpen(true)}>
-          <MailPlusIcon className="mr-2 h-4 w-4" />
-          Invite Guest
-        </DropdownMenuItem>
+        <PermissionGate permission="MANAGE_EVENT_BOOKINGS">
+          <DropdownMenuItem onClick={() => setIsInviteDialogOpen(true)}>
+            <MailPlusIcon className="mr-2 h-4 w-4" />Invite Guest
+          </DropdownMenuItem>
+        </PermissionGate>
 
         {row.original.status === EventStatusEnum.PENDING_REVIEW && (
-          <>
+          <PermissionGate permission="MANAGE_EVENTS">
             <DropdownMenuItem
               onClick={async () => {
                 try {
@@ -128,17 +121,18 @@ export function EventTableRowActions({ row }: EventTableRowActionsProps) {
             >
               Reject
             </DropdownMenuItem>
-          </>
+          </PermissionGate>
         )}
         <DropdownMenuSeparator />
-        <DropdownMenuItem
-          className="text-destructive focus:text-destructive"
-          disabled={deleting}
-          onSelect={(e) => { e.preventDefault(); setDeleteDialogOpen(true); }}
-        >
-          <Trash2Icon className="mr-2 h-4 w-4" />
-          Delete
-        </DropdownMenuItem>
+        <PermissionGate permission="MANAGE_EVENTS">
+          <DropdownMenuItem
+            className="text-destructive focus:text-destructive"
+            disabled={deleting}
+            onSelect={(e) => { e.preventDefault(); setDeleteDialogOpen(true); }}
+          >
+            <Trash2Icon className="mr-2 h-4 w-4" />Delete
+          </DropdownMenuItem>
+        </PermissionGate>
       </DropdownMenuContent>
     </DropdownMenu>
 

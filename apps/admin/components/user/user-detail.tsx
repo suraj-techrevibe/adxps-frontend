@@ -132,7 +132,7 @@ function InvitationCard({
           </p>
         )}
         {isPending && (
-          <PermissionGate permission="USER_INVITATION_MANAGE">
+          <PermissionGate permission="MANAGE_USERS">
             <div className="flex flex-wrap gap-2">
               <Button size="sm" variant="outline" onClick={onResend} disabled={resending}>
                 <RotateCwIcon className="mr-2 size-4" />Resend

@@ -3,7 +3,7 @@
 import React from "react";
 import { Loader2Icon } from "lucide-react";
 
-import { UserRoleEnum, hasAdminPortalAccess } from "@workspace/types/user";
+import { hasAdminPortalAccess } from "@workspace/types/user";
 import { useAppDispatch } from "@/hooks/use-app-dispatch";
 import { useAppSelector } from "@/hooks/use-app-selector";
 import { useLogoutUserMutation } from "@/store/api/auth-api";
@@ -13,12 +13,12 @@ import { canAccessAdminPath } from "@/lib/access";
 import { usePathname } from "next/navigation";
 
 type AccessControlLayoutProps = {
-  allowedRoles?: UserRoleEnum[];
+  requiredPermissions?: string[];
   children: React.ReactNode;
 };
 
 export function AccessControlLayout({
-  allowedRoles = [],
+  requiredPermissions = [],
   children,
 }: AccessControlLayoutProps) {
   const dispatch = useAppDispatch();
@@ -27,14 +27,11 @@ export function AccessControlLayout({
   const pathname = usePathname();
   const [logoutUser] = useLogoutUserMutation();
 
-  const hasAllowedRole = Boolean(
-    profile &&
-      (allowedRoles.length === 0 ||
-        allowedRoles.includes(profile.role) ||
-        profile.authorizedPermissions?.includes("GET_DASHBOARD_ANALYTICS"))
+  const hasRequiredPermissions = Boolean(
+    profile && requiredPermissions.every((permission) => profile.authorizedPermissions?.includes(permission)),
   );
   const isAuthorized = Boolean(
-    profile && hasAdminPortalAccess(profile) && hasAllowedRole
+    profile && hasAdminPortalAccess(profile) && hasRequiredPermissions
   );
   const isPathAuthorized = isAuthorized && canAccessAdminPath(profile, pathname);
 

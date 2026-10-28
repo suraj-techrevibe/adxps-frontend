@@ -18,7 +18,7 @@ import {
 
 import { navLinks } from "@/constants/shared/nav-links";
 import { useAppSelector } from "@/hooks/use-app-selector";
-import { hasModuleAccess } from "@/lib/access";
+import { canAccessNavItem } from "@/lib/access";
 
 export function Sidebar({
   variant,
@@ -55,22 +55,12 @@ export function Sidebar({
 
       <SidebarContent>
         {navLinks.map((item) => {
-          const isModuleAuthorized = hasModuleAccess(profile, item.module);
-
           // Check if user has access to any sublinks in this group
-          const hasAccessToAnySublink = item.sublinks.some((subitem) => {
-            // Role-based check (ADMIN, SUPER_ADMIN with explicit roles)
-            if (profile?.role && subitem.roles.includes(profile.role))
-              return true;
+          const hasAccessToAnySublink = item.sublinks.some((subitem) =>
+            canAccessNavItem(profile, item, subitem.url),
+          );
 
-            // Module-based check: if this nav group's module is authorized
-            if (hasModuleAccess(profile, item.module))
-              return true;
-
-            return false;
-          });
-
-          if (!isModuleAuthorized || !hasAccessToAnySublink) {
+          if (!hasAccessToAnySublink) {
             return null;
           }
 
@@ -80,11 +70,7 @@ export function Sidebar({
               <SidebarGroupContent>
                 <SidebarMenu>
                   {item.sublinks.map((subitem) => {
-                    const hasRoleAccess =
-                      profile?.role && subitem.roles.includes(profile.role);
-                    const hasModuleAccessForItem = hasModuleAccess(profile, item.module);
-
-                    if (hasRoleAccess || hasModuleAccessForItem) {
+                    if (canAccessNavItem(profile, item, subitem.url)) {
                       return (
                         <SidebarMenuItem key={subitem.title}>
                           <SidebarMenuButton

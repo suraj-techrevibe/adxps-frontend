@@ -120,7 +120,7 @@ export function UserTableRowActions({ row }: UserTableRowActionsProps) {
             <DropdownMenuItem>View</DropdownMenuItem>
           </Link>
 
-          <PermissionGate permission="USER_ROLE_UPDATE">
+          <PermissionGate permission="MANAGE_USERS">
             <DropdownMenuSub>
               <DropdownMenuSubTrigger disabled={isSelf}>Change Role</DropdownMenuSubTrigger>
               <DropdownMenuSubContent>
@@ -138,7 +138,7 @@ export function UserTableRowActions({ row }: UserTableRowActionsProps) {
           </PermissionGate>
 
           {row.original.invitationStatus === "PENDING" && (
-            <PermissionGate permission="USER_INVITATION_MANAGE">
+            <PermissionGate permission="MANAGE_USERS">
               <DropdownMenuItem disabled={resending} onSelect={handleResendInvitation}>
                 <RotateCwIcon className="mr-2 h-4 w-4" />Resend invitation
               </DropdownMenuItem>
@@ -149,7 +149,7 @@ export function UserTableRowActions({ row }: UserTableRowActionsProps) {
           )}
 
           <DropdownMenuSeparator />
-          <PermissionGate permission="USER_DELETE">
+          <PermissionGate permission="MANAGE_USERS">
             <DropdownMenuItem
               className="text-destructive focus:text-destructive"
               disabled={isSelf || deleting}

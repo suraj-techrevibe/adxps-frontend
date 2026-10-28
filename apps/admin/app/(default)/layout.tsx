@@ -7,7 +7,6 @@ import {
 import { Header } from "@/components/shared/header";
 import { Sidebar } from "@/components/shared/sidebar";
 import { AccessControlLayout } from "@/components/layout/access-control-layout";
-import { UserRoleEnum } from "@workspace/types/user";
 
 export default function DefaultLayout({
   children,
@@ -15,14 +14,7 @@ export default function DefaultLayout({
   children: React.ReactNode;
 }) {
   return (
-    <AccessControlLayout allowedRoles={[
-      UserRoleEnum.ADMIN,
-      UserRoleEnum.SUPER_ADMIN,
-      UserRoleEnum.EVENT_ADMIN,
-      UserRoleEnum.TRAVEL_ADMIN,
-      UserRoleEnum.CONSULT_ADMIN,
-      UserRoleEnum.TAXATION_ADMIN,
-    ]}>
+    <AccessControlLayout>
       <SidebarProvider>
         <Sidebar variant="inset" />
         <SidebarInset className="overflow-x-hidden">

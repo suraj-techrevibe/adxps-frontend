@@ -71,21 +71,13 @@ type UserUpdatePayload = {
   };
 };
 
-const ADMIN_PORTAL_ROLES = [
-  UserRoleEnum.ADMIN,
-  UserRoleEnum.SUPER_ADMIN,
-] as const;
-
 const hasAdminPortalAccess = (
   user: Pick<User, "role" | "authorizedPermissions">
-) =>
-  ADMIN_PORTAL_ROLES.includes(user.role as (typeof ADMIN_PORTAL_ROLES)[number]) ||
-  user.authorizedPermissions?.includes("GET_DASHBOARD_ANALYTICS") === true;
+) => Boolean(user.authorizedPermissions?.length);
 
 export { 
   type User, 
   type UserUpdatePayload,
-  ADMIN_PORTAL_ROLES,
   hasAdminPortalAccess
 };
 

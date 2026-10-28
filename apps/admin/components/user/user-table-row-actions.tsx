@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Row } from "@tanstack/react-table";
-import { EllipsisIcon, Trash2Icon } from "lucide-react";
+import { EllipsisIcon, MailIcon, RotateCwIcon, Trash2Icon } from "lucide-react";
 
 import {
   DropdownMenu,
@@ -32,8 +32,14 @@ import { Button } from "@workspace/ui/components/button";
 import { User } from "@workspace/types/user";
 import { userRoles as defaultRoles } from "@/constants/user/user-roles";
 import { useAppSelector } from "@/hooks/use-app-selector";
-import { useUpdateUserRoleByIdMutation, useDeleteUserMutation } from "@/store/api/user-api";
+import {
+  useUpdateUserRoleByIdMutation,
+  useDeleteUserMutation,
+  useResendUserInvitationMutation,
+  useRevokeUserInvitationMutation,
+} from "@/store/api/user-api";
 import { useGetRolesQuery } from "@/store/api/role-api";
+import { PermissionGate } from "@/components/shared/permission-gate";
 
 interface UserTableRowActionsProps {
   row: Row<User>;
@@ -45,6 +51,9 @@ export function UserTableRowActions({ row }: UserTableRowActionsProps) {
 
   const [updateUserRole] = useUpdateUserRoleByIdMutation();
   const [deleteUser, { isLoading: deleting }] = useDeleteUserMutation();
+  const [resendInvitation, { isLoading: resending }] = useResendUserInvitationMutation();
+  const [revokeInvitation, { isLoading: revoking }] = useRevokeUserInvitationMutation();
+  const [revokeInvitationDialogOpen, setRevokeInvitationDialogOpen] = useState(false);
   const { data: rolesData } = useGetRolesQuery("limit=100");
   
   const roles = rolesData?.results?.map((r: any) => ({ label: r.name, value: r.name })) || defaultRoles;
@@ -73,6 +82,25 @@ export function UserTableRowActions({ row }: UserTableRowActionsProps) {
     }
   }
 
+  async function handleResendInvitation() {
+    try {
+      await resendInvitation(row.original.id).unwrap();
+      toast.success("Invitation resent");
+    } catch {
+      toast.error("Failed to resend invitation");
+    }
+  }
+
+  async function handleRevokeInvitation() {
+    try {
+      await revokeInvitation(row.original.id).unwrap();
+      setRevokeInvitationDialogOpen(false);
+      toast.success("Invitation revoked");
+    } catch {
+      toast.error("Failed to revoke invitation");
+    }
+  }
+
   const isSelf = profile?.id === row.original.id;
 
   return (
@@ -92,36 +120,44 @@ export function UserTableRowActions({ row }: UserTableRowActionsProps) {
             <DropdownMenuItem>View</DropdownMenuItem>
           </Link>
 
-          <DropdownMenuSub>
-            <DropdownMenuSubTrigger disabled={isSelf}>
-              Change Role
-            </DropdownMenuSubTrigger>
-            <DropdownMenuSubContent>
-              {roles.map((role: any) => {
-                return (
+          <PermissionGate permission="USER_ROLE_UPDATE">
+            <DropdownMenuSub>
+              <DropdownMenuSubTrigger disabled={isSelf}>Change Role</DropdownMenuSubTrigger>
+              <DropdownMenuSubContent>
+                {roles.map((role: any) => (
                   <DropdownMenuCheckboxItem
                     key={role.value}
                     checked={row.original.role === role.value}
-                    onCheckedChange={(value) =>
-                      value && handleChangeUserRole(role.value)
-                    }
+                    onCheckedChange={(value) => value && handleChangeUserRole(role.value)}
                   >
                     {role.label}
                   </DropdownMenuCheckboxItem>
-                );
-              })}
-            </DropdownMenuSubContent>
-          </DropdownMenuSub>
+                ))}
+              </DropdownMenuSubContent>
+            </DropdownMenuSub>
+          </PermissionGate>
+
+          {row.original.invitationStatus === "PENDING" && (
+            <PermissionGate permission="USER_INVITATION_MANAGE">
+              <DropdownMenuItem disabled={resending} onSelect={handleResendInvitation}>
+                <RotateCwIcon className="mr-2 h-4 w-4" />Resend invitation
+              </DropdownMenuItem>
+              <DropdownMenuItem disabled={revoking} onSelect={() => setRevokeInvitationDialogOpen(true)}>
+                <MailIcon className="mr-2 h-4 w-4" />Revoke invitation
+              </DropdownMenuItem>
+            </PermissionGate>
+          )}
 
           <DropdownMenuSeparator />
-          <DropdownMenuItem
-            className="text-destructive focus:text-destructive"
-            disabled={isSelf || deleting}
-            onSelect={(e) => { e.preventDefault(); setDeleteDialogOpen(true); }}
-          >
-            <Trash2Icon className="mr-2 h-4 w-4" />
-            Delete User
-          </DropdownMenuItem>
+          <PermissionGate permission="USER_DELETE">
+            <DropdownMenuItem
+              className="text-destructive focus:text-destructive"
+              disabled={isSelf || deleting}
+              onSelect={(e) => { e.preventDefault(); setDeleteDialogOpen(true); }}
+            >
+              <Trash2Icon className="mr-2 h-4 w-4" />Delete User
+            </DropdownMenuItem>
+          </PermissionGate>
         </DropdownMenuContent>
       </DropdownMenu>
 
@@ -141,6 +177,21 @@ export function UserTableRowActions({ row }: UserTableRowActionsProps) {
             >
               Delete
             </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+
+      <AlertDialog open={revokeInvitationDialogOpen} onOpenChange={setRevokeInvitationDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Revoke invitation?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {row.original.name} will no longer be able to use the current password setup link.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>Cancel</AlertDialogCancel>
+            <AlertDialogAction onClick={handleRevokeInvitation} disabled={revoking}>Revoke invitation</AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>

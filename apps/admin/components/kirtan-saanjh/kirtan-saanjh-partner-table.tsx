@@ -75,7 +75,7 @@ export function KirtanSaanjhPartnerTable() {
     return resolvedQueryString;
   }, [columnFilters, sorting, pagination, fiscalYearFilter]);
 
-  const { data: partners, isLoading } =
+  const { data: partners, isLoading, isFetching, isError, refetch } =
     useGetKirtanSaanjhPartnersQuery(queryString);
 
   const table = useReactTable({
@@ -110,7 +110,7 @@ export function KirtanSaanjhPartnerTable() {
         fiscalYearFilter={fiscalYearFilter}
         onFiscalYearFilterChange={handleFiscalYearFilterChange}
       />
-      <DataTable table={table} isLoading={isLoading} />
+      <DataTable table={table} isLoading={isLoading} isFetching={isFetching} error={isError} onRetry={refetch} />
       <DataTablePagination table={table} />
     </div>
   );

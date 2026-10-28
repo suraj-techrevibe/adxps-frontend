@@ -17,7 +17,6 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
-  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@workspace/ui/components/dropdown-menu";
 import {
@@ -254,7 +253,7 @@ export function OrganizerRequestTable() {
 
   const queryString = params.toString();
 
-  const { data, isLoading } = useGetOrganizerRequestsQuery(queryString);
+  const { data, isLoading, isFetching, isError, refetch } = useGetOrganizerRequestsQuery(queryString);
 
   const table = useReactTable({
     data: data?.results ?? [],
@@ -298,7 +297,7 @@ export function OrganizerRequestTable() {
         </div>
       </div>
 
-      <DataTable table={table} isLoading={isLoading} />
+      <DataTable table={table} isLoading={isLoading} isFetching={isFetching} error={isError} onRetry={refetch} />
       <DataTablePagination table={table} />
     </div>
   );

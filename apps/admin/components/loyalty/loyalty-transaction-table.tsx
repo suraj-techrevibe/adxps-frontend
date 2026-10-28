@@ -73,7 +73,7 @@ export function LoyaltyTransactionTable() {
     return resolvedQueryString;
   }, [columnFilters, sorting, pagination, fiscalYearFilter]);
 
-  const { data: loyaltyTransactions, isLoading } =
+  const { data: loyaltyTransactions, isLoading, isFetching, isError, refetch } =
     useGetLoyaltyTransactionsQuery(queryString);
 
   const table = useReactTable({
@@ -108,7 +108,7 @@ export function LoyaltyTransactionTable() {
         fiscalYearFilter={fiscalYearFilter}
         onFiscalYearFilterChange={handleFiscalYearFilterChange}
       />
-      <DataTable table={table} isLoading={isLoading} />
+      <DataTable table={table} isLoading={isLoading} isFetching={isFetching} error={isError} onRetry={refetch} />
       <DataTablePagination table={table} />
     </div>
   );

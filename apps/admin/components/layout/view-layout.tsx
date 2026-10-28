@@ -35,6 +35,8 @@ export function ViewLayout({
             size="icon"
             variant="outline"
             className="cursor-pointer"
+            aria-label={`Back to ${fallbackRoute}`}
+            title="Back"
             onClick={goBack}
           >
             <ChevronLeftIcon className="size-4" />

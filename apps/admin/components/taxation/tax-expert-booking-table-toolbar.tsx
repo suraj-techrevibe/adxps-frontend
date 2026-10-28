@@ -3,12 +3,9 @@
 import { Table } from "@tanstack/react-table";
 
 import { DataTableViewOptions } from "@/components/shared/data-table-view-options";
-import { DataTableFacetedFilter } from "@/components/shared/data-table-faceted-filter";
 import { TaxExpertBookingTableSearchInput } from "@/components/taxation/tax-expert-booking-table-search-input";
 
 import { taxExpertBookingColumnHeaderMaps } from "@/constants/taxation/tax-expert-booking-column-headers";
-import { bookingWorkflowStatuses } from "@/constants/shared/booking-workflow-statuses";
-import { bookingPaymentStatuses } from "@/constants/shared/booking-payment-statuses";
 
 import { FiscalYearFilter } from "@/components/shared/fiscal-year-filter";
 
@@ -28,10 +25,6 @@ export function TaxExpertBookingTableToolbar<TData>({
   table,
   searchText,
   onSearchChange,
-  workflowStatusFilter,
-  onWorkflowStatusFilterChange,
-  paymentStatusFilter,
-  onPaymentStatusFilterChange,
   fiscalYearFilter = [],
   onFiscalYearFilterChange,
 }: TaxExpertBookingTableToolbarProps<TData>) {

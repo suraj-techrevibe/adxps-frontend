@@ -101,7 +101,7 @@ export function TaxExpertBookingTable() {
     fiscalYearFilter,
   ]);
 
-  const { data: taxExpertBookings, isLoading } =
+  const { data: taxExpertBookings, isLoading, isFetching, isError, refetch } =
     useGetTaxExpertBookingsQuery(queryString);
 
   const table = useReactTable({
@@ -142,7 +142,7 @@ export function TaxExpertBookingTable() {
         fiscalYearFilter={fiscalYearFilter}
         onFiscalYearFilterChange={handleFiscalYearFilterChange}
       />
-      <DataTable table={table} isLoading={isLoading} />
+      <DataTable table={table} isLoading={isLoading} isFetching={isFetching} error={isError} onRetry={refetch} />
       <DataTablePagination table={table} />
     </div>
   );

@@ -26,7 +26,6 @@ import { useFieldArray, useForm, useFormContext } from "react-hook-form";
 import {
   Form,
   FormControl,
-  FormDescription,
   FormField,
   FormItem,
   FormLabel,
@@ -1943,7 +1942,7 @@ function EventOrganizerFormCard() {
         <FormField
           control={form.control}
           name="organizer.avatar"
-          render={({ field }) => (
+          render={() => (
             <FormItem>
               <FormLabel>Avatar</FormLabel>
               <FormControl>

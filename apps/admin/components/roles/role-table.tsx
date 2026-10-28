@@ -21,7 +21,6 @@ import { DataTablePagination } from "@/components/shared/data-table-pagination";
 import { roleTableColumns } from "./role-table-columns";
 import { RoleTableToolbar } from "./role-table-toolbar";
 
-import { getDefaultFiscalYear } from "@/components/shared/fiscal-year-filter";
 import { useGetRolesQuery } from "@/store/api/role-api";
 
 export function RoleTable() {
@@ -55,7 +54,7 @@ export function RoleTable() {
       .join("&");
   }, [sorting, pagination, debouncedSearchQuery]);
 
-  const { data, isLoading } = useGetRolesQuery(queryString);
+  const { data, isLoading, isFetching, isError, refetch } = useGetRolesQuery(queryString);
 
   const table = useReactTable({
     data: data?.results ?? [],
@@ -89,7 +88,7 @@ export function RoleTable() {
         searchQuery={searchQuery} 
         onSearchChange={setSearchQuery}
       />
-      <DataTable table={table} isLoading={isLoading} />
+      <DataTable table={table} isLoading={isLoading} isFetching={isFetching} error={isError} onRetry={refetch} />
       <DataTablePagination table={table} />
     </div>
   );

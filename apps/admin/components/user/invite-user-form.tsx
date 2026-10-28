@@ -24,7 +24,7 @@ import { ApiErrorResponse } from "@workspace/types/response";
 import { UserRoleEnum } from "@workspace/types/user";
 
 import { useGetRolesQuery } from "@/store/api/role-api";
-import { useInviteUserMutation } from "@/store/api/user-api";
+import { useInviteUserMutation, useLazySearchUsersQuery } from "@/store/api/user-api";
 
 // Keep invitation UI changes scoped to the admin deployment module.
 const inviteUserSchema = z.object({
@@ -36,22 +36,15 @@ const inviteUserSchema = z.object({
 
 type InviteUserValues = z.infer<typeof inviteUserSchema>;
 
-const fallbackRoles = [
-  UserRoleEnum.ADMIN,
-  UserRoleEnum.EVENT_ADMIN,
-  UserRoleEnum.TRAVEL_ADMIN,
-  UserRoleEnum.CONSULT_ADMIN,
-  UserRoleEnum.TAXATION_ADMIN,
-];
-
 export function InviteUserForm() {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const { data: rolesData } = useGetRolesQuery("limit=100");
+  const { data: rolesData, isLoading: rolesLoading, isError: rolesError } = useGetRolesQuery("limit=100");
   const [inviteUser] = useInviteUserMutation();
+  const [searchUsers] = useLazySearchUsersQuery();
   const roles = useMemo(() => {
     const names = rolesData?.results?.map((role: { name: string }) => role.name) ?? [];
-    return names.length ? names : fallbackRoles;
+    return names.filter((role) => role !== UserRoleEnum.USER && role !== UserRoleEnum.SUPER_ADMIN);
   }, [rolesData]);
 
   const form = useForm<InviteUserValues>({
@@ -62,6 +55,11 @@ export function InviteUserForm() {
   async function onSubmit(values: InviteUserValues) {
     setIsSubmitting(true);
     try {
+      const existingUsers = await searchUsers(values.email).unwrap();
+      if (existingUsers.some((user) => user.email.toLowerCase() === values.email.toLowerCase())) {
+        form.setError("email", { type: "manual", message: "An account with this email already exists." });
+        return;
+      }
       await inviteUser(values).unwrap();
       toast.success("Invitation sent", {
         description: `A password setup link was sent to ${values.email}.`,
@@ -117,12 +115,14 @@ export function InviteUserForm() {
               <FormControl>
                 <select {...field} className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm">
                   <option value="">Select a role</option>
-                  {roles.filter((role) => role !== UserRoleEnum.USER && role !== UserRoleEnum.SUPER_ADMIN).map((role) => (
+                  {roles.map((role) => (
                     <option value={role} key={role}>{role.replaceAll("_", " ")}</option>
                   ))}
                 </select>
               </FormControl>
-              <FormDescription>Permissions come from the selected role.</FormDescription>
+              <FormDescription>
+                {rolesError ? "Roles could not be loaded. Retry the page before inviting a user." : "Permissions come from the selected role."}
+              </FormDescription>
               <FormMessage />
             </FormItem>
           )} />
@@ -132,7 +132,7 @@ export function InviteUserForm() {
         </div>
         <div className="flex justify-end gap-3">
           <Button type="button" variant="outline" onClick={() => router.push("/users")} disabled={isSubmitting}>Cancel</Button>
-          <Button type="submit" disabled={isSubmitting}>
+          <Button type="submit" disabled={isSubmitting || rolesLoading || rolesError || roles.length === 0}>
             {isSubmitting ? <Loader2Icon className="mr-2 size-4 animate-spin" /> : <MailPlusIcon className="mr-2 size-4" />}
             Send invitation
           </Button>

@@ -71,7 +71,7 @@ export function TaxFilingTable() {
     return resolvedQueryString;
   }, [columnFilters, sorting, pagination, fiscalYearFilter]);
 
-  const { data: taxFilings, isLoading } = useGetTaxFilingsQuery(queryString);
+  const { data: taxFilings, isLoading, isFetching, isError, refetch } = useGetTaxFilingsQuery(queryString);
 
   const table = useReactTable({
     data: taxFilings?.results ?? [],
@@ -105,7 +105,7 @@ export function TaxFilingTable() {
         fiscalYearFilter={fiscalYearFilter}
         onFiscalYearFilterChange={handleFiscalYearFilterChange}
       />
-      <DataTable table={table} isLoading={isLoading} />
+      <DataTable table={table} isLoading={isLoading} isFetching={isFetching} error={isError} onRetry={refetch} />
       <DataTablePagination table={table} />
     </div>
   );

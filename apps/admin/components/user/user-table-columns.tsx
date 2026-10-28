@@ -107,6 +107,25 @@ export const userTableColumns = [
     enableHiding: true,
   }),
 
+  columnHelper.accessor("invitationStatus", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={userColumnHeaderMaps}
+      />
+    ),
+    cell: (info) => {
+      const status = info.getValue();
+      return (
+        <Badge variant={status === "PENDING" ? "secondary" : "outline"}>
+          {status ? status.replaceAll("_", " ") : "Not invited"}
+        </Badge>
+      );
+    },
+    enableSorting: false,
+    enableHiding: true,
+  }),
+
   columnHelper.accessor("createdAt", {
     header: (info) => (
       <DataTableColumnHeader

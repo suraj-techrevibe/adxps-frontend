@@ -42,18 +42,39 @@ const userApi = apiSlice.injectEndpoints({
       invalidatesTags: [{ type: "Users", id: "PARTIAL-LIST" }],
     }),
 
+    resendUserInvitation: builder.mutation<{ message: string; user: User }, string>({
+      query: (id) => ({
+        url: `/users/${id}/invitation/resend`,
+        method: "POST",
+      }),
+      invalidatesTags: (_result, _error, id) => [
+        { type: "Users", id },
+        { type: "Users", id: "PARTIAL-LIST" },
+      ],
+    }),
+
+    revokeUserInvitation: builder.mutation<{ message: string; user: User }, string>({
+      query: (id) => ({
+        url: `/users/${id}/invitation/revoke`,
+        method: "POST",
+      }),
+      invalidatesTags: (_result, _error, id) => [
+        { type: "Users", id },
+        { type: "Users", id: "PARTIAL-LIST" },
+      ],
+    }),
+
     searchUsers: builder.query<User[], string>({
       query: (searchTerm) => ({
         url: `/users?search=${encodeURIComponent(searchTerm)}`,
       }),
-      transformResponse: (response: User[]) => {
-        console.log("searchUsers response:", response);
-        return response;
+      transformResponse: (response: { results?: User[] } | User[]) => {
+        return Array.isArray(response) ? response : response.results ?? [];
       },
       providesTags: (response) =>
         response
           ? [
-              ...((response as any)?.results || []).map((user: any) => ({
+              ...response.map((user) => ({
                 type: "Users" as const,
                 id: user.id,
               })),
@@ -97,6 +118,8 @@ export const {
   useLazyGetProfileQuery,
   useGetUsersQuery,
   useInviteUserMutation,
+  useResendUserInvitationMutation,
+  useRevokeUserInvitationMutation,
   useLazyGetUsersQuery,
   useSearchUsersQuery,
   useLazySearchUsersQuery,

@@ -324,7 +324,7 @@ const navLinks: NavLink[] = [
       },
       {
         title: "Queue Dashboard",
-        url: "https://api.adxps.com.au/v1/queues/admin",
+        url: process.env.NEXT_PUBLIC_QUEUE_ADMIN_URL ?? "http://localhost:8080/v1/queues/admin",
         icon: WorkflowIcon,
         roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
         target: "_blank",

@@ -18,6 +18,7 @@ import {
 
 import { navLinks } from "@/constants/shared/nav-links";
 import { useAppSelector } from "@/hooks/use-app-selector";
+import { hasModuleAccess } from "@/lib/access";
 
 export function Sidebar({
   variant,
@@ -54,16 +55,7 @@ export function Sidebar({
 
       <SidebarContent>
         {navLinks.map((item) => {
-          const isSuperOrAdmin =
-            profile?.role === "SUPER_ADMIN" || profile?.role === "ADMIN";
-
-          // Check if module is authorized
-          const isModuleAuthorized =
-            !item.module ||
-            isSuperOrAdmin ||
-            (profile?.authorizedModules &&
-              Array.isArray(profile.authorizedModules) &&
-              profile.authorizedModules.includes(item.module));
+          const isModuleAuthorized = hasModuleAccess(profile, item.module);
 
           // Check if user has access to any sublinks in this group
           const hasAccessToAnySublink = item.sublinks.some((subitem) => {
@@ -72,10 +64,7 @@ export function Sidebar({
               return true;
 
             // Module-based check: if this nav group's module is authorized
-            if (
-              item.module &&
-              profile?.authorizedModules?.includes(item.module)
-            )
+            if (hasModuleAccess(profile, item.module))
               return true;
 
             return false;
@@ -93,11 +82,9 @@ export function Sidebar({
                   {item.sublinks.map((subitem) => {
                     const hasRoleAccess =
                       profile?.role && subitem.roles.includes(profile.role);
-                    const hasModuleAccess =
-                      item.module &&
-                      profile?.authorizedModules?.includes(item.module);
+                    const hasModuleAccessForItem = hasModuleAccess(profile, item.module);
 
-                    if (hasRoleAccess || hasModuleAccess) {
+                    if (hasRoleAccess || hasModuleAccessForItem) {
                       return (
                         <SidebarMenuItem key={subitem.title}>
                           <SidebarMenuButton

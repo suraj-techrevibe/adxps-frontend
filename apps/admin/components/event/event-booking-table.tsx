@@ -80,7 +80,7 @@ export function EventBookingTable({ eventId }: EventBookingTableProps) {
       eventId ? `eventId=${encodeURIComponent(eventId)}` : "",
       filterParams ? `${filterParams}` : "",
       sortingParams ? `sortBy=${sortingParams}` : "",
-      globalFilter.length ? `keywords=${globalFilter}` : "",
+      globalFilter.length ? `keywords=${encodeURIComponent(globalFilter)}` : "",
       fiscalYearFilter.length > 0
         ? fiscalYearFilter
             .map((fy) => `fiscalYear=${encodeURIComponent(fy)}`)
@@ -110,7 +110,7 @@ export function EventBookingTable({ eventId }: EventBookingTableProps) {
     setPagination((prev) => ({ ...prev, pageIndex: 0 }));
   }, []);
 
-  const { data: eventBookings, isLoading } =
+  const { data: eventBookings, isLoading, isFetching, isError, refetch } =
     useGetEventBookingsQuery(queryString);
 
   const { data: allEvents } = useGetEventsQuery("limit=100&page=1");
@@ -124,7 +124,7 @@ export function EventBookingTable({ eventId }: EventBookingTableProps) {
 
         // Build query for export (all results, no pagination limit)
         const exportQueryParts = [
-          "limit=10000", // Large limit to get all results
+          "limit=10000", // Temporary upper bound until the API supports async exports.
           "page=1",
         ];
 
@@ -157,6 +157,12 @@ export function EventBookingTable({ eventId }: EventBookingTableProps) {
         if (fiscalYearFilter.length > 0) {
           fiscalYearFilter.forEach((fy) =>
             exportQueryParts.push(`fiscalYear=${encodeURIComponent(fy)}`),
+          );
+        }
+
+        if (sorting.length > 0) {
+          exportQueryParts.push(
+            `sortBy=${encodeURIComponent(sorting.map((sort) => `${sort.id}:${sort.desc ? "desc" : "asc"}`).join(","))}`,
           );
         }
 
@@ -203,6 +209,7 @@ export function EventBookingTable({ eventId }: EventBookingTableProps) {
       allEvents,
       fetchBookingsForExport,
       eventId,
+      sorting,
     ],
   );
 
@@ -250,7 +257,7 @@ export function EventBookingTable({ eventId }: EventBookingTableProps) {
     }
 
     return counts;
-  }, [eventBookings?.results]);
+  }, [eventBookings?.results, eventBookings?.ticketStatusCounts]);
 
   const showEmptyState =
     !!eventId &&
@@ -305,6 +312,9 @@ export function EventBookingTable({ eventId }: EventBookingTableProps) {
       <DataTable
         table={table}
         isLoading={isLoading}
+        isFetching={isFetching}
+        error={isError}
+        onRetry={refetch}
         emptyMessage={
           hasActiveFilters ? "No bookings match your search." : "No results."
         }

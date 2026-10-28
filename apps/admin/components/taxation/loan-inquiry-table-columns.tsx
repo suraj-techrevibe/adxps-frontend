@@ -8,7 +8,6 @@ import { DataTableColumnHeader } from "@/components/shared/data-table-column-hea
 import { LoanInquiryTableRowActions } from "@/components/taxation/loan-inquiry-table-row-actions";
 
 import { LoanInquiry } from "@workspace/types/taxation";
-import { bookingWorkflowStatuses } from "@/constants/shared/booking-workflow-statuses";
 import { loanInquiryColumnHeaderMaps } from "@/constants/taxation/loan-inquiry-column-headers";
 import { LoanInquiryWorkflowCell } from "@/components/taxation/loan-inquiry-workflow-cell";
 

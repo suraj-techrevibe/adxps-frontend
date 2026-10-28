@@ -41,6 +41,9 @@ type User = {
   loyaltyPoints: UserLoyaltyPoints;
   createdAt: Date;
   updatedAt: Date;
+  invitationStatus?: 'PENDING' | 'ACCEPTED' | 'REVOKED' | 'EXPIRED' | 'FAILED' | null;
+  invitationSentAt?: Date | string;
+  invitationExpiresAt?: Date | string;
   authorizedModules?: string[];
   authorizedPermissions?: string[];
   // Additional profile fields

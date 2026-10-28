@@ -71,7 +71,7 @@ export function ContactSubmissionTable() {
     return resolvedQueryString;
   }, [columnFilters, sorting, pagination, fiscalYearFilter]);
 
-  const { data, isLoading } = useGetContactSubmissionsQuery(queryString);
+  const { data, isLoading, isFetching, isError, refetch } = useGetContactSubmissionsQuery(queryString);
 
   const table = useReactTable({
     data: data?.results ?? [],
@@ -105,7 +105,7 @@ export function ContactSubmissionTable() {
         fiscalYearFilter={fiscalYearFilter}
         onFiscalYearFilterChange={handleFiscalYearFilterChange}
       />
-      <DataTable table={table} isLoading={isLoading} />
+      <DataTable table={table} isLoading={isLoading} isFetching={isFetching} error={isError} onRetry={refetch} />
       <DataTablePagination table={table} />
     </div>
   );

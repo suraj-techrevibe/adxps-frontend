@@ -71,7 +71,7 @@ export function LoanInquiryTable() {
     return resolvedQueryString;
   }, [columnFilters, sorting, pagination, fiscalYearFilter]);
 
-  const { data: loanInquiries, isLoading } = useGetLoanInquiriesQuery(queryString);
+  const { data: loanInquiries, isLoading, isFetching, isError, refetch } = useGetLoanInquiriesQuery(queryString);
 
   const table = useReactTable({
     data: loanInquiries?.results ?? [],
@@ -105,7 +105,7 @@ export function LoanInquiryTable() {
         fiscalYearFilter={fiscalYearFilter}
         onFiscalYearFilterChange={handleFiscalYearFilterChange}
       />
-      <DataTable table={table} isLoading={isLoading} />
+      <DataTable table={table} isLoading={isLoading} isFetching={isFetching} error={isError} onRetry={refetch} />
       <DataTablePagination table={table} />
     </div>
   );

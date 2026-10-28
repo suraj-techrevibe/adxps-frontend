@@ -8,7 +8,6 @@ import { DataTableColumnHeader } from "@/components/shared/data-table-column-hea
 
 import { cn } from "@workspace/ui/lib/utils";
 import { ContactSubmission } from "@workspace/types/inquiry";
-import { bookingWorkflowStatuses } from "@/constants/shared/booking-workflow-statuses";
 import { contactSubmissionColumnHeaderMaps } from "@/constants/contact-submission-column-headers";
 import { ContactSubmissionWorkflowCell } from "@/components/contact-submission/contact-submission-workflow-cell";
 import { ContactSubmissionTableRowActions } from "@/components/contact-submission/contact-submission-table-row-actions";

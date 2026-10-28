@@ -6,6 +6,7 @@ const userColumnHeaders = {
   role: "Role",
   avatar: "Avatar",
   isEmailVerified: "Status",
+  invitationStatus: "Invitation",
   isPhoneVerified: "Phone Status",
   createdAt: "Joined",
   updatedAt: "Last Updated",

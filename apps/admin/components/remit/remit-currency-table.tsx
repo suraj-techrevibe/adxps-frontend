@@ -27,7 +27,7 @@ export function RemitCurrencyTable() {
     .filter(Boolean)
     .join("&");
 
-  const { data: remitCurrencies, isLoading } =
+  const { data: remitCurrencies, isLoading, isFetching, isError, refetch } =
     useGetRemitCurrenciesQuery(queryString);
 
   const table = useReactTable({
@@ -45,7 +45,7 @@ export function RemitCurrencyTable() {
 
   return (
     <div className="space-y-4">
-      <DataTable table={table} isLoading={isLoading} />
+      <DataTable table={table} isLoading={isLoading} isFetching={isFetching} error={isError} onRetry={refetch} />
       <DataTablePagination table={table} />
     </div>
   );

@@ -61,7 +61,7 @@ export function KirtanSaanjhUpdateTable() {
       .join("&");
   }, [columnFilters, sorting, pagination]);
 
-  const { data: updates, isLoading } =
+  const { data: updates, isLoading, isFetching, isError, refetch } =
     useGetKirtanSaanjhUpdatesQuery(queryString);
 
   const table = useReactTable({
@@ -92,7 +92,7 @@ export function KirtanSaanjhUpdateTable() {
   return (
     <div className="space-y-4">
       <KirtanSaanjhUpdateTableToolbar table={table} />
-      <DataTable table={table} isLoading={isLoading} />
+      <DataTable table={table} isLoading={isLoading} isFetching={isFetching} error={isError} onRetry={refetch} />
       <DataTablePagination table={table} />
     </div>
   );

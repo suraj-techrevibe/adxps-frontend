@@ -70,7 +70,7 @@ export function VoucherTable() {
       .join("&");
   }, [columnFilters, sorting, pagination, fiscalYearFilter]);
 
-  const { data: vouchers, isLoading } = useGetVouchersQuery(queryString);
+  const { data: vouchers, isLoading, isFetching, isError, refetch } = useGetVouchersQuery(queryString);
 
   const table = useReactTable({
     data: vouchers?.results ?? [],
@@ -104,7 +104,7 @@ export function VoucherTable() {
         fiscalYearFilter={fiscalYearFilter}
         onFiscalYearFilterChange={handleFiscalYearFilterChange}
       />
-      <DataTable table={table} isLoading={isLoading} />
+      <DataTable table={table} isLoading={isLoading} isFetching={isFetching} error={isError} onRetry={refetch} />
       <DataTablePagination table={table} />
     </div>
   );

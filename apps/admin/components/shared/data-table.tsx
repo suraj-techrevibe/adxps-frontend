@@ -12,20 +12,35 @@ import {
   TableRow,
 } from "@workspace/ui/components/table";
 import { Skeleton } from "@workspace/ui/components/skeleton";
+import { Button } from "@workspace/ui/components/button";
+import { useTableUrlState } from "@/hooks/use-table-url-state";
 
 interface DataTableProps<TData> {
   table: ReactTable<TData>;
   isLoading?: boolean;
+  isFetching?: boolean;
+  error?: boolean;
+  onRetry?: () => void;
   emptyMessage?: string;
 }
 
 export function DataTable<TData>({
   table,
   isLoading = false,
+  isFetching = false,
+  error = false,
+  onRetry,
   emptyMessage = "No results.",
 }: DataTableProps<TData>) {
+  useTableUrlState(table);
+
   return (
-    <div className="rounded-md border">
+    <div className="relative rounded-md border">
+      {isFetching && !isLoading && (
+        <div className="absolute right-3 top-3 z-10 rounded bg-background/90 px-2 py-1 text-xs text-muted-foreground shadow-sm">
+          Updating…
+        </div>
+      )}
       <Table>
         <TableHeader>
           {table.getHeaderGroups().map((headerGroup) => (
@@ -61,6 +76,15 @@ export function DataTable<TData>({
                 );
               })}
             </>
+          ) : error ? (
+            <TableRow>
+              <TableCell colSpan={table.getAllColumns().length} className="h-24 text-center">
+                <div className="flex flex-col items-center gap-2">
+                  <span>Couldn&apos;t load these records.</span>
+                  {onRetry && <Button variant="outline" size="sm" onClick={onRetry}>Retry</Button>}
+                </div>
+              </TableCell>
+            </TableRow>
           ) : (
             <>
               {table.getRowModel().rows?.length ? (

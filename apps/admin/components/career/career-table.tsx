@@ -71,7 +71,7 @@ export function CareerTable() {
     return resolvedQueryString;
   }, [columnFilters, sorting, pagination, fiscalYearFilter]);
 
-  const { data: careers, isLoading } = useGetCareersQuery(queryString);
+  const { data: careers, isLoading, isFetching, isError, refetch } = useGetCareersQuery(queryString);
 
   const table = useReactTable({
     data: careers?.results ?? [],
@@ -105,7 +105,7 @@ export function CareerTable() {
         fiscalYearFilter={fiscalYearFilter}
         onFiscalYearFilterChange={handleFiscalYearFilterChange}
       />
-      <DataTable table={table} isLoading={isLoading} />
+      <DataTable table={table} isLoading={isLoading} isFetching={isFetching} error={isError} onRetry={refetch} />
       <DataTablePagination table={table} />
     </div>
   );

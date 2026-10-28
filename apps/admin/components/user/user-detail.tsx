@@ -3,7 +3,7 @@
 import React from "react";
 import { format } from "date-fns";
 import { useParams } from "next/navigation";
-import { CloudAlertIcon } from "lucide-react";
+import { CloudAlertIcon, RotateCwIcon, XCircleIcon } from "lucide-react";
 
 import {
   Card,
@@ -12,9 +12,17 @@ import {
   CardTitle,
 } from "@workspace/ui/components/card";
 import { Spinner } from "@workspace/ui/components/spinner";
+import { Badge } from "@workspace/ui/components/badge";
+import { Button } from "@workspace/ui/components/button";
+import { toast } from "@workspace/ui/components/sonner";
 
 import { User } from "@workspace/types/user";
-import { useGetUserByIdQuery } from "@/store/api/user-api";
+import {
+  useGetUserByIdQuery,
+  useResendUserInvitationMutation,
+  useRevokeUserInvitationMutation,
+} from "@/store/api/user-api";
+import { PermissionGate } from "@/components/shared/permission-gate";
 
 export function UserDetail() {
   const params = useParams<{ userId: string }>();
@@ -24,6 +32,26 @@ export function UserDetail() {
     isLoading,
     isSuccess,
   } = useGetUserByIdQuery(params.userId);
+  const [resendInvitation, { isLoading: resending }] = useResendUserInvitationMutation();
+  const [revokeInvitation, { isLoading: revoking }] = useRevokeUserInvitationMutation();
+
+  async function handleResendInvitation() {
+    try {
+      await resendInvitation(params.userId).unwrap();
+      toast.success("Invitation resent");
+    } catch {
+      toast.error("Failed to resend invitation");
+    }
+  }
+
+  async function handleRevokeInvitation() {
+    try {
+      await revokeInvitation(params.userId).unwrap();
+      toast.success("Invitation revoked");
+    } catch {
+      toast.error("Failed to revoke invitation");
+    }
+  }
 
   if (isLoading) {
     return (
@@ -59,8 +87,64 @@ export function UserDetail() {
 
       <div className="flex flex-col gap-4">
         <RewardSummaryCard userInfo={userInfo} />
+        <InvitationCard
+          userInfo={userInfo}
+          resending={resending}
+          revoking={revoking}
+          onResend={handleResendInvitation}
+          onRevoke={handleRevokeInvitation}
+        />
       </div>
     </div>
+  );
+}
+
+function InvitationCard({
+  userInfo,
+  resending,
+  revoking,
+  onResend,
+  onRevoke,
+}: {
+  userInfo: User;
+  resending: boolean;
+  revoking: boolean;
+  onResend: () => void;
+  onRevoke: () => void;
+}) {
+  const isPending = userInfo.invitationStatus === "PENDING";
+
+  return (
+    <Card className="gap-4">
+      <CardHeader>
+        <CardTitle>Invitation</CardTitle>
+      </CardHeader>
+      <CardContent className="space-y-3">
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-sm text-muted-foreground">Status</span>
+          <Badge variant={isPending ? "secondary" : "outline"}>
+            {userInfo.invitationStatus ?? "Not tracked"}
+          </Badge>
+        </div>
+        {userInfo.invitationSentAt && (
+          <p className="text-xs text-muted-foreground">
+            Sent {format(new Date(userInfo.invitationSentAt), "PPp")}
+          </p>
+        )}
+        {isPending && (
+          <PermissionGate permission="USER_INVITATION_MANAGE">
+            <div className="flex flex-wrap gap-2">
+              <Button size="sm" variant="outline" onClick={onResend} disabled={resending}>
+                <RotateCwIcon className="mr-2 size-4" />Resend
+              </Button>
+              <Button size="sm" variant="destructive" onClick={onRevoke} disabled={revoking}>
+                <XCircleIcon className="mr-2 size-4" />Revoke
+              </Button>
+            </div>
+          </PermissionGate>
+        )}
+      </CardContent>
+    </Card>
   );
 }
 

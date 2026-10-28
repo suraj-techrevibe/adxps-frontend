@@ -7,7 +7,6 @@ import Link from "next/link";
 import { Input } from "@workspace/ui/components/input";
 import { Button } from "@workspace/ui/components/button";
 import { DataTableViewOptions } from "@/components/shared/data-table-view-options";
-import { FiscalYearFilter } from "@/components/shared/fiscal-year-filter";
 
 interface RoleTableToolbarProps<TData> {
   table: Table<TData>;

@@ -27,10 +27,16 @@ import { useAppSelector } from "@/hooks/use-app-selector";
 import { getInitials } from "@workspace/utils/get-initials";
 import { useLogoutUserMutation } from "@/store/api/auth-api";
 import { setProfileInfo } from "@/store/slices/profile-slice";
+import { navLinks } from "@/constants/shared/nav-links";
+import { usePathname } from "next/navigation";
 
 export function Header() {
   const dispatch = useAppDispatch();
   const profile = useAppSelector((state) => state.profile.info);
+  const pathname = usePathname();
+  const pageTitle = navLinks
+    .flatMap((item) => item.sublinks)
+    .find(({ url }) => pathname === url || pathname.startsWith(`${url}/`))?.title ?? "Dashboard";
 
   const [logoutUser] = useLogoutUserMutation();
 
@@ -54,7 +60,7 @@ export function Header() {
             orientation="vertical"
             className="mx-2 data-[orientation=vertical]:h-4"
           />
-          <h1 className="text-base font-medium">Dashboard</h1>
+          <h1 className="text-base font-medium">{pageTitle}</h1>
         </div>
 
         <DropdownMenu>

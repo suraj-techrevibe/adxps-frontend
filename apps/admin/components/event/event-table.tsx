@@ -75,7 +75,7 @@ export function EventTable() {
     return resolvedQueryString;
   }, [columnFilters, sorting, pagination, fiscalYearFilter]);
 
-  const { data: events, isLoading } = useGetEventsQuery(queryString);
+  const { data: events, isLoading, isFetching, isError, refetch } = useGetEventsQuery(queryString);
 
   const table = useReactTable({
     data: events?.results ?? [],
@@ -109,7 +109,7 @@ export function EventTable() {
         fiscalYearFilter={fiscalYearFilter}
         onFiscalYearFilterChange={handleFiscalYearFilterChange}
       />
-      <DataTable table={table} isLoading={isLoading} />
+      <DataTable table={table} isLoading={isLoading} isFetching={isFetching} error={isError} onRetry={refetch} />
       <DataTablePagination table={table} />
     </div>
   );

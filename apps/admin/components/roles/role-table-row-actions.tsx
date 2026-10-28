@@ -18,7 +18,6 @@ interface RoleTableRowActionsProps<TData> {
 }
 
 export function RoleTableRowActions<TData>({
-  row,
   editPath,
 }: RoleTableRowActionsProps<TData>) {
   return (

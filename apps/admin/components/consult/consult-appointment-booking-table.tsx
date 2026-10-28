@@ -71,7 +71,7 @@ export function ConsultAppointmentBookingTable() {
     return resolvedQueryString;
   }, [columnFilters, sorting, pagination, fiscalYearFilter]);
 
-  const { data: consultAppointmentBookings, isLoading } =
+  const { data: consultAppointmentBookings, isLoading, isFetching, isError, refetch } =
     useGetConsultAppointmentBookingsQuery(queryString);
 
   const table = useReactTable({
@@ -106,7 +106,7 @@ export function ConsultAppointmentBookingTable() {
         fiscalYearFilter={fiscalYearFilter}
         onFiscalYearFilterChange={handleFiscalYearFilterChange}
       />
-      <DataTable table={table} isLoading={isLoading} />
+      <DataTable table={table} isLoading={isLoading} isFetching={isFetching} error={isError} onRetry={refetch} />
       <DataTablePagination table={table} />
     </div>
   );

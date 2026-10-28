@@ -71,7 +71,7 @@ export function TravelPackageBookingTable() {
     return resolvedQueryString;
   }, [columnFilters, sorting, pagination, fiscalYearFilter]);
 
-  const { data: travelPackageBookings, isLoading } =
+  const { data: travelPackageBookings, isLoading, isFetching, isError, refetch } =
     useGetTravelPackageBookingsQuery(queryString);
 
   const table = useReactTable({
@@ -106,7 +106,7 @@ export function TravelPackageBookingTable() {
         fiscalYearFilter={fiscalYearFilter}
         onFiscalYearFilterChange={handleFiscalYearFilterChange}
       />
-      <DataTable table={table} isLoading={isLoading} />
+      <DataTable table={table} isLoading={isLoading} isFetching={isFetching} error={isError} onRetry={refetch} />
       <DataTablePagination table={table} />
     </div>
   );

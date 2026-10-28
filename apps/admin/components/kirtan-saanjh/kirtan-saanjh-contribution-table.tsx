@@ -75,7 +75,7 @@ export function KirtanSaanjhContributionTable() {
     return resolvedQueryString;
   }, [columnFilters, sorting, pagination, fiscalYearFilter]);
 
-  const { data: donations, isLoading } =
+  const { data: donations, isLoading, isFetching, isError, refetch } =
     useGetKirtanSaanjhDonationsQuery(queryString);
 
   const table = useReactTable({
@@ -110,7 +110,7 @@ export function KirtanSaanjhContributionTable() {
         fiscalYearFilter={fiscalYearFilter}
         onFiscalYearFilterChange={handleFiscalYearFilterChange}
       />
-      <DataTable table={table} isLoading={isLoading} />
+      <DataTable table={table} isLoading={isLoading} isFetching={isFetching} error={isError} onRetry={refetch} />
       <DataTablePagination table={table} />
     </div>
   );

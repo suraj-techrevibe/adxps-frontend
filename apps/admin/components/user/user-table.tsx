@@ -73,7 +73,7 @@ export function UserTable() {
       .join("&");
   }, [columnFilters, sorting, pagination, debouncedSearchQuery, fiscalYearFilter]);
 
-  const { data: users, isLoading } = useGetUsersQuery(queryString);
+  const { data: users, isLoading, isFetching, isError, refetch } = useGetUsersQuery(queryString);
 
   const table = useReactTable({
     data: users?.results ?? [],
@@ -109,7 +109,7 @@ export function UserTable() {
         fiscalYearFilter={fiscalYearFilter}
         onFiscalYearFilterChange={handleFiscalYearFilterChange}
       />
-      <DataTable table={table} isLoading={isLoading} />
+      <DataTable table={table} isLoading={isLoading} isFetching={isFetching} error={isError} onRetry={refetch} />
       <DataTablePagination table={table} />
     </div>
   );

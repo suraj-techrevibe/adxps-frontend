@@ -2,22 +2,9 @@ import React from "react";
 import { Metadata } from "next";
 import { CalendarXIcon, CloudAlertIcon } from "lucide-react";
 
-import { EventCard } from "@/components/shared/event-card";
+import { EventGridCard } from "@/components/shared/event-grid-card";
 import { EventInfo } from "@workspace/types/event";
 
-function getEventStatus(eventInfo: EventInfo): "upcoming" | "ongoing" | "ended" {
-  const now = new Date();
-  const start = eventInfo.schedule.occurrences[0]?.start
-    ? new Date(eventInfo.schedule.occurrences[0].start)
-    : null;
-  const lastOccurrence =
-    eventInfo.schedule.occurrences[eventInfo.schedule.occurrences.length - 1];
-  const end = lastOccurrence?.end ? new Date(lastOccurrence.end) : null;
-  if (!start) return "ended";
-  if (now < start) return "upcoming";
-  if (end && now > end) return "ended";
-  return "ongoing";
-}
 import { SearchFilter } from "@/components/search/search-filter";
 import { SearchPagination } from "@/components/search/search-pagination";
 import { SearchFilterSheet } from "@/components/search/search-filter-sheet";
@@ -39,6 +26,8 @@ type EventSearchPageProps = {
     dateFrom?: string | string[];
     page?: string | string[];
     limit?: string | string[];
+    priceSort?: string | string[];
+    status?: string | string[];
   }>;
 };
 
@@ -47,11 +36,22 @@ function extractParams(params: Awaited<EventSearchPageProps["searchParams"]>) {
   const location = parseSearchParam(params.location, "string");
   const category = parseSearchParam(params.category, "string");
   const dateFrom = parseSearchParam(params.dateFrom, "string");
+  const priceSort = parseSearchParam(params.priceSort, "string");
+  const status = parseSearchParam(params.status, "string", "upcoming") || "upcoming";
 
   const page = parseInt(parseSearchParam(params.page, "string", "1"), 10);
   const limit = parseInt(parseSearchParam(params.limit, "string", "6"), 10);
 
-  return { keywords, location, category, dateFrom, page, limit };
+  return {
+    keywords,
+    location,
+    category,
+    dateFrom,
+    priceSort,
+    status,
+    page,
+    limit,
+  };
 }
 
 export default async function EventSearchPage({
@@ -64,6 +64,7 @@ export default async function EventSearchPage({
     Object.entries({
       page: extractedSearchParams.page.toString(),
       limit: extractedSearchParams.limit.toString(),
+      status: extractedSearchParams.status,
       ...(extractedSearchParams.keywords.length && {
         keywords: extractedSearchParams.keywords,
       }),
@@ -75,6 +76,9 @@ export default async function EventSearchPage({
       }),
       ...(extractedSearchParams.dateFrom.length && {
         dateFrom: extractedSearchParams.dateFrom,
+      }),
+      ...(extractedSearchParams.priceSort.length && {
+        priceSort: extractedSearchParams.priceSort,
       }),
     })
   );
@@ -130,17 +134,14 @@ export default async function EventSearchPage({
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {events.results.map((option) => {
-                const status = getEventStatus(option);
-                return (
-                  <EventCard
-                    key={option.id}
-                    eventInfo={option}
-                    status={status === "ended" ? "ended" : "upcoming"}
-                    textColor="text-black"
-                  />
-                );
-              })}
+              {events.results.map((option: EventInfo) => (
+                <EventGridCard
+                  key={option.id}
+                  eventInfo={option}
+                  variant="vertical"
+                  className="h-full"
+                />
+              ))}
             </div>
           )}
 

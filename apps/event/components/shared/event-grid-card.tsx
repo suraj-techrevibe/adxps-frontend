@@ -31,10 +31,13 @@ const CATEGORY_COLORS: Record<string, string> = {
 export function EventGridCard({
     eventInfo,
     className,
+    variant = "vertical",
 }: {
     eventInfo: EventInfo;
     className?: string;
+    variant?: "vertical" | "horizontal";
 }) {
+    const isHorizontal = variant === "horizontal";
     const tz = eventInfo.schedule.timezone;
     const occurrence = eventInfo.schedule.occurrences[0];
     const startDate = occurrence?.start ? new Date(occurrence.start) : null;
@@ -56,10 +59,22 @@ export function EventGridCard({
             : "Details TBA";
 
     return (
-        <Link href={`/events/${eventInfo.slug}`} className={cn("group block h-full", className)}>
-            <div className="bg-white rounded-xl overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.04)] border border-gray-100 flex flex-col h-full transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)]">
+        <Link href={`/events/${eventInfo.slug}`} className={cn("group block w-full h-full", className)}>
+            <div
+                className={cn(
+                    "bg-white rounded-xl overflow-hidden shadow-[0_2px_12px_rgba(0,0,0,0.04)] border border-gray-100 flex h-full transition-all duration-300 group-hover:-translate-y-1 group-hover:shadow-[0_8px_30px_rgba(0,0,0,0.08)]",
+                    isHorizontal ? "flex-col sm:flex-row" : "flex-col"
+                )}
+            >
                 {/* Image Header */}
-                <div className="relative h-[180px] w-full overflow-hidden bg-gray-100">
+                <div
+                    className={cn(
+                        "relative overflow-hidden bg-gray-100",
+                        isHorizontal
+                            ? "h-[180px] w-full sm:h-auto sm:w-[260px] sm:shrink-0"
+                            : "h-[180px] w-full"
+                    )}
+                >
                     {imageUrl ? (
                         <Image
                             unoptimized
@@ -126,10 +141,10 @@ export function EventGridCard({
 
                     {/* Card Footer */}
                     <div className="mt-auto flex items-center justify-between pt-3 border-t border-gray-100">
-                        <span className="text-[10px] font-medium text-gray-600 bg-gray-50 px-2.5 py-1.5 rounded-md border border-gray-200">
+                        <span className="text-[10px] font-medium text-gray-600 bg-gray-50 px-2.5 py-1.5 rounded-md border border-gray-200 inline-flex items-center">
                             {statusText}
                         </span>
-                        <span className="text-[11px] font-bold text-[#f5a623] flex items-center gap-1">
+                        <span className="text-[11px] font-bold text-[#f5a623] inline-flex items-center gap-1">
                             Explore More <ArrowRight className="size-3" />
                         </span>
                     </div>

@@ -38,6 +38,8 @@ type SearchFilterState = {
   location: string;
   category: string;
   date: Date | null;
+  status: string;
+  priceSort: string;
 };
 
 type SearchFilterSheetProps = {
@@ -46,6 +48,8 @@ type SearchFilterSheetProps = {
     location: string;
     category: string;
     dateFrom: string;
+    status: string;
+    priceSort: string;
   };
 };
 
@@ -60,6 +64,8 @@ export function SearchFilterSheet({
     date: extractedSearchParams.dateFrom?.length
       ? new Date(extractedSearchParams.dateFrom)
       : null,
+    status: extractedSearchParams.status || "upcoming",
+    priceSort: extractedSearchParams.priceSort || "",
   });
 
   function handleSearchEvents() {
@@ -81,6 +87,14 @@ export function SearchFilterSheet({
       params.set("dateFrom", format(filters.date, "yyyy-MM-dd"));
     }
 
+    if (filters.status.length) {
+      params.set("status", filters.status);
+    }
+
+    if (filters.priceSort.length) {
+      params.set("priceSort", filters.priceSort);
+    }
+
     router.push(`/search?${params.toString()}`);
   }
 
@@ -90,8 +104,10 @@ export function SearchFilterSheet({
       location: "",
       category: "",
       date: null,
+      status: "upcoming",
+      priceSort: "",
     });
-    router.push("/search");
+    router.push("/search?status=upcoming");
   }
 
   return (
@@ -154,38 +170,78 @@ export function SearchFilterSheet({
             </Select>
           </div>
 
+           <div className="space-y-2">
+             <Label>Date</Label>
+             <Popover>
+               <PopoverTrigger asChild>
+                 <Button
+                   variant="outline"
+                   className={cn(
+                     "w-full pl-3 text-left font-normal hover:bg-background text-foreground hover:text-foreground",
+                     !filters.date &&
+                       "text-muted-foreground hover:text-muted-foreground"
+                   )}
+                 >
+                   {filters.date ? (
+                     format(filters.date, "PPP")
+                   ) : (
+                     <span>Select a date</span>
+                   )}
+                   <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
+                 </Button>
+               </PopoverTrigger>
+               <PopoverContent className="w-auto p-0" align="start">
+                 <Calendar
+                   mode="single"
+                   selected={filters.date ?? undefined}
+                   onSelect={(value) =>
+                     setFilters((prev) => ({ ...prev, date: value ?? null }))
+                   }
+                   disabled={[{ before: new Date() }]}
+                   autoFocus
+                 />
+               </PopoverContent>
+             </Popover>
+           </div>
+        </div>
+
+        <div className="grid flex-1 auto-rows-min gap-6 px-4">
           <div className="space-y-2">
-            <Label>Date</Label>
-            <Popover>
-              <PopoverTrigger asChild>
-                <Button
-                  variant="outline"
-                  className={cn(
-                    "w-full pl-3 text-left font-normal hover:bg-background text-foreground hover:text-foreground",
-                    !filters.date &&
-                      "text-muted-foreground hover:text-muted-foreground"
-                  )}
-                >
-                  {filters.date ? (
-                    format(filters.date, "PPP")
-                  ) : (
-                    <span>Select a date</span>
-                  )}
-                  <CalendarIcon className="ml-auto h-4 w-4 opacity-50" />
-                </Button>
-              </PopoverTrigger>
-              <PopoverContent className="w-auto p-0" align="start">
-                <Calendar
-                  mode="single"
-                  selected={filters.date ?? undefined}
-                  onSelect={(value) =>
-                    setFilters((prev) => ({ ...prev, date: value ?? null }))
-                  }
-                  disabled={[{ before: new Date() }]}
-                  autoFocus
-                />
-              </PopoverContent>
-            </Popover>
+            <Label>Sort by price</Label>
+            <Select
+              value={filters.priceSort}
+              onValueChange={(value) =>
+                setFilters((prev) => ({ ...prev, priceSort: value }))
+              }
+            >
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="Sort by price" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="asc">Low to High</SelectItem>
+                <SelectItem value="desc">High to Low</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+
+        <div className="grid flex-1 auto-rows-min gap-6 px-4">
+          <div className="space-y-2">
+            <Label>Status</Label>
+            <Select
+              value={filters.status}
+              onValueChange={(value) =>
+                setFilters((prev) => ({ ...prev, status: value }))
+              }
+            >
+              <SelectTrigger className="w-full">
+                <SelectValue placeholder="Select a status" />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="upcoming">Upcoming</SelectItem>
+                <SelectItem value="past">Past</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
         </div>
 

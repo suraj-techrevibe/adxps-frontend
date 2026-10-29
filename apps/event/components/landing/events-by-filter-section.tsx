@@ -24,6 +24,7 @@ import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 
 import { AU_STATES, DATE_FILTER_OPTIONS } from "@/constants/events-section";
 import { EventGridCard } from "@/components/shared/event-grid-card";
+import { ComingSoonCard } from "@/components/shared/coming-soon-card";
 import { useGetPublicEventsQuery } from "@/store/api/eventApi";
 import { Skeleton } from "@workspace/ui/components/skeleton";
 import { cn } from "@workspace/ui/lib/utils";
@@ -76,6 +77,11 @@ function buildQueryString(f: FilterState): string {
     return parts.join("&");
 }
 
+// When a category has only a few events, the fixed-width scroll row leaves
+// large empty gaps on either side. Switch those rows to full-width,
+// horizontal (image-left / description-right) cards instead.
+const COMPACT_LAYOUT_MAX = 2;
+
 /* ========================================================= */
 /* STATE EVENTS ROW (NSW / VIC) — horizontal track */
 /* ========================================================= */
@@ -91,6 +97,9 @@ function StateEventsColumn({
     const trackRef = useRef<HTMLDivElement>(null);
     const [canPrev, setCanPrev] = useState(false);
     const [canNext, setCanNext] = useState(false);
+
+    const singleEvent = events.length === 1 ? events[0] : null;
+    const useWideLayout = events.length === COMPACT_LAYOUT_MAX;
 
     const SCROLL_AMOUNT = 592;
 
@@ -127,7 +136,7 @@ function StateEventsColumn({
                     <p className="text-xs text-gray-500">
                         {isLoading ? "" : `${events.length} event${events.length !== 1 ? "s" : ""}`}
                     </p>
-                    {!isLoading && events.length > 0 && (
+                    {!isLoading && events.length > COMPACT_LAYOUT_MAX && (
                         <div className="flex items-center gap-1">
                             <button
                                 onClick={() => scrollBy("prev")}
@@ -151,11 +160,30 @@ function StateEventsColumn({
             </div>
 
             {/* Cards */}
-            <div className="min-h-[380px]">
+            <div className={isLoading || (!singleEvent && !useWideLayout) ? "min-h-[380px]" : undefined}>
                 {isLoading ? (
                     <div className="flex gap-4 overflow-hidden">
                         {Array.from({ length: 3 }).map((_, i) => (
                             <Skeleton key={i} className="shrink-0 w-[280px] h-[380px] rounded-xl" />
+                        ))}
+                    </div>
+                ) : singleEvent ? (
+                    <div className="flex flex-col gap-4 md:flex-row">
+                        <EventGridCard
+                            eventInfo={singleEvent}
+                            variant="horizontal"
+                            className="flex-1 min-w-0 h-auto"
+                        />
+                        <ComingSoonCard className="flex-1" />
+                    </div>
+                ) : useWideLayout ? (
+                    <div className="flex gap-4">
+                        {events.map((event) => (
+                            <EventGridCard
+                                key={event.id}
+                                eventInfo={event}
+                                variant="horizontal"
+                            />
                         ))}
                     </div>
                 ) : (

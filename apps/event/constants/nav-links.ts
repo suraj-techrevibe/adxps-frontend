@@ -18,7 +18,7 @@ export const navLinks: NavItem[] = [
   },
 
   {
-    title: "Events", href: "/#events",
+    title: "Events", href: "/events",
   },
 
   { title: "Contact Us", href: "/#contact-us" },

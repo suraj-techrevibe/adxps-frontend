@@ -104,7 +104,7 @@ export function VoucherTable() {
         fiscalYearFilter={fiscalYearFilter}
         onFiscalYearFilterChange={handleFiscalYearFilterChange}
       />
-      <DataTable table={table} isLoading={isLoading} isFetching={isFetching} error={isError} onRetry={refetch} />
+      <DataTable table={table} isLoading={isLoading} isFetching={isFetching} error={isError} onRetry={refetch} searchColumnId="code" />
       <DataTablePagination table={table} />
     </div>
   );

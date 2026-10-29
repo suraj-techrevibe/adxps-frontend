@@ -22,6 +22,7 @@ import { kirtanSaanjhVolunteerTableColumns } from "@/components/kirtan-saanjh/ki
 
 import { getDefaultFiscalYear } from "@/components/shared/fiscal-year-filter";
 import { useGetKirtanSaanjhVolunteersQuery } from "@/store/api/kirtan-saanjh-api";
+import { useDebounce } from "@workspace/ui/hooks/use-debounce";
 
 export function KirtanSaanjhVolunteerTable() {
   const [columnVisibility, setColumnVisibility] =
@@ -34,6 +35,8 @@ export function KirtanSaanjhVolunteerTable() {
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
   );
+  const [searchQuery, setSearchQuery] = React.useState("");
+  const debouncedSearchQuery = useDebounce(searchQuery, 300);
   const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string[]>([
     getDefaultFiscalYear()
   ]);
@@ -63,6 +66,7 @@ export function KirtanSaanjhVolunteerTable() {
     const resolvedQueryString = [
       `limit=${pagination.pageSize}`,
       `page=${pagination.pageIndex + 1}`,
+      debouncedSearchQuery ? `search=${encodeURIComponent(debouncedSearchQuery)}` : "",
       filterParams ? `${filterParams}` : "",
       sortingParams ? `sortBy=${sortingParams}` : "",
       fiscalYearFilter.length > 0
@@ -73,7 +77,7 @@ export function KirtanSaanjhVolunteerTable() {
       .join("&");
 
     return resolvedQueryString;
-  }, [columnFilters, sorting, pagination, fiscalYearFilter]);
+  }, [columnFilters, sorting, pagination, fiscalYearFilter, debouncedSearchQuery]);
 
   const { data: volunteers, isLoading, isFetching, isError, refetch } =
     useGetKirtanSaanjhVolunteersQuery(queryString);
@@ -107,10 +111,15 @@ export function KirtanSaanjhVolunteerTable() {
     <div className="space-y-4">
       <KirtanSaanjhVolunteerTableToolbar
         table={table}
+        searchQuery={searchQuery}
+        onSearchChange={(value) => {
+          setSearchQuery(value);
+          setPagination((prev) => ({ ...prev, pageIndex: 0 }));
+        }}
         fiscalYearFilter={fiscalYearFilter}
         onFiscalYearFilterChange={handleFiscalYearFilterChange}
       />
-      <DataTable table={table} isLoading={isLoading} isFetching={isFetching} error={isError} onRetry={refetch} />
+      <DataTable table={table} isLoading={isLoading} isFetching={isFetching} error={isError} onRetry={refetch} searchValue={searchQuery} onSearchChange={setSearchQuery} />
       <DataTablePagination table={table} />
     </div>
   );

@@ -315,6 +315,8 @@ export function EventBookingTable({ eventId }: EventBookingTableProps) {
         isFetching={isFetching}
         error={isError}
         onRetry={refetch}
+        searchValue={globalFilter}
+        onSearchChange={handleChangeGlobalFilter}
         emptyMessage={
           hasActiveFilters ? "No bookings match your search." : "No results."
         }

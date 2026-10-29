@@ -88,7 +88,7 @@ export function RoleTable() {
         searchQuery={searchQuery} 
         onSearchChange={setSearchQuery}
       />
-      <DataTable table={table} isLoading={isLoading} isFetching={isFetching} error={isError} onRetry={refetch} />
+      <DataTable table={table} isLoading={isLoading} isFetching={isFetching} error={isError} onRetry={refetch} searchValue={searchQuery} onSearchChange={setSearchQuery} />
       <DataTablePagination table={table} />
     </div>
   );

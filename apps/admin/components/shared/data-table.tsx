@@ -21,6 +21,9 @@ interface DataTableProps<TData> {
   isFetching?: boolean;
   error?: boolean;
   onRetry?: () => void;
+  searchValue?: string;
+  onSearchChange?: (value: string) => void;
+  searchColumnId?: string;
   emptyMessage?: string;
 }
 
@@ -30,9 +33,12 @@ export function DataTable<TData>({
   isFetching = false,
   error = false,
   onRetry,
+  searchValue,
+  onSearchChange,
+  searchColumnId,
   emptyMessage = "No results.",
 }: DataTableProps<TData>) {
-  useTableUrlState(table);
+  useTableUrlState(table, { searchValue, onSearchChange, searchColumnId });
 
   return (
     <div className="relative rounded-md border">

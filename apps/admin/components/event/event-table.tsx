@@ -19,6 +19,7 @@ import { DataTable } from "@/components/shared/data-table";
 import { eventTableColumns } from "@/components/event/event-table-columns";
 import { EventTableToolbar } from "@/components/event/event-table-toolbar";
 import { DataTablePagination } from "@/components/shared/data-table-pagination";
+import { useDebounce } from "@workspace/ui/hooks/use-debounce";
 
 import { getDefaultFiscalYear } from "@/components/shared/fiscal-year-filter";
 import { useGetEventsQuery } from "@/store/api/event-api";
@@ -36,6 +37,8 @@ export function EventTable() {
   const [columnFilters, setColumnFilters] = React.useState<ColumnFiltersState>(
     []
   );
+  const [searchQuery, setSearchQuery] = React.useState("");
+  const debouncedSearchQuery = useDebounce(searchQuery, 300);
   const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string[]>([getDefaultFiscalYear()]);
 
   const handleFiscalYearFilterChange = React.useCallback((value: string[]) => {
@@ -65,6 +68,7 @@ export function EventTable() {
     const resolvedQueryString = [
       `limit=${pagination.pageSize}`,
       `page=${pagination.pageIndex + 1}`,
+      debouncedSearchQuery ? `keywords=${encodeURIComponent(debouncedSearchQuery)}` : "",
       filterParams ? `${filterParams}` : "",
       sortingParams ? `sortBy=${sortingParams}` : "",
       fiscalYearFilter.length > 0 ? fiscalYearFilter.map(fy => `fiscalYear=${encodeURIComponent(fy)}`).join("&") : "",
@@ -73,7 +77,7 @@ export function EventTable() {
       .join("&");
 
     return resolvedQueryString;
-  }, [columnFilters, sorting, pagination, fiscalYearFilter]);
+  }, [columnFilters, sorting, pagination, fiscalYearFilter, debouncedSearchQuery]);
 
   const { data: events, isLoading, isFetching, isError, refetch } = useGetEventsQuery(queryString);
 
@@ -106,10 +110,15 @@ export function EventTable() {
     <div className="space-y-4">
       <EventTableToolbar
         table={table}
+        searchQuery={searchQuery}
+        onSearchChange={(value) => {
+          setSearchQuery(value);
+          setPagination((prev) => ({ ...prev, pageIndex: 0 }));
+        }}
         fiscalYearFilter={fiscalYearFilter}
         onFiscalYearFilterChange={handleFiscalYearFilterChange}
       />
-      <DataTable table={table} isLoading={isLoading} isFetching={isFetching} error={isError} onRetry={refetch} />
+      <DataTable table={table} isLoading={isLoading} isFetching={isFetching} error={isError} onRetry={refetch} searchValue={searchQuery} onSearchChange={setSearchQuery} />
       <DataTablePagination table={table} />
     </div>
   );

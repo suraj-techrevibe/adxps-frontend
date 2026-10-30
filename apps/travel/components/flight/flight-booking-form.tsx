@@ -346,12 +346,14 @@ export function FlightBookingForm({
 
         <div className="flex flex-col gap-1">
           <p className="text-sm text-muted-foreground">
-            Your flight booking has been successfully submitted. You&apos;ve
-            made a key move toward ensuring a smooth travel experience. Thank
-            you for choosing us for your travel planning.
+            Your flight enquiry has been submitted successfully!
+             ✈️ Our team will contact you via WhatsApp with available flight options and pricing.
           </p>
           <p className="text-sm text-muted-foreground">
             Please check your email for a confirmation receipt and other steps.
+          </p>
+          <p className="text-sm text-muted-foreground">
+              Thank you for choosing AD Travels!
           </p>
         </div>
 
@@ -416,7 +418,7 @@ export function FlightBookingForm({
                 <Icons.spinner className="w-4 h-4 animate-spin" />
               ) : (
                 <>
-                  {activeTab === "third" ? "Submit" : "Next"}
+                  {activeTab === "third" ? "Send Enquiry" : "Continue"}
                   <ChevronRightIcon className="w-4 h-4" />
                 </>
               )}

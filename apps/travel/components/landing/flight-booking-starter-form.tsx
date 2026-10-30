@@ -1,10 +1,10 @@
+
 "use client";
 
 import {
   CalendarIcon,
   CheckIcon,
   ChevronDownIcon,
-  ChevronRightIcon,
   MapPinIcon,
   MinusIcon,
   PlaneIcon,
@@ -12,8 +12,7 @@ import {
   UserIcon,
 } from "lucide-react";
 import React from "react";
-import Link from "next/link";
-import { format } from "date-fns";
+import { format, startOfDay } from "date-fns";
 import { useForm } from "react-hook-form";
 import { useRouter } from "next/navigation";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -50,6 +49,10 @@ import {
 import { travelTypeOptions } from "@/constants/travel-type-options";
 import { ticketCategoryOptions } from "@/constants/ticket-category-options";
 import { TicketCategoryEnum, TravelTypeEnum } from "@workspace/types/travel";
+
+const ticketTravelTypes = travelTypeOptions.filter(
+  (option) => option.value !== TravelTypeEnum.MULTI_CITY
+);
 
 export function FlightBookingStarterForm() {
   const router = useRouter();
@@ -88,8 +91,8 @@ export function FlightBookingStarterForm() {
           returnDate: formValues.date.to.toDateString(),
         }),
     });
-    const queryString = searchParams.toString();
-    router.push(`/book-flight?${queryString}`);
+
+    router.push(`/book-flight?${searchParams.toString()}`);
   }
 
   return (
@@ -108,12 +111,13 @@ export function FlightBookingStarterForm() {
                   <PopoverTrigger asChild>
                     <FormControl>
                       <Button
+                        type="button"
                         size="sm"
                         variant="ghost"
                         className="font-normal underline"
                       >
                         {
-                          travelTypeOptions.find(
+                          ticketTravelTypes.find(
                             (option) => option.value === field.value
                           )?.label
                         }
@@ -126,41 +130,33 @@ export function FlightBookingStarterForm() {
                     align="start"
                     className="w-[160px] flex flex-col gap-1 p-1"
                   >
-                    {travelTypeOptions.map((option) => {
-                      return (
-                        <Button
-                          key={option.value}
-                          size="sm"
-                          variant="ghost"
-                          className="justify-between font-normal"
-                          onClick={() => {
-                            field.onChange(option.value);
-                          }}
-                        >
-                          {option.label}
-                          <CheckIcon
-                            className={cn(
-                              "size-4 opacity-0",
-                              field.value === option.value && "opacity-100"
-                            )}
-                          />
-                        </Button>
-                      );
-                    })}
-                    <Separator />
-                    <Link
-                      prefetch={false}
-                      href={`/book-flight?travelType=${TravelTypeEnum.MULTI_CITY}`}
-                    >
+                    {ticketTravelTypes.map((option) => (
                       <Button
+                        key={option.value}
+                        type="button"
                         size="sm"
                         variant="ghost"
-                        className="justify-between font-normal w-full"
+                        className="justify-between font-normal"
+                        onClick={() => {
+                          field.onChange(option.value);
+
+                          if (option.value === TravelTypeEnum.ONE_WAY) {
+                            form.setValue("date", {
+                              from: form.getValues("date.from"),
+                              to: null,
+                            });
+                          }
+                        }}
                       >
-                        Multi City
-                        <ChevronRightIcon className="size-4" />
+                        {option.label}
+                        <CheckIcon
+                          className={cn(
+                            "size-4 opacity-0",
+                            field.value === option.value && "opacity-100"
+                          )}
+                        />
                       </Button>
-                    </Link>
+                    ))}
                   </PopoverContent>
                 </Popover>
               </FormItem>
@@ -176,6 +172,7 @@ export function FlightBookingStarterForm() {
                   <PopoverTrigger asChild>
                     <FormControl>
                       <Button
+                        type="button"
                         size="sm"
                         variant="ghost"
                         className="font-normal underline"
@@ -188,6 +185,7 @@ export function FlightBookingStarterForm() {
                       </Button>
                     </FormControl>
                   </PopoverTrigger>
+
                   <PopoverContent
                     align="start"
                     className="w-[300px] flex flex-col gap-3"
@@ -199,8 +197,10 @@ export function FlightBookingStarterForm() {
                           (over 11 years)
                         </p>
                       </div>
+
                       <div className="flex items-center gap-4">
                         <Button
+                          type="button"
                           size="icon"
                           variant="outline"
                           disabled={field.value.adults <= 1}
@@ -213,8 +213,11 @@ export function FlightBookingStarterForm() {
                         >
                           <MinusIcon />
                         </Button>
+
                         <p>{field.value.adults}</p>
+
                         <Button
+                          type="button"
                           size="icon"
                           variant="outline"
                           onClick={() => {
@@ -229,6 +232,8 @@ export function FlightBookingStarterForm() {
                       </div>
                     </div>
 
+                    <Separator />
+
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-sm font-medium">Children</p>
@@ -236,8 +241,10 @@ export function FlightBookingStarterForm() {
                           (2 - 11 years)
                         </p>
                       </div>
+
                       <div className="flex items-center gap-4">
                         <Button
+                          type="button"
                           size="icon"
                           variant="outline"
                           disabled={field.value.children <= 0}
@@ -250,8 +257,11 @@ export function FlightBookingStarterForm() {
                         >
                           <MinusIcon />
                         </Button>
+
                         <p>{field.value.children}</p>
+
                         <Button
+                          type="button"
                           size="icon"
                           variant="outline"
                           onClick={() => {
@@ -266,6 +276,8 @@ export function FlightBookingStarterForm() {
                       </div>
                     </div>
 
+                    <Separator />
+
                     <div className="flex items-center justify-between">
                       <div>
                         <p className="text-sm font-medium">Infants</p>
@@ -273,8 +285,10 @@ export function FlightBookingStarterForm() {
                           (under 2 years)
                         </p>
                       </div>
+
                       <div className="flex items-center gap-4">
                         <Button
+                          type="button"
                           size="icon"
                           variant="outline"
                           disabled={field.value.infants <= 0}
@@ -287,8 +301,11 @@ export function FlightBookingStarterForm() {
                         >
                           <MinusIcon />
                         </Button>
+
                         <p>{field.value.infants}</p>
+
                         <Button
+                          type="button"
                           size="icon"
                           variant="outline"
                           onClick={() => {
@@ -322,14 +339,13 @@ export function FlightBookingStarterForm() {
                       <SelectValue placeholder="Select" />
                     </SelectTrigger>
                   </FormControl>
+
                   <SelectContent>
-                    {ticketCategoryOptions.map((option) => {
-                      return (
-                        <SelectItem key={option.value} value={option.value}>
-                          {option.label}
-                        </SelectItem>
-                      );
-                    })}
+                    {ticketCategoryOptions.map((option) => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
                   </SelectContent>
                 </Select>
               </FormItem>
@@ -337,7 +353,6 @@ export function FlightBookingStarterForm() {
           />
         </div>
 
-        {/* Row: Where from + Where to */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <FormField
             control={form.control}
@@ -378,7 +393,6 @@ export function FlightBookingStarterForm() {
           />
         </div>
 
-        {/* Row: Select date */}
         <FormField
           control={form.control}
           name="date"
@@ -388,6 +402,7 @@ export function FlightBookingStarterForm() {
                 <PopoverTrigger asChild>
                   <FormControl>
                     <Button
+                      type="button"
                       variant="outline"
                       className={cn(
                         "w-full pl-3 text-left font-normal justify-start",
@@ -411,6 +426,7 @@ export function FlightBookingStarterForm() {
                     </Button>
                   </FormControl>
                 </PopoverTrigger>
+
                 <PopoverContent className="w-auto p-0" align="start">
                   {form.watch("travelType") === TravelTypeEnum.ONE_WAY ? (
                     <Calendar
@@ -419,10 +435,10 @@ export function FlightBookingStarterForm() {
                       onSelect={(value) => {
                         field.onChange({
                           from: value,
-                          to: undefined,
+                          to: null,
                         });
                       }}
-                      disabled={(date) => date < new Date()}
+                      disabled={(date) => date < startOfDay(new Date())}
                       autoFocus
                     />
                   ) : (
@@ -433,27 +449,31 @@ export function FlightBookingStarterForm() {
                         to: field.value.to ?? undefined,
                       }}
                       onSelect={(value) => {
-                        field.onChange(value);
+                        field.onChange({
+                          from: value?.from ?? null,
+                          to: value?.to ?? null,
+                        });
                       }}
-                      disabled={(date) => date < new Date()}
+                      disabled={(date) => date < startOfDay(new Date())}
                       autoFocus
                     />
                   )}
                 </PopoverContent>
               </Popover>
+
               <FormMessage />
             </FormItem>
           )}
         />
 
-        {/* Row: Book flight + Need some help? */}
         <div className="flex items-center justify-between gap-3">
           <Button
             type="submit"
             className="bg-[#F97316] hover:bg-[#ea6c0a] text-white rounded-full px-6"
           >
-            Book Flight
+            Inquire Flight
           </Button>
+
           <span className="text-sm text-[#2A2662]/50 flex items-center gap-1.5">
             <UserIcon className="w-4 h-4" />
             Need some help?

@@ -1,12 +1,14 @@
+
 "use client";
 
-import React, { useState } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
-import { cn } from "@workspace/ui/lib/utils";
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 import { FlightBookingStarterForm } from "@/components/landing/flight-booking-starter-form";
+import { TravelTypeEnum } from "@workspace/types/travel";
 
 const popularDestinations = [
   { name: "Nepal", image: "/images/dest-nepal.jpg", href: "/#packages" },
@@ -15,15 +17,21 @@ const popularDestinations = [
 ];
 
 export function HeroSection() {
-  const [activeTab, setActiveTab] = useState<"tours" | "tickets">("tours");
+  const router = useRouter();
+
+  const handleMultiCityClick = () => {
+    const url = `/book-flight?travelType=${TravelTypeEnum.MULTI_CITY}`;
+
+    router.push(url);
+  };
 
   return (
-    <section id="home" className="w-full bg-[#FEF5E6] overflow-hidden lg:h-[calc(100dvh-72px)] xl:h-full">
+    <section
+      id="home"
+      className="w-full bg-[#FEF5E6] overflow-hidden lg:h-[calc(100dvh-72px)] xl:h-full"
+    >
       <div className="relative overflow-hidden h-full max-h-[inherit]">
-
-        {/* Centered image stage — constrains beach/weave/plane to max-w so they don't bleed on wide screens */}
         <div className="absolute inset-0 max-w-[80rem] mx-auto hidden lg:block pointer-events-none">
-          {/* Layer 1: Beach image — right half */}
           <RevealWrapper
             initialState={{ opacity: 0, y: 0 }}
             finalState={{ opacity: 1, y: 0 }}
@@ -38,7 +46,6 @@ export function HeroSection() {
             />
           </RevealWrapper>
 
-          {/* Layer 2: Weave overlay */}
           <RevealWrapper
             initialState={{ opacity: 0, y: 0 }}
             finalState={{ opacity: 1, y: 0 }}
@@ -53,8 +60,12 @@ export function HeroSection() {
             />
           </RevealWrapper>
 
-          {/* Layer 3: Airplane — right half, above weave */}
-          <RevealWrapper delay={0.1} initialState={{ opacity: 0, y: 0 }} finalState={{ opacity: 1, y: 0 }} className="absolute top-0 right-0 bottom-0 left-1/2 z-20">
+          <RevealWrapper
+            delay={0.1}
+            initialState={{ opacity: 0, y: 0 }}
+            finalState={{ opacity: 1, y: 0 }}
+            className="absolute top-0 right-0 bottom-0 left-1/2 z-20"
+          >
             <Image
               src="/images/hero-plane.png"
               alt="Travel airplane"
@@ -66,10 +77,8 @@ export function HeroSection() {
           </RevealWrapper>
         </div>
 
-        {/* Layer 4: Content — above everything */}
         <div className="relative z-30 max-w-[80rem] mx-auto h-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 h-full">
-            {/* Left column */}
             <div className="flex flex-col justify-center gap-4 px-6 md:px-12 py-12 lg:py-10 overflow-hidden">
               <RevealWrapper>
                 <p className="text-xs text-[#2A2662]/50 font-medium tracking-wide">
@@ -85,45 +94,38 @@ export function HeroSection() {
                 </h1>
               </RevealWrapper>
 
-              {/* Tours / Tickets tabs */}
-              <RevealWrapper delay={0.25} className="flex items-center gap-2">
+              <RevealWrapper
+                delay={0.25}
+                className="relative z-50 flex items-center gap-2"
+              >
                 <button
                   type="button"
-                  onClick={() => setActiveTab("tours")}
-                  className={cn(
-                    "px-5 py-1.5 rounded-full text-sm font-semibold transition-all",
-                    activeTab === "tours"
-                      ? "bg-[#F97316] text-white"
-                      : "border border-gray-300 text-gray-500 hover:border-[#F97316] hover:text-[#F97316]"
-                  )}
-                >
-                  Tours
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setActiveTab("tickets")}
-                  className={cn(
-                    "px-5 py-1.5 rounded-full text-sm font-semibold transition-all",
-                    activeTab === "tickets"
-                      ? "bg-[#F97316] text-white"
-                      : "border border-gray-300 text-gray-500 hover:border-[#F97316] hover:text-[#F97316]"
-                  )}
+                  className="px-5 py-1.5 rounded-full text-sm font-semibold transition-all bg-[#F97316] text-white hover:bg-[#ea6c0a]"
                 >
                   Tickets
                 </button>
-              </RevealWrapper>
 
-              {/* Booking form */}
+                <button
+                  type="button"
+                  onClick={handleMultiCityClick}
+                  className="relative z-50 cursor-pointer px-5 py-1.5 rounded-full text-sm font-semibold transition-all border border-gray-300 text-gray-500 hover:border-[#F97316] hover:text-[#F97316]"
+                >
+                  Multi City
+                </button>
+              </RevealWrapper>
 
               <RevealWrapper delay={0.35}>
                 <FlightBookingStarterForm />
               </RevealWrapper>
 
-              {/* Popular destinations */}
-              <RevealWrapper delay={0.45} className="pb-8 lg:pb-16">
+              <RevealWrapper
+                delay={0.45}
+                className="pb-8 lg:pb-16"
+              >
                 <p className="text-sm font-semibold text-[#2A2662] mb-3">
                   Popular destinations
                 </p>
+
                 <div className="flex gap-3 overflow-x-auto hide-scrollbar">
                   {popularDestinations.map((dest) => (
                     <Link
@@ -138,7 +140,9 @@ export function HeroSection() {
                         fill
                         className="object-cover transition-transform duration-300 group-hover:scale-105"
                       />
+
                       <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+
                       <span className="absolute bottom-2 left-3 text-white text-sm font-semibold">
                         {dest.name}
                       </span>
@@ -148,11 +152,9 @@ export function HeroSection() {
               </RevealWrapper>
             </div>
 
-            {/* Right spacer — determines row height */}
             <div className="hidden lg:block" />
           </div>
         </div>
-
       </div>
     </section>
   );

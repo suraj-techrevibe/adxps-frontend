@@ -466,16 +466,23 @@ export function FlightBookingStarterForm() {
           )}
         />
 
-        <div className="flex items-center justify-between gap-3">
-          <Button
-            type="submit"
-            className="bg-[#F97316] hover:bg-[#ea6c0a] text-white rounded-full px-6"
-          >
-            Inquire Flight
-          </Button>
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+          <div className="flex min-w-0 flex-col items-start gap-2">
+            <Button
+              type="submit"
+              className="bg-[#F97316] hover:bg-[#ea6c0a] text-white rounded-full px-6"
+            >
+              Flight Enquiry
+            </Button>
 
-          <span className="text-sm text-[#2A2662]/50 flex items-center gap-1.5">
-            <UserIcon className="w-4 h-4" />
+            <p className="max-w-[340px] text-xs leading-relaxed text-[#2A2662]/60">
+              Our travel specialists will help you find the best available
+              flights and fares for your journey.
+            </p>
+          </div>
+
+          <span className="flex shrink-0 items-center gap-1.5 text-sm text-[#2A2662]/50 sm:pt-2">
+            <UserIcon className="h-4 w-4 shrink-0" />
             Need some help?
           </span>
         </div>

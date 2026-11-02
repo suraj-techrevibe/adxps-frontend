@@ -82,6 +82,13 @@ export function UserTableRowActions({ row }: UserTableRowActionsProps) {
     }
   }
 
+  async function handleChangeAgent() {
+    try {
+      await updateUserRole({ id: row.original.id, body: { role: row.original.role, isAgent: !row.original.isAgent } }).unwrap();
+      toast.success(row.original.isAgent ? "Agent access removed" : "Agent access granted");
+    } catch { toast.error("Failed to update agent access"); }
+  }
+
   async function handleResendInvitation() {
     try {
       await resendInvitation(row.original.id).unwrap();
@@ -116,6 +123,7 @@ export function UserTableRowActions({ row }: UserTableRowActionsProps) {
           </Button>
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-40">
+          <DropdownMenuItem onSelect={handleChangeAgent}>{row.original.isAgent ? "Remove agent access" : "Make agent"}</DropdownMenuItem>
           <Link href={`/users/${row.original.id}`} prefetch={false}>
             <DropdownMenuItem>View</DropdownMenuItem>
           </Link>

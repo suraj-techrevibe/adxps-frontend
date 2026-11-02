@@ -1,7 +1,10 @@
 import { User, hasAdminPortalAccess } from "@workspace/types/user";
 import { navLinks } from "@/constants/shared/nav-links";
 
-export type AdminProfile = Pick<User, "role" | "authorizedModules" | "authorizedPermissions">;
+export type AdminProfile = Pick<
+  User,
+  "role" | "authorizedModules" | "authorizedPermissions"
+>;
 
 const routePermissions: Array<[string, string]> = [
   ["/event-organizer-requests", "GET_EVENTS"],
@@ -20,11 +23,11 @@ const routePermissions: Array<[string, string]> = [
   ["/careers", "GET_CAREERS"],
   ["/loyalty/transactions", "GET_LOYALTY_TRANSACTIONS"],
   ["/vouchers", "GET_VOUCHERS"],
-  ["/kirtan-saanjh/volunteers", "GET_KIRTAN_SAA_NJH_VOLUNTEERS"],
-  ["/kirtan-saanjh/partners", "GET_KIRTAN_SAA_NJH_PARTNERS"],
-  ["/kirtan-saanjh/donations", "GET_KIRTAN_SAA_NJH_DONATIONS"],
-  ["/kirtan-saanjh/updates", "GET_KIRTAN_SAA_NJH_COMMUNITY_UPDATES"],
-  ["/kirtan-saanjh/content", "GET_KIRTAN_SAA_NJH_CONTENT"],
+  ["/kirtan-saanjh/volunteers", "GET_KIRTAN_SAANJH_VOLUNTEERS"],
+  ["/kirtan-saanjh/partners", "GET_KIRTAN_SAANJH_PARTNERS"],
+  ["/kirtan-saanjh/donations", "GET_KIRTAN_SAANJH_DONATIONS"],
+  ["/kirtan-saanjh/updates", "GET_KIRTAN_SAANJH_COMMUNITY_UPDATES"],
+  ["/kirtan-saanjh/content", "GET_KIRTAN_SAANJH_CONTENT"],
   ["/testimonials", "GET_TESTIMONIALS"],
   ["/users", "GET_USERS"],
   ["/roles", "GET_USERS"],
@@ -36,22 +39,26 @@ const routePermissions: Array<[string, string]> = [
 
 function requiredPermissionForPath(pathname: string) {
   if (pathname.includes("/v1/queues/admin")) return "MANAGE_USERS";
-  return routePermissions.find(([prefix]) => pathname === prefix || pathname.startsWith(`${prefix}/`))?.[1];
+  return routePermissions.find(
+    ([prefix]) => pathname === prefix || pathname.startsWith(`${prefix}/`),
+  )?.[1];
 }
 
-export function hasPermission(profile: AdminProfile | null | undefined, permission: string) {
+export function hasPermission(
+  profile: AdminProfile | null | undefined,
+  permission: string,
+) {
   return Boolean(
-    profile &&
-      profile.authorizedPermissions?.includes(permission),
+    profile && profile.authorizedPermissions?.includes(permission),
   );
 }
 
-export function hasModuleAccess(profile: AdminProfile | null | undefined, module?: string) {
+export function hasModuleAccess(
+  profile: AdminProfile | null | undefined,
+  module?: string,
+) {
   if (!module) return true;
-  return Boolean(
-    profile &&
-      profile.authorizedModules?.includes(module),
-  );
+  return Boolean(profile && profile.authorizedModules?.includes(module));
 }
 
 export function canAccessNavItem(
@@ -67,15 +74,24 @@ export function canAccessNavItem(
   if (!sublink) return true;
 
   const permission = requiredPermissionForPath(sublink.url);
-  return Boolean(permission && hasPermission(profile, permission)) ||
-    (!permission && hasModuleAccess(profile, item.module));
+  return (
+    Boolean(permission && hasPermission(profile, permission)) ||
+    (!permission && hasModuleAccess(profile, item.module))
+  );
 }
 
-export function canAccessAdminPath(profile: AdminProfile | null | undefined, pathname: string) {
+export function canAccessAdminPath(
+  profile: AdminProfile | null | undefined,
+  pathname: string,
+) {
   if (!profile || !hasAdminPortalAccess(profile)) return false;
   const item = navLinks.find(({ sublinks }) =>
-    sublinks.some(({ url }) => pathname === url || pathname.startsWith(`${url}/`)),
+    sublinks.some(
+      ({ url }) => pathname === url || pathname.startsWith(`${url}/`),
+    ),
   );
   const permission = requiredPermissionForPath(pathname);
-  return item ? canAccessNavItem(profile, item, pathname) : !permission || hasPermission(profile, permission);
+  return item
+    ? canAccessNavItem(profile, item, pathname)
+    : !permission || hasPermission(profile, permission);
 }

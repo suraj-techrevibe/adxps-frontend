@@ -16,6 +16,7 @@ import { Command, CommandGroup, CommandItem, CommandList } from "@workspace/ui/c
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@workspace/ui/components/tabs";
 import { cn } from "@workspace/ui/lib/utils";
 import { useGetProfileQuery, useUpdateProfileMutation, useUploadAvatarMutation, useDeleteAvatarMutation, useChangePasswordMutation } from "@/store/api/user-api";
+import { AgentClients } from "@/components/profile/agent-clients";
 import Address from "@/components/my-address/Address";
 import { isValidPassword } from "@workspace/types/password";
 
@@ -538,6 +539,8 @@ export function ProfileOverview() {
           </div>
         </TabsContent>
       </Tabs>
+
+      {profile?.isAgent ? <AgentClients /> : null}
 
       <DeleteAccount
         open={showDeleteModal}

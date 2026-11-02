@@ -33,6 +33,7 @@ const userApi = apiSlice.injectEndpoints({
       email: string;
       phone: string;
       role: string;
+      isAgent?: boolean;
     }>({
       query: (body) => ({
         url: "/users/invite",

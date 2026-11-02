@@ -1,4 +1,4 @@
-import { User } from "@workspace/types/user";
+import { User, AgentClientActivity } from "@workspace/types/user";
 import { apiSlice } from "@/store/slices/api-slice";
 
 const userApi = apiSlice.injectEndpoints({
@@ -69,6 +69,17 @@ const userApi = apiSlice.injectEndpoints({
         body: data,
       }),
     }),
+    getMyClients: builder.query<any, void>({
+      query: () => ({ url: "/users/me/clients" }),
+      providesTags: ["Profile"],
+    }),
+    inviteMyClient: builder.mutation<{ message: string; user: User }, { name: string; email: string; phone: string }>({
+      query: (body) => ({ url: "/users/me/clients/invite", method: "POST", body }),
+      invalidatesTags: ["Profile"],
+    }),
+    getClientActivities: builder.query<{ client: User; activities: AgentClientActivity[]; total: number }, string>({
+      query: (clientId) => ({ url: `/users/me/clients/${clientId}/activities` }),
+    }),
   }),
 });
 
@@ -83,4 +94,7 @@ export const {
   useDeleteAddressMutation,
   useSetDefaultAddressMutation,
   useChangePasswordMutation,
+  useGetMyClientsQuery,
+  useInviteMyClientMutation,
+  useGetClientActivitiesQuery,
 } = userApi;

@@ -32,6 +32,7 @@ const inviteUserSchema = z.object({
   email: z.string().email("Enter a valid email address"),
   phone: z.string().min(1, "Phone number is required").refine(isValidPhoneNumber, "Enter a valid phone number"),
   role: z.string().min(1, "Select a role"),
+  isAgent: z.boolean().optional(),
 });
 
 type InviteUserValues = z.infer<typeof inviteUserSchema>;
@@ -49,7 +50,7 @@ export function InviteUserForm() {
 
   const form = useForm<InviteUserValues>({
     resolver: zodResolver(inviteUserSchema),
-    defaultValues: { name: "", email: "", phone: "", role: "" },
+    defaultValues: { name: "", email: "", phone: "", role: "", isAgent: false },
   });
 
   async function onSubmit(values: InviteUserValues) {
@@ -127,6 +128,12 @@ export function InviteUserForm() {
             </FormItem>
           )} />
         </div>
+        <FormField control={form.control} name="isAgent" render={({ field }) => (
+          <FormItem className="flex items-center gap-3 rounded-lg border p-4">
+            <FormControl><input type="checkbox" checked={field.value ?? false} onChange={field.onChange} /></FormControl>
+            <div><FormLabel>Agent account</FormLabel><FormDescription>Allow this user to manage clients and view client activities.</FormDescription></div>
+          </FormItem>
+        )} />
         <div className="rounded-lg border bg-muted/30 p-4 text-sm text-muted-foreground">
           The invitee will receive a secure link to create their password. Their account is activated only after the link is completed.
         </div>

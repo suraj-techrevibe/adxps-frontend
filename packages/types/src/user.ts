@@ -34,6 +34,8 @@ type User = {
   email: string;
   phone: string;
   role: UserRoleEnum;
+  isAgent?: boolean;
+  createdBy?: string | null;
   avatar: string;
   isEmailVerified: boolean;
   isPhoneVerified: boolean;
@@ -68,6 +70,7 @@ type UserUpdatePayload = {
     role?: string;
     isEmailVerified?: boolean;
     isPhoneVerified?: boolean;
+    isAgent?: boolean;
   };
 };
 
@@ -79,6 +82,15 @@ export {
   type User, 
   type UserUpdatePayload,
   hasAdminPortalAccess
+};
+
+export type AgentClientActivity = {
+  id: string;
+  type: string;
+  title: string;
+  referenceNumber?: string | null;
+  status?: string | null;
+  createdAt: string;
 };
 
 // API Response Types

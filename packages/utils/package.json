@@ -1,0 +1,73 @@
+{
+  "name": "@workspace/utils",
+  "type": "module",
+  "scripts": {
+    "dev": "tsc --watch",
+    "build": "tsc"
+  },
+  "exports": {
+    "./get-initials": {
+      "types": "./src/get-initials.ts",
+      "default": "./dist/get-initials.js"
+    },
+    "./exclude-object-field": {
+      "types": "./src/exclude-object-field.ts",
+      "default": "./dist/exclude-object-field.js"
+    },
+    "./convert-string-to-number": {
+      "types": "./src/convert-string-to-number.ts",
+      "default": "./dist/convert-string-to-number.js"
+    },
+    "./parse-search-params": {
+      "types": "./src/parse-search-params.ts",
+      "default": "./dist/parse-search-params.js"
+    },
+    "./get-currency-symbol": {
+      "types": "./src/get-currency-symbol.ts",
+      "default": "./dist/get-currency-symbol.js"
+    },
+    "./get-tz-abbrevation": {
+      "types": "./src/get-tz-abbrevation.ts",
+      "default": "./dist/get-tz-abbrevation.js"
+    },
+    "./round-off-fractional-number": {
+      "types": "./src/round-off-fractional-number.ts",
+      "default": "./dist/round-off-fractional-number.js"
+    },
+    "./format-string": {
+      "types": "./src/format-string.ts",
+      "default": "./dist/format-string.js"
+    },
+    "./is-primitive": {
+      "types": "./src/is-primitive.ts",
+      "default": "./dist/is-primitive.js"
+    },
+    "./is-object": {
+      "types": "./src/is-object.ts",
+      "default": "./dist/is-object.js"
+    },
+    "./is-date-object": {
+      "types": "./src/is-date-object.ts",
+      "default": "./dist/is-date-object.js"
+    },
+    "./is-null-or-undefined": {
+      "types": "./src/is-null-or-undefined.ts",
+      "default": "./dist/is-null-or-undefined.js"
+    },
+    "./is-valid-coordinate": {
+      "types": "./src/is-valid-coordinate.ts",
+      "default": "./dist/is-valid-coordinate.js"
+    },
+    "./deep-equal": {
+      "types": "./src/deep-equal.ts",
+      "default": "./dist/deep-equal.js"
+    },
+    "./extract-name": {
+      "types": "./src/extract-name.ts",
+      "default": "./dist/extract-name.js"
+    }
+  },
+  "devDependencies": {
+    "@workspace/typescript-config": "workspace:*"
+  }
+}

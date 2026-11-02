@@ -1,0 +1,144 @@
+import {
+  EventBooking,
+  EventCreatePayload,
+  EventGalleryImage,
+  EventInfo,
+  PublicTicketResponse,
+  EventTicketsCheckoutPayload,
+  EventTicketsCheckoutResponse,
+  ReserveFreeEventPayload,
+} from "@workspace/types/event";
+import {
+  CustomPriceCheckoutPayload,
+  CustomPriceCheckoutResponse,
+} from "@workspace/types/event";
+import { OrganizerFormData } from "@/schemas/organizer-form";
+import { apiSlice } from "@/store/slices/api-slice";
+import { PaginatedResponse } from "@workspace/types/response";
+
+const eventApi = apiSlice.injectEndpoints({
+  endpoints: (builder) => ({
+    getPublicEvents: builder.query<PaginatedResponse<EventInfo>, string | void>(
+      {
+        query: (payload) => ({
+          url: payload ? `/events/public?${payload}` : `/events/public`,
+        }),
+        providesTags: (response) =>
+          response
+            ? [
+                ...response.results.map(({ slug }) => ({
+                  type: "PublicEvents" as const,
+                  id: slug,
+                })),
+                { type: "PublicEvents", id: "PARTIAL-LIST" },
+              ]
+            : [{ type: "PublicEvents", id: "PARTIAL-LIST" }],
+      }
+    ),
+
+    getEventById: builder.query<EventInfo, string>({
+      query: (slug) => `/events/public/${slug}`,
+      providesTags: (response) => [
+        { type: "PublicEvents", id: response?.id },
+        { type: "PublicEvents", id: "PARTIAL-LIST" },
+      ],
+    }),
+
+    getPublicTicket: builder.query<PublicTicketResponse, string>({
+      query: (ticketToken) => `/events/public/tickets/${encodeURIComponent(ticketToken)}`,
+    }),
+
+    checkoutEventTickets: builder.mutation<
+      EventTicketsCheckoutResponse,
+      EventTicketsCheckoutPayload
+    >({
+      query: (payload) => ({
+        url: `/events/public/${payload.slug}/checkout`,
+        method: "POST",
+        body: payload.body,
+      }),
+    }),
+
+    reserveFreeEvent: builder.mutation<EventBooking, ReserveFreeEventPayload>({
+      query: (payload) => ({
+        url: `/events/public/${payload.slug}/free-reserve`,
+        method: "POST",
+        body: payload.body,
+      }),
+    }),
+
+    getPublicGalleryImages: builder.query<EventGalleryImage[], void>({
+      query: () => `/events/public/gallery`,
+      providesTags: [{ type: "PublicGalleryImages", id: "LIST" }],
+    }),
+
+    customPriceCheckout: builder.mutation<
+      CustomPriceCheckoutResponse,
+      CustomPriceCheckoutPayload
+    >({
+      query: (payload) => ({
+        url: `/events/public/${payload.slug}/custom-checkout`,
+        method: "POST",
+        body: payload.body,
+      }),
+    }),
+
+    submitOrganizerRequest: builder.mutation<void, OrganizerFormData>({
+      query: (body) => ({
+        url: "/organizer-requests",
+        method: "POST",
+        body,
+      }),
+    }),
+
+    // ── Organiser (authenticated)
+    getMyEvents: builder.query<PaginatedResponse<EventInfo>, string | void>({
+      query: (qs) => ({ url: qs ? `/events?${qs}` : `/events` }),
+      providesTags: (response) =>
+        response
+          ? [
+              ...response.results.map(({ id }) => ({ type: "MyEvents" as const, id })),
+              { type: "MyEvents", id: "PARTIAL-LIST" },
+            ]
+          : [{ type: "MyEvents", id: "PARTIAL-LIST" }],
+    }),
+
+    createEvent: builder.mutation<EventInfo, EventCreatePayload>({
+      query: (body) => ({ url: "/events", method: "POST", body }),
+      invalidatesTags: [{ type: "MyEvents", id: "PARTIAL-LIST" }],
+    }),
+
+    submitEventForReview: builder.mutation<EventInfo, string>({
+      query: (eventId) => ({ url: `/events/${eventId}/submit-review`, method: "PATCH" }),
+      invalidatesTags: [{ type: "MyEvents", id: "PARTIAL-LIST" }],
+    }),
+
+    getMyBookings: builder.query<PaginatedResponse<EventBooking>, string | void>({
+      query: (qs) => ({ url: qs ? `/events/bookings?${qs}` : `/events/bookings` }),
+      providesTags: (response) =>
+        response
+          ? [
+              ...response.results.map(({ id }) => ({ type: "MyBookings" as const, id })),
+              { type: "MyBookings", id: "PARTIAL-LIST" },
+            ]
+          : [{ type: "MyBookings", id: "PARTIAL-LIST" }],
+    }),
+  }),
+});
+
+export const {
+  useGetPublicEventsQuery,
+  useLazyGetPublicEventsQuery,
+  useGetEventByIdQuery,
+  useGetPublicTicketQuery,
+  useLazyGetEventByIdQuery,
+  useCheckoutEventTicketsMutation,
+  useReserveFreeEventMutation,
+  useCustomPriceCheckoutMutation,
+  useGetPublicGalleryImagesQuery,
+  useSubmitOrganizerRequestMutation,
+  useGetMyEventsQuery,
+  useCreateEventMutation,
+  useSubmitEventForReviewMutation,
+  useGetMyBookingsQuery,
+} = eventApi;

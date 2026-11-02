@@ -1,0 +1,137 @@
+import React from "react";
+import Link from "next/link";
+import { Metadata } from "next";
+import { PackageOpenIcon } from "lucide-react";
+
+import { Button } from "@workspace/ui/components/button";
+import { PackageCard } from "@/components/package/package-card";
+import { PackageFilter } from "@/components/package/package-filter";
+import { PackagePagination } from "@/components/package/package-pagination";
+import { PackageFilterSheet } from "@/components/package/package-filter-sheet";
+
+import travelPackages from "@/data/travel-packages.json";
+import { parseSearchParam } from "@workspace/utils/parse-search-params";
+
+export const metadata: Metadata = {
+  title: "Packages - AD Travel",
+  description:
+    "Explore a wide range of travel packages with AD Travel, designed to suit every budget and destination.",
+};
+
+type PackageListPageProps = {
+  searchParams: Promise<{
+    country?: string | string[];
+    minDuration?: string | string[];
+    maxDuration?: string | string[];
+    page?: string | string[];
+    limit?: string | string[];
+  }>;
+};
+
+export default async function PackageListPage({
+  searchParams,
+}: PackageListPageProps) {
+  const resolvedSearchParams = await searchParams;
+
+  const selectedCountries = parseSearchParam(
+    resolvedSearchParams.country,
+    "array"
+  );
+  const minDuration = parseInt(
+    parseSearchParam(resolvedSearchParams.minDuration, "string", "1")
+  );
+  const maxDuration = parseInt(
+    parseSearchParam(resolvedSearchParams.maxDuration, "string", "30")
+  );
+  const page = parseInt(
+    parseSearchParam(resolvedSearchParams.page, "string", "1")
+  );
+  const limit = parseInt(
+    parseSearchParam(resolvedSearchParams.limit, "string", "6")
+  );
+
+  const filteredTravelPackages = travelPackages
+    .filter((pkg) => {
+      const location = pkg.location.toLowerCase();
+      const matchesCountry =
+        selectedCountries.length === 0 ||
+        selectedCountries.some((c) => location.includes(c));
+      const matchesDuration =
+        pkg.duration >= minDuration && pkg.duration <= maxDuration;
+
+      return matchesCountry && matchesDuration;
+    })
+    .sort((a, b) => a.title.localeCompare(b.title));
+
+  const totalPages = Math.ceil(filteredTravelPackages.length / limit);
+  const paginatedTravelPackages = filteredTravelPackages.slice(
+    (page - 1) * limit,
+    page * limit
+  );
+
+  return (
+    <main className="w-full max-w-[80rem] mx-auto">
+      <div className="px-6 py-12 grid grid-cols-1 lg:grid-cols-4 gap-6">
+        <div className="hidden lg:block lg:col-span-1">
+          <PackageFilter
+            selectedCountries={selectedCountries}
+            minDuration={minDuration}
+            maxDuration={maxDuration}
+          />
+        </div>
+
+        <div className="lg:col-span-3 space-y-4">
+          <div className="flex items-center justify-between gap-2">
+            <div>
+              <h2 className="scroll-m-20 text-2xl font-bold tracking-tight">
+                Travel Packages
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                ({filteredTravelPackages.length} results found)
+              </p>
+            </div>
+
+            <PackageFilterSheet
+              selectedCountries={selectedCountries}
+              minDuration={minDuration}
+              maxDuration={maxDuration}
+            />
+          </div>
+
+          {filteredTravelPackages.length === 0 ? (
+            <div className="flex flex-col gap-3 items-center justify-center py-12">
+              <PackageOpenIcon className="size-12" />
+
+              <div className="text-center">
+                <h3 className="font-bold text-xl">No Packages Found</h3>
+                <p className="text-sm text-muted-foreground max-w-xl">
+                  Try adjusting your filters to explore more options, or take
+                  control and customize a travel package tailored specifically
+                  to your preferences.
+                </p>
+              </div>
+
+              <Link prefetch={false} href="/book-package?custom=true">
+                <Button variant="outline">Customize package</Button>
+              </Link>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {paginatedTravelPackages.map((option) => {
+                return <PackageCard key={option.slug} packageInfo={option} />;
+              })}
+            </div>
+          )}
+
+          {totalPages > 1 && (
+            <PackagePagination
+              page={page}
+              totalPages={totalPages}
+              searchParams={resolvedSearchParams}
+            />
+          )}
+        </div>
+      </div>
+    </main>
+  );
+}

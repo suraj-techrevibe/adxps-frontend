@@ -1,0 +1,243 @@
+name: Deploy Frontend to VPS
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      apps: ${{ steps.detect.outputs.apps }}
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Detect changed apps
+        id: detect
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          CURRENT_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+
+          if [ "$BEFORE_SHA" = "0000000000000000000000000000000000000000" ]; then
+            changed_files=$(git ls-files)
+          else
+            changed_files=$(git diff --name-only "$BEFORE_SHA" "$CURRENT_SHA")
+          fi
+
+          apps=""
+          all_apps="false"
+          for file in $changed_files; do
+            case "$file" in
+              packages/*|package.json|pnpm-lock.yaml|turbo.json|ecosystem.config.json|next.config.*)
+                all_apps="true"
+                ;;
+            esac
+          done
+
+          if [ "$all_apps" = "true" ]; then
+            apps="core auth account admin taxation travel consult event kirtan-saanjh"
+          else
+            for app in core auth account admin taxation travel consult event kirtan-saanjh; do
+              if printf '%s\n' "$changed_files" | grep -q "^apps/$app/"; then
+                apps="$apps $app"
+              fi
+            done
+          fi
+
+          apps=$(echo "$apps" | xargs)
+          echo "Changed apps: ${apps:-none}"
+          if [ -n "$apps" ]; then
+            apps_json=$(printf '%s\n' $apps | jq -R . | jq -cs .)
+          else
+            apps_json='[]'
+          fi
+          echo "apps=$apps_json" >> "$GITHUB_OUTPUT"
+
+  deploy:
+    needs: changes
+    if: needs.changes.outputs.apps != '[]'
+    runs-on: ubuntu-latest
+    name: Deploy frontend (${{ matrix.app }})
+    strategy:
+      max-parallel: 1
+      matrix:
+        app: ${{ fromJSON(needs.changes.outputs.apps) }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup SSH Key
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/id_rsa
+          chmod 600 ~/.ssh/id_rsa
+          ssh-keyscan -H ${{ secrets.SSH_HOST }} >> ~/.ssh/known_hosts 2>/dev/null
+
+      - name: Deploy via SSH
+        run: |
+          ssh -o StrictHostKeyChecking=no \
+          ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }} "APP='${{ matrix.app }}' bash -s" << 'DEPLOY_EOF'
+
+            set -e
+
+            echo "🚀 Starting frontend deployment..."
+
+            REPO_DIR="/root/adxps-frontend"
+
+            # ── Ensure swap exists ────────────────────────────────
+            if [ ! -f /swapfile ]; then
+              echo "💾 Creating 4GB swapfile..."
+              fallocate -l 4G /swapfile
+              chmod 600 /swapfile
+              mkswap /swapfile
+              swapon /swapfile
+              echo '/swapfile none swap sw 0 0' >> /etc/fstab
+              echo "✅ Swap created"
+            else
+              echo "✅ Swap already exists"
+            fi
+
+            # ── Pull latest code ──────────────────────────────────
+            cd $REPO_DIR
+            echo "📥 Pulling latest code..."
+            git fetch origin
+            git reset --hard origin/main
+
+            # ── Write production environment ──────────────────────
+            echo "📝 Writing production .env..."
+            cat > .env.local << 'ENVEOF'
+          NEXT_PUBLIC_DOMAIN_API=https://api.adxps.com.au/v1
+          NEXT_PUBLIC_DOMAIN_CORE=https://www.adxps.com.au
+          NEXT_PUBLIC_DOMAIN_AUTH=https://auth.adxps.com.au
+          NEXT_PUBLIC_DOMAIN_ACCOUNT=https://account.adxps.com.au
+          NEXT_PUBLIC_DOMAIN_ADMIN=https://admin.adxps.com.au
+          NEXT_PUBLIC_DOMAIN_TAX=https://tax.adxps.com.au
+          NEXT_PUBLIC_DOMAIN_TRAVEL=https://travel.adxps.com.au
+          NEXT_PUBLIC_DOMAIN_CONSULT=https://consult.adxps.com.au
+          NEXT_PUBLIC_DOMAIN_EVENT=https://event.adxps.com.au
+          NEXT_PUBLIC_DOMAIN_KIRTAN=https://kirtan.adxps.com.au
+          NEXT_PUBLIC_DOMAIN_REMIT=https://adremit.com.au
+          NEXT_PUBLIC_DOMAIN_IT=https://techrevibe.com
+          ENVEOF
+
+            # Copy env to all apps (Next.js reads from app root)
+            for app in core auth account admin taxation travel consult event kirtan-saanjh; do
+              cp .env.local apps/$app/.env.local
+            done
+
+            # ── Install dependencies ──────────────────────────────
+            echo "📦 Installing dependencies..."
+            pnpm install --frozen-lockfile --force
+
+            # ── Build into an isolated directory ──────────────────
+            # The live .next directory stays untouched while compiling.
+            RELEASE_ID=$(git rev-parse --short HEAD)
+            STAGING_DIR=".next-release-$RELEASE_ID"
+            BUILD_BACKUP="/tmp/adxps-next-backup-$APP-$$"
+            rm -rf "apps/$APP/$STAGING_DIR"
+            mkdir -p "$BUILD_BACKUP"
+            restore_previous_build() {
+              if [ -d "$BUILD_BACKUP/.next" ]; then
+                rm -rf "apps/$APP/.next"
+                mv "$BUILD_BACKUP/.next" "apps/$APP/.next"
+              fi
+            }
+            cleanup_build_backup() {
+              rm -rf "$BUILD_BACKUP"
+            }
+            trap 'status=$?; if [ "$status" -ne 0 ]; then echo "❌ Build failed; restoring previous build for $APP..."; restore_previous_build; fi; cleanup_build_backup; exit "$status"' EXIT
+
+            # ── Kill any leftover build workers ───────────────────
+            pkill -f "jest-worker/processChild" || true
+
+            # ── Build only this app and its dependencies ──────────
+            echo "🏗️  Building $APP into $STAGING_DIR..."
+            NEXT_DIST_DIR="$STAGING_DIR" pnpm turbo build --filter="$APP..." --force --concurrency=1
+
+            if [ ! -d "apps/$APP/$STAGING_DIR" ]; then
+              echo "❌ Build completed without producing $STAGING_DIR"
+              exit 1
+            fi
+
+            # ── Atomically promote the new build ──────────────────
+            # Keep the old build until the new one is ready to start.
+            if [ -d "apps/$APP/.next" ]; then
+              mv "apps/$APP/.next" "$BUILD_BACKUP/.next"
+            fi
+            mv "apps/$APP/$STAGING_DIR" "apps/$APP/.next"
+
+            # ── Kill leftover build workers after build ────────────
+            echo "🧹 Cleaning up build workers..."
+            pkill -f "jest-worker/processChild" || true
+
+            # ── Restart only changed PM2 processes ─────────────────
+            echo "🔄 Restarting PM2 process for $APP..."
+            pm2_app="adxps-$APP"
+            if [ "$APP" = "kirtan-saanjh" ]; then
+              pm2_app="adxps-kirtan"
+            fi
+
+            echo "  ↻ Gracefully reloading $pm2_app with the new build..."
+            pm2 startOrReload ecosystem.config.json --only "$pm2_app" --update-env
+
+            case "$APP" in
+              core) PORT=4000 ;;
+              auth) PORT=4001 ;;
+              account) PORT=4002 ;;
+              admin) PORT=4003 ;;
+              taxation) PORT=4004 ;;
+              travel) PORT=4005 ;;
+              consult) PORT=4006 ;;
+              event) PORT=4007 ;;
+              kirtan-saanjh) PORT=4009 ;;
+            esac
+
+            # Probe a route that exists in each app. The auth app intentionally
+            # has no root page, so probing "/" would return a valid 404 and
+            # incorrectly roll back a healthy deployment.
+            case "$APP" in
+              auth) HEALTH_PATH="/login" ;;
+              admin) HEALTH_PATH="/dashboard" ;;
+              *) HEALTH_PATH="/" ;;
+            esac
+
+            echo "🔎 Checking $APP health on port $PORT$HEALTH_PATH..."
+            healthy="false"
+            for attempt in $(seq 1 30); do
+              if curl --fail --silent --show-error --max-time 5 "http://127.0.0.1:$PORT$HEALTH_PATH" > /dev/null; then
+                healthy="true"
+                break
+              fi
+              echo "  ⏳ $APP is still starting (attempt $attempt/30)..."
+              sleep 2
+            done
+
+            if [ "$healthy" != "true" ]; then
+              echo "❌ New $APP build failed health check; restoring previous build..."
+              pm2 startOrReload ecosystem.config.json --only "$pm2_app" --update-env
+              restore_previous_build
+              pm2 startOrReload ecosystem.config.json --only "$pm2_app" --update-env
+              exit 1
+            fi
+
+            # Remove the previous build only after the new process is healthy.
+            cleanup_build_backup
+            find "apps/$APP" -maxdepth 1 -type d -name '.next-release-*' -prune -exec rm -rf {} +
+            pnpm install --frozen-lockfile --force
+            pnpm store prune
+
+            pm2 save
+
+            echo ""
+            echo "✅ Frontend deployment completed!"
+            echo "📊 PM2 Status:"
+            pm2 list | grep adxps
+
+          DEPLOY_EOF

@@ -1,0 +1,148 @@
+{
+  "apps": [
+    {
+      "name": "adxps-core",
+      "cwd": "./apps/core",
+      "script": "node_modules/next/dist/bin/next",
+      "args": "next start -p 4000",
+      "interpreter": "node",
+      "instances": 2,
+      "exec_mode": "cluster",
+      "autorestart": true,
+      "watch": false,
+      "time": true,
+      "env": {
+        "NODE_ENV": "production",
+        "PORT": 4000
+      }
+    },
+    {
+      "name": "adxps-auth",
+      "cwd": "./apps/auth",
+      "script": "node_modules/next/dist/bin/next",
+      "args": "next start -p 4001",
+      "interpreter": "node",
+      "instances": 2,
+      "exec_mode": "cluster",
+      "autorestart": true,
+      "watch": false,
+      "time": true,
+      "env": {
+        "NODE_ENV": "production",
+        "PORT": 4001
+      }
+    },
+    {
+      "name": "adxps-account",
+      "cwd": "./apps/account",
+      "script": "node_modules/next/dist/bin/next",
+      "args": "next start -p 4002",
+      "interpreter": "node",
+      "instances": 2,
+      "exec_mode": "cluster",
+      "autorestart": true,
+      "watch": false,
+      "time": true,
+      "env": {
+        "NODE_ENV": "production",
+        "PORT": 4002
+      }
+    },
+    {
+      "name": "adxps-admin",
+      "cwd": "./apps/admin",
+      "script": "node_modules/next/dist/bin/next",
+      "args": "next start -p 4003",
+      "interpreter": "node",
+      "instances": 2,
+      "exec_mode": "cluster",
+      "autorestart": true,
+      "watch": false,
+      "time": true,
+      "env": {
+        "NODE_ENV": "production",
+        "PORT": 4003
+      }
+    },
+    {
+      "name": "adxps-taxation",
+      "cwd": "./apps/taxation",
+      "script": "node_modules/next/dist/bin/next",
+      "args": "next start -p 4004",
+      "interpreter": "node",
+      "instances": 2,
+      "exec_mode": "cluster",
+      "autorestart": true,
+      "watch": false,
+      "time": true,
+      "env": {
+        "NODE_ENV": "production",
+        "PORT": 4004
+      }
+    },
+    {
+      "name": "adxps-travel",
+      "cwd": "./apps/travel",
+      "script": "node_modules/next/dist/bin/next",
+      "args": "next start -p 4005",
+      "interpreter": "node",
+      "instances": 2,
+      "exec_mode": "cluster",
+      "autorestart": true,
+      "watch": false,
+      "time": true,
+      "env": {
+        "NODE_ENV": "production",
+        "PORT": 4005
+      }
+    },
+    {
+      "name": "adxps-consult",
+      "cwd": "./apps/consult",
+      "script": "node_modules/next/dist/bin/next",
+      "args": "next start -p 4006",
+      "interpreter": "node",
+      "instances": 2,
+      "exec_mode": "cluster",
+      "autorestart": true,
+      "watch": false,
+      "time": true,
+      "env": {
+        "NODE_ENV": "production",
+        "PORT": 4006
+      }
+    },
+    {
+      "name": "adxps-event",
+      "cwd": "./apps/event",
+      "script": "node_modules/next/dist/bin/next",
+      "args": "next start -p 4007",
+      "interpreter": "node",
+      "instances": 2,
+      "exec_mode": "cluster",
+      "autorestart": true,
+      "watch": false,
+      "time": true,
+      "env": {
+        "NODE_ENV": "production",
+        "PORT": 4007
+      }
+    },
+    {
+      "name": "adxps-kirtan",
+      "cwd": "./apps/kirtan-saanjh",
+      "script": "node_modules/next/dist/bin/next",
+      "args": "next start -p 4009",
+      "interpreter": "node",
+      "instances": 2,
+      "exec_mode": "cluster",
+      "autorestart": true,
+      "watch": false,
+      "time": true,
+      "env": {
+        "NODE_ENV": "production",
+        "PORT": 4009
+      }
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+"use client";
+
+import React from "react";
+import { useForm } from "react-hook-form";
+import { Loader2Icon } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { zodResolver } from "@hookform/resolvers/zod";
+
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@workspace/ui/components/form";
+import { Input } from "@workspace/ui/components/input";
+import { toast } from "@workspace/ui/components/sonner";
+import { Button } from "@workspace/ui/components/button";
+
+import {
+  forgotPasswordFormSchema,
+  ForgotPasswordFormValues,
+} from "@/schemas/forgot-password";
+import { ApiErrorResponse } from "@workspace/types/response";
+import { useForgotPasswordMutation } from "@/store/api/auth-api";
+
+export function ForgotPasswordForm() {
+  const router = useRouter();
+  const [forgotPassword, { isLoading }] = useForgotPasswordMutation();
+
+  const form = useForm<ForgotPasswordFormValues>({
+    mode: "onSubmit",
+    resolver: zodResolver(forgotPasswordFormSchema),
+    defaultValues: {
+      email: "",
+    },
+  });
+
+  async function handleFormSubmit(formValues: ForgotPasswordFormValues) {
+    try {
+      await forgotPassword(formValues).unwrap();
+      toast.success("Reset password code sent. Please check your email");
+      router.push(
+        `/reset-password?email=${encodeURIComponent(formValues.email)}`
+      );
+    } catch (error: unknown) {
+      let errorMessage = "Failed to send code";
+
+      if (typeof error === "object" && error !== null && "data" in error) {
+        errorMessage =
+          (error.data as ApiErrorResponse["data"])?.message || errorMessage;
+      }
+
+      toast.error(errorMessage);
+    }
+  }
+
+  return (
+    <Form {...form}>
+      <form
+        onSubmit={form.handleSubmit(handleFormSubmit)}
+        className="flex flex-col gap-4"
+      >
+        <FormField
+          control={form.control}
+          name="email"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Email</FormLabel>
+              <FormControl>
+                <Input placeholder="Enter email" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
+
+        <Button type="submit" disabled={isLoading}>
+          {isLoading ? (
+            <Loader2Icon className="size-4 animate-spin" />
+          ) : (
+            "Continue"
+          )}
+        </Button>
+      </form>
+    </Form>
+  );
+}

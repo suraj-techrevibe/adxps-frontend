@@ -1,7 +1,5 @@
 import { z } from "zod";
 
-import { TravelTypeEnum } from "@workspace/types/travel";
-
 export const flightBookingStarterFormSchema = z
   .object({
     travelType: z.string().nonempty(),
@@ -39,13 +37,6 @@ export const flightBookingStarterFormSchema = z
       });
     }
 
-    if (values.travelType === TravelTypeEnum.RETURN && !values.date.to) {
-      ctx.addIssue({
-        code: "custom",
-        message: "Please select return date.",
-        path: ["date"],
-      });
-    }
   });
 
 export type FlightBookingStarterFormValues = z.infer<

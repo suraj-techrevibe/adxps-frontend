@@ -4,18 +4,16 @@ const baseSiteConfig = {
   name: "AD Travel",
   shortName: "AD Travel",
   description:
-    "We are a travel agency dedicated to providing seamless booking services and personalized travel experiences tailored to your needs and destinations.",
+    "A dedicated travel agency providing seamless flight bookings, personalized travel packages, and expert visa assistance tailored to your needs.",
   url: process.env.NEXT_PUBLIC_DOMAIN_TRAVEL ?? "http://localhost:3005",
   creator: "@techmandu",
   keywords: [
-    "Nepal tour packages Australia",
-    "Nepal tour packages from Sydney",
-    "Everest Base Camp trek package Australia",
-    "travel agency for Nepalese in Sydney",
-    "ad travel",
+    "AD Travel",
     "travel flight booking",
     "travel package booking",
-    "visa assitance",
+    "visa assistance",
+    "international travel",
+    "seamless booking services",
   ],
   icons: {
     icon: "/icons/favicon.ico",

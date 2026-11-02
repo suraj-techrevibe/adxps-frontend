@@ -301,23 +301,37 @@ function TravelSearchWidget({
   const [departureDate, setDepartureDate] = React.useState("");
   const [returnDate, setReturnDate] = React.useState("");
   const [travelers, setTravelers] = React.useState(1);
+  const [returnDateError, setReturnDateError] = React.useState("");
+  const returnDateInputRef = React.useRef<HTMLInputElement>(null);
 
-  const searchParams = new URLSearchParams({
-    travelType: tripType,
-    ticketCategory: "ECONOMY",
-    adults: travelers.toString(),
-    children: "0",
-    infants: "0",
-    departureLocation: from,
-    destinationLocation: to,
-    ...(departureDate && {
-      departureDate: new Date(`${departureDate}T00:00:00`).toDateString(),
-    }),
-    ...(tripType === "RETURN" &&
-      returnDate && {
-        returnDate: new Date(`${returnDate}T00:00:00`).toDateString(),
+  function getFlightSearchHref(selectedTripType = tripType) {
+    const searchParams = new URLSearchParams({
+      travelType: selectedTripType,
+      ticketCategory: "ECONOMY",
+      adults: travelers.toString(),
+      children: "0",
+      infants: "0",
+      departureLocation: from,
+      destinationLocation: to,
+      ...(departureDate && {
+        departureDate: new Date(`${departureDate}T00:00:00`).toDateString(),
       }),
-  });
+      ...(selectedTripType === "RETURN" &&
+        returnDate && {
+          returnDate: new Date(`${returnDate}T00:00:00`).toDateString(),
+        }),
+    });
+
+    return `${process.env.NEXT_PUBLIC_DOMAIN_TRAVEL}/book-flight?${searchParams.toString()}`;
+  }
+
+  function handleFlightSearch(event: React.MouseEvent<HTMLAnchorElement>) {
+    if (tripType === "RETURN" && !returnDate) {
+      event.preventDefault();
+      setReturnDateError("Please select a return date.");
+      requestAnimationFrame(() => returnDateInputRef.current?.focus());
+    }
+  }
 
   return (
     <div className={cn("rounded-2xl border bg-white/70 p-4 text-slate-900", borderClassName)}>
@@ -344,7 +358,10 @@ function TravelSearchWidget({
             <button
               key={option}
               type="button"
-              onClick={() => setTripType(option)}
+              onClick={() => {
+                setTripType(option);
+                setReturnDateError("");
+              }}
               className={cn(
                 "rounded-lg px-3 py-2 text-sm font-semibold transition-colors",
                 tripType === option ? "bg-white shadow-sm" : "text-muted-foreground"
@@ -380,12 +397,29 @@ function TravelSearchWidget({
           </Field>
           <Field label="Return">
             <Input
+              ref={returnDateInputRef}
               type="date"
               disabled={tripType !== "RETURN"}
               value={returnDate}
-              onChange={(event) => setReturnDate(event.target.value)}
-              className={cn(!returnDate && "text-muted-foreground")}
+              onChange={(event) => {
+                setReturnDate(event.target.value);
+                setReturnDateError("");
+              }}
+              aria-invalid={!!returnDateError}
+              aria-describedby={
+                returnDateError ? "return-date-error" : undefined
+              }
+              className={cn(
+                !returnDate && "text-muted-foreground",
+                returnDateError &&
+                  "border-destructive focus-visible:ring-destructive/20"
+              )}
             />
+            {returnDateError && (
+              <p id="return-date-error" className="text-sm text-destructive">
+                {returnDateError}
+              </p>
+            )}
           </Field>
         </div>
 
@@ -399,8 +433,9 @@ function TravelSearchWidget({
         </Field>
 
         <Link
-          href={`${process.env.NEXT_PUBLIC_DOMAIN_TRAVEL}/book-flight?${searchParams.toString()}`}
+          href={getFlightSearchHref()}
           prefetch={false}
+          onClick={handleFlightSearch}
         >
           <Button className="w-full gap-2" style={{ backgroundColor: accent }}>
             Search Flights

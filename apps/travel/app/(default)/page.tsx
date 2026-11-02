@@ -16,18 +16,20 @@ import SportsBlogGrid from "@/components/landing/bento";
 import TravelPartnersSection from "@/components/landing/travel-partner";
 import TravelNeedsSection from "@/components/landing/travel-need";
 
-const title = "Nepal Tour Packages from Sydney | Everest Base Camp Treks";
+const title = "Seamless Flight Bookings & Personalized Travel Experiences | AD Travel";
 const description =
-  "We are a travel agency dedicated to providing seamless booking services and personalized travel experiences tailored to your needs and destinations.";
+  "Experience seamless flight bookings and personalized travel services with AD Travel. We specialize in tailoring travel experiences to your specific needs and destinations.";
 
 export const metadata: Metadata = {
   title,
   description,
   keywords: [
-    "Nepal tour packages Australia",
-    "Nepal tour packages from Sydney",
-    "Everest Base Camp trek package Australia",
-    "travel agency for Nepalese in Sydney",
+    "AD Travel",
+    "flight booking services",
+    "international travel packages",
+    "personalized travel experiences",
+    "seamless booking",
+    "visa assistance",
   ],
   openGraph: {
     ...siteConfig.openGraph,

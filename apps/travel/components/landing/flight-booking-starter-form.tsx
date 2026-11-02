@@ -56,6 +56,7 @@ const ticketTravelTypes = travelTypeOptions.filter(
 
 export function FlightBookingStarterForm() {
   const router = useRouter();
+  const [isDatePickerOpen, setIsDatePickerOpen] = React.useState(false);
 
   const form = useForm<FlightBookingStarterFormValues>({
     resolver: zodResolver(flightBookingStarterFormSchema),
@@ -76,9 +77,12 @@ export function FlightBookingStarterForm() {
     },
   });
 
-  function handleFormSubmit(formValues: FlightBookingStarterFormValues) {
+  function redirectToBooking(
+    formValues: FlightBookingStarterFormValues,
+    travelType = formValues.travelType
+  ) {
     const searchParams = new URLSearchParams({
-      travelType: formValues.travelType,
+      travelType,
       ticketCategory: formValues.ticketCategory,
       adults: formValues.passengers.adults.toString(),
       children: formValues.passengers.children.toString(),
@@ -86,13 +90,29 @@ export function FlightBookingStarterForm() {
       departureLocation: formValues.departureLocation,
       destinationLocation: formValues.destinationLocation,
       departureDate: formValues.date.from!.toDateString(),
-      ...(formValues.travelType === TravelTypeEnum.RETURN &&
+      ...(travelType === TravelTypeEnum.RETURN &&
         !!formValues.date.to && {
           returnDate: formValues.date.to.toDateString(),
         }),
     });
 
     router.push(`/book-flight?${searchParams.toString()}`);
+  }
+
+  function handleFormSubmit(formValues: FlightBookingStarterFormValues) {
+    if (
+      formValues.travelType === TravelTypeEnum.RETURN &&
+      !formValues.date.to
+    ) {
+      form.setError("date", {
+        type: "manual",
+        message: "Please select a return date.",
+      });
+      setIsDatePickerOpen(true);
+      return;
+    }
+
+    redirectToBooking(formValues);
   }
 
   return (
@@ -139,6 +159,7 @@ export function FlightBookingStarterForm() {
                         className="justify-between font-normal"
                         onClick={() => {
                           field.onChange(option.value);
+                          form.clearErrors("date");
 
                           if (option.value === TravelTypeEnum.ONE_WAY) {
                             form.setValue("date", {
@@ -398,7 +419,10 @@ export function FlightBookingStarterForm() {
           name="date"
           render={({ field }) => (
             <FormItem className="w-full sm:w-1/2">
-              <Popover>
+              <Popover
+                open={isDatePickerOpen}
+                onOpenChange={setIsDatePickerOpen}
+              >
                 <PopoverTrigger asChild>
                   <FormControl>
                     <Button
@@ -416,6 +440,13 @@ export function FlightBookingStarterForm() {
                           <>
                             {format(field.value.from, "LLL dd, y")} -{" "}
                             {format(field.value.to, "LLL dd, y")}
+                          </>
+                        ) : form.watch("travelType") === TravelTypeEnum.RETURN ? (
+                          <>
+                            {format(field.value.from, "LLL dd, y")} -{" "}
+                            <span className="text-muted-foreground">
+                              Select return date
+                            </span>
                           </>
                         ) : (
                           format(field.value.from, "LLL dd, y")
@@ -437,6 +468,8 @@ export function FlightBookingStarterForm() {
                           from: value,
                           to: null,
                         });
+                        form.clearErrors("date");
+                        setIsDatePickerOpen(false);
                       }}
                       disabled={(date) => date < startOfDay(new Date())}
                       autoFocus
@@ -444,6 +477,7 @@ export function FlightBookingStarterForm() {
                   ) : (
                     <Calendar
                       mode="range"
+                      min={1}
                       selected={{
                         from: field.value.from ?? undefined,
                         to: field.value.to ?? undefined,
@@ -453,7 +487,19 @@ export function FlightBookingStarterForm() {
                           from: value?.from ?? null,
                           to: value?.to ?? null,
                         });
+
+                        if (value?.to) {
+                          form.clearErrors("date");
+                          setIsDatePickerOpen(false);
+                        }
                       }}
+                      footer={
+                        field.value.from && !field.value.to ? (
+                          <p className="px-3 pb-2 text-sm font-medium text-muted-foreground">
+                            Select return date
+                          </p>
+                        ) : undefined
+                      }
                       disabled={(date) => date < startOfDay(new Date())}
                       autoFocus
                     />

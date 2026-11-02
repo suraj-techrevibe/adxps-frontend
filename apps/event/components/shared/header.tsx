@@ -6,6 +6,7 @@ import React, { useState } from "react";
 import { usePathname } from "next/navigation";
 import {
   AlignRightIcon,
+  ArrowRightIcon,
   CalendarCheck2Icon,
   CalendarDaysIcon,
   CircleHelpIcon,
@@ -110,7 +111,7 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 w-full border-b border-border bg-background ${
+      className={`sticky top-0 w-full border-b border-border/60 bg-background/85 backdrop-blur-md ${
         isMobileMenuOpen ? "z-40" : "z-50"
       }`}
     >
@@ -196,7 +197,14 @@ export function Header() {
           <DomainNavigationPopover
             domainNavItems={domainNavItems}
           />
-
+          <Link
+            prefetch={false}
+            href="/#contact-us"
+            className="hidden h-10 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 md:inline-flex"
+          >
+            Get in Touch
+            <ArrowRightIcon className="size-4" />
+          </Link>
           <div className="hidden lg:block">
             <UserMenu />
           </div>

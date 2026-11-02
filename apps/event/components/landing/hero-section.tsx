@@ -3,19 +3,24 @@
 import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
 import { useRouter } from "next/navigation";
-import { LayoutGrid, MapPin, Search, ChevronDown } from "lucide-react";
+import {
+  ArrowRight,
+  CalendarDays,
+  ChevronDown,
+  LayoutGrid,
+  MapPin,
+  Search,
+} from "lucide-react";
 import { useForm } from "react-hook-form";
 
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 import { Button } from "@workspace/ui/components/button";
 
 const HERO_SLIDES = [
-
   {
     heading: "Embrace the Experience.",
     subheading:
       "Step into moments of music, devotion, and togetherness that create a deeper connection beyond the ordinary.",
-
     backgroundImage: "https://images.unsplash.com/photo-1582806664687-a4ba81073056?q=80&w=2070",
   },
   {
@@ -81,6 +86,8 @@ export function HeroSection() {
   const selectedType = watch("eventType");
   const selectedLocation = watch("location");
 
+  const nextSlide = HERO_SLIDES[(activeIndex + 1) % HERO_SLIDES.length] ?? HERO_SLIDES[0];
+
   // Auto-advance slides
   useEffect(() => {
     const id = setInterval(() => {
@@ -111,108 +118,133 @@ export function HeroSection() {
   }
 
   return (
-    <section
-      id="home"
-      className="relative w-full min-h-[calc(100dvh-4.5rem-1px)] flex flex-col items-center justify-center overflow-hidden"
-    >
-      {/* ── Sliding backgrounds ── */}
-      {HERO_SLIDES.map((slide, i) => (
-        <div
-          key={i}
-          className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${i === activeIndex ? "opacity-100" : "opacity-0"}`}
-        >
-          <Image
-            src={slide.backgroundImage}
-            alt={slide.heading}
-            fill
-            unoptimized
-            className="object-cover object-center"
-            priority={i === 0}
-          />
-        </div>
-      ))}
-      {/* Single shared dark overlay — avoids double-dark flash during crossfade */}
-      <div className="absolute inset-0 z-1 bg-black/60" />
-
-      {/* ── Content ── */}
-      <div className="relative z-10 w-full max-w-[80rem] mx-auto px-6 py-20 sm:py-12 lg:py-16 flex flex-col items-center gap-8 text-center">
-
-        {/* Heading + subheading — CSS opacity crossfade, no remount */}
-        <div className="relative flex flex-col items-center gap-4 max-w-5xl w-full">
-          {/* Headings stacked in one grid cell */}
-          <RevealWrapper
-            delay={0.1}
-            duration={0.8}
-            animateOnView={false}
-            initialState={{ opacity: 0, y: -20 }}
-            finalState={{ opacity: 1, y: 0 }}
-            className="grid w-full"
-          >
-            {HERO_SLIDES.map((slide, i) => (
-              <h1
-                key={i}
-                className={`[grid-area:1/1] scroll-m-20 text-4xl md:text-6xl font-serif font-normal text-white leading-tight transition-opacity duration-700 text-center ${i === activeIndex ? "opacity-100" : "opacity-0 pointer-events-none"
-                  }`}
-              >
-                {slide.heading}
-              </h1>
-            ))}
-          </RevealWrapper>
-          {/* Subheadings stacked in one grid cell */}
-          <RevealWrapper
-            delay={0.25}
-            duration={0.8}
-            animateOnView={false}
-            initialState={{ opacity: 0, y: 16 }}
-            finalState={{ opacity: 1, y: 0 }}
-            className="grid w-full"
-          >
-            {HERO_SLIDES.map((slide, i) => (
-              <p
-                key={i}
-                className={`[grid-area:1/1] text-base md:text-2xl text-white/80 max-w-3xl leading-relaxed mx-auto text-center transition-opacity duration-700 ${i === activeIndex ? "opacity-100" : "opacity-0 pointer-events-none"
-                  }`}
-              >
-                {slide.subheading}
+    <section id="home" className="relative w-full overflow-x-clip">
+      <div className="mx-auto w-full max-w-[80rem] px-6 pb-10 pt-10 lg:pt-16">
+        <div className="grid items-center gap-14 lg:grid-cols-[1fr_1.2fr]">
+          {/* ── Left: copy ── */}
+          <div className="flex flex-col gap-6">
+            <RevealWrapper>
+              <p className="text-[11px] font-medium uppercase tracking-[0.22em] text-foreground/70">
+                Live Events / Culture / Community
               </p>
-            ))}
+            </RevealWrapper>
+
+            <RevealWrapper delay={0.1}>
+              <h1 className="font-serif text-5xl font-medium leading-[1.05] tracking-tight text-foreground md:text-6xl lg:text-7xl">
+                Extraordinary Events.
+                <span className="block italic text-primary">Real People.</span>
+              </h1>
+            </RevealWrapper>
+
+            <RevealWrapper delay={0.2}>
+              <p className="max-w-md text-base leading-relaxed text-muted-foreground">
+                From unforgettable concerts and cultural festivals to community
+                gatherings and corporate events — AD Events brings people
+                together through experiences that matter.
+              </p>
+            </RevealWrapper>
+
+            <RevealWrapper delay={0.3}>
+              <Button
+                onClick={() => router.push("/events")}
+                className="h-12 w-fit rounded-full px-7 text-sm font-medium"
+              >
+                Explore Upcoming Events
+                <ArrowRight className="size-4" />
+              </Button>
+            </RevealWrapper>
+          </div>
+
+          {/* ── Right: image collage ── */}
+          <RevealWrapper delay={0.2} className="relative">
+            <div className="relative mx-auto w-full max-w-[660px] pb-10 pr-4 sm:pr-10">
+              <div className="relative aspect-[4/3] rotate-[1.5deg] overflow-hidden rounded-2xl border-[6px] border-white shadow-[0_20px_60px_rgba(20,22,43,0.18)]">
+                {HERO_SLIDES.map((slide, i) => (
+                  <Image
+                    key={i}
+                    src={slide.backgroundImage}
+                    alt={slide.heading}
+                    fill
+                    unoptimized
+                    priority={i === 0}
+                    className={`object-cover transition-opacity duration-1000 ${
+                      i === activeIndex ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
+                ))}
+              </div>
+
+              <span className="pointer-events-none absolute -top-7 right-0 hidden -rotate-12 font-[family-name:var(--font-script)] text-3xl leading-none text-primary sm:block">
+                Good Vibes Only
+              </span>
+
+              {/* Floating mini card */}
+              <div className="absolute bottom-0 right-0 w-40 -rotate-3 rounded-xl bg-white p-2 shadow-[0_12px_32px_rgba(20,22,43,0.18)] sm:w-52">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-lg">
+                  <Image
+                    src={nextSlide.backgroundImage}
+                    alt={nextSlide.heading}
+                    fill
+                    unoptimized
+                    className="object-cover"
+                  />
+                </div>
+                <p className="mt-2 truncate px-1 text-xs font-semibold text-foreground">
+                  {nextSlide.heading}
+                </p>
+              </div>
+
+              {/* Slide dots */}
+              <div className="absolute bottom-3 left-2 flex items-center gap-2">
+                {HERO_SLIDES.map((_, i) => (
+                  <button
+                    key={i}
+                    onClick={() => setActiveIndex(i)}
+                    aria-label={`Go to slide ${i + 1}`}
+                    className={`h-2 rounded-full transition-all duration-300 ${
+                      i === activeIndex ? "w-6 bg-primary" : "w-2 bg-foreground/20 hover:bg-foreground/40"
+                    }`}
+                  />
+                ))}
+              </div>
+            </div>
           </RevealWrapper>
         </div>
 
-        {/* Search bar */}
-        <RevealWrapper delay={0.4} className="w-full max-w-4xl mt-12">
+        {/* ── Search bar ── */}
+        <RevealWrapper delay={0.35} className="mt-8 w-full">
           <form
             onSubmit={handleSubmit(onSubmit)}
-            className="relative flex flex-col sm:flex-row items-stretch sm:items-center rounded-2xl overflow-visible
-                    bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl
-                    ring-1 ring-white/10"
+            className="mx-auto flex max-w-4xl flex-col gap-1 rounded-2xl border border-border bg-white p-2 shadow-[0_10px_40px_rgba(20,22,43,0.08)] sm:flex-row sm:items-center sm:rounded-full"
           >
             {/* What */}
-            <div ref={whatRef} className={`relative flex-1 border-b sm:border-b-0 sm:border-r border-white/15 ${whatOpen ? "z-60" : "z-10"}`}>
+            <div ref={whatRef} className={`relative flex-1 ${whatOpen ? "z-50" : "z-10"}`}>
               <button
                 type="button"
                 onClick={() => { setWhatOpen((o) => !o); setWhereOpen(false); }}
-                className="flex items-center gap-3 px-5 py-4 w-full text-left"
+                className="flex w-full items-center gap-3 rounded-full px-5 py-3 text-left transition-colors hover:bg-muted"
               >
-                <LayoutGrid className="size-5 text-white/70 shrink-0" />
-                <div className="flex flex-col flex-1 text-left min-w-0">
-                  <span className="text-sm font-semibold text-white leading-none truncate">
+                <LayoutGrid className="size-4 shrink-0 text-foreground/60" />
+                <div className="flex min-w-0 flex-1 flex-col">
+                  <span className="text-[11px] text-muted-foreground">Event Type</span>
+                  <span className="truncate text-sm font-semibold text-foreground">
                     {selectedType
                       ? eventTypes.options.find((o) => o.value === selectedType)?.label
-                      : "what"}
+                      : "Any type"}
                   </span>
-                  <span className="text-xs text-white/60 mt-0.5">Event Type</span>
                 </div>
-                <ChevronDown className={`size-4 text-white/60 shrink-0 transition-transform ${whatOpen ? "rotate-180" : ""}`} />
+                <ChevronDown className={`size-4 shrink-0 text-muted-foreground transition-transform ${whatOpen ? "rotate-180" : ""}`} />
               </button>
               {whatOpen && (
-                <ul className="absolute top-full left-0 z-50 mt-1 w-full min-w-[220px] rounded-xl bg-[#1a1a2e]/95 backdrop-blur border border-white/15 shadow-2xl overflow-hidden">
+                <ul className="absolute left-0 top-full z-50 mt-2 w-full min-w-[220px] overflow-hidden rounded-xl border border-border bg-white shadow-xl">
                   {eventTypes.options.map((opt) => (
                     <li key={opt.value}>
                       <button
                         type="button"
                         onClick={() => { setValue("eventType", opt.value); setWhatOpen(false); }}
-                        className={`w-full text-left px-4 py-3 text-sm transition-colors hover:bg-white/10 ${selectedType === opt.value ? "text-[#f5a623] font-medium" : "text-white/80"}`}
+                        className={`w-full px-4 py-3 text-left text-sm transition-colors hover:bg-muted ${
+                          selectedType === opt.value ? "font-medium text-primary" : "text-foreground/80"
+                        }`}
                       >
                         {opt.label}
                       </button>
@@ -222,35 +254,39 @@ export function HeroSection() {
               )}
             </div>
 
+            <div className="hidden h-8 w-px bg-border sm:block" />
+
             {/* Where */}
-            <div ref={whereRef} className={`relative flex-1 border-b sm:border-b-0 sm:border-r border-white/15 ${whereOpen ? "z-60" : "z-10"}`}>
+            <div ref={whereRef} className={`relative flex-1 ${whereOpen ? "z-50" : "z-10"}`}>
               <button
                 type="button"
                 onClick={() => { setWhereOpen((o) => !o); setWhatOpen(false); }}
-                className="flex items-center gap-3 px-5 py-4 w-full text-left"
+                className="flex w-full items-center gap-3 rounded-full px-5 py-3 text-left transition-colors hover:bg-muted"
               >
-                <MapPin className="size-5 text-white/70 shrink-0" />
-                <div className="flex flex-col flex-1 text-left min-w-0">
-                  <span className="text-sm font-semibold text-white leading-none truncate">
+                <MapPin className="size-4 shrink-0 text-foreground/60" />
+                <div className="flex min-w-0 flex-1 flex-col">
+                  <span className="text-[11px] text-muted-foreground">Location</span>
+                  <span className="truncate text-sm font-semibold text-foreground">
                     {selectedLocation
                       ? locationOptions.find((o) => o.value === selectedLocation)?.label
-                      : "where"}
+                      : "Anywhere"}
                   </span>
-                  <span className="text-xs text-white/60 mt-0.5">Location</span>
                 </div>
-                <ChevronDown className={`size-4 text-white/60 shrink-0 transition-transform ${whereOpen ? "rotate-180" : ""}`} />
+                <ChevronDown className={`size-4 shrink-0 text-muted-foreground transition-transform ${whereOpen ? "rotate-180" : ""}`} />
               </button>
               {whereOpen && (
-                <ul className="absolute top-full left-0 z-50 mt-1 w-full min-w-[260px] rounded-xl bg-[#1a1a2e]/95 backdrop-blur border border-white/15 shadow-2xl overflow-hidden max-h-60 overflow-y-auto">
+                <ul className="absolute left-0 top-full z-50 mt-2 max-h-60 w-full min-w-[260px] overflow-y-auto overflow-hidden rounded-xl border border-border bg-white shadow-xl">
                   {locationOptions.map((opt) => (
                     <li key={opt.value}>
                       <button
                         type="button"
                         onClick={() => { setValue("location", opt.value); setWhereOpen(false); }}
-                        className={`w-full text-left px-4 py-3 text-sm transition-colors hover:bg-white/10 ${selectedLocation === opt.value ? "text-[#f5a623] font-medium" : "text-white/80"}`}
+                        className={`w-full px-4 py-3 text-left text-sm transition-colors hover:bg-muted ${
+                          selectedLocation === opt.value ? "font-medium text-primary" : "text-foreground/80"
+                        }`}
                       >
                         <span className="block">{opt.label}</span>
-                        <span className="text-xs text-white/40">{opt.group}</span>
+                        <span className="text-xs text-muted-foreground">{opt.group}</span>
                       </button>
                     </li>
                   ))}
@@ -258,47 +294,27 @@ export function HeroSection() {
               )}
             </div>
 
+            <div className="hidden h-8 w-px bg-border sm:block" />
+
             {/* When */}
-            <div className="flex items-center gap-3 px-5 py-4 flex-1 border-b sm:border-b-0 sm:border-r border-white/15">
-              <div className="flex flex-col w-full text-left gap-0.5">
-                <span className="text-xs text-white/60">When</span>
+            <div className="flex flex-1 items-center gap-3 px-5 py-3">
+              <CalendarDays className="size-4 shrink-0 text-foreground/60" />
+              <div className="flex w-full flex-col">
+                <span className="text-[11px] text-muted-foreground">Date</span>
                 <input
                   type="date"
                   {...register("date")}
-                  className="bg-transparent text-sm font-semibold text-white outline-none border-none w-full cursor-pointer [color-scheme:dark]"
+                  className="w-full cursor-pointer border-none bg-transparent text-sm font-semibold text-foreground outline-none"
                 />
               </div>
             </div>
 
-            {/* Search button */}
-            <div className="p-2 sm:p-1.5">
-              <Button
-                type="submit"
-                size="icon"
-                className="bg-[#f5a623]/90 hover:bg-[#e09610] text-white rounded-xl w-10 h-10 shrink-0 shadow-lg"
-                aria-label="Search"
-              >
-                <Search className="size-4" />
-              </Button>
-            </div>
+            <Button type="submit" className="h-12 rounded-full px-7 text-sm font-medium" aria-label="Search">
+              <Search className="size-4" />
+              Search
+            </Button>
           </form>
         </RevealWrapper>
-
-        {/* ── Dot indicators ── */}
-        <div className="flex items-center gap-2 mt-2">
-          {HERO_SLIDES.map((_, i) => (
-            <button
-              key={i}
-              onClick={() => setActiveIndex(i)}
-              aria-label={`Go to slide ${i + 1}`}
-              className={`rounded-full transition-all duration-300 ${i === activeIndex
-                ? "w-6 h-2.5 bg-[#f5a623]"
-                : "w-2.5 h-2.5 bg-white/40 hover:bg-white/70"
-                }`}
-            />
-          ))}
-        </div>
-
       </div>
     </section>
   );

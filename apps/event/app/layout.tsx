@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { IBM_Plex_Mono, Open_Sans, Outfit, Source_Serif_4 } from "next/font/google";
+import { Caveat, Fraunces, IBM_Plex_Mono, Open_Sans, Outfit } from "next/font/google";
 
 import "@workspace/ui/styles/globals.css";
+import "./theme.css";
 
 import { siteConfig } from "@/constants/site-config";
 
@@ -26,9 +27,14 @@ const fontMono = IBM_Plex_Mono({
   weight: "400",
 });
 
-const fontSerif = Source_Serif_4({
+const fontSerif = Fraunces({
   subsets: ["latin"],
   variable: "--font-serif",
+});
+
+const fontScript = Caveat({
+  subsets: ["latin"],
+  variable: "--font-script",
 });
 
 export const metadata: Metadata = {

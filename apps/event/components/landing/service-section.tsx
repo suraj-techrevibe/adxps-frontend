@@ -1,127 +1,99 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowRight, Check } from "lucide-react";
 
-import { Button } from "@workspace/ui/components/button";
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 import { serviceDetailSection } from "@/constants/service-section";
 
 export function ServicesSection() {
     return (
-        <section
-            id="plan-events"
-            className="relative w-full overflow-hidden"
-        >
-            {/* Background image */}
-            <div className="absolute inset-0 z-0">
-                <Image
-                    src={serviceDetailSection.backgroundImage}
-                    alt="Services background"
-                    unoptimized
-                    fill
-                    className="object-cover object-center"
-                    priority
-                />
-                <div className="absolute inset-0 bg-[#1e2a6e]/80" />
-            </div>
+        <section id="plan-events" className="w-full py-16">
+            <div className="mx-auto grid w-full max-w-[80rem] items-center gap-12 px-6 lg:grid-cols-[1.1fr_1fr]">
+                {/* Image */}
+                <RevealWrapper className="relative">
+                    <div className="relative aspect-[4/3] -rotate-1 overflow-hidden rounded-2xl border-[6px] border-white shadow-[0_20px_60px_rgba(20,22,43,0.18)]">
+                        <Image
+                            src={serviceDetailSection.backgroundImage}
+                            alt={serviceDetailSection.heading}
+                            unoptimized
+                            fill
+                            className="object-cover object-center"
+                        />
+                    </div>
+                    <span className="pointer-events-none absolute -left-2 top-6 hidden -rotate-12 font-[family-name:var(--font-script)] text-3xl leading-none text-primary sm:block">
+                        We Plan Events
+                    </span>
+                </RevealWrapper>
 
-            {/* Content */}
-            <div className="relative z-10 w-full max-w-[80rem] mx-auto px-6 py-6 sm:py-10 lg:py-12">
-                <div className="max-w-3xl mx-auto flex flex-col gap-6">
-
-
-                    {/* Label */}
+                {/* Copy */}
+                <div className="flex flex-col gap-5">
                     <RevealWrapper>
-                        <p className="text-xs font-medium text-white/70 uppercase tracking-widest">
+                        <p className="text-[11px] font-medium uppercase tracking-[0.2em] text-primary">
                             {serviceDetailSection.label}
                         </p>
                     </RevealWrapper>
 
-                    {/* Main heading */}
                     <RevealWrapper>
-                        <h2 className="scroll-m-20 text-3xl md:text-4xl font-serif font-normal text-white leading-tight">
+                        <h2 className="font-serif text-4xl font-medium leading-tight text-foreground md:text-5xl">
                             {serviceDetailSection.heading}
                         </h2>
                     </RevealWrapper>
 
-                    {/* Description */}
                     <RevealWrapper>
-                        <p className="text-base text-white/80 leading-relaxed">
+                        <p className="text-base leading-relaxed text-muted-foreground">
                             {serviceDetailSection.description}
                         </p>
                     </RevealWrapper>
 
-                    {/* What We Offer heading */}
                     <RevealWrapper>
-                        <h2 className="text-2xl sm:text-3xl md:text-4xl font-serif text-white leading-[1.2]">
-                            {serviceDetailSection.whatWeOffer.heading}
-                        </h2>
-                    </RevealWrapper>
-
-                    {/* What We Offer items */}
-                    <RevealWrapper>
-                        <ul className="flex flex-col gap-2 mt-2">
+                        <ul className="flex flex-col gap-3">
                             {serviceDetailSection.whatWeOffer.items.map((feature, index) => (
-                                <li
-                                    key={index}
-                                    className="flex items-start gap-2 text-sm text-white/80"
-                                >
-                                    <span className="mt-1 text-white/50">•</span>
+                                <li key={index} className="flex items-start gap-3 text-sm text-foreground/80">
+                                    <span className="mt-0.5 flex size-6 shrink-0 items-center justify-center rounded-full bg-secondary text-primary">
+                                        <Check className="size-3.5" />
+                                    </span>
                                     <span>{feature}</span>
                                 </li>
                             ))}
                         </ul>
                     </RevealWrapper>
 
-                    {/* Community Support Section */}
                     <RevealWrapper>
-                        <div className=" flex flex-col gap-4">
-                            <h3 className="text-lg sm:text-xl font-serif text-white">
-                                {serviceDetailSection.communitySupport.heading}
-                            </h3>
-                            <p className="text-sm text-white/70 leading-relaxed">
-                                {serviceDetailSection.communitySupport.description}
-                            </p>
-
-                            <ul className="flex flex-col gap-3 mt-2">
-                                {serviceDetailSection.communitySupport.items.map((item, index) => (
-                                    <li
-                                        key={index}
-                                        className="flex items-start gap-2 text-sm text-white/80"
-                                    >
-                                        <span className="mt-1 text-white/50">•</span>
-                                        <span>
-                                            <span className="font-semibold text-white">{item.label}</span>
-                                            {": "}
-                                            {item.description}
-                                        </span>
-                                    </li>
-                                ))}
-                            </ul>
-                        </div>
+                        <Link
+                            prefetch={false}
+                            href={serviceDetailSection.cta.href}
+                            className="inline-flex h-11 w-fit items-center gap-2 rounded-full border border-primary px-6 text-sm font-medium text-primary transition-colors hover:bg-primary hover:text-white"
+                        >
+                            {serviceDetailSection.cta.label}
+                            <ArrowRight className="size-4" />
+                        </Link>
                     </RevealWrapper>
+                </div>
+            </div>
 
-                    {/* CTA Section */}
-                    <RevealWrapper>
-                        <div className="flex flex-col gap-4">
-                            <h3 className="text-lg sm:text-xl font-serif text-white">
-                                {serviceDetailSection.cta.heading}
-                            </h3>
-                            <p className="text-sm text-white/70">
-                                {serviceDetailSection.cta.description}
-                            </p>
+            {/* Community support */}
+            <div className="mx-auto mt-16 w-full max-w-[80rem] px-6">
+                <RevealWrapper className="mb-6 max-w-2xl">
+                    <h3 className="font-serif text-2xl font-medium text-foreground">
+                        {serviceDetailSection.communitySupport.heading}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                        {serviceDetailSection.communitySupport.description}
+                    </p>
+                </RevealWrapper>
 
-                            <Button
-                                asChild
-                                className="mt-2 w-fit bg-[#f5a623] hover:bg-[#e09610] text-white uppercase tracking-[0.15em] text-xs font-semibold px-8 py-3 rounded-none"
-                            >
-                                <Link prefetch={false} href={serviceDetailSection.cta.href}>
-                                    {serviceDetailSection.cta.label}
-                                </Link>
-                            </Button>
-                        </div>
-                    </RevealWrapper>
-
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                    {serviceDetailSection.communitySupport.items.map((item, index) => (
+                        <RevealWrapper key={index} className="h-full">
+                            <div className="h-full rounded-2xl border border-border/60 bg-white p-5 shadow-[0_2px_12px_rgba(20,22,43,0.04)]">
+                                <p className="text-sm font-semibold text-foreground">{item.label}</p>
+                                <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                                    {item.description}
+                                </p>
+                            </div>
+                        </RevealWrapper>
+                    ))}
                 </div>
             </div>
         </section>

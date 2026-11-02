@@ -1,0 +1,22 @@
+/* AD Events theme — scoped to apps/event only (does not touch @workspace/ui) */
+:root {
+  --background: #fbf8f4;
+  --foreground: #14162b;
+  --card: #ffffff;
+  --card-foreground: #14162b;
+  --popover: #ffffff;
+  --popover-foreground: #14162b;
+  --primary: #f2582b;
+  --primary-foreground: #ffffff;
+  --secondary: #fdeee6;
+  --secondary-foreground: #b83f17;
+  --muted: #f5efe7;
+  --muted-foreground: #6b6b7b;
+  --accent: #fdeee6;
+  --accent-foreground: #d94a1f;
+  --border: #ece5db;
+  --input: #ece5db;
+  --ring: #f2582b;
+  --chart-1: #f2582b;
+  --radius: 0.75rem;
+}

@@ -3,12 +3,14 @@
 import { format } from "date-fns";
 import { createColumnHelper } from "@tanstack/react-table";
 import { SendIcon } from "lucide-react";
+import Link from "next/link";
 
 import { Badge } from "@workspace/ui/components/badge";
 import { Button } from "@workspace/ui/components/button";
 import { toast } from "@workspace/ui/components/sonner";
 import { EventInfo, EventStatusEnum } from "@workspace/types/event";
 import { useSubmitEventForReviewMutation } from "@/store/api/eventApi";
+import { Avatar, AvatarFallback, AvatarImage } from "@workspace/ui/components/avatar";
 
 const columnHelper = createColumnHelper<EventInfo>();
 
@@ -91,6 +93,32 @@ export const myEventsColumns = [
         {info.getValue().name}, {info.getValue().city}
       </p>
     ),
+    enableSorting: false,
+  }),
+
+  columnHelper.display({
+    id: "team",
+    header: "Team",
+    cell: (info) => {
+      const event = info.row.original;
+      const members = event.managementUsers ?? [];
+      const visibleMembers = members.slice(0, 4);
+      return (
+        <Link href={`/organiser/my-events/${event.id}/team`} prefetch={false} className="flex items-center hover:opacity-80" title="View event team">
+          {visibleMembers.length ? visibleMembers.map((member, index) => {
+            const populatedUser = (member as any).userId?.name ? (member as any).userId : member.user;
+            const name = populatedUser?.name ?? "Team member";
+            return (
+              <Avatar key={`${member.userId}-${index}`} className="size-7 border-2 border-background -ml-2 first:ml-0">
+                <AvatarImage src={populatedUser?.avatar ?? ""} alt={name} />
+                <AvatarFallback className="text-[10px]">{name.slice(0, 2).toUpperCase()}</AvatarFallback>
+              </Avatar>
+            );
+          }) : <span className="text-xs text-muted-foreground">No team</span>}
+          {members.length > 4 && <span className="ml-1 text-xs text-muted-foreground">+{members.length - 4}</span>}
+        </Link>
+      );
+    },
     enableSorting: false,
   }),
 

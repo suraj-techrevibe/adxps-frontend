@@ -10,6 +10,7 @@ import {
   EventManagementUser,
   EventRoleKey,
   EventAccess,
+  EventTeamMember,
 } from "@workspace/types/event";
 import {
   CustomPriceCheckoutPayload,
@@ -109,6 +110,9 @@ const eventApi = apiSlice.injectEndpoints({
             ]
           : [{ type: "MyEvents", id: "PARTIAL-LIST" }],
     }),
+    getMyTeams: builder.query<{ results: EventTeamMember[]; totalResults: number }, void>({
+      query: () => "/events/teams",
+    }),
 
     getManagedEventById: builder.query<EventInfo, string>({
       query: (eventId) => `/events/${eventId}`,
@@ -207,6 +211,7 @@ export const {
   useGetPublicGalleryImagesQuery,
   useSubmitOrganizerRequestMutation,
   useGetMyEventsQuery,
+  useGetMyTeamsQuery,
   useGetManagedEventByIdQuery,
   useCreateEventMutation,
   useSubmitEventForReviewMutation,

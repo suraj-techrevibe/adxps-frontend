@@ -46,3 +46,16 @@ export type EventAccess = {
   role: EventRoleKey;
   permissions: EventPermission[];
 };
+
+export type EventTeamMember = {
+  userId: string;
+  name: string;
+  email: string;
+  avatar: string;
+  events: Array<{
+    eventId: string;
+    eventTitle: string;
+    role: EventRoleKey;
+    assignedAt?: string;
+  }>;
+};

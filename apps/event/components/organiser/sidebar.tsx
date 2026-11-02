@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import {
   LayoutDashboardIcon,
   CalendarCogIcon,
+  UsersRoundIcon,
   TicketsIcon,
 } from "lucide-react";
 import { UserRoleEnum } from "@workspace/types/user";
@@ -31,6 +32,7 @@ const navLinks = [
     items: [
       { title: "Overview", url: "/organiser/dashboard", icon: LayoutDashboardIcon },
       { title: "My Events", url: "/organiser/my-events", icon: CalendarCogIcon },
+      { title: "Teams", url: "/organiser/teams", icon: UsersRoundIcon },
       { title: "My Bookings", url: "/organiser/my-bookings", icon: TicketsIcon },
     ],
   },
@@ -43,7 +45,7 @@ export function OrganiserSidebar() {
   const { data } = useGetMyEventsQuery("limit=100&page=1");
   const hasGlobalAccess = [UserRoleEnum.ORGANISER, UserRoleEnum.EVENT_ADMIN, UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN].includes(profile?.role as UserRoleEnum);
   const canViewBookings = hasGlobalAccess || (data?.results ?? []).some((event) =>
-    event.managementUsers?.some((member) => member.userId === profile?.id && [
+    event.managementUsers?.some((member) => ((member as any).userId?.id ?? member.userId) === profile?.id && [
       EventRoleKey.OWNER,
       EventRoleKey.MANAGER,
       EventRoleKey.BOOKING_MANAGER,

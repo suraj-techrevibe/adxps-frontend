@@ -1,4 +1,6 @@
 import { User } from "./user.js";
+import { EventManagementUser } from "./event-rbac.js";
+export * from "./event-rbac.js";
 
 export enum EventCategoryEnum {
   Music = "Music",
@@ -66,12 +68,6 @@ export enum EventStatusEnum {
   PUBLISHED = "PUBLISHED",
   ARCHIVED = "ARCHIVED",
 }
-
-export type EventManagementUser = {
-  userId: string;
-  role: "organizer" | "planner" | "coordinator" | "manager";
-  assignedAt: string;
-};
 
 export type EventInfo = {
   id: string;

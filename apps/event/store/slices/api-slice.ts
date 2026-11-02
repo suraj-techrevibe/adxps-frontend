@@ -46,7 +46,7 @@ const baseQueryWithReauth: BaseQueryFn<
             method: "POST",
           },
           api,
-          extraOptions
+          extraOptions,
         );
 
         if (refreshResult.data) {
@@ -66,6 +66,13 @@ const baseQueryWithReauth: BaseQueryFn<
 export const apiSlice = createApi({
   reducerPath: "api",
   baseQuery: baseQueryWithReauth,
-  tagTypes: ["Profile", "PublicEvents", "PublicGalleryImages", "MyEvents", "MyBookings"],
+  tagTypes: [
+    "Profile",
+    "PublicEvents",
+    "PublicGalleryImages",
+    "MyEvents",
+    "MyBookings",
+    "EventManagementUsers",
+  ],
   endpoints: () => ({}),
 });

@@ -2,6 +2,7 @@
 
 import React, { useRef, useState, useEffect } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { LayoutGrid, MapPin, Search, ChevronDown } from "lucide-react";
 import { useForm } from "react-hook-form";
@@ -10,13 +11,13 @@ import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 import { Button } from "@workspace/ui/components/button";
 
 const HERO_SLIDES = [
-
   {
     heading: "Embrace the Experience.",
     subheading:
       "Step into moments of music, devotion, and togetherness that create a deeper connection beyond the ordinary.",
 
-    backgroundImage: "https://images.unsplash.com/photo-1582806664687-a4ba81073056?q=80&w=2070",
+    backgroundImage:
+      "https://images.unsplash.com/photo-1582806664687-a4ba81073056?q=80&w=2070",
   },
   {
     heading: "Moments That Truly Matter",
@@ -54,14 +55,54 @@ export type LocationOption = {
 };
 
 export const locationOptions: LocationOption[] = [
-  { label: "Sydney, New South Wales", value: "sydney-nsw", location: "Sydney", group: "New South Wales (NSW)" },
-  { label: "Melbourne, Victoria", value: "melbourne-vic", location: "Melbourne", group: "Victoria (VIC)" },
-  { label: "Brisbane, Queensland", value: "brisbane-qld", location: "Brisbane", group: "Queensland (QLD)" },
-  { label: "Perth, Western Australia", value: "perth-wa", location: "Perth", group: "Western Australia (WA)" },
-  { label: "Adelaide, South Australia", value: "adelaide-sa", location: "Adelaide", group: "South Australia (SA)" },
-  { label: "Hobart, Tasmania", value: "hobart-tas", location: "Hobart", group: "Tasmania (TAS)" },
-  { label: "Canberra, ACT", value: "canberra-act", location: "Canberra", group: "Australian Capital Territory (ACT)" },
-  { label: "Darwin, Northern Territory", value: "darwin-nt", location: "Darwin", group: "Northern Territory (NT)" },
+  {
+    label: "Sydney, New South Wales",
+    value: "sydney-nsw",
+    location: "Sydney",
+    group: "New South Wales (NSW)",
+  },
+  {
+    label: "Melbourne, Victoria",
+    value: "melbourne-vic",
+    location: "Melbourne",
+    group: "Victoria (VIC)",
+  },
+  {
+    label: "Brisbane, Queensland",
+    value: "brisbane-qld",
+    location: "Brisbane",
+    group: "Queensland (QLD)",
+  },
+  {
+    label: "Perth, Western Australia",
+    value: "perth-wa",
+    location: "Perth",
+    group: "Western Australia (WA)",
+  },
+  {
+    label: "Adelaide, South Australia",
+    value: "adelaide-sa",
+    location: "Adelaide",
+    group: "South Australia (SA)",
+  },
+  {
+    label: "Hobart, Tasmania",
+    value: "hobart-tas",
+    location: "Hobart",
+    group: "Tasmania (TAS)",
+  },
+  {
+    label: "Canberra, ACT",
+    value: "canberra-act",
+    location: "Canberra",
+    group: "Australian Capital Territory (ACT)",
+  },
+  {
+    label: "Darwin, Northern Territory",
+    value: "darwin-nt",
+    location: "Darwin",
+    group: "Northern Territory (NT)",
+  },
 ];
 
 export function HeroSection() {
@@ -92,18 +133,26 @@ export function HeroSection() {
   // Close dropdowns on outside click
   useEffect(() => {
     function handleClickOutside(e: MouseEvent) {
-      if (whatRef.current && !whatRef.current.contains(e.target as Node)) setWhatOpen(false);
-      if (whereRef.current && !whereRef.current.contains(e.target as Node)) setWhereOpen(false);
+      if (whatRef.current && !whatRef.current.contains(e.target as Node))
+        setWhatOpen(false);
+      if (whereRef.current && !whereRef.current.contains(e.target as Node))
+        setWhereOpen(false);
     }
     document.addEventListener("mousedown", handleClickOutside);
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  function onSubmit(data: { eventType: string; location: string; date: string }) {
+  function onSubmit(data: {
+    eventType: string;
+    location: string;
+    date: string;
+  }) {
     const params = new URLSearchParams();
     if (data.eventType) params.set("category", data.eventType);
     if (data.location) {
-      const locationCity = locationOptions.find((o) => o.value === data.location)?.location;
+      const locationCity = locationOptions.find(
+        (o) => o.value === data.location,
+      )?.location;
       if (locationCity) params.set("location", locationCity);
     }
     if (data.date) params.set("dateFrom", data.date);
@@ -136,7 +185,6 @@ export function HeroSection() {
 
       {/* ── Content ── */}
       <div className="relative z-10 w-full max-w-[80rem] mx-auto px-6 py-20 sm:py-12 lg:py-16 flex flex-col items-center gap-8 text-center">
-
         {/* Heading + subheading — CSS opacity crossfade, no remount */}
         <div className="relative flex flex-col items-center gap-4 max-w-5xl w-full">
           {/* Headings stacked in one grid cell */}
@@ -151,8 +199,11 @@ export function HeroSection() {
             {HERO_SLIDES.map((slide, i) => (
               <h1
                 key={i}
-                className={`[grid-area:1/1] scroll-m-20 text-4xl md:text-6xl font-serif font-normal text-white leading-tight transition-opacity duration-700 text-center ${i === activeIndex ? "opacity-100" : "opacity-0 pointer-events-none"
-                  }`}
+                className={`[grid-area:1/1] scroll-m-20 text-4xl md:text-6xl font-serif font-normal text-white leading-tight transition-opacity duration-700 text-center ${
+                  i === activeIndex
+                    ? "opacity-100"
+                    : "opacity-0 pointer-events-none"
+                }`}
               >
                 {slide.heading}
               </h1>
@@ -170,8 +221,11 @@ export function HeroSection() {
             {HERO_SLIDES.map((slide, i) => (
               <p
                 key={i}
-                className={`[grid-area:1/1] text-base md:text-2xl text-white/80 max-w-3xl leading-relaxed mx-auto text-center transition-opacity duration-700 ${i === activeIndex ? "opacity-100" : "opacity-0 pointer-events-none"
-                  }`}
+                className={`[grid-area:1/1] text-base md:text-2xl text-white/80 max-w-3xl leading-relaxed mx-auto text-center transition-opacity duration-700 ${
+                  i === activeIndex
+                    ? "opacity-100"
+                    : "opacity-0 pointer-events-none"
+                }`}
               >
                 {slide.subheading}
               </p>
@@ -188,22 +242,33 @@ export function HeroSection() {
                     ring-1 ring-white/10"
           >
             {/* What */}
-            <div ref={whatRef} className={`relative flex-1 border-b sm:border-b-0 sm:border-r border-white/15 ${whatOpen ? "z-60" : "z-10"}`}>
+            <div
+              ref={whatRef}
+              className={`relative flex-1 border-b sm:border-b-0 sm:border-r border-white/15 ${whatOpen ? "z-60" : "z-10"}`}
+            >
               <button
                 type="button"
-                onClick={() => { setWhatOpen((o) => !o); setWhereOpen(false); }}
+                onClick={() => {
+                  setWhatOpen((o) => !o);
+                  setWhereOpen(false);
+                }}
                 className="flex items-center gap-3 px-5 py-4 w-full text-left"
               >
                 <LayoutGrid className="size-5 text-white/70 shrink-0" />
                 <div className="flex flex-col flex-1 text-left min-w-0">
                   <span className="text-sm font-semibold text-white leading-none truncate">
                     {selectedType
-                      ? eventTypes.options.find((o) => o.value === selectedType)?.label
+                      ? eventTypes.options.find((o) => o.value === selectedType)
+                          ?.label
                       : "what"}
                   </span>
-                  <span className="text-xs text-white/60 mt-0.5">Event Type</span>
+                  <span className="text-xs text-white/60 mt-0.5">
+                    Event Type
+                  </span>
                 </div>
-                <ChevronDown className={`size-4 text-white/60 shrink-0 transition-transform ${whatOpen ? "rotate-180" : ""}`} />
+                <ChevronDown
+                  className={`size-4 text-white/60 shrink-0 transition-transform ${whatOpen ? "rotate-180" : ""}`}
+                />
               </button>
               {whatOpen && (
                 <ul className="absolute top-full left-0 z-50 mt-1 w-full min-w-[220px] rounded-xl bg-[#1a1a2e]/95 backdrop-blur border border-white/15 shadow-2xl overflow-hidden">
@@ -211,7 +276,10 @@ export function HeroSection() {
                     <li key={opt.value}>
                       <button
                         type="button"
-                        onClick={() => { setValue("eventType", opt.value); setWhatOpen(false); }}
+                        onClick={() => {
+                          setValue("eventType", opt.value);
+                          setWhatOpen(false);
+                        }}
                         className={`w-full text-left px-4 py-3 text-sm transition-colors hover:bg-white/10 ${selectedType === opt.value ? "text-[#f5a623] font-medium" : "text-white/80"}`}
                       >
                         {opt.label}
@@ -223,22 +291,32 @@ export function HeroSection() {
             </div>
 
             {/* Where */}
-            <div ref={whereRef} className={`relative flex-1 border-b sm:border-b-0 sm:border-r border-white/15 ${whereOpen ? "z-60" : "z-10"}`}>
+            <div
+              ref={whereRef}
+              className={`relative flex-1 border-b sm:border-b-0 sm:border-r border-white/15 ${whereOpen ? "z-60" : "z-10"}`}
+            >
               <button
                 type="button"
-                onClick={() => { setWhereOpen((o) => !o); setWhatOpen(false); }}
+                onClick={() => {
+                  setWhereOpen((o) => !o);
+                  setWhatOpen(false);
+                }}
                 className="flex items-center gap-3 px-5 py-4 w-full text-left"
               >
                 <MapPin className="size-5 text-white/70 shrink-0" />
                 <div className="flex flex-col flex-1 text-left min-w-0">
                   <span className="text-sm font-semibold text-white leading-none truncate">
                     {selectedLocation
-                      ? locationOptions.find((o) => o.value === selectedLocation)?.label
+                      ? locationOptions.find(
+                          (o) => o.value === selectedLocation,
+                        )?.label
                       : "where"}
                   </span>
                   <span className="text-xs text-white/60 mt-0.5">Location</span>
                 </div>
-                <ChevronDown className={`size-4 text-white/60 shrink-0 transition-transform ${whereOpen ? "rotate-180" : ""}`} />
+                <ChevronDown
+                  className={`size-4 text-white/60 shrink-0 transition-transform ${whereOpen ? "rotate-180" : ""}`}
+                />
               </button>
               {whereOpen && (
                 <ul className="absolute top-full left-0 z-50 mt-1 w-full min-w-[260px] rounded-xl bg-[#1a1a2e]/95 backdrop-blur border border-white/15 shadow-2xl overflow-hidden max-h-60 overflow-y-auto">
@@ -246,11 +324,16 @@ export function HeroSection() {
                     <li key={opt.value}>
                       <button
                         type="button"
-                        onClick={() => { setValue("location", opt.value); setWhereOpen(false); }}
+                        onClick={() => {
+                          setValue("location", opt.value);
+                          setWhereOpen(false);
+                        }}
                         className={`w-full text-left px-4 py-3 text-sm transition-colors hover:bg-white/10 ${selectedLocation === opt.value ? "text-[#f5a623] font-medium" : "text-white/80"}`}
                       >
                         <span className="block">{opt.label}</span>
-                        <span className="text-xs text-white/40">{opt.group}</span>
+                        <span className="text-xs text-white/40">
+                          {opt.group}
+                        </span>
                       </button>
                     </li>
                   ))}
@@ -284,6 +367,17 @@ export function HeroSection() {
           </form>
         </RevealWrapper>
 
+        <div className="flex flex-col items-center gap-2 text-sm text-white/75 sm:flex-row">
+          <span>Are you an event organiser?</span>
+          <Link
+            href="/organiser/login"
+            prefetch={false}
+            className="font-semibold text-[#ffd27a] underline-offset-4 hover:underline"
+          >
+            Enter the Organiser Portal
+          </Link>
+        </div>
+
         {/* ── Dot indicators ── */}
         <div className="flex items-center gap-2 mt-2">
           {HERO_SLIDES.map((_, i) => (
@@ -291,14 +385,14 @@ export function HeroSection() {
               key={i}
               onClick={() => setActiveIndex(i)}
               aria-label={`Go to slide ${i + 1}`}
-              className={`rounded-full transition-all duration-300 ${i === activeIndex
-                ? "w-6 h-2.5 bg-[#f5a623]"
-                : "w-2.5 h-2.5 bg-white/40 hover:bg-white/70"
-                }`}
+              className={`rounded-full transition-all duration-300 ${
+                i === activeIndex
+                  ? "w-6 h-2.5 bg-[#f5a623]"
+                  : "w-2.5 h-2.5 bg-white/40 hover:bg-white/70"
+              }`}
             />
           ))}
         </div>
-
       </div>
     </section>
   );

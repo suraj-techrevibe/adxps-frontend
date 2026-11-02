@@ -32,7 +32,13 @@ function SubmitForReviewButton({ eventId }: { eventId: string }) {
   }
 
   return (
-    <Button size="sm" variant="outline" disabled={isLoading} onClick={handleSubmit} className="h-7 text-xs gap-1">
+    <Button
+      size="sm"
+      variant="outline"
+      disabled={isLoading}
+      onClick={handleSubmit}
+      className="h-7 text-xs gap-1"
+    >
       <SendIcon size={12} />
       Submit for Review
     </Button>
@@ -54,7 +60,10 @@ export const myEventsColumns = [
     header: "Event",
     cell: (info) => (
       <p className="w-52 text-wrap font-medium">
-        <a href={`/events/${info.row.original.slug}`} className="hover:underline">
+        <a
+          href={`/organiser/my-events/${info.row.original.id}`}
+          className="hover:underline"
+        >
           {info.getValue()}
         </a>
       </p>
@@ -66,7 +75,9 @@ export const myEventsColumns = [
     cell: (info) => (
       <div className="flex gap-1 flex-wrap">
         {info.getValue().map((c) => (
-          <Badge key={c} variant="outline">{c}</Badge>
+          <Badge key={c} variant="outline">
+            {c}
+          </Badge>
         ))}
       </div>
     ),
@@ -110,7 +121,8 @@ export const myEventsColumns = [
       const s = info.getValue();
       return (
         <Badge variant="outline" className={statusStyles[s] ?? ""}>
-          {s.replace(/_/g, " ").charAt(0) + s.replace(/_/g, " ").slice(1).toLowerCase()}
+          {s.replace(/_/g, " ").charAt(0) +
+            s.replace(/_/g, " ").slice(1).toLowerCase()}
         </Badge>
       );
     },

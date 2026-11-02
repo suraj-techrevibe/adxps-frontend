@@ -6,10 +6,36 @@ import { Input } from "@workspace/ui/components/input";
 import { useGetUsersQuery } from "@/store/api/user-api";
 import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@workspace/ui/components/select";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@workspace/ui/components/table";
-import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@workspace/ui/components/dialog";
-import { useGetEventManagementUsersQuery, useAssignUserToEventMutation, useRemoveUserFromEventMutation } from "@/store/api/event-api";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@workspace/ui/components/select";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@workspace/ui/components/table";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@workspace/ui/components/dialog";
+import {
+  useGetEventManagementUsersQuery,
+  useAssignUserToEventMutation,
+  useRemoveUserFromEventMutation,
+} from "@/store/api/event-api";
+import { EventRoleKey, EVENT_ROLE_LABELS } from "@workspace/types/event";
 
 interface EventUserManagementProps {
   eventId: string;
@@ -18,29 +44,28 @@ interface EventUserManagementProps {
 export function EventUserManagement({ eventId }: EventUserManagementProps) {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedUserId, setSelectedUserId] = useState("");
-  const [selectedRole, setSelectedRole] = useState("");
+  const [selectedRole, setSelectedRole] = useState<EventRoleKey | "">("");
   const [isAssignDialogOpen, setIsAssignDialogOpen] = useState(false);
 
-  const { data: managementUsers = [], refetch: refetchManagementUsers } = useGetEventManagementUsersQuery(eventId);
+  const { data: managementUsers = [], refetch: refetchManagementUsers } =
+    useGetEventManagementUsersQuery(eventId);
   const { data: usersData } = useGetUsersQuery(
-    `limit=100&keywords=${searchQuery}`
+    `limit=100&keywords=${searchQuery}`,
   );
-  
+
   const [assignUserToEvent] = useAssignUserToEventMutation();
   const [removeUserFromEvent] = useRemoveUserFromEventMutation();
 
-  const availableRoles = [
-    "organizer",
-    "planner",
-    "coordinator",
-    "manager"
-  ];
+  const availableRoles = Object.values(EventRoleKey).filter(
+    (role) => role !== EventRoleKey.OWNER,
+  );
 
   const users = usersData?.results || [];
-  const filteredUsers = users.filter((user: User) => 
-    !managementUsers.some(m => m.userId === user.id) &&
-    (user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-     user.email.toLowerCase().includes(searchQuery.toLowerCase()))
+  const filteredUsers = users.filter(
+    (user: User) =>
+      !managementUsers.some((m) => m.userId === user.id) &&
+      (user.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        user.email.toLowerCase().includes(searchQuery.toLowerCase())),
   );
 
   const handleAssignUser = async () => {
@@ -53,7 +78,7 @@ export function EventUserManagement({ eventId }: EventUserManagementProps) {
       await assignUserToEvent({
         eventId,
         userId: selectedUserId,
-        role: selectedRole
+        role: selectedRole,
       });
       toast.success("User assigned successfully");
       setIsAssignDialogOpen(false);
@@ -69,7 +94,7 @@ export function EventUserManagement({ eventId }: EventUserManagementProps) {
     try {
       await removeUserFromEvent({
         eventId,
-        userId
+        userId,
       });
       toast.success("User removed successfully");
       refetchManagementUsers();
@@ -104,7 +129,10 @@ export function EventUserManagement({ eventId }: EventUserManagementProps) {
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">Select User</label>
-                <Select value={selectedUserId} onValueChange={setSelectedUserId}>
+                <Select
+                  value={selectedUserId}
+                  onValueChange={setSelectedUserId}
+                >
                   <SelectTrigger>
                     <SelectValue placeholder="Select a user" />
                   </SelectTrigger>
@@ -119,14 +147,19 @@ export function EventUserManagement({ eventId }: EventUserManagementProps) {
               </div>
               <div className="space-y-2">
                 <label className="text-sm font-medium">Select Role</label>
-                <Select value={selectedRole} onValueChange={setSelectedRole}>
+                <Select
+                  value={selectedRole}
+                  onValueChange={(value) =>
+                    setSelectedRole(value as EventRoleKey)
+                  }
+                >
                   <SelectTrigger>
                     <SelectValue placeholder="Select a role" />
                   </SelectTrigger>
                   <SelectContent>
                     {availableRoles.map((role) => (
                       <SelectItem key={role} value={role}>
-                        {role}
+                        {EVENT_ROLE_LABELS[role as EventRoleKey]}
                       </SelectItem>
                     ))}
                   </SelectContent>
@@ -134,7 +167,10 @@ export function EventUserManagement({ eventId }: EventUserManagementProps) {
               </div>
             </div>
             <DialogFooter>
-              <Button onClick={handleAssignUser} disabled={!selectedUserId || !selectedRole}>
+              <Button
+                onClick={handleAssignUser}
+                disabled={!selectedUserId || !selectedRole}
+              >
                 Assign User
               </Button>
             </DialogFooter>
@@ -154,9 +190,11 @@ export function EventUserManagement({ eventId }: EventUserManagementProps) {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {managementUsers.map((managementUser:any) => (
+            {managementUsers.map((managementUser: any) => (
               <TableRow key={managementUser?.userId?.id}>
-                <TableCell className="font-medium">{managementUser?.userId?.name}</TableCell>
+                <TableCell className="font-medium">
+                  {managementUser?.userId?.name}
+                </TableCell>
                 <TableCell>{managementUser?.userId?.email}</TableCell>
                 <TableCell>
                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
@@ -179,7 +217,10 @@ export function EventUserManagement({ eventId }: EventUserManagementProps) {
             ))}
             {managementUsers.length === 0 && (
               <TableRow>
-                <TableCell colSpan={5} className="text-center py-8 text-muted-foreground">
+                <TableCell
+                  colSpan={5}
+                  className="text-center py-8 text-muted-foreground"
+                >
                   No management users assigned to this event
                 </TableCell>
               </TableRow>

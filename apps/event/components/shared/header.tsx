@@ -35,6 +35,7 @@ import {
 
 import { ScrollArea } from "@workspace/ui/components/scroll-area";
 import { DomainNavigationPopover } from "@workspace/ui/components/domain-navigation-popover";
+import { Button } from "@workspace/ui/components/button";
 
 import { UserMenu } from "@/components/shared/user-menu";
 import { SheetButtons } from "@/components/shared/sheet-buttons";
@@ -49,17 +50,11 @@ function getMobileNavIcon(title: string) {
     return HomeIcon;
   }
 
-  if (
-    normalizedTitle.includes("plan") ||
-    normalizedTitle.includes("booking")
-  ) {
+  if (normalizedTitle.includes("plan") || normalizedTitle.includes("booking")) {
     return CalendarDaysIcon;
   }
 
-  if (
-    normalizedTitle === "events" ||
-    normalizedTitle.includes("event")
-  ) {
+  if (normalizedTitle === "events" || normalizedTitle.includes("event")) {
     return CalendarCheck2Icon;
   }
 
@@ -70,10 +65,7 @@ function getMobileNavIcon(title: string) {
     return PhoneIcon;
   }
 
-  if (
-    normalizedTitle.includes("faq") ||
-    normalizedTitle.includes("help")
-  ) {
+  if (normalizedTitle.includes("faq") || normalizedTitle.includes("help")) {
     return CircleHelpIcon;
   }
 
@@ -83,8 +75,7 @@ function getMobileNavIcon(title: string) {
 export function Header() {
   const pathname = usePathname();
 
-  const [isMobileMenuOpen, setIsMobileMenuOpen] =
-    useState<boolean>(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
 
   const closeMobileMenu = () => {
     setIsMobileMenuOpen(false);
@@ -115,16 +106,11 @@ export function Header() {
       }`}
     >
       <div className="mx-auto flex h-18 w-full max-w-[80rem] items-center justify-between px-6">
-
         {/* ========================= */}
         {/* LOGO */}
         {/* ========================= */}
 
-        <Link
-          prefetch={false}
-          href="/"
-          className="flex flex-1"
-        >
+        <Link prefetch={false} href="/" className="flex flex-1">
           <Image
             unoptimized={true}
             src="/images/event_logo.png"
@@ -139,18 +125,13 @@ export function Header() {
         {/* DESKTOP NAVIGATION */}
         {/* ========================= */}
 
-        <NavigationMenu
-          viewport={false}
-          className="hidden lg:flex"
-        >
+        <NavigationMenu viewport={false} className="hidden lg:flex">
           <NavigationMenuList>
             {navLinks.map((item) => {
               if (item.subItems) {
                 return (
                   <NavigationMenuItem key={item.title}>
-                    <NavigationMenuTrigger>
-                      {item.title}
-                    </NavigationMenuTrigger>
+                    <NavigationMenuTrigger>{item.title}</NavigationMenuTrigger>
 
                     <NavigationMenuContent>
                       <ul className="grid w-[240px] gap-2">
@@ -193,9 +174,21 @@ export function Header() {
         {/* ========================= */}
 
         <div className="flex flex-1 items-center justify-end gap-2">
-          <DomainNavigationPopover
-            domainNavItems={domainNavItems}
-          />
+          <DomainNavigationPopover domainNavItems={domainNavItems} />
+
+          <Link
+            href="/organiser/login"
+            prefetch={false}
+            className="hidden md:block"
+          >
+            <Button
+              variant="outline"
+              size="sm"
+              className="border-[#F5A000] text-[#A96800] hover:bg-[#FFF9ED]"
+            >
+              Organiser Portal
+            </Button>
+          </Link>
 
           <div className="hidden lg:block">
             <UserMenu />
@@ -205,10 +198,7 @@ export function Header() {
           {/* MOBILE DRAWER */}
           {/* ========================= */}
 
-          <Sheet
-            open={isMobileMenuOpen}
-            onOpenChange={setIsMobileMenuOpen}
-          >
+          <Sheet open={isMobileMenuOpen} onOpenChange={setIsMobileMenuOpen}>
             <SheetTrigger asChild>
               <button
                 type="button"
@@ -245,7 +235,6 @@ export function Header() {
 
               <ScrollArea className="h-[100dvh] w-full">
                 <div className="relative flex min-h-[100dvh] w-full flex-col bg-white">
-
                   {/* ========================= */}
                   {/* MOBILE LOGO */}
                   {/* ========================= */}
@@ -402,6 +391,16 @@ export function Header() {
                   <div className="mx-7 h-px bg-[#ECECF0]" />
 
                   <div className="px-6 py-6">
+                    <Link
+                      href="/organiser/login"
+                      prefetch={false}
+                      onClick={closeMobileMenu}
+                      className="mb-3 block"
+                    >
+                      <Button className="w-full bg-[#101f49] hover:bg-[#182b63]">
+                        Organiser Portal
+                      </Button>
+                    </Link>
                     <SheetButtons />
                   </div>
 
@@ -411,7 +410,6 @@ export function Header() {
 
                   <div className="mt-auto w-full overflow-hidden">
                     <div className="relative flex min-h-[105px] w-full items-center justify-center overflow-hidden px-6 py-5">
-
                       {/* Decorative background */}
                       <div
                         className="
@@ -477,7 +475,6 @@ export function Header() {
                       </div>
                     </div>
                   </div>
-
                 </div>
               </ScrollArea>
             </SheetContent>

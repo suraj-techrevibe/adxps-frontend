@@ -7,6 +7,9 @@ import {
   EventTicketsCheckoutPayload,
   EventTicketsCheckoutResponse,
   ReserveFreeEventPayload,
+  EventManagementUser,
+  EventRoleKey,
+  EventAccess,
 } from "@workspace/types/event";
 import {
   CustomPriceCheckoutPayload,
@@ -33,7 +36,7 @@ const eventApi = apiSlice.injectEndpoints({
                 { type: "PublicEvents", id: "PARTIAL-LIST" },
               ]
             : [{ type: "PublicEvents", id: "PARTIAL-LIST" }],
-      }
+      },
     ),
 
     getEventById: builder.query<EventInfo, string>({
@@ -45,7 +48,8 @@ const eventApi = apiSlice.injectEndpoints({
     }),
 
     getPublicTicket: builder.query<PublicTicketResponse, string>({
-      query: (ticketToken) => `/events/public/tickets/${encodeURIComponent(ticketToken)}`,
+      query: (ticketToken) =>
+        `/events/public/tickets/${encodeURIComponent(ticketToken)}`,
     }),
 
     checkoutEventTickets: builder.mutation<
@@ -97,10 +101,20 @@ const eventApi = apiSlice.injectEndpoints({
       providesTags: (response) =>
         response
           ? [
-              ...response.results.map(({ id }) => ({ type: "MyEvents" as const, id })),
+              ...response.results.map(({ id }) => ({
+                type: "MyEvents" as const,
+                id,
+              })),
               { type: "MyEvents", id: "PARTIAL-LIST" },
             ]
           : [{ type: "MyEvents", id: "PARTIAL-LIST" }],
+    }),
+
+    getManagedEventById: builder.query<EventInfo, string>({
+      query: (eventId) => `/events/${eventId}`,
+      providesTags: (_response, _error, eventId) => [
+        { type: "MyEvents", id: eventId },
+      ],
     }),
 
     createEvent: builder.mutation<EventInfo, EventCreatePayload>({
@@ -109,16 +123,71 @@ const eventApi = apiSlice.injectEndpoints({
     }),
 
     submitEventForReview: builder.mutation<EventInfo, string>({
-      query: (eventId) => ({ url: `/events/${eventId}/submit-review`, method: "PATCH" }),
+      query: (eventId) => ({
+        url: `/events/${eventId}/submit-review`,
+        method: "PATCH",
+      }),
       invalidatesTags: [{ type: "MyEvents", id: "PARTIAL-LIST" }],
     }),
 
-    getMyBookings: builder.query<PaginatedResponse<EventBooking>, string | void>({
-      query: (qs) => ({ url: qs ? `/events/bookings?${qs}` : `/events/bookings` }),
+    getEventManagementUsers: builder.query<EventManagementUser[], string>({
+      query: (eventId) => `/events/${eventId}/management-users`,
+      providesTags: [{ type: "EventManagementUsers", id: "LIST" }],
+    }),
+
+    getEventAccess: builder.query<EventAccess, string>({
+      query: (eventId) => `/events/${eventId}/access`,
+    }),
+
+    assignUserToEvent: builder.mutation<
+      EventManagementUser,
+      { eventId: string; userId: string; role: EventRoleKey }
+    >({
+      query: ({ eventId, ...body }) => ({
+        url: `/events/${eventId}/management-users`,
+        method: "POST",
+        body,
+      }),
+      invalidatesTags: [{ type: "EventManagementUsers", id: "LIST" }],
+    }),
+
+    inviteUserToEvent: builder.mutation<
+      EventManagementUser,
+      { eventId: string; email: string; role: EventRoleKey }
+    >({
+      query: ({ eventId, ...body }) => ({
+        url: `/events/${eventId}/management-users/invite`,
+        method: "POST",
+        body,
+      }),
+      invalidatesTags: [{ type: "EventManagementUsers", id: "LIST" }],
+    }),
+
+    removeUserFromEvent: builder.mutation<
+      void,
+      { eventId: string; userId: string }
+    >({
+      query: ({ eventId, userId }) => ({
+        url: `/events/${eventId}/management-users/${userId}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: [{ type: "EventManagementUsers", id: "LIST" }],
+    }),
+
+    getMyBookings: builder.query<
+      PaginatedResponse<EventBooking>,
+      string | void
+    >({
+      query: (qs) => ({
+        url: qs ? `/events/bookings?${qs}` : `/events/bookings`,
+      }),
       providesTags: (response) =>
         response
           ? [
-              ...response.results.map(({ id }) => ({ type: "MyBookings" as const, id })),
+              ...response.results.map(({ id }) => ({
+                type: "MyBookings" as const,
+                id,
+              })),
               { type: "MyBookings", id: "PARTIAL-LIST" },
             ]
           : [{ type: "MyBookings", id: "PARTIAL-LIST" }],
@@ -138,7 +207,13 @@ export const {
   useGetPublicGalleryImagesQuery,
   useSubmitOrganizerRequestMutation,
   useGetMyEventsQuery,
+  useGetManagedEventByIdQuery,
   useCreateEventMutation,
   useSubmitEventForReviewMutation,
+  useGetEventManagementUsersQuery,
+  useGetEventAccessQuery,
+  useAssignUserToEventMutation,
+  useInviteUserToEventMutation,
+  useRemoveUserFromEventMutation,
   useGetMyBookingsQuery,
 } = eventApi;

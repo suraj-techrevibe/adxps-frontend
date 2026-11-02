@@ -116,7 +116,7 @@ export function UserMenu() {
               {profile.role === UserRoleEnum.ORGANISER && (
                 <Link href="/organiser/dashboard" prefetch={false}>
                   <DropdownMenuItem className="cursor-pointer">
-                    <CalendarCogIcon /> Organiser Dashboard
+                    <CalendarCogIcon /> Organiser Portal
                   </DropdownMenuItem>
                 </Link>
               )}

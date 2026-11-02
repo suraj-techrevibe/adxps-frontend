@@ -176,20 +176,6 @@ export function Header() {
         <div className="flex flex-1 items-center justify-end gap-2">
           <DomainNavigationPopover domainNavItems={domainNavItems} />
 
-          <Link
-            href="/organiser/login"
-            prefetch={false}
-            className="hidden md:block"
-          >
-            <Button
-              variant="outline"
-              size="sm"
-              className="border-[#F5A000] text-[#A96800] hover:bg-[#FFF9ED]"
-            >
-              Organiser Portal
-            </Button>
-          </Link>
-
           <div className="hidden lg:block">
             <UserMenu />
           </div>
@@ -391,16 +377,6 @@ export function Header() {
                   <div className="mx-7 h-px bg-[#ECECF0]" />
 
                   <div className="px-6 py-6">
-                    <Link
-                      href="/organiser/login"
-                      prefetch={false}
-                      onClick={closeMobileMenu}
-                      className="mb-3 block"
-                    >
-                      <Button className="w-full bg-[#101f49] hover:bg-[#182b63]">
-                        Organiser Portal
-                      </Button>
-                    </Link>
                     <SheetButtons />
                   </div>
 

@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import {
+  CalendarCheck2Icon,
   LogInIcon,
   LogOutIcon,
   ShieldCheckIcon,
@@ -47,6 +48,14 @@ export function SheetButtons() {
 
     return (
       <div className="flex w-full flex-col gap-3">
+        {profile.role === UserRoleEnum.ORGANISER && (
+          <Link href="/organiser/dashboard" prefetch={false} className="block w-full">
+            <div className="flex min-h-[60px] w-full items-center gap-4 rounded-[14px] border border-[#E6E6EC] bg-white px-4 text-[#202758] transition-colors hover:bg-[#FFF9ED]">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center"><CalendarCheck2Icon className="h-[23px] w-[23px]" strokeWidth={1.8} /></span>
+              <span className="flex-1 text-left text-[16px] font-medium">Organiser Portal</span>
+            </div>
+          </Link>
+        )}
         <Link
           prefetch={false}
           href={

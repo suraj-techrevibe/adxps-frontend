@@ -8,6 +8,10 @@ import {
   CalendarCogIcon,
   TicketsIcon,
 } from "lucide-react";
+import { UserRoleEnum } from "@workspace/types/user";
+import { EventRoleKey } from "@workspace/types/event";
+import { useAppSelector } from "@/hooks/use-app-selector";
+import { useGetMyEventsQuery } from "@/store/api/eventApi";
 
 import {
   Sidebar as SidebarRoot,
@@ -35,6 +39,21 @@ const navLinks = [
 
 export function OrganiserSidebar() {
   const pathname = usePathname();
+  const profile = useAppSelector((state) => state.profile.info);
+  const { data } = useGetMyEventsQuery("limit=100&page=1");
+  const hasGlobalAccess = [UserRoleEnum.ORGANISER, UserRoleEnum.EVENT_ADMIN, UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN].includes(profile?.role as UserRoleEnum);
+  const canViewBookings = hasGlobalAccess || (data?.results ?? []).some((event) =>
+    event.managementUsers?.some((member) => member.userId === profile?.id && [
+      EventRoleKey.OWNER,
+      EventRoleKey.MANAGER,
+      EventRoleKey.BOOKING_MANAGER,
+      EventRoleKey.VIEWER,
+    ].includes(member.role)),
+  );
+  const visibleNavLinks = navLinks.map((group) => ({
+    ...group,
+    items: group.items.filter((item) => item.title !== "My Bookings" || canViewBookings),
+  }));
 
   return (
     <SidebarRoot collapsible="offcanvas" variant="inset">
@@ -59,7 +78,7 @@ export function OrganiserSidebar() {
       </SidebarHeader>
 
       <SidebarContent>
-        {navLinks.map((group) => (
+        {visibleNavLinks.map((group) => (
           <SidebarGroup key={group.title} className="py-0">
             <SidebarGroupLabel>{group.title}</SidebarGroupLabel>
             <SidebarGroupContent>

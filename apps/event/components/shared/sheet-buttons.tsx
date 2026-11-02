@@ -18,10 +18,14 @@ import { useAppSelector } from "@/hooks/use-app-selector";
 import { useAppDispatch } from "@/hooks/use-app-dispatch";
 import { useLogoutUserMutation } from "@/store/api/auth-api";
 import { setProfileInfo } from "@/store/slices/profile-slice";
+import { useGetMyEventsQuery } from "@/store/api/eventApi";
 
 export function SheetButtons() {
   const dispatch = useAppDispatch();
   const profile = useAppSelector((state) => state.profile.info);
+  const hasGlobalEventAccess = [UserRoleEnum.ORGANISER, UserRoleEnum.EVENT_ADMIN, UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN].includes(profile?.role as UserRoleEnum);
+  const { data: managedEvents } = useGetMyEventsQuery("limit=1&page=1", { skip: !profile || hasGlobalEventAccess });
+  const canEnterOrganiserPortal = hasGlobalEventAccess || Boolean(managedEvents?.totalResults);
 
   const [logoutUser] = useLogoutUserMutation();
 
@@ -48,7 +52,7 @@ export function SheetButtons() {
 
     return (
       <div className="flex w-full flex-col gap-3">
-        {profile.role === UserRoleEnum.ORGANISER && (
+        {canEnterOrganiserPortal && (
           <Link href="/organiser/dashboard" prefetch={false} className="block w-full">
             <div className="flex min-h-[60px] w-full items-center gap-4 rounded-[14px] border border-[#E6E6EC] bg-white px-4 text-[#202758] transition-colors hover:bg-[#FFF9ED]">
               <span className="flex h-10 w-10 shrink-0 items-center justify-center"><CalendarCheck2Icon className="h-[23px] w-[23px]" strokeWidth={1.8} /></span>

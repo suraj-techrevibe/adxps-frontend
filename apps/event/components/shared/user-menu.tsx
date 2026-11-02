@@ -33,10 +33,14 @@ import { useAppDispatch } from "@/hooks/use-app-dispatch";
 import { getInitials } from "@workspace/utils/get-initials";
 import { useLogoutUserMutation } from "@/store/api/auth-api";
 import { setProfileInfo } from "@/store/slices/profile-slice";
+import { useGetMyEventsQuery } from "@/store/api/eventApi";
 
 export function UserMenu() {
   const dispatch = useAppDispatch();
   const profile = useAppSelector((state) => state.profile.info);
+  const hasGlobalEventAccess = [UserRoleEnum.ORGANISER, UserRoleEnum.EVENT_ADMIN, UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN].includes(profile?.role as UserRoleEnum);
+  const { data: managedEvents } = useGetMyEventsQuery("limit=1&page=1", { skip: !profile || hasGlobalEventAccess });
+  const canEnterOrganiserPortal = hasGlobalEventAccess || Boolean(managedEvents?.totalResults);
 
   const [logoutUser] = useLogoutUserMutation();
 
@@ -113,7 +117,7 @@ export function UserMenu() {
             </Link>
           ) : (
             <>
-              {profile.role === UserRoleEnum.ORGANISER && (
+              {canEnterOrganiserPortal && (
                 <Link href="/organiser/dashboard" prefetch={false}>
                   <DropdownMenuItem className="cursor-pointer">
                     <CalendarCogIcon /> Organiser Portal

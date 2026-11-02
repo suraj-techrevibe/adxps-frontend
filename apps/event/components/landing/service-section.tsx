@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Button } from "@workspace/ui/components/button";
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 import { serviceDetailSection } from "@/constants/service-section";
+import { OrganiserPortalLink } from "@/components/shared/organiser-portal-link";
 
 export function ServicesSection() {
     return (
@@ -119,6 +120,14 @@ export function ServicesSection() {
                                     {serviceDetailSection.cta.label}
                                 </Link>
                             </Button>
+                            <p className="text-sm text-white/80">
+                                Already an organiser?{" "}
+                                <OrganiserPortalLink
+                                    className="font-semibold text-[#ffd27a] underline underline-offset-4 hover:text-white"
+                                >
+                                    Manage your events in the organiser portal
+                                </OrganiserPortalLink>
+                            </p>
                         </div>
                     </RevealWrapper>
 

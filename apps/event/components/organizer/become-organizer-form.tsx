@@ -3,6 +3,7 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm, Controller } from "react-hook-form";
 import { useState } from "react";
+import Link from "next/link";
 import { CheckCircle, Loader, Users, Calendar, Globe } from "lucide-react";
 
 import { Button } from "@workspace/ui/components/button";
@@ -14,6 +15,7 @@ import { toast } from "@workspace/ui/components/sonner";
 import { PhoneInput } from "@workspace/ui/components/phone-input";
 import organizerSchema, { OrganizerFormData } from "@/schemas/organizer-form";
 import { useSubmitOrganizerRequestMutation } from "@/store/api/eventApi";
+import { OrganiserPortalLink } from "@/components/shared/organiser-portal-link";
 
 function Field({
     label,
@@ -80,6 +82,12 @@ export function BecomeOrganizerForm() {
                         Fill in the details below to register as an event organiser. Our team will review
                         your application and get back to you shortly.
                     </p>
+                    <div className="mt-6 flex flex-wrap items-center justify-center gap-3 rounded-xl border border-[#f5a623]/30 bg-[#fff9ed] px-4 py-3">
+                        <span className="text-sm text-foreground">Already an organiser?</span>
+                        <Button asChild variant="outline" size="sm" className="border-[#f5a623] text-[#a96800] hover:bg-[#fff1cf]">
+                            <OrganiserPortalLink>Enter your organiser portal</OrganiserPortalLink>
+                        </Button>
+                    </div>
                 </div>
             </RevealWrapper>
 

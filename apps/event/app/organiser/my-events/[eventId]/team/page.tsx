@@ -1,22 +1,23 @@
 import Link from "next/link";
 import { EventTeam } from "@/components/organiser/events/event-team";
 
-export default function OrganiserEventTeamPage({
+export default async function OrganiserEventTeamPage({
   params,
 }: {
-  params: { eventId: string };
+  params: Promise<{ eventId: string }>;
 }) {
+  const { eventId } = await params;
   return (
     <div className="space-y-6">
       <div>
         <Link
-          href={`/organiser/my-events/${params.eventId}`}
+          href={`/organiser/my-events/${eventId}`}
           className="text-sm text-muted-foreground hover:underline"
         >
           ← Event workspace
         </Link>
       </div>
-      <EventTeam eventId={params.eventId} />
+      <EventTeam eventId={eventId} />
     </div>
   );
 }

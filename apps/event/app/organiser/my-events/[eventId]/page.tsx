@@ -2,12 +2,13 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { EventTeam } from "@/components/organiser/events/event-team";
 
-export default function OrganiserEventWorkspacePage({
+export default async function OrganiserEventWorkspacePage({
   params,
 }: {
-  params: { eventId: string };
+  params: Promise<{ eventId: string }>;
 }) {
-  if (!params.eventId) notFound();
+  const { eventId } = await params;
+  if (!eventId) notFound();
   return (
     <div className="space-y-6">
       <div>
@@ -21,13 +22,13 @@ export default function OrganiserEventWorkspacePage({
       </div>
       <div className="flex gap-2 border-b pb-2 text-sm">
         <Link
-          href={`/organiser/my-events/${params.eventId}`}
+          href={`/organiser/my-events/${eventId}`}
           className="font-medium"
         >
           Overview
         </Link>
         <Link
-          href={`/organiser/my-events/${params.eventId}/team`}
+          href={`/organiser/my-events/${eventId}/team`}
           className="text-muted-foreground hover:text-foreground"
         >
           Team & Access

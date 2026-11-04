@@ -1,3 +1,4 @@
+
 "use client";
 
 import Image from "next/image";
@@ -22,6 +23,7 @@ export default function OrganiserLoginPage() {
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
     try {
       await loginUser({ email, password }).unwrap();
       await getProfile().unwrap();
@@ -32,85 +34,95 @@ export default function OrganiserLoginPage() {
   }
 
   return (
-    <main className="min-h-dvh grid lg:grid-cols-2 bg-background">
-      <section className="hidden lg:flex flex-col justify-between bg-[#101f49] p-12 text-white">
-        <div className="flex items-center gap-3">
-          <Image
-            src="/images/event_logo.png"
-            alt="AD Events"
-            width={52}
-            height={52}
-            className="rounded-xl"
-          />
-          <span className="text-xl font-semibold">AD Events</span>
-        </div>
-        <div className="max-w-md">
-          <p className="mb-3 text-sm uppercase tracking-[0.25em] text-white/60">
-            Organiser portal
-          </p>
-          <h1 className="text-4xl font-bold tracking-tight">
-            Bring your event to life.
-          </h1>
-          <p className="mt-4 text-white/70">
-            Manage your events, bookings, guests and team access from one place.
-          </p>
-        </div>
-        <p className="text-sm text-white/50">AD Events by ADXPS</p>
-      </section>
+    <main className="grid min-h-dvh lg:grid-cols-2">
+      <div className="bg-muted relative hidden lg:block">
+        <Image
+          alt="ADXPS organiser portal"
+          src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRN5pznpotShQ4L7GsX68zp2AEKbHBniPlVfxu1"
+          width={600}
+          height={600}
+          unoptimized
+          className="fixed inset-0 w-1/2 h-full object-cover object-bottom"
+        />
+      </div>
 
-      <section className="flex items-center justify-center p-6 md:p-10">
-        <div className="w-full max-w-md space-y-8">
-          <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
+      <div className="bg-background flex min-h-dvh flex-col items-center justify-center p-6 md:p-10">
+        <div className="w-full max-w-sm space-y-8">
+          <div className="flex flex-col items-center gap-2 text-center">
             <Image
-              src="/images/event_logo.png"
-              alt="AD Events"
-              width={56}
-              height={56}
-              className="mb-5 rounded-xl lg:hidden"
+              unoptimized
+              src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNtJjbFMWQV3HATceW7Uf05v1CSaNu9wmoPsFg"
+              alt="ADXPS"
+              width={44}
+              height={44}
+              className="w-11 h-auto"
             />
-            <h2 className="text-3xl font-bold">Organiser login</h2>
-            <p className="mt-2 text-sm text-muted-foreground">
-              Sign in to manage your events and event team.
+
+            <h1 className="text-2xl font-bold">
+              Organiser Portal
+            </h1>
+
+            <p className="text-sm text-muted-foreground">
+              Sign in with your authorised organiser account.
             </p>
           </div>
+
           <form onSubmit={submit} className="space-y-5">
             <div className="space-y-2">
-              <label htmlFor="email" className="text-sm font-medium">
+              <label
+                htmlFor="email"
+                className="text-sm font-medium"
+              >
                 Email
               </label>
+
               <Input
                 id="email"
                 type="email"
                 required
+                autoComplete="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="you@example.com"
+                placeholder="Enter email"
               />
             </div>
+
             <div className="space-y-2">
-              <div className="flex items-center justify-between">
-                <label htmlFor="password" className="text-sm font-medium">
-                  Password
-                </label>
-                <Link
-                  className="text-sm text-primary hover:underline"
-                  href={`${process.env.NEXT_PUBLIC_DOMAIN_AUTH ?? "http://localhost:3001"}/forgot-password`}
-                >
-                  Forgot password?
-                </Link>
-              </div>
+              <label
+                htmlFor="password"
+                className="text-sm font-medium"
+              >
+                Password
+              </label>
+
               <PasswordInput
                 id="password"
                 required
+                autoComplete="current-password"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                placeholder="Enter your password"
+                placeholder="Enter password"
               />
             </div>
-            <Button className="w-full" type="submit" disabled={isLoading}>
-              {isLoading ? "Signing in..." : "Sign in"}
+
+            <div className="flex justify-end">
+              <Link
+                className="text-sm text-primary hover:underline"
+                href={`${process.env.NEXT_PUBLIC_DOMAIN_AUTH ?? "http://localhost:3001"}/forgot-password`}
+              >
+                Forgot password?
+              </Link>
+            </div>
+
+            <Button
+              className="w-full"
+              type="submit"
+              disabled={isLoading}
+            >
+              {isLoading ? "Signing in..." : "Login"}
             </Button>
           </form>
+
           <p className="text-center text-sm text-muted-foreground">
             Need an organiser account?{" "}
             <Link
@@ -121,7 +133,7 @@ export default function OrganiserLoginPage() {
             </Link>
           </p>
         </div>
-      </section>
+      </div>
     </main>
   );
 }

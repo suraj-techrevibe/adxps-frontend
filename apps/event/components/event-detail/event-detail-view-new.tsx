@@ -7,7 +7,6 @@ import {
   CalendarDays,
   Check,
   Clock3,
-  Copy,
   ExternalLink,
   Info,
   MapPin,
@@ -366,10 +365,6 @@ export function EventDetailViewNew({ eventInfo }: Props) {
                 </div>
               )}
               {organizer}
-              <div className="rounded-2xl border border-[#e8ddcc] bg-[#fff8ec] p-5 shadow-none dark:border-border dark:bg-card">
-                <p className="mb-3 text-sm font-bold">Share This Event</p>
-                <Button onClick={handleShare} variant="outline" className="w-full rounded-xl border-[#efd4ac] bg-[#fff0d8] text-[#9a4200] hover:bg-[#ffe8c3]">{copied ? <Check className="mr-2 size-4" /> : <Copy className="mr-2 size-4" />}{copied ? "Link copied" : "Copy or share link"}</Button>
-              </div>
             </div>
           </aside>
         </div>

@@ -101,6 +101,11 @@ export const apiSlice = createApi({
     "KirtanSaanjhContent",
     "SiteContent",
     "AuditActivities",
+    "Agent",
+    "AgentActivities",
+    "AgentSessions",
+    "MyClients",
+    "ClientActivity",
   ],
   endpoints: () => ({}),
 });

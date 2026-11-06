@@ -27,6 +27,7 @@ import {
   FileTextIcon,
   WorkflowIcon,
   ActivityIcon,
+  UserCogIcon,
 } from "lucide-react";
 
 import { UserRoleEnum } from "@workspace/types/user";
@@ -40,6 +41,7 @@ const ALL_USER_ROLES = [
   UserRoleEnum.TRAVEL_ADMIN,
   UserRoleEnum.CONSULT_ADMIN,
   UserRoleEnum.TAXATION_ADMIN,
+  UserRoleEnum.AGENT,
 ];
 
 type NavSublink = {
@@ -67,6 +69,7 @@ const navLinks: NavLink[] = [
         roles: [
           UserRoleEnum.ADMIN,
           UserRoleEnum.SUPER_ADMIN,
+          UserRoleEnum.AGENT,
         ],
       },
       {
@@ -74,6 +77,52 @@ const navLinks: NavLink[] = [
         url: "/activity",
         icon: ActivityIcon,
         roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
+      },
+    ],
+  },
+  {
+    title: "Agent Management",
+    sublinks: [
+      {
+        title: "Agents",
+        url: "/agents",
+        icon: UserCogIcon,
+        roles: [
+          UserRoleEnum.ADMIN,
+          UserRoleEnum.SUPER_ADMIN,
+          UserRoleEnum.EVENT_ADMIN,
+          UserRoleEnum.TRAVEL_ADMIN,
+          UserRoleEnum.CONSULT_ADMIN,
+          UserRoleEnum.TAXATION_ADMIN,
+        ],
+      },
+      {
+        title: "Activity Monitoring",
+        url: "/agent-activities",
+        icon: ActivityIcon,
+        roles: [
+          UserRoleEnum.ADMIN,
+          UserRoleEnum.SUPER_ADMIN,
+          UserRoleEnum.EVENT_ADMIN,
+          UserRoleEnum.TRAVEL_ADMIN,
+          UserRoleEnum.CONSULT_ADMIN,
+          UserRoleEnum.TAXATION_ADMIN,
+        ],
+      },
+    ],
+  },
+  {
+    // Broker section: agents see the clients they invited and everything
+    // those clients do. Gated on VIEW_OWN_CLIENTS, so admins never see it.
+    title: "My Business",
+    sublinks: [
+      {
+        title: "My Clients",
+        url: "/my-clients",
+        icon: UsersIcon,
+        roles: [
+          UserRoleEnum.AGENT,
+        ],
       },
     ],
   },

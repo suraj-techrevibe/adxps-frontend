@@ -2,7 +2,7 @@
 
 import React from "react";
 import Link from "next/link";
-import { HouseIcon, LogOutIcon } from "lucide-react";
+import { HouseIcon, LayoutDashboardIcon, LogOutIcon } from "lucide-react";
 
 import {
   Avatar,
@@ -28,6 +28,7 @@ import { getInitials } from "@workspace/utils/get-initials";
 import { useLogoutUserMutation } from "@/store/api/auth-api";
 import { setProfileInfo } from "@/store/slices/profile-slice";
 import { navLinks } from "@/constants/shared/nav-links";
+import { canAccessAdminPath, firstAccessibleAdminPath } from "@/lib/access";
 import { usePathname } from "next/navigation";
 
 export function Header() {
@@ -37,6 +38,11 @@ export function Header() {
   const pageTitle = navLinks
     .flatMap((item) => item.sublinks)
     .find(({ url }) => pathname === url || pathname.startsWith(`${url}/`))?.title ?? "Dashboard";
+  // Prefer the real dashboard; fall back to the first page this profile can
+  // actually open, so the shortcut can never drop anyone on a 403.
+  const dashboardPath = canAccessAdminPath(profile, "/dashboard")
+    ? "/dashboard"
+    : firstAccessibleAdminPath(profile);
 
   const [logoutUser] = useLogoutUserMutation();
 
@@ -93,6 +99,11 @@ export function Header() {
             <DropdownMenuSeparator />
 
             <DropdownMenuGroup>
+              <Link href={dashboardPath}>
+                <DropdownMenuItem>
+                  <LayoutDashboardIcon /> Dashboard
+                </DropdownMenuItem>
+              </Link>
               <Link href={process.env.NEXT_PUBLIC_DOMAIN_CORE ?? "http://localhost:3000"}>
                 <DropdownMenuItem>
                   <HouseIcon /> Main Page

@@ -67,6 +67,7 @@ import { Button } from "@workspace/ui/components/button";
 import { Spinner } from "@workspace/ui/components/spinner";
 import { Textarea } from "@workspace/ui/components/textarea";
 import { ClipboardItem } from "@/components/shared/clipboard-item";
+import { PermissionGate } from "@/components/shared/permission-gate";
 import { Alert, AlertTitle } from "@workspace/ui/components/alert";
 
 import {
@@ -474,14 +475,16 @@ function FlightDealInfoCard({
             <span className="text-xs font-mono border px-3 py-2 rounded-lg flex-1 truncate">
               {travelFlightDealInfo.id}
             </span>
-            <Link
-              href={`/travel-flight-deals/${travelFlightDealInfo.id}/edit`}
-              prefetch={false}
-            >
-              <Button size="icon" variant="ghost" className="rounded-lg">
-                <ArrowUpRightIcon />
-              </Button>
-            </Link>
+            <PermissionGate permission="MANAGE_TRAVEL_FLIGHT_DEALS">
+              <Link
+                href={`/travel-flight-deals/${travelFlightDealInfo.id}/edit`}
+                prefetch={false}
+              >
+                <Button size="icon" variant="ghost" className="rounded-lg">
+                  <ArrowUpRightIcon />
+                </Button>
+              </Link>
+            </PermissionGate>
           </div>
         </div>
 

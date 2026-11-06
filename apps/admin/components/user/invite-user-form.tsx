@@ -25,6 +25,8 @@ import { UserRoleEnum } from "@workspace/types/user";
 
 import { useGetRolesQuery } from "@/store/api/role-api";
 import { useInviteUserMutation, useLazySearchUsersQuery } from "@/store/api/user-api";
+import { useAppSelector } from "@/hooks/use-app-selector";
+import { isAgentRole } from "@workspace/types/user";
 
 // Keep invitation UI changes scoped to the admin deployment module.
 const inviteUserSchema = z.object({
@@ -32,7 +34,6 @@ const inviteUserSchema = z.object({
   email: z.string().email("Enter a valid email address"),
   phone: z.string().min(1, "Phone number is required").refine(isValidPhoneNumber, "Enter a valid phone number"),
   role: z.string().min(1, "Select a role"),
-  isAgent: z.boolean().optional(),
 });
 
 type InviteUserValues = z.infer<typeof inviteUserSchema>;
@@ -43,14 +44,26 @@ export function InviteUserForm() {
   const { data: rolesData, isLoading: rolesLoading, isError: rolesError } = useGetRolesQuery("limit=100");
   const [inviteUser] = useInviteUserMutation();
   const [searchUsers] = useLazySearchUsersQuery();
+  const inviter = useAppSelector((state) => state.profile.info);
+  // Agents only ever invite their own clients, so the picker is locked to the
+  // plain USER role and the linkage is spelled out below the form.
+  const isAgentInviter = isAgentRole(inviter?.role);
   const roles = useMemo(() => {
     const names = rolesData?.results?.map((role: { name: string }) => role.name) ?? [];
+    // A client is always a plain USER — no need to wait on the roles fetch.
+    if (isAgentInviter) return [UserRoleEnum.USER];
     return names.filter((role) => role !== UserRoleEnum.USER && role !== UserRoleEnum.SUPER_ADMIN);
-  }, [rolesData]);
+  }, [rolesData, isAgentInviter]);
 
   const form = useForm<InviteUserValues>({
     resolver: zodResolver(inviteUserSchema),
-    defaultValues: { name: "", email: "", phone: "", role: "", isAgent: false },
+    // Agents only ever invite clients, so the role is fixed up front.
+    defaultValues: {
+      name: "",
+      email: "",
+      phone: "",
+      role: isAgentInviter ? UserRoleEnum.USER : "",
+    },
   });
 
   async function onSubmit(values: InviteUserValues) {
@@ -65,7 +78,9 @@ export function InviteUserForm() {
       toast.success("Invitation sent", {
         description: `A password setup link was sent to ${values.email}.`,
       });
-      router.push("/users");
+      // Agents have no access to `/users` (no GET_USERS), so send them back
+      // to their own client list instead.
+      router.push(isAgentInviter ? "/my-clients" : "/users");
     } catch (error: unknown) {
       const message =
         typeof error === "object" && error !== null && "data" in error
@@ -112,33 +127,33 @@ export function InviteUserForm() {
           )} />
           <FormField control={form.control} name="role" render={({ field }) => (
             <FormItem>
-              <FormLabel>RBAC role</FormLabel>
+              <FormLabel>{isAgentInviter ? "Account type" : "RBAC role"}</FormLabel>
               <FormControl>
-                <select {...field} className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm">
-                  <option value="">Select a role</option>
+                <select {...field} className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm" disabled={isAgentInviter}>
+                  {!isAgentInviter ? <option value="">Select a role</option> : null}
                   {roles.map((role) => (
-                    <option value={role} key={role}>{role.replaceAll("_", " ")}</option>
+                    <option value={role} key={role}>
+                      {isAgentInviter ? "Client (standard user)" : role.replaceAll("_", " ")}
+                    </option>
                   ))}
                 </select>
               </FormControl>
               <FormDescription>
-                {rolesError ? "Roles could not be loaded. Retry the page before inviting a user." : "Permissions come from the selected role."}
+                {rolesError
+                  ? "Roles could not be loaded. Retry the page before inviting a user."
+                  : isAgentInviter
+                    ? "Clients get a standard account with no admin access."
+                    : "Permissions come from the selected role."}
               </FormDescription>
               <FormMessage />
             </FormItem>
           )} />
         </div>
-        <FormField control={form.control} name="isAgent" render={({ field }) => (
-          <FormItem className="flex items-center gap-3 rounded-lg border p-4">
-            <FormControl><input type="checkbox" checked={field.value ?? false} onChange={field.onChange} /></FormControl>
-            <div><FormLabel>Agent account</FormLabel><FormDescription>Allow this user to manage clients and view client activities.</FormDescription></div>
-          </FormItem>
-        )} />
         <div className="rounded-lg border bg-muted/30 p-4 text-sm text-muted-foreground">
           The invitee will receive a secure link to create their password. Their account is activated only after the link is completed.
         </div>
         <div className="flex justify-end gap-3">
-          <Button type="button" variant="outline" onClick={() => router.push("/users")} disabled={isSubmitting}>Cancel</Button>
+          <Button type="button" variant="outline" onClick={() => router.push(isAgentInviter ? "/my-clients" : "/users")} disabled={isSubmitting}>Cancel</Button>
           <Button type="submit" disabled={isSubmitting || rolesLoading || rolesError || roles.length === 0}>
             {isSubmitting ? <Loader2Icon className="mr-2 size-4 animate-spin" /> : <MailPlusIcon className="mr-2 size-4" />}
             Send invitation

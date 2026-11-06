@@ -5,6 +5,7 @@ import { Table } from "@tanstack/react-table";
 
 import { DataTableViewOptions } from "@/components/shared/data-table-view-options";
 import { DataTableFacetedFilter } from "@/components/shared/data-table-faceted-filter";
+import { PermissionGate } from "@/components/shared/permission-gate";
 import { EventBookingTableEventFilter } from "@/components/event/event-booking-table-event-filter";
 import { EventBookingTableTicketTypeFilter } from "@/components/event/event-booking-table-ticket-type-filter";
 import { FiscalYearFilter } from "@/components/shared/fiscal-year-filter";
@@ -38,10 +39,15 @@ export function EventBookingTableToolbar<TData>({
     <div className="flex gap-2 items-center justify-between">
       <div className="flex flex-1 items-center gap-2">
         {children}
-        {!hideEventFilter && (
-          <EventBookingTableEventFilter column={table.getColumn("eventId")} />
-        )}
-        <EventBookingTableTicketTypeFilter column={table.getColumn("ticketVariant")} />
+        {/* Both filters read the event catalogue, so they need GET_EVENTS. */}
+        <PermissionGate permission="GET_EVENTS">
+          {!hideEventFilter && (
+            <EventBookingTableEventFilter column={table.getColumn("eventId")} />
+          )}
+          <EventBookingTableTicketTypeFilter
+            column={table.getColumn("ticketVariant")}
+          />
+        </PermissionGate>
 
         {table.getColumn("isFree") && (
           <DataTableFacetedFilter

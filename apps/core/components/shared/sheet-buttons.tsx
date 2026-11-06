@@ -3,16 +3,16 @@
 import React from "react";
 import Link from "next/link";
 import {
+  LayoutDashboardIcon,
   LogInIcon,
   LogOutIcon,
-  ShieldCheckIcon,
   UserPlusIcon,
   UserRoundIcon,
 } from "lucide-react";
 
 import { toast } from "@workspace/ui/components/sonner";
 
-import { UserRoleEnum } from "@workspace/types/user";
+import { hasAdminPortalAccess } from "@workspace/types/user";
 import { useAppSelector } from "@/hooks/use-app-selector";
 import { useAppDispatch } from "@/hooks/use-app-dispatch";
 import { useLogoutUserMutation } from "@/store/api/auth-api";
@@ -40,17 +40,16 @@ export function SheetButtons() {
   }
 
   if (profile) {
-    const isAdmin = [
-      UserRoleEnum.SUPER_ADMIN,
-      UserRoleEnum.ADMIN,
-    ].includes(profile.role);
+    // Admins and agents both have portal access → Dashboard; other users
+    // go to their profile.
+    const canOpenDashboard = hasAdminPortalAccess(profile);
 
     return (
       <div className="flex w-full flex-col gap-3">
         <Link
           prefetch={false}
           href={
-            isAdmin
+            canOpenDashboard
               ? `${process.env.NEXT_PUBLIC_DOMAIN_ADMIN}/dashboard`
               : `${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/profile`
           }
@@ -73,8 +72,8 @@ export function SheetButtons() {
             "
           >
             <span className="flex h-10 w-10 shrink-0 items-center justify-center">
-              {isAdmin ? (
-                <ShieldCheckIcon
+              {canOpenDashboard ? (
+                <LayoutDashboardIcon
                   className="h-[23px] w-[23px]"
                   strokeWidth={1.8}
                 />
@@ -87,7 +86,7 @@ export function SheetButtons() {
             </span>
 
             <span className="flex-1 text-left text-[16px] font-medium">
-              {isAdmin ? "Go to Admin panel" : "Go to Profile"}
+              {canOpenDashboard ? "Go to Dashboard" : "Go to Profile"}
             </span>
           </div>
         </Link>

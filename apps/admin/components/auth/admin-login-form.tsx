@@ -14,6 +14,7 @@ import { ApiErrorResponse } from "@workspace/types/response";
 import { hasAdminPortalAccess, User } from "@workspace/types/user";
 
 import { useAppDispatch } from "@/hooks/use-app-dispatch";
+import { firstAccessibleAdminPath } from "@/lib/access";
 import { useLoginUserMutation, useLogoutUserMutation } from "@/store/api/auth-api";
 import { useLazyGetProfileQuery } from "@/store/api/user-api";
 import { apiSlice } from "@/store/slices/api-slice";
@@ -30,7 +31,7 @@ export function AdminLoginForm({ existingProfile }: { existingProfile?: User | n
 
   React.useEffect(() => {
     if (existingProfile && hasAdminPortalAccess(existingProfile)) {
-      window.location.replace("/dashboard");
+      window.location.replace(firstAccessibleAdminPath(existingProfile));
     }
   }, [existingProfile]);
 
@@ -46,7 +47,7 @@ export function AdminLoginForm({ existingProfile }: { existingProfile?: User | n
         return;
       }
       dispatch(setProfileInfo(profile));
-      window.location.replace("/dashboard");
+      window.location.replace(firstAccessibleAdminPath(profile));
     } catch (error: unknown) {
       let message = "Failed to login";
       if (typeof error === "object" && error !== null && "data" in error) {

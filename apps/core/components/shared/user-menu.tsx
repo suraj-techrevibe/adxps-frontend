@@ -2,7 +2,7 @@
 
 import {
   CoinsIcon,
-  LayoutGridIcon,
+  LayoutDashboardIcon,
   LogOutIcon,
   UserCircleIcon,
 } from "lucide-react";
@@ -26,7 +26,7 @@ import {
 import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
 
-import { UserRoleEnum } from "@workspace/types/user";
+import { hasAdminPortalAccess } from "@workspace/types/user";
 import { useAppSelector } from "@/hooks/use-app-selector";
 import { useAppDispatch } from "@/hooks/use-app-dispatch";
 import { getInitials } from "@workspace/utils/get-initials";
@@ -107,28 +107,26 @@ export function UserMenu() {
             </DropdownMenuItem>
           </Link>
 
-          {[UserRoleEnum.SUPER_ADMIN, UserRoleEnum.ADMIN].includes(
-            profile.role,
-          ) ? (
+          {/* Anyone with portal access (admins and agents alike) gets the
+              same Dashboard entry; everyone else keeps AD Coins. */}
+          {hasAdminPortalAccess(profile) ? (
             <Link
-              href={`${process.env.NEXT_PUBLIC_DOMAIN_ADMIN!}/dashboard`}
+              href={`${process.env.NEXT_PUBLIC_DOMAIN_ADMIN}/dashboard`}
               prefetch={false}
             >
               <DropdownMenuItem className="cursor-pointer">
-                <LayoutGridIcon /> Admin Panel
+                <LayoutDashboardIcon /> Dashboard
               </DropdownMenuItem>
             </Link>
           ) : (
-            <>
-              <Link
-                href={`${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/ad-coins`}
-                prefetch={false}
-              >
-                <DropdownMenuItem className="cursor-pointer">
-                  <CoinsIcon /> AD Coins
-                </DropdownMenuItem>
-              </Link>
-            </>
+            <Link
+              href={`${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/ad-coins`}
+              prefetch={false}
+            >
+              <DropdownMenuItem className="cursor-pointer">
+                <CoinsIcon /> AD Coins
+              </DropdownMenuItem>
+            </Link>
           )}
         </DropdownMenuGroup>
         <DropdownMenuSeparator />

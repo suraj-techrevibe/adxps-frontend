@@ -22,6 +22,8 @@ import { DataTablePagination } from "@/components/shared/data-table-pagination";
 import { EventBookingTableToolbar } from "@/components/event/event-booking-toolbar";
 import { eventBookingTableColumns } from "@/components/event/event-booking-table-columns";
 import { eventBookingTicketStatuses } from "@/constants/event/event-booking-ticket-statuses";
+import { useAppSelector } from "@/hooks/use-app-selector";
+import { hasPermission } from "@/lib/access";
 
 import {
   useGetEventBookingsQuery,
@@ -56,6 +58,8 @@ export function EventBookingTable({ eventId }: EventBookingTableProps) {
   const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string[]>(
     eventId ? [] : [getDefaultFiscalYear()],
   );
+
+  const profile = useAppSelector((state) => state.profile.info);
 
   const queryString = React.useMemo(() => {
     const filterParams = columnFilters
@@ -113,7 +117,11 @@ export function EventBookingTable({ eventId }: EventBookingTableProps) {
   const { data: eventBookings, isLoading, isFetching, isError, refetch } =
     useGetEventBookingsQuery(queryString);
 
-  const { data: allEvents } = useGetEventsQuery("limit=100&page=1");
+  // Only the export filename needs the catalogue; agents can't read it.
+  const canReadEvents = hasPermission(profile, "GET_EVENTS");
+  const { data: allEvents } = useGetEventsQuery("limit=100&page=1", {
+    skip: !canReadEvents,
+  });
 
   const [fetchBookingsForExport] = useLazyGetEventBookingsQuery();
 

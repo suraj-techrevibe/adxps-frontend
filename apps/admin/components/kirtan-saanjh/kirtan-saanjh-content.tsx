@@ -476,13 +476,14 @@ export function KirtanSaanjhContent() {
                 <CardContent>
                   {isLoading ? (
                     <div className="flex justify-center py-8"><Spinner /></div>
-                  ) : isError ? (
-                    <div className="flex flex-col items-center gap-2 py-8 text-center">
-                      <CloudAlertIcon className="size-8 text-muted-foreground" />
-                      <p className="text-sm text-muted-foreground">Could not load content. Save to create.</p>
-                    </div>
                   ) : (
                     <div className="space-y-4">
+                      {isError && (
+                        <div className="flex items-center gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+                          <CloudAlertIcon className="size-4 shrink-0" />
+                          <span>This section has no saved content yet. Fill it in and save to create it.</span>
+                        </div>
+                      )}
                       {section.fields(sectionData, setSectionData)}
                       <div className="flex justify-end pt-2">
                         <Button onClick={handleSave} disabled={saving === section.key} size="sm">

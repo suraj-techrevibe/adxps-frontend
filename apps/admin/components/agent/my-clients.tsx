@@ -256,7 +256,7 @@ export function MyClientDetail({ clientId }: { clientId: string }) {
       <div className="rounded-xl border bg-background p-5 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="flex size-14 items-center justify-center rounded-full bg-slate-900 text-lg font-semibold text-white">
+            <div className="flex size-14 items-center justify-center rounded-full bg-primary text-lg font-semibold text-primary-foreground">
               {client.name?.slice(0, 2).toUpperCase()}
             </div>
             <div>

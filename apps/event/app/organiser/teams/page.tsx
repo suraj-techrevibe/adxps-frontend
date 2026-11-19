@@ -19,7 +19,7 @@ export default function TeamsPage() {
       <Card>
         <CardHeader><CardTitle className="text-base">All team members</CardTitle></CardHeader>
         <CardContent className="p-0">
-          {isLoading ? <p className="p-6 text-sm text-muted-foreground">Loading teams...</p> : members.length === 0 ? <p className="p-6 text-sm text-muted-foreground">No team members found.</p> : (
+          {isLoading ? <p className="flex min-h-64 items-center justify-center p-6 text-center text-sm text-muted-foreground">Loading teams...</p> : members.length === 0 ? <div className="flex min-h-64 items-center justify-center p-6 text-center text-sm text-muted-foreground">No team members found.</div> : (
             <div className="divide-y">
               {members.map((member) => (
                 <div key={member.userId} className="flex flex-col gap-3 p-5 md:flex-row md:items-center md:justify-between">

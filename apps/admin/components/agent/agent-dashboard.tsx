@@ -106,7 +106,7 @@ export function AgentDashboard() {
       <div className="rounded-xl border bg-background p-5 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="flex size-14 items-center justify-center rounded-full bg-slate-900 text-lg font-semibold text-white">
+            <div className="flex size-14 items-center justify-center rounded-full bg-primary text-lg font-semibold text-primary-foreground">
               {profile?.name?.slice(0, 2).toUpperCase() ?? "AG"}
             </div>
             <div>
@@ -119,7 +119,7 @@ export function AgentDashboard() {
           </div>
           <Link
             href="/my-clients"
-            className="inline-flex h-9 items-center gap-2 rounded-md bg-slate-900 px-4 text-sm font-medium text-white hover:bg-slate-800"
+            className="inline-flex h-9 items-center gap-2 rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"
           >
             View my clients <ArrowRightIcon className="size-4" />
           </Link>

@@ -183,7 +183,7 @@ export function AgentDirectory() {
                 className="grid gap-3 px-5 py-4 transition-colors hover:bg-muted/40 md:grid-cols-[1.6fr_1fr_1fr_1fr] md:items-center"
               >
                 <div className="flex items-center gap-3">
-                  <div className="flex size-9 items-center justify-center rounded-full bg-slate-900 text-xs font-semibold text-white">
+                  <div className="flex size-9 items-center justify-center rounded-full bg-primary text-xs font-semibold text-primary-foreground">
                     {agent.name?.slice(0, 2).toUpperCase()}
                   </div>
                   <div>

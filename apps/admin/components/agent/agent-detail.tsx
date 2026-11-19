@@ -88,7 +88,7 @@ export function AgentDetail() {
       <div className="rounded-xl border bg-background p-5 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="flex size-14 items-center justify-center rounded-full bg-slate-900 text-lg font-semibold text-white">
+            <div className="flex size-14 items-center justify-center rounded-full bg-primary text-lg font-semibold text-primary-foreground">
               {agent.name?.slice(0, 2).toUpperCase()}
             </div>
             <div>
@@ -126,7 +126,7 @@ export function AgentDetail() {
             onClick={() => setTab(item.id)}
             className={`rounded-md px-3 py-2 text-sm ${
               tab === item.id
-                ? "bg-slate-900 text-white"
+                ? "bg-primary text-primary-foreground"
                 : "text-muted-foreground hover:bg-muted"
             }`}
           >

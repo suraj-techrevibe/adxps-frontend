@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ActivityIcon, SearchIcon, UserCogIcon } from "lucide-react";
+import { ActivityIcon, SearchIcon, UserCogIcon, UserPlusIcon } from "lucide-react";
 
 import { Badge } from "@workspace/ui/components/badge";
 import { Input } from "@workspace/ui/components/input";
@@ -15,6 +15,8 @@ import {
   useGetAgentsQuery,
   useGetAgentSummaryQuery,
 } from "@/store/api/agent-api";
+import { PermissionGate } from "@/components/shared/permission-gate";
+import { Button } from "@workspace/ui/components/button";
 
 const STATUS_STYLES: Record<string, string> = {
   ACTIVE: "bg-emerald-50 text-emerald-700 border-emerald-200",
@@ -152,9 +154,18 @@ export function AgentDirectory() {
               {data?.totalResults ?? 0} agents
             </p>
           </div>
-          {isFetching ? (
-            <span className="text-xs text-muted-foreground">Updating…</span>
-          ) : null}
+          <div className="flex items-center gap-3">
+            {isFetching ? (
+              <span className="text-xs text-muted-foreground">Updating…</span>
+            ) : null}
+            <PermissionGate permission="CREATE_AGENTS">
+              <Button asChild size="sm">
+                <Link href="/agents/invite">
+                  <UserPlusIcon className="mr-2 size-4" /> Add agent
+                </Link>
+              </Button>
+            </PermissionGate>
+          </div>
         </div>
 
         {isLoading ? (

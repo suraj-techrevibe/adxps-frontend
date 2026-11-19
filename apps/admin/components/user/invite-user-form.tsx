@@ -38,7 +38,7 @@ const inviteUserSchema = z.object({
 
 type InviteUserValues = z.infer<typeof inviteUserSchema>;
 
-export function InviteUserForm() {
+export function InviteUserForm({ agentOnly = false }: { agentOnly?: boolean }) {
   const router = useRouter();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { data: rolesData, isLoading: rolesLoading, isError: rolesError } = useGetRolesQuery("limit=100");
@@ -48,12 +48,14 @@ export function InviteUserForm() {
   // Agents only ever invite their own clients, so the picker is locked to the
   // plain USER role and the linkage is spelled out below the form.
   const isAgentInviter = isAgentRole(inviter?.role);
+  const isAgentInvitation = agentOnly && !isAgentInviter;
   const roles = useMemo(() => {
     const names = rolesData?.results?.map((role: { name: string }) => role.name) ?? [];
     // A client is always a plain USER — no need to wait on the roles fetch.
     if (isAgentInviter) return [UserRoleEnum.USER];
+    if (isAgentInvitation) return names.filter((role) => /(?:^|_)AGENT$/.test(role));
     return names.filter((role) => role !== UserRoleEnum.USER && role !== UserRoleEnum.SUPER_ADMIN);
-  }, [rolesData, isAgentInviter]);
+  }, [rolesData, isAgentInviter, isAgentInvitation]);
 
   const form = useForm<InviteUserValues>({
     resolver: zodResolver(inviteUserSchema),
@@ -62,7 +64,7 @@ export function InviteUserForm() {
       name: "",
       email: "",
       phone: "",
-      role: isAgentInviter ? UserRoleEnum.USER : "",
+      role: isAgentInviter ? UserRoleEnum.USER : isAgentInvitation ? UserRoleEnum.AGENT : "",
     },
   });
 
@@ -127,7 +129,7 @@ export function InviteUserForm() {
           )} />
           <FormField control={form.control} name="role" render={({ field }) => (
             <FormItem>
-              <FormLabel>{isAgentInviter ? "Account type" : "RBAC role"}</FormLabel>
+              <FormLabel>{isAgentInviter ? "Account type" : isAgentInvitation ? "Agent role" : "RBAC role"}</FormLabel>
               <FormControl>
                 <select {...field} className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm" disabled={isAgentInviter}>
                   {!isAgentInviter ? <option value="">Select a role</option> : null}
@@ -143,7 +145,9 @@ export function InviteUserForm() {
                   ? "Roles could not be loaded. Retry the page before inviting a user."
                   : isAgentInviter
                     ? "Clients get a standard account with no admin access."
-                    : "Permissions come from the selected role."}
+                    : isAgentInvitation
+                      ? "The new agent will start pending until activated."
+                      : "Permissions come from the selected role."}
               </FormDescription>
               <FormMessage />
             </FormItem>
@@ -153,7 +157,7 @@ export function InviteUserForm() {
           The invitee will receive a secure link to create their password. Their account is activated only after the link is completed.
         </div>
         <div className="flex justify-end gap-3">
-          <Button type="button" variant="outline" onClick={() => router.push(isAgentInviter ? "/my-clients" : "/users")} disabled={isSubmitting}>Cancel</Button>
+          <Button type="button" variant="outline" onClick={() => router.push(isAgentInviter ? "/my-clients" : agentOnly ? "/agents" : "/users")} disabled={isSubmitting}>Cancel</Button>
           <Button type="submit" disabled={isSubmitting || rolesLoading || rolesError || roles.length === 0}>
             {isSubmitting ? <Loader2Icon className="mr-2 size-4 animate-spin" /> : <MailPlusIcon className="mr-2 size-4" />}
             Send invitation

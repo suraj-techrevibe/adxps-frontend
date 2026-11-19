@@ -38,6 +38,7 @@ const routePermissions: Array<[string, string]> = [
 ];
 
 const routePermissionCandidates: Array<[string, string[]]> = [
+  ["/agents/invite", ["CREATE_AGENTS"]],
   [
     "/agents",
     [
@@ -134,6 +135,11 @@ export function canAccessAdminPath(
   pathname: string,
 ) {
   if (!profile || !hasAdminPortalAccess(profile)) return false;
+  // The create page is a distinct capability from viewing the directory.
+  // This also lets a narrowly-scoped creator open the form without VIEW_AGENTS.
+  if (pathname === "/agents/invite") {
+    return hasPermission(profile, "CREATE_AGENTS");
+  }
   if (isAgentOnlyPath(pathname) && !isAgentRole(profile.role)) return false;
   const item = navLinks.find(({ sublinks }) =>
     sublinks.some(

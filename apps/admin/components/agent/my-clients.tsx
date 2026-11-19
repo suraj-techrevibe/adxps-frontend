@@ -159,7 +159,7 @@ export function MyClients() {
             <p className="max-w-md text-sm text-muted-foreground">
               {query
                 ? "Try a different name, email or phone number."
-                : "Invite a client and every booking, inquiry, filing and donation they make will show up here."}
+                : "Invite a client and every booking, inquiry, filing and contribution they make will show up here."}
             </p>
           </div>
         )}

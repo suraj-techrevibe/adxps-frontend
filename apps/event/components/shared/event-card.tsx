@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { formatInTimeZone } from "date-fns-tz";
 import { differenceInCalendarDays } from "date-fns";
 import { CalendarIcon, Clock, ArrowRight, StarIcon, TicketIcon } from "lucide-react";
@@ -13,15 +12,11 @@ import {
   CardHeader,
   CardTitle,
 } from "@workspace/ui/components/card";
-import {
-  Avatar,
-  AvatarFallback,
-  AvatarImage,
-} from "@workspace/ui/components/avatar";
 
 import { EventInfo } from "@workspace/types/event";
 import { getInitials } from "@workspace/utils/get-initials";
 import { getCurrencySymbol } from "@workspace/utils/get-currency-symbol";
+import { CoverImage } from "@/components/shared/cover-image";
 
 // ── Status type ────────────────────────────────────────────────────────────
 export type EventStatus = "upcoming" | "ongoing" | "ended";
@@ -92,21 +87,24 @@ export function UpcomingEventCard({ eventInfo, textColor }: CardProps) {
     <Link href={`/events/${eventInfo.slug}`}>
       <Card className={`pt-0 pb-2 gap-0 w-full h-full flex flex-col transition-all duration-300 hover:shadow-md overflow-hidden bg-transparent border-[#f5a623]/40 hover:border-[#f5a623] ${textColor ?? "text-white"}`}>
         {/* Cover image */}
-        <Avatar className="w-full h-[130px] rounded-none relative">
-          <AvatarImage
+        <div className="relative w-full h-[130px] overflow-hidden">
+          <CoverImage
             src={eventInfo.cover}
-            alt="cover"
-            className="object-cover object-center p-3"
+            alt={eventInfo.title}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="absolute inset-0"
+            fallback={
+              <div className="absolute inset-0 flex items-center justify-center bg-accent text-3xl font-bold">
+                {getInitials(eventInfo.title)}
+              </div>
+            }
           />
-          <AvatarFallback className="rounded-none text-3xl font-bold bg-accent">
-            {getInitials(eventInfo.title)}
-          </AvatarFallback>
           {firstStart && (
-            <div className="absolute top-2 right-2">
+            <div className="absolute top-2 right-2 z-20">
               <DaysNotifier start={firstStart} />
             </div>
           )}
-        </Avatar>
+        </div>
 
         {/* Body */}
         <CardHeader className="px-3 pt-3 pb-1 gap-2">
@@ -167,19 +165,22 @@ export function OngoingEventCard({ eventInfo, textColor }: CardProps) {
     <Link href={`/events/${eventInfo.slug}`}>
       <Card className={`pt-0 gap-0 w-full h-full flex flex-col transition-all duration-300 hover:shadow-md overflow-hidden bg-transparent border-[#f5a623]/40 hover:border-[#f5a623] ${textColor ?? "text-white"}`}>
         {/* Cover image */}
-        <Avatar className="w-full h-auto rounded-none aspect-video relative">
-          <AvatarImage
+        <div className="relative w-full aspect-video overflow-hidden">
+          <CoverImage
             src={eventInfo.cover}
-            alt="cover"
-            className="object-cover object-center p-3"
+            alt={eventInfo.title}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="absolute inset-0"
+            fallback={
+              <div className="absolute inset-0 flex items-center justify-center bg-accent text-3xl font-bold">
+                {getInitials(eventInfo.title)}
+              </div>
+            }
           />
-          <AvatarFallback className="rounded-none text-3xl font-bold bg-accent">
-            {getInitials(eventInfo.title)}
-          </AvatarFallback>
-          <div className="absolute top-2 right-2">
+          <div className="absolute top-2 right-2 z-20">
             <TodayBadge />
           </div>
-        </Avatar>
+        </div>
 
         {/* Body */}
         <CardHeader className="px-3 pt-3 pb-1 gap-2">
@@ -211,16 +212,20 @@ export function EndedEventCard({ eventInfo, textColor }: CardProps) {
       <Card className="pt-0 gap-0 w-full h-full flex flex-col transition-all duration-300 hover:shadow-lg overflow-hidden bg-[#fdf8f0] border border-[#f5a623]/30 hover:border-[#f5a623] rounded-2xl group">
 
         {/* Cover image — rounded top corners only via overflow-hidden on Card */}
-        <Avatar className="w-full h-auto rounded-none relative">
-          <AvatarImage
+        <div className="relative w-full aspect-[16/9] overflow-hidden">
+          <CoverImage
             src={eventInfo.cover}
-            alt="cover"
-            className="object-cover object-center p-3 grayscale brightness-75 group-hover:brightness-90 transition-all duration-300"
+            alt={eventInfo.title}
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            className="absolute inset-0"
+            imgClassName="grayscale brightness-75 transition-all duration-300 group-hover:brightness-90"
+            fallback={
+              <div className="absolute inset-0 flex items-center justify-center bg-accent text-3xl font-bold text-black">
+                {getInitials(eventInfo.title)}
+              </div>
+            }
           />
-          <AvatarFallback className="rounded-m text-3xl text-black font-bold bg-accent">
-            {getInitials(eventInfo.title)}
-          </AvatarFallback>
-        </Avatar>
+        </div>
 
         {/* Title */}
         <CardHeader className="px-3 pt-3 pb-0 gap-0">
@@ -267,22 +272,26 @@ export function RelatedEventCard({ eventInfo, textColor }: CardProps) {
     <Link href={`/events/${eventInfo.slug}`}>
       <div className="rounded-xl overflow-hidden border border-border bg-card hover:shadow-md transition-shadow duration-200 h-full flex flex-col">
         {/* Image */}
-        <div className="relative w-full aspect-[16/9] bg-zinc-200 dark:bg-zinc-800 shrink-0">
-          <Image
-            unoptimized
+        <div className="relative w-full aspect-[16/9] bg-zinc-200 dark:bg-zinc-800 shrink-0 overflow-hidden">
+          <CoverImage
             src={eventInfo.cover}
             alt={eventInfo.title}
-            fill
-            className="object-cover"
+            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+            className="absolute inset-0"
+            fallback={
+              <div className="absolute inset-0 flex items-center justify-center bg-accent text-3xl font-bold">
+                {getInitials(eventInfo.title)}
+              </div>
+            }
           />
           <button
             onClick={(e) => e.preventDefault()}
-            className="absolute top-2 right-2 size-7 rounded-full bg-white/80 dark:bg-black/50 flex items-center justify-center hover:bg-white transition-colors"
+            className="absolute top-2 right-2 z-20 size-7 rounded-full bg-white/80 dark:bg-black/50 flex items-center justify-center hover:bg-white transition-colors"
           >
             <StarIcon className="size-3.5 text-zinc-600 dark:text-zinc-300" />
           </button>
           {eventInfo.categories.length > 0 && (
-            <span className="absolute bottom-0 left-0 bg-yellow-400 text-yellow-900 text-[11px] font-bold px-3 py-1">
+            <span className="absolute bottom-0 left-0 z-20 bg-yellow-400 text-yellow-900 text-[11px] font-bold px-3 py-1">
               {eventInfo.categories[0]}
             </span>
           )}

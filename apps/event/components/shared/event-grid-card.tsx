@@ -1,17 +1,16 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import {
     MapPin,
     Clock,
     CalendarDays,
-    Calendar as CalendarIcon,
     ArrowRight,
 } from "lucide-react";
 import { formatInTimeZone } from "date-fns-tz";
 
 import { cn } from "@workspace/ui/lib/utils";
+import { CoverImage } from "@/components/shared/cover-image";
 
 type EventInfo = import("@workspace/types/event").EventInfo;
 
@@ -75,25 +74,17 @@ export function EventGridCard({
                             : "h-[180px] w-full"
                     )}
                 >
-                    {imageUrl ? (
-                        <Image
-                            unoptimized
-                            src={imageUrl}
-                            alt={eventInfo.title}
-                            fill
-                            sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
-                            className="object-cover transition-transform duration-500 group-hover:scale-105"
-                        />
-                    ) : (
-                        <div className="absolute inset-0 bg-gradient-to-br from-orange-100 to-amber-50 flex items-center justify-center">
-                            <CalendarIcon className="size-8 text-orange-300" />
-                        </div>
-                    )}
+                    <CoverImage
+                        src={imageUrl}
+                        alt={eventInfo.title}
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        className="absolute inset-0"
+                    />
 
                     {/* Category Badge */}
                     <span
                         className={cn(
-                            "absolute top-3 left-3 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider",
+                            "absolute top-3 left-3 z-20 text-white text-[10px] font-bold px-2.5 py-1 rounded-full uppercase tracking-wider",
                             badgeColor
                         )}
                     >
@@ -101,7 +92,7 @@ export function EventGridCard({
                     </span>
 
                     {/* Date Badge */}
-                    <div className="absolute top-3 right-3 bg-white text-gray-800 text-[10px] font-bold px-2 py-1 rounded-md flex flex-col items-center justify-center min-w-[45px] shadow-sm">
+                    <div className="absolute top-3 right-3 z-20 bg-white text-gray-800 text-[10px] font-bold px-2 py-1 rounded-md flex flex-col items-center justify-center min-w-[45px] shadow-sm">
                         <span className="text-sm leading-none">{day}</span>
                         <span className="text-[9px] uppercase tracking-wider text-gray-500">{monthYear}</span>
                     </div>

@@ -57,11 +57,11 @@ export function KirtanSaanjhDonationDetail() {
         </CardHeader>
         <CardContent className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
-            <p className="text-sm text-muted-foreground">Donor Name</p>
+            <p className="text-sm text-muted-foreground">Contributor Name</p>
             <p className="font-medium">{contribution.donorName || "Anonymous"}</p>
           </div>
           <div>
-            <p className="text-sm text-muted-foreground">Donor Email</p>
+            <p className="text-sm text-muted-foreground">Contributor Email</p>
             <p className="font-medium">{contribution.donorEmail || "-"}</p>
           </div>
           <div>

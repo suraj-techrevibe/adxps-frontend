@@ -14,6 +14,7 @@ import { useGetPublicEventsQuery } from "@/store/api/eventApi";
 import { useRouter } from "next/navigation";
 
 import { Skeleton } from "@workspace/ui/components/skeleton";
+import { CoverImage } from "@/components/shared/cover-image";
 
 export function EventsOfTheMonthSection() {
   const [current, setCurrent] = useState(0);
@@ -125,18 +126,14 @@ export function EventsOfTheMonthSection() {
 
               {/* Mobile gallery — below title, no label */}
               <div className="flex flex-col gap-3 md:hidden">
-                <div className="w-full aspect-video rounded-sm overflow-hidden">
-                  {event?.images?.[activeThumb] ?? event?.cover ? (
-                    <Image
-                      src={event.images?.[activeThumb] ?? event.cover}
-                      alt={event?.title ?? ""}
-                      width={600}
-                      height={340}
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <div className="w-full h-full bg-white/10" />
-                  )}
+                <div className="relative w-full aspect-video rounded-sm overflow-hidden">
+                  <CoverImage
+                    src={event?.images?.[activeThumb] ?? event?.cover}
+                    alt={event?.title ?? ""}
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="absolute inset-0"
+                    fallback={<div className="absolute inset-0 bg-white/10" />}
+                  />
                 </div>
 
                 {event?.images && event.images.length > 1 && (
@@ -255,18 +252,14 @@ export function EventsOfTheMonthSection() {
               </div>
 
               {/* Main gallery image */}
-              <div className="w-full aspect-video rounded-sm overflow-hidden">
-                {event?.images?.[activeThumb] ?? event?.cover ? (
-                  <Image
-                    src={event.images?.[activeThumb] ?? event.cover}
-                    alt={event.title}
-                    width={600}
-                    height={340}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <div className="w-full h-full bg-white/10" />
-                )}
+              <div className="relative w-full aspect-video rounded-sm overflow-hidden">
+                <CoverImage
+                  src={event?.images?.[activeThumb] ?? event?.cover}
+                  alt={event?.title ?? ""}
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="absolute inset-0"
+                  fallback={<div className="absolute inset-0 bg-white/10" />}
+                />
               </div>
 
               {/* Thumbnails — images of the current event */}

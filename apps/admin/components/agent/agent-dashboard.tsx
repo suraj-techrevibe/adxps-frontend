@@ -42,7 +42,7 @@ const KIND_META: Record<
   [ClientActivityKindEnum.BOOKING]: { label: "Bookings", icon: CalendarCheckIcon },
   [ClientActivityKindEnum.INQUIRY]: { label: "Inquiries", icon: InboxIcon },
   [ClientActivityKindEnum.FILING]: { label: "Filings", icon: FileTextIcon },
-  [ClientActivityKindEnum.DONATION]: { label: "Donations", icon: HandCoinsIcon },
+  [ClientActivityKindEnum.DONATION]: { label: "Contributions", icon: HandCoinsIcon },
 };
 
 /**
@@ -146,7 +146,7 @@ export function AgentDashboard() {
       <div className="rounded-xl border bg-background p-5 shadow-sm">
         <h3 className="font-semibold">Client activity by type</h3>
         <p className="text-sm text-muted-foreground">
-          Derived live from bookings, inquiries, filings and donations across
+          Derived live from bookings, inquiries, filings and contributions across
           every module.
         </p>
         <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -267,7 +267,7 @@ export function AgentDashboard() {
               <ActivityIcon className="size-8 text-muted-foreground" />
               <p className="font-medium">No client activity yet</p>
               <p className="text-sm text-muted-foreground">
-                Bookings, inquiries, filings and donations from your clients
+                Bookings, inquiries, filings and contributions from your clients
                 will appear here.
               </p>
             </div>

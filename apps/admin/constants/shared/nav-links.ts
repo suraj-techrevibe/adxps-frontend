@@ -331,7 +331,7 @@ const navLinks: NavLink[] = [
         roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
       },
       {
-        title: "Donations",
+        title: "Contributions",
         url: "/kirtan-saanjh/donations",
         icon: HandCoinsIcon,
         roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],

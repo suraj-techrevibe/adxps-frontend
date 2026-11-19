@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import {
   ArrowRight,
   CalendarDays,
@@ -56,6 +55,7 @@ import { RichTextRenderer } from "@/rich-text-editor/rich-text-renderer";
 import { EventTicketActionCard } from "@/components/event-detail/event-ticket-action-card";
 import { EventCustomPriceCard } from "@/components/event-detail/event-custom-price-card";
 import { EventCard } from "@/components/shared/event-card";
+import { CoverImage } from "@/components/shared/cover-image";
 import { EventInfo } from "@workspace/types/event";
 import { getInitials } from "@workspace/utils/get-initials";
 
@@ -180,18 +180,16 @@ export function EventDetailViewNew({ eventInfo }: Props) {
           </Alert>
         )}
         <div className="relative isolate overflow-hidden rounded-[22px] bg-[#fff2df] shadow-none">
-          <div className="absolute inset-0 scale-110 bg-cover bg-center opacity-0 blur-3xl" style={{ backgroundImage: `url("${eventInfo.cover}")` }} />
           <div className="absolute inset-0 bg-gradient-to-r from-[#fff1db] via-[#fff5e8] to-[#fff8ee]" />
           <div className="relative grid min-h-[310px] grid-cols-1 md:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] xl:min-h-[400px]">
-            <div className="relative flex min-h-[270px] items-center justify-center overflow-hidden bg-[#fff8ec]/5 md:min-h-[350px]">
-              <Image
-                unoptimized
+            <div className="relative flex min-h-[270px] items-center justify-center overflow-hidden md:min-h-[350px]">
+              <CoverImage
                 src={eventInfo.cover}
                 alt={eventInfo.title}
-                fill
                 priority
                 sizes="(max-width: 768px) 100vw, 520px"
-                className="object-contain object-center"
+                className="absolute inset-0"
+                blurClassName="opacity-50"
               />
             </div>
             <div className="flex flex-col justify-center px-6 py-8 text-[#101f49] sm:px-9 lg:px-12 lg:py-10">

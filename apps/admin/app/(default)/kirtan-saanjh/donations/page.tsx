@@ -5,14 +5,14 @@ import { ListLayout } from "@/components/layout/list-layout";
 import { KirtanSaanjhContributionTable } from "@/components/kirtan-saanjh/kirtan-saanjh-contribution-table";
 
 export const metadata: Metadata = {
-  title: "Kirtan Saanjh Donations - Admin Panel",
+  title: "Kirtan Saanjh Contributions - Admin Panel",
 };
 
 export default function KirtanSaanjhDonationListPage() {
   return (
     <ListLayout
-      title="Donations"
-      subtitle="Here's a list of all the Kirtan Saanjh donations."
+      title="Contributions"
+      subtitle="Here's a list of all the Kirtan Saanjh contributions."
     >
       <KirtanSaanjhContributionTable />
     </ListLayout>

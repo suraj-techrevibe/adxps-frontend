@@ -62,7 +62,6 @@ import {
   FileUploadTrigger,
 } from "./file-upload";
 import { RichTextEditor } from "../rich-text-editor";
-import { CoverCropDialog } from "./event-cover-cropper";
 import { Input } from "./input";
 import { PhoneInput } from "./phone-input";
 import { toast } from "./sonner";
@@ -295,19 +294,7 @@ function EventBasicInfoFormCard() {
   const { uploadAsset, uploadMultipleAssets } = useEventFormUpload();
   const [isCoverUploading, setIsCoverUploading] = React.useState(false);
   const [isGalleryUploading, setIsGalleryUploading] = React.useState(false);
-  const [coverCrop, setCoverCrop] = React.useState<{
-    src: string;
-    fileName: string;
-    sourceType: string;
-  } | null>(null);
   const form = useFormContext<EventFormValues>();
-
-  function closeCoverCrop() {
-    setCoverCrop((current) => {
-      if (current) URL.revokeObjectURL(current.src);
-      return null;
-    });
-  }
 
   const onCoverReject = React.useCallback(
     (_file: File, message: string) => {
@@ -326,11 +313,6 @@ function EventBasicInfoFormCard() {
   async function handleUploadCover(files: File[]) {
     const file = files[0];
     if (!file) return;
-    const src = URL.createObjectURL(file);
-    setCoverCrop({ src, fileName: file.name, sourceType: file.type });
-  }
-
-  async function handleCropSave(file: File) {
     setIsCoverUploading(true);
     try {
       const formData = new FormData();
@@ -338,20 +320,11 @@ function EventBasicInfoFormCard() {
       const asset = await uploadAsset(formData);
       form.setValue("cover.asset", asset.url);
       form.setValue("cover.files", []);
-      closeCoverCrop();
     } catch {
       toast.error("Failed to upload cover image.");
-      // Keep the dialog open so the user can retry or cancel.
-      throw new Error("Failed to upload cover image.");
     } finally {
       setIsCoverUploading(false);
     }
-  }
-
-  function handleCropCancel() {
-    if (isCoverUploading) return;
-    form.setValue("cover.files", []);
-    closeCoverCrop();
   }
 
   async function handleUploadGallery(files: File[]) {
@@ -624,7 +597,7 @@ function EventBasicInfoFormCard() {
             <FormLabel>
               Cover Image{" "}
               <span className="text-muted-foreground font-normal">
-                (thumbnail — 1 image)
+                (1 image, shown in full)
               </span>
             </FormLabel>
             <FormControl>
@@ -638,7 +611,7 @@ function EventBasicInfoFormCard() {
                 onValueChange={field.onChange}
                 onUpload={handleUploadCover}
                 onFileReject={onCoverReject}
-                disabled={isCoverUploading || !!coverCrop || !!form.watch("cover.asset")}
+                disabled={isCoverUploading}
               >
                 <FileUploadDropzone>
                   <div className="flex flex-col items-center gap-1 text-center">
@@ -649,7 +622,8 @@ function EventBasicInfoFormCard() {
                       Drag & drop cover image here
                     </p>
                     <p className="text-muted-foreground text-xs">
-                      Or click to browse (1 image, up to 2MB)
+                      Or click to browse (1 image, up to 2MB). Any size or shape
+                      works — the whole image is shown.
                     </p>
                   </div>
                   <FileUploadTrigger asChild>
@@ -694,10 +668,10 @@ function EventBasicInfoFormCard() {
                     width={40}
                     height={40}
                     unoptimized
-                    className="size-10 rounded border object-cover"
+                    className="size-10 rounded border bg-muted object-contain"
                   />
                   <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-amber-100 text-amber-700">
-                    Thumbnail
+                    Cover
                   </span>
                 </div>
                 <Button
@@ -713,14 +687,6 @@ function EventBasicInfoFormCard() {
               </div>
             )}
 
-            <CoverCropDialog
-              src={coverCrop?.src ?? null}
-              fileName={coverCrop?.fileName}
-              sourceType={coverCrop?.sourceType}
-              onSave={handleCropSave}
-              onCancel={handleCropCancel}
-              isSaving={isCoverUploading}
-            />
             <FormMessage />
           </FormItem>
         )}

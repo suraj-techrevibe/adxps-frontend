@@ -21,6 +21,15 @@ import {
 import { apiSlice } from "@/store/slices/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
 
+export interface EventBookingChargeStats {
+  transactionCount: number;
+  grossAmount: number;
+  stripeProcessingFee: number;
+  gstAmount: number;
+  platformFeeAmount: number;
+  netAmount: number;
+}
+
 const eventApi = apiSlice.injectEndpoints({
   overrideExisting: true,
   endpoints: (builder) => ({
@@ -108,6 +117,7 @@ const eventApi = apiSlice.injectEndpoints({
     getEventBookings: builder.query<
       PaginatedResponse<EventBooking> & {
         ticketStatusCounts?: Record<string, number>;
+        chargeStats?: EventBookingChargeStats;
       },
       string | void
     >({

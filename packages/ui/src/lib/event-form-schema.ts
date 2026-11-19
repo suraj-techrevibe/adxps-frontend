@@ -346,6 +346,12 @@ const eventFormSchema = z
     customPriceAmount2: z.string().trim().optional(),
     customPriceAmount3: z.string().trim().optional(),
     customPriceNote: z.string().trim().optional(),
+    platformFeePercent: z
+      .string()
+      .trim()
+      .refine((value) => value !== "" && Number(value) >= 0 && Number(value) <= 100, {
+        error: "Platform fee must be between 0 and 100.",
+      }),
   })
   .superRefine((values, ctx) => {
     if (values.isFree === "no") {

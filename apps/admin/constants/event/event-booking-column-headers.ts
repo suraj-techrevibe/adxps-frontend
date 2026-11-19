@@ -7,6 +7,7 @@ const eventBookingColumnHeaders = {
   customer_phone: "Customer Phone",
   currency: "Currency",
   totalAmount: "Total Amount",
+  netAmount: "Net Amount After Charges",
   isFree: "Type",
   tickets: "Total Tickets",
   payment_method: "Payment Method",

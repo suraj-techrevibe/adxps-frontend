@@ -169,6 +169,7 @@ export function EventEditForm() {
       customPriceAmount2: "",
       customPriceAmount3: "",
       customPriceNote: "",
+      platformFeePercent: "5",
     },
   });
 
@@ -191,6 +192,7 @@ export function EventEditForm() {
         customPriceAmount2,
         customPriceAmount3,
         customPriceNote,
+        platformFeePercent,
         ...others
       } = formValues;
 
@@ -265,6 +267,7 @@ export function EventEditForm() {
           .map((s) => (s ? Number(s.trim()) : NaN))
           .filter((n) => !isNaN(n)),
         customPriceNote: customPriceNote || "",
+        platformFeePercent: Number(platformFeePercent),
       };
 
       await updateEvent({
@@ -361,6 +364,7 @@ export function EventEditForm() {
         customPriceAmount2: eventInfo.customPriceAmounts?.[1]?.toString() ?? "",
         customPriceAmount3: eventInfo.customPriceAmounts?.[2]?.toString() ?? "",
         customPriceNote: eventInfo.customPriceNote ?? "",
+        platformFeePercent: (eventInfo.platformFeePercent ?? 5).toString(),
       });
     }
   }, [eventInfo, form]);
@@ -2134,6 +2138,19 @@ function EventCustomPriceSettingsFormCard() {
             </div>
           </>
         )}
+        <FormField
+          control={form.control}
+          name="platformFeePercent"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Platform fee (%)</FormLabel>
+              <FormControl>
+                <Input type="number" min={0} max={100} step="0.01" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
       </CardContent>
     </Card>
   );

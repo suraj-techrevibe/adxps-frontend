@@ -158,6 +158,25 @@ export const eventBookingTableColumns = [
     enableHiding: false,
   }),
 
+  columnHelper.accessor("netAmount", {
+    header: (info) => (
+      <DataTableColumnHeader
+        column={info.column}
+        columnHeaderMaps={eventBookingColumnHeaderMaps}
+      />
+    ),
+    cell: (info) => {
+      const booking = info.row.original;
+      return (
+        <span className="truncate">
+          {booking.netAmount || booking.totalAmount}
+        </span>
+      );
+    },
+    enableSorting: true,
+    enableHiding: false,
+  }),
+
   columnHelper.display({
     id: "isFree",
     header: (info) => (

@@ -100,6 +100,7 @@ export type EventInfo = {
   allowCustomPrice: boolean;
   customPriceAmounts: number[];
   customPriceNote?: string;
+  platformFeePercent: number;
   createdAt: string;
   updatedAt: string;
 };
@@ -127,6 +128,7 @@ export type EventCreatePayload = {
   allowCustomPrice?: boolean;
   customPriceAmounts?: number[];
   customPriceNote?: string;
+  platformFeePercent?: number;
 };
 
 export type EventUpdatePayload = {
@@ -213,6 +215,12 @@ export type EventBooking = {
   currency: string | null;
   totalAmount: number;
   totalBookingFee: number;
+  grossAmount: number;
+  stripeProcessingFee: number;
+  gstAmount: number;
+  platformFeePercent: number;
+  platformFeeAmount: number;
+  netAmount: number;
   tickets: EventBookingTicket[];
   payment: {
     method: string;

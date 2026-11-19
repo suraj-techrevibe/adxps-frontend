@@ -160,6 +160,7 @@ export function EventCreateForm({
       customPriceAmount2: "",
       customPriceAmount3: "",
       customPriceNote: "",
+      platformFeePercent: "5",
     },
   });
 
@@ -183,6 +184,7 @@ export function EventCreateForm({
         customPriceAmount2,
         customPriceAmount3,
         customPriceNote,
+        platformFeePercent,
         ...others
       } = formValues;
 
@@ -243,6 +245,7 @@ export function EventCreateForm({
           .map((s) => (s ? Number(s.trim()) : NaN))
           .filter((n) => !isNaN(n)),
         customPriceNote: customPriceNote || "",
+        platformFeePercent: Number(platformFeePercent),
       };
 
       await onCreateEvent(payload);
@@ -1858,6 +1861,19 @@ function EventCustomPriceSettingsFormCard() {
             </div>
           </>
         )}
+        <FormField
+          control={form.control}
+          name="platformFeePercent"
+          render={({ field }) => (
+            <FormItem>
+              <FormLabel>Platform fee (%)</FormLabel>
+              <FormControl>
+                <Input type="number" min={0} max={100} step="0.01" {...field} />
+              </FormControl>
+              <FormMessage />
+            </FormItem>
+          )}
+        />
       </CardContent>
     </Card>
   );

@@ -398,6 +398,50 @@ function PaymentInfoCard({
 
         <div>
           <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+            Stripe Processing Fee (3%)
+          </p>
+          <p className="text-sm font-semibold">
+            {eventBookingInfo.currency
+              ? `${getCurrencySymbol(eventBookingInfo.currency)} ${eventBookingInfo.stripeProcessingFee ?? 0}`
+              : "-"}
+          </p>
+        </div>
+
+        <div>
+          <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+            GST (10% after Stripe)
+          </p>
+          <p className="text-sm font-semibold">
+            {eventBookingInfo.currency
+              ? `${getCurrencySymbol(eventBookingInfo.currency)} ${eventBookingInfo.gstAmount ?? 0}`
+              : "-"}
+          </p>
+        </div>
+
+        <div>
+          <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+            Platform Fee ({eventBookingInfo.platformFeePercent ?? 5}%)
+          </p>
+          <p className="text-sm font-semibold">
+            {eventBookingInfo.currency
+              ? `${getCurrencySymbol(eventBookingInfo.currency)} ${eventBookingInfo.platformFeeAmount ?? 0}`
+              : "-"}
+          </p>
+        </div>
+
+        <div>
+          <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
+            Net Amount After Charges
+          </p>
+          <p className="text-sm font-semibold text-primary">
+            {eventBookingInfo.currency
+              ? `${getCurrencySymbol(eventBookingInfo.currency)} ${eventBookingInfo.netAmount || eventBookingInfo.totalAmount}`
+              : "-"}
+          </p>
+        </div>
+
+        <div>
+          <p className="block text-xs font-medium text-muted-foreground uppercase tracking-wide mb-1">
             Payment Method
           </p>
           <p className="text-sm font-semibold">

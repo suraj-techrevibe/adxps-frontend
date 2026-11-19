@@ -15,8 +15,6 @@ import {
   useReactTable,
 } from "@tanstack/react-table";
 import { toast } from "@workspace/ui/components/sonner";
-import { Card, CardContent, CardHeader, CardTitle } from "@workspace/ui/components/card";
-import { getCurrencySymbol } from "@workspace/utils/get-currency-symbol";
 
 import { cn } from "@workspace/ui/lib/utils";
 import { DataTable } from "@/components/shared/data-table";
@@ -319,10 +317,6 @@ export function EventBookingTable({ eventId }: EventBookingTableProps) {
           </span>
         ))}
       </div>
-      <ChargeStatsCard
-        stats={eventBookings?.chargeStats}
-        currency={eventBookings?.results?.[0]?.currency ?? "AUD"}
-      />
       <DataTable
         table={table}
         isLoading={isLoading}
@@ -336,50 +330,6 @@ export function EventBookingTable({ eventId }: EventBookingTableProps) {
         }
       />
       <DataTablePagination table={table} />
-    </div>
-  );
-}
-
-function ChargeStatsCard({
-  stats,
-  currency,
-}: {
-  stats?: {
-    transactionCount: number;
-    grossAmount: number;
-    stripeProcessingFee: number;
-    gstAmount: number;
-    platformFeeAmount: number;
-    netAmount: number;
-  };
-  currency: string;
-}) {
-  const symbol = getCurrencySymbol(currency);
-  const formatAmount = (amount = 0) => `${symbol}${amount.toFixed(2)}`;
-
-  return (
-    <Card className="gap-3">
-      <CardHeader className="px-4 py-3">
-        <CardTitle className="text-sm">
-          Overall charges ({stats?.transactionCount ?? 0} paid Stripe transactions)
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="px-4 pb-4 grid grid-cols-2 md:grid-cols-5 gap-3">
-        <ChargeStat label="Gross collected" value={formatAmount(stats?.grossAmount)} />
-        <ChargeStat label="Stripe (3%)" value={formatAmount(stats?.stripeProcessingFee)} />
-        <ChargeStat label="GST (10%)" value={formatAmount(stats?.gstAmount)} />
-        <ChargeStat label="Platform fees" value={formatAmount(stats?.platformFeeAmount)} />
-        <ChargeStat label="Net proceeds" value={formatAmount(stats?.netAmount)} />
-      </CardContent>
-    </Card>
-  );
-}
-
-function ChargeStat({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="rounded-md border px-3 py-2">
-      <p className="text-xs text-muted-foreground">{label}</p>
-      <p className="font-semibold text-sm mt-1">{value}</p>
     </div>
   );
 }

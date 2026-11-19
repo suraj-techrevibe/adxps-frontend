@@ -144,20 +144,6 @@ export const eventBookingTableColumns = [
     enableHiding: true,
   }),
 
-  columnHelper.accessor("totalAmount", {
-    header: (info) => (
-      <DataTableColumnHeader
-        column={info.column}
-        columnHeaderMaps={eventBookingColumnHeaderMaps}
-      />
-    ),
-    cell: (info) => {
-      return <span className="truncate">{info.getValue()}</span>;
-    },
-    enableSorting: true,
-    enableHiding: false,
-  }),
-
   columnHelper.accessor("netAmount", {
     header: (info) => (
       <DataTableColumnHeader

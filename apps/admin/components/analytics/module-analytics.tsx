@@ -12,6 +12,7 @@ import {
   Plane,
   TrendingUp,
   Users,
+  WalletCards,
 } from "lucide-react";
 
 import {
@@ -143,8 +144,8 @@ function StatCard({
 function LoadingGrid() {
   return (
     <div className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-        {[0, 1, 2, 3].map((item) => (
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+        {[0, 1, 2, 3, 4].map((item) => (
           <Skeleton key={item} className="h-[118px] rounded-xl" />
         ))}
       </div>
@@ -221,7 +222,7 @@ export function EventsAnalytics({
 
   return (
     <div className="space-y-4">
-      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+      <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
         <StatCard
           title="Total bookings"
           value={String(data?.totalBookings ?? 0)}
@@ -233,6 +234,12 @@ export function EventsAnalytics({
           value={formatCurrency(data?.totalRevenue ?? 0)}
           caption="Collected from paid bookings"
           icon={DollarSign}
+        />
+        <StatCard
+          title="Net revenue"
+          value={formatCurrency(data?.netRevenue ?? 0)}
+          caption="Sum with charges excluded"
+          icon={WalletCards}
         />
         <StatCard
           title="Paid bookings"

@@ -124,6 +124,7 @@ export interface EventAnalyticsData {
   totalBookings: number;
   paidBookings: number;
   totalRevenue: number;
+  netRevenue: number;
   revenueByStatus: EventAnalyticsStatusItem[];
   bookingsByDay: EventAnalyticsDayItem[];
   latestEvents: EventAnalyticsLatestEventItem[];

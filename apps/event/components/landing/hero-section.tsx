@@ -36,26 +36,24 @@ export function HeroSection() {
   const [searchQuery, setSearchQuery] = useState("");
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
 
-  // 1. Fetch upcoming events (prioritized with isEOM: true first, then other upcoming events)
+  // 1. Fetch only Events of the Month entries from the backend.
   const { data: upcomingData, isLoading: upcomingLoading } = useGetPublicEventsQuery(
-    "status=upcoming&limit=10&sortBy=isEOM:desc,schedule.occurrences.0.start:asc"
+    "status=upcoming&isEOM=true&limit=10&sortBy=schedule.occurrences.0.start:asc"
   );
 
-  // 2. Fallback: only fetched if there are ZERO upcoming events in the system
+  // 2. Fallback: only fetched if there are ZERO upcoming Events of the Month entries
   const hasUpcoming = (upcomingData?.results?.length ?? 0) > 0;
   const { data: pastEOMData, isLoading: pastEOMLoading } = useGetPublicEventsQuery(
-    "status=past&month=true&limit=6",
+    "status=past&month=true&isEOM=true&limit=6",
     { skip: hasUpcoming }
   );
 
-  // 3. Combined & prioritized event list
+  // 3. Combine the current and fallback Events of the Month list.
   const { events, isPastFallback } = useMemo(() => {
     const upcoming = upcomingData?.results ?? [];
     if (upcoming.length > 0) {
-      // Client-side sort guarantee: isEOM: true first, then earliest start date
+      // Client-side sort guarantee: earliest Event of the Month first.
       const sorted = [...upcoming].sort((a, b) => {
-        if (a.isEOM && !b.isEOM) return -1;
-        if (!a.isEOM && b.isEOM) return 1;
         const aStart = a.schedule?.occurrences?.[0]?.start
           ? new Date(a.schedule.occurrences[0].start).getTime()
           : 0;

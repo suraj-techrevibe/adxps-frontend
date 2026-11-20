@@ -316,7 +316,7 @@ export function HeroSection() {
                   {isPastFallback
                     ? "Past Events of the Month"
                     : events.some((e) => e.isEOM)
-                      ? "Events of the Month & Upcoming"
+                      ? "Events of the Month"
                       : "Now Showing"}
                 </span>
                 <span className="text-xs text-white/50">

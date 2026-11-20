@@ -321,7 +321,7 @@ export function EventsByFilterSection() {
             {/* ================================================= */}
             {/* HERO SECTION */}
             {/* ================================================= */}
-            <div className="w-full max-w-[80rem] mx-auto px-6 pt-16 pb-12">
+            <div className="w-full max-w-[80rem] mx-auto px-6 pt-5">
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
 
                     {/* Left: Text & Search */}
@@ -526,8 +526,8 @@ export function EventsByFilterSection() {
             {/* ================================================= */}
             {/* EVENTS SECTION */}
             {/* ================================================= */}
-            <div className="w-full max-w-[80rem] mx-auto px-6 py-12">
-                <RevealWrapper className="flex flex-wrap items-center justify-between gap-4 mb-8">
+            <div className="w-full max-w-[80rem] mx-auto px-6 pt-3 sm:pt-6 md:pt-12 pb-6 sm:pb-8 md:pb-12">
+                <RevealWrapper className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 mb-4 sm:mb-6 md:mb-8">
                     <div className="flex items-center gap-3">
                         <div className="w-1.5 h-8 bg-[#f5a623] rounded-full" />
                         <div>
@@ -618,7 +618,7 @@ export function EventsByFilterSection() {
             {/* ================================================= */}
             {/* BOTTOM BANNER */}
             {/* ================================================= */}
-            <div className="w-full max-w-[80rem] mx-auto px-6 pb-16">
+            <div className="w-full max-w-[80rem] mx-auto px-6 pb-8 sm:pb-12 md:pb-16">
                 <RevealWrapper>
                     <div className="bg-[#f0f4f8] rounded-2xl p-6 md:p-8 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-6 border border-blue-100/50">
                         <div className="flex items-center gap-4 min-w-0">

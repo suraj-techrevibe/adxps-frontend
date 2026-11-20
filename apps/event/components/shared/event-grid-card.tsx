@@ -70,8 +70,8 @@ export function EventGridCard({
                     className={cn(
                         "relative overflow-hidden bg-gray-100",
                         isHorizontal
-                            ? "h-[180px] w-full sm:h-auto sm:w-[260px] sm:shrink-0"
-                            : "h-[180px] w-full"
+                            ? "w-full aspect-video sm:w-[280px] sm:aspect-video sm:shrink-0"
+                            : "w-full aspect-video"
                     )}
                 >
                     <CoverImage

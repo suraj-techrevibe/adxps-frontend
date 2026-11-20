@@ -20,44 +20,22 @@ import { cn } from "../lib/utils";
 import { createCroppedImageFile } from "../lib/crop-image";
 
 /**
- * Cover ratios of the event detail hero: `aspect-[2/1] sm:aspect-[21/9] md:aspect-[24/9]`.
- * The crop frame follows the same breakpoints so the selection matches the render.
+ * Event cover ratio standardized to 19:6 (landscape).
  */
-const COVER_ASPECT_MOBILE = 2 / 1;
-const COVER_ASPECT_SM = 21 / 9;
-const COVER_ASPECT_MD = 24 / 9;
+export const EVENT_COVER_ASPECT_RATIO = 19 / 6;
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 4;
 
 function resolveCoverAspect(): number {
-  if (typeof window === "undefined") return COVER_ASPECT_MD;
-  if (window.matchMedia("(min-width: 768px)").matches) return COVER_ASPECT_MD;
-  if (window.matchMedia("(min-width: 640px)").matches) return COVER_ASPECT_SM;
-  return COVER_ASPECT_MOBILE;
+  return EVENT_COVER_ASPECT_RATIO;
 }
 
-function coverAspectLabel(aspect: number): string {
-  if (aspect === COVER_ASPECT_MD) return "24:9";
-  if (aspect === COVER_ASPECT_SM) return "21:9";
-  return "2:1";
+function coverAspectLabel(_aspect?: number): string {
+  return "19:6 (Landscape)";
 }
 
 function useCoverAspect(): number {
-  const [aspect, setAspect] = React.useState(resolveCoverAspect);
-
-  React.useEffect(() => {
-    const queries = [
-      window.matchMedia("(min-width: 768px)"),
-      window.matchMedia("(min-width: 640px)"),
-    ];
-    const update = () => setAspect(resolveCoverAspect());
-    for (const query of queries) query.addEventListener("change", update);
-    return () => {
-      for (const query of queries) query.removeEventListener("change", update);
-    };
-  }, []);
-
-  return aspect;
+  return EVENT_COVER_ASPECT_RATIO;
 }
 
 export interface EventCoverCropperProps {
@@ -140,14 +118,14 @@ export function EventCoverCropper({
     }
   }
 
-  // Map the selection into a 16:9 card box exactly the way the event cards
+  // Map the selection into a 19:6 card box exactly the way the event cards
   // render it (object-cover, centered), so the user sees the real card crop.
   const cardPreview = React.useMemo(() => {
     if (!croppedAreaPixels || !naturalSize) return null;
     const { x, y, width, height } = croppedAreaPixels;
     if (width <= 0 || height <= 0) return null;
 
-    const cardAspect = 16 / 9;
+    const cardAspect = 19 / 6;
     const coverAspect = width / height;
 
     let visX = x;
@@ -234,8 +212,11 @@ export function EventCoverCropper({
 
         {/* Live preview of how the same selection renders on event cards */}
         <div className="space-y-2">
-          <p className="text-xs font-medium text-muted-foreground">Card preview (16:9)</p>
-          <div className="relative w-full aspect-video overflow-hidden rounded-md border bg-muted">
+          <p className="text-xs font-medium text-muted-foreground">Card preview (19:6 landscape)</p>
+          <div
+            className="relative w-full overflow-hidden rounded-md border bg-muted"
+            style={{ aspectRatio: "19 / 6" }}
+          >
             {cardPreview ? (
               <Image
                 src={src}

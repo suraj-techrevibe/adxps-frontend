@@ -120,12 +120,12 @@ const PastEvents = () => {
                             isLoading ? (
                                 <div className="flex gap-4 overflow-hidden">
                                     {Array.from({ length: 6 }).map((_, i) => (
-                                        <Skeleton key={i} className="shrink-0 w-[220px] h-[320px] rounded-sm" />
+                                        <Skeleton key={i} className="shrink-0 w-[260px] sm:w-[280px] h-[260px] rounded-2xl" />
                                     ))}
                                 </div>
                             ) : (
                                 events.map((event) => (
-                                    <div key={event.id} className="shrink-0 w-[200px]">
+                                    <div key={event.id} className="shrink-0 w-[260px] sm:w-[280px]">
                                         <EventCard eventInfo={event} status="ended" />
                                     </div>
                                 )

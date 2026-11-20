@@ -83,6 +83,11 @@ export function HeroSection() {
     return (pastEOMData?.results ?? []).filter((event) => event.isEOM);
   }, [upcomingData?.results, pastEOMData?.results]);
 
+  const eomEventsWithImages = useMemo(
+    () => eomEvents.filter((event) => event.images?.[0] || event.cover),
+    [eomEvents],
+  );
+
   const isLoading = upcomingLoading || (!hasUpcoming && pastEOMLoading);
 
   // Synchronize carousel scroll position whenever activeIndex changes
@@ -108,9 +113,18 @@ export function HeroSection() {
   }, [events.length, activeIndex]);
 
   const activeEvent: EventInfo | null = events[activeIndex] ?? null;
-  const backgroundEvent = eomEvents.length
-    ? eomEvents[activeIndex % eomEvents.length]
+  const backgroundEvent = eomEventsWithImages.length
+    ? eomEventsWithImages[activeIndex % eomEventsWithImages.length]
     : null;
+  const hasEomEvents = events.some((event) => event.isEOM);
+  const hasRegularUpcomingEvents = events.some((event) => !event.isEOM);
+  const sliderTitle = isPastFallback
+    ? "Past Events of the Month"
+    : hasEomEvents && hasRegularUpcomingEvents
+      ? "Events of the Month & Upcoming"
+      : hasEomEvents
+        ? "Events of the Month"
+        : "Upcoming Events";
 
   // Derived spotlight fields
   const tz = activeEvent?.schedule?.timezone ?? "Australia/Sydney";
@@ -160,14 +174,16 @@ export function HeroSection() {
       className="relative w-full min-h-[500px] sm:min-h-[600px] lg:min-h-[720px] lg:h-[84vh] max-h-[860px] bg-[#0c0d14] flex flex-col justify-between overflow-hidden"
     >
       {/* ── EOM-only backdrop; all upcoming events remain in the slider below ── */}
-      <Image
-        src={backgroundEvent?.images?.[0] ?? backgroundEvent?.cover ?? "/images/hero-bg.jpg"}
-        alt=""
-        fill
-        unoptimized={Boolean(backgroundEvent?.images?.[0] ?? backgroundEvent?.cover)}
-        priority
-        className="object-cover object-center scale-105"
-      />
+      {backgroundEvent && (
+        <Image
+          src={backgroundEvent.images?.[0] ?? backgroundEvent.cover ?? ""}
+          alt=""
+          fill
+          unoptimized
+          priority
+          className="object-cover object-center scale-105"
+        />
+      )}
 
       {/* ── Multi-Layer Cinematic Gradient Overlays ── */}
       {/* 1. Base dark tint */}
@@ -311,11 +327,7 @@ export function HeroSection() {
               <div className="flex items-center gap-2">
                 <div className="w-1.5 h-4 bg-[#f5a623] rounded-full" />
                 <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-white/90">
-                  {isPastFallback
-                    ? "Past Events of the Month"
-                    : events.some((e) => e.isEOM)
-                      ? "Events of the Month"
-                      : "Now Showing"}
+                  {sliderTitle}
                 </span>
                 <span className="text-xs text-white/50">
                   ({events.length} {events.length === 1 ? "happening" : "happening"})

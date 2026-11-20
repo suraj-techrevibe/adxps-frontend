@@ -36,9 +36,10 @@ export function HeroSection() {
   const [searchQuery, setSearchQuery] = useState("");
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
 
-  // 1. Fetch only Events of the Month entries from the backend.
+  // 1. Fetch all upcoming events for the slider. EOM events are also used
+  //    separately as the only source for the hero backdrop.
   const { data: upcomingData, isLoading: upcomingLoading } = useGetPublicEventsQuery(
-    "status=upcoming&month=true&limit=10&sortBy=schedule.occurrences.0.start:asc"
+    "status=upcoming&limit=10&sortBy=isEOM:desc,schedule.occurrences.0.start:asc"
   );
 
   // 2. Fallback: only fetched if there are ZERO upcoming Events of the Month entries
@@ -48,12 +49,15 @@ export function HeroSection() {
     { skip: hasUpcoming }
   );
 
-  // 3. Combine the current and fallback Events of the Month list.
+  // 3. Keep all upcoming events in the slider, but keep a separate EOM-only
+  //    list for the hero backdrop.
   const { events, isPastFallback } = useMemo(() => {
-    const upcoming = (upcomingData?.results ?? []).filter((event) => event.isEOM);
+    const upcoming = upcomingData?.results ?? [];
     if (upcoming.length > 0) {
-      // Client-side sort guarantee: earliest Event of the Month first.
+      // Client-side sort guarantee: EOM first, then earliest event first.
       const sorted = [...upcoming].sort((a, b) => {
+        if (a.isEOM && !b.isEOM) return -1;
+        if (!a.isEOM && b.isEOM) return 1;
         const aStart = a.schedule?.occurrences?.[0]?.start
           ? new Date(a.schedule.occurrences[0].start).getTime()
           : 0;
@@ -73,6 +77,12 @@ export function HeroSection() {
     return { events: [], isPastFallback: false };
   }, [upcomingData?.results, pastEOMData?.results]);
 
+  const eomEvents = useMemo(() => {
+    const upcomingEom = (upcomingData?.results ?? []).filter((event) => event.isEOM);
+    if (upcomingEom.length > 0) return upcomingEom;
+    return (pastEOMData?.results ?? []).filter((event) => event.isEOM);
+  }, [upcomingData?.results, pastEOMData?.results]);
+
   const isLoading = upcomingLoading || (!hasUpcoming && pastEOMLoading);
 
   // Synchronize carousel scroll position whenever activeIndex changes
@@ -81,7 +91,7 @@ export function HeroSection() {
     carouselApi.scrollTo(activeIndex);
   }, [carouselApi, activeIndex]);
 
-  // Auto-advance spotlight every 7s when user is not hovering over the hero
+  // Auto-advance the upcoming-event spotlight every 3s when user is not hovering over the hero
   useEffect(() => {
     if (events.length <= 1 || isHovered) return;
     const interval = setInterval(() => {
@@ -98,6 +108,9 @@ export function HeroSection() {
   }, [events.length, activeIndex]);
 
   const activeEvent: EventInfo | null = events[activeIndex] ?? null;
+  const backgroundEvent = eomEvents.length
+    ? eomEvents[activeIndex % eomEvents.length]
+    : null;
 
   // Derived spotlight fields
   const tz = activeEvent?.schedule?.timezone ?? "Australia/Sydney";
@@ -146,28 +159,15 @@ export function HeroSection() {
       onMouseLeave={() => setIsHovered(false)}
       className="relative w-full min-h-[500px] sm:min-h-[600px] lg:min-h-[720px] lg:h-[84vh] max-h-[860px] bg-[#0c0d14] flex flex-col justify-between overflow-hidden"
     >
-      {/* ── Dynamic Cinema / Theatre Backdrop Slides ── */}
-      {events.map((event, i) => {
-        const bgImg = event.images?.[0] ?? event.cover;
-        if (!bgImg) return null;
-        return (
-          <div
-            key={event.id}
-            className={`absolute inset-0 transition-opacity duration-1000 ease-in-out ${
-              i === activeIndex ? "opacity-100" : "opacity-0 pointer-events-none"
-            }`}
-          >
-            <Image
-              src={bgImg}
-              alt={event.title}
-              fill
-              unoptimized
-              priority={i === 0}
-              className="object-cover object-center scale-105"
-            />
-          </div>
-        );
-      })}
+      {/* ── EOM-only backdrop; all upcoming events remain in the slider below ── */}
+      <Image
+        src={backgroundEvent?.images?.[0] ?? backgroundEvent?.cover ?? "/images/hero-bg.jpg"}
+        alt=""
+        fill
+        unoptimized={Boolean(backgroundEvent?.images?.[0] ?? backgroundEvent?.cover)}
+        priority
+        className="object-cover object-center scale-105"
+      />
 
       {/* ── Multi-Layer Cinematic Gradient Overlays ── */}
       {/* 1. Base dark tint */}

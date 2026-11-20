@@ -21,11 +21,11 @@ export function ComingSoonCard({
         >
             <div className="text-[#f5a623]">
                 {/* If you want the exact icon with the little sparks, you can use a custom SVG here */}
-                <CalendarDays className="size-10 stroke-[1.5]" />
+                <CalendarDays className="size-8 stroke-[1.5] md:size-10" />
             </div>
             <div className="space-y-2">
-                <h3 className="text-xl font-bold text-[#1A1B3A]">{title}</h3>
-                <p className="mx-auto max-w-[420px] text-sm text-slate-500">
+                <h3 className="text-base font-bold leading-snug text-[#1A1B3A] md:text-xl">{title}</h3>
+                <p className="mx-auto max-w-[420px] text-xs text-slate-500 md:text-sm">
                     {description}
                 </p>
             </div>

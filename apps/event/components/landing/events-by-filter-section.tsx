@@ -168,13 +168,13 @@ function StateEventsColumn({
                         ))}
                     </div>
                 ) : singleEvent ? (
-                    <div className="flex flex-col gap-4 md:flex-row">
+                    <div className="grid grid-cols-2 gap-3 md:flex md:flex-row md:gap-4">
                         <EventGridCard
                             eventInfo={singleEvent}
                             variant="horizontal"
-                            className="flex-1 min-w-0 h-auto"
+                            className="min-w-0 h-auto md:flex-1"
                         />
-                        <ComingSoonCard className="flex-1" />
+                        <ComingSoonCard className="min-w-0 p-3 gap-2 md:flex-1 md:p-8 md:gap-4" />
                     </div>
                 ) : useWideLayout ? (
                     <div className="flex gap-4">

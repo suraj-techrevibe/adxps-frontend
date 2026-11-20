@@ -131,11 +131,11 @@ export function EventGridCard({
                     </div>
 
                     {/* Card Footer */}
-                    <div className="mt-auto flex items-center justify-between pt-3 border-t border-gray-100">
-                        <span className="text-[10px] font-medium text-gray-600 bg-gray-50 px-2.5 py-1.5 rounded-md border border-gray-200 inline-flex items-center">
+                    <div className="mt-auto flex flex-col items-stretch gap-2 pt-3 border-t border-gray-100 sm:flex-row sm:items-center sm:justify-between">
+                        <span className="w-fit max-w-full text-[10px] font-medium text-gray-600 bg-gray-50 px-2.5 py-1.5 rounded-md border border-gray-200 inline-flex items-center">
                             {statusText}
                         </span>
-                        <span className="text-[11px] font-bold text-[#f5a623] inline-flex items-center gap-1">
+                        <span className="text-[11px] font-bold text-[#f5a623] inline-flex items-center gap-1 whitespace-nowrap">
                             Explore More <ArrowRight className="size-3" />
                         </span>
                     </div>

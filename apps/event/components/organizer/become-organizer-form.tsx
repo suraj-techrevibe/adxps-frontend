@@ -96,7 +96,7 @@ export function BecomeOrganizerForm() {
                 <div className="w-full max-w-4xl bg-card rounded-2xl shadow-sm border border-border grid grid-cols-1 md:grid-cols-[280px_1fr]">
 
                     {/* Left panel */}
-                    <div className="bg-[#1e2a6e] rounded-2xl md:rounded-r-none p-8 flex flex-col gap-8">
+                    <div className="order-2 bg-[#1e2a6e] rounded-2xl md:order-1 md:rounded-r-none p-8 flex flex-col gap-8">
                         <div>
                             <h3 className="text-base font-semibold text-white mb-1">
                                 Why become an organiser?
@@ -130,7 +130,7 @@ export function BecomeOrganizerForm() {
                     </div>
 
                     {/* Right: Form */}
-                    <div className="p-8">
+                    <div className="order-1 p-8 md:order-2">
                         {submitted ? (
                             <div className="h-full flex flex-col items-center justify-center gap-4 text-center py-8 animate-in zoom-in-75 duration-300">
                                 <CheckCircle size={48} className="text-[#f5a623]" />

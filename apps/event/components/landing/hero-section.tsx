@@ -38,19 +38,19 @@ export function HeroSection() {
 
   // 1. Fetch only Events of the Month entries from the backend.
   const { data: upcomingData, isLoading: upcomingLoading } = useGetPublicEventsQuery(
-    "status=upcoming&isEOM=true&limit=10&sortBy=schedule.occurrences.0.start:asc"
+    "status=upcoming&month=true&limit=10&sortBy=schedule.occurrences.0.start:asc"
   );
 
   // 2. Fallback: only fetched if there are ZERO upcoming Events of the Month entries
-  const hasUpcoming = (upcomingData?.results?.length ?? 0) > 0;
+  const hasUpcoming = (upcomingData?.results ?? []).some((event) => event.isEOM);
   const { data: pastEOMData, isLoading: pastEOMLoading } = useGetPublicEventsQuery(
-    "status=past&month=true&isEOM=true&limit=6",
+    "status=past&month=true&limit=6",
     { skip: hasUpcoming }
   );
 
   // 3. Combine the current and fallback Events of the Month list.
   const { events, isPastFallback } = useMemo(() => {
-    const upcoming = upcomingData?.results ?? [];
+    const upcoming = (upcomingData?.results ?? []).filter((event) => event.isEOM);
     if (upcoming.length > 0) {
       // Client-side sort guarantee: earliest Event of the Month first.
       const sorted = [...upcoming].sort((a, b) => {
@@ -65,7 +65,7 @@ export function HeroSection() {
       return { events: sorted, isPastFallback: false };
     }
 
-    const past = pastEOMData?.results ?? [];
+    const past = (pastEOMData?.results ?? []).filter((event) => event.isEOM);
     if (past.length > 0) {
       return { events: past, isPastFallback: true };
     }

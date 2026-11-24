@@ -10,6 +10,22 @@ type ImageDescriptor = {
   height?: string | number | undefined;
 };
 
+type IconDescriptor = {
+  url: string | URL;
+  sizes?: string | undefined;
+  type?: string | undefined;
+  rel?: string | undefined;
+};
+
+type IconURL = string | URL;
+
+type IconsConfig = {
+  icon: IconURL | Array<IconURL | IconDescriptor>;
+  apple?: IconURL | Array<IconURL | IconDescriptor> | undefined;
+  shortcut?: IconURL | Array<IconURL | IconDescriptor> | undefined;
+  other?: Array<IconDescriptor> | undefined;
+};
+
 type SiteConfig = {
   name: string;
   shortName: string;
@@ -18,11 +34,7 @@ type SiteConfig = {
   keywords: string[];
   authors: AuthorsConfig[];
   creator: string;
-  icons: {
-    icon: string;
-    apple: string;
-    shortcut: string;
-  };
+  icons: IconsConfig;
   openGraph: {
     type: string;
     locale: string;

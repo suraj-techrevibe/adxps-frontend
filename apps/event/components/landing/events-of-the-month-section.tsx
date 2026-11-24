@@ -21,7 +21,9 @@ export function EventsOfTheMonthSection() {
   const [activeThumb, setActiveThumb] = useState(0);
   const router = useRouter();
 
-  const { data, isLoading } = useGetPublicEventsQuery("month=");
+  const { data, isLoading } = useGetPublicEventsQuery(
+    "status=upcoming&isFeatured=true&limit=10&sortBy=schedule.occurrences.0.start:asc"
+  );
   const events = data?.results ?? [];
 
   const event = events[current] ?? null;
@@ -58,16 +60,20 @@ export function EventsOfTheMonthSection() {
     setActiveThumb(0);
   }, [total]);
 
+  if (!isLoading && events.length === 0) {
+    return null;
+  }
+
   return (
     <section
-      id="events-of-the-month"
+      id="featured-events"
       className="relative w-full max-w-[80rem] mx-auto sm:px-6"
     >
       <div className="w-full py-3 sm:py-12 lg:py-16">
         {/* Section title */}
         <RevealWrapper>
           <h2 className="text-center text-2xl md:text-3xl font-semibold text-white mb-8 tracking-wide">
-            Events&nbsp;Of The Month
+            Featured&nbsp;Events
           </h2>
         </RevealWrapper>
 

@@ -5,7 +5,7 @@ import { LoyaltyOverview } from "@/components/loyalty/loyalty-overview";
 import { LoyaltyTransactionList } from "@/components/loyalty/loyalty-transaction-list";
 
 export const metadata: Metadata = {
-  title: "AD Coins - ADXPS Account",
+  title: "AD Coins - AD Express Services Account",
 };
 
 export default function AdCoinOverviewPage() {

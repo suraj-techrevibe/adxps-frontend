@@ -4,7 +4,7 @@ import { Metadata } from "next";
 import { ReferralOverview } from "@/components/referral/referral-overview";
 
 export const metadata: Metadata = {
-  title: "Refer Friends - ADXPS Account",
+  title: "Refer Friends - AD Express Services Account",
 };
 
 export default function ReferFriendsPage() {

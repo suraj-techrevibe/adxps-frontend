@@ -2,7 +2,7 @@ import { SiteConfig } from "@workspace/types/site-config";
 
 const baseSiteConfig = {
   name: "AD Express Services",
-  shortName: "ADXPS",
+  shortName: "AD Express Services",
   description:
     "AD Express Services is Sydney-based and provides services in Australia. Visas, tax, travel, remittance and more under one roof.",
   url: process.env.NEXT_PUBLIC_DOMAIN_CORE ?? "http://localhost:3000",
@@ -17,9 +17,14 @@ const baseSiteConfig = {
     "professional services",
   ],
   icons: {
-    icon: "/icons/favicon.ico",
-    apple: "/icons/apple-touch-icon.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icons/favicon.ico" },
+    ],
     shortcut: "/icons/shortcut-icon.png",
+    apple: [
+      { url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
 };
 

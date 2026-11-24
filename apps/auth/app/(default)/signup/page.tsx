@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { SignupForm } from "@/components/forms/signup-form";
 
 export const metadata: Metadata = {
-  title: "Signup - ADXPS",
+  title: "Signup - AD Express Services",
   description:
     "Create your AD Express Services account today for easy access to our agency's services, updates, and exclusive offers.",
 };

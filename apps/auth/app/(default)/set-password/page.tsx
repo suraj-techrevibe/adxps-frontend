@@ -6,7 +6,7 @@ import { Suspense } from "react";
 import { SetPasswordForm } from "@/components/forms/set-password-form";
 
 export const metadata: Metadata = {
-  title: "Set Password - ADXPS",
+  title: "Set Password - AD Express Services",
   description: "Set your password to activate your ADXPS organiser account.",
 };
 

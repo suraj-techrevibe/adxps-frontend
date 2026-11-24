@@ -1,17 +1,22 @@
 import { SiteConfig } from "@workspace/types/site-config";
 
 const baseSiteConfig = {
-  name: "ADXPS Auth Portal",
-  shortName: "ADXPS Auth",
+  name: "AD Express Services Auth Portal",
+  shortName: "AD Express Services Auth",
   description:
     "Securely access and manage your AD Express Services account. Log in, register, and stay connected with our all-in-one service platform.",
   url: process.env.NEXT_PUBLIC_DOMAIN_AUTH ?? "http://localhost:3001",
   creator: "@techmandu",
   keywords: ["ad express services", "adxps authentication", "adxps login"],
   icons: {
-    icon: "/icons/favicon.ico",
-    apple: "/icons/apple-touch-icon.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icons/favicon.ico" },
+    ],
     shortcut: "/icons/shortcut-icon.png",
+    apple: [
+      { url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
 };
 

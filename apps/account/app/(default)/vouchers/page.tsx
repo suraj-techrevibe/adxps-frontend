@@ -4,7 +4,7 @@ import { Metadata } from "next";
 import { VoucherList } from "@/components/voucher/voucher-list";
 
 export const metadata: Metadata = {
-  title: "Vouchers - ADXPS Account",
+  title: "Vouchers - AD Express Services Account",
 };
 
 export default function VoucherHistoryPage() {

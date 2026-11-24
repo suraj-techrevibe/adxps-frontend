@@ -1,8 +1,8 @@
 import { SiteConfig } from "@workspace/types/site-config";
 
 const baseSiteConfig = {
-  name: "AD Express Account",
-  shortName: "ADXPS Account",
+  name: "AD Express Services Account",
+  shortName: "AD Express Services Account",
   description:
     "Manage your AD Express Services account with ease. Access your dashboard, track services, and stay connected with your all-in-one agency.",
   url: process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT ?? "http://localhost:3002",
@@ -15,9 +15,14 @@ const baseSiteConfig = {
     "ad express services",
   ],
   icons: {
-    icon: "/icons/favicon.ico",
-    apple: "/icons/apple-touch-icon.png",
+    icon: [
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icons/favicon.ico" },
+    ],
     shortcut: "/icons/shortcut-icon.png",
+    apple: [
+      { url: "/icons/apple-touch-icon.png", sizes: "180x180", type: "image/png" },
+    ],
   },
 };
 

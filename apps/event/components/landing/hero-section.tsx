@@ -31,100 +31,118 @@ const AUTO_SLIDE_INTERVAL_MS = 3000;
 
 export function HeroSection() {
   const router = useRouter();
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [eomSlideIndex, setEomSlideIndex] = useState(0);
+  const [selectedRailEvent, setSelectedRailEvent] = useState<EventInfo | null>(null);
   const [isHovered, setIsHovered] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
 
-  // 1. Fetch all upcoming events for the slider. EOM events are also used
-  //    separately as the only source for the hero backdrop.
-  const { data: upcomingData, isLoading: upcomingLoading } = useGetPublicEventsQuery(
-    "status=upcoming&limit=10&sortBy=isEOM:desc,schedule.occurrences.0.start:asc"
+  // 1. Fetch upcoming Events of the Month for the automatic slideshow
+  const { data: upcomingEOMData, isLoading: upcomingEOMLoading } = useGetPublicEventsQuery(
+    "status=upcoming&month=true&limit=10&sortBy=schedule.occurrences.0.start:asc"
   );
 
   // 2. Fallback: only fetched if there are ZERO upcoming Events of the Month entries
-  const hasUpcoming = (upcomingData?.results ?? []).some((event) => event.isEOM);
+  const hasUpcomingEOM = (upcomingEOMData?.results ?? []).length > 0;
   const { data: pastEOMData, isLoading: pastEOMLoading } = useGetPublicEventsQuery(
     "status=past&month=true&limit=6",
-    { skip: hasUpcoming }
+    { skip: hasUpcomingEOM }
   );
 
-  // 3. Keep all upcoming events in the slider, but keep a separate EOM-only
-  //    list for the hero backdrop.
-  const { events, isPastFallback } = useMemo(() => {
-    const upcoming = upcomingData?.results ?? [];
+  // 3. EOM events drive the automatic slideshow
+  const { eomEvents, isPastFallback } = useMemo(() => {
+    const upcoming = upcomingEOMData?.results ?? [];
     if (upcoming.length > 0) {
-      // Client-side sort guarantee: EOM first, then earliest event first.
-      const sorted = [...upcoming].sort((a, b) => {
-        if (a.isEOM && !b.isEOM) return -1;
-        if (!a.isEOM && b.isEOM) return 1;
-        const aStart = a.schedule?.occurrences?.[0]?.start
-          ? new Date(a.schedule.occurrences[0].start).getTime()
-          : 0;
-        const bStart = b.schedule?.occurrences?.[0]?.start
-          ? new Date(b.schedule.occurrences[0].start).getTime()
-          : 0;
-        return aStart - bStart;
-      });
-      return { events: sorted, isPastFallback: false };
+      return { eomEvents: upcoming, isPastFallback: false };
     }
-
-    const past = (pastEOMData?.results ?? []).filter((event) => event.isEOM);
+    const past = pastEOMData?.results ?? [];
     if (past.length > 0) {
-      return { events: past, isPastFallback: true };
+      return { eomEvents: past, isPastFallback: true };
     }
+    return { eomEvents: [], isPastFallback: false };
+  }, [upcomingEOMData?.results, pastEOMData?.results]);
 
-    return { events: [], isPastFallback: false };
-  }, [upcomingData?.results, pastEOMData?.results]);
-
-  const eomEvents = useMemo(() => {
-    const upcomingEom = (upcomingData?.results ?? []).filter((event) => event.isEOM);
-    if (upcomingEom.length > 0) return upcomingEom;
-    return (pastEOMData?.results ?? []).filter((event) => event.isEOM);
-  }, [upcomingData?.results, pastEOMData?.results]);
-
-  const eomEventsWithImages = useMemo(
-    () => eomEvents.filter((event) => event.images?.[0] || event.cover),
-    [eomEvents],
+  // 4. Fetch upcoming featured events for the lower ticket rail
+  const { data: featuredData, isLoading: featuredLoading } = useGetPublicEventsQuery(
+    "status=upcoming&isFeatured=true&limit=10&sortBy=schedule.occurrences.0.start:asc"
   );
 
-  const isLoading = upcomingLoading || (!hasUpcoming && pastEOMLoading);
+  const featuredEvents = useMemo(() => {
+    return featuredData?.results ?? [];
+  }, [featuredData?.results]);
 
-  // Synchronize carousel scroll position whenever activeIndex changes
-  useEffect(() => {
-    if (!carouselApi) return;
-    carouselApi.scrollTo(activeIndex);
-  }, [carouselApi, activeIndex]);
+  // Lower rail events: upcoming featured events if available, otherwise fallback to EOM events
+  const railEvents = useMemo(() => {
+    if (featuredEvents.length > 0) return featuredEvents;
+    return eomEvents;
+  }, [featuredEvents, eomEvents]);
 
-  // Auto-advance the upcoming-event spotlight every 3s when user is not hovering over the hero
+  const isShowingFeaturedInRail = featuredEvents.length > 0;
+  const isLoading =
+    (upcomingEOMLoading && !upcomingEOMData) ||
+    (!hasUpcomingEOM && pastEOMLoading && !pastEOMData) ||
+    (featuredLoading && !featuredData);
+
+  // Auto-advance the EOM slideshow every 3s when user is not hovering and hasn't manually selected a rail event
   useEffect(() => {
-    if (events.length <= 1 || isHovered) return;
+    if (eomEvents.length <= 1 || isHovered || selectedRailEvent !== null) return;
     const interval = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % events.length);
+      setEomSlideIndex((prev) => (prev + 1) % eomEvents.length);
     }, AUTO_SLIDE_INTERVAL_MS);
     return () => clearInterval(interval);
-  }, [events.length, isHovered]);
+  }, [eomEvents.length, isHovered, selectedRailEvent]);
 
-  // Keep active index in bounds if data updates
+  // When a highlighted event is selected, clicking anywhere on the screen resumes the EOM slideshow
   useEffect(() => {
-    if (activeIndex >= events.length && events.length > 0) {
-      setActiveIndex(0);
-    }
-  }, [events.length, activeIndex]);
+    if (!selectedRailEvent) return;
 
-  const activeEvent: EventInfo | null = events[activeIndex] ?? null;
-  const backgroundEvent = eomEventsWithImages.length
-    ? eomEventsWithImages[activeIndex % eomEventsWithImages.length]
-    : null;
-  const hasEomEvents = events.some((event) => event.isEOM);
-  const hasRegularUpcomingEvents = events.some((event) => !event.isEOM);
-  const sliderTitle = isPastFallback
-    ? "Past Events of the Month"
-    : hasEomEvents && hasRegularUpcomingEvents
-      ? "Events of the Month & Upcoming"
-      : hasEomEvents
-        ? "Events of the Month"
-        : "Upcoming Events";
+    const handleScreenClick = (e: MouseEvent) => {
+      const target = e.target as HTMLElement | null;
+      // Keep selection if clicking inside ticket cards or navigation actions
+      if (target?.closest("button") || target?.closest("a") || target?.closest("input")) {
+        return;
+      }
+      setSelectedRailEvent(null);
+    };
+
+    const timer = setTimeout(() => {
+      window.addEventListener("click", handleScreenClick);
+    }, 50);
+
+    return () => {
+      clearTimeout(timer);
+      window.removeEventListener("click", handleScreenClick);
+    };
+  }, [selectedRailEvent]);
+
+  // Keep eomSlideIndex in bounds if data updates
+  useEffect(() => {
+    if (eomSlideIndex >= eomEvents.length && eomEvents.length > 0) {
+      setEomSlideIndex(0);
+    }
+  }, [eomEvents.length, eomSlideIndex]);
+
+  // Active event displayed in the billboard spotlight
+  const activeEvent: EventInfo | null =
+    selectedRailEvent ?? eomEvents[eomSlideIndex] ?? railEvents[0] ?? null;
+
+  const backgroundEvent =
+    activeEvent && (activeEvent.images?.[0] || activeEvent.cover) ? activeEvent : null;
+
+  const isSelectedFeatured =
+    Boolean(selectedRailEvent && selectedRailEvent.id !== eomEvents[eomSlideIndex]?.id);
+
+  const badgeText = isSelectedFeatured
+    ? "Highlighted Event"
+    : isPastFallback
+      ? "Past Event of the Month"
+      : "Event of the Month";
+
+  const railTitle = isShowingFeaturedInRail
+    ? "Highlighted Events"
+    : isPastFallback
+      ? "Past Events of the Month"
+      : "Events of the Month";
 
   // Derived spotlight fields
   const tz = activeEvent?.schedule?.timezone ?? "Australia/Sydney";
@@ -171,9 +189,16 @@ export function HeroSection() {
       id="home"
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
+      onClick={(e) => {
+        if (!selectedRailEvent) return;
+        const target = e.target as HTMLElement;
+        if (!target.closest("button") && !target.closest("a") && !target.closest("input")) {
+          setSelectedRailEvent(null);
+        }
+      }}
       className="relative w-full min-h-[500px] sm:min-h-[600px] lg:min-h-[720px] lg:h-[84vh] max-h-[860px] bg-[#0c0d14] flex flex-col justify-between overflow-hidden"
     >
-      {/* ── EOM-only backdrop; all upcoming events remain in the slider below ── */}
+      {/* ── Active EOM event backdrop ── */}
       {backgroundEvent && (
         <Image
           src={backgroundEvent.images?.[0] ?? backgroundEvent.cover ?? ""}
@@ -226,11 +251,7 @@ export function HeroSection() {
             <div className="flex flex-wrap items-center gap-2 min-h-[28px]">
               <span className="inline-flex items-center gap-1.5 bg-[#f5a623] text-[#0c0d14] font-extrabold text-[11px] sm:text-xs uppercase tracking-wider px-3 py-1 rounded-full shadow-md shrink-0">
                 <Sparkles className="size-3.5 fill-[#0c0d14]" />
-                {isPastFallback
-                  ? "Past Event of the Month"
-                  : activeEvent.isEOM
-                    ? "Event of the Month"
-                    : "Now Showing"}
+                {badgeText}
               </span>
               {activeEvent.categories?.slice(0, 2).map((cat) => (
                 <span
@@ -319,47 +340,50 @@ export function HeroSection() {
           </div>
         )}
 
-        {/* ── Lower Section: Events of the Month Filmstrip + Search Bar ── */}
+        {/* ── Lower Section: Highlighted Events Filmstrip + Search Bar ── */}
         <div className="w-full mt-3 sm:mt-6 pt-1 sm:pt-2">
-          {/* Filmstrip Header & Carousel Indicators (Replacing Sliding Arrows) */}
-          {events.length > 0 && (
+          {/* Filmstrip Header & Carousel Indicators */}
+          {railEvents.length > 0 && (
             <div className="flex items-center justify-between mb-2.5">
               <div className="flex items-center gap-2">
                 <div className="w-1.5 h-4 bg-[#f5a623] rounded-full" />
                 <span className="text-xs sm:text-sm font-bold uppercase tracking-wider text-white/90">
-                  {sliderTitle}
+                  {railTitle}
                 </span>
                 <span className="text-xs text-white/50">
-                  ({events.length} {events.length === 1 ? "happening" : "happening"})
+                  ({railEvents.length} {railEvents.length === 1 ? "happening" : "happening"})
                 </span>
               </div>
 
-              {/* Carousel Pagination Progress Pills (Replacing Sliding Arrows) */}
-              {events.length > 1 && (
+              {/* Carousel Pagination Progress Pills */}
+              {railEvents.length > 1 && (
                 <div className="flex items-center gap-1.5">
-                  {events.map((_, i) => (
-                    <button
-                      key={i}
-                      type="button"
-                      onClick={() => {
-                        setActiveIndex(i);
-                        carouselApi?.scrollTo(i);
-                      }}
-                      aria-label={`Go to event ${i + 1}`}
-                      className={`transition-all duration-300 rounded-full ${
-                        i === activeIndex
-                          ? "w-6 h-1.5 bg-[#f5a623]"
-                          : "w-1.5 h-1.5 bg-white/30 hover:bg-white/60"
-                      }`}
-                    />
-                  ))}
+                  {railEvents.map((event, i) => {
+                    const isPillActive = activeEvent?.id === event.id;
+                    return (
+                      <button
+                        key={event.id ?? i}
+                        type="button"
+                        onClick={() => {
+                          setSelectedRailEvent(event);
+                          carouselApi?.scrollTo(i);
+                        }}
+                        aria-label={`Go to event ${i + 1}`}
+                        className={`transition-all duration-300 rounded-full ${
+                          isPillActive
+                            ? "w-6 h-1.5 bg-[#f5a623]"
+                            : "w-1.5 h-1.5 bg-white/30 hover:bg-white/60"
+                        }`}
+                      />
+                    );
+                  })}
                 </div>
               )}
             </div>
           )}
 
           {/* Interactive Touch/Drag Carousel of Cinema Ticket Stub Cards */}
-          {events.length > 0 && (
+          {railEvents.length > 0 && (
             <Carousel
               setApi={setCarouselApi}
               opts={{
@@ -370,8 +394,8 @@ export function HeroSection() {
               className="w-full"
             >
               <CarouselContent className="-ml-3.5 py-2 -mx-1 px-1">
-                {events.map((event, idx) => {
-                  const isSelected = idx === activeIndex;
+                {railEvents.map((event, idx) => {
+                  const isSelected = activeEvent?.id === event.id;
                   const thumb = event.cover || event.images?.[0];
                   const tz = event.schedule?.timezone ?? "UTC";
                   const firstOcc = event.schedule?.occurrences?.[0];
@@ -393,7 +417,11 @@ export function HeroSection() {
                       <button
                         type="button"
                         onClick={() => {
-                          setActiveIndex(idx);
+                          if (selectedRailEvent?.id === event.id) {
+                            setSelectedRailEvent(null);
+                          } else {
+                            setSelectedRailEvent(event);
+                          }
                           carouselApi?.scrollTo(idx);
                         }}
                         className={`group shrink-0 snap-start text-left transition-all duration-300 rounded-xl overflow-hidden focus:outline-none w-[280px] sm:w-[310px] md:w-[330px] h-[92px] sm:h-[96px] flex items-stretch border ${

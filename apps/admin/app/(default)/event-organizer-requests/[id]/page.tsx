@@ -2,14 +2,28 @@
 
 import React from "react";
 import { useParams, useRouter } from "next/navigation";
-import { ArrowLeftIcon } from "lucide-react";
+import { ArrowLeftIcon, Trash2Icon } from "lucide-react";
 import { Skeleton } from "@workspace/ui/components/skeleton";
 import { Badge } from "@workspace/ui/components/badge";
 import { Button } from "@workspace/ui/components/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@workspace/ui/components/card";
 import { Separator } from "@workspace/ui/components/separator";
+import { toast } from "@workspace/ui/components/sonner";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@workspace/ui/components/alert-dialog";
 
-import { useGetOrganizerRequestByIdQuery } from "@/store/api/event-api";
+import {
+  useGetOrganizerRequestByIdQuery,
+  useDeleteOrganizerRequestMutation,
+} from "@/store/api/event-api";
 
 const statusVariant: Record<string, "default" | "outline" | "destructive" | "secondary"> = {
   PENDING: "secondary",
@@ -31,23 +45,50 @@ export default function OrganizerRequestDetailPage() {
   const router = useRouter();
   const requestId = params.id as string;
 
+  const [deleteDialogOpen, setDeleteDialogOpen] = React.useState(false);
+  const [deleteRequest, { isLoading: isDeleting }] = useDeleteOrganizerRequestMutation();
+
   const { data, isLoading, error } = useGetOrganizerRequestByIdQuery(requestId);
 
   const request = data?.data;
 
+  async function handleDelete() {
+    try {
+      await deleteRequest(requestId).unwrap();
+      toast.success("Organiser request deleted");
+      router.push("/event-organizer-requests");
+    } catch {
+      toast.error("Failed to delete organiser request");
+    }
+  }
+
   return (
     <div className="space-y-6">
-      {/* Back button + title */}
-      <div className="flex items-center gap-4">
-        <Button variant="outline" size="icon" onClick={() => router.back()}>
-          <ArrowLeftIcon className="size-4" />
-        </Button>
-        <div>
-          <h2 className="text-xl font-bold tracking-tight">Organiser Request Details</h2>
-          <p className="text-sm text-muted-foreground">
-            Review the organiser application.
-          </p>
+      {/* Back button + title + delete action */}
+      <div className="flex items-center justify-between gap-4">
+        <div className="flex items-center gap-4">
+          <Button variant="outline" size="icon" onClick={() => router.back()}>
+            <ArrowLeftIcon className="size-4" />
+          </Button>
+          <div>
+            <h2 className="text-xl font-bold tracking-tight">Organiser Request Details</h2>
+            <p className="text-sm text-muted-foreground">
+              Review the organiser application.
+            </p>
+          </div>
         </div>
+
+        {request && (
+          <Button
+            variant="destructive"
+            size="sm"
+            onClick={() => setDeleteDialogOpen(true)}
+            disabled={isDeleting}
+          >
+            <Trash2Icon className="size-4 mr-2" />
+            Delete Request
+          </Button>
+        )}
       </div>
 
       {isLoading ? (
@@ -137,6 +178,28 @@ export default function OrganizerRequestDetailPage() {
               </CardContent>
             </Card>
           )}
+
+          <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+            <AlertDialogContent>
+              <AlertDialogHeader>
+                <AlertDialogTitle>Delete Organiser Request</AlertDialogTitle>
+                <AlertDialogDescription>
+                  Are you sure you want to delete the organiser application from{" "}
+                  <strong>{request.firstName} {request.lastName}</strong> ({request.organizationName})? This action cannot be undone.
+                </AlertDialogDescription>
+              </AlertDialogHeader>
+              <AlertDialogFooter>
+                <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
+                <AlertDialogAction
+                  onClick={handleDelete}
+                  disabled={isDeleting}
+                  className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                >
+                  {isDeleting ? "Deleting..." : "Delete"}
+                </AlertDialogAction>
+              </AlertDialogFooter>
+            </AlertDialogContent>
+          </AlertDialog>
         </>
       )}
     </div>

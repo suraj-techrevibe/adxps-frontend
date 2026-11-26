@@ -415,7 +415,10 @@ const eventApi = apiSlice.injectEndpoints({
         url: `/organizer-requests/${id}`,
         method: "DELETE",
       }),
-      invalidatesTags: [{ type: "OrganizerRequests", id: "PARTIAL-LIST" }],
+      invalidatesTags: [
+        { type: "OrganizerRequests" as any, id: "LIST" },
+        { type: "OrganizerRequests", id: "PARTIAL-LIST" },
+      ],
     }),
   }),
 });

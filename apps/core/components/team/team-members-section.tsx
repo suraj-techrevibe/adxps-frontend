@@ -25,7 +25,7 @@ export function TeamMembersSection() {
         </RevealWrapper>
 
         <RevealWrapper>
-          <h3 className="font-display text-3xl font-bold">ADXPS Team</h3>
+          <h3 className="font-display text-3xl font-bold">AD Express Services Team</h3>
         </RevealWrapper>
 
         <RevealWrapper>

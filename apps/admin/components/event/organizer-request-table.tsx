@@ -8,7 +8,14 @@ import {
   getPaginationRowModel,
   useReactTable,
 } from "@tanstack/react-table";
-import { MoreHorizontalIcon, EyeIcon, CheckCircleIcon, XCircleIcon, SearchIcon } from "lucide-react";
+import {
+  MoreHorizontalIcon,
+  EyeIcon,
+  CheckCircleIcon,
+  XCircleIcon,
+  SearchIcon,
+  Trash2Icon,
+} from "lucide-react";
 import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
 import { Badge } from "@workspace/ui/components/badge";
@@ -17,8 +24,19 @@ import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuItem,
+  DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@workspace/ui/components/dropdown-menu";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@workspace/ui/components/alert-dialog";
 import {
   Dialog,
   DialogContent,
@@ -38,6 +56,7 @@ import {
   useGetOrganizerRequestsQuery,
   useApproveOrganizerRequestMutation,
   useRejectOrganizerRequestMutation,
+  useDeleteOrganizerRequestMutation,
 } from "@/store/api/event-api";
 
 type OrganizerRequest = {
@@ -164,21 +183,69 @@ function StatusCell({ row }: { row: { original: OrganizerRequest } }) {
 
 function ActionCell({ row }: { row: { original: OrganizerRequest } }) {
   const router = useRouter();
+  const [deleteDialogOpen, setDeleteDialogOpen] = React.useState(false);
+  const [deleteRequest, { isLoading: isDeleting }] = useDeleteOrganizerRequestMutation();
+
+  async function handleDelete() {
+    try {
+      await deleteRequest(row.original.id).unwrap();
+      toast.success("Organiser request deleted");
+      setDeleteDialogOpen(false);
+    } catch {
+      toast.error("Failed to delete organiser request");
+    }
+  }
 
   return (
-    <DropdownMenu>
-      <DropdownMenuTrigger asChild>
-        <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
-          <MoreHorizontalIcon className="size-4" />
-        </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
-        <DropdownMenuItem onClick={() => router.push(`/event-organizer-requests/${row.original.id}`)}>
-          <EyeIcon className="size-4 mr-2" />
-          View
-        </DropdownMenuItem>
-      </DropdownMenuContent>
-    </DropdownMenu>
+    <>
+      <DropdownMenu>
+        <DropdownMenuTrigger asChild>
+          <Button variant="ghost" size="sm" className="h-8 w-8 p-0">
+            <MoreHorizontalIcon className="size-4" />
+          </Button>
+        </DropdownMenuTrigger>
+        <DropdownMenuContent align="end" className="w-36">
+          <DropdownMenuItem onClick={() => router.push(`/event-organizer-requests/${row.original.id}`)}>
+            <EyeIcon className="size-4 mr-2" />
+            View
+          </DropdownMenuItem>
+          <DropdownMenuSeparator />
+          <DropdownMenuItem
+            disabled={isDeleting}
+            onSelect={(e) => {
+              e.preventDefault();
+              setDeleteDialogOpen(true);
+            }}
+            className="text-destructive focus:text-destructive cursor-pointer"
+          >
+            <Trash2Icon className="size-4 mr-2" />
+            Delete
+          </DropdownMenuItem>
+        </DropdownMenuContent>
+      </DropdownMenu>
+
+      <AlertDialog open={deleteDialogOpen} onOpenChange={setDeleteDialogOpen}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Delete Organiser Request</AlertDialogTitle>
+            <AlertDialogDescription>
+              Are you sure you want to delete the organiser application from{" "}
+              <strong>{row.original.firstName} {row.original.lastName}</strong> ({row.original.organizationName})? This action cannot be undone.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel disabled={isDeleting}>Cancel</AlertDialogCancel>
+            <AlertDialogAction
+              onClick={handleDelete}
+              disabled={isDeleting}
+              className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+            >
+              {isDeleting ? "Deleting..." : "Delete"}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   );
 }
 

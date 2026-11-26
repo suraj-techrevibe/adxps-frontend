@@ -174,14 +174,14 @@ export function Header() {
             <Image
               unoptimized={true}
               src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNtJjbFMWQV3HATceW7Uf05v1CSaNu9wmoPsFg"
-              alt="ADXPS Logo"
+              alt="AD Express Services Logo"
               width={100}
               height={100}
               priority={true}
               className="h-10 w-auto object-contain"
             />
-            <span className="text-2xl font-bold text-[#1A1B3A] tracking-tight hidden sm:block">
-              ADXPS
+            <span className="text-xl font-bold text-[#1A1B3A] tracking-tight hidden sm:block whitespace-nowrap">
+              AD Express Services
             </span>
           </Link>
         </div>
@@ -345,7 +345,7 @@ export function Header() {
               className="z-[60] w-[76vw] min-w-[300px] max-w-[390px] overflow-hidden border-l border-black/[0.06] bg-background p-0 sm:w-[390px] sm:max-w-[390px]"
             >
               <SheetHeader className="sr-only">
-                <SheetTitle>ADXPS</SheetTitle>
+                <SheetTitle>AD Express Services</SheetTitle>
                 <SheetDescription>Comprehensive Solutions for Your Needs</SheetDescription>
               </SheetHeader>
 
@@ -358,13 +358,13 @@ export function Header() {
                       <Image
                         unoptimized={true}
                         src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNtJjbFMWQV3HATceW7Uf05v1CSaNu9wmoPsFg"
-                        alt="ADXPS Logo"
+                        alt="AD Express Services Logo"
                         width={100}
                         height={100}
                         priority={true}
                         className="h-[48px] w-auto object-contain"
                       />
-                      <span className="text-xl font-bold text-[#1A1B3A]">ADXPS</span>
+                      <span className="text-xl font-bold text-[#1A1B3A]">AD Express Services</span>
                     </Link>
                   </div>
 

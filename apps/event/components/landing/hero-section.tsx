@@ -268,7 +268,7 @@ export function HeroSection() {
 
             {/* Event Title with Fixed Min-Height and 2-line Clamp */}
             <div className="w-full min-h-[58px] sm:min-h-[72px] md:min-h-[92px] lg:min-h-[110px] flex items-end">
-              <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15] drop-shadow-lg line-clamp-2">
+              <h1 className="text-2xl sm:text-3xl md:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.15] drop-shadow-lg line-clamp-3">
                 {activeEvent.title}
               </h1>
             </div>

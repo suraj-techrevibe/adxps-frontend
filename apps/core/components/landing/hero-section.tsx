@@ -163,7 +163,7 @@ export function HeroSection() {
                   </span>
                 </span>
                 <span className="mt-1 block text-xs leading-5 text-[#19145d]/70">
-                  Invite friends to ADXPS and both of you receive rewards.
+                  Invite friends to AD Express Services and both of you receive rewards.
                 </span>
               </span>
             </button>
@@ -227,7 +227,7 @@ export function HeroSection() {
             <Image
               unoptimized
               src={logoUrl}
-              alt="ADXPS logo"
+              alt="AD Express Services logo"
               width={96}
               height={96}
               priority

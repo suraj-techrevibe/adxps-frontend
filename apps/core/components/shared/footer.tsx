@@ -1,7 +1,6 @@
 import React from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { ArrowUpIcon } from "lucide-react";
 
 import { socialLinks } from "@/constants/social-links";
 
@@ -24,7 +23,7 @@ export function Footer() {
                 className="w-8 h-auto"
               />
 
-              <h3 className="font-display font-bold text-xl">ADXPS</h3>
+              <h3 className="font-display font-bold text-xl">AD Express Services</h3>
             </Link>
 
             <p className="text-sm font-semibold">+61 (02) 9059 8258</p>
@@ -65,7 +64,7 @@ export function Footer() {
 
           <div className="grid grid-cols-1 lg:grid-cols-4 gap-2.5 items-center">
             <p className="text-sm font-semibold">
-              Copyright © {new Date().getFullYear()} ADXPS
+              Copyright © {new Date().getFullYear()} AD Express Services. All rights reserved.
             </p>
 
             <Link href="/terms-of-service" prefetch={false}>

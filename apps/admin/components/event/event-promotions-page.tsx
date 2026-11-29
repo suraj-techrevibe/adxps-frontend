@@ -493,8 +493,8 @@ export function EventPromotionsPage() {
           <div className="hidden grid-cols-[1.4fr_1fr_.8fr_.8fr_1.2fr_auto] items-center gap-3 border-b pb-2 text-xs font-semibold uppercase text-muted-foreground md:grid">
             <span>Code / event</span>
             <span>Rule</span>
-            <span className="text-right">Usage</span>
-            <span className="text-center">Status</span>
+            <span>Usage</span>
+            <span>Status</span>
             <span>Validity / recipient</span>
             <span className="text-right">Action</span>
           </div>
@@ -534,12 +534,12 @@ export function EventPromotionsPage() {
                         : "All ticket types"}
                     </p>
                   </div>
-                  <div className="text-sm md:text-right">
+                  <div className="text-sm">
                     {promotion.type === EventPromotionTypeEnum.VOUCHER
                       ? `${promotion.balance ?? 0} ${promotion.currency} left`
                       : `${promotion.usedCount}${promotion.usageLimit ? `/${promotion.usageLimit}` : ""} used`}
                   </div>
-                  <div className="md:justify-self-center">
+                  <div>
                     <Badge
                       variant={
                         promotion.status === EventPromotionStatusEnum.ACTIVE

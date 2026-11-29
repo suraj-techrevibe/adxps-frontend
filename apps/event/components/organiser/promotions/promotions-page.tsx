@@ -25,7 +25,6 @@ import {
   DialogDescription,
   DialogHeader,
   DialogTitle,
-  DialogTrigger,
 } from "@workspace/ui/components/dialog";
 import { Input } from "@workspace/ui/components/input";
 import { toast } from "@workspace/ui/components/sonner";
@@ -191,12 +190,29 @@ export function OrganizerPromotionsPage() {
         ))}
       </div>
       <Dialog open={createOpen} onOpenChange={setCreateOpen}>
-        <DialogTrigger asChild>
-          <Button className="w-fit">
+        <div className="flex flex-wrap gap-2">
+          <Button
+            onClick={() => {
+              setPromotionType(EventPromotionTypeEnum.PROMO_CODE);
+              setDiscountType(EventPromotionDiscountTypeEnum.PERCENTAGE);
+              setCreateOpen(true);
+            }}
+          >
             <PlusIcon className="mr-2 size-4" />
-            Add promotion
+            Add promo code
           </Button>
-        </DialogTrigger>
+          <Button
+            variant="outline"
+            onClick={() => {
+              setPromotionType(EventPromotionTypeEnum.VOUCHER);
+              setDiscountType(EventPromotionDiscountTypeEnum.STORED_VALUE);
+              setCreateOpen(true);
+            }}
+          >
+            <PlusIcon className="mr-2 size-4" />
+            Add voucher
+          </Button>
+        </div>
         <DialogContent className="max-h-[90vh] max-w-4xl overflow-y-auto">
           <DialogHeader>
             <DialogTitle>Create promotion</DialogTitle>

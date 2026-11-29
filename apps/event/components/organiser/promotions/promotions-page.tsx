@@ -1,13 +1,15 @@
 "use client";
 
 import React from "react";
-import { PlusIcon, PauseIcon, PlayIcon } from "lucide-react";
+import { ChevronLeftIcon, ChevronRightIcon, PlusIcon, PauseIcon, PlayIcon, SearchIcon, SlidersHorizontalIcon } from "lucide-react";
 
 import { Badge } from "@workspace/ui/components/badge";
 import { Button } from "@workspace/ui/components/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@workspace/ui/components/card";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@workspace/ui/components/dialog";
 import { Input } from "@workspace/ui/components/input";
 import { toast } from "@workspace/ui/components/sonner";
+import { useDebounce } from "@workspace/ui/hooks/use-debounce";
 import {
   EventPromotionDiscountTypeEnum,
   EventPromotionTypeEnum,
@@ -24,7 +26,18 @@ import {
 export function OrganizerPromotionsPage() {
   const { data: events } = useGetMyEventsQuery("limit=100&page=1");
   const [view, setView] = React.useState<EventPromotionTypeEnum>(EventPromotionTypeEnum.PROMO_CODE);
-  const { data: promotions, isLoading } = useGetPromotionsQuery(`limit=100&page=1&type=${view}`);
+  const [search, setSearch] = React.useState("");
+  const [status, setStatus] = React.useState<"ALL" | EventPromotionStatusEnum>("ALL");
+  const [page, setPage] = React.useState(1);
+  const [pageSize, setPageSize] = React.useState(10);
+  const debouncedSearch = useDebounce(search, 300);
+  const query = React.useMemo(() => {
+    const params = new URLSearchParams({ limit: String(pageSize), page: String(page), type: view });
+    if (debouncedSearch.trim()) params.set("code", debouncedSearch.trim());
+    if (status !== "ALL") params.set("status", status);
+    return params.toString();
+  }, [debouncedSearch, page, pageSize, status, view]);
+  const { data: promotions, isLoading, isFetching } = useGetPromotionsQuery(query);
   const { data: analytics } = useGetPromotionAnalyticsQuery();
   const [createPromotion, { isLoading: isCreating }] = useCreatePromotionMutation();
   const [changeStatus] = useChangePromotionStatusMutation();
@@ -41,9 +54,12 @@ export function OrganizerPromotionsPage() {
   const [usageLimit, setUsageLimit] = React.useState("");
   const [perCustomerLimit, setPerCustomerLimit] = React.useState("");
   const [eligibleTicketVariants, setEligibleTicketVariants] = React.useState<string[]>([]);
+  const [createOpen, setCreateOpen] = React.useState(false);
 
   const selectedEvent = events?.results.find((item) => item.id === eventId);
   const selectedTickets = selectedEvent?.tickets ?? [];
+
+  React.useEffect(() => { setPage(1); }, [debouncedSearch, status, view]);
 
   async function handleCreate(event: React.FormEvent) {
     event.preventDefault();
@@ -80,6 +96,7 @@ export function OrganizerPromotionsPage() {
       setUsageLimit("");
       setPerCustomerLimit("");
       setEligibleTicketVariants([]);
+      setCreateOpen(false);
       toast.success("Promotion created");
     } catch {
       toast.error("Unable to create promotion");
@@ -113,9 +130,10 @@ export function OrganizerPromotionsPage() {
           <Card key={label as string}><CardContent className="pt-6"><p className="text-sm text-muted-foreground">{label}</p><p className="text-2xl font-bold">{value}</p></CardContent></Card>
         ))}
       </div>
-      <Card>
-        <CardHeader><CardTitle>Create promotion</CardTitle></CardHeader>
-        <CardContent>
+      <Dialog open={createOpen} onOpenChange={setCreateOpen}>
+        <DialogTrigger asChild><Button className="w-fit"><PlusIcon className="mr-2 size-4" />Add promotion</Button></DialogTrigger>
+        <DialogContent className="max-h-[90vh] max-w-4xl overflow-y-auto">
+          <DialogHeader><DialogTitle>Create promotion</DialogTitle><DialogDescription>Configure the discount, eligibility, validity, and usage rules.</DialogDescription></DialogHeader>
           <div className="mb-4 rounded-md border bg-muted/40 p-3 text-sm text-muted-foreground">
             {promotionType === EventPromotionTypeEnum.VOUCHER ? (
               <><strong className="text-foreground">Voucher example:</strong> `EVT-GIFT-500` gives the recipient a stored balance of 500 {selectedEvent?.currency ?? "AUD"}. A 30 {selectedEvent?.currency ?? "AUD"} booking leaves 470 remaining.</>
@@ -167,8 +185,8 @@ export function OrganizerPromotionsPage() {
             )}
             <Button type="submit" disabled={isCreating}><PlusIcon className="mr-2 size-4" />Create</Button>
           </form>
-        </CardContent>
-      </Card>
+        </DialogContent>
+      </Dialog>
 
       <div className="flex gap-2">
         <Button variant={view === EventPromotionTypeEnum.PROMO_CODE ? "default" : "outline"} onClick={() => setView(EventPromotionTypeEnum.PROMO_CODE)}>Promo codes</Button>
@@ -177,33 +195,11 @@ export function OrganizerPromotionsPage() {
 
       <Card>
         <CardHeader><CardTitle>Promotions</CardTitle></CardHeader>
-        <CardContent>
-          {isLoading ? <p className="text-sm text-muted-foreground">Loading promotions...</p> : (promotions?.results ?? []).length === 0 ? (
-            <p className="text-sm text-muted-foreground">No promotions created yet.</p>
-          ) : (
-            <div className="divide-y">
-              {(promotions?.results ?? []).map((promotion) => (
-                <div key={promotion.id} className="flex flex-wrap items-center justify-between gap-3 py-4">
-                  <div>
-                    <p className="font-semibold">{promotion.code}</p>
-                    <p className="text-sm text-muted-foreground">{events?.results.find((item) => item.id === promotion.eventId)?.title ?? "Event"}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {promotion.type === EventPromotionTypeEnum.VOUCHER ? `Balance: ${promotion.balance ?? promotion.discountValue} ${promotion.currency}` : `${promotion.usedCount}${promotion.usageLimit ? `/${promotion.usageLimit}` : ""} used`}
-                      {promotion.validUntil ? ` · Until ${new Date(promotion.validUntil).toLocaleDateString()}` : ""}
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <span className="text-sm">{promotion.discountValue}{promotion.discountType === EventPromotionDiscountTypeEnum.PERCENTAGE ? "%" : ` ${promotion.currency}`}</span>
-                    <Badge variant={promotion.status === EventPromotionStatusEnum.ACTIVE ? "default" : "secondary"}>{promotion.status}</Badge>
-                    <Button size="sm" variant="outline" onClick={() => togglePromotion(promotion)}>
-                      {promotion.status === EventPromotionStatusEnum.ACTIVE ? <PauseIcon className="mr-1 size-3" /> : <PlayIcon className="mr-1 size-3" />}
-                      {promotion.status === EventPromotionStatusEnum.ACTIVE ? "Pause" : "Activate"}
-                    </Button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
+        <CardContent className="space-y-4">
+          <div className="grid gap-3 lg:grid-cols-[1fr_180px_auto]"><div className="relative"><SearchIcon className="absolute left-3 top-2.5 size-4 text-muted-foreground" /><Input className="pl-9" placeholder="Search by code" value={search} onChange={(e) => setSearch(e.target.value)} /></div><select className="h-10 rounded-md border bg-background px-3 text-sm" value={status} onChange={(e) => setStatus(e.target.value as typeof status)}><option value="ALL">All statuses</option>{Object.values(EventPromotionStatusEnum).map((value) => <option key={value} value={value}>{value}</option>)}</select><Button variant="outline" onClick={() => { setSearch(""); setStatus("ALL"); setPage(1); }}><SlidersHorizontalIcon className="mr-2 size-4" />Reset</Button></div>
+          <div className="hidden grid-cols-[1.5fr_1fr_.9fr_.9fr_1fr_auto] gap-3 border-b pb-2 text-xs font-semibold uppercase text-muted-foreground md:grid"><span>Code / event</span><span>Rule</span><span>Usage</span><span>Status</span><span>Validity / recipient</span><span /></div>
+          {isLoading || isFetching ? <p className="py-8 text-center text-sm text-muted-foreground">Loading promotions...</p> : (promotions?.results ?? []).length === 0 ? <p className="py-8 text-center text-sm text-muted-foreground">No promotions match the current filters.</p> : <div className="divide-y">{promotions?.results.map((promotion) => <div key={promotion.id} className="grid gap-3 py-4 md:grid-cols-[1.5fr_1fr_.9fr_.9fr_1fr_auto] md:items-center"><div><p className="font-semibold">{promotion.code}</p><p className="text-xs text-muted-foreground">{events?.results.find((item) => item.id === promotion.eventId)?.title ?? "Event"}</p></div><div><p className="text-sm">{promotion.discountType === EventPromotionDiscountTypeEnum.PERCENTAGE ? `${promotion.discountValue}% off` : `${promotion.discountValue} ${promotion.currency}`}</p><p className="text-xs text-muted-foreground">{promotion.eligibleTicketVariants.length ? promotion.eligibleTicketVariants.join(", ") : "All ticket types"}</p></div><div className="text-sm">{promotion.type === EventPromotionTypeEnum.VOUCHER ? `${promotion.balance ?? 0} ${promotion.currency} left` : `${promotion.usedCount}${promotion.usageLimit ? `/${promotion.usageLimit}` : ""} used`}</div><div><Badge variant={promotion.status === EventPromotionStatusEnum.ACTIVE ? "default" : "secondary"}>{promotion.status}</Badge></div><div className="text-xs text-muted-foreground">{promotion.validUntil ? `Until ${new Date(promotion.validUntil).toLocaleDateString()}` : "No expiry"}{promotion.recipientEmail ? <><br />{promotion.recipientEmail}</> : null}</div><Button size="sm" variant="outline" onClick={() => togglePromotion(promotion)}>{promotion.status === EventPromotionStatusEnum.ACTIVE ? <PauseIcon className="mr-1 size-3" /> : <PlayIcon className="mr-1 size-3" />}{promotion.status === EventPromotionStatusEnum.ACTIVE ? "Pause" : "Activate"}</Button></div>)}</div>}
+          <div className="flex flex-wrap items-center justify-between gap-3 border-t pt-4"><div className="text-sm text-muted-foreground">{promotions?.totalResults ?? 0} result(s)</div><div className="flex items-center gap-2"><select className="h-9 rounded-md border bg-background px-2 text-sm" value={pageSize} onChange={(e) => { setPageSize(Number(e.target.value)); setPage(1); }}><option value={10}>10/page</option><option value={25}>25/page</option><option value={50}>50/page</option></select><Button size="sm" variant="outline" disabled={page <= 1} onClick={() => setPage((current) => current - 1)}><ChevronLeftIcon className="size-4" /></Button><span className="text-sm">Page {promotions?.page ?? page} of {promotions?.totalPages ?? 1}</span><Button size="sm" variant="outline" disabled={page >= (promotions?.totalPages ?? 1)} onClick={() => setPage((current) => current + 1)}><ChevronRightIcon className="size-4" /></Button></div></div>
         </CardContent>
       </Card>
     </div>

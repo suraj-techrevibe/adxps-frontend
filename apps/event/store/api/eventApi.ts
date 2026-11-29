@@ -25,6 +25,15 @@ import { OrganizerFormData } from "@/schemas/organizer-form";
 import { apiSlice } from "@/store/slices/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
 
+export interface EventBookingChargeStats {
+  transactionCount: number;
+  grossAmount: number;
+  stripeProcessingFee: number;
+  gstAmount: number;
+  platformFeeAmount: number;
+  netAmount: number;
+}
+
 const eventApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({
     getPublicEvents: builder.query<PaginatedResponse<EventInfo>, string | void>(
@@ -71,7 +80,13 @@ const eventApi = apiSlice.injectEndpoints({
 
     validatePromotion: builder.mutation<
       EventPromotionValidationResponse,
-      { slug: string; body: { code: string; tickets: Array<{ variant: string; quantity: number }> } }
+      {
+        slug: string;
+        body: {
+          code: string;
+          tickets: Array<{ variant: string; quantity: number }>;
+        };
+      }
     >({
       query: ({ slug, body }) => ({
         url: `/events/public/${slug}/promotions/validate`,
@@ -126,7 +141,10 @@ const eventApi = apiSlice.injectEndpoints({
             ]
           : [{ type: "MyEvents", id: "PARTIAL-LIST" }],
     }),
-    getMyTeams: builder.query<{ results: EventTeamMember[]; totalResults: number }, void>({
+    getMyTeams: builder.query<
+      { results: EventTeamMember[]; totalResults: number },
+      void
+    >({
       query: () => "/events/teams",
     }),
 
@@ -195,7 +213,11 @@ const eventApi = apiSlice.injectEndpoints({
     }),
 
     getMyBookings: builder.query<
-      PaginatedResponse<EventBooking>,
+      PaginatedResponse<EventBooking> & {
+        ticketStatusCounts?: Record<string, number>;
+        paymentStatusCounts?: Record<string, number>;
+        chargeStats?: EventBookingChargeStats;
+      },
       string | void
     >({
       query: (qs) => ({
@@ -213,18 +235,37 @@ const eventApi = apiSlice.injectEndpoints({
           : [{ type: "MyBookings", id: "PARTIAL-LIST" }],
     }),
 
-    getPromotions: builder.query<PaginatedResponse<EventPromotion>, string | void>({
-      query: (qs) => ({ url: qs ? `/events/promotions?${qs}` : "/events/promotions" }),
+    getPromotions: builder.query<
+      PaginatedResponse<EventPromotion>,
+      string | void
+    >({
+      query: (qs) => ({
+        url: qs ? `/events/promotions?${qs}` : "/events/promotions",
+      }),
       providesTags: [{ type: "EventPromotions", id: "LIST" }],
     }),
 
-    getPromotionAnalytics: builder.query<EventPromotionAnalytics, string | void>({
-      query: (qs) => ({ url: qs ? `/events/promotions/analytics?${qs}` : "/events/promotions/analytics" }),
+    getPromotionAnalytics: builder.query<
+      EventPromotionAnalytics,
+      string | void
+    >({
+      query: (qs) => ({
+        url: qs
+          ? `/events/promotions/analytics?${qs}`
+          : "/events/promotions/analytics",
+      }),
       providesTags: [{ type: "EventPromotions", id: "ANALYTICS" }],
     }),
 
-    createPromotion: builder.mutation<EventPromotion, EventPromotionCreatePayload>({
-      query: ({ eventId, body }) => ({ url: `/events/${eventId}/promotions`, method: "POST", body }),
+    createPromotion: builder.mutation<
+      EventPromotion,
+      EventPromotionCreatePayload
+    >({
+      query: ({ eventId, body }) => ({
+        url: `/events/${eventId}/promotions`,
+        method: "POST",
+        body,
+      }),
       invalidatesTags: [{ type: "EventPromotions", id: "LIST" }],
     }),
 

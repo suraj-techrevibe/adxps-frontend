@@ -444,13 +444,13 @@ export function OrganizerPromotionsPage() {
               Reset
             </Button>
           </div>
-          <div className="hidden grid-cols-[1.5fr_1fr_.9fr_.9fr_1fr_auto] gap-3 border-b pb-2 text-xs font-semibold uppercase text-muted-foreground md:grid">
+          <div className="hidden grid-cols-[1.5fr_1fr_.9fr_.9fr_1fr_auto] items-center gap-3 border-b pb-2 text-xs font-semibold uppercase text-muted-foreground md:grid">
             <span>Code / event</span>
             <span>Rule</span>
-            <span>Usage</span>
-            <span>Status</span>
+            <span className="text-right">Usage</span>
+            <span className="text-center">Status</span>
             <span>Validity / recipient</span>
-            <span />
+            <span className="text-right">Action</span>
           </div>
           {isLoading || isFetching ? (
             <p className="py-8 text-center text-sm text-muted-foreground">
@@ -488,12 +488,12 @@ export function OrganizerPromotionsPage() {
                         : "All ticket types"}
                     </p>
                   </div>
-                  <div className="text-sm">
+                  <div className="text-sm md:text-right">
                     {promotion.type === EventPromotionTypeEnum.VOUCHER
                       ? `${promotion.balance ?? 0} ${promotion.currency} left`
                       : `${promotion.usedCount}${promotion.usageLimit ? `/${promotion.usageLimit}` : ""} used`}
                   </div>
-                  <div>
+                  <div className="md:justify-self-center">
                     <Badge
                       variant={
                         promotion.status === EventPromotionStatusEnum.ACTIVE
@@ -518,6 +518,7 @@ export function OrganizerPromotionsPage() {
                   <Button
                     size="sm"
                     variant="outline"
+                    className="md:justify-self-end"
                     onClick={() => togglePromotion(promotion)}
                   >
                     {promotion.status === EventPromotionStatusEnum.ACTIVE ? (

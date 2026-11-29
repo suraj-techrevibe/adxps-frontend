@@ -213,7 +213,7 @@ export function OrganizerPromotionsPage() {
             Add voucher
           </Button>
         </div>
-        <DialogContent className="w-[calc(100%-1rem)] max-h-[calc(100dvh-1rem)] max-w-4xl overflow-y-auto p-4 sm:w-[calc(100%-2rem)] sm:p-6">
+        <DialogContent className="w-[calc(100%-1rem)] max-h-[calc(100dvh-1rem)] max-w-4xl overflow-y-auto p-4 sm:w-[calc(100%-2rem)] sm:p-6 lg:max-w-6xl">
           <DialogHeader>
             <DialogTitle>Create promotion</DialogTitle>
             <DialogDescription>

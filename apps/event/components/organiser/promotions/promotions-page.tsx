@@ -213,7 +213,7 @@ export function OrganizerPromotionsPage() {
             Add voucher
           </Button>
         </div>
-        <DialogContent className="max-h-[90vh] max-w-4xl overflow-y-auto">
+        <DialogContent className="w-[calc(100%-1rem)] max-h-[calc(100dvh-1rem)] max-w-4xl overflow-y-auto p-4 sm:w-[calc(100%-2rem)] sm:p-6">
           <DialogHeader>
             <DialogTitle>Create promotion</DialogTitle>
             <DialogDescription>
@@ -242,7 +242,10 @@ export function OrganizerPromotionsPage() {
               </>
             )}
           </div>
-          <form onSubmit={handleCreate} className="grid gap-4 md:grid-cols-3">
+          <form
+            onSubmit={handleCreate}
+            className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
+          >
             <select
               className="h-10 rounded-md border bg-background px-3 text-sm"
               value={eventId}
@@ -363,7 +366,7 @@ export function OrganizerPromotionsPage() {
               onChange={(e) => setPerCustomerLimit(e.target.value)}
             />
             {selectedTickets.length > 0 && (
-              <div className="rounded-md border p-3 md:col-span-2">
+              <div className="rounded-md border p-3 sm:col-span-2 lg:col-span-2">
                 <p className="mb-2 text-sm font-medium">
                   Eligible ticket types (leave empty for all)
                 </p>
@@ -394,7 +397,11 @@ export function OrganizerPromotionsPage() {
                 </div>
               </div>
             )}
-            <Button type="submit" disabled={isCreating}>
+            <Button
+              type="submit"
+              className="w-full sm:w-auto"
+              disabled={isCreating}
+            >
               <PlusIcon className="mr-2 size-4" />
               Create
             </Button>

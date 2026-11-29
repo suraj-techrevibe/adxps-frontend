@@ -490,7 +490,7 @@ export function EventPromotionsPage() {
               Reset
             </Button>
           </div>
-          <div className="hidden grid-cols-[1.4fr_1fr_.8fr_.8fr_1.2fr_auto] items-center gap-3 border-b pb-2 text-xs font-semibold uppercase text-muted-foreground md:grid">
+          <div className="hidden grid-cols-[minmax(220px,1.4fr)_minmax(150px,1fr)_minmax(110px,.8fr)_minmax(100px,.8fr)_minmax(180px,1.2fr)_120px] items-center gap-3 border-b pb-2 text-xs font-semibold uppercase text-muted-foreground md:grid">
             <span>Code / event</span>
             <span>Rule</span>
             <span>Usage</span>
@@ -511,7 +511,7 @@ export function EventPromotionsPage() {
               {data?.results.map((promotion) => (
                 <div
                   key={promotion.id}
-                  className="grid gap-3 py-4 md:grid-cols-[1.4fr_1fr_.8fr_.8fr_1.2fr_auto] md:items-center"
+                  className="grid gap-3 py-4 md:grid-cols-[minmax(220px,1.4fr)_minmax(150px,1fr)_minmax(110px,.8fr)_minmax(100px,.8fr)_minmax(180px,1.2fr)_120px] md:items-center"
                 >
                   <div>
                     <p className="font-semibold">{promotion.code}</p>

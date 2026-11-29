@@ -12,14 +12,28 @@ import {
   XCircleIcon,
 } from "lucide-react";
 
-import { Card, CardContent, CardHeader, CardTitle } from "@workspace/ui/components/card";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@workspace/ui/components/card";
 import { Badge } from "@workspace/ui/components/badge";
 import { Skeleton } from "@workspace/ui/components/skeleton";
-import { EventBookingPaymentStatusEnum, EventStatusEnum } from "@workspace/types/event";
+import {
+  EventBookingPaymentStatusEnum,
+  EventStatusEnum,
+} from "@workspace/types/event";
 
-import { useGetMyEventsQuery, useGetMyBookingsQuery } from "@/store/api/eventApi";
+import {
+  useGetMyEventsQuery,
+  useGetMyBookingsQuery,
+} from "@/store/api/eventApi";
 
-const paymentBadge: Record<string, { label: string; icon: React.ReactNode; className: string }> = {
+const paymentBadge: Record<
+  string,
+  { label: string; icon: React.ReactNode; className: string }
+> = {
   [EventBookingPaymentStatusEnum.PAID]: {
     label: "Paid",
     icon: <CheckCircle2Icon className="size-3" />,
@@ -38,39 +52,51 @@ const paymentBadge: Record<string, { label: string; icon: React.ReactNode; class
 };
 
 export function OverviewDashboard() {
-  const { data: eventsData, isLoading: eventsLoading } = useGetMyEventsQuery("limit=100&page=1");
-  const { data: bookingsData, isLoading: bookingsLoading } = useGetMyBookingsQuery("limit=5&page=1");
+  const { data: eventsData, isLoading: eventsLoading } =
+    useGetMyEventsQuery("limit=100&page=1");
+  const { data: bookingsData, isLoading: bookingsLoading } =
+    useGetMyBookingsQuery("limit=5&page=1");
 
   const events = eventsData?.results ?? [];
   const bookings = bookingsData?.results ?? [];
 
-  const publishedEvents = events.filter((e) => e.status === EventStatusEnum.PUBLISHED);
-  const totalRevenue = bookings.reduce((sum, b) => sum + (b.totalAmount ?? 0), 0);
+  const publishedEvents = events.filter(
+    (e) => e.status === EventStatusEnum.PUBLISHED,
+  );
+  const totalRevenue = bookingsData?.chargeStats?.grossAmount ?? 0;
   const currency = bookings[0]?.currency ?? "AUD";
+  const upcomingEvents = events.filter((event) => {
+    const start = event.schedule.occurrences[0]?.start;
+    return (
+      event.status === EventStatusEnum.PUBLISHED &&
+      start &&
+      new Date(start) > new Date()
+    );
+  });
 
   const statCards = [
     {
       title: "Total Events",
-      value: eventsLoading ? "—" : eventsData?.totalResults ?? 0,
+      value: eventsLoading ? "—" : (eventsData?.totalResults ?? 0),
       sub: `${publishedEvents.length} published`,
       icon: <CalendarCogIcon className="size-5 text-muted-foreground" />,
     },
     {
       title: "Total Bookings",
-      value: bookingsLoading ? "—" : bookingsData?.totalResults ?? 0,
+      value: bookingsLoading ? "—" : (bookingsData?.totalResults ?? 0),
       sub: "Across all events",
       icon: <TicketsIcon className="size-5 text-muted-foreground" />,
     },
     {
-      title: "Recent Revenue",
+      title: "Total Revenue",
       value: `${currency} ${totalRevenue.toLocaleString()}`,
-      sub: "Last 5 bookings",
+      sub: "Across paid bookings",
       icon: <BanknoteIcon className="size-5 text-muted-foreground" />,
     },
     {
       title: "Upcoming Events",
-      value: eventsLoading ? "—" : publishedEvents.length,
-      sub: "Currently published",
+      value: eventsLoading ? "—" : upcomingEvents.length,
+      sub: "Published events ahead",
       icon: <TrendingUpIcon className="size-5 text-muted-foreground" />,
     },
   ];
@@ -110,20 +136,32 @@ export function OverviewDashboard() {
                 ))}
               </div>
             ) : bookings.length === 0 ? (
-              <p className="px-6 py-8 text-sm text-muted-foreground text-center">No bookings yet.</p>
+              <p className="px-6 py-8 text-sm text-muted-foreground text-center">
+                No bookings yet.
+              </p>
             ) : (
               <div className="divide-y">
                 {bookings.map((booking) => {
                   const badge = paymentBadge[booking.payment.status];
                   return (
-                    <div key={booking.id} className="flex items-center justify-between px-6 py-3">
+                    <div
+                      key={booking.id}
+                      className="flex items-center justify-between px-6 py-3"
+                    >
                       <div className="flex flex-col gap-0.5">
-                        <span className="text-sm font-medium">{booking.customer.name}</span>
-                        <span className="text-xs text-muted-foreground">#{booking.referenceNumber}</span>
+                        <span className="text-sm font-medium">
+                          {booking.customer.name}
+                        </span>
+                        <span className="text-xs text-muted-foreground">
+                          #{booking.referenceNumber}
+                        </span>
                       </div>
                       <div className="flex items-center gap-3">
                         {badge && (
-                          <Badge variant="outline" className={`flex items-center gap-1 ${badge.className}`}>
+                          <Badge
+                            variant="outline"
+                            className={`flex items-center gap-1 ${badge.className}`}
+                          >
                             {badge.icon}
                             {badge.label}
                           </Badge>
@@ -151,28 +189,43 @@ export function OverviewDashboard() {
                 <Skeleton key={i} className="h-12 w-full rounded-sm" />
               ))
             ) : events.length === 0 ? (
-              <p className="text-sm text-muted-foreground text-center py-4">No events yet.</p>
+              <p className="text-sm text-muted-foreground text-center py-4">
+                No events yet.
+              </p>
             ) : (
               events.slice(0, 5).map((event) => {
-                const totalCapacity = event.tickets.reduce((s, t) => s + (t.isLimited ? t.total : 0), 0);
+                const totalCapacity = event.tickets.reduce(
+                  (s, t) => s + (t.isLimited ? t.total : 0),
+                  0,
+                );
                 const totalSold = event.tickets.reduce((s, t) => s + t.sold, 0);
-                const pct = totalCapacity > 0 ? Math.round((totalSold / totalCapacity) * 100) : 0;
+                const pct =
+                  totalCapacity > 0
+                    ? Math.round((totalSold / totalCapacity) * 100)
+                    : 0;
                 const start = event.schedule.occurrences[0]?.start;
                 return (
                   <div key={event.id} className="flex flex-col gap-1">
                     <div className="flex justify-between items-center text-sm">
-                      <span className="font-medium truncate max-w-[60%]">{event.title}</span>
+                      <span className="font-medium truncate max-w-[60%]">
+                        {event.title}
+                      </span>
                       <span className="text-muted-foreground text-xs">
                         {totalSold} tickets sold
                       </span>
                     </div>
                     {totalCapacity > 0 && (
                       <div className="w-full bg-muted rounded-full h-2">
-                        <div className="bg-primary h-2 rounded-full transition-all" style={{ width: `${pct}%` }} />
+                        <div
+                          className="bg-primary h-2 rounded-full transition-all"
+                          style={{ width: `${pct}%` }}
+                        />
                       </div>
                     )}
                     <div className="flex justify-between text-xs text-muted-foreground">
-                      <span>{start ? format(new Date(start), "dd MMM yyyy") : "—"}</span>
+                      <span>
+                        {start ? format(new Date(start), "dd MMM yyyy") : "—"}
+                      </span>
                       <Badge variant="outline" className="text-[10px] py-0">
                         {event.status}
                       </Badge>

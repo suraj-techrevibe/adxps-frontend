@@ -150,6 +150,8 @@ export function EventTicketActionCard({
     );
   }, [bookedTickets]);
 
+  const displayedTotalAmount = appliedPromotion?.total ?? totalAmount;
+
   const allSold =
     eventInfo.tickets.length > 0 &&
     eventInfo.tickets.every((ticket) => isTicketSoldOut(ticket));
@@ -511,10 +513,15 @@ export function EventTicketActionCard({
                       </div>
 
                       <h5 className="text-2xl font-extrabold">
+                        {appliedPromotion && (
+                          <span className="mr-2 text-sm font-normal text-muted-foreground line-through">
+                            {eventInfo.currency ? getCurrencySymbol(eventInfo.currency) : ""}{roundOffFractionalNumber(totalAmount, 2)}
+                          </span>
+                        )}
                         {eventInfo.currency
                           ? getCurrencySymbol(eventInfo.currency)
                           : ""}
-                        {roundOffFractionalNumber(totalAmount, 2)}
+                        {roundOffFractionalNumber(displayedTotalAmount, 2)}
                       </h5>
                     </div>
                   )}
@@ -602,7 +609,10 @@ export function EventTicketActionCard({
                       {totalTickets} ticket{totalTickets > 1 ? "s" : ""}
                       &nbsp;selected
                     </div>
-                    <div className="text-xl font-extrabold">${totalAmount}</div>
+                    <div className="text-xl font-extrabold">
+                      {appliedPromotion && <span className="mr-2 text-sm font-normal text-muted-foreground line-through">{eventInfo.currency ? getCurrencySymbol(eventInfo.currency) : "$"}{roundOffFractionalNumber(totalAmount, 2)}</span>}
+                      {eventInfo.currency ? getCurrencySymbol(eventInfo.currency) : "$"}{roundOffFractionalNumber(displayedTotalAmount, 2)}
+                    </div>
                   </div>
                 ) : (
                   <h3 className="text-xl font-extrabold">
@@ -849,10 +859,15 @@ export function EventTicketActionCard({
                         </div>
 
                         <h5 className="text-2xl font-extrabold">
+                          {appliedPromotion && (
+                            <span className="mr-2 text-sm font-normal text-muted-foreground line-through">
+                              {eventInfo.currency ? getCurrencySymbol(eventInfo.currency) : ""}{roundOffFractionalNumber(totalAmount, 2)}
+                            </span>
+                          )}
                           {eventInfo.currency
                             ? getCurrencySymbol(eventInfo.currency)
                             : ""}
-                          {roundOffFractionalNumber(totalAmount, 2)}
+                          {roundOffFractionalNumber(displayedTotalAmount, 2)}
                         </h5>
                       </div>
                     )}

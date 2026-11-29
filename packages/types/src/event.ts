@@ -1,5 +1,6 @@
 import { User } from "./user.js";
 import { EventManagementUser } from "./event-rbac.js";
+export * from "./event-promotion.js";
 export * from "./event-rbac.js";
 
 export enum EventCategoryEnum {
@@ -160,6 +161,7 @@ export type EventEOMPayload = {
 export type EventTicketsCheckoutPayload = {
   slug: string;
   body: {
+    promoCode?: string;
     tickets: Array<{
       variant: string;
       quantity: number;
@@ -214,6 +216,10 @@ export type EventBooking = {
   };
   currency: string | null;
   totalAmount: number;
+  subtotalAmount?: number;
+  discountAmount?: number;
+  promotionId?: string | null;
+  promotionCode?: string | null;
   totalBookingFee: number;
   grossAmount: number;
   stripeProcessingFee: number;

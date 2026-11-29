@@ -34,12 +34,17 @@ import {
 import { Badge } from "@workspace/ui/components/badge";
 import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
+import { Input } from "@workspace/ui/components/input";
 import { Alert, AlertDescription, AlertTitle } from "@workspace/ui/components/alert";
 import { FreeEventReserveFormDialog } from "@/components/event-detail/free-event-reserve-form-dialog";
 
 import { cn } from "@workspace/ui/lib/utils";
 import { EventInfo } from "@workspace/types/event";
-import { useCheckoutEventTicketsMutation, useCustomPriceCheckoutMutation } from "@/store/api/eventApi";
+import {
+  useCheckoutEventTicketsMutation,
+  useCustomPriceCheckoutMutation,
+  useValidatePromotionMutation,
+} from "@/store/api/eventApi";
 import { getCurrencySymbol } from "@workspace/utils/get-currency-symbol";
 import { roundOffFractionalNumber } from "@workspace/utils/round-off-fractional-number";
 
@@ -121,6 +126,12 @@ export function EventTicketActionCard({
   const [isFreeEventDialogOpen, setIsFreeEventDialogOpen] =
     React.useState<boolean>(false);
   const [isDrawerOpen, setIsDrawerOpen] = React.useState<boolean>(false);
+  const [promotionCode, setPromotionCode] = React.useState("");
+  const [appliedPromotion, setAppliedPromotion] = React.useState<{
+    code: string;
+    discountAmount: number;
+    total: number;
+  } | null>(null);
 
   const totalAmount = React.useMemo(() => {
     return Object.entries(bookedTickets).reduce(
@@ -163,6 +174,33 @@ export function EventTicketActionCard({
     useCheckoutEventTicketsMutation();
 
   const [customPriceCheckout, { isLoading: isDonating }] = useCustomPriceCheckoutMutation();
+  const [validatePromotion, { isLoading: isValidatingPromotion }] =
+    useValidatePromotionMutation();
+
+  React.useEffect(() => {
+    setAppliedPromotion(null);
+  }, [totalTickets, totalAmount]);
+
+  async function handleApplyPromotion() {
+    if (!promotionCode.trim() || totalTickets === 0) {
+      toast.error("Select tickets before applying a promo code");
+      return;
+    }
+    try {
+      const tickets = Object.entries(bookedTickets)
+        .filter(([, quantity]) => quantity > 0)
+        .map(([variant, quantity]) => ({ variant, quantity }));
+      const result = await validatePromotion({
+        slug: eventInfo.slug,
+        body: { code: promotionCode.trim(), tickets },
+      }).unwrap();
+      setPromotionCode(result.code);
+      setAppliedPromotion(result);
+    } catch (error: unknown) {
+      setAppliedPromotion(null);
+      toast.error("This promo code is invalid or no longer available");
+    }
+  }
 
   function handleUpdateQuantity(
     action: "add" | "remove",
@@ -216,6 +254,7 @@ export function EventTicketActionCard({
         slug: eventInfo.slug,
         body: {
           tickets: parsedBookedTickets,
+          ...(appliedPromotion ? { promoCode: appliedPromotion.code } : {}),
         },
       }).unwrap();
       window.location.href = res.url;
@@ -477,6 +516,33 @@ export function EventTicketActionCard({
                           : ""}
                         {roundOffFractionalNumber(totalAmount, 2)}
                       </h5>
+                    </div>
+                  )}
+
+                  <div className="flex gap-2 w-full">
+                    <Input
+                      value={promotionCode}
+                      onChange={(event) => setPromotionCode(event.target.value)}
+                      placeholder="Promo code or voucher"
+                      aria-label="Promo code or voucher"
+                      disabled={isProcessing}
+                    />
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={handleApplyPromotion}
+                      disabled={isProcessing || isValidatingPromotion || totalTickets === 0}
+                    >
+                      {isValidatingPromotion ? "Checking..." : "Apply"}
+                    </Button>
+                  </div>
+                  {appliedPromotion && (
+                    <div className="flex justify-between text-sm w-full">
+                      <span className="text-green-600">{appliedPromotion.code} applied</span>
+                      <span className="font-semibold text-green-600">
+                        Save {eventInfo.currency ? getCurrencySymbol(eventInfo.currency) : ""}
+                        {roundOffFractionalNumber(appliedPromotion.discountAmount, 2)}
+                      </span>
                     </div>
                   )}
 
@@ -814,6 +880,33 @@ export function EventTicketActionCard({
           </div>
 
           <DrawerFooter>
+            {!isMixed && !eventInfo.isExternalEvent && !eventInfo.isFree && !allSold && (
+              <>
+                <div className="flex gap-2 w-full">
+                  <Input
+                    value={promotionCode}
+                    onChange={(event) => setPromotionCode(event.target.value)}
+                    placeholder="Promo code or voucher"
+                    aria-label="Promo code or voucher"
+                    disabled={isProcessing}
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    onClick={handleApplyPromotion}
+                    disabled={isProcessing || isValidatingPromotion || totalTickets === 0}
+                  >
+                    {isValidatingPromotion ? "Checking..." : "Apply"}
+                  </Button>
+                </div>
+                {appliedPromotion && (
+                  <p className="text-sm text-green-600">
+                    {appliedPromotion.code} applied — save {eventInfo.currency ? getCurrencySymbol(eventInfo.currency) : ""}
+                    {roundOffFractionalNumber(appliedPromotion.discountAmount, 2)}
+                  </p>
+                )}
+              </>
+            )}
             {!isMixed && !eventInfo.isExternalEvent && !eventInfo.isFree && !allSold && (
               <Button
                 onClick={handleBuyTickets}

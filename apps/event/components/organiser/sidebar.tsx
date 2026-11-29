@@ -8,6 +8,7 @@ import {
   CalendarCogIcon,
   UsersRoundIcon,
   TicketsIcon,
+  BadgePercentIcon,
 } from "lucide-react";
 import { UserRoleEnum } from "@workspace/types/user";
 import { EventRoleKey } from "@workspace/types/event";
@@ -34,6 +35,7 @@ const navLinks = [
       { title: "My Events", url: "/organiser/my-events", icon: CalendarCogIcon },
       { title: "Teams", url: "/organiser/teams", icon: UsersRoundIcon },
       { title: "My Bookings", url: "/organiser/my-bookings", icon: TicketsIcon },
+      { title: "Promotions", url: "/organiser/promotions", icon: BadgePercentIcon },
     ],
   },
 ];

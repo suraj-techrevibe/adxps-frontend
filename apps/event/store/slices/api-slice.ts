@@ -73,6 +73,7 @@ export const apiSlice = createApi({
     "MyEvents",
     "MyBookings",
     "EventManagementUsers",
+    "EventPromotions",
   ],
   endpoints: () => ({}),
 });

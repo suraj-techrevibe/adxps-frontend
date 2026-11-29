@@ -11,6 +11,11 @@ import {
   EventRoleKey,
   EventAccess,
   EventTeamMember,
+  EventPromotionValidationResponse,
+  EventPromotion,
+  EventPromotionCreatePayload,
+  EventPromotionStatusEnum,
+  EventPromotionAnalytics,
 } from "@workspace/types/event";
 import {
   CustomPriceCheckoutPayload,
@@ -61,6 +66,17 @@ const eventApi = apiSlice.injectEndpoints({
         url: `/events/public/${payload.slug}/checkout`,
         method: "POST",
         body: payload.body,
+      }),
+    }),
+
+    validatePromotion: builder.mutation<
+      EventPromotionValidationResponse,
+      { slug: string; body: { code: string; tickets: Array<{ variant: string; quantity: number }> } }
+    >({
+      query: ({ slug, body }) => ({
+        url: `/events/public/${slug}/promotions/validate`,
+        method: "POST",
+        body,
       }),
     }),
 
@@ -196,6 +212,33 @@ const eventApi = apiSlice.injectEndpoints({
             ]
           : [{ type: "MyBookings", id: "PARTIAL-LIST" }],
     }),
+
+    getPromotions: builder.query<PaginatedResponse<EventPromotion>, string | void>({
+      query: (qs) => ({ url: qs ? `/events/promotions?${qs}` : "/events/promotions" }),
+      providesTags: [{ type: "EventPromotions", id: "LIST" }],
+    }),
+
+    getPromotionAnalytics: builder.query<EventPromotionAnalytics, string | void>({
+      query: (qs) => ({ url: qs ? `/events/promotions/analytics?${qs}` : "/events/promotions/analytics" }),
+      providesTags: [{ type: "EventPromotions", id: "ANALYTICS" }],
+    }),
+
+    createPromotion: builder.mutation<EventPromotion, EventPromotionCreatePayload>({
+      query: ({ eventId, body }) => ({ url: `/events/${eventId}/promotions`, method: "POST", body }),
+      invalidatesTags: [{ type: "EventPromotions", id: "LIST" }],
+    }),
+
+    changePromotionStatus: builder.mutation<
+      EventPromotion,
+      { eventId: string; promotionId: string; status: EventPromotionStatusEnum }
+    >({
+      query: ({ eventId, promotionId, status }) => ({
+        url: `/events/${eventId}/promotions/${promotionId}/status`,
+        method: "PATCH",
+        body: { status },
+      }),
+      invalidatesTags: [{ type: "EventPromotions", id: "LIST" }],
+    }),
   }),
 });
 
@@ -206,6 +249,7 @@ export const {
   useGetPublicTicketQuery,
   useLazyGetEventByIdQuery,
   useCheckoutEventTicketsMutation,
+  useValidatePromotionMutation,
   useReserveFreeEventMutation,
   useCustomPriceCheckoutMutation,
   useGetPublicGalleryImagesQuery,
@@ -221,4 +265,8 @@ export const {
   useInviteUserToEventMutation,
   useRemoveUserFromEventMutation,
   useGetMyBookingsQuery,
+  useGetPromotionsQuery,
+  useGetPromotionAnalyticsQuery,
+  useCreatePromotionMutation,
+  useChangePromotionStatusMutation,
 } = eventApi;

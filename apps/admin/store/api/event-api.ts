@@ -17,6 +17,10 @@ import {
   EventTicketChangeStatusPayload,
   EventTicketVerifyPayload,
   EventUpdatePayload,
+  EventPromotion,
+  EventPromotionCreatePayload,
+  EventPromotionStatusEnum,
+  EventPromotionAnalytics,
 } from "@workspace/types/event";
 import { apiSlice } from "@/store/slices/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
@@ -134,6 +138,30 @@ const eventApi = apiSlice.injectEndpoints({
               { type: "EventBookings", id: "PARTIAL-LIST" },
             ]
           : [{ type: "EventBookings", id: "PARTIAL-LIST" }],
+    }),
+
+    getPromotions: builder.query<PaginatedResponse<EventPromotion>, string | void>({
+      query: (payload) => ({ url: payload ? `/events/promotions?${payload}` : "/events/promotions" }),
+      providesTags: [{ type: "EventPromotions", id: "LIST" }],
+    }),
+
+    getPromotionAnalytics: builder.query<EventPromotionAnalytics, string | void>({
+      query: (payload) => ({ url: payload ? `/events/promotions/analytics?${payload}` : "/events/promotions/analytics" }),
+      providesTags: [{ type: "EventPromotions", id: "ANALYTICS" }],
+    }),
+
+    createPromotion: builder.mutation<EventPromotion, EventPromotionCreatePayload>({
+      query: ({ eventId, body }) => ({ url: `/events/${eventId}/promotions`, method: "POST", body }),
+      invalidatesTags: [{ type: "EventPromotions", id: "LIST" }],
+    }),
+
+    changePromotionStatus: builder.mutation<EventPromotion, { eventId: string; promotionId: string; status: EventPromotionStatusEnum }>({
+      query: ({ eventId, promotionId, status }) => ({
+        url: `/events/${eventId}/promotions/${promotionId}/status`,
+        method: "PATCH",
+        body: { status },
+      }),
+      invalidatesTags: [{ type: "EventPromotions", id: "LIST" }],
     }),
 
     getEventBookingById: builder.query<EventBooking, string>({
@@ -462,4 +490,8 @@ export const {
   useDeleteEventMutation,
   useDeleteEventBookingMutation,
   useDeleteOrganizerRequestMutation,
+  useGetPromotionsQuery,
+  useGetPromotionAnalyticsQuery,
+  useCreatePromotionMutation,
+  useChangePromotionStatusMutation,
 } = eventApi;

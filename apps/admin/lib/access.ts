@@ -11,6 +11,7 @@ const routePermissions: Array<[string, string]> = [
   ["/events/overview", "GET_EVENT_ANALYTICS"],
   ["/events", "MANAGE_EVENTS"],
   ["/event-bookings", "GET_EVENT_BOOKINGS"],
+  ["/events/promotions", "GET_EVENTS"],
   ["/event-tickets", "MANAGE_EVENT_BOOKINGS"],
   ["/tax-filings", "GET_TAX_FILINGS"],
   ["/tax-expert-bookings", "GET_TAX_EXPERT_BOOKINGS"],

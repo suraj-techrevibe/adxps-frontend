@@ -81,6 +81,7 @@ export const apiSlice = createApi({
     "ConsultInstructorBookings",
     "Events",
     "EventBookings",
+    "EventPromotions",
     "EventManagementUsers",
     "RemitCurrencies",
     "Testimonials",

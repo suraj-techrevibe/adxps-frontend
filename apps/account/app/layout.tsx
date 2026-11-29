@@ -7,6 +7,7 @@ import { siteConfig } from "@/constants/site-config";
 import { UserRoleEnum } from "@workspace/types/user";
 
 import { Toaster } from "@workspace/ui/components/sonner";
+import { PublicAiChatbot } from "@workspace/ui/components/public-ai-chatbot";
 import { StoreProvider } from "@/components/provider/store-provider";
 import { ThemeProvider } from "@workspace/ui/components/theme-provider";
 import { ProfileProvider } from "@/components/provider/profile-provider";
@@ -62,6 +63,7 @@ export default function RootLayout({
                 {children}
               </AccessControlLayout>
             </ProfileProvider>
+            <PublicAiChatbot appName="Account" />
             <Toaster />
           </ThemeProvider>
         </StoreProvider>

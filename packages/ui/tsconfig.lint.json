@@ -1,7 +1,10 @@
 {
   "extends": "@workspace/typescript-config/react-library.json",
   "compilerOptions": {
-    "outDir": "dist"
+    "outDir": "dist",
+    "module": "ESNext",
+    "moduleResolution": "Bundler",
+    "types": ["node"]
   },
   "include": ["src", "turbo"],
   "exclude": ["node_modules", "dist"]

@@ -6,6 +6,7 @@ import "@workspace/ui/styles/globals.css";
 import { siteConfig } from "@/constants/site-config";
 
 import { Toaster } from "@workspace/ui/components/sonner";
+import { PublicAiChatbot } from "@workspace/ui/components/public-ai-chatbot";
 import { ThemeProvider } from "@workspace/ui/components/theme-provider";
 import { StoreProvider } from "@/components/provider/store-provider";
 import KirtanFooter from "@/components/kirtan-saanjh/footer";
@@ -71,6 +72,7 @@ export default function RootLayout({
               {children}
               <KirtanFooter />
             </div>
+            <PublicAiChatbot appName="Kirtan Saanjh" />
             <Toaster />
           </ThemeProvider>
         </StoreProvider>

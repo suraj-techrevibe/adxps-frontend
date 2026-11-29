@@ -6,6 +6,7 @@ import "@workspace/ui/styles/globals.css";
 import { siteConfig } from "@/constants/site-config";
 
 import { Toaster } from "@workspace/ui/components/sonner";
+import { PublicAiChatbot } from "@workspace/ui/components/public-ai-chatbot";
 import { StoreProvider } from "@/components/provider/store-provider";
 import { ThemeProvider } from "@workspace/ui/components/theme-provider";
 
@@ -55,6 +56,7 @@ export default function RootLayout({
             disableTransitionOnChange
           >
             {children}
+            <PublicAiChatbot appName="Authentication" />
             <Toaster />
           </ThemeProvider>
         </StoreProvider>

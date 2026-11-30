@@ -11,6 +11,20 @@ import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 
 import { faqs } from "@/constants/faqs";
 
+async function getFaqs() {
+  try {
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_DOMAIN_API}/faqs/public/CONSULT`,
+      { next: { revalidate: 60 } },
+    );
+    if (!response.ok) return faqs;
+    const result = await response.json();
+    return Array.isArray(result) && result.length ? result : faqs;
+  } catch {
+    return faqs;
+  }
+}
+
 function SpiralIcon() {
   return (
     <svg
@@ -38,10 +52,7 @@ function MessageIcon() {
       aria-hidden="true"
       className="h-[46px] w-[46px] shrink-0 sm:h-[52px] sm:w-[52px] md:h-[56px] md:w-[56px] xl:h-[66px] xl:w-[66px]"
     >
-      <path
-        d="M17 17H83V67H36L17 83V17Z"
-        fill="#000000"
-      />
+      <path d="M17 17H83V67H36L17 83V17Z" fill="#000000" />
     </svg>
   );
 }
@@ -62,14 +73,12 @@ function OrangeDecoration() {
   );
 }
 
-export function FaqSection() {
+export async function FaqSection() {
+  const visibleFaqs = await getFaqs();
   const firstFaqValue = faqs[0]?.id;
 
   return (
-    <section
-      id="faqs"
-      className="relative w-full overflow-hidden bg-[#fef5e6]"
-    >
+    <section id="faqs" className="relative w-full overflow-hidden bg-[#fef5e6]">
       <div className="mx-auto w-full px-4 pb-16 pt-10 sm:px-6 sm:pb-20 sm:pt-12 md:px-8 md:pb-24 md:pt-14 lg:px-10 lg:pb-24 lg:pt-16 xl:pb-[105px] xl:pt-[52px]">
         <div className="mx-auto w-full max-w-[1300px]">
           <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-8 xl:grid-cols-[815px_418px] xl:gap-[67px]">
@@ -92,7 +101,7 @@ export function FaqSection() {
                     defaultValue={firstFaqValue}
                     className="flex w-full flex-col gap-3 sm:gap-4 md:gap-5 xl:gap-[32px]"
                   >
-                    {faqs.map((faq) => (
+                    {visibleFaqs.map((faq) => (
                       <AccordionItem
                         key={faq.id}
                         value={faq.id}
@@ -113,9 +122,7 @@ export function FaqSection() {
                         </AccordionTrigger>
 
                         <AccordionContent className="px-4 pb-5 pt-0 text-[13px] font-normal leading-[1.7] text-[#151515] min-[390px]:text-[14px] sm:px-5 sm:pb-5 sm:text-[15px] sm:leading-[1.8] md:px-6 xl:px-[32px] xl:pb-[22px] xl:text-[16px] xl:leading-[1.9]">
-                          <p className="max-w-[660px]">
-                            {faq.answer}
-                          </p>
+                          <p className="max-w-[660px]">{faq.answer}</p>
                         </AccordionContent>
                       </AccordionItem>
                     ))}

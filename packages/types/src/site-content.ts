@@ -32,3 +32,15 @@ export const siteContentTypeSchema = z.nativeEnum(SiteContentTypeEnum);
 
 export type ContentScope = `${ContentScopeEnum}`;
 export type SiteContentType = `${SiteContentTypeEnum}`;
+
+export type FAQ = {
+  id: string;
+  scope: ContentScopeEnum;
+  legacyId: string;
+  question: string;
+  answer: string;
+  sortOrder: number;
+  isPublished: boolean;
+  createdAt: string;
+  updatedAt: string;
+};

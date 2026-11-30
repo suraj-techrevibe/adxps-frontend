@@ -11,7 +11,22 @@ import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 
 import { faqs } from "@/constants/faqs";
 
-export function FaqSection() {
+async function getFaqs() {
+  try {
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_DOMAIN_API}/faqs/public/EVENT`,
+      { next: { revalidate: 60 } },
+    );
+    if (!response.ok) return faqs;
+    const result = await response.json();
+    return Array.isArray(result) && result.length ? result : faqs;
+  } catch {
+    return faqs;
+  }
+}
+
+export async function FaqSection() {
+  const visibleFaqs = await getFaqs();
   return (
     <section
       id="faqs"
@@ -56,7 +71,7 @@ export function FaqSection() {
 
           <div className="w-full">
             <Accordion type="single" collapsible className="space-y-3">
-              {faqs.map((faq) => {
+              {visibleFaqs.map((faq) => {
                 return (
                   <RevealWrapper key={faq.id}>
                     <AccordionItem

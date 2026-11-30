@@ -10,6 +10,20 @@ import {
 import { Badge } from "@workspace/ui/components/badge";
 
 import { faqs } from "@/constants/faqs";
+
+async function getFaqs() {
+  try {
+    const response = await fetch(
+      `${process.env.NEXT_PUBLIC_DOMAIN_API}/faqs/public/CORE`,
+      { next: { revalidate: 60 } },
+    );
+    if (!response.ok) return faqs;
+    const result = await response.json();
+    return Array.isArray(result) && result.length ? result : faqs;
+  } catch {
+    return faqs;
+  }
+}
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
 
 export const metadata: Metadata = {
@@ -18,7 +32,8 @@ export const metadata: Metadata = {
     "Get clear answers to common questions about AD Express Services, including travel assistance, taxation support, remittance services, consultancy, and more. This page helps you quickly understand our processes, offerings, and customer support options.",
 };
 
-export default function FaqsPage() {
+export default async function FaqsPage() {
+  const visibleFaqs = await getFaqs();
   return (
     <main>
       <section
@@ -44,7 +59,7 @@ export default function FaqsPage() {
         </div>
 
         <Accordion type="single" collapsible className="max-w-2xl mx-auto">
-          {faqs.map((faq) => {
+          {visibleFaqs.map((faq) => {
             return (
               <RevealWrapper key={faq.id} className="border-b last:border-b-0">
                 <AccordionItem value={faq.id}>

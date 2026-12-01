@@ -2,6 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { Bot, ExternalLink, MessageCircle, Send, X } from "lucide-react";
+import ReactMarkdown from "react-markdown";
 
 import { cn } from "@workspace/ui/lib/utils";
 
@@ -179,9 +180,6 @@ export function PublicAiChatbot({ appName, className }: PublicAiChatbotProps) {
               </span>
               <div>
                 <p className="font-display font-semibold">ADXPS Assistant</p>
-                <p className="text-xs text-primary-foreground/75">
-                  Public information only
-                </p>
               </div>
             </div>
             <button
@@ -205,7 +203,13 @@ export function PublicAiChatbot({ appName, className }: PublicAiChatbotProps) {
                     : "rounded-bl-sm border bg-background",
                 )}
               >
-                <p className="whitespace-pre-wrap">{message.content}</p>
+                {message.role === "assistant" ? (
+                  <div className="space-y-2 [&_a]:font-medium [&_a]:underline [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:leading-6 [&_strong]:font-semibold [&_ul]:list-disc [&_ul]:pl-5">
+                    <ReactMarkdown>{message.content}</ReactMarkdown>
+                  </div>
+                ) : (
+                  <p className="whitespace-pre-wrap">{message.content}</p>
+                )}
                 {message.links?.length ? (
                   <div className="mt-2 flex flex-wrap gap-2">
                     {message.links.map((link) => (
@@ -240,9 +244,18 @@ export function PublicAiChatbot({ appName, className }: PublicAiChatbotProps) {
               </div>
             ) : null}
             {busy ? (
-              <p className="text-xs text-muted-foreground">
-                Checking public information…
-              </p>
+              <div
+                className="flex max-w-[88%] items-center gap-2 rounded-2xl rounded-bl-sm border bg-background px-3.5 py-2.5 text-sm text-muted-foreground"
+                role="status"
+                aria-live="polite"
+              >
+                <span className="flex gap-1" aria-hidden="true">
+                  <span className="size-1.5 animate-bounce rounded-full bg-current [animation-delay:-0.3s]" />
+                  <span className="size-1.5 animate-bounce rounded-full bg-current [animation-delay:-0.15s]" />
+                  <span className="size-1.5 animate-bounce rounded-full bg-current" />
+                </span>
+                Thinking…
+              </div>
             ) : null}
           </div>
 

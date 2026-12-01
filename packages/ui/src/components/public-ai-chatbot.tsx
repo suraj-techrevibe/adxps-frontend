@@ -3,7 +3,7 @@
 import { FormEvent, useState } from "react";
 import { Bot, ExternalLink, MessageCircle, Send, X } from "lucide-react";
 
-import { cn } from "../lib/utils.js";
+import { cn } from "@workspace/ui/lib/utils";
 
 type ChatMessage = {
   id: string;
@@ -65,7 +65,11 @@ function localAnswer(question: string, appName?: string) {
     };
   }
 
-  if (/(tax|refund|remit|currency|consult|career|contact|support|phone|email)/.test(value)) {
+  if (
+    /(tax|refund|remit|currency|consult|career|contact|support|phone|email)/.test(
+      value,
+    )
+  ) {
     return {
       content:
         "For service-specific, taxation, remittance, career, or account questions, use the public contact or consultation flow so the ADXPS team can provide an accurate response.",
@@ -107,7 +111,8 @@ export function PublicAiChatbot({ appName, className }: PublicAiChatbotProps) {
     setBusy(true);
 
     try {
-      const endpoint = process.env.NEXT_PUBLIC_AI_CHAT_ENDPOINT ??
+      const endpoint =
+        process.env.NEXT_PUBLIC_AI_CHAT_ENDPOINT ??
         (process.env.NEXT_PUBLIC_DOMAIN_API
           ? `${process.env.NEXT_PUBLIC_DOMAIN_API.replace(/\/$/, "")}/ai/chat`
           : undefined);
@@ -115,6 +120,7 @@ export function PublicAiChatbot({ appName, className }: PublicAiChatbotProps) {
         const response = await fetch(endpoint, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
+          credentials: "include",
           body: JSON.stringify({
             message: question,
             app: appName,
@@ -162,37 +168,128 @@ export function PublicAiChatbot({ appName, className }: PublicAiChatbotProps) {
   return (
     <div className={cn("fixed bottom-5 right-5 z-[60]", className)}>
       {open && (
-        <section className="mb-3 flex h-[min(650px,calc(100vh-7rem))] w-[min(390px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-2xl" aria-label="ADXPS public AI assistant">
+        <section
+          className="mb-3 flex h-[min(650px,calc(100vh-7rem))] w-[min(390px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-2xl"
+          aria-label="ADXPS public AI assistant"
+        >
           <header className="flex items-center justify-between bg-primary px-4 py-3 text-primary-foreground">
             <div className="flex items-center gap-3">
-              <span className="flex size-9 items-center justify-center rounded-xl bg-white/15"><Bot className="size-5" /></span>
-              <div><p className="font-display font-semibold">ADXPS Assistant</p><p className="text-xs text-primary-foreground/75">Public information only</p></div>
+              <span className="flex size-9 items-center justify-center rounded-xl bg-white/15">
+                <Bot className="size-5" />
+              </span>
+              <div>
+                <p className="font-display font-semibold">ADXPS Assistant</p>
+                <p className="text-xs text-primary-foreground/75">
+                  Public information only
+                </p>
+              </div>
             </div>
-            <button type="button" aria-label="Close chat" onClick={() => setOpen(false)} className="rounded-lg p-2 hover:bg-white/10"><X className="size-4" /></button>
+            <button
+              type="button"
+              aria-label="Close chat"
+              onClick={() => setOpen(false)}
+              className="rounded-lg p-2 hover:bg-white/10"
+            >
+              <X className="size-4" />
+            </button>
           </header>
 
           <div className="flex-1 space-y-3 overflow-y-auto bg-muted/20 p-4">
             {messages.map((message) => (
-              <div key={message.id} className={cn("max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-6", message.role === "user" ? "ml-auto rounded-br-sm bg-primary text-primary-foreground" : "rounded-bl-sm border bg-background")}>
+              <div
+                key={message.id}
+                className={cn(
+                  "max-w-[88%] rounded-2xl px-3.5 py-2.5 text-sm leading-6",
+                  message.role === "user"
+                    ? "ml-auto rounded-br-sm bg-primary text-primary-foreground"
+                    : "rounded-bl-sm border bg-background",
+                )}
+              >
                 <p className="whitespace-pre-wrap">{message.content}</p>
-                {message.links?.length ? <div className="mt-2 flex flex-wrap gap-2">{message.links.map((link) => <a key={link.href} href={link.href} className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium hover:bg-muted">{link.label}<ExternalLink className="size-3" /></a>)}</div> : null}
+                {message.links?.length ? (
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {message.links.map((link) => (
+                      <a
+                        key={link.href}
+                        href={link.href}
+                        className="inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-xs font-medium hover:bg-muted"
+                      >
+                        {link.label}
+                        <ExternalLink className="size-3" />
+                      </a>
+                    ))}
+                  </div>
+                ) : null}
               </div>
             ))}
-            {messages.length === 1 ? <div className="space-y-2 pt-2"><p className="text-xs font-medium text-muted-foreground">Try asking:</p>{quickQuestions.map((question) => <button key={question} type="button" onClick={() => void ask(question)} className="block w-full rounded-xl border bg-background px-3 py-2 text-left text-xs hover:bg-muted">{question}</button>)}</div> : null}
-            {busy ? <p className="text-xs text-muted-foreground">Checking public information…</p> : null}
+            {messages.length === 1 ? (
+              <div className="space-y-2 pt-2">
+                <p className="text-xs font-medium text-muted-foreground">
+                  Try asking:
+                </p>
+                {quickQuestions.map((question) => (
+                  <button
+                    key={question}
+                    type="button"
+                    onClick={() => void ask(question)}
+                    className="block w-full rounded-xl border bg-background px-3 py-2 text-left text-xs hover:bg-muted"
+                  >
+                    {question}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+            {busy ? (
+              <p className="text-xs text-muted-foreground">
+                Checking public information…
+              </p>
+            ) : null}
           </div>
 
           <form onSubmit={submit} className="border-t bg-background p-3">
             <div className="flex items-end gap-2 rounded-xl border bg-muted/30 p-2">
-              <textarea value={input} onChange={(event) => setInput(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); void ask(input); } }} rows={1} placeholder="Ask about ADXPS…" aria-label="Message the ADXPS assistant" className="max-h-24 min-h-9 flex-1 resize-none bg-transparent px-1 py-1 text-sm outline-none" />
-              <button type="submit" disabled={!input.trim() || busy} aria-label="Send message" className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground disabled:opacity-50"><Send className="size-4" /></button>
+              <textarea
+                value={input}
+                onChange={(event) => setInput(event.target.value)}
+                onKeyDown={(event) => {
+                  if (event.key === "Enter" && !event.shiftKey) {
+                    event.preventDefault();
+                    void ask(input);
+                  }
+                }}
+                rows={1}
+                placeholder="Ask about ADXPS…"
+                aria-label="Message the ADXPS assistant"
+                className="max-h-24 min-h-9 flex-1 resize-none bg-transparent px-1 py-1 text-sm outline-none"
+              />
+              <button
+                type="submit"
+                disabled={!input.trim() || busy}
+                aria-label="Send message"
+                className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground disabled:opacity-50"
+              >
+                <Send className="size-4" />
+              </button>
             </div>
-            <p className="mt-2 text-center text-[10px] text-muted-foreground">Do not share passwords, payment details, or sensitive personal data.</p>
+            <p className="mt-2 text-center text-[10px] text-muted-foreground">
+              Do not share passwords, payment details, or sensitive personal
+              data.
+            </p>
           </form>
         </section>
       )}
 
-      {!open ? <button type="button" aria-label="Open ADXPS public AI assistant" onClick={() => setOpen(true)} className="flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground shadow-xl transition hover:scale-[1.02]"><MessageCircle className="size-5" /><span className="hidden sm:inline">Ask ADXPS</span></button> : null}
+      {!open ? (
+        <button
+          type="button"
+          aria-label="Open ADXPS public AI assistant"
+          onClick={() => setOpen(true)}
+          className="flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground shadow-xl transition hover:scale-[1.02]"
+        >
+          <MessageCircle className="size-5" />
+          <span className="hidden sm:inline">Ask ADXPS</span>
+        </button>
+      ) : null}
     </div>
   );
 }

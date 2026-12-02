@@ -18,14 +18,17 @@ type PublicAiChatbotProps = {
   className?: string;
 };
 
-const welcome =
-  "Hi! I’m the ADXPS public assistant. Ask me about services, travel, events, FAQs, terms, privacy, or how to contact us.";
+const welcome = `Hi! I'm AD AI, your AI assistant from AD Express Services. 👋
+
+From planning your next trip to finding the right education, financial or business services, I'm here to help.
+
+How can I assist you today?`;
 
 const quickQuestions = [
-  "What services does ADXPS offer?",
-  "How can I book a travel package?",
-  "What are the terms and privacy policies?",
-  "How can I contact ADXPS?",
+  "Book a flight",
+  "Explore study and visa services",
+  "Tax & financial assistance",
+  "Talk to a human expert",
 ];
 
 function localAnswer(question: string, appName?: string) {
@@ -91,7 +94,7 @@ function localAnswer(question: string, appName?: string) {
 }
 
 export function PublicAiChatbot({ appName, className }: PublicAiChatbotProps) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(true);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -229,7 +232,7 @@ export function PublicAiChatbot({ appName, className }: PublicAiChatbotProps) {
             {messages.length === 1 ? (
               <div className="space-y-2 pt-2">
                 <p className="text-xs font-medium text-muted-foreground">
-                  Try asking:
+                  Quick actions:
                 </p>
                 {quickQuestions.map((question) => (
                   <button
@@ -271,7 +274,7 @@ export function PublicAiChatbot({ appName, className }: PublicAiChatbotProps) {
                   }
                 }}
                 rows={1}
-                placeholder="Ask about ADXPS…"
+                placeholder="Ask me anything…"
                 aria-label="Message the ADXPS assistant"
                 className="max-h-24 min-h-9 flex-1 resize-none bg-transparent px-1 py-1 text-sm outline-none"
               />
@@ -284,9 +287,8 @@ export function PublicAiChatbot({ appName, className }: PublicAiChatbotProps) {
                 <Send className="size-4" />
               </button>
             </div>
-            <p className="mt-2 text-center text-[10px] text-muted-foreground">
-              Do not share passwords, payment details, or sensitive personal
-              data.
+            <p className="mt-2 text-center text-xs text-muted-foreground">
+              Powered by AD Express Services
             </p>
           </form>
         </section>

@@ -94,7 +94,7 @@ function localAnswer(question: string, appName?: string) {
 }
 
 export function PublicAiChatbot({ appName, className }: PublicAiChatbotProps) {
-  const [open, setOpen] = useState(true);
+  const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
   const [messages, setMessages] = useState<ChatMessage[]>([

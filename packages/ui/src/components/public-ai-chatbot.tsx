@@ -179,7 +179,7 @@ export function PublicAiChatbot({ appName, className }: PublicAiChatbotProps) {
                 <Bot className="size-5" />
               </span>
               <div>
-                <p className="font-display font-semibold">AD Ai</p>
+                <p className="font-display font-semibold">AD AI</p>
               </div>
             </div>
             <button
@@ -300,7 +300,7 @@ export function PublicAiChatbot({ appName, className }: PublicAiChatbotProps) {
           className="flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground shadow-xl transition hover:scale-[1.02]"
         >
           <MessageCircle className="size-5" />
-          <span className="hidden sm:inline">Ask AD Ai</span>
+          <span className="hidden sm:inline">Ask AD AI</span>
         </button>
       ) : null}
     </div>

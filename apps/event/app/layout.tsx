@@ -19,17 +19,20 @@ const fontSans = Open_Sans({
 const fontDisplay = Outfit({
   subsets: ["latin"],
   variable: "--font-display",
+  preload: false,
 });
 
 const fontMono = IBM_Plex_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
   weight: "400",
+  preload: false,
 });
 
 const fontSerif = Source_Serif_4({
   subsets: ["latin"],
   variable: "--font-serif",
+  preload: false,
 });
 
 export const metadata: Metadata = {

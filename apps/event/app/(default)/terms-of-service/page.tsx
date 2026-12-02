@@ -5,9 +5,9 @@ import { HtmlContent } from "@workspace/ui/components/html-content";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Terms of Service - AD Event",
+  title: "Terms of Service - AD Events",
   description:
-    "Review the Terms of Service for AD Event to learn about our service agreements, user responsibilities, and legal protections.",
+    "Review the Terms of Service for AD Events to learn about our service agreements, user responsibilities, and legal protections.",
 };
 
 async function getSiteContent(scope: string, type: string) {

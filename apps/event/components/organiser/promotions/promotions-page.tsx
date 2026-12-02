@@ -92,6 +92,11 @@ export function OrganizerPromotionsPage() {
   const [eligibleTicketVariants, setEligibleTicketVariants] = React.useState<
     string[]
   >([]);
+  const [formErrors, setFormErrors] = React.useState<{
+    eventId?: string;
+    code?: string;
+    discountValue?: string;
+  }>({});
   const [createOpen, setCreateOpen] = React.useState(false);
 
   const selectedEvent = events?.results.find((item) => item.id === eventId);
@@ -103,10 +108,35 @@ export function OrganizerPromotionsPage() {
 
   async function handleCreate(event: React.FormEvent) {
     event.preventDefault();
-    if (!eventId || !code.trim()) {
-      toast.error("Select an event and enter a code");
+    const nextErrors: {
+      eventId?: string;
+      code?: string;
+      discountValue?: string;
+    } = {};
+
+    if (!eventId) {
+      nextErrors.eventId = "Please select an event.";
+    }
+    if (!code.trim()) {
+      nextErrors.code = "Please enter a promo or voucher code.";
+    }
+    if (
+      discountValue === "" ||
+      Number.isNaN(Number(discountValue)) ||
+      Number(discountValue) <= 0
+    ) {
+      nextErrors.discountValue = "Please enter a discount value greater than 0.";
+    }
+
+    if (Object.keys(nextErrors).length > 0) {
+      setFormErrors(nextErrors);
+      toast.error(
+        nextErrors.eventId || nextErrors.code || nextErrors.discountValue || "Please fix the highlighted fields."
+      );
       return;
     }
+
+    setFormErrors({});
     try {
       await createPromotion({
         eventId,
@@ -189,7 +219,13 @@ export function OrganizerPromotionsPage() {
           </Card>
         ))}
       </div>
-      <Dialog open={createOpen} onOpenChange={setCreateOpen}>
+      <Dialog
+        open={createOpen}
+        onOpenChange={(open) => {
+          setCreateOpen(open);
+          if (!open) setFormErrors({});
+        }}
+      >
         <div className="flex flex-wrap gap-2">
           <Button
             onClick={() => {
@@ -246,26 +282,47 @@ export function OrganizerPromotionsPage() {
             onSubmit={handleCreate}
             className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3"
           >
-            <select
-              className="h-10 rounded-md border bg-background px-3 text-sm"
-              value={eventId}
-              onChange={(e) => {
-                setEventId(e.target.value);
-                setEligibleTicketVariants([]);
-              }}
-            >
-              <option value="">Select event</option>
-              {(events?.results ?? []).map((item) => (
-                <option key={item.id} value={item.id}>
-                  {item.title}
-                </option>
-              ))}
-            </select>
-            <Input
-              placeholder="Code"
-              value={code}
-              onChange={(e) => setCode(e.target.value.toUpperCase())}
-            />
+            <div className="space-y-1">
+              <select
+                aria-invalid={Boolean(formErrors.eventId)}
+                className="h-10 w-full rounded-md border bg-background px-3 text-sm aria-invalid:border-destructive"
+                value={eventId}
+                onChange={(e) => {
+                  setEventId(e.target.value);
+                  setEligibleTicketVariants([]);
+                  if (e.target.value) {
+                    setFormErrors((prev) => ({ ...prev, eventId: undefined }));
+                  }
+                }}
+              >
+                <option value="">Select event</option>
+                {(events?.results ?? []).map((item) => (
+                  <option key={item.id} value={item.id}>
+                    {item.title}
+                  </option>
+                ))}
+              </select>
+              {formErrors.eventId && (
+                <p className="text-xs text-destructive">{formErrors.eventId}</p>
+              )}
+            </div>
+            <div className="space-y-1">
+              <Input
+                placeholder="Code"
+                aria-invalid={Boolean(formErrors.code)}
+                value={code}
+                onChange={(e) => {
+                  const val = e.target.value.toUpperCase();
+                  setCode(val);
+                  if (val.trim()) {
+                    setFormErrors((prev) => ({ ...prev, code: undefined }));
+                  }
+                }}
+              />
+              {formErrors.code && (
+                <p className="text-xs text-destructive">{formErrors.code}</p>
+              )}
+            </div>
             <select
               className="h-10 rounded-md border bg-background px-3 text-sm"
               value={promotionType}
@@ -308,13 +365,29 @@ export function OrganizerPromotionsPage() {
                 Stored value
               </option>
             </select>
-            <Input
-              type="number"
-              min="0"
-              placeholder="Value"
-              value={discountValue}
-              onChange={(e) => setDiscountValue(e.target.value)}
-            />
+            <div className="space-y-1">
+              <Input
+                type="number"
+                min="0"
+                placeholder="Value"
+                aria-invalid={Boolean(formErrors.discountValue)}
+                value={discountValue}
+                onChange={(e) => {
+                  setDiscountValue(e.target.value);
+                  if (Number(e.target.value) > 0) {
+                    setFormErrors((prev) => ({
+                      ...prev,
+                      discountValue: undefined,
+                    }));
+                  }
+                }}
+              />
+              {formErrors.discountValue && (
+                <p className="text-xs text-destructive">
+                  {formErrors.discountValue}
+                </p>
+              )}
+            </div>
             {promotionType === EventPromotionTypeEnum.VOUCHER && (
               <Input
                 type="email"
@@ -529,7 +602,7 @@ export function OrganizerPromotionsPage() {
                   </div>
                   <div className="text-xs text-muted-foreground">
                     {promotion.validUntil
-                      ? `Until ${new Date(promotion.validUntil).toLocaleDateString()}`
+                      ? `Until ${new Date(promotion.validUntil).toLocaleDateString("en-AU", { day: "numeric", month: "short", year: "numeric" })}`
                       : "No expiry"}
                     {promotion.recipientEmail ? (
                       <>

@@ -88,9 +88,21 @@ const eventFormSchema = z
         .min(2, {
           error: "Country must be at least 2 characters long.",
         }),
-      postalCode: z.string().trim().nonempty({
-        error: "Please enter postal code.",
-      }),
+      postalCode: z
+        .string()
+        .trim()
+        .nonempty({
+          error: "Please enter postal code.",
+        })
+        .min(3, {
+          error: "Postal code must be at least 3 characters.",
+        })
+        .max(10, {
+          error: "Postal code must be at most 10 characters.",
+        })
+        .regex(/^[A-Za-z0-9\s-]+$/, {
+          error: "Please enter a valid postal code.",
+        }),
       coordinates: z.object({
         lat: z.string().trim().optional(),
         lng: z.string().trim().optional(),

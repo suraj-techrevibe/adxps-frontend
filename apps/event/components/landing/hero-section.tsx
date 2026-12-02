@@ -196,7 +196,7 @@ export function HeroSection() {
           setSelectedRailEvent(null);
         }
       }}
-      className="relative w-full min-h-[500px] sm:min-h-[600px] lg:min-h-[720px] lg:h-[84vh] max-h-[860px] bg-[#0c0d14] flex flex-col justify-between overflow-hidden"
+      className="relative w-full bg-[#0c0d14] flex flex-col justify-between overflow-hidden"
     >
       {/* ── Active EOM event backdrop ── */}
       {backgroundEvent && (
@@ -206,6 +206,7 @@ export function HeroSection() {
           fill
           unoptimized
           priority
+          fetchPriority="high"
           className="object-cover object-center scale-105"
         />
       )}

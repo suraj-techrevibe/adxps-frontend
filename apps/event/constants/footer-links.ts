@@ -6,8 +6,8 @@ export const footerLinks = [
     target: "_self",
     items: [
       { title: "Home", href: "/" },
-      { title: "Featured", href: "/featured" },
-      { title: "Categories", href: "/categories" },
+      { title: "Featured", href: "/#home" },
+      { title: "Categories", href: "/search" },
       { title: "FAQs", href: "/#faqs" },
     ],
   },

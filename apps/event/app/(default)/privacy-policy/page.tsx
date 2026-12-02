@@ -5,9 +5,9 @@ import { HtmlContent } from "@workspace/ui/components/html-content";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy - AD Event",
+  title: "Privacy Policy - AD Events",
   description:
-    "Explore AD Event's Privacy Policy to understand how we handle your personal data with care, ensuring transparency, confidentiality, and full compliance with privacy regulations.",
+    "Explore AD Events' Privacy Policy to understand how we handle your personal data with care, ensuring transparency, confidentiality, and full compliance with privacy regulations.",
 };
 
 async function getSiteContent(scope: string, type: string) {

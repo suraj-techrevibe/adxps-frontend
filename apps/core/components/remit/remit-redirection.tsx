@@ -15,28 +15,35 @@ import {
 } from "@workspace/ui/components/empty";
 import { Button } from "@workspace/ui/components/button";
 
-const targets = {
-  ios: "https://apps.apple.com/np/app/ad-remit/id6745160031",
-  android:
-    "https://play.google.com/store/apps/details?id=com.xpress.ad&pcampaignid=web_share&pli=1",
-  desktop: "https://adremit.com.au",
-};
+// Previous targets (kept for temporary switch-over):
+// const targets = {
+//   ios: "https://apps.apple.com/np/app/ad-remit/id6745160031",
+//   android:
+//     "https://play.google.com/store/apps/details?id=com.xpress.ad&pcampaignid=web_share&pli=1",
+//   desktop: "https://adremit.com.au",
+// };
+
+const remitAppLink =
+  "https://lemfi.onelink.me/S0R1/get-app?af_sub1=header_nav&af_sub2=home_page";
 
 export function RemitRedirection() {
   const router = useRouter();
 
   React.useEffect(() => {
-    const userAgent = navigator.userAgent;
-    const isIOS = /iPad|iPhone|iPod/.test(userAgent);
-    const isAndroid = /Android/i.test(userAgent);
 
-    if (isIOS) {
-      router.replace(targets.ios);
-    } else if (isAndroid) {
-      router.replace(targets.android);
-    } else {
-      router.replace(targets.desktop);
-    }
+    // const userAgent = navigator.userAgent;
+    // const isIOS = /iPad|iPhone|iPod/.test(userAgent);
+    // const isAndroid = /Android/i.test(userAgent);
+
+    // if (isIOS) {
+    //   router.replace(targets.ios);
+    // } else if (isAndroid) {
+    //   router.replace(targets.android);
+    // } else {
+    //   router.replace(targets.desktop);
+    // }
+    
+    router.replace(remitAppLink);
   }, [router]);
 
   return (
@@ -59,7 +66,7 @@ export function RemitRedirection() {
             className="text-muted-foreground"
             asChild
           >
-            <Link prefetch={false} href={targets.desktop} replace={true}>
+            <Link prefetch={false} href={remitAppLink} replace={true}>
               Visit <ArrowUpRightIcon />
             </Link>
           </Button>

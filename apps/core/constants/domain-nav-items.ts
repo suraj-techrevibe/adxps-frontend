@@ -36,7 +36,7 @@ const domainNavItems = [
     title: "AD Remit",
     avatar:
       "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNRMGrWvxLvaDgkG568NrxUbO213t4JwEqMRTm",
-    url: process.env.NEXT_PUBLIC_DOMAIN_REMIT!,
+    url: "https://lemfi.onelink.me/S0R1/get-app?af_sub1=header_nav&af_sub2=home_page",
   },
 
   {

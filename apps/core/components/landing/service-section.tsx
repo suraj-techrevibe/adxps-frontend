@@ -14,7 +14,6 @@ import {
   PlaneIcon,
   SearchIcon,
   SparklesIcon,
-  StarIcon,
   TicketIcon,
 } from "lucide-react";
 
@@ -34,6 +33,12 @@ import { Button } from "@workspace/ui/components/button";
 import { Input } from "@workspace/ui/components/input";
 import { Label } from "@workspace/ui/components/label";
 import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  type CarouselApi,
+} from "@workspace/ui/components/carousel";
 import { RemitCurrencyConvertor } from "@/components/landing/remit-currency-convertor";
 import { TaxCalculatorWidget } from "@/components/landing/tax-calculator-widget";
 import { cn } from "@workspace/ui/lib/utils";
@@ -526,38 +531,71 @@ function EducationVisaWidget({
 
 
 
+type EOMEvent = {
+  title: string;
+  slug: string;
+  cover?: string;
+  organizer?: { name?: string };
+  venue?: { name?: string; city?: string };
+  isFree?: boolean;
+  currency?: string;
+  tickets?: { price: number }[];
+  schedule?: { occurrences?: { start?: string }[] };
+};
+
+function getEventPrice(event: EOMEvent) {
+  if (event.isFree) return "Free";
+  const minPrice =
+    event.tickets && event.tickets.length > 0
+      ? Math.min(...event.tickets.map((ticket) => ticket.price))
+      : 0;
+  return `${event.currency ?? "$"} ${minPrice}`;
+}
+
+function getEventDate(event: EOMEvent) {
+  const start = event.schedule?.occurrences?.[0]?.start;
+  if (!start) return "This month";
+  return new Date(start).toLocaleDateString("en-AU", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+  });
+}
+
+function getEventVenue(event: EOMEvent) {
+  return `${event.venue?.name ?? "Venue"}${
+    event.venue?.city ? `, ${event.venue.city}` : ""
+  }`;
+}
+
 function EventOfMonthWidget({
   accent,
   borderClassName,
 }: Pick<ServiceModalWidgetProps, "accent" | "borderClassName">) {
-  const [eventInfo, setEventInfo] = React.useState<{
-    title: string;
-    slug: string;
-    cover?: string;
-    organizer?: { name?: string };
-    venue?: { name?: string; city?: string };
-    isFree?: boolean;
-    currency?: string;
-    tickets?: { price: number }[];
-    schedule?: { occurrences?: { start?: string }[] };
-  } | null>(null);
+  const [events, setEvents] = React.useState<EOMEvent[]>([]);
   const [isLoading, setIsLoading] = React.useState(true);
+  const [carouselApi, setCarouselApi] = React.useState<CarouselApi | null>(
+    null
+  );
+  const [activeSlide, setActiveSlide] = React.useState(0);
+  const [isPaused, setIsPaused] = React.useState(false);
 
   React.useEffect(() => {
     let isMounted = true;
 
-    async function loadEventOfMonth() {
+    async function loadEOMEvents() {
       try {
         const response = await fetch(
-          `${process.env.NEXT_PUBLIC_DOMAIN_API}/events/public?month=`
+          `${process.env.NEXT_PUBLIC_DOMAIN_API}/events/public?month=&limit=10`
         );
         const data = await response.json();
         if (isMounted) {
-          setEventInfo(data?.results?.[0] ?? null);
+          const results = Array.isArray(data?.results) ? data.results : [];
+          setEvents(results);
         }
       } catch {
         if (isMounted) {
-          setEventInfo(null);
+          setEvents([]);
         }
       } finally {
         if (isMounted) {
@@ -566,95 +604,207 @@ function EventOfMonthWidget({
       }
     }
 
-    loadEventOfMonth();
+    loadEOMEvents();
 
     return () => {
       isMounted = false;
     };
   }, []);
 
-  const minPrice =
-    eventInfo?.tickets && eventInfo.tickets.length > 0
-      ? Math.min(...eventInfo.tickets.map((ticket) => ticket.price))
-      : 0;
-  const price = eventInfo?.isFree ? "Free" : `${eventInfo?.currency ?? "$"} ${minPrice}`;
-  const date = eventInfo?.schedule?.occurrences?.[0]?.start
-    ? new Date(eventInfo.schedule.occurrences[0].start).toLocaleDateString("en-AU", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric",
-      })
-    : "This month";
+  React.useEffect(() => {
+    if (!carouselApi) return;
+
+    const handleSelect = () =>
+      setActiveSlide(carouselApi.selectedScrollSnap());
+
+    handleSelect();
+    carouselApi.on("select", handleSelect);
+    carouselApi.on("reInit", handleSelect);
+
+    return () => {
+      carouselApi.off("select", handleSelect);
+      carouselApi.off("reInit", handleSelect);
+    };
+  }, [carouselApi]);
+
+  React.useEffect(() => {
+    if (!carouselApi || events.length < 2 || isPaused) return;
+
+    const timer = window.setInterval(() => {
+      carouselApi.scrollNext();
+    }, 3000);
+
+    return () => window.clearInterval(timer);
+  }, [carouselApi, events.length, isPaused, activeSlide]);
+
+  const carouselOptions = React.useMemo(
+    () => ({ loop: events.length > 1 }),
+    [events.length]
+  );
+  const title =
+    events.length > 1 ? "Events of the Month" : "Event of the Month";
+  const showCarousel = !isLoading && events.length > 0;
+  const showDots = showCarousel && events.length > 1;
 
   return (
-    <div className={cn("rounded-2xl border bg-white/70 p-4 text-slate-900", borderClassName)}>
+    <div
+      className={cn(
+        "rounded-2xl border bg-white/70 p-4 text-slate-900",
+        borderClassName
+      )}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocusCapture={() => setIsPaused(true)}
+      onBlurCapture={() => setIsPaused(false)}
+    >
       <div className="mb-4 flex items-center gap-2">
         <div
-          className="grid size-10 place-items-center rounded-xl text-white"
+          className="grid size-10 shrink-0 place-items-center rounded-xl text-white"
           style={{ backgroundColor: accent }}
         >
           <TicketIcon className="size-5" />
         </div>
-        <div>
+        <div className="min-w-0">
           <p className="font-display text-lg font-bold text-[#19145d]">
-            Event of the Month
+            {title}
           </p>
           <p className="text-xs text-muted-foreground">
             Featured from AD Events.
           </p>
         </div>
+        {showCarousel && (
+          <Badge
+            className="ml-auto shrink-0 rounded-full bg-white px-2.5 py-1 text-xs font-semibold shadow-none"
+            style={{ color: accent, borderColor: `${accent}40` }}
+          >
+            {events.length} {events.length === 1 ? "event" : "events"}
+          </Badge>
+        )}
       </div>
 
       {isLoading ? (
-        <div className="space-y-3">
-          <div className="h-24 animate-pulse rounded-xl bg-muted" />
-          <div className="h-4 w-2/3 animate-pulse rounded bg-muted" />
-          <div className="h-4 w-1/2 animate-pulse rounded bg-muted" />
+        <div className="space-y-3" aria-hidden="true">
+          <div className="h-40 animate-pulse rounded-2xl bg-muted" />
+          <div className="space-y-2">
+            <div className="h-5 w-3/4 animate-pulse rounded bg-muted" />
+            <div className="h-3.5 w-1/2 animate-pulse rounded bg-muted" />
+          </div>
+          <div className="grid gap-2">
+            <div className="h-9 animate-pulse rounded-xl bg-muted" />
+            <div className="h-9 animate-pulse rounded-xl bg-muted" />
+          </div>
+          <div className="h-10 animate-pulse rounded-md bg-muted" />
+          <div className="flex justify-center gap-1.5">
+            <div className="h-1.5 w-4 animate-pulse rounded-full bg-muted" />
+            <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-muted" />
+            <div className="h-1.5 w-1.5 animate-pulse rounded-full bg-muted" />
+          </div>
         </div>
-      ) : eventInfo ? (
-          <div className="grid gap-4">
-          {eventInfo.cover && (
-            <div className="relative h-44 w-full overflow-hidden rounded-xl">
-              <img
-                src={eventInfo.cover}
-                alt={eventInfo.title}
-                className="h-full w-full object-cover"
-              />
+      ) : showCarousel ? (
+        <div>
+          <Carousel
+            className="w-full"
+            opts={carouselOptions}
+            setApi={setCarouselApi}
+          >
+            <CarouselContent>
+              {events.map((event, index) => (
+                <CarouselItem key={event.slug || index} className="pb-1">
+                  <Link
+                    href={`${process.env.NEXT_PUBLIC_DOMAIN_EVENT}/events/${event.slug}`}
+                    prefetch={false}
+                    className="group block h-full"
+                    aria-label={`View event: ${event.title}`}
+                  >
+                    <div
+                      className={cn(
+                        "flex h-full flex-col overflow-hidden rounded-2xl border bg-white/80 transition-colors hover:border-[#e95b80]/45",
+                        borderClassName
+                      )}
+                    >
+                      <div className="relative h-40 w-full overflow-hidden bg-gradient-to-br from-[#fff0f2] to-[#ffe3ea]">
+                        {event.cover ? (
+                          <img
+                            src={event.cover}
+                            alt=""
+                            className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                          />
+                        ) : (
+                          <div className="grid h-full place-items-center">
+                            <TicketIcon className="size-10 text-[#e95b80]/50" />
+                          </div>
+                        )}
+                        <span className="absolute right-2 top-2 rounded-full bg-white/90 px-2.5 py-1 text-xs font-semibold text-[#19145d] shadow-sm backdrop-blur">
+                          {getEventPrice(event)}
+                        </span>
+                      </div>
+
+                      <div className="flex flex-1 flex-col gap-3 p-4">
+                        <div className="min-w-0">
+                          <p className="line-clamp-2 font-display text-lg font-bold leading-snug text-[#19145d]">
+                            {event.title}
+                          </p>
+                          <p className="mt-1 text-xs text-muted-foreground">
+                            {event.organizer?.name ?? "AD Events"}
+                          </p>
+                        </div>
+
+                        <div className="grid gap-2 text-sm">
+                          <InfoRow
+                            icon={CalendarDaysIcon}
+                            label={getEventDate(event)}
+                          />
+                          <InfoRow
+                            icon={Globe2Icon}
+                            label={getEventVenue(event)}
+                          />
+                        </div>
+
+                        <span
+                          className="mt-auto inline-flex h-10 w-full items-center justify-center gap-2 rounded-md text-sm font-medium text-white transition group-hover:opacity-90"
+                          style={{ backgroundColor: accent }}
+                        >
+                          View Event
+                          <ArrowRightIcon className="size-4 transition-transform group-hover:translate-x-0.5" />
+                        </span>
+                      </div>
+                    </div>
+                  </Link>
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+          </Carousel>
+
+          {showDots && (
+            <div className="mt-3 flex items-center justify-center gap-1.5">
+              {events.map((event, index) => (
+                <button
+                  key={event.slug || `dot-${index}`}
+                  type="button"
+                  onClick={() => carouselApi?.scrollTo(index)}
+                  aria-label={`Go to event ${index + 1}`}
+                  aria-current={index === activeSlide}
+                  className={cn(
+                    "h-1.5 rounded-full transition-all duration-300",
+                    index === activeSlide
+                      ? "w-5"
+                      : "w-1.5 bg-[#19145d]/25 hover:bg-[#19145d]/45"
+                  )}
+                  style={
+                    index === activeSlide
+                      ? { backgroundColor: accent }
+                      : undefined
+                  }
+                />
+              ))}
             </div>
           )}
-          <div className="rounded-xl bg-muted/60 p-4">
-            <p className="font-display text-xl font-bold text-[#19145d]">
-              {eventInfo.title}
-            </p>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {eventInfo.organizer?.name ?? "AD Events"}
-            </p>
-          </div>
-
-          <div className="grid gap-2 text-sm">
-            <InfoRow icon={CalendarDaysIcon} label={date} />
-            <InfoRow
-              icon={Globe2Icon}
-              label={`${eventInfo.venue?.name ?? "Venue"}${eventInfo.venue?.city ? `, ${eventInfo.venue.city}` : ""}`}
-            />
-            <InfoRow icon={StarIcon} label={price} />
-          </div>
-
-          <Link
-            href={`${process.env.NEXT_PUBLIC_DOMAIN_EVENT}/events/${eventInfo.slug}`}
-            prefetch={false}
-          >
-            <Button className="w-full gap-2" style={{ backgroundColor: accent }}>
-              View Event
-              <ArrowRightIcon className="size-4" />
-            </Button>
-          </Link>
         </div>
       ) : (
         <div className="grid gap-4">
           <div className="rounded-xl bg-muted/60 p-4 text-sm text-muted-foreground">
-            Event listings are loading from AD Events. Open the events portal to
-            browse this month&apos;s latest programs.
+            No featured events right now. Open the events portal to browse the
+            latest programs.
           </div>
           <Link href={`${process.env.NEXT_PUBLIC_DOMAIN_EVENT}/search`} prefetch={false}>
             <Button className="w-full gap-2" style={{ backgroundColor: accent }}>

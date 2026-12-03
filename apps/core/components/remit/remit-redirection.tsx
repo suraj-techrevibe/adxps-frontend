@@ -2,7 +2,6 @@
 
 import React from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { ArrowUpRightIcon, RefreshCwIcon } from "lucide-react";
 
 import {
@@ -23,15 +22,20 @@ import { Button } from "@workspace/ui/components/button";
 //   desktop: "https://adremit.com.au",
 // };
 
-const remitAppLink =
-  "https://lemfi.onelink.me/S0R1/get-app?af_sub1=header_nav&af_sub2=home_page";
+const targets = {
+  mobile:
+    "https://lemfi.onelink.me/S0R1/get-app?af_sub1=header_nav&af_sub2=home_page",
+  desktop: "https://adremit.com.au",
+};
 
 export function RemitRedirection() {
-  const router = useRouter();
+  const [target, setTarget] = React.useState(targets.desktop);
 
   React.useEffect(() => {
+    const userAgent = navigator.userAgent;
+    const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(userAgent);
+    const nextTarget = isMobile ? targets.mobile : targets.desktop;
 
-    // const userAgent = navigator.userAgent;
     // const isIOS = /iPad|iPhone|iPod/.test(userAgent);
     // const isAndroid = /Android/i.test(userAgent);
 
@@ -42,9 +46,10 @@ export function RemitRedirection() {
     // } else {
     //   router.replace(targets.desktop);
     // }
-    
-    router.replace(remitAppLink);
-  }, [router]);
+
+    setTarget(nextTarget);
+    window.location.replace(nextTarget);
+  }, []);
 
   return (
     <div className="flex items-center justify-center min-h-dvh p-6">
@@ -66,7 +71,7 @@ export function RemitRedirection() {
             className="text-muted-foreground"
             asChild
           >
-            <Link prefetch={false} href={remitAppLink} replace={true}>
+            <Link prefetch={false} href={target} replace={true}>
               Visit <ArrowUpRightIcon />
             </Link>
           </Button>

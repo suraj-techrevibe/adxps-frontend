@@ -88,7 +88,7 @@ export function HeroSection() {
     () =>
       (featuredData?.results ?? []).filter(
         (featuredEvent) =>
-          !eomEvents.some((eomEvent) => eomEvent.id === featuredEvent.id)
+          !eomEvents.some((eomEvent) => eomEvent.slug === featuredEvent.slug)
       ),
     [eomEvents, featuredData?.results]
   );
@@ -128,7 +128,7 @@ export function HeroSection() {
 
       setSelectedRailEvent(event);
       const selectedEomIndex = eomEvents.findIndex(
-        (eomEvent) => eomEvent.id === event.id
+        (eomEvent) => eomEvent.slug === event.slug
       );
       if (selectedEomIndex >= 0) setEomSlideIndex(selectedEomIndex);
       manualScrollRef.current = false;
@@ -190,7 +190,7 @@ export function HeroSection() {
     activeEvent && (activeEvent.images?.[0] || activeEvent.cover) ? activeEvent : null;
 
   const isSelectedFeatured = Boolean(
-    activeEvent && pinnedEvents.some((event) => event.id === activeEvent.id)
+    activeEvent && pinnedEvents.some((event) => event.slug === activeEvent.slug)
   );
 
   const badgeText = isSelectedFeatured
@@ -251,7 +251,7 @@ export function HeroSection() {
 
     setSelectedRailEvent(event);
     const selectedEomIndex = eomEvents.findIndex(
-      (eomEvent) => eomEvent.id === event.id
+      (eomEvent) => eomEvent.slug === event.slug
     );
     if (selectedEomIndex >= 0) setEomSlideIndex(selectedEomIndex);
     manualScrollRef.current = false;
@@ -265,7 +265,7 @@ export function HeroSection() {
   function navigateRail(direction: -1 | 1) {
     if (railEvents.length === 0) return;
     const activeIndex = railEvents.findIndex(
-      (event) => event.id === activeEvent?.id
+      (event) => event.slug === activeEvent?.slug
     );
     const currentIndex = activeIndex >= 0 ? activeIndex : 0;
     const nextIndex =
@@ -454,10 +454,10 @@ export function HeroSection() {
                     <ChevronLeft className="size-4" />
                   </button>
                   {railEvents.map((event, i) => {
-                    const isPillActive = activeEvent?.id === event.id;
+                    const isPillActive = activeEvent?.slug === event.slug;
                     return (
                       <button
-                        key={event.id ?? i}
+                        key={event.slug ?? i}
                         type="button"
                         onClick={() => selectRailEvent(i)}
                         aria-label={`Go to event ${i + 1}`}
@@ -528,7 +528,7 @@ export function HeroSection() {
             >
               <CarouselContent className="-ml-3.5 py-2 -mx-1 px-1">
                 {railEvents.map((event, idx) => {
-                  const isSelected = activeEvent?.id === event.id;
+                  const isSelected = activeEvent?.slug === event.slug;
                   const thumb = event.cover || event.images?.[0];
                   const tz = event.schedule?.timezone ?? "UTC";
                   const firstOcc = event.schedule?.occurrences?.[0];
@@ -546,11 +546,11 @@ export function HeroSection() {
                       : "TBA";
 
                   return (
-                    <CarouselItem key={event.id} className="pl-3.5 basis-auto">
+                    <CarouselItem key={event.slug} className="pl-3.5 basis-auto">
                       <button
                         type="button"
                         onClick={() => {
-                          if (selectedRailEvent?.id === event.id) {
+                          if (selectedRailEvent?.slug === event.slug) {
                             setSelectedRailEvent(null);
                             manualScrollRef.current = false;
                             if (manualScrollTimeoutRef.current) {

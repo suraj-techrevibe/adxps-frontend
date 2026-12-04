@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -12,6 +12,8 @@ import {
   Ticket,
   Sparkles,
   ArrowRight,
+  ChevronLeft,
+  ChevronRight,
 } from "lucide-react";
 import { formatInTimeZone } from "date-fns-tz";
 
@@ -31,10 +33,12 @@ const AUTO_SLIDE_INTERVAL_MS = 3000;
 
 export function HeroSection() {
   const router = useRouter();
-  const [railSlideIndex, setRailSlideIndex] = useState(0);
+  const [eomSlideIndex, setEomSlideIndex] = useState(0);
   const [selectedRailEvent, setSelectedRailEvent] = useState<EventInfo | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
+  const manualScrollRef = useRef(false);
+  const manualScrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // 1. Fetch upcoming Events of the Month for the automatic slideshow
   const { data: upcomingEOMData, isLoading: upcomingEOMLoading } = useGetPublicEventsQuery(
@@ -50,52 +54,109 @@ export function HeroSection() {
 
   // 3. EOM events drive the automatic slideshow
   const { eomEvents, isPastFallback } = useMemo(() => {
-    const upcoming = upcomingEOMData?.results ?? [];
+    const now = Date.now();
+    const upcoming = [...(upcomingEOMData?.results ?? [])].sort((a, b) => {
+      const getNextStart = (event: EventInfo) => {
+        const occurrence = event.schedule.occurrences.find(
+          ({ end }) => new Date(end).getTime() >= now
+        );
+        if (!occurrence) return Number.POSITIVE_INFINITY;
+        return Math.max(new Date(occurrence.start).getTime(), now);
+      };
+      return getNextStart(a) - getNextStart(b);
+    });
     if (upcoming.length > 0) {
       return { eomEvents: upcoming, isPastFallback: false };
     }
-    const past = pastEOMData?.results ?? [];
+    const past = [...(pastEOMData?.results ?? [])].sort((a, b) => {
+      const aStart = a.schedule.occurrences.at(-1)?.start ?? "";
+      const bStart = b.schedule.occurrences.at(-1)?.start ?? "";
+      return new Date(bStart).getTime() - new Date(aStart).getTime();
+    });
     if (past.length > 0) {
       return { eomEvents: past, isPastFallback: true };
     }
     return { eomEvents: [], isPastFallback: false };
   }, [upcomingEOMData?.results, pastEOMData?.results]);
 
-  // 4. Fetch upcoming featured events for the lower ticket rail
+  // 4. Fetch pinned events to append after the Events of the Month.
   const { data: featuredData, isLoading: featuredLoading } = useGetPublicEventsQuery(
     "status=upcoming&isFeatured=true&limit=10&sortBy=schedule.occurrences.0.start:asc"
   );
 
-  const featuredEvents = useMemo(() => {
-    return featuredData?.results ?? [];
-  }, [featuredData?.results]);
+  const pinnedEvents = useMemo(
+    () =>
+      (featuredData?.results ?? []).filter(
+        (featuredEvent) =>
+          !eomEvents.some((eomEvent) => eomEvent.id === featuredEvent.id)
+      ),
+    [eomEvents, featuredData?.results]
+  );
 
-  // Lower rail events: upcoming featured events if available, otherwise fallback to EOM events
+  // Keep the full rail ordered as EOM first, then pinned events.
   const railEvents = useMemo(() => {
-    if (featuredEvents.length > 0) return featuredEvents;
-    return eomEvents;
-  }, [featuredEvents, eomEvents]);
+    return [...eomEvents, ...pinnedEvents];
+  }, [eomEvents, pinnedEvents]);
 
-  const isShowingFeaturedInRail = featuredEvents.length > 0;
   const isLoading =
     (upcomingEOMLoading && !upcomingEOMData) ||
     (!hasUpcomingEOM && pastEOMLoading && !pastEOMData) ||
     (featuredLoading && !featuredData);
 
-  // Auto-advance the rail and spotlight together every 3s.
+  // Only EOM events participate in automatic rotation.
   useEffect(() => {
-    if (railEvents.length <= 1 || selectedRailEvent !== null) return;
+    if (eomEvents.length <= 1 || selectedRailEvent !== null) return;
     const interval = setInterval(() => {
-      setRailSlideIndex((prev) => (prev + 1) % railEvents.length);
+      setEomSlideIndex((prev) => (prev + 1) % eomEvents.length);
     }, AUTO_SLIDE_INTERVAL_MS);
     return () => clearInterval(interval);
-  }, [railEvents.length, selectedRailEvent]);
+  }, [eomEvents.length, selectedRailEvent]);
 
   useEffect(() => {
-    if (railEvents.length > 0) {
-      carouselApi?.scrollTo(railSlideIndex);
+    if (selectedRailEvent || eomEvents.length === 0) return;
+    carouselApi?.scrollTo(eomSlideIndex);
+  }, [carouselApi, eomEvents.length, eomSlideIndex, selectedRailEvent]);
+
+  useEffect(() => {
+    if (!carouselApi) return;
+
+    const previewScrolledEvent = () => {
+      if (!manualScrollRef.current) return;
+      const event = railEvents[carouselApi.selectedScrollSnap()];
+      if (!event) return;
+
+      setSelectedRailEvent(event);
+      const selectedEomIndex = eomEvents.findIndex(
+        (eomEvent) => eomEvent.id === event.id
+      );
+      if (selectedEomIndex >= 0) setEomSlideIndex(selectedEomIndex);
+      manualScrollRef.current = false;
+      if (manualScrollTimeoutRef.current) {
+        clearTimeout(manualScrollTimeoutRef.current);
+        manualScrollTimeoutRef.current = null;
+      }
+    };
+
+    carouselApi.on("settle", previewScrolledEvent);
+    return () => {
+      carouselApi.off("settle", previewScrolledEvent);
+    };
+  }, [carouselApi, eomEvents, railEvents]);
+
+  useEffect(
+    () => () => {
+      if (manualScrollTimeoutRef.current) {
+        clearTimeout(manualScrollTimeoutRef.current);
+      }
+    },
+    []
+  );
+
+  useEffect(() => {
+    if (eomSlideIndex >= eomEvents.length && eomEvents.length > 0) {
+      setEomSlideIndex(0);
     }
-  }, [carouselApi, railEvents.length, railSlideIndex]);
+  }, [eomEvents.length, eomSlideIndex]);
 
   // Clicking outside a selected event resumes automatic slideshow rotation.
   useEffect(() => {
@@ -120,21 +181,15 @@ export function HeroSection() {
     };
   }, [selectedRailEvent]);
 
-  useEffect(() => {
-    if (railEvents.length > 0 && railSlideIndex >= railEvents.length) {
-      setRailSlideIndex(0);
-    }
-  }, [railEvents.length, railSlideIndex]);
-
   // Active event displayed in the billboard spotlight
   const activeEvent: EventInfo | null =
-    selectedRailEvent ?? railEvents[railSlideIndex] ?? eomEvents[0] ?? null;
+    selectedRailEvent ?? eomEvents[eomSlideIndex] ?? null;
 
   const backgroundEvent =
     activeEvent && (activeEvent.images?.[0] || activeEvent.cover) ? activeEvent : null;
 
   const isSelectedFeatured = Boolean(
-    activeEvent && !eomEvents.some((event) => event.id === activeEvent.id)
+    activeEvent && pinnedEvents.some((event) => event.id === activeEvent.id)
   );
 
   const badgeText = isSelectedFeatured
@@ -143,11 +198,12 @@ export function HeroSection() {
       ? "Past Event of the Month"
       : "Event of the Month";
 
-  const railTitle = isShowingFeaturedInRail
-    ? "Highlighted Events"
-    : isPastFallback
-      ? "Past Events of the Month"
-      : "Events of the Month";
+  const railTitle =
+    eomEvents.length > 0
+      ? `${isPastFallback ? "Past Events of the Month" : "Events of the Month"}${
+          pinnedEvents.length > 0 ? " & Pinned" : ""
+        }`
+      : "Pinned Events";
 
   // Derived spotlight fields
   const tz = activeEvent?.schedule?.timezone ?? "Australia/Sydney";
@@ -189,6 +245,34 @@ export function HeroSection() {
     }
   }
 
+  function selectRailEvent(index: number) {
+    const event = railEvents[index];
+    if (!event) return;
+
+    setSelectedRailEvent(event);
+    const selectedEomIndex = eomEvents.findIndex(
+      (eomEvent) => eomEvent.id === event.id
+    );
+    if (selectedEomIndex >= 0) setEomSlideIndex(selectedEomIndex);
+    manualScrollRef.current = false;
+    if (manualScrollTimeoutRef.current) {
+      clearTimeout(manualScrollTimeoutRef.current);
+      manualScrollTimeoutRef.current = null;
+    }
+    carouselApi?.scrollTo(index);
+  }
+
+  function navigateRail(direction: -1 | 1) {
+    if (railEvents.length === 0) return;
+    const activeIndex = railEvents.findIndex(
+      (event) => event.id === activeEvent?.id
+    );
+    const currentIndex = activeIndex >= 0 ? activeIndex : 0;
+    const nextIndex =
+      (currentIndex + direction + railEvents.length) % railEvents.length;
+    selectRailEvent(nextIndex);
+  }
+
   return (
     <section
       id="home"
@@ -201,7 +285,7 @@ export function HeroSection() {
       }}
       className="relative w-full bg-[#0c0d14] flex flex-col justify-between overflow-hidden"
     >
-      {/* ── Active EOM event backdrop ── */}
+      {/* ── Active event backdrop ── */}
       {backgroundEvent && (
         <Image
           src={backgroundEvent.images?.[0] ?? backgroundEvent.cover ?? ""}
@@ -344,7 +428,7 @@ export function HeroSection() {
           </div>
         )}
 
-        {/* ── Lower Section: Highlighted Events Filmstrip + Search Bar ── */}
+        {/* ── Lower Section: EOM and pinned event filmstrip + Search Bar ── */}
         <div className="w-full mt-3 sm:mt-6 pt-1 sm:pt-2">
           {/* Filmstrip Header & Carousel Indicators */}
           {railEvents.length > 0 && (
@@ -355,24 +439,27 @@ export function HeroSection() {
                   {railTitle}
                 </span>
                 <span className="text-xs text-white/50">
-                  ({railEvents.length} {railEvents.length === 1 ? "happening" : "happening"})
+                  ({railEvents.length})
                 </span>
               </div>
 
-              {/* Carousel Pagination Progress Pills */}
               {railEvents.length > 1 && (
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => navigateRail(-1)}
+                    aria-label="Previous event"
+                    className="flex size-7 items-center justify-center rounded-full border border-white/20 text-white/80 transition hover:border-[#f5a623] hover:text-[#f5a623]"
+                  >
+                    <ChevronLeft className="size-4" />
+                  </button>
                   {railEvents.map((event, i) => {
                     const isPillActive = activeEvent?.id === event.id;
                     return (
                       <button
                         key={event.id ?? i}
                         type="button"
-                        onClick={() => {
-                          setSelectedRailEvent(event);
-                          setRailSlideIndex(i);
-                          carouselApi?.scrollTo(i);
-                        }}
+                        onClick={() => selectRailEvent(i)}
                         aria-label={`Go to event ${i + 1}`}
                         className={`transition-all duration-300 rounded-full ${
                           isPillActive
@@ -382,6 +469,14 @@ export function HeroSection() {
                       />
                     );
                   })}
+                  <button
+                    type="button"
+                    onClick={() => navigateRail(1)}
+                    aria-label="Next event"
+                    className="flex size-7 items-center justify-center rounded-full border border-white/20 text-white/80 transition hover:border-[#f5a623] hover:text-[#f5a623]"
+                  >
+                    <ChevronRight className="size-4" />
+                  </button>
                 </div>
               )}
             </div>
@@ -391,10 +486,43 @@ export function HeroSection() {
           {railEvents.length > 0 && (
             <Carousel
               setApi={setCarouselApi}
+              onPointerDown={() => {
+                manualScrollRef.current = true;
+                if (manualScrollTimeoutRef.current) {
+                  clearTimeout(manualScrollTimeoutRef.current);
+                }
+              }}
+              onPointerUp={() => {
+                manualScrollTimeoutRef.current = setTimeout(() => {
+                  manualScrollRef.current = false;
+                  manualScrollTimeoutRef.current = null;
+                }, 1000);
+              }}
+              onPointerCancel={() => {
+                manualScrollRef.current = false;
+                if (manualScrollTimeoutRef.current) {
+                  clearTimeout(manualScrollTimeoutRef.current);
+                  manualScrollTimeoutRef.current = null;
+                }
+              }}
+              onKeyDownCapture={(event) => {
+                if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") {
+                  return;
+                }
+                manualScrollRef.current = true;
+                if (manualScrollTimeoutRef.current) {
+                  clearTimeout(manualScrollTimeoutRef.current);
+                }
+                manualScrollTimeoutRef.current = setTimeout(() => {
+                  manualScrollRef.current = false;
+                  manualScrollTimeoutRef.current = null;
+                }, 1000);
+              }}
               opts={{
                 align: "start",
                 containScroll: "trimSnaps",
                 dragFree: true,
+                slidesToScroll: 1,
               }}
               className="w-full"
             >
@@ -424,11 +552,14 @@ export function HeroSection() {
                         onClick={() => {
                           if (selectedRailEvent?.id === event.id) {
                             setSelectedRailEvent(null);
+                            manualScrollRef.current = false;
+                            if (manualScrollTimeoutRef.current) {
+                              clearTimeout(manualScrollTimeoutRef.current);
+                              manualScrollTimeoutRef.current = null;
+                            }
                           } else {
-                            setSelectedRailEvent(event);
-                            setRailSlideIndex(idx);
+                            selectRailEvent(idx);
                           }
-                          carouselApi?.scrollTo(idx);
                         }}
                         className={`group shrink-0 snap-start text-left transition-all duration-300 rounded-xl overflow-hidden focus:outline-none w-[280px] sm:w-[310px] md:w-[330px] h-[92px] sm:h-[96px] flex items-stretch border ${
                           isSelected

@@ -31,9 +31,8 @@ const AUTO_SLIDE_INTERVAL_MS = 3000;
 
 export function HeroSection() {
   const router = useRouter();
-  const [eomSlideIndex, setEomSlideIndex] = useState(0);
+  const [railSlideIndex, setRailSlideIndex] = useState(0);
   const [selectedRailEvent, setSelectedRailEvent] = useState<EventInfo | null>(null);
-  const [isHovered, setIsHovered] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [carouselApi, setCarouselApi] = useState<CarouselApi>();
 
@@ -83,16 +82,22 @@ export function HeroSection() {
     (!hasUpcomingEOM && pastEOMLoading && !pastEOMData) ||
     (featuredLoading && !featuredData);
 
-  // Auto-advance the EOM slideshow every 3s when user is not hovering and hasn't manually selected a rail event
+  // Auto-advance the rail and spotlight together every 3s.
   useEffect(() => {
-    if (eomEvents.length <= 1 || isHovered || selectedRailEvent !== null) return;
+    if (railEvents.length <= 1 || selectedRailEvent !== null) return;
     const interval = setInterval(() => {
-      setEomSlideIndex((prev) => (prev + 1) % eomEvents.length);
+      setRailSlideIndex((prev) => (prev + 1) % railEvents.length);
     }, AUTO_SLIDE_INTERVAL_MS);
     return () => clearInterval(interval);
-  }, [eomEvents.length, isHovered, selectedRailEvent]);
+  }, [railEvents.length, selectedRailEvent]);
 
-  // When a highlighted event is selected, clicking anywhere on the screen resumes the EOM slideshow
+  useEffect(() => {
+    if (railEvents.length > 0) {
+      carouselApi?.scrollTo(railSlideIndex);
+    }
+  }, [carouselApi, railEvents.length, railSlideIndex]);
+
+  // Clicking outside a selected event resumes automatic slideshow rotation.
   useEffect(() => {
     if (!selectedRailEvent) return;
 
@@ -115,22 +120,22 @@ export function HeroSection() {
     };
   }, [selectedRailEvent]);
 
-  // Keep eomSlideIndex in bounds if data updates
   useEffect(() => {
-    if (eomSlideIndex >= eomEvents.length && eomEvents.length > 0) {
-      setEomSlideIndex(0);
+    if (railEvents.length > 0 && railSlideIndex >= railEvents.length) {
+      setRailSlideIndex(0);
     }
-  }, [eomEvents.length, eomSlideIndex]);
+  }, [railEvents.length, railSlideIndex]);
 
   // Active event displayed in the billboard spotlight
   const activeEvent: EventInfo | null =
-    selectedRailEvent ?? eomEvents[eomSlideIndex] ?? railEvents[0] ?? null;
+    selectedRailEvent ?? railEvents[railSlideIndex] ?? eomEvents[0] ?? null;
 
   const backgroundEvent =
     activeEvent && (activeEvent.images?.[0] || activeEvent.cover) ? activeEvent : null;
 
-  const isSelectedFeatured =
-    Boolean(selectedRailEvent && selectedRailEvent.id !== eomEvents[eomSlideIndex]?.id);
+  const isSelectedFeatured = Boolean(
+    activeEvent && !eomEvents.some((event) => event.id === activeEvent.id)
+  );
 
   const badgeText = isSelectedFeatured
     ? "Highlighted Event"
@@ -187,8 +192,6 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      onMouseEnter={() => setIsHovered(true)}
-      onMouseLeave={() => setIsHovered(false)}
       onClick={(e) => {
         if (!selectedRailEvent) return;
         const target = e.target as HTMLElement;
@@ -367,6 +370,7 @@ export function HeroSection() {
                         type="button"
                         onClick={() => {
                           setSelectedRailEvent(event);
+                          setRailSlideIndex(i);
                           carouselApi?.scrollTo(i);
                         }}
                         aria-label={`Go to event ${i + 1}`}
@@ -422,6 +426,7 @@ export function HeroSection() {
                             setSelectedRailEvent(null);
                           } else {
                             setSelectedRailEvent(event);
+                            setRailSlideIndex(idx);
                           }
                           carouselApi?.scrollTo(idx);
                         }}

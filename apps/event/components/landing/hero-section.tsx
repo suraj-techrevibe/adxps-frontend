@@ -98,6 +98,7 @@ export function HeroSection() {
     return [...eomEvents, ...pinnedEvents];
   }, [eomEvents, pinnedEvents]);
 
+  const isShowingFeaturedInRail = pinnedEvents.length > 0;
   const isLoading =
     (upcomingEOMLoading && !upcomingEOMData) ||
     (!hasUpcomingEOM && pastEOMLoading && !pastEOMData) ||
@@ -198,12 +199,11 @@ export function HeroSection() {
       ? "Past Event of the Month"
       : "Event of the Month";
 
-  const railTitle =
-    eomEvents.length > 0
-      ? `${isPastFallback ? "Past Events of the Month" : "Events of the Month"}${
-          pinnedEvents.length > 0 ? " & Pinned" : ""
-        }`
-      : "Pinned Events";
+  const railTitle = isShowingFeaturedInRail
+    ? "Highlighted Events"
+    : isPastFallback
+      ? "Past Events of the Month"
+      : "Events of the Month";
 
   // Derived spotlight fields
   const tz = activeEvent?.schedule?.timezone ?? "Australia/Sydney";

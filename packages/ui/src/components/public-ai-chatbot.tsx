@@ -1,6 +1,7 @@
 "use client";
 
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
+import Image from "next/image";
 import { Bot, ExternalLink, MessageCircle, Send, X } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 
@@ -97,9 +98,38 @@ export function PublicAiChatbot({ appName, className }: PublicAiChatbotProps) {
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
+  const [launcherIcon, setLauncherIcon] = useState<string>();
   const [messages, setMessages] = useState<ChatMessage[]>([
     { id: "welcome", role: "assistant", content: welcome },
   ]);
+
+  useEffect(() => {
+    const apiBase = process.env.NEXT_PUBLIC_DOMAIN_API;
+    if (!apiBase) return;
+
+    let active = true;
+    fetch(
+      `${apiBase.replace(/\/$/, "")}/site-content/public/CORE/CHATBOT_ICON`,
+      { cache: "no-store" },
+    )
+      .then(async (response) => {
+        if (!response.ok) return;
+        const content = (await response.json()) as { body?: unknown };
+        if (typeof content.body !== "string") return;
+        const url = content.body.trim();
+        const isLocalPath = url.startsWith("/") && !url.startsWith("//");
+        const isWebUrl =
+          url.startsWith("https://") || url.startsWith("http://");
+        if (active && (isLocalPath || isWebUrl)) setLauncherIcon(url);
+      })
+      .catch(() => {
+        // Keep the built-in icon when the optional setting is unavailable.
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
 
   async function ask(raw: string) {
     const question = raw.trim();
@@ -178,9 +208,18 @@ export function PublicAiChatbot({ appName, className }: PublicAiChatbotProps) {
         >
           <header className="flex items-center justify-between bg-primary px-4 py-3 text-primary-foreground">
             <div className="flex items-center gap-3">
-              <span className="flex size-9 items-center justify-center rounded-xl bg-white/15">
+              {launcherIcon ? (
+                <Image
+                  src={launcherIcon}
+                  alt=""
+                  width={36}
+                  height={36}
+                  unoptimized
+                  className="size-9 object-contain"
+                />
+              ) : (
                 <Bot className="size-5" />
-              </span>
+              )}
               <div>
                 <p className="font-display font-semibold">AD AI</p>
               </div>
@@ -299,10 +338,20 @@ export function PublicAiChatbot({ appName, className }: PublicAiChatbotProps) {
           type="button"
           aria-label="Open ADXPS public AI assistant"
           onClick={() => setOpen(true)}
-          className="flex items-center gap-2 rounded-full bg-primary px-4 py-3 text-sm font-semibold text-primary-foreground shadow-xl transition hover:scale-[1.02]"
+          className="flex size-16 items-center justify-center rounded-full p-0 transition hover:scale-[1.02] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
-          <MessageCircle className="size-5" />
-          <span className="hidden sm:inline">Ask AD AI</span>
+          {launcherIcon ? (
+            <Image
+              src={launcherIcon}
+              alt=""
+              width={64}
+              height={64}
+              unoptimized
+              className="size-full object-contain"
+            />
+          ) : (
+            <MessageCircle className="size-10 text-primary" />
+          )}
         </button>
       ) : null}
     </div>

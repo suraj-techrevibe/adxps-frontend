@@ -121,9 +121,7 @@ const navLinks: NavLink[] = [
         title: "My Clients",
         url: "/my-clients",
         icon: UsersIcon,
-        roles: [
-          UserRoleEnum.AGENT,
-        ],
+        roles: [UserRoleEnum.AGENT],
       },
     ],
   },
@@ -384,7 +382,9 @@ const navLinks: NavLink[] = [
       },
       {
         title: "Queue Dashboard",
-        url: process.env.NEXT_PUBLIC_QUEUE_ADMIN_URL ?? "http://localhost:8080/v1/queues/admin",
+        url:
+          process.env.NEXT_PUBLIC_QUEUE_ADMIN_URL ??
+          "http://localhost:8080/v1/queues/admin",
         icon: WorkflowIcon,
         roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],
         target: "_blank",
@@ -395,7 +395,7 @@ const navLinks: NavLink[] = [
     title: "Site Content",
     sublinks: [
       {
-        title: "Terms & Policies",
+        title: "Site Content",
         url: "/site-content",
         icon: FileTextIcon,
         roles: [UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN],

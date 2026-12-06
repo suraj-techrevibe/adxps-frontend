@@ -15,6 +15,7 @@ export const SITE_CONTENT_SCOPES: ContentScopeEnum[] = [
 export const SITE_CONTENT_TYPES: SiteContentTypeEnum[] = [
   SiteContentTypeEnum.TERMS_OF_SERVICE,
   SiteContentTypeEnum.PRIVACY_POLICY,
+  SiteContentTypeEnum.CHATBOT_ICON,
 ];
 
 export function scopeLabel(scope: ContentScopeEnum): string {
@@ -42,9 +43,14 @@ export function scopeDomain(scope: ContentScopeEnum): string {
 }
 
 export function typeLabel(type: SiteContentTypeEnum): string {
-  return type === SiteContentTypeEnum.PRIVACY_POLICY
-    ? "Privacy Policy"
-    : "Terms & Conditions";
+  switch (type) {
+    case SiteContentTypeEnum.PRIVACY_POLICY:
+      return "Privacy Policy";
+    case SiteContentTypeEnum.CHATBOT_ICON:
+      return "Chatbot Icon";
+    default:
+      return "Terms & Conditions";
+  }
 }
 
 export function effectiveDateToInput(value?: string): string {

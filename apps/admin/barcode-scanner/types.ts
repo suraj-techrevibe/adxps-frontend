@@ -40,7 +40,7 @@ export interface IStartTaskResult {
 
 export interface IStopTaskResult {
   type: "stop";
-  data: any;
+  data: unknown;
 }
 
 export interface IUseScannerState {

@@ -63,11 +63,10 @@ export function EventTicketScanner() {
   }
 
   function handleError(error: unknown) {
-    if (error instanceof Error) {
-      console.log(error.message);
-    } else {
-      console.log("An unkown error occurred");
-    }
+    toast.error(
+      error instanceof Error ? error.message : "An unknown error occurred",
+      { position: "top-center" }
+    );
   }
 
   return (

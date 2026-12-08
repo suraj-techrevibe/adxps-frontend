@@ -43,14 +43,14 @@ function flattenObject(
     }
 
     return acc;
-  }, {} as Record<string, any>);
+  }, {} as Record<string, unknown>);
 }
 
-function formatValue(key: string, value: any): string {
+function formatValue(key: string, value: unknown): string {
   if (value === null || value === undefined || value === "") return "";
 
   // Format date fields
-  if (key === "createdAt") {
+  if (key === "createdAt" && (typeof value === "string" || typeof value === "number" || value instanceof Date)) {
     return new Date(value).toLocaleString();
   }
 
@@ -58,7 +58,7 @@ function formatValue(key: string, value: any): string {
 }
 
 export function exportBookingsToCSV(
-  data: Array<Record<string, any>>,
+  data: Array<Record<string, unknown>>,
   filename: string = "bookings.csv"
 ) {
   if (!data || data.length === 0) {

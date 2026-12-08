@@ -190,12 +190,23 @@ export function EventUserManagement({ eventId }: EventUserManagementProps) {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {managementUsers.map((managementUser: any) => (
-              <TableRow key={managementUser?.userId?.id}>
+            {managementUsers.map((managementUser) => {
+              const user =
+                typeof managementUser.userId === "object" &&
+                managementUser.userId !== null
+                  ? (managementUser.userId as {
+                      id?: string;
+                      name?: string;
+                      email?: string;
+                    })
+                  : managementUser.user;
+              const userId = user?.id ?? String(managementUser.userId);
+              return (
+              <TableRow key={userId}>
                 <TableCell className="font-medium">
-                  {managementUser?.userId?.name}
+                  {user?.name}
                 </TableCell>
-                <TableCell>{managementUser?.userId?.email}</TableCell>
+                <TableCell>{user?.email}</TableCell>
                 <TableCell>
                   <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800">
                     {managementUser?.role}
@@ -208,13 +219,14 @@ export function EventUserManagement({ eventId }: EventUserManagementProps) {
                   <Button
                     variant="destructive"
                     size="sm"
-                    onClick={() => handleRemoveUser(managementUser?.userId.id)}
+                    onClick={() => handleRemoveUser(userId)}
                   >
                     Remove
                   </Button>
                 </TableCell>
               </TableRow>
-            ))}
+              );
+            })}
             {managementUsers.length === 0 && (
               <TableRow>
                 <TableCell

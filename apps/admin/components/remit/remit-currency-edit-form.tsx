@@ -155,8 +155,7 @@ export function RemitCurrencyEditForm() {
         })),
       });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [remitCurrencyInfo]);
+  }, [remitCurrencyInfo, form]);
 
   if (isLoading) {
     return (

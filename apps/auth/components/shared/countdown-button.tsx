@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 
 import { Button } from "@workspace/ui/components/button";
 
@@ -19,7 +19,7 @@ export function CountdownButton({
   const [isDisabled, setIsDisabled] = useState<boolean>(true);
   const [totalSeconds, setTotalSeconds] = useState<number>(initialCountdown);
 
-  function startCountdown() {
+  const startCountdown = useCallback(() => {
     setIsDisabled(true);
     setTotalSeconds(initialCountdown);
 
@@ -35,7 +35,7 @@ export function CountdownButton({
         return prev - 1;
       });
     }, 1000);
-  }
+  }, [initialCountdown]);
 
   function formatTime(seconds: number) {
     const mins = String(Math.floor(seconds / 60)).padStart(2, "0");
@@ -53,8 +53,7 @@ export function CountdownButton({
     return () => {
       if (counterRef.current) clearInterval(counterRef.current);
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [startCountdown]);
 
   return (
     <div className="flex items-center gap-1">

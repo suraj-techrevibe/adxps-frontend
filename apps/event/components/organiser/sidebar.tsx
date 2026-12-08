@@ -47,12 +47,19 @@ export function OrganiserSidebar() {
   const { data } = useGetMyEventsQuery("limit=100&page=1");
   const hasGlobalAccess = [UserRoleEnum.ORGANISER, UserRoleEnum.EVENT_ADMIN, UserRoleEnum.ADMIN, UserRoleEnum.SUPER_ADMIN].includes(profile?.role as UserRoleEnum);
   const canViewBookings = hasGlobalAccess || (data?.results ?? []).some((event) =>
-    event.managementUsers?.some((member) => ((member as any).userId?.id ?? member.userId) === profile?.id && [
+    event.managementUsers?.some((member) => {
+      const rawUserId = member.userId as unknown;
+      const memberUserId =
+        typeof rawUserId === "object" && rawUserId !== null && "id" in rawUserId
+          ? (rawUserId as { id?: string }).id
+          : member.userId;
+      return memberUserId === profile?.id && [
       EventRoleKey.OWNER,
       EventRoleKey.MANAGER,
       EventRoleKey.BOOKING_MANAGER,
       EventRoleKey.VIEWER,
-    ].includes(member.role)),
+    ].includes(member.role);
+    }),
   );
   const visibleNavLinks = navLinks.map((group) => ({
     ...group,

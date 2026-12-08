@@ -29,7 +29,11 @@ export function useTableUrlState<TData>(table: Table<TData>, options: TableUrlSt
   const searchParams = useSearchParams();
   const hydrated = useRef(false);
 
+  const hydratedPath = useRef<string | null>(null);
+
   useEffect(() => {
+    if (hydratedPath.current === pathname) return;
+    hydratedPath.current = pathname;
     const page = Number(searchParams.get("tablePage"));
     const pageSize = Number(searchParams.get("tablePageSize"));
     const sorting = decode<SortingState>(searchParams.get("tableSort"));
@@ -47,9 +51,7 @@ export function useTableUrlState<TData>(table: Table<TData>, options: TableUrlSt
       }
     }
     hydrated.current = true;
-    // Hydrate only once per route. The table's controlled state handles subsequent updates.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pathname]);
+  }, [pathname, searchParams, table, options]);
 
   const { pageIndex, pageSize } = table.getState().pagination;
   const sorting = table.getState().sorting;

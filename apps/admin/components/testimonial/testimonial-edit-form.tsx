@@ -170,8 +170,7 @@ export function TestimonialEditForm() {
         order: testimonialInfo.order.toString(),
       });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [testimonialInfo]);
+  }, [testimonialInfo, form]);
 
   if (isLoading) {
     return (

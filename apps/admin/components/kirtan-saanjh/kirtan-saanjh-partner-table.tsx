@@ -50,7 +50,8 @@ export function KirtanSaanjhPartnerTable() {
     const filterParams = columnFilters
       .filter((filter) => filter.value != null && filter.value !== "")
       .flatMap((filter) => {
-        const meta = (filter as any).meta ?? {};
+        const meta =
+          (filter as { meta?: { filterKey?: string } }).meta ?? {};
         const key = meta.filterKey ?? filter.id;
         if (Array.isArray(filter.value)) {
           return filter.value.map((v) => `${key}=${encodeURIComponent(v)}`);

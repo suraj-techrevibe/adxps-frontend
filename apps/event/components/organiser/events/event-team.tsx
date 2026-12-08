@@ -39,8 +39,15 @@ export function EventTeam({ eventId }: { eventId: string }) {
       await invite({ eventId, email, role }).unwrap();
       setEmail("");
       toast.success("Team member added");
-    } catch (error: any) {
-      toast.error(error?.data?.message ?? "Unable to add team member");
+    } catch (error: unknown) {
+      const message =
+        typeof error === "object" &&
+        error !== null &&
+        "data" in error &&
+        typeof (error as { data?: { message?: unknown } }).data?.message === "string"
+          ? (error as { data: { message: string } }).data.message
+          : undefined;
+      toast.error(message ?? "Unable to add team member");
     }
   }
 
@@ -48,8 +55,15 @@ export function EventTeam({ eventId }: { eventId: string }) {
     try {
       await remove({ eventId, userId }).unwrap();
       toast.success("Team member removed");
-    } catch (error: any) {
-      toast.error(error?.data?.message ?? "Unable to remove team member");
+    } catch (error: unknown) {
+      const message =
+        typeof error === "object" &&
+        error !== null &&
+        "data" in error &&
+        typeof (error as { data?: { message?: unknown } }).data?.message === "string"
+          ? (error as { data: { message: string } }).data.message
+          : undefined;
+      toast.error(message ?? "Unable to remove team member");
     }
   }
 
@@ -175,8 +189,8 @@ export function EventTeam({ eventId }: { eventId: string }) {
                       ? member.userId
                       : member.user;
                   const memberId =
-                    typeof member.userId === "object"
-                      ? (member.userId as any).id
+                    typeof member.userId === "object" && member.userId !== null
+                      ? (member.userId as { id?: string }).id ?? ""
                       : member.userId;
                   return (
                     <tr key={memberId} className="border-t">

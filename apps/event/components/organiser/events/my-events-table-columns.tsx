@@ -106,7 +106,11 @@ export const myEventsColumns = [
       return (
         <Link href={`/organiser/my-events/${event.id}/team`} prefetch={false} className="flex items-center hover:opacity-80" title="View event team">
           {visibleMembers.length ? visibleMembers.map((member, index) => {
-            const populatedUser = (member as any).userId?.name ? (member as any).userId : member.user;
+            const rawUserId = member.userId as unknown;
+            const populatedUser =
+              typeof rawUserId === "object" && rawUserId !== null && "name" in rawUserId
+                ? (rawUserId as { name?: string; avatar?: string })
+                : member.user;
             const name = populatedUser?.name ?? "Team member";
             return (
               <Avatar key={`${member.userId}-${index}`} className="size-7 border-2 border-background -ml-2 first:ml-0">

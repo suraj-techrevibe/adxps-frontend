@@ -120,24 +120,22 @@ export function Header() {
   const [isServiceOpen, setIsServiceOpen] = useState<boolean>(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState<boolean>(false);
 
-  function handleScroll() {
-    if (isMobileMenuOpen) {
-      setShowNavbar(true);
-      return;
-    }
-    const currentScrollY = window.scrollY;
-    if (currentScrollY > 72 && currentScrollY > lastScrollY) {
-      setShowNavbar(false);
-    } else {
-      setShowNavbar(true);
-    }
-    setLastScrollY(currentScrollY);
-  }
-
   useEffect(() => {
+    const handleScroll = () => {
+      if (isMobileMenuOpen) {
+        setShowNavbar(true);
+        return;
+      }
+      const currentScrollY = window.scrollY;
+      if (currentScrollY > 72 && currentScrollY > lastScrollY) {
+        setShowNavbar(false);
+      } else {
+        setShowNavbar(true);
+      }
+      setLastScrollY(currentScrollY);
+    };
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [lastScrollY, isMobileMenuOpen]);
 
   const closeMobileMenu = () => {

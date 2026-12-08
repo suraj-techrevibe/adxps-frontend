@@ -69,7 +69,7 @@ const userApi = apiSlice.injectEndpoints({
         body: data,
       }),
     }),
-    getMyClients: builder.query<any, void>({
+    getMyClients: builder.query<{ results: User[] }, void>({
       query: () => ({ url: "/users/me/clients" }),
       providesTags: ["Profile"],
     }),

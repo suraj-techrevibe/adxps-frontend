@@ -1,16 +1,33 @@
 import { apiSlice } from "@/store/slices/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
 
+export interface AdminRole {
+  id: string;
+  name: string;
+  description?: string;
+  permissions: string[];
+  modules: string[];
+  isStatic?: boolean;
+  createdAt?: string;
+}
+
+export interface AdminRolePayload {
+  name: string;
+  description?: string;
+  permissions: string[];
+  modules: string[];
+}
+
 const roleApi = apiSlice.injectEndpoints({ overrideExisting: true,
   endpoints: (builder) => ({
-    getRoles: builder.query<PaginatedResponse<any>, string | void>({
+    getRoles: builder.query<PaginatedResponse<AdminRole>, string | void>({
       query: (params) => ({
         url: params ? `/roles?${params}` : `/roles`,
       }),
       providesTags: (response) =>
         response
           ? [
-              ...response.results.map(({ id }: { id: string }) => ({
+              ...response.results.map(({ id }) => ({
                 type: "Roles" as const,
                 id,
               })),
@@ -18,14 +35,14 @@ const roleApi = apiSlice.injectEndpoints({ overrideExisting: true,
             ]
           : [{ type: "Roles", id: "PARTIAL-LIST" }],
     }),
-    getRoleById: builder.query<any, string>({
+    getRoleById: builder.query<AdminRole, string>({
       query: (id) => `/roles/${id}`,
       providesTags: (response) => [
         { type: "Roles", id: response?.id },
         { type: "Roles", id: "PARTIAL-LIST" },
       ],
     }),
-    createRole: builder.mutation<any, any>({
+    createRole: builder.mutation<AdminRole, AdminRolePayload>({
       query: (body) => ({
         url: "/roles",
         method: "POST",
@@ -33,7 +50,7 @@ const roleApi = apiSlice.injectEndpoints({ overrideExisting: true,
       }),
       invalidatesTags: [{ type: "Roles", id: "PARTIAL-LIST" }],
     }),
-    updateRole: builder.mutation<any, { id: string; body: any }>({
+    updateRole: builder.mutation<AdminRole, { id: string; body: AdminRolePayload }>({
       query: ({ id, body }) => ({
         url: `/roles/${id}`,
         method: "PATCH",
@@ -44,7 +61,7 @@ const roleApi = apiSlice.injectEndpoints({ overrideExisting: true,
         { type: "Roles", id: "PARTIAL-LIST" },
       ],
     }),
-    deleteRole: builder.mutation<any, string>({
+    deleteRole: builder.mutation<void, string>({
       query: (id) => ({
         url: `/roles/${id}`,
         method: "DELETE",

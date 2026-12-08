@@ -6,6 +6,7 @@ import { Checkbox } from "@workspace/ui/components/checkbox";
 import { DataTableColumnHeader } from "@/components/shared/data-table-column-header";
 import { format } from "date-fns";
 import { RoleTableRowActions } from "./role-table-row-actions";
+import type { AdminRole } from "@/store/api/role-api";
 
 const columnHeaderMaps = new Map([
   ["name", "Role Name"],
@@ -16,7 +17,7 @@ const columnHeaderMaps = new Map([
   ["createdAt", "Created At"],
 ]);
 
-export const roleTableColumns: ColumnDef<any>[] = [
+export const roleTableColumns: ColumnDef<AdminRole>[] = [
   {
     id: "select",
     header: ({ table }) => (

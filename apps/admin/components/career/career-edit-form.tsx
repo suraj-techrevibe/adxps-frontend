@@ -169,8 +169,7 @@ export function CareerEditForm() {
         qualifications: careerInfo.qualifications,
       });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [careerInfo]);
+  }, [careerInfo, form]);
 
   if (isLoading) {
     return (

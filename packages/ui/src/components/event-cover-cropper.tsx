@@ -26,11 +26,7 @@ export const EVENT_COVER_ASPECT_RATIO = 19 / 6;
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 4;
 
-function resolveCoverAspect(): number {
-  return EVENT_COVER_ASPECT_RATIO;
-}
-
-function coverAspectLabel(_aspect?: number): string {
+function coverAspectLabel(): string {
   return "19:6 (Landscape)";
 }
 

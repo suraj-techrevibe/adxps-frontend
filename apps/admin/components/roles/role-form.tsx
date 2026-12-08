@@ -23,23 +23,24 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@work
 import { ScrollArea } from "@workspace/ui/components/scroll-area";
 import { Separator } from "@workspace/ui/components/separator";
 
-import { 
-  useCreateRoleMutation, 
-  useUpdateRoleMutation, 
-  useGetRoleMetadataQuery 
+import {
+  useCreateRoleMutation,
+  useUpdateRoleMutation,
+  useGetRoleMetadataQuery,
+  type AdminRole,
 } from "@/store/api/role-api";
 
 const roleFormSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters." }),
   description: z.string().optional(),
-  permissions: z.array(z.string()).default([]),
-  modules: z.array(z.string()).default([]),
+  permissions: z.array(z.string()),
+  modules: z.array(z.string()),
 });
 
 type RoleFormValues = z.infer<typeof roleFormSchema>;
 
 interface RoleFormProps {
-  initialData?: any;
+  initialData?: AdminRole;
   roleId?: string;
 }
 
@@ -52,7 +53,7 @@ export function RoleForm({ initialData, roleId }: RoleFormProps) {
   const [updateRole] = useUpdateRoleMutation();
 
   const form = useForm<RoleFormValues>({
-    resolver: zodResolver(roleFormSchema) as any,
+    resolver: zodResolver(roleFormSchema),
     defaultValues: {
       name: initialData?.name ?? "",
       description: initialData?.description ?? "",
@@ -73,8 +74,15 @@ export function RoleForm({ initialData, roleId }: RoleFormProps) {
       }
       router.push("/roles");
       router.refresh();
-    } catch (error: any) {
-      toast.error(error?.data?.message || "Something went wrong");
+    } catch (error: unknown) {
+      const message =
+        typeof error === "object" &&
+        error !== null &&
+        "data" in error &&
+        typeof (error as { data?: { message?: unknown } }).data?.message === "string"
+          ? (error as { data: { message: string } }).data.message
+          : undefined;
+      toast.error(message || "Something went wrong");
     } finally {
       setIsSubmitting(false);
     }
@@ -102,7 +110,7 @@ export function RoleForm({ initialData, roleId }: RoleFormProps) {
 
   return (
     <Form {...form}>
-      <form onSubmit={form.handleSubmit(onSubmit as any)} className="space-y-8">
+      <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
         <Card>
           <CardHeader>
             <CardTitle>Role Information</CardTitle>
@@ -110,7 +118,7 @@ export function RoleForm({ initialData, roleId }: RoleFormProps) {
           </CardHeader>
           <CardContent className="space-y-4">
             <FormField<RoleFormValues, "name">
-              control={form.control as any}
+              control={form.control}
               name="name"
               render={({ field }) => (
                 <FormItem>
@@ -123,7 +131,7 @@ export function RoleForm({ initialData, roleId }: RoleFormProps) {
               )}
             />
             <FormField<RoleFormValues, "description">
-              control={form.control as any}
+              control={form.control}
               name="description"
               render={({ field }) => (
                 <FormItem>
@@ -146,14 +154,14 @@ export function RoleForm({ initialData, roleId }: RoleFormProps) {
             </CardHeader>
             <CardContent>
               <FormField<RoleFormValues, "modules">
-                control={form.control as any}
+                control={form.control}
                 name="modules"
                 render={() => (
                   <FormItem className="space-y-4">
                     {modules.map((module: string) => (
                       <FormField<RoleFormValues, "modules">
                         key={module}
-                        control={form.control as any}
+                        control={form.control}
                         name="modules"
                         render={({ field }) => {
                           return (
@@ -219,7 +227,7 @@ export function RoleForm({ initialData, roleId }: RoleFormProps) {
                           {groupPermissions.map((permission: string) => (
                             <FormField<RoleFormValues, "permissions">
                               key={permission}
-                              control={form.control as any}
+                              control={form.control}
                               name="permissions"
                               render={({ field }) => {
                                 return (

@@ -174,8 +174,7 @@ export function TravelFlightDealEditForm() {
         targetForm: flightDealInfo.targetForm,
       });
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [flightDealInfo]);
+  }, [flightDealInfo, form]);
 
   if (isLoading) {
     return (

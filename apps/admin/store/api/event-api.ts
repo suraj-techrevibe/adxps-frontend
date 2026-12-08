@@ -34,6 +34,23 @@ export interface EventBookingChargeStats {
   netAmount: number;
 }
 
+export interface OrganizerRequest {
+  id: string;
+  firstName: string;
+  lastName: string;
+  email: string;
+  phone: string;
+  organizationName: string;
+  organizationType: string;
+  eventsPerYear: string;
+  website?: string;
+  eventsDescription?: string;
+  additionalInfo?: string;
+  rejectionReason?: string;
+  status: "PENDING" | "APPROVED" | "REJECTED";
+  createdAt: string;
+}
+
 const eventApi = apiSlice.injectEndpoints({
   overrideExisting: true,
   endpoints: (builder) => ({
@@ -388,30 +405,30 @@ const eventApi = apiSlice.injectEndpoints({
       ],
     }),
 
-    getOrganizerRequests: builder.query<any, string | void>({
+    getOrganizerRequests: builder.query<PaginatedResponse<OrganizerRequest>, string | void>({
       query: (params) => ({
         url: params ? `/organizer-requests?${params}` : `/organizer-requests`,
       }),
-      providesTags: [{ type: "OrganizerRequests" as any, id: "LIST" }],
+      providesTags: [{ type: "OrganizerRequests", id: "LIST" }],
     }),
 
-    getOrganizerRequestById: builder.query<any, string>({
+    getOrganizerRequestById: builder.query<{ data: OrganizerRequest }, string>({
       query: (requestId) => `/organizer-requests/${requestId}`,
       providesTags: (_, __, requestId) => [
-        { type: "OrganizerRequests" as any, id: requestId },
+        { type: "OrganizerRequests", id: requestId },
       ],
     }),
 
-    approveOrganizerRequest: builder.mutation<any, string>({
+    approveOrganizerRequest: builder.mutation<OrganizerRequest, string>({
       query: (requestId) => ({
         url: `/organizer-requests/${requestId}/approve`,
         method: "PATCH",
       }),
-      invalidatesTags: [{ type: "OrganizerRequests" as any, id: "LIST" }],
+      invalidatesTags: [{ type: "OrganizerRequests", id: "LIST" }],
     }),
 
     rejectOrganizerRequest: builder.mutation<
-      any,
+      OrganizerRequest,
       { requestId: string; rejectionReason: string }
     >({
       query: ({ requestId, rejectionReason }) => ({
@@ -419,7 +436,7 @@ const eventApi = apiSlice.injectEndpoints({
         method: "PATCH",
         body: { rejectionReason },
       }),
-      invalidatesTags: [{ type: "OrganizerRequests" as any, id: "LIST" }],
+      invalidatesTags: [{ type: "OrganizerRequests", id: "LIST" }],
     }),
 
     deleteEvent: builder.mutation<void, string>({

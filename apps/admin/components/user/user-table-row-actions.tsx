@@ -56,7 +56,7 @@ export function UserTableRowActions({ row }: UserTableRowActionsProps) {
   const [revokeInvitationDialogOpen, setRevokeInvitationDialogOpen] = useState(false);
   const { data: rolesData } = useGetRolesQuery("limit=100");
   
-  const roles = rolesData?.results?.map((r: any) => ({ label: r.name, value: r.name })) || defaultRoles;
+  const roles = rolesData?.results?.map((r) => ({ label: r.name, value: r.name })) || defaultRoles;
 
   async function handleDeleteUser() {
     try {
@@ -132,7 +132,7 @@ export function UserTableRowActions({ row }: UserTableRowActionsProps) {
             <DropdownMenuSub>
               <DropdownMenuSubTrigger disabled={isSelf}>Change Role</DropdownMenuSubTrigger>
               <DropdownMenuSubContent>
-                {roles.map((role: any) => (
+                {roles.map((role) => (
                   <DropdownMenuCheckboxItem
                     key={role.value}
                     checked={row.original.role === role.value}

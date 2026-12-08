@@ -280,10 +280,10 @@ const SECTIONS: SectionConfig[] = [
           <SectionField label="Description"><Textarea value={String(d.description || "")} onChange={(e) => set({ ...d, description: e.target.value })} rows={3} placeholder="A soulful gathering..." /></SectionField>
         </div>
         <div className="sm:col-span-2">
-          <SectionField label="Pillars"><PillarEditor value={(d.pillars || []) as any} onChange={(v) => set({ ...d, pillars: v })} /></SectionField>
+          <SectionField label="Pillars"><PillarEditor value={(d.pillars || []) as Parameters<typeof PillarEditor>[0]["value"]} onChange={(v) => set({ ...d, pillars: v })} /></SectionField>
         </div>
         <div className="sm:col-span-2">
-          <SectionField label="CTA Buttons"><CtaButtonEditor value={(d.ctaButtons || []) as any} onChange={(v) => set({ ...d, ctaButtons: v })} /></SectionField>
+          <SectionField label="CTA Buttons"><CtaButtonEditor value={(d.ctaButtons || []) as Parameters<typeof CtaButtonEditor>[0]["value"]} onChange={(v) => set({ ...d, ctaButtons: v })} /></SectionField>
         </div>
       </div>
     ),
@@ -296,7 +296,7 @@ const SECTIONS: SectionConfig[] = [
         <SectionField label="Badge Text"><Input value={String(d.badgeText || "")} onChange={(e) => set({ ...d, badgeText: e.target.value })} placeholder="Upcoming Saanjh" /></SectionField>
         <SectionField label="Badge Subtext"><Input value={String(d.badgeSubText || "")} onChange={(e) => set({ ...d, badgeSubText: e.target.value })} placeholder="Joining this program" /></SectionField>
         <div className="sm:col-span-2">
-          <SectionField label="Info Items"><EventInfoItemEditor value={(d.items || []) as any} onChange={(v) => set({ ...d, items: v })} /></SectionField>
+          <SectionField label="Info Items"><EventInfoItemEditor value={(d.items || []) as Parameters<typeof EventInfoItemEditor>[0]["value"]} onChange={(v) => set({ ...d, items: v })} /></SectionField>
         </div>
       </div>
     ),
@@ -328,14 +328,14 @@ const SECTIONS: SectionConfig[] = [
         <SectionField label="Background Image"><ImageField value={String(d.backgroundImage || "")} onChange={(v) => set({ ...d, backgroundImage: v })} placeholder="/kirtan-saanjh/involved.jpg" /></SectionField>
         <div className="sm:col-span-2"><SectionField label="Heading"><Input value={String(d.heading || "")} onChange={(e) => set({ ...d, heading: e.target.value })} placeholder="Three ways to be part of this." /></SectionField></div>
         <div className="sm:col-span-2"><SectionField label="Subtitle"><Textarea value={String(d.subtitle || "")} onChange={(e) => set({ ...d, subtitle: e.target.value })} rows={2} /></SectionField></div>
-        <div className="sm:col-span-2"><SectionField label="Social Links"><SocialLinkEditor value={(d.socialLinks || []) as any} onChange={(v) => set({ ...d, socialLinks: v })} /></SectionField></div>
-        <div className="sm:col-span-2"><SectionField label="Cards"><InvolvementCardEditor value={(d.cards || []) as any} onChange={(v) => set({ ...d, cards: v })} /></SectionField></div>
+        <div className="sm:col-span-2"><SectionField label="Social Links"><SocialLinkEditor value={(d.socialLinks || []) as Parameters<typeof SocialLinkEditor>[0]["value"]} onChange={(v) => set({ ...d, socialLinks: v })} /></SectionField></div>
+        <div className="sm:col-span-2"><SectionField label="Cards"><InvolvementCardEditor value={(d.cards || []) as Parameters<typeof InvolvementCardEditor>[0]["value"]} onChange={(v) => set({ ...d, cards: v })} /></SectionField></div>
         <div className="sm:col-span-2">
           <SectionField label="Connector Images">
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
-              <ImageField value={String((d.connectorImages as any)?.left || "")} onChange={(v) => set({ ...d, connectorImages: { ...(d.connectorImages as any || {}), left: v } })} placeholder="Left connector" />
-              <ImageField value={String((d.connectorImages as any)?.center || "")} onChange={(v) => set({ ...d, connectorImages: { ...(d.connectorImages as any || {}), center: v } })} placeholder="Center connector" />
-              <ImageField value={String((d.connectorImages as any)?.right || "")} onChange={(v) => set({ ...d, connectorImages: { ...(d.connectorImages as any || {}), right: v } })} placeholder="Right connector" />
+              <ImageField value={String((d.connectorImages as { left?: string } | undefined)?.left || "")} onChange={(v) => set({ ...d, connectorImages: { ...((d.connectorImages as Record<string, unknown> | undefined) || {}), left: v } })} placeholder="Left connector" />
+              <ImageField value={String((d.connectorImages as { center?: string } | undefined)?.center || "")} onChange={(v) => set({ ...d, connectorImages: { ...((d.connectorImages as Record<string, unknown> | undefined) || {}), center: v } })} placeholder="Center connector" />
+              <ImageField value={String((d.connectorImages as { right?: string } | undefined)?.right || "")} onChange={(v) => set({ ...d, connectorImages: { ...((d.connectorImages as Record<string, unknown> | undefined) || {}), right: v } })} placeholder="Right connector" />
             </div>
           </SectionField>
         </div>
@@ -349,7 +349,7 @@ const SECTIONS: SectionConfig[] = [
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <SectionField label="Side Heading"><Input value={String(d.sideHeading || "")} onChange={(e) => set({ ...d, sideHeading: e.target.value })} placeholder="Why Volunteer?" /></SectionField>
         <SectionField label="Side Title"><Input value={String(d.sideTitle || "")} onChange={(e) => set({ ...d, sideTitle: e.target.value })} placeholder="Your time creates community." /></SectionField>
-        <div className="sm:col-span-2"><SectionField label="Benefits"><BenefitEditor value={(d.benefits || []) as any} onChange={(v) => set({ ...d, benefits: v })} /></SectionField></div>
+        <div className="sm:col-span-2"><SectionField label="Benefits"><BenefitEditor value={(d.benefits || []) as Parameters<typeof BenefitEditor>[0]["value"]} onChange={(v) => set({ ...d, benefits: v })} /></SectionField></div>
         <SectionField label="Form Label"><Input value={String(d.formLabel || "")} onChange={(e) => set({ ...d, formLabel: e.target.value })} placeholder="Volunteer With Us" /></SectionField>
         <SectionField label="Form Title"><Input value={String(d.formTitle || "")} onChange={(e) => set({ ...d, formTitle: e.target.value })} placeholder="Put your hand up." /></SectionField>
         <div className="sm:col-span-2"><SectionField label="Form Description"><Textarea value={String(d.formDescription || "")} onChange={(e) => set({ ...d, formDescription: e.target.value })} rows={2} /></SectionField></div>
@@ -395,7 +395,7 @@ const SECTIONS: SectionConfig[] = [
       <div className="grid grid-cols-1 gap-4">
         <SectionField label="Logo Image"><ImageField value={String(d.logoImage || "")} onChange={(v) => set({ ...d, logoImage: v })} placeholder="/kirtan-saanjh/log.png" /></SectionField>
         <SectionField label="Favicon" description="Browser tab icon. Use .ico or .png format."><ImageField value={String(d.favicon || "")} onChange={(v) => set({ ...d, favicon: v })} placeholder="/icons/favicon.ico" /></SectionField>
-        <SectionField label="Nav Links"><NavLinkEditor value={(d.navLinks || []) as any} onChange={(v) => set({ ...d, navLinks: v })} /></SectionField>
+        <SectionField label="Nav Links"><NavLinkEditor value={(d.navLinks || []) as Parameters<typeof NavLinkEditor>[0]["value"]} onChange={(v) => set({ ...d, navLinks: v })} /></SectionField>
       </div>
     ),
   },
@@ -412,93 +412,112 @@ const SECTIONS: SectionConfig[] = [
         <SectionField label="Tagline"><Input value={String(d.tagline || "")} onChange={(e) => set({ ...d, tagline: e.target.value })} placeholder="One purpose. One community." /></SectionField>
         <SectionField label="Tagline Sub"><Input value={String(d.taglineSub || "")} onChange={(e) => set({ ...d, taglineSub: e.target.value })} placeholder="One heart. An AD Events initiative." /></SectionField>
         <div className="sm:col-span-2"><SectionField label="Copyright"><Textarea value={String(d.copyright || "")} onChange={(e) => set({ ...d, copyright: e.target.value })} rows={2} /></SectionField></div>
-        <div className="sm:col-span-2"><SectionField label="Sponsors"><SponsorEditor value={(d.sponsors || []) as any} onChange={(v) => set({ ...d, sponsors: v })} /></SectionField></div>
+        <div className="sm:col-span-2"><SectionField label="Sponsors"><SponsorEditor value={(d.sponsors || []) as Parameters<typeof SponsorEditor>[0]["value"]} onChange={(v) => set({ ...d, sponsors: v })} /></SectionField></div>
       </div>
     ),
   },
 ];
 
+function KirtanSectionItem({
+  section,
+  localData,
+  setLocalData,
+  saving,
+  setSaving,
+}: {
+  section: SectionConfig;
+  localData: Record<string, SectionData>;
+  setLocalData: React.Dispatch<React.SetStateAction<Record<string, SectionData>>>;
+  saving: string | null;
+  setSaving: React.Dispatch<React.SetStateAction<string | null>>;
+}) {
+  const { data, isLoading, isError, refetch } = useGetKirtanSaanjhSectionContentQuery(section.key);
+  const [update] = useUpdateKirtanSaanjhSectionContentMutation();
+
+  const stored = localData[section.key];
+  const hasLocal = stored !== undefined;
+  const sectionData: SectionData = hasLocal ? stored : ((data?.data || {}) as SectionData);
+
+  const setSectionData = useCallback(
+    (newData: SectionData) => {
+      setLocalData((prev) => ({ ...prev, [section.key]: newData }));
+    },
+    [section.key, setLocalData]
+  );
+
+  const hasChanges = hasLocal && JSON.stringify(stored) !== JSON.stringify(data?.data || {});
+
+  async function handleSave() {
+    setSaving(section.key);
+    try {
+      await update({ sectionId: section.key, data: sectionData }).unwrap();
+      setLocalData((prev) => {
+        const next = { ...prev };
+        delete next[section.key];
+        return next;
+      });
+      toast.success(`${section.title} saved`);
+      refetch();
+    } catch {
+      toast.error(`Failed to save ${section.title}`);
+    } finally {
+      setSaving(null);
+    }
+  }
+
+  return (
+    <AccordionItem value={section.key}>
+      <Card>
+        <AccordionTrigger className="px-6 py-4 hover:no-underline">
+          <div className="flex items-center gap-3 text-left">
+            <CardTitle className="text-lg">{section.title}</CardTitle>
+            {hasChanges && <span className="size-2 rounded-full bg-amber-500 shrink-0" title="Unsaved changes" />}
+          </div>
+        </AccordionTrigger>
+        <AccordionContent>
+          <CardContent>
+            {isLoading ? (
+              <div className="flex justify-center py-8"><Spinner /></div>
+            ) : (
+              <div className="space-y-4">
+                {isError && (
+                  <div className="flex items-center gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
+                    <CloudAlertIcon className="size-4 shrink-0" />
+                    <span>This section has no saved content yet. Fill it in and save to create it.</span>
+                  </div>
+                )}
+                {section.fields(sectionData, setSectionData)}
+                <div className="flex justify-end pt-2">
+                  <Button onClick={handleSave} disabled={saving === section.key} size="sm">
+                    <SaveIcon className="size-3.5 mr-1.5" />
+                    {saving === section.key ? "Saving..." : hasChanges ? "Save Changes" : "Save"}
+                  </Button>
+                </div>
+              </div>
+            )}
+          </CardContent>
+        </AccordionContent>
+      </Card>
+    </AccordionItem>
+  );
+}
+
 export function KirtanSaanjhContent() {
   const [saving, setSaving] = useState<string | null>(null);
   const [localData, setLocalData] = useState<Record<string, SectionData>>({});
 
-  function useSection(section: SectionConfig) {
-    const { data, isLoading, isError, refetch } = useGetKirtanSaanjhSectionContentQuery(section.key);
-    const [update] = useUpdateKirtanSaanjhSectionContentMutation();
-
-    const stored = localData[section.key];
-    const hasLocal = stored !== undefined;
-    const sectionData: SectionData = hasLocal ? stored : ((data?.data || {}) as SectionData);
-
-    const setSectionData = useCallback((newData: SectionData) => {
-      setLocalData((prev) => ({ ...prev, [section.key]: newData }));
-    }, [section.key]);
-
-    const hasChanges = hasLocal && JSON.stringify(stored) !== JSON.stringify(data?.data || {});
-
-    async function handleSave() {
-      setSaving(section.key);
-      try {
-        await update({ sectionId: section.key, data: sectionData }).unwrap();
-        setLocalData((prev) => {
-          const next = { ...prev };
-          delete next[section.key];
-          return next;
-        });
-        toast.success(`${section.title} saved`);
-        refetch();
-      } catch {
-        toast.error(`Failed to save ${section.title}`);
-      } finally {
-        setSaving(null);
-      }
-    }
-
-    return { sectionData, setSectionData, isLoading, isError, hasChanges, handleSave };
-  }
-
   return (
     <Accordion type="multiple" className="w-full space-y-4">
-      {SECTIONS.map((section) => {
-        // eslint-disable-next-line react-hooks/rules-of-hooks
-        const { sectionData, setSectionData, isLoading, isError, hasChanges, handleSave } = useSection(section);
-
-        return (
-          <AccordionItem key={section.key} value={section.key}>
-            <Card>
-              <AccordionTrigger className="px-6 py-4 hover:no-underline">
-                <div className="flex items-center gap-3 text-left">
-                  <CardTitle className="text-lg">{section.title}</CardTitle>
-                  {hasChanges && <span className="size-2 rounded-full bg-amber-500 shrink-0" title="Unsaved changes" />}
-                </div>
-              </AccordionTrigger>
-              <AccordionContent>
-                <CardContent>
-                  {isLoading ? (
-                    <div className="flex justify-center py-8"><Spinner /></div>
-                  ) : (
-                    <div className="space-y-4">
-                      {isError && (
-                        <div className="flex items-center gap-2 rounded-md border border-amber-200 bg-amber-50 px-3 py-2 text-sm text-amber-900">
-                          <CloudAlertIcon className="size-4 shrink-0" />
-                          <span>This section has no saved content yet. Fill it in and save to create it.</span>
-                        </div>
-                      )}
-                      {section.fields(sectionData, setSectionData)}
-                      <div className="flex justify-end pt-2">
-                        <Button onClick={handleSave} disabled={saving === section.key} size="sm">
-                          <SaveIcon className="size-3.5 mr-1.5" />
-                          {saving === section.key ? "Saving..." : hasChanges ? "Save Changes" : "Save"}
-                        </Button>
-                      </div>
-                    </div>
-                  )}
-                </CardContent>
-              </AccordionContent>
-            </Card>
-          </AccordionItem>
-        );
-      })}
+      {SECTIONS.map((section) => (
+        <KirtanSectionItem
+          key={section.key}
+          section={section}
+          localData={localData}
+          setLocalData={setLocalData}
+          saving={saving}
+          setSaving={setSaving}
+        />
+      ))}
     </Accordion>
   );
 }

@@ -28,7 +28,7 @@ export function AgentClients() {
         <button disabled={inviting} className="h-10 rounded-lg bg-amber-400 px-4 text-sm font-semibold text-white disabled:opacity-50">{inviting ? "Sending..." : "Invite client"}</button>
       </form>
       <div className="divide-y rounded-lg border">
-        {clients.length === 0 ? <p className="p-4 text-sm text-gray-500">No clients yet.</p> : clients.map((client: any) => (
+        {clients.length === 0 ? <p className="p-4 text-sm text-gray-500">No clients yet.</p> : clients.map((client) => (
           <div key={client.id} className="flex items-center justify-between gap-4 p-4">
             <div><p className="font-medium text-gray-900">{client.name}</p><p className="text-sm text-gray-500">{client.email}</p></div>
             <a href={`/clients/${client.id}/activities`} className="text-sm font-semibold text-amber-600 hover:text-amber-700">View activities</a>

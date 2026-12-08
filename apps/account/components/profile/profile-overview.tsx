@@ -141,8 +141,7 @@ export function ProfileOverview() {
   React.useEffect(() => {
     if (profile?.avatar) setPhoto(profile.avatar);
     else if (profile && !profile.avatar) setPhoto(null);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [profile?.avatar]);
+  }, [profile]);
 
   React.useEffect(() => {
     if (profile) {
@@ -170,8 +169,15 @@ export function ProfileOverview() {
         setPhoto(result.avatar);
         toast.success("Avatar uploaded successfully");
       }
-    } catch (error: any) {
-      toast.error(error?.data?.message || "Failed to upload avatar");
+    } catch (error: unknown) {
+      const message =
+        typeof error === "object" &&
+        error !== null &&
+        "data" in error &&
+        typeof (error as { data?: { message?: unknown } }).data?.message === "string"
+          ? (error as { data: { message: string } }).data.message
+          : undefined;
+      toast.error(message || "Failed to upload avatar");
       setPhoto(URL.createObjectURL(file));
     } finally {
       setIsUploading(false);
@@ -187,8 +193,15 @@ export function ProfileOverview() {
       await deleteAvatar().unwrap();
       setPhoto(null);
       toast.success("Avatar removed");
-    } catch (error: any) {
-      toast.error(error?.data?.message || "Failed to delete avatar");
+    } catch (error: unknown) {
+      const message =
+        typeof error === "object" &&
+        error !== null &&
+        "data" in error &&
+        typeof (error as { data?: { message?: unknown } }).data?.message === "string"
+          ? (error as { data: { message: string } }).data.message
+          : undefined;
+      toast.error(message || "Failed to delete avatar");
     }
   };
 
@@ -196,8 +209,15 @@ export function ProfileOverview() {
     try {
       await updateProfile({ name, email, phone, language, occupation }).unwrap();
       toast.success("Account details saved");
-    } catch (error: any) {
-      toast.error(error?.data?.message || "Failed to save");
+    } catch (error: unknown) {
+      const message =
+        typeof error === "object" &&
+        error !== null &&
+        "data" in error &&
+        typeof (error as { data?: { message?: unknown } }).data?.message === "string"
+          ? (error as { data: { message: string } }).data.message
+          : undefined;
+      toast.error(message || "Failed to save");
     }
   };
 
@@ -210,8 +230,15 @@ export function ProfileOverview() {
         additionalInfo,
       }).unwrap();
       toast.success("Preferences saved");
-    } catch (error: any) {
-      toast.error(error?.data?.message || "Failed to save");
+    } catch (error: unknown) {
+      const message =
+        typeof error === "object" &&
+        error !== null &&
+        "data" in error &&
+        typeof (error as { data?: { message?: unknown } }).data?.message === "string"
+          ? (error as { data: { message: string } }).data.message
+          : undefined;
+      toast.error(message || "Failed to save");
     }
   };
 
@@ -229,8 +256,15 @@ export function ProfileOverview() {
       toast.success("Password changed");
       setCurrentPw("");
       setNewPw("");
-    } catch (error: any) {
-      toast.error(error?.data?.message || "Failed to change password");
+    } catch (error: unknown) {
+      const message =
+        typeof error === "object" &&
+        error !== null &&
+        "data" in error &&
+        typeof (error as { data?: { message?: unknown } }).data?.message === "string"
+          ? (error as { data: { message: string } }).data.message
+          : undefined;
+      toast.error(message || "Failed to change password");
     }
   };
 
@@ -545,7 +579,6 @@ export function ProfileOverview() {
       <DeleteAccount
         open={showDeleteModal}
         onConfirm={() => {
-          console.log("Delete account confirmed");
           setShowDeleteModal(false);
         }}
         onBack={() => setShowDeleteModal(false)}

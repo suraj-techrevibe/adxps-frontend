@@ -91,14 +91,16 @@ export function PassengerDialogForm({
     }
   }
 
+  const defaultValuesRef = React.useRef(defaultValues);
+  defaultValuesRef.current = defaultValues;
+
   React.useEffect(() => {
     if (isDialogOpen) {
-      form.setValue("adults", defaultValues.adults);
-      form.setValue("children", defaultValues.children);
-      form.setValue("infants", defaultValues.infants);
+      form.setValue("adults", defaultValuesRef.current.adults);
+      form.setValue("children", defaultValuesRef.current.children);
+      form.setValue("infants", defaultValuesRef.current.infants);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isDialogOpen]);
+  }, [isDialogOpen, form]);
 
   return (
     <Dialog open={isDialogOpen} onOpenChange={handleChangeDialog}>

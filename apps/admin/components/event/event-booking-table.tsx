@@ -194,7 +194,7 @@ export function EventBookingTable({ eventId }: EventBookingTableProps) {
         let eventTitle = undefined;
         if (scopedEventId) {
           const selectedEvent = allEvents?.results.find(
-            (e: any) => e.id === scopedEventId,
+            (e) => e.id === scopedEventId,
           );
           eventTitle = selectedEvent?.title;
         }

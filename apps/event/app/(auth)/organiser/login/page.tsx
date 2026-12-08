@@ -28,8 +28,15 @@ export default function OrganiserLoginPage() {
       await loginUser({ email, password }).unwrap();
       await getProfile().unwrap();
       router.replace("/organiser/dashboard");
-    } catch (error: any) {
-      toast.error(error?.data?.message ?? "Unable to sign in");
+    } catch (error: unknown) {
+      const message =
+        typeof error === "object" &&
+        error !== null &&
+        "data" in error &&
+        typeof (error as { data?: { message?: unknown } }).data?.message === "string"
+          ? (error as { data: { message: string } }).data.message
+          : undefined;
+      toast.error(message ?? "Unable to sign in");
     }
   }
 

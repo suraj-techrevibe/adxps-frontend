@@ -196,8 +196,6 @@ export function EventEditForm() {
         ...others
       } = formValues;
 
-      console.log("[EventEditForm] submit payload values:", formValues);
-
       const payload: EventCreatePayload = {
         ...others,
         cover: cover.asset ?? "",
@@ -396,9 +394,7 @@ export function EventEditForm() {
   return (
     <Form {...form}>
       <form
-        onSubmit={form.handleSubmit(handleFormSubmit, (errors) => {
-          console.log("[EventEditForm] validation errors:", errors);
-        })}
+        onSubmit={form.handleSubmit(handleFormSubmit)}
         className="grid grid-cols-1 sm:grid-cols-2 gap-4 items-start"
       >
         <EventBasicInfoFormCard />

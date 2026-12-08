@@ -209,7 +209,7 @@ export function PublicAiChatbot({ appName, className }: PublicAiChatbotProps) {
     <div
       className={cn(
         "fixed bottom-5 right-5 z-[60]",
-        isEventDetailPage && "bottom-28 lg:bottom-5",
+        isEventDetailPage && "bottom-14 lg:bottom-5",
         className,
       )}
     >

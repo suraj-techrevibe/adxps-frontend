@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import { Bot, ExternalLink, MessageCircle, Send, X } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 
@@ -95,6 +96,7 @@ function localAnswer(question: string, appName?: string) {
 }
 
 export function PublicAiChatbot({ appName, className }: PublicAiChatbotProps) {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [input, setInput] = useState("");
   const [busy, setBusy] = useState(false);
@@ -102,6 +104,10 @@ export function PublicAiChatbot({ appName, className }: PublicAiChatbotProps) {
   const [messages, setMessages] = useState<ChatMessage[]>([
     { id: "welcome", role: "assistant", content: welcome },
   ]);
+  const isEventDetailPage =
+    appName === "Events" &&
+    pathname?.startsWith("/events/") &&
+    pathname.split("/").filter(Boolean).length === 2;
 
   useEffect(() => {
     const apiBase = process.env.NEXT_PUBLIC_DOMAIN_API;
@@ -200,7 +206,13 @@ export function PublicAiChatbot({ appName, className }: PublicAiChatbotProps) {
   }
 
   return (
-    <div className={cn("fixed bottom-5 right-5 z-[60]", className)}>
+    <div
+      className={cn(
+        "fixed bottom-5 right-5 z-[60]",
+        isEventDetailPage && "bottom-28 lg:bottom-5",
+        className,
+      )}
+    >
       {open && (
         <section
           className="mb-3 flex h-[min(650px,calc(100vh-7rem))] w-[min(390px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-2xl"

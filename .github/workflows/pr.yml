@@ -17,6 +17,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup pnpm
         uses: pnpm/action-setup@v4
@@ -32,13 +34,13 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Run ESLint
-        run: pnpm lint
+      - name: Run ESLint (affected)
+        run: pnpm turbo lint --filter="...[origin/${{ github.base_ref }}]"
 
-      - name: Run TypeScript typecheck
-        run: pnpm typecheck
+      - name: Run TypeScript typecheck (affected)
+        run: pnpm turbo typecheck --filter="...[origin/${{ github.base_ref }}]"
 
-      - name: Build all apps
+      - name: Build affected apps
         env:
           NEXT_PUBLIC_DOMAIN_API: https://api.adxps.com.au/v1
           NEXT_PUBLIC_DOMAIN_CORE: https://www.adxps.com.au
@@ -52,4 +54,4 @@ jobs:
           NEXT_PUBLIC_DOMAIN_KIRTAN: https://kirtan.adxps.com.au
           NEXT_PUBLIC_DOMAIN_REMIT: https://remit.adxps.com.au
           NEXT_PUBLIC_DOMAIN_IT: https://techrevibe.com.au
-        run: pnpm build
+        run: pnpm turbo build --filter="...[origin/${{ github.base_ref }}]"

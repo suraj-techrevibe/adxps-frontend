@@ -77,8 +77,21 @@ const userApi = apiSlice.injectEndpoints({
       query: (body) => ({ url: "/users/me/clients/invite", method: "POST", body }),
       invalidatesTags: ["Profile"],
     }),
-    getClientActivities: builder.query<{ client: User; activities: AgentClientActivity[]; total: number }, string>({
-      query: (clientId) => ({ url: `/users/me/clients/${clientId}/activities` }),
+    getClientActivities: builder.query<
+      {
+        client: User;
+        activities: AgentClientActivity[];
+        total: number;
+        totalResults: number;
+        totalPages: number;
+        page: number;
+        limit: number;
+      },
+      { clientId: string; page: number; limit?: number }
+    >({
+      query: ({ clientId, page, limit = 25 }) => ({
+        url: `/users/me/clients/${clientId}/activities?page=${page}&limit=${limit}`,
+      }),
     }),
   }),
 });

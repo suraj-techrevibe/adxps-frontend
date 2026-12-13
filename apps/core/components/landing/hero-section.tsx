@@ -4,54 +4,16 @@ import React, { useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { motion } from "motion/react";
-import {
-  ArrowRightIcon,
-  GiftIcon,
-} from "lucide-react";
+import { ArrowRightIcon, GiftIcon, PlaneIcon, SparklesIcon } from "lucide-react";
 
 import { Button } from "@workspace/ui/components/button";
 import { useAppSelector } from "@/hooks/use-app-selector";
-import {
-  Popover,
-  PopoverContent,
-  PopoverTrigger,
-} from "@workspace/ui/components/popover";
-import { services } from "@/constants/services";
+import { agencyShowcaseOne, agencyShowcaseTwo } from "@/constants/agency-showcase";
 
-const servicePositions = [
-  "left-[50%] top-[10%] -translate-x-1/2 sm:left-[48%] sm:top-[17%]",
-  "left-[5%] top-[27%] sm:left-[4%] sm:top-[31%]",
-  "right-[4%] top-[24%] sm:right-[6%] sm:top-[30%]",
-  "left-[50%] bottom-[7%] -translate-x-1/2 sm:bottom-[14%]",
-  "left-[5%] bottom-[23%] sm:left-[4%] sm:bottom-[29%]",
-  "right-[4%] bottom-[23%] sm:right-[6%] sm:bottom-[28%]",
+const heroPhotos = [
+  ...agencyShowcaseOne.slice(0, 2),
+  ...agencyShowcaseTwo.slice(0, 1),
 ];
-
-const logoUrl =
-  "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNtJjbFMWQV3HATceW7Uf05v1CSaNu9wmoPsFg";
-
-const containerVariants = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.08,
-    },
-  },
-};
-
-const itemVariants = {
-  hidden: { opacity: 0, y: 18 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: {
-      duration: 0.55,
-      ease: "easeOut" as const,
-    },
-  },
-};
 
 export function HeroSection() {
   const profile = useAppSelector((state) => state.profile.info);
@@ -60,265 +22,155 @@ export function HeroSection() {
   function handleReferClick() {
     if (profile) {
       window.location.href = `${process.env.NEXT_PUBLIC_DOMAIN_ACCOUNT}/refer-friends`;
-    } else {
-      setShowLoginPrompt(true);
-      setTimeout(() => setShowLoginPrompt(false), 3000);
+      return;
     }
+
+    setShowLoginPrompt(true);
+    window.setTimeout(() => setShowLoginPrompt(false), 3000);
   }
 
   return (
-    <section
-      id="hero-section"
-      className="relative isolate grid overflow-hidden bg-[#faf8ef] lg:min-h-[calc(100vh-6rem)] lg:grid-cols-2"
-    >
-      <div className="relative flex min-h-[30rem] items-center overflow-hidden px-5 py-10 sm:px-10 lg:min-h-[calc(100vh-6rem)] lg:px-16 xl:px-24">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute inset-0 bg-[#faf8ef]" />
-          <div className="absolute left-0 top-0 h-[28%] w-[28%] bg-[#19145d]/10 [clip-path:polygon(0_0,100%_0,0_100%)]" />
-          <div className="absolute left-[12%] top-0 h-[26%] w-[26%] bg-[#fb9700]/10 [clip-path:polygon(0_0,100%_0,55%_100%)]" />
-          <div className="absolute left-0 top-[28%] h-[34%] w-[38%] bg-[#19145d]/8" />
-          <div className="absolute bottom-0 right-0 h-[58%] w-[58%] bg-[#fb9700]/10 [clip-path:polygon(100%_0,100%_100%,0_100%)]" />
-          <div className="absolute bottom-[18%] left-[28%] h-[46%] w-[50%] bg-white/60 [clip-path:polygon(0_0,100%_22%,82%_100%,18%_82%)]" />
-          <div className="absolute inset-y-0 left-[28%] w-8 bg-[#19145d]/8" />
-        </div>
+    <section id="hero-section" className="relative isolate overflow-hidden bg-[#fff5e9]">
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute -left-32 -top-40 size-[28rem] rounded-full bg-[#ffdfb8]/70 blur-3xl" />
+        <div className="absolute -right-36 top-10 size-[32rem] rounded-full bg-[#ffd4a1]/60 blur-3xl" />
+        <div className="absolute bottom-0 left-1/3 h-48 w-2/3 rounded-full bg-white/70 blur-3xl" />
+      </div>
 
+      <div className="relative mx-auto grid max-w-[80rem] items-center gap-10 px-6 pb-16 pt-10 sm:px-8 sm:pb-20 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12 lg:px-10 lg:py-16">
         <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          animate="show"
-          className="relative mx-auto flex w-full max-w-4xl flex-col items-start gap-4 text-left"
+          initial={{ opacity: 0, y: 22 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.55, ease: "easeOut" }}
+          className="relative z-10 flex flex-col items-start"
         >
-          {/* <motion.div
-            variants={itemVariants}
-            className="inline-flex items-center gap-2 rounded-full border border-[#fb9700]/25 bg-[#fff7e6]/90 px-3 py-1.5 shadow-sm"
-          >
-            <SparklesIcon className="size-3.5 text-[#fb9700]" />
-            <span className="text-[10px] font-semibold uppercase tracking-wide text-[#c87800]">
-              One Community. Many Solutions.
-            </span>
-          </motion.div> */}
+          <span className="mb-5 inline-flex items-center gap-2 rounded-full border border-[#f5b16d]/60 bg-white/75 px-4 py-2 text-xs font-bold uppercase tracking-[0.16em] text-[#bd5517] shadow-sm">
+            <SparklesIcon className="size-4" />
+            One community. Many solutions.
+          </span>
 
-          <motion.div variants={itemVariants} className="space-y-5">
-            <h1 className="font-display text-[1.25rem] font-extrabold leading-[1.1] text-[#19145d] min-[390px]:text-[1.45rem] sm:text-[1.9rem] lg:text-[2.1rem] xl:text-[2.5rem] 2xl:text-[3rem]">
-              <span className="block whitespace-nowrap">
-                Where Your Journey
-              </span>
-              <span className="block whitespace-nowrap">
-                Meets The{" "}
-                <span className="text-[#fb9700]">Right Support</span>
-              </span>
-            </h1>
+          <h1 className="max-w-2xl font-display text-[2.55rem] font-extrabold leading-[1.02] tracking-tight text-[#30231c] sm:text-5xl lg:text-[3.65rem] xl:text-[4.15rem]">
+            Everything you need.
+            <span className="mt-1 block text-[#ed681d]">All in one place.</span>
+          </h1>
 
-            <p className="max-w-lg text-[11px] leading-5 text-[#19145d]/82 sm:text-sm sm:leading-6">
-              Enjoy a fast and reliable service experience from the moment you
-              start. Our focus is on simplifying your process with thoughtful
-              support.
-            </p>
-          </motion.div>
+          <p className="mt-6 max-w-xl text-base leading-7 text-[#665044] sm:text-lg sm:leading-8">
+            Connecting communities. Empowering dreams. Delivering solutions.
+            Trusted support for travel, education, finance, events and technology.
+          </p>
 
-          <motion.div
-            variants={itemVariants}
-            className="flex flex-col gap-2 sm:flex-row sm:items-center"
-          >
+          <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row">
             <Button
-              className="h-9 rounded-lg bg-[#19145d] px-4 text-sm text-white shadow-[0_10px_22px_rgba(25,20,93,0.18)] hover:bg-[#241d7a]"
+              className="h-12 rounded-full bg-[#ed681d] px-6 text-sm font-bold text-white shadow-[0_12px_26px_rgba(237,104,29,0.24)] hover:bg-[#d95712]"
               asChild
             >
               <Link href="/#service-section">
-                Explore Now
-                <ArrowRightIcon className="ml-1 size-4" />
+                Explore Our Services
+                <ArrowRightIcon className="ml-2 size-4" />
               </Link>
             </Button>
             <Button
               variant="outline"
-              className="h-9 rounded-lg border-[#fb9700]/70 bg-white/75 px-4 text-sm text-[#19145d] hover:bg-white"
+              className="h-12 rounded-full border-[#e9a66b] bg-white/80 px-6 text-sm font-bold text-[#713819] hover:bg-white"
               asChild
             >
-              <Link href="/contact">Contact Us</Link>
+              <Link href="/contact">Talk to our team</Link>
             </Button>
-          </motion.div>
+          </div>
 
-          <motion.div variants={itemVariants} className="w-full max-w-sm pt-1">
+          <div className="mt-7 w-full max-w-md">
             {showLoginPrompt && (
-              <div className="mb-2 flex items-center gap-2">
-                <p className="text-xs font-semibold text-red-500">Please login first to refer a friend.</p>
-                <Link href={`${process.env.NEXT_PUBLIC_DOMAIN_AUTH}/login`} className="text-xs font-semibold text-[#fb9700] underline hover:no-underline">Login</Link>
+              <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-red-600">
+                <span>Please log in first to refer a friend.</span>
+                <Link href={`${process.env.NEXT_PUBLIC_DOMAIN_AUTH}/login`} className="underline">
+                  Login
+                </Link>
               </div>
             )}
             <button
               type="button"
               onClick={handleReferClick}
-              className="group flex items-center gap-3 rounded-xl border border-[#19145d]/15 bg-white/72 p-3 shadow-[0_18px_35px_rgba(25,20,93,0.08)] backdrop-blur-sm transition hover:-translate-y-0.5 hover:border-[#fb9700]/55 hover:bg-white w-full text-left cursor-pointer"
+              className="group flex w-full items-center gap-3 rounded-2xl border border-[#f2c18f] bg-white/80 p-3.5 text-left shadow-[0_12px_30px_rgba(115,61,24,0.07)] backdrop-blur transition hover:-translate-y-0.5 hover:border-[#ed681d]/50 hover:bg-white"
             >
-              <span className="grid size-10 shrink-0 place-items-center rounded-lg border border-[#fb9700]/20 bg-[#fff1d6] text-[#fb9700] transition group-hover:scale-105">
-                <GiftIcon className="size-4" />
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-[#fff0dd] text-[#ed681d]">
+                <GiftIcon className="size-5" />
               </span>
               <span className="min-w-0 flex-1">
                 <span className="flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-bold text-[#19145d]">
-                    Refer a Friend
-                  </span>
-                  <span className="rounded-full bg-[#fb9700] px-2 py-0.5 text-[10px] font-black text-white">
+                  <span className="text-sm font-bold text-[#30231c]">Refer a Friend</span>
+                  <span className="rounded-full bg-[#ed681d] px-2.5 py-1 text-[10px] font-extrabold text-white">
                     +25 Coins
                   </span>
                 </span>
-                <span className="mt-1 block text-xs leading-5 text-[#19145d]/70">
+                <span className="mt-1 block text-xs leading-5 text-[#795c49]">
                   Invite friends to AD Express Services and both of you receive rewards.
                 </span>
               </span>
+              <ArrowRightIcon className="size-4 shrink-0 text-[#ed681d] transition group-hover:translate-x-1" />
             </button>
-          </motion.div>
+          </div>
         </motion.div>
-      </div>
-
-      <div className="relative min-h-[30rem] overflow-hidden bg-[#fff2d7] px-5 py-8 sm:min-h-[42rem] sm:px-8 lg:min-h-[calc(100vh-6rem)]">
-        <div className="pointer-events-none absolute inset-0">
-          <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(251,151,0,0.34),rgba(255,246,229,0.55)_34%,rgba(25,20,93,0.18)),linear-gradient(180deg,rgba(255,255,255,0.72),rgba(251,151,0,0.12)_54%)]" />
-          <div className="absolute -right-20 top-0 h-[55%] w-[48%] bg-[#19145d]/10 [clip-path:polygon(55%_0,100%_0,100%_100%,0_16%)]" />
-          <div className="absolute left-0 top-0 h-[45%] w-[54%] bg-white/45 [clip-path:polygon(0_0,100%_0,55%_100%,0_48%)]" />
-          <div className="absolute bottom-0 right-0 h-[48%] w-[58%] bg-[#19145d]/8 [clip-path:polygon(100%_0,100%_100%,0_100%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,rgba(251,151,0,0.36),transparent_34%)]" />
-        </div>
 
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: "easeOut", delay: 0.15 }}
-          className="relative mx-auto flex h-full min-h-[30rem] max-w-[42rem] items-center justify-center sm:min-h-[38rem] lg:min-h-[calc(100vh-8rem)]"
+          initial={{ opacity: 0, x: 24 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.65, ease: "easeOut", delay: 0.08 }}
+          className="relative mx-auto w-full max-w-[44rem]"
         >
-          <motion.div
-            animate={{ rotate: 360 }}
-            transition={{ duration: 34, ease: "linear", repeat: Infinity }}
-            className="absolute left-1/2 top-1/2 size-[19rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#19145d]/30 sm:size-[27rem]"
-          />
-          <motion.div
-            animate={{ rotate: -360 }}
-            transition={{ duration: 24, ease: "linear", repeat: Infinity }}
-            className="absolute left-1/2 top-1/2 size-[14rem] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#fb9700]/65 sm:size-[20rem]"
-          />
-          <motion.div
-            animate={{ rotate: 338 }}
-            initial={{ rotate: -22 }}
-            transition={{ duration: 18, ease: "linear", repeat: Infinity }}
-            className="absolute left-1/2 top-1/2 h-[12rem] w-[23rem] -translate-x-1/2 -translate-y-1/2 rounded-[50%] border-2 border-white/80 shadow-[0_0_45px_rgba(251,151,0,0.42)] sm:h-[16rem] sm:w-[33rem]"
-          />
-          <motion.div
-            animate={{ rotate: -342 }}
-            initial={{ rotate: 18 }}
-            transition={{ duration: 22, ease: "linear", repeat: Infinity }}
-            className="absolute left-1/2 top-1/2 h-[10rem] w-[26rem] -translate-x-1/2 -translate-y-1/2 rounded-[50%] border border-[#fb9700]/80 sm:h-[15rem] sm:w-[36rem]"
-          />
+          <div className="absolute -inset-5 rounded-[3rem] bg-gradient-to-br from-[#ffd39d] via-[#fff7e9] to-[#f7b777] opacity-80 blur-2xl" />
+          <div className="relative grid grid-cols-12 grid-rows-[13rem_10rem] gap-3 sm:grid-rows-[17rem_13rem]">
+            <div className="relative col-span-8 row-span-2 overflow-hidden rounded-[2rem] border-4 border-white/80 bg-[#f5d5b4] shadow-[0_24px_60px_rgba(121,67,29,0.16)]">
+              <Image
+                unoptimized
+                src={heroPhotos[0]!.url}
+                alt={heroPhotos[0]!.title}
+                width={900}
+                height={1200}
+                priority
+                className="h-full w-full object-cover"
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#492a19]/45 to-transparent" />
+              <span className="absolute bottom-4 left-4 rounded-full border border-white/45 bg-white/90 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#8d461d] shadow-sm sm:text-xs">
+                Support at every step
+              </span>
+            </div>
 
-          {/* <div className="absolute left-1/2 top-[18%] hidden -translate-x-1/2 rotate-[12deg] text-sm font-semibold text-[#19145d]/75 sm:block">
-            Simplify Your Process
-          </div> */}
-          {/* <div className="absolute left-[22%] top-1/2 hidden -translate-y-1/2 rotate-[-58deg] text-sm font-semibold text-[#19145d]/75 sm:block">
-            Simplify Your Process
-          </div> */}
-          {/* <div className="absolute left-1/2 top-[62%] hidden -translate-x-1/2 rotate-[-18deg] text-sm font-semibold text-[#19145d]/75 sm:block sm:text-base">
-            Thoughtful Support
-          </div> */}
+            <div className="relative col-span-4 overflow-hidden rounded-[1.6rem] border-4 border-white/80 bg-[#f9dfc2] shadow-[0_18px_40px_rgba(121,67,29,0.12)]">
+              <Image
+                unoptimized
+                src={heroPhotos[1]!.url}
+                alt={heroPhotos[1]!.title}
+                width={600}
+                height={500}
+                className="h-full w-full object-cover"
+              />
+            </div>
 
-          <motion.div
-            animate={{ y: [0, -8, 0], scale: [1, 1.04, 1] }}
-            transition={{ duration: 4, ease: "easeInOut", repeat: Infinity }}
-            className="relative z-10"
-          >
-            <Image
-              unoptimized
-              src={logoUrl}
-              alt="AD Express Services logo"
-              width={96}
-              height={96}
-              priority
-              className="size-20 object-contain drop-shadow-[0_18px_28px_rgba(25,20,93,0.18)] sm:size-24"
-            />
-          </motion.div>
+            <div className="relative col-span-4 overflow-hidden rounded-[1.6rem] border-4 border-white/80 bg-[#f9dfc2] shadow-[0_18px_40px_rgba(121,67,29,0.12)]">
+              <Image
+                unoptimized
+                src={heroPhotos[2]!.url}
+                alt={heroPhotos[2]!.title}
+                width={600}
+                height={500}
+                className="h-full w-full object-cover"
+              />
+            </div>
+          </div>
 
-          {services.slice(0, 6).map((service, index) => {
-            return (
-              <motion.div
-                key={service.id}
-                animate={{ y: [0, index % 2 === 0 ? -10 : 10, 0] }}
-                transition={{
-                  duration: 3.4 + index * 0.25,
-                  ease: "easeInOut",
-                  repeat: Infinity,
-                }}
-                className={`absolute z-20 ${servicePositions[index]}`}
-              >
-                <Popover>
-                  <PopoverTrigger asChild>
-                    <button
-                      type="button"
-                      className="grid size-12 place-items-center text-[#19145d] transition hover:-translate-y-1 sm:size-14 lg:size-16 xl:size-20"
-                    >
-                      <img
-                        src={service.imageUrl}
-                        alt={service.title}
-                        className="size-10 object-contain drop-shadow-[0_12px_18px_rgba(25,20,93,0.18)] sm:size-12 lg:size-14 xl:size-16"
-                      />
-                    </button>
-                  </PopoverTrigger>
-                  <PopoverContent
-                    side="right"
-                    align="center"
-                    sideOffset={8}
-                    className="z-50 w-56 rounded-xl border border-[#19145d]/10 bg-white/95 p-4 shadow-xl backdrop-blur-sm"
-                  >
-                    <p className="font-display text-sm font-extrabold text-[#19145d]">
-                      {service.title}
-                    </p>
-                    <p className="mt-1 text-xs leading-5 text-[#19145d]/70">
-                      {service.subtitle}
-                    </p>
-                    <Link
-                      href={service.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="mt-3 inline-flex w-full items-center justify-center gap-1.5 rounded-lg bg-[#19145d] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#241d7a]"
-                    >
-                      Go to {service.title.split(" ")[0]!}
-                      <ArrowRightIcon className="size-3" />
-                    </Link>
-                  </PopoverContent>
-                </Popover>
-              </motion.div>
-            );
-          })}
-
-          <motion.div
-            animate={{ rotate: [0, 12, 0], scale: [1, 1.12, 1] }}
-            transition={{ duration: 4, ease: "easeInOut", repeat: Infinity }}
-            className="absolute bottom-6 right-5 text-[#19145d]/55 sm:bottom-10 sm:right-10"
-          >
-            {/* <SparklesIcon className="size-11 sm:size-14" /> */}
-          </motion.div>
-
-          <div className="pointer-events-none absolute inset-0">
-            <motion.div
-              animate={{ x: [0, 18, 0], opacity: [0.5, 1, 0.5] }}
-              transition={{ duration: 3, repeat: Infinity }}
-              className="absolute left-[22%] top-[42%] size-2 rounded-full bg-white shadow-[0_0_18px_white]"
-            />
-            <motion.div
-              animate={{ y: [0, -18, 0], opacity: [0.55, 1, 0.55] }}
-              transition={{ duration: 3.4, repeat: Infinity }}
-              className="absolute right-[28%] top-[37%] size-2 rounded-full bg-[#fb9700] shadow-[0_0_18px_#fb9700]"
-            />
-            <motion.div
-              animate={{ x: [0, -14, 0], opacity: [0.45, 1, 0.45] }}
-              transition={{ duration: 3.8, repeat: Infinity }}
-              className="absolute bottom-[32%] left-[37%] size-1.5 rounded-full bg-white shadow-[0_0_14px_white]"
-            />
-            <motion.div
-              animate={{ y: [0, 14, 0], opacity: [0.45, 1, 0.45] }}
-              transition={{ duration: 4.2, repeat: Infinity }}
-              className="absolute bottom-[45%] right-[16%] size-1.5 rounded-full bg-white shadow-[0_0_14px_white]"
-            />
+          <div className="absolute -bottom-5 right-2 flex items-center gap-2 rounded-2xl border border-[#f3c18e] bg-white/95 px-4 py-3 shadow-[0_14px_32px_rgba(121,67,29,0.12)] sm:-right-3">
+            <span className="grid size-9 place-items-center rounded-xl bg-[#fff0dd] text-[#ed681d]">
+              <PlaneIcon className="size-5" />
+            </span>
+            <span>
+              <span className="block text-xs font-extrabold text-[#30231c]">Here for your journey</span>
+              <span className="block text-[10px] text-[#795c49]">Travel · Study · Business · Technology</span>
+            </span>
           </div>
         </motion.div>
       </div>
+
+      <div className="h-2 w-full bg-gradient-to-r from-[#f6a33b] via-[#ed681d] to-[#f8c16f]" />
     </section>
   );
 }

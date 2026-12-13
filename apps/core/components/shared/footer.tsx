@@ -3,114 +3,62 @@ import Link from "next/link";
 import Image from "next/image";
 
 import { socialLinks } from "@/constants/social-links";
-
 import { Separator } from "@workspace/ui/components/separator";
-import { RevealWrapper } from "@workspace/ui/components/reveal-wrapper";
+
+const logoUrl = "https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNtJjbFMWQV3HATceW7Uf05v1CSaNu9wmoPsFg";
 
 export function Footer() {
   return (
-    <footer id="footer" className="w-full border-t border-border">
-      <div className="max-w-[80rem] mx-auto px-6 pt-12 pb-6 flex flex-col gap-12">
-        <div className="flex flex-col gap-4">
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-2.5 items-center">
-            <Link href="/" prefetch={false} className="flex gap-2">
-              <Image
-                unoptimized={true}
-                src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNtJjbFMWQV3HATceW7Uf05v1CSaNu9wmoPsFg"
-                alt="logo"
-                width={100}
-                height={100}
-                className="w-8 h-auto"
-              />
-
-              <h3 className="font-display font-bold text-xl">AD Express Services</h3>
+    <footer id="footer" className="relative overflow-hidden border-t border-[#f2d4b6] bg-[#fff2e2] text-[#3c2b20]">
+      <div className="pointer-events-none absolute -bottom-40 left-0 h-64 w-full rounded-[50%] bg-gradient-to-r from-[#ffc36f]/50 via-[#ffe1bd]/50 to-[#f28a38]/25" />
+      <div className="relative mx-auto flex max-w-[80rem] flex-col gap-8 px-6 py-12 sm:px-8 lg:px-10">
+        <div className="grid gap-8 lg:grid-cols-[1.2fr_1fr_1fr]">
+          <div className="space-y-3">
+            <Link href="/" prefetch={false} className="inline-flex items-center gap-3">
+              <Image unoptimized src={logoUrl} alt="AD Express Services logo" width={120} height={80} className="h-12 w-auto object-contain" />
+              <span className="font-display text-xl font-extrabold tracking-tight">AD Express Services</span>
             </Link>
-
-            <p className="text-sm font-semibold">+61 (02) 9059 8258</p>
-
-            <p className="text-sm font-semibold">
-              154 Marsden, Parramatta, NSW
+            <p className="max-w-sm text-sm leading-6 text-[#785d49]">
+              Connecting communities. Empowering dreams. Delivering solutions.
             </p>
-
-            {/* <Link
-              href="#header"
-              prefetch={false}
-              className="hidden lg:block lg:justify-self-end"
-            >
-              <div className="size-8 border rounded-full flex justify-center items-center">
-                <ArrowUpIcon className="size-5" />
-              </div>
-            </Link> */}
-
-            <div className="flex items-center gap-2 justify-self-start lg:justify-self-end">
-              {socialLinks
-                .filter((i) => i.placement.includes("footer"))
-                .map((item) => {
-                  return (
-                    <Link
-                      key={item.id}
-                      href={item.href}
-                      target="_blank"
-                      prefetch={false}
-                    >
-                      <item.icon className="size-4" />
-                    </Link>
-                  );
-                })}
-            </div>
           </div>
 
-          <Separator />
+          <div className="space-y-3">
+            <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#b64e16]">Explore</h3>
+            <nav className="grid grid-cols-2 gap-x-5 gap-y-2 text-sm font-medium text-[#6b4d39]">
+              <Link href="/" className="hover:text-[#d65f1a]">Home</Link>
+              <Link href="/#service-section" className="hover:text-[#d65f1a]">Our Services</Link>
+              <Link href="/team" className="hover:text-[#d65f1a]">About Us</Link>
+              <Link href="/careers" className="hover:text-[#d65f1a]">Careers</Link>
+              <Link href="/faqs" className="hover:text-[#d65f1a]">FAQs</Link>
+              <Link href="/contact" className="hover:text-[#d65f1a]">Contact</Link>
+            </nav>
+          </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-2.5 items-center">
-            <p className="text-sm font-semibold">
-              Copyright © {new Date().getFullYear()} AD Express Services. All rights reserved.
-            </p>
-
-            <Link href="/terms-of-service" prefetch={false}>
-              <p className="text-sm font-semibold hover:underline">
-                Terms of Service
-              </p>
-            </Link>
-
-            <Link href="/privacy-policy" prefetch={false}>
-              <p className="text-sm font-semibold hover:underline">
-                Privacy Policy
-              </p>
-            </Link>
-
-            <Link
-              href="/ad-coins-policy"
-              prefetch={false}
-              className="lg:justify-self-end"
-            >
-              <p className="text-sm font-semibold hover:underline">
-                AD Coins Policy
-              </p>
-            </Link>
+          <div className="space-y-3">
+            <h3 className="text-sm font-extrabold uppercase tracking-wider text-[#b64e16]">Get in touch</h3>
+            <p className="text-sm font-semibold text-[#4a3527]">+61 (02) 9059 8258</p>
+            <p className="text-sm text-[#785d49]">154 Marsden, Parramatta, NSW</p>
+            <div className="flex items-center gap-3 pt-1">
+              {socialLinks.filter((item) => item.placement.includes("footer")).map((item) => (
+                <Link key={item.id} href={item.href} target="_blank" rel="noopener noreferrer" prefetch={false} aria-label={item.id} className="grid size-9 place-items-center rounded-full border border-[#efc79f] bg-white/80 text-[#a94b19] transition hover:-translate-y-0.5 hover:bg-[#ed681d] hover:text-white">
+                  <item.icon className="size-4" />
+                </Link>
+              ))}
+            </div>
           </div>
         </div>
 
-        <RevealWrapper>
-          <div className="relative">
-            <Image
-              src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNCrMUJRI9MmkE7pJoV0dWzayZvCGhKLsUtDbP"
-              alt="footer-text-1"
-              width={640}
-              height={100}
-              className="w-full h-auto hidden sm:block pointer-events-none"
-            />
-            <Image
-              src="https://yql40txm4p.ufs.sh/f/aZhp8BjcbDRNO9q6ACfPUiyQshlYE3x7GCIaRM9nwJcVLkBD"
-              alt="footer-text-2"
-              width={640}
-              height={100}
-              className="w-full h-auto block sm:hidden pointer-events-none"
-            />
+        <Separator className="bg-[#edc9a7]" />
 
-            <div className="pointer-events-none absolute bottom-0 left-0 w-full h-full bg-gradient-to-t from-background/85 to-transparent" />
+        <div className="flex flex-col gap-3 text-xs font-medium text-[#8a6d58] sm:flex-row sm:items-center sm:justify-between">
+          <p>© {new Date().getFullYear()} AD Express Services. All rights reserved.</p>
+          <div className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link href="/terms-of-service" className="hover:text-[#c65316]">Terms of Service</Link>
+            <Link href="/privacy-policy" className="hover:text-[#c65316]">Privacy Policy</Link>
+            <Link href="/ad-coins-policy" className="hover:text-[#c65316]">AD Coins Policy</Link>
           </div>
-        </RevealWrapper>
+        </div>
       </div>
     </footer>
   );

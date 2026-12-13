@@ -1,0 +1,42 @@
+/* Warm orange homepage palette overrides. Scoped to the ADXPS home page. */
+.adxps-orange-home {
+  color: #34251c;
+  background: #fff5e9;
+  background-image: radial-gradient(circle at 8% 18%, rgba(255, 205, 151, 0.22), transparent 24rem),
+    radial-gradient(circle at 92% 62%, rgba(255, 218, 178, 0.2), transparent 28rem);
+}
+
+.adxps-orange-home #service-section [class*="text-[#19145d]"],
+.adxps-orange-home #testimonial-section [class*="text-[#19145d]"],
+.adxps-orange-home #service-section [class*="text-[#1A1B3A]"] {
+  color: #34251c !important;
+}
+
+.adxps-orange-home #service-section [class*="bg-[#19145d]"],
+.adxps-orange-home #service-section [class*="bg-[#19145d]/"] {
+  background-color: #ed681d !important;
+}
+
+.adxps-orange-home #service-section [class*="border-[#19145d]"] {
+  border-color: rgba(237, 104, 29, 0.28) !important;
+}
+
+.adxps-orange-home #service-section [class*="xl:grid-cols-6"] {
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+.adxps-orange-home #testimonial-section [class*="shadow-[0_18px_40px_rgba(25,20,93"] {
+  box-shadow: 0 18px 40px rgba(131, 75, 35, 0.08) !important;
+}
+
+@media (max-width: 1023px) {
+  .adxps-orange-home #service-section [class*="xl:grid-cols-6"] {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+}
+
+@media (max-width: 639px) {
+  .adxps-orange-home #service-section [class*="xl:grid-cols-6"] {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+}

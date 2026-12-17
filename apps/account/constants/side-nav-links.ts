@@ -28,7 +28,7 @@ const sideNavLinks = [
   },
   {
     title: "Help Center",
-    url: "/help-center",
+    url: `${process.env.NEXT_PUBLIC_DOMAIN_CORE}/contact`,
     icon: HelpCircleIcon,
   },
 ];

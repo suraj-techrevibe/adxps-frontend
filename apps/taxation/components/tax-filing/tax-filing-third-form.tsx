@@ -176,8 +176,8 @@ export function TaxFilingThirdForm() {
                 <FileUpload
                   maxFiles={1}
                   multiple={false}
-                  maxSize={1 * 1024 * 1024}
-                  accept="image/png, image/jpg, image/jpeg"
+                  maxSize={10 * 1024 * 1024}
+                  accept="image/png, image/jpg, image/jpeg, application/pdf"
                   className="w-full"
                   value={field.value}
                   onValueChange={field.onChange}
@@ -197,7 +197,7 @@ export function TaxFilingThirdForm() {
                         Drag & drop files here
                       </p>
                       <p className="text-muted-foreground text-xs">
-                        Or click to browse (max 1 files, up to 1MB each)
+                        Or click to browse (PNG, JPEG, or PDF; up to 10MB)
                       </p>
                     </div>
                     <FileUploadTrigger asChild>

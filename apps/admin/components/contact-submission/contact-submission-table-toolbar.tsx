@@ -1,8 +1,11 @@
 "use client";
 
 import { Table } from "@tanstack/react-table";
-import { Search } from "lucide-react";
+import { Download, Loader2, Search } from "lucide-react";
+import { Button } from "@workspace/ui/components/button";
 import { Input } from "@workspace/ui/components/input";
+
+import { PermissionGate } from "@/components/shared/permission-gate";
 
 import { DataTableViewOptions } from "@/components/shared/data-table-view-options";
 import { DataTableFacetedFilter } from "@/components/shared/data-table-faceted-filter";
@@ -29,6 +32,8 @@ interface ContactSubmissionTableToolbarProps<TData> {
   onSearchChange?: (value: string) => void;
   fiscalYearFilter?: string[];
   onFiscalYearFilterChange?: (value: string[]) => void;
+  onExportCsv?: () => void;
+  isExporting?: boolean;
 }
 
 export function ContactSubmissionTableToolbar<TData>({
@@ -37,6 +42,8 @@ export function ContactSubmissionTableToolbar<TData>({
   onSearchChange,
   fiscalYearFilter = [],
   onFiscalYearFilterChange,
+  onExportCsv,
+  isExporting = false,
 }: ContactSubmissionTableToolbarProps<TData>) {
   return (
     <div className="flex gap-2 items-center justify-between">
@@ -72,6 +79,23 @@ export function ContactSubmissionTableToolbar<TData>({
       </div>
 
       <div className="flex items-center gap-2">
+        <PermissionGate permission="GET_CONTACT_SUBMISSIONS">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="h-8 gap-2"
+            onClick={onExportCsv}
+            disabled={isExporting || !onExportCsv}
+          >
+            {isExporting ? (
+              <Loader2 className="h-4 w-4 animate-spin" />
+            ) : (
+              <Download className="h-4 w-4" />
+            )}
+            <span>{isExporting ? "Exporting..." : "Export CSV"}</span>
+          </Button>
+        </PermissionGate>
         <DataTableViewOptions
           table={table}
           columnHeaderMaps={contactSubmissionColumnHeaderMaps}

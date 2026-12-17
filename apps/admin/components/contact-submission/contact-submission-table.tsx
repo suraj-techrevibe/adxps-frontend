@@ -21,8 +21,13 @@ import { contactSubmissionTableColumns } from "@/components/contact-submission/c
 import { ContactSubmissionTableToolbar } from "@/components/contact-submission/contact-submission-table-toolbar";
 
 import { getDefaultFiscalYear } from "@/components/shared/fiscal-year-filter";
-import { useGetContactSubmissionsQuery } from "@/store/api/contact-submission-api";
+import {
+  useGetContactSubmissionsQuery,
+  useLazyGetContactSubmissionsQuery,
+} from "@/store/api/contact-submission-api";
+import { exportContactSubmissionsToCSV } from "@/utils/export-contact-submissions";
 import { useDebounce } from "@workspace/ui/hooks/use-debounce";
+import { toast } from "@workspace/ui/components/sonner";
 
 export function ContactSubmissionTable() {
   const [columnVisibility, setColumnVisibility] =
@@ -39,12 +44,14 @@ export function ContactSubmissionTable() {
   const debouncedSearchQuery = useDebounce(searchQuery, 300);
   const [fiscalYearFilter, setFiscalYearFilter] = React.useState<string[]>([getDefaultFiscalYear()]);
 
+  const [isExporting, setIsExporting] = React.useState(false);
+
   const handleFiscalYearFilterChange = React.useCallback((value: string[]) => {
     setFiscalYearFilter(value);
     setPagination((prev) => ({ ...prev, pageIndex: 0 }));
   }, []);
 
-  const queryString = React.useMemo(() => {
+  const baseFilterQueryString = React.useMemo(() => {
     const filterParams = columnFilters
       .filter((filter) => filter.value != null && filter.value !== "")
       .flatMap((filter) => {
@@ -61,9 +68,7 @@ export function ContactSubmissionTable() {
       .map((sort) => `${sort.id}:${sort.desc ? "desc" : "asc"}`)
       .join(",");
 
-    const resolvedQueryString = [
-      `limit=${pagination.pageSize}`,
-      `page=${pagination.pageIndex + 1}`,
+    return [
       debouncedSearchQuery ? `search=${encodeURIComponent(debouncedSearchQuery)}` : "",
       filterParams ? `${filterParams}` : "",
       sortingParams ? `sortBy=${sortingParams}` : "",
@@ -71,11 +76,66 @@ export function ContactSubmissionTable() {
     ]
       .filter(Boolean)
       .join("&");
+  }, [columnFilters, sorting, fiscalYearFilter, debouncedSearchQuery]);
 
-    return resolvedQueryString;
-  }, [columnFilters, sorting, pagination, fiscalYearFilter, debouncedSearchQuery]);
+  const queryString = React.useMemo(() => {
+    return [
+      `limit=${pagination.pageSize}`,
+      `page=${pagination.pageIndex + 1}`,
+      baseFilterQueryString,
+    ]
+      .filter(Boolean)
+      .join("&");
+  }, [pagination, baseFilterQueryString]);
 
   const { data, isLoading, isFetching, isError, refetch } = useGetContactSubmissionsQuery(queryString);
+  const [fetchContactSubmissions] = useLazyGetContactSubmissionsQuery();
+
+  const handleExportCsv = React.useCallback(async () => {
+    if (isExporting) return;
+    setIsExporting(true);
+    try {
+      const exportLimit = 100;
+      const firstPageQuery = [
+        `limit=${exportLimit}`,
+        "page=1",
+        baseFilterQueryString,
+      ]
+        .filter(Boolean)
+        .join("&");
+
+      const firstPage = await fetchContactSubmissions(firstPageQuery, false).unwrap();
+      const allRows = [...(firstPage.results ?? [])];
+      const totalPages = firstPage.totalPages ?? 1;
+
+      for (let page = 2; page <= totalPages; page += 1) {
+        const pageQuery = [
+          `limit=${exportLimit}`,
+          `page=${page}`,
+          baseFilterQueryString,
+        ]
+          .filter(Boolean)
+          .join("&");
+        const nextPage = await fetchContactSubmissions(pageQuery, false).unwrap();
+        allRows.push(...(nextPage.results ?? []));
+      }
+
+      if (allRows.length === 0) {
+        toast.info("No enquiries match the current filters");
+        return;
+      }
+
+      exportContactSubmissionsToCSV(allRows, {
+        filename: `contact-submissions-${new Date().toISOString().slice(0, 10)}.csv`,
+        columnVisibility,
+      });
+      toast.success(`Exported ${allRows.length} enquiries`);
+    } catch {
+      toast.error("Failed to export enquiries. Please try again.");
+    } finally {
+      setIsExporting(false);
+    }
+  }, [isExporting, baseFilterQueryString, fetchContactSubmissions, columnVisibility]);
 
   const table = useReactTable({
     data: data?.results ?? [],
@@ -113,6 +173,8 @@ export function ContactSubmissionTable() {
         }}
         fiscalYearFilter={fiscalYearFilter}
         onFiscalYearFilterChange={handleFiscalYearFilterChange}
+        onExportCsv={handleExportCsv}
+        isExporting={isExporting}
       />
       <DataTable table={table} isLoading={isLoading} isFetching={isFetching} error={isError} onRetry={refetch} searchValue={searchQuery} onSearchChange={setSearchQuery} />
       <DataTablePagination table={table} />

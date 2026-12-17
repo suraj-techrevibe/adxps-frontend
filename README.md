@@ -26,6 +26,7 @@ This repo includes the following packages/apps:
 - `travel`: Travel services and booking flows
 - `consult`: Consultation and advisory services
 - `event`: Event management and registration
+- `kirtan-saanjh`: Community devotional event portal
 
 ### Packages
 - `@workspace/ui`: Shared React component library styled with Tailwind CSS (shadcn/ui)
@@ -46,7 +47,10 @@ pnpm install
 ```
 
 ### 2. Environment Configuration
-Create a .env.local file in the root directory of each applications, copy the content of .env.example and add your environment variables.
+Run the setup script to create `.env.local` for the root and all 9 apps from `.env.example`, append any missing keys, and verify backend reachability:
+```bash
+pnpm setup:env
+```
 
 ### 3. Running Apps
 
@@ -69,6 +73,15 @@ then,
 cd apps/core
 pnpm start
 ```
+
+## Testing & Validation
+
+```bash
+pnpm lint       # Run ESLint across all packages and apps
+pnpm typecheck  # Run tsc --noEmit across all 9 apps
+pnpm test:e2e   # Run Playwright smoke tests (requires running apps)
+```
+
 
 
 

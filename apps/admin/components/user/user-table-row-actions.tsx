@@ -31,7 +31,7 @@ import { Button } from "@workspace/ui/components/button";
 
 import { User } from "@workspace/types/user";
 import { userRoles as defaultRoles } from "@/constants/user/user-roles";
-import { useAppSelector } from "@/hooks/use-app-selector";
+import { useAppSelector } from "@workspace/store";
 import {
   useUpdateUserRoleByIdMutation,
   useDeleteUserMutation,

@@ -1,5 +1,5 @@
 import { Asset } from "@/schemas/asset";
-import { apiSlice } from "@/store/slices/api-slice";
+import { apiSlice } from "@workspace/store/api-slice";
 
 const assetApi = apiSlice.injectEndpoints({ overrideExisting: true,
   endpoints: (builder) => ({

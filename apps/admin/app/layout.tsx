@@ -5,9 +5,8 @@ import "@workspace/ui/styles/globals.css";
 import { siteConfig } from "@/constants/shared/site-config";
 
 import { Toaster } from "@workspace/ui/components/sonner";
-import { StoreProvider } from "@/components/provider/store-provider";
+import { StoreProvider, ProfileProvider } from "@workspace/store/providers";
 import { ThemeProvider } from "@workspace/ui/components/theme-provider";
-import { ProfileProvider } from "@/components/provider/profile-provider";
 
 export const metadata: Metadata = {
   title: siteConfig.name,

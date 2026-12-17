@@ -17,7 +17,7 @@ import {
 } from "@workspace/ui/components/sidebar";
 
 import { navLinks } from "@/constants/shared/nav-links";
-import { useAppSelector } from "@/hooks/use-app-selector";
+import { useAppSelector } from "@workspace/store";
 import { canAccessNavItem } from "@/lib/access";
 
 export function Sidebar({

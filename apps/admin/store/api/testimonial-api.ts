@@ -4,7 +4,7 @@ import {
   TestimonialCreatePayload,
   TestimonialUpdatePayload,
 } from "@workspace/types/testimonial";
-import { apiSlice } from "@/store/slices/api-slice";
+import { apiSlice } from "@workspace/store/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
 
 const testimonialApi = apiSlice.injectEndpoints({ overrideExisting: true,

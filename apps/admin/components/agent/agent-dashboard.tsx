@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 
 import { ClientActivityKindEnum } from "@workspace/types/user";
-import { useAppSelector } from "@/hooks/use-app-selector";
+import { useAppSelector } from "@workspace/store";
 import {
   useGetMyAgentActivitiesQuery,
   useGetMyAgentSessionsQuery,

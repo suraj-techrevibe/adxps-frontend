@@ -7,7 +7,7 @@ import { siteConfig } from "@/constants/site-config";
 
 import { Toaster } from "@workspace/ui/components/sonner";
 import { PublicAiChatbot } from "@workspace/ui/components/public-ai-chatbot";
-import { StoreProvider } from "@/components/provider/store-provider";
+import { StoreProvider } from "@workspace/store/providers";
 import { ThemeProvider } from "@workspace/ui/components/theme-provider";
 
 const fontSans = Open_Sans({

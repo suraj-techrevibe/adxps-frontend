@@ -1,4 +1,4 @@
-import { apiSlice } from "../slices/api-slice";
+import { apiSlice } from "@workspace/store/api-slice";
 
 export type AuditActivity = {
   id: string;

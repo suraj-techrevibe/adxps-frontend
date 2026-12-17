@@ -18,7 +18,7 @@ import { Separator } from "@workspace/ui/components/separator";
 import { Card, CardContent } from "@workspace/ui/components/card";
 import { Alert, AlertDescription } from "@workspace/ui/components/alert";
 
-import { useAppSelector } from "@/hooks/use-app-selector";
+import { useAppSelector } from "@workspace/store";
 import { useConverLoyaltyPointsMutation } from "@/store/api/voucher-api";
 
 const LOYALTY_REDEMPTION_MINIMUM_THRESHOLD = 75;

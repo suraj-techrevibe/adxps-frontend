@@ -4,7 +4,7 @@ import {
   CareerCreatePayload,
   CareerUpdatePayload,
 } from "@workspace/types/career";
-import { apiSlice } from "@/store/slices/api-slice";
+import { apiSlice } from "@workspace/store/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
 
 const careerApi = apiSlice.injectEndpoints({ overrideExisting: true,

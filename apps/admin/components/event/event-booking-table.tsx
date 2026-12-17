@@ -22,7 +22,7 @@ import { DataTablePagination } from "@/components/shared/data-table-pagination";
 import { EventBookingTableToolbar } from "@/components/event/event-booking-toolbar";
 import { eventBookingTableColumns } from "@/components/event/event-booking-table-columns";
 import { eventBookingTicketStatuses } from "@/constants/event/event-booking-ticket-statuses";
-import { useAppSelector } from "@/hooks/use-app-selector";
+import { useAppSelector } from "@workspace/store";
 import { hasPermission } from "@/lib/access";
 
 import {

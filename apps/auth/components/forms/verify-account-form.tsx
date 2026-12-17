@@ -26,7 +26,7 @@ import { CountdownButton } from "@/components/shared/countdown-button";
 import {
   useSendVerificationCodeMutation,
   useVerifyAccountMutation,
-} from "@/store/api/auth-api";
+} from "@workspace/store/api/auth";
 import {
   verifyAccountFormSchema,
   VerifyAccountFormValues,

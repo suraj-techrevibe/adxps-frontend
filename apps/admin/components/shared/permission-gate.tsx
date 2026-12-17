@@ -1,6 +1,6 @@
 "use client";
 
-import { useAppSelector } from "@/hooks/use-app-selector";
+import { useAppSelector } from "@workspace/store";
 import { hasModuleAccess, hasPermission } from "@/lib/access";
 
 type PermissionGateProps = {

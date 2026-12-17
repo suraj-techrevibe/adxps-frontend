@@ -21,11 +21,11 @@ import { Button } from "@workspace/ui/components/button";
 import { PasswordInput } from "@workspace/ui/components/password-input";
 
 import { UserRoleEnum, hasAdminPortalAccess } from "@workspace/types/user";
-import { useLoginUserMutation } from "@/store/api/auth-api";
+import { useLoginUserMutation } from "@workspace/store/api/auth";
 import {
   useGetProfileQuery,
   useLazyGetProfileQuery,
-} from "@/store/api/user-api";
+} from "@workspace/store/api/user";
 import { ApiErrorResponse } from "@workspace/types/response";
 import { loginFormSchema, LoginFormValues } from "@/schemas/login";
 

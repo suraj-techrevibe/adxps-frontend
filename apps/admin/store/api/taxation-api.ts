@@ -2,7 +2,7 @@ import {
   BookingPaymentUpdatePayload,
   BookingWorkflowUpdatePayload,
 } from "@workspace/types/shared";
-import { apiSlice } from "@/store/slices/api-slice";
+import { apiSlice } from "@workspace/store/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
 import {
   TaxExpertBooking,

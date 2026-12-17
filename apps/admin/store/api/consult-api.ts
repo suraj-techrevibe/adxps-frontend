@@ -6,7 +6,7 @@ import {
   ConsultAppointmentBooking,
   ConsultInstructorBooking,
 } from "@workspace/types/consult";
-import { apiSlice } from "@/store/slices/api-slice";
+import { apiSlice } from "@workspace/store/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
 
 const consultApi = apiSlice.injectEndpoints({ overrideExisting: true,

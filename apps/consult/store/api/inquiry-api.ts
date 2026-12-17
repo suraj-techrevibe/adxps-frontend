@@ -1,4 +1,4 @@
-import { apiSlice } from "@/store/slices/api-slice";
+import { apiSlice } from "@workspace/store/api-slice";
 import { EmptyResponse } from "@workspace/types/response";
 import { ConsultInquirySubmitPayload } from "@workspace/types/inquiry";
 

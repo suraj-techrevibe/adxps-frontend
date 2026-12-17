@@ -10,7 +10,7 @@ import {
   ContactSubmission,
   ContactSubmissionCreatePayload,
 } from "@workspace/types/inquiry";
-import { apiSlice } from "@/store/slices/api-slice";
+import { apiSlice } from "@workspace/store/api-slice";
 
 type CreateCheckoutPayload = {
   successUrl: string;

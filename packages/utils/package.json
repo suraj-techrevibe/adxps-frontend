@@ -65,7 +65,14 @@
     "./extract-name": {
       "types": "./src/extract-name.ts",
       "default": "./dist/extract-name.js"
+    },
+    "./site-config": {
+      "types": "./src/site-config.ts",
+      "default": "./dist/site-config.js"
     }
+  },
+  "dependencies": {
+    "@workspace/types": "workspace:*"
   },
   "devDependencies": {
     "@workspace/typescript-config": "workspace:*"

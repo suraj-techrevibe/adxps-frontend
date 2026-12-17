@@ -24,7 +24,7 @@ import {
   instructorBookingFormSchema,
   InstructorBookingFormValues,
 } from "@/schemas/instructor-booking-form";
-import { useAppSelector } from "@/hooks/use-app-selector";
+import { useAppSelector } from "@workspace/store";
 import { extractName } from "@workspace/utils/extract-name";
 import { useCreateInstructorBookingMutation } from "@/store/api/consult-api";
 

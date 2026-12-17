@@ -22,7 +22,7 @@ import {
   EventPromotionStatusEnum,
   EventPromotionAnalytics,
 } from "@workspace/types/event";
-import { apiSlice } from "@/store/slices/api-slice";
+import { apiSlice } from "@workspace/store/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
 
 export interface EventBookingChargeStats {

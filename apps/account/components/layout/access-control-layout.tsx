@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Loader2Icon } from "lucide-react";
 import { UserRoleEnum } from "@workspace/types/user";
 import { Button } from "@workspace/ui/components/button";
-import { useAppSelector } from "@/hooks/use-app-selector";
+import { useAppSelector } from "@workspace/store";
 
 type AccessControlLayout = {
   allowedRoles?: UserRoleEnum[];

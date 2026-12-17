@@ -5,11 +5,10 @@ import Image from "next/image";
 
 import { hasAdminPortalAccess } from "@workspace/types/user";
 import { AdminLoginForm } from "@/components/auth/admin-login-form";
-import { useAppDispatch } from "@/hooks/use-app-dispatch";
-import { useAppSelector } from "@/hooks/use-app-selector";
-import { useLogoutUserMutation } from "@/store/api/auth-api";
-import { apiSlice } from "@/store/slices/api-slice";
-import { resetProfile } from "@/store/slices/profile-slice";
+import { useAppDispatch, useAppSelector } from "@workspace/store";
+import { useLogoutUserMutation } from "@workspace/store/api/auth";
+import { apiSlice } from "@workspace/store/api-slice";
+import { resetProfile } from "@workspace/store/slices/profile";
 
 export default function AdminRootPage() {
   const dispatch = useAppDispatch();

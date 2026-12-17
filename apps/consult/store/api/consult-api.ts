@@ -4,7 +4,7 @@ import {
   ConsultInstructorBooking,
   ConsultInstructorBookingCreatePayload,
 } from "@workspace/types/consult";
-import { apiSlice } from "@/store/slices/api-slice";
+import { apiSlice } from "@workspace/store/api-slice";
 import { EmptyResponse } from "@workspace/types/response";
 
 const consultApi = apiSlice.injectEndpoints({

@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { UserRoleEnum } from "@workspace/types/user";
-import { useAppSelector } from "@/hooks/use-app-selector";
+import { useAppSelector } from "@workspace/store";
 import { useGetMyEventsQuery } from "@/store/api/eventApi";
 
 export function OrganiserPortalLink({

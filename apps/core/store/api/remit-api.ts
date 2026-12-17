@@ -1,4 +1,4 @@
-import { apiSlice } from "@/store/slices/api-slice";
+import { apiSlice } from "@workspace/store/api-slice";
 import { RemitCurrency } from "@workspace/types/remit";
 import { PaginatedResponse } from "@workspace/types/response";
 

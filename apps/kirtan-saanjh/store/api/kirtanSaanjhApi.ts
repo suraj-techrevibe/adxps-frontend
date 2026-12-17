@@ -3,7 +3,7 @@ import {
   KirtanSaanjhContent,
   KirtanSaanjhContentPayload,
 } from "@workspace/types/kirtan-saanjh";
-import { apiSlice } from "@/store/slices/api-slice";
+import { apiSlice } from "@workspace/store/api-slice";
 
 interface CreateVolunteerPayload {
   firstName: string;

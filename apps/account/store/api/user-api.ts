@@ -1,5 +1,5 @@
 import { User, AgentClientActivity } from "@workspace/types/user";
-import { apiSlice } from "@/store/slices/api-slice";
+import { apiSlice } from "@workspace/store/api-slice";
 
 const userApi = apiSlice.injectEndpoints({
   endpoints: (builder) => ({

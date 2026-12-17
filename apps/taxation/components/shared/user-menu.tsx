@@ -27,11 +27,10 @@ import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
 
 import { UserRoleEnum } from "@workspace/types/user";
-import { useAppSelector } from "@/hooks/use-app-selector";
-import { useAppDispatch } from "@/hooks/use-app-dispatch";
+import { useAppSelector, useAppDispatch } from "@workspace/store";
 import { getInitials } from "@workspace/utils/get-initials";
-import { useLogoutUserMutation } from "@/store/api/auth-api";
-import { setProfileInfo } from "@/store/slices/profile-slice";
+import { useLogoutUserMutation } from "@workspace/store/api/auth";
+import { setProfileInfo } from "@workspace/store/slices/profile";
 
 export function UserMenu() {
   const dispatch = useAppDispatch();

@@ -1,6 +1,6 @@
 import { Asset } from "@/schemas/asset";
 import { ContactFormData } from "@/schemas/contact-us";
-import { apiSlice } from "@/store/slices/api-slice";
+import { apiSlice } from "@workspace/store/api-slice";
 
 const contactUsApi = apiSlice.injectEndpoints({
     endpoints: (builder) => ({

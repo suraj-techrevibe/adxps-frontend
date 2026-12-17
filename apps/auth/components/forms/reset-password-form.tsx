@@ -29,7 +29,7 @@ import { PasswordInput } from "@workspace/ui/components/password-input";
 import {
   useForgotPasswordMutation,
   useResetPasswordMutation,
-} from "@/store/api/auth-api";
+} from "@workspace/store/api/auth";
 import {
   resetPasswordFormSchema,
   ResetPasswordFormValues,

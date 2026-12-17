@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { MapPin, Plus, Pencil, Trash2, Home, Briefcase, X, Check } from "lucide-react";
-import { useAppSelector } from "@/hooks/use-app-selector";
+import { useAppSelector } from "@workspace/store";
 import { useAddAddressMutation, useUpdateAddressMutation, useDeleteAddressMutation, useSetDefaultAddressMutation } from "@/store/api/user-api";
 import { PhoneInput } from "@workspace/ui/components/phone-input";
 

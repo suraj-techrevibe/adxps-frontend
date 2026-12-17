@@ -5,7 +5,7 @@ import {
   TravelPackageBooking,
   TravelPackageBookingCreatePayload,
 } from "@workspace/types/travel";
-import { apiSlice } from "@/store/slices/api-slice";
+import { apiSlice } from "@workspace/store/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
 
 const travelApi = apiSlice.injectEndpoints({

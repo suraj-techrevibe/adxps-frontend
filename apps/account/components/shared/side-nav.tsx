@@ -18,11 +18,10 @@ import {
 
 import { cn } from "@workspace/ui/lib/utils";
 import { sideNavLinks } from "@/constants/side-nav-links";
-import { useAppDispatch } from "@/hooks/use-app-dispatch";
-import { useAppSelector } from "@/hooks/use-app-selector";
+import { useAppDispatch, useAppSelector } from "@workspace/store";
 import { getInitials } from "@workspace/utils/get-initials";
-import { useLogoutUserMutation } from "@/store/api/auth-api";
-import { setProfileInfo } from "@/store/slices/profile-slice";
+import { useLogoutUserMutation } from "@workspace/store/api/auth";
+import { setProfileInfo } from "@workspace/store/slices/profile";
 import { Logout } from "@/components/modals/Logout";
 import { useSidebar } from "./sidebar-context";
 

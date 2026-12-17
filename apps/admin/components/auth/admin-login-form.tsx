@@ -13,12 +13,12 @@ import { toast } from "@workspace/ui/components/sonner";
 import { ApiErrorResponse } from "@workspace/types/response";
 import { hasAdminPortalAccess, User } from "@workspace/types/user";
 
-import { useAppDispatch } from "@/hooks/use-app-dispatch";
+import { useAppDispatch } from "@workspace/store";
 import { firstAccessibleAdminPath } from "@/lib/access";
-import { useLoginUserMutation, useLogoutUserMutation } from "@/store/api/auth-api";
+import { useLoginUserMutation, useLogoutUserMutation } from "@workspace/store/api/auth";
 import { useLazyGetProfileQuery } from "@/store/api/user-api";
-import { apiSlice } from "@/store/slices/api-slice";
-import { resetProfile, setProfileInfo } from "@/store/slices/profile-slice";
+import { apiSlice } from "@workspace/store/api-slice";
+import { resetProfile, setProfileInfo } from "@workspace/store/slices/profile";
 
 type LoginValues = { email: string; password: string };
 

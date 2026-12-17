@@ -22,11 +22,10 @@ import { toast } from "@workspace/ui/components/sonner";
 import { Separator } from "@workspace/ui/components/separator";
 import { SidebarTrigger } from "@workspace/ui/components/sidebar";
 
-import { useAppDispatch } from "@/hooks/use-app-dispatch";
-import { useAppSelector } from "@/hooks/use-app-selector";
+import { useAppDispatch, useAppSelector } from "@workspace/store";
 import { getInitials } from "@workspace/utils/get-initials";
-import { useLogoutUserMutation } from "@/store/api/auth-api";
-import { setProfileInfo } from "@/store/slices/profile-slice";
+import { useLogoutUserMutation } from "@workspace/store/api/auth";
+import { setProfileInfo } from "@workspace/store/slices/profile";
 import { navLinks } from "@/constants/shared/nav-links";
 import { canAccessAdminPath, firstAccessibleAdminPath } from "@/lib/access";
 import { usePathname } from "next/navigation";

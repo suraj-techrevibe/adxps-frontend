@@ -1,4 +1,4 @@
-import { apiSlice } from "@/store/slices/api-slice";
+import { apiSlice } from "@workspace/store/api-slice";
 
 export interface AnalyticsTotals {
   events: number;

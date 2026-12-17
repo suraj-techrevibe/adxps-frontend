@@ -8,9 +8,8 @@ import { siteConfig } from "@/constants/site-config";
 
 import { Toaster } from "@workspace/ui/components/sonner";
 import { PublicAiChatbot } from "@workspace/ui/components/public-ai-chatbot";
-import { StoreProvider } from "@/components/provider/store-provider";
+import { StoreProvider, ProfileProvider } from "@workspace/store/providers";
 import { ThemeProvider } from "@workspace/ui/components/theme-provider";
-import { ProfileProvider } from "@/components/provider/profile-provider";
 
 const fontSans = Open_Sans({
   subsets: ["latin"],

@@ -7,10 +7,9 @@ import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
 
 import { UserRoleEnum } from "@workspace/types/user";
-import { useAppSelector } from "@/hooks/use-app-selector";
-import { useAppDispatch } from "@/hooks/use-app-dispatch";
-import { useLogoutUserMutation } from "@/store/api/auth-api";
-import { setProfileInfo } from "@/store/slices/profile-slice";
+import { useAppSelector, useAppDispatch } from "@workspace/store";
+import { useLogoutUserMutation } from "@workspace/store/api/auth";
+import { setProfileInfo } from "@workspace/store/slices/profile";
 
 export function SheetButtons() {
   const dispatch = useAppDispatch();

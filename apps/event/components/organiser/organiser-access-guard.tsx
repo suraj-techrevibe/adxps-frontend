@@ -3,7 +3,7 @@
 import { Loader2Icon } from "lucide-react";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect } from "react";
-import { useAppSelector } from "@/hooks/use-app-selector";
+import { useAppSelector } from "@workspace/store";
 import { UserRoleEnum } from "@workspace/types/user";
 import { useGetMyEventsQuery } from "@/store/api/eventApi";
 

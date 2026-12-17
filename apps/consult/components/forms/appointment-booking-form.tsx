@@ -24,7 +24,7 @@ import {
   appointmentBookingFormSchema,
   AppointmentBookingFormValues,
 } from "@/schemas/appointment-booking-form";
-import { useAppSelector } from "@/hooks/use-app-selector";
+import { useAppSelector } from "@workspace/store";
 import { extractName } from "@workspace/utils/extract-name";
 import { appointmentTypes } from "@/constants/appointment-types";
 import { useCreateAppointmentBookingMutation } from "@/store/api/consult-api";

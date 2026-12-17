@@ -8,7 +8,7 @@ import { siteConfig } from "@/constants/site-config";
 import { Toaster } from "@workspace/ui/components/sonner";
 import { PublicAiChatbot } from "@workspace/ui/components/public-ai-chatbot";
 import { ThemeProvider } from "@workspace/ui/components/theme-provider";
-import { StoreProvider } from "@/components/provider/store-provider";
+import { StoreProvider } from "@workspace/store/providers";
 import KirtanFooter from "@/components/kirtan-saanjh/footer";
 import KirtanHeader from "@/components/kirtan-saanjh/header";
 
@@ -60,7 +60,7 @@ export default function RootLayout({
       <body
         className={`${fontSans.variable} ${fontDisplay.variable} ${fontMono.variable} font-sans antialiased`}
       >
-        <StoreProvider>
+        <StoreProvider appName="event">
           <ThemeProvider
             attribute="class"
             defaultTheme="light"

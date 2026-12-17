@@ -22,7 +22,7 @@ import {
   CustomPriceCheckoutResponse,
 } from "@workspace/types/event";
 import { OrganizerFormData } from "@/schemas/organizer-form";
-import { apiSlice } from "@/store/slices/api-slice";
+import { apiSlice } from "@workspace/store/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
 
 export interface EventBookingChargeStats {

@@ -3,7 +3,7 @@ import {
   ModifiedVoucher,
   Voucher,
 } from "@workspace/types/voucher";
-import { apiSlice } from "@/store/slices/api-slice";
+import { apiSlice } from "@workspace/store/api-slice";
 import { PaginatedResponse } from "@workspace/types/response";
 
 const voucherApi = apiSlice.injectEndpoints({

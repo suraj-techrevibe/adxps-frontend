@@ -3,7 +3,7 @@
 import { Loader2Icon } from "lucide-react";
 
 import { isAgentRole } from "@workspace/types/user";
-import { useAppSelector } from "@/hooks/use-app-selector";
+import { useAppSelector } from "@workspace/store";
 import { AgentDashboard } from "@/components/agent/agent-dashboard";
 import AnalyticsDashboard from "@/components/analytics/analytics-dashboard";
 

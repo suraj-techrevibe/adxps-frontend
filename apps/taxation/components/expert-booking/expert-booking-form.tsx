@@ -42,7 +42,7 @@ import {
   taxExpertBookingFormSchema,
   TaxExpertBookingFormValues,
 } from "@/schemas/expert-booking-form";
-import { useAppSelector } from "@/hooks/use-app-selector";
+import { useAppSelector } from "@workspace/store";
 import { extractName } from "@workspace/utils/extract-name";
 import { useCreateTaxExpertBookingMutation } from "@/store/api/taxation-api";
 import { australianStateOptions } from "@/constants/australian-state-options";

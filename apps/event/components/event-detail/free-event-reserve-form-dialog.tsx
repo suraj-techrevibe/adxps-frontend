@@ -40,7 +40,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@workspace/ui/components/select";
-import { useAppSelector } from "@/hooks/use-app-selector";
+import { useAppSelector } from "@workspace/store";
 
 type FreeEventReserveFormDialogProps = {
   eventInfo: EventInfo;

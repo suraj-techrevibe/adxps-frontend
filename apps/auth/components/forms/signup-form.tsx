@@ -19,7 +19,7 @@ import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
 import { PasswordInput } from "@workspace/ui/components/password-input";
 
-import { useSignupUserMutation } from "@/store/api/auth-api";
+import { useSignupUserMutation } from "@workspace/store/api/auth";
 import { ApiErrorResponse } from "@workspace/types/response";
 import { signupFormSchema, SignupFormValues } from "@/schemas/signup";
 import { PhoneInput } from "@workspace/ui/components/phone-input";

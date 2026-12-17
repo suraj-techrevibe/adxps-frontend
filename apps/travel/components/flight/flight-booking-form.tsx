@@ -30,7 +30,7 @@ import {
   flightBookingFormSchema,
   FlightBookingFormValues,
 } from "@/schemas/flight-booking-form";
-import { useAppSelector } from "@/hooks/use-app-selector";
+import { useAppSelector } from "@workspace/store";
 import { extractName } from "@workspace/utils/extract-name";
 import { PassengerFormValues } from "@/schemas/passenger-form";
 import { FlightSegmentFormValues } from "@/schemas/flight-segment-form";

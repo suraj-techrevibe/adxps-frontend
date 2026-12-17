@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { UserRoleEnum } from "@workspace/types/user";
 import { EventRoleKey } from "@workspace/types/event";
-import { useAppSelector } from "@/hooks/use-app-selector";
+import { useAppSelector } from "@workspace/store";
 import { useGetMyEventsQuery } from "@/store/api/eventApi";
 
 import {

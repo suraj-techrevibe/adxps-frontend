@@ -19,7 +19,7 @@ import { PasswordInput } from "@workspace/ui/components/password-input";
 import { Button } from "@workspace/ui/components/button";
 import { toast } from "@workspace/ui/components/sonner";
 
-import { useResetPasswordMutation } from "@/store/api/auth-api";
+import { useResetPasswordMutation } from "@workspace/store/api/auth";
 import { passwordSchema } from "@/schemas/password";
 import { ApiErrorResponse } from "@workspace/types/response";
 

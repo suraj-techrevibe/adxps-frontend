@@ -27,7 +27,7 @@ import {
 import { toast } from "@workspace/ui/components/sonner";
 import { Button } from "@workspace/ui/components/button";
 
-import { useAppSelector } from "@/hooks/use-app-selector";
+import { useAppSelector } from "@workspace/store";
 import { ModifiedVoucher } from "@workspace/types/voucher";
 import { voucherStatuses } from "@/constants/voucher/voucher-statuses";
 import {

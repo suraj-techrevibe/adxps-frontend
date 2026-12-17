@@ -23,7 +23,7 @@ import {
   ForgotPasswordFormValues,
 } from "@/schemas/forgot-password";
 import { ApiErrorResponse } from "@workspace/types/response";
-import { useForgotPasswordMutation } from "@/store/api/auth-api";
+import { useForgotPasswordMutation } from "@workspace/store/api/auth";
 
 export function ForgotPasswordForm() {
   const router = useRouter();

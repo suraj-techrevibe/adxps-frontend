@@ -10,7 +10,7 @@ import {
 } from "lucide-react";
 
 import { Button } from "@workspace/ui/components/button";
-import { useAppSelector } from "@/hooks/use-app-selector";
+import { useAppSelector } from "@workspace/store";
 import {
   Popover,
   PopoverContent,

@@ -25,7 +25,7 @@ import { UserRoleEnum } from "@workspace/types/user";
 
 import { useGetRolesQuery } from "@/store/api/role-api";
 import { useInviteUserMutation, useLazySearchUsersQuery } from "@/store/api/user-api";
-import { useAppSelector } from "@/hooks/use-app-selector";
+import { useAppSelector } from "@workspace/store";
 import { isAgentRole } from "@workspace/types/user";
 
 // Keep invitation UI changes scoped to the admin deployment module.

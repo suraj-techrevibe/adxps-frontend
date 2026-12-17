@@ -11,8 +11,8 @@ import { Button } from "@workspace/ui/components/button";
 import { Input } from "@workspace/ui/components/input";
 import { PasswordInput } from "@workspace/ui/components/password-input";
 import { toast } from "@workspace/ui/components/sonner";
-import { useLoginUserMutation } from "@/store/api/auth-api";
-import { useLazyGetProfileQuery } from "@/store/api/user-api";
+import { useLoginUserMutation } from "@workspace/store/api/auth";
+import { useLazyGetProfileQuery } from "@workspace/store/api/user";
 
 export default function OrganiserLoginPage() {
   const router = useRouter();
